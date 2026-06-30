@@ -1,0 +1,22 @@
+PLACEHOLDER: Casino Chip Image
+
+This is a placeholder for casino chip images.
+
+To replace this placeholder:
+1. Create or obtain casino chip images for different denominations
+2. Each chip should be circular with distinct colors
+3. Ideal size: 128x128 pixels
+4. Consider creating chips for values: 0.1, 1, 5, 10, 25, 100
+
+The game currently uses CSS gradients to render chips.
+
+Suggested chip colors (used in CSS):
+- 0.1: White/Gray
+- 1: Red
+- 5: Blue
+- 10: Green
+- 25: Orange
+- 100: Purple
+
+File format: PNG with transparency
+Recommended dimensions: 128x128px per chip

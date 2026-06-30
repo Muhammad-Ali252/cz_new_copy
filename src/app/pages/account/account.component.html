@@ -1,0 +1,589 @@
+<app-loader></app-loader>
+<div class="bg-[var(--background)] p-6 pt-0 -mt-[10px] sm:pt-6 sm:mt-[0px]">
+  <!-- Header -->
+  <!-- <div class="flex justify-between lg:flex-row flex-col items-center mb-6">
+    <h1 class="text-white lg:text-2xl md:text-lg font-semibold">
+      🎮 Game Accounts
+    </h1>
+
+    <div
+      class="flex flex-wrap justify-end lg:justify-between lg:items-center w-full lg:w-auto gap-4"
+    >
+      <div class="flex w-full lg:w-auto items-center gap-4">
+        <span
+          class="view-toggle-btn hidden md:block cursor-pointer"
+          (click)="toggleView()"
+          title="Toggle View"
+        >
+          <i
+            class="fa"
+            [ngClass]="viewMode === 'grid' ? 'fa-th-large' : 'fa-list-ul'"
+          ></i>
+        </span>
+
+        <div class="relative flex-1 max-w-full">
+          <input
+            type="text"
+            placeholder="Search Account"
+            [(ngModel)]="searchTerm"
+            class="w-full bg-gray-800/50 text-white rounded-full py-2 px-4 pl-10"
+          />
+          <svg
+            class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Filter or Search with Header / -->
+
+  <div class="mb-8 lg:mt-[18px] px-6 flex flex-col">
+    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-2 w-full">
+      <div class="flex items-center justify-center mt-4"></div>
+
+      <!-- Right side (Search) -->
+      <div class="flex sm:flex-row items-center gap-2 w-full lg:w-[30rem] mt-4">
+        <div class="relative flex-1">
+          <input type="text" placeholder="Search..." [(ngModel)]="searchTerm"
+            class="w-full bg-transparent text-white border border-[#2ee4e8] text-sm rounded-tl-lg rounded-bl-lg rounded-tr-none rounded-br-none py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+          <svg class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none"
+            stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <button
+          class="text-black px-4 py-2 rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none font-semibold --button">
+          Search
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rounded-xl p-4 md:block hidden -mt-[5rem] header-box">
+    <!-- Header box -->
+    <div class="flex justify-center -mb-[14px]">
+      <div class="relative inline-block">
+        <!-- Background Image -->
+        <img src="Edge.png" alt="History Background" class="w-full max-w-md mx-auto h-auto rounded-t-xl" />
+
+        <!-- Text Overlay -->
+        <div class="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">
+          Game Accounts
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col w-full mt-2">
+      <!-- Table header -->
+      <div class="grid text-gray-400 text-sm mb-2 bg-[#13192e] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
+        <!-- content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid of Game Accounts -->
+  <div *ngIf="viewMode == 'grid'">
+    <div #accountGrid (scroll)="onGridViewScroll()"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-5 px-6 pb-6 justify-items-center max-h-[70dvh] overflow-y-scroll"
+      *ngIf="filteredAccounts().length > 0; else noRecord">
+      <div *ngFor="let account of filteredAccounts()"
+        class="relative bg-[#12182e] rounded-lg w-full gap-5 border-2 border-[#12182e] px-6 pt-14 pb-5 z-20 mt-10 shadow-[0_0_15px_4px_rgba(13,148,136,0.6)]">
+        <div
+          class="absolute -top-10 left-6 w-20 h-20 rounded-full border-2 border-[#7de7e5] bg-[#12182e] flex items-center justify-center">
+          <img [src]="getGameImage(account.GameName)" alt="{{ account.GameName }}" class="w-18 h-18 rounded-full" />
+        </div>
+
+        <h2 class="text-white text-2xl font-semibold mb-2">
+          {{ account.GameName }}
+        </h2>
+
+        <div class="text-white font-semibold mb-1 flex justify-between items-center">
+          <div class="flex items-center">
+            <div>User Name:</div>
+            @if (account.PlayerName.length > 15) {
+            <span class="font-normal text-[#a0a0a0] ml-3">{{ account.PlayerName.substring(0, 12) }}...</span>
+            } @else {
+            <span class="font-normal text-[#a0a0a0] ml-3">{{
+              account.PlayerName
+              }}</span>
+            }
+          </div>
+          <fa-icon (click)="CopyToClipBoard(account.PlayerName)" [icon]="copy" class="text-lg cursor-pointer"></fa-icon>
+        </div>
+        <div class="text-white font-semibold mb-1 flex justify-between items-center">
+          <div class="flex items-center">
+            <div>Password:</div>
+            @if (account.PlayerPassword.length > 15) {
+            <span class="font-normal text-[#a0a0a0] ml-3">{{ account.PlayerPassword.substring(0, 12) }}...</span>
+            } @else {
+            <span class="font-normal text-[#a0a0a0] ml-3">{{
+              account.PlayerPassword
+              }}</span>
+            }
+          </div>
+          <fa-icon (click)="CopyToClipBoard(account.PlayerPassword)" [icon]="copy"
+            class="text-lg cursor-pointer"></fa-icon>
+        </div>
+
+        <ng-container *ngIf="!account?.IsOnUpdate">
+          <div
+            class="w-full lg:flex-1 flex flex-col items-center justify-center gap-4 bg-[#13192e] p-6 h-[30vh] max-h-[30vh] text-center rounded-lg lg:rounded-tr-xl lg:rounded-br-xl lg:[clip-path:polygon(12%_0,100%_0,100%_100%,12%_100%,0_88%,0_12%)]">
+            <button (click)="playGame(account.GameName || '')"
+              class="--button hover:bg-teal-600 text-white font-semibold py-3 px-10 rounded-lg transition-colors duration-200 min-w-[250px] w-full lg:w-auto">
+              Play Game
+            </button>
+            <!-- (click)="openAddScoreModal(account.GameName)" -->
+            <button (click)="redirectionToCredentials(account)"
+              class="bg-transparent border-2 border-[#7de7e5] hover:border-slate-500 text-[#7de7e5] font-semibold py-3 px-10 rounded-lg transition-colors duration-200 min-w-[250px] w-full lg:w-auto">
+              Add Score
+            </button>
+            <button (click)="redirectionToCredentials(account)"
+              class="bg-transparent border-2 border-[#7de7e5] hover:border-slate-500 text-[#7de7e5] font-semibold py-3 px-10 rounded-lg transition-colors duration-200 min-w-[250px] w-full lg:w-auto">
+              Redeem
+            </button>
+          </div>
+        </ng-container>
+        <!-- Maintenance Message Desktop -->
+        <div *ngIf="account?.IsOnUpdate" class="flex flex-col items-center justify-center p-4">
+          <div
+            class="mb-4 inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#7de7e5]/10 text-[#7de7e5]">
+            <fa-icon [icon]="refresh" animation="spin" class="text-2xl"></fa-icon>
+          </div>
+          <h3 class="text-[#7de7e5] text-xl font-bold mb-2">
+            Game On Update
+          </h3>
+          <p class="text-gray-400 text-sm max-w-[280px] leading-relaxed">
+            We're currently updating the game to bring you new features. Sorry
+            for the inconvenience!
+          </p>
+        </div>
+
+        <!-- <p class="text-white font-semibold mb-4">
+          Password:
+          <span class="font-normal text-[#a0a0a0] mb-3 ml-3">
+            {{ account.PlayerPassword }}
+          </span>
+        </p> -->
+
+        <!-- <div class="flex justify-center">
+          <button (click)="copyCredentials(account)"
+            class="flex items-center justify-center gap-2 bg-[#7ef0f7] text-black rounded-md py-1.5 px-7 text-sm font-medium hover:bg-[#5fd9db] transition"
+            type="button">
+            <fa-icon [icon]="copy" class="text-lg"></fa-icon>
+            Copy
+          </button>
+        </div> -->
+      </div>
+    </div>
+    <!-- Pagination -->
+    <!-- <div class="row">
+      <div class="mbp_pagination mt-16 text-center">
+        <ul class="page_navigation">
+          <li class="page-item" (click)="navigatePage('prev')">
+            <a class="page-link">
+              <span class="fas fa-angle-left"></span>
+            </a>
+          </li>
+
+          <ng-container *ngFor="let page of pages">
+            <li
+              class="page-item"
+              [ngClass]="{
+                disabled: page === '...',
+                active: page === currentPage
+              }"
+              *ngIf="page !== '...'"
+              (click)="navigateToPage(page)"
+            >
+              <a class="page-link">{{ page }}</a>
+            </li>
+            <li class="page-item disabled" *ngIf="page === '...'">
+              <span class="page-link">...</span>
+            </li>
+          </ng-container>
+
+          <li class="page-item" (click)="navigatePage('next')">
+            <a class="page-link">
+              <span class="fas fa-angle-right"></span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="mt-5 mb-0 pagination_page_count text-center">
+          {{ getDisplayRange() }} of
+          {{ totalRecords }}
+        </p>
+      </div>
+    </div> -->
+  </div>
+  <!-- <div class="min-w-full" *ngIf="viewMode == 'table'">
+    <div class="flex text-gray-400 text-sm mb-4">
+      <div class="w-12 flex-none">Sr No:</div>
+      <div class="flex-1">Game</div>
+      <div class="flex-1">Name</div>
+      <div class="flex-1">User Name</div>
+      <div class="flex-1">Password</div>
+      <div class="flex-1">Actions</div>
+    </div>
+
+    <div
+      class="space-y-4 h-[46vh] overflow-y-scroll"
+      #accountTable
+      (scroll)="onTableViewScroll()"
+      *ngIf="filteredAccounts().length > 0; else noRecord"
+    >
+      <div
+        *ngFor="let account of filteredAccounts(); let i = index"
+        class="flex items-center py-3 border-b border-gray-800"
+      >
+        <div class="text-gray-300 w-12 flex-none">{{ i + 1 }}</div>
+        <div class="flex items-center gap-2 flex-1">
+          <div class="w-20 h-20 rounded-full p-2 border border-purple-500">
+            <img
+              [src]="getGameImage(account.GameName)"
+              alt="{{ account.GameName }}"
+              class="w-full h-full object-cover rounded-full"
+            />
+          </div>
+        </div>
+        <div class="text-gray-300 flex-1">
+          {{ account.GameName }}
+        </div>
+        <div class="text-white flex items-center gap-2 flex-1">
+          {{ account.isUsernameVisible ? account.PlayerName : "#######" }}
+        </div>
+        <div class="text-gray-400 text-sm flex-1">
+          {{
+            account.isPasswordVisible ? account.PlayerPassword : "••••••••••"
+          }}
+        </div>
+        <div class="text-gray-400 flex text-sm flex-1">
+          <fa-icon
+            class="lg:px-2 xl:px-5 xl:py-3 lg:py-1 cursor-pointer lg:text-base xl:text-lg sm:py-1 sm:px-2 sm:text-sm text-md text-gray-200"
+            (click)="toggleVisibility(account)"
+            [icon]="
+              account.isUsernameVisible && account.isPasswordVisible
+                ? eyeSlash
+                : eye
+            "
+          >
+          </fa-icon>
+          <fa-icon
+            class="lg:px-2 xl:px-5 xl:py-4 lg:py-1 text-gray-200 fa-lg cursor-pointer"
+            (click)="copyCredentials(account)"
+            [icon]="copy"
+          >
+          </fa-icon>
+        </div>
+      </div>
+    </div> -->
+
+  <!-- Pagination -->
+  <!-- <div class="row">F
+      <div class="mbp_pagination mt-6 text-center">
+        <ul class="page_navigation">
+          <li class="page-item" (click)="navigatePage('prev')">
+            <a class="page-link">
+              <span class="fas fa-angle-left"></span>
+            </a>
+          </li>
+
+          <ng-container *ngFor="let page of pages">
+            <li
+              class="page-item"
+              [ngClass]="{
+                disabled: page === '...',
+                active: page === currentPage
+              }"
+              *ngIf="page !== '...'"
+              (click)="navigateToPage(page)"
+            >
+              <a class="page-link">{{ page }}</a>
+            </li>
+            <li class="page-item disabled" *ngIf="page === '...'">
+              <span class="page-link">...</span>
+            </li>
+          </ng-container>
+
+          <li class="page-item" (click)="navigatePage('next')">
+            <a class="page-link">
+              <span class="fas fa-angle-right"></span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="mt-3 mb-0 pagination_page_count text-center">
+          {{ getDisplayRange() }} of
+          {{ totalRecords }}
+        </p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+  <div class="min-w-full flex flex-col h-[80vh]" *ngIf="viewMode == 'table'">
+    <div class="flex text-gray-400 text-sm mb-4">
+      <div class="w-12 flex-none">Sr No:</div>
+      <div class="flex-1">Game</div>
+      <div class="flex-1">Name</div>
+      <div class="flex-1">User Name</div>
+      <div class="flex-1">Password</div>
+      <div class="flex-1">Actions</div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto space-y-4 min-h-[60vh]" #accountTable (scroll)="onTableViewScroll()"
+      *ngIf="filteredAccounts().length > 0; else noRecord">
+      <div *ngFor="let account of filteredAccounts(); let i = index"
+        class="flex items-center py-3 border-b border-gray-800">
+        <div class="text-gray-300 w-12 flex-none">{{ i + 1 }}</div>
+        <div class="flex items-center gap-2 flex-1">
+          <div class="w-20 h-20 rounded-full p-2 border border-purple-500">
+            <img [src]="getGameImage(account.GameName)" alt="{{ account.GameName }}"
+              class="w-full h-full object-cover rounded-full" />
+          </div>
+        </div>
+        <div class="text-gray-300 flex-1">
+          {{ account.GameName }}
+        </div>
+        <div class="text-white flex items-center gap-2 flex-1">
+          {{ account.isUsernameVisible ? account.PlayerName : "#######" }}
+        </div>
+        <div class="text-gray-400 text-sm flex-1">
+          {{
+          account.isPasswordVisible ? account.PlayerPassword : "••••••••••"
+          }}
+        </div>
+        <div class="text-gray-400 flex text-sm flex-1">
+          <fa-icon
+            class="lg:px-2 xl:px-5 xl:py-3 lg:py-1 cursor-pointer lg:text-base xl:text-lg sm:py-1 sm:px-2 sm:text-sm text-md text-gray-200"
+            (click)="toggleVisibility(account)" [icon]="
+              account.isUsernameVisible && account.isPasswordVisible
+                ? eyeSlash
+                : eye
+            ">
+          </fa-icon>
+          <fa-icon class="lg:px-2 xl:px-5 xl:py-4 lg:py-1 text-gray-200 fa-lg cursor-pointer"
+            (click)="copyCredentials(account)" [icon]="copy">
+          </fa-icon>
+        </div>
+      </div>
+    </div>
+    <!-- Pagination -->
+    <!-- <div class="row">F
+      <div class="mbp_pagination mt-6 text-center">
+        <ul class="page_navigation">
+          <li class="page-item" (click)="navigatePage('prev')">
+            <a class="page-link">
+              <span class="fas fa-angle-left"></span>
+            </a>
+          </li>
+
+          <ng-container *ngFor="let page of pages">
+            <li
+              class="page-item"
+              [ngClass]="{
+                disabled: page === '...',
+                active: page === currentPage
+              }"
+              *ngIf="page !== '...'"
+              (click)="navigateToPage(page)"
+            >
+              <a class="page-link">{{ page }}</a>
+            </li>
+            <li class="page-item disabled" *ngIf="page === '...'">
+              <span class="page-link">...</span>
+            </li>
+          </ng-container>
+
+          <li class="page-item" (click)="navigatePage('next')">
+            <a class="page-link">
+              <span class="fas fa-angle-right"></span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="mt-3 mb-0 pagination_page_count text-center">
+          {{ getDisplayRange() }} of
+          {{ totalRecords }}
+        </p>
+      </div>
+    </div> -->
+  </div>
+  <ng-template #noRecord>
+    <div class="no-records-found">
+      <p class="text-center">No records found.</p>
+    </div>
+  </ng-template>
+</div>
+
+<div *ngIf="showAddScoreModal" class="modal-overlay bg-black/80" style="z-index: 999" (click)="closeAddScoreModal()">
+  <div class="rounded-3xl p-6 w-[32rem] modal slide-up" (click)="$event.stopPropagation()">
+    <div class="flex justify-between items-center mb-10">
+      <h2 class="text-xl font-bold">Add Score</h2>
+      <button (click)="closeAddScoreModal()" class="text-gray-400 hover:text-white">
+        <fa-icon [icon]="cross"></fa-icon>
+      </button>
+    </div>
+
+    <!-- Score Display Section -->
+    <div class="flex justify-center mb-6">
+      <div
+        class="bg-gradient-to-r from-[#7de7e5]/10 to-[#7de7e5]/5 border-2 border-[#7de7e5] rounded-xl px-6 py-4 w-full text-center">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <p class="text-gray-400 text-sm">Current Score</p>
+          <fa-icon (click)="getScoreforAddding()" [icon]="refresh" class="w-4 h-4"></fa-icon>
+        </div>
+        <!-- @if (currentScore === '' || currentScore === null || currentScore === undefined) {
+       <fa-icon (click)="getScoreforAddding()" [icon]="refresh" class="text-[#7de7e5] text-3xl cursor-pointer hover:opacity-80 transition"></fa-icon>
+    } @else {
+      <p class="text-[#7de7e5] text-3xl font-bold">{{ currentScore }}</p>
+    } -->
+        @if (isScoreLoading) {
+        <div class="flex items-center justify-center gap-1">
+          <span class="text-gray-400 text-sm">Loading</span>
+          <span class="flex gap-1">
+            <span class="w-1 h-1 bg-[#7de7e5] rounded-full animate-bounce" style="animation-delay: 0s"></span>
+            <span class="w-1 h-1 bg-[#7de7e5] rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+            <span class="w-1 h-1 bg-[#7de7e5] rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+          </span>
+        </div>
+        } @else {
+        @if (
+        currentScore === "" ||
+        currentScore === null ||
+        currentScore === undefined ||
+        currentScore == "allow"
+        ) {
+        <fa-icon (click)="getScoreforAddding()" [icon]="refresh"
+          class="text-[#7de7e5] text-3xl cursor-pointer hover:opacity-80 transition"></fa-icon>
+        } @else {
+        <p class="text-[#7de7e5] text-3xl font-bold">{{ currentScore }}</p>
+        }
+        }
+      </div>
+    </div>
+    <form [formGroup]="scoreForm" class="flex flex-col gap-4 justify-center items-center">
+      <div class="mb-4 w-full">
+        <input type="number" formControlName="score" [placeholder]="getPlaceholder()"
+          class="w-full bg-[#13192e] border border-gray-700 rounded-lg px-4 py-2 text-white" />
+
+        <div class="h-5 text-red-500 text-sm">
+          <ng-container *ngIf="
+              scoreForm.get('score')?.hasError('required') &&
+              scoreForm.get('score')?.touched
+            ">
+            Score is required.
+          </ng-container>
+          <ng-container *ngIf="
+              scoreForm.get('score')?.hasError('min') &&
+              scoreForm.get('score')?.touched
+            ">
+            Score must be at least 1.
+          </ng-container>
+          <!-- <ng-container *ngIf="scoreForm.get('score')?.hasError('max') && scoreForm.get('score')?.touched">
+            Score must not exceed 1000.
+          </ng-container> -->
+          <ng-container *ngIf="
+              scoreForm.get('score')?.hasError('notInteger') &&
+              scoreForm.get('score')?.touched
+            ">
+            Score must be an integer.
+          </ng-container>
+        </div>
+      </div>
+      <button type="submit" [disabled]="scoreForm.invalid" [ngClass]="{
+          'cursor-not-allowed': scoreForm.invalid,
+          'cursor-pointer': !scoreForm.invalid,
+        }" class="back hover:bg-purple-700 p-3 rounded-lg" (click)="IsScoreValid()">
+        Add Score
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Confirm Payment Modal -->
+<div *ngIf="showPaymentModal" class="fixed modal-overlay inset-0 bg-black/80 flex items-center justify-center"
+  (click)="closePaymentModal()">
+  <div class="rounded-xl p-6 w-[40rem] modal slide-up" (click)="$event.stopPropagation()">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-xl font-bold">Add Score</h2>
+      <button (click)="closePaymentModal()" class="text-gray-400 hover:text-white">
+        X
+      </button>
+    </div>
+    <form [formGroup]="paymentForm" class="flex flex-col gap-4 justify-center items-center">
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="text-gray-400 text-sm">Purchase</label>
+          <input type="text" formControlName="purchase" [(ngModel)]="addedScore" readonly
+            class="w-full bg-[#13192e] border border-gray-700 rounded-lg px-4 py-2 text-white mt-1" />
+        </div>
+        <div>
+          <label class="text-gray-400 text-sm">Score</label>
+          <input type="text" formControlName="confirmScore" [(ngModel)]="roundedUpdatedGivenScore" readonly
+            class="w-full bg-[#13192e] border border-gray-700 rounded-lg px-4 py-2 text-white mt-1" />
+        </div>
+      </div>
+      <p class="text-gray-400 text-sm mb-4" *ngIf="offerOnGame > 0">
+        With the current offer, your score will be increased by
+        {{ offerOnGame }}% for a purchase of ${{ addedScore }}, resulting in a
+        total score of {{ updatedGivenScore }}.
+      </p>
+      <button type="submit" (click)="onPaymentSubmit()" class="back hover:bg-purple-700 p-4 rounded-lg">
+        Confirm
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Captcha Modal -->
+<div *ngIf="showCaptchaModal"
+  class="fixed inset-0 bg-black/80 flex items-center justify-center opacity-95 modal-overlay"
+  (click)="closeCaptchaModal()">
+  <div class="bg-[#2A2A2A] rounded-xl p-6 w-96 modal slide-up" (click)="$event.stopPropagation()">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-xl font-bold">CAPTCHA Security Check</h2>
+      <button (click)="closeCaptchaModal()" class="text-gray-400 hover:text-white">
+        X
+      </button>
+    </div>
+    <form [formGroup]="captchaForm" (ngSubmit)="onCaptchaSubmit()">
+      <div class="mb-4">
+        <img [src]="captchaImage" alt="CAPTCHA" class="w-full mb-4 rounded-lg" />
+        <input type="text" formControlName="captcha" placeholder="Write the text you see on the image"
+          class="w-full bg-[#2a2438] border border-gray-700 rounded-lg px-4 py-2 text-white" />
+      </div>
+      <button type="submit" class="w-full back hover:bg-purple-700 py-2 rounded-lg">
+        Submit
+      </button>
+    </form>
+  </div>
+</div>
+
+<div *ngIf="showRedeemModal" (click)="closeRedeemModal()">
+  <app-add-redeem [isFromRedeem]="false" [showModal]="showRedeemModal" (closeModal)="closeRedeemModal()"
+    [selectedGame]="selectedGame" (isModalOpen)="showRedeemModal = $event"></app-add-redeem>
+</div>
+
+<!-- <ng-template> -->
+@if (isCopied()) {
+<div
+  class="fixed bottom-[15%] left-1/2 transform -translate-x-1/2 bg-[#2C2C2C] text-white px-5 py-3 rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.2)] transition-opacity duration-300 z-50 flex items-center gap-3 border border-[#3A3A3A]">
+  <fa-icon [icon]="faCheck" class="text-[#4CAF50] text-lg"></fa-icon>
+  <span class="text-sm font-medium">Copied to clipboard</span>
+</div>
+}
+
+<!-- </ng-template> -->

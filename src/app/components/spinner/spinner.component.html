@@ -1,0 +1,303 @@
+<div class="flex justify-end items-center mt-4 -ml-4 header gap-3 px-4">
+  @if (
+    fresspinWindowIsOpen && !freeSpinAvailable && freeSpinRemainingTime > 0
+  ) {
+    <div
+      class="px-3 py-1.5 bg-yellow-500/10 border border-yellow-500/50 rounded-lg backdrop-blur-sm"
+    >
+      <p class="text-yellow-400 text-xs font-semibold flex items-center gap-2">
+        <span class="opacity-80">Next Free Spin:</span>
+        <span class="text-sm font-bold tabular-nums">{{
+          freeSpinFormattedTime
+        }}</span>
+      </p>
+    </div>
+  }
+  @if (showHeaderSection) {
+    <button
+      class="relative flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-md border border-cyan-400 text-cyan-300 font-semibold text-sm shadow-[0_0_10px_rgba(34,211,238,0.5)] hover:shadow-[0_0_15px_rgba(34,211,238,0.8)] hover:scale-105 transition-all duration-300 overflow-hidden"
+      (click)="showGuide()"
+    >
+      <span
+        class="absolute inset-0 --button opacity-15 blur-lg animate-pulse"
+      ></span>
+
+      <span class="relative z-10 tracking-wide">Playbook</span>
+    </button>
+  }
+</div>
+<div class="hero-section">
+  <div class="hero-content">
+    @if (showHeaderSection) {
+      <div class="text-center">
+        <h1 class="hero-title">Unlock Exclusive Rewards with Every Spin!</h1>
+      </div>
+    }
+    @if (!fresspinWindowIsOpen) {
+      <div
+        class="text-center mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg"
+      >
+        <p class="text-gray-300 text-sm font-medium">
+          <span class="text-red-400 font-bold">Eligibility Update:</span> You
+          are not currently eligible for a free spin.
+          <span
+            class="text-teal-400 font-bold underline cursor-pointer"
+            (click)="RedirectToWallet()"
+            >Deposit now</span
+          >
+          to unlock your daily free spin for the next 5 days!
+        </p>
+      </div>
+    } @else if (freeSpinAvailable) {
+      <div
+        class="text-center mb-4 p-3 bg-green-500/20 border border-green-500 rounded-lg animate-pulse"
+      >
+        <p class="text-green-400 text-sm font-semibold">
+          🎉 Your Free Spin is Ready! Click "Try Your Luck" to spin!
+        </p>
+      </div>
+    }
+
+    <div class="controls-section">
+      <div class="amount-controls-row">
+        <div class="amount-dropdown-container">
+          <div class="input-group">
+            <button
+              class="decrement-btn --button shadow-md hover:opacity-95"
+              (click)="decrementSpinAmount()"
+              [disabled]="freeSpinAvailable"
+            >
+              -
+            </button>
+            <input
+              type="text"
+              class="amount-input"
+              [value]="freeSpinAvailable ? 'Free' : spinAmount"
+              readonly
+            />
+            <button
+              class="increment-btn --button shadow-md hover:opacity-95"
+              (click)="incrementSpinAmount()"
+              [disabled]="freeSpinAvailable"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <button
+          class="spin-btn-new --button shadow-md hover:opacity-95 transition"
+          (click)="freeSpin()"
+          [disabled]="
+            isSpinning ||
+            (!freeSpinAvailable && (!isBalanceSufficient || !isSpinAllowed))
+          "
+          [attr.aria-disabled]="
+            isSpinning ||
+            (!freeSpinAvailable && (!isBalanceSufficient || !isSpinAllowed))
+              ? true
+              : null
+          "
+        >
+          <!-- <span class="btn-icon">🎯</span> -->
+          <span class="btn-text">
+            @if (freeSpinAvailable) {
+              Free Spin
+            } @else {
+              {{
+                isBalanceSufficient ? "Try Your Luck" : "Insufficient Balance"
+              }}
+            }
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="spinner-container w-fit m-auto">
+  <div class="outer-border">
+    <div class="outer-gap">
+      <div class="wheel-shell">
+        <!-- <div class="wheel-ring"> -->
+        <!-- <div class="dot-circles">
+            <div
+              class="dot-circle"
+              *ngFor="let seg of segments; let i = index"
+              [style.--i]="i"
+              [style.--count]="segments.length"
+            ></div>
+          </div> -->
+        <div class="wheel-frame">
+          <div class="wheel-container">
+            <div
+              class="wheel has-highlight"
+              [class.has-highlight]="highlightedIndex !== null"
+              [style.transform]="'rotate(' + rotation + 'deg)'"
+            >
+              <!-- [style.--highlight-start]="
+                  highlightedIndex !== null
+                    ? highlightedIndex * segmentAngle + 'deg'
+                    : null
+                "
+                [style.--highlight-end]="
+                  highlightedIndex !== null
+                    ? (highlightedIndex + 1) * segmentAngle + 'deg'
+                    : null
+                " -->
+              <div class="outer-ring" [style.background]="wheelGradient">
+                <div
+                  class="segment"
+                  *ngFor="let segment of segments; let i = index"
+                  [class.win]="i === highlightedIndex"
+                  [style.--start-angle]="i * segmentAngle + 'deg'"
+                  [style.--slice-angle]="segmentAngle"
+                >
+                  <div
+                    class="segment-content"
+                    [style.transform]="'rotate(' + i * segmentAngle + 'deg)'"
+                  >
+                    <div
+                      class="prize-group absolute left-2/4 top-[12px] flex flex-col items-center gap-1"
+                      [class.prize-win]="i === highlightedIndex"
+                    >
+                      <!-- *ngIf="!isMobile()" -->
+                      <ng-icon
+                        class="text-3xl leading-none"
+                        [name]="segment.icon"
+                        [style.color]="getIconColor(i) || '#1B454F'"
+                        style="
+                          filter: drop-shadow(
+                            0 0 4px rgba(255, 255, 255, 0.35)
+                          );
+                        "
+                      ></ng-icon>
+                      <span
+                        class="text-white text-md sm:text-base md:text-lg font-bold"
+                      >
+                        {{ segment.prize }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="central-hub"
+              role="button"
+              tabindex="0"
+              (click)="onCentralHubClick($event)"
+              (keydown.enter)="onCentralHubClick($event)"
+              (keydown.space)="onCentralHubClick($event)"
+              [style.cursor]="
+                isSpinning || !isBalanceSufficient || !isSpinAllowed
+                  ? 'not-allowed'
+                  : 'pointer'
+              "
+              [attr.aria-disabled]="
+                isSpinning || !isBalanceSufficient || !isSpinAllowed
+                  ? true
+                  : null
+              "
+            >
+              <div class="central-hub__disc">
+                <div class="central-hub__label" aria-hidden="false">
+                  <span
+                    *ngIf="isSpinning"
+                    class="hub-text hub-text--spinning text-white text-sm sm:text-base md:text-lg font-bold text-center"
+                    >Please Stay
+                  </span>
+                  <span
+                    *ngIf="!isSpinning && isBalanceSufficient && isSpinAllowed"
+                    class="hub-text hub-text--ready"
+                    >Spin</span
+                  >
+                  <span
+                    *ngIf="
+                      !isSpinning && (!isBalanceSufficient || !isSpinAllowed)
+                    "
+                    class="hub-text hub-text--disabled text-white text-xs sm:text-base md:text-lg font-bold text-center"
+                    >Please Stay</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- </div> -->
+      </div>
+
+      <div
+        *ngIf="SpinAgainModal"
+        class="fixed spinagian inset-0 bg-black/80 flex items-center justify-center"
+        (click)="CloseSpinAgainModal()"
+      >
+        <div
+          class="bg-[#2A2A2A] rounded-3xl p-6 w-[32rem] modal slide-up"
+          (click)="$event.stopPropagation()"
+        >
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold">Spin Again</h2>
+            <button (click)="CloseSpinAgainModal()" class="text-gray-400">
+              <fa-icon [icon]="crossicon"></fa-icon>
+            </button>
+          </div>
+          <hr class="border-gray-500 mb-4" />
+          <div class="mb-4 w-full text-center">
+            <p class="text-md text-gray-300">
+              Spin again for just <span class="text-yellow-500">$2</span> to win
+              more!
+            </p>
+          </div>
+          <div class="flex justify-center">
+            <button type="submit" class="spin-btn" (click)="paidSpin()">
+              Spin Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wheel-pointer" [class.wobble]="isSpinning">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="59"
+      height="97"
+      viewBox="0 0 59 97"
+      fill="none"
+    >
+      <path
+        d="M32.2045 93.8627C31.083 98.0353 27.9171 98.0353 26.7955 93.8627L19.3304 51.8423C18.3104 48.0476 19.7755 40 22.0349 40L36.9651 40C39.2245 40 40.6896 48.0476 39.6696 51.8423L32.2045 93.8627Z"
+        fill="#1B454F"
+      />
+      <circle
+        cx="29.4999"
+        cy="29.4998"
+        r="29.3201"
+        transform="rotate(89.6477 29.4999 29.4998)"
+        fill="#438486"
+      />
+      <circle
+        cx="29.2251"
+        cy="29.8445"
+        r="16.4157"
+        transform="rotate(89.6477 29.2251 29.8445)"
+        fill="url(#paint0_linear_2779_1088)"
+      />
+      <defs>
+        <linearGradient
+          id="paint0_linear_2779_1088"
+          x1="29.2251"
+          y1="13.4288"
+          x2="29.2251"
+          y2="46.2602"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stop-color="#1B454F" />
+          <stop offset="100%" stop-color="#438486" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+</div>

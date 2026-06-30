@@ -1,0 +1,576 @@
+// .featured-carousel-wrap {
+//   width: 100%;
+//   position: relative;
+// }
+
+// .carousel-item-shell {
+//   width: 100%;
+// }
+
+// /* =========================
+//    CARD DESIGN
+// ========================= */
+// .game-card {
+//   min-height: 185px;
+//   padding: 20px 18px;
+//   border: 1px solid rgba(255, 255, 255, 0.08);
+//   box-shadow:
+//     0 10px 30px rgba(0, 0, 0, 0.25),
+//     inset 0 1px 0 rgba(255, 255, 255, 0.06);
+//   transition: transform 0.25s ease, box-shadow 0.25s ease;
+// }
+
+// .game-card:hover {
+//   transform: translateY(-4px);
+//   box-shadow:
+//     0 14px 40px rgba(0, 0, 0, 0.32),
+//     inset 0 1px 0 rgba(255, 255, 255, 0.08);
+// }
+
+// /* Decorative orbs */
+// .orb {
+//   position: absolute;
+//   border-radius: 999px;
+//   border: 22px solid rgba(255, 255, 255, 0.08);
+// }
+
+// .orb-1 {
+//   width: 260px;
+//   height: 260px;
+//   left: -80px;
+//   top: -20px;
+// }
+
+// .orb-2 {
+//   width: 340px;
+//   height: 340px;
+//   left: -120px;
+//   top: 10px;
+//   border-color: rgba(255, 255, 255, 0.05);
+// }
+
+// /* Layout */
+// .card-content {
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
+//   gap: 10px;
+//   min-height: 145px;
+// }
+
+// .card-text {
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: space-between;
+//   flex: 1;
+//   min-width: 0;
+//   max-width: 44%;
+//   height: 100%;
+// }
+
+// .text-block {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 6px;
+// }
+
+// .card-title {
+//   font-size: 2rem;
+//   line-height: 1.05;
+//   font-weight: 800;
+//   color: #fff;
+//   margin: 0;
+//   letter-spacing: -0.02em;
+// }
+
+// .card-description {
+//   font-size: 1rem;
+//   line-height: 1.35;
+//   color: rgba(255, 255, 255, 0.92);
+//   margin: 0;
+//   max-width: 160px;
+// }
+
+// .play-btn {
+//   margin-top: 18px;
+//   background: #7de7e5;
+//   color: #12303d;
+//   font-weight: 700;
+//   font-size: 1rem;
+//   padding: 12px 20px;
+//   border-radius: 14px;
+//   transition: all 0.2s ease;
+//   width: fit-content;
+//   min-width: 122px;
+//   box-shadow: 0 8px 20px rgba(125, 231, 229, 0.28);
+// }
+
+// .play-btn:hover {
+//   background: #ffffff;
+//   transform: translateY(-1px);
+// }
+
+// .card-image-wrap {
+//   flex: 0 0 52%;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   min-width: 0;
+// }
+
+// .card-image {
+//   width: 100%;
+//   max-width: 220px;
+//   max-height: 180px;
+//   object-fit: contain;
+//   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+// }
+
+// /* =========================
+//    MOBILE FIX
+// ========================= */
+// @media (max-width: 639px) {
+//   .game-card {
+//     min-height: 170px;
+//     padding: 18px 16px;
+//     border-radius: 22px;
+//   }
+
+//   .card-content {
+//     gap: 6px;
+//     min-height: 130px;
+//   }
+
+//   .card-text {
+//     max-width: 42%;
+//   }
+
+//   .card-title {
+//     font-size: 1.1rem;
+//     line-height: 1.05;
+//   }
+
+//   .card-description {
+//     font-size: 0.85rem;
+//     line-height: 1.3;
+//     max-width: 95px;
+//   }
+
+//   .play-btn {
+//     font-size: 0.95rem;
+//     padding: 10px 16px;
+//     min-width: auto;
+//     border-radius: 12px;
+//     margin-top: 14px;
+//   }
+
+//   .card-image-wrap {
+//     flex: 0 0 56%;
+//   }
+
+//   .card-image {
+//     max-width: 160px;
+//     max-height: 130px;
+//   }
+
+//   .orb-1 {
+//     width: 200px;
+//     height: 200px;
+//     left: -70px;
+//     top: -10px;
+//   }
+
+//   .orb-2 {
+//     width: 260px;
+//     height: 260px;
+//     left: -95px;
+//     top: 10px;
+//   }
+// }
+
+// /* =========================
+//    TABLET
+// ========================= */
+// @media (min-width: 640px) and (max-width: 1023px) {
+//   .game-card {
+//     min-height: 210px;
+//     padding: 22px 20px;
+//   }
+
+//   .card-title {
+//     font-size: 2rem;
+//   }
+
+//   .card-description {
+//     font-size: 1rem;
+//     max-width: 150px;
+//   }
+
+//   .card-image {
+//     max-width: 200px;
+//     max-height: 165px;
+//   }
+// }
+
+// /* =========================
+//    DESKTOP
+// ========================= */
+// @media (min-width: 1024px) {
+//   .game-card {
+//     min-height: 250px;
+//     padding: 28px 24px;
+//   }
+
+//   .card-title {
+//     font-size: 2.4rem;
+//   }
+
+//   .card-description {
+//     font-size: 1.08rem;
+//     max-width: 180px;
+//   }
+
+//   .card-image {
+//     max-width: 250px;
+//     max-height: 210px;
+//   }
+// }
+
+// /* =========================
+//    OWL FIXES
+// ========================= */
+// :host ::ng-deep .owl-carousel,
+// :host ::ng-deep .owl-stage-outer {
+//   overflow: hidden !important;
+// }
+
+// :host ::ng-deep .owl-stage {
+//   display: flex;
+//   align-items: stretch;
+// }
+
+// :host ::ng-deep .owl-item {
+//   display: flex;
+//   height: 100%;
+// }
+
+// :host ::ng-deep .owl-item > div {
+//   width: 100%;
+// }
+
+// /* smoother movement */
+// :host ::ng-deep .owl-carousel .owl-stage {
+//   transition-timing-function: linear !important;
+// }
+
+
+
+
+.featured-carousel-wrap {
+  width: 100%;
+  position: relative;
+}
+
+.carousel-item-shell {
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   CARD DESIGN
+========================= */
+.game-card {
+  height: 100%;
+  min-height: 185px;
+  padding: 20px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  align-items: stretch;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Decorative orbs */
+.orb {
+  position: absolute;
+  border-radius: 999px;
+  border: 22px solid rgba(255, 255, 255, 0.08);
+}
+
+.orb-1 {
+  width: 260px;
+  height: 260px;
+  left: -80px;
+  top: -20px;
+}
+
+.orb-2 {
+  width: 340px;
+  height: 340px;
+  left: -120px;
+  top: 10px;
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Layout */
+.card-content {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 145px;
+  height: 100%;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+  max-width: 44%;
+  height: 100%;
+}
+
+/* IMPORTANT: fixed content height */
+.text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 88px;
+  justify-content: flex-start;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  line-height: 1.05;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  letter-spacing: -0.02em;
+
+  /* clamp title height */
+  min-height: 42px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-description {
+  font-size: 1rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  max-width: 160px;
+
+  /* clamp description height */
+  min-height: 44px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.play-btn {
+  margin-top: auto;
+
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 20px;
+  border-radius: 14px;
+  transition: all 0.2s ease;
+  width: fit-content;
+  min-width: 122px;
+  box-shadow: 0 8px 20px rgba(125, 231, 229, 0.28);
+}
+
+.play-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.card-image-wrap {
+  flex: 0 0 52%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+}
+
+/* IMPORTANT: fixed image area */
+.card-image {
+  width: 100%;
+  max-width: 220px;
+  height: 180px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+}
+
+/* =========================
+   MOBILE FIX
+========================= */
+@media (max-width: 639px) {
+  .game-card {
+    min-height: 170px;
+    padding: 18px 16px;
+    border-radius: 22px;
+  }
+
+  .card-content {
+    gap: 6px;
+    min-height: 130px;
+  }
+
+  .card-text {
+    max-width: 42%;
+  }
+
+  .text-block {
+    min-height: 72px;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+    line-height: 1.05;
+    min-height: 36px;
+  }
+
+  .card-description {
+    font-size: 0.85rem;
+    line-height: 1.3;
+    max-width: 95px;
+    min-height: 36px;
+  }
+
+  .play-btn {
+    font-size: 0.95rem;
+    padding: 10px 16px;
+    min-width: auto;
+    border-radius: 12px;
+    margin-top: auto;
+  }
+
+  .card-image-wrap {
+    flex: 0 0 56%;
+  }
+
+  .card-image {
+    max-width: 160px;
+    height: 130px;
+  }
+
+  .orb-1 {
+    width: 200px;
+    height: 200px;
+    left: -70px;
+    top: -10px;
+  }
+
+  .orb-2 {
+    width: 260px;
+    height: 260px;
+    left: -95px;
+    top: 10px;
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .game-card {
+    min-height: 210px;
+    padding: 22px 20px;
+  }
+
+  .text-block {
+    min-height: 88px;
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+    min-height: 42px;
+  }
+
+  .card-description {
+    font-size: 1rem;
+    max-width: 150px;
+    min-height: 44px;
+  }
+
+  .card-image {
+    max-width: 200px;
+    height: 165px;
+  }
+}
+
+/* =========================
+   DESKTOP
+========================= */
+@media (min-width: 1024px) {
+  .game-card {
+    min-height: 250px;
+    padding: 28px 24px;
+  }
+
+  .text-block {
+    min-height: 96px;
+  }
+
+  .card-title {
+    font-size: 1.9rem;
+    min-height: 52px;
+  }
+
+  .card-description {
+    font-size: 1.08rem;
+    max-width: 180px;
+    min-height: 48px;
+  }
+
+  .card-image {
+    max-width: 250px;
+    height: 210px;
+  }
+}
+
+/* =========================
+   OWL FIXES
+========================= */
+:host ::ng-deep .owl-carousel,
+:host ::ng-deep .owl-stage-outer {
+  overflow: hidden !important;
+}
+
+:host ::ng-deep .owl-stage {
+  display: flex;
+  align-items: stretch;
+}
+
+:host ::ng-deep .owl-item {
+  display: flex;
+  height: 100%;
+}
+
+:host ::ng-deep .owl-item>div {
+  width: 100%;
+  height: 100%;
+}
+
+/* smoother movement */
+:host ::ng-deep .owl-carousel .owl-stage {
+  transition-timing-function: linear !important;
+}

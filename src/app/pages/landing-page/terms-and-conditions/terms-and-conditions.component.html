@@ -1,0 +1,87 @@
+<div class="terms-container">
+  <!-- Back Button -->
+  <!-- <button
+    class="agree-btn bg-gradient-to-r from-cyan-500 to-teal-500 text-white font-semibold px-6 py-2 rounded-lg shadow-lg hover:from-teal-500 hover:to-cyan-500 transition-all duration-300"
+    (click)="CloseModal()">
+    Back
+  </button> -->
+
+  <div (click)="CloseModal()" class="relative inline-flex items-center justify-center
+         px-4 py-2 rounded-xl
+         bg-white/10 backdrop-blur-md
+         border border-cyan-400 text-cyan-300
+         shadow-[0_0_15px_rgba(34,211,238,0.6)]
+         hover:shadow-[0_0_25px_rgba(34,211,238,0.9)]
+         hover:scale-105 transition-all duration-300 overflow-hidden">
+    <!-- Glow background -->
+    <span
+      class="absolute inset-0  --button opacity-20 blur-xl animate-pulse rounded-xl">
+      Back</span>
+
+    <!-- Left arrow SVG -->
+    <svg class="w-6 h-6 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+    </svg>
+  </div>
+
+
+
+  <!-- Terms Content -->
+  <div class="terms-content text-gray-200 mt-6">
+    <h2 class="text-2xl font-bold text-center mb-6">Terms & Conditions</h2>
+
+    <div class="space-y-6 leading-relaxed">
+
+      <p>
+        Welcome to <strong>HighRollers</strong>! By accessing or using our website and services,
+        you agree to comply with the following Terms & Conditions. Please review them carefully before proceeding.
+      </p>
+
+      <h3 class="text-xl font-semibold">Eligibility</h3>
+      <p>
+        You must be at least <strong>18 years old</strong> (or the legal age in your jurisdiction) to use this platform.
+        By registering, you confirm that the information you provide is accurate, complete, and truthful.
+      </p>
+
+      <h3 class="text-xl font-semibold">Account Registration</h3>
+      <p>
+        To play games or manage deposits/withdrawals, you are required to create an account.
+        You are solely responsible for maintaining the confidentiality of your account details and password.
+      </p>
+
+      <h3 class="text-xl font-semibold">Deposits & Payments</h3>
+      <p>
+        Deposits can be made using the payment methods provided.
+        All deposits are final and non-refundable, except in cases of verified technical errors.
+      </p>
+
+      <h3 class="text-xl font-semibold">Gameplay & Fair Use</h3>
+      <p>
+        All gameplay is undertaken at your own risk.
+        Game outcomes are determined by secure automated systems and are final.
+      </p>
+
+      <h3 class="text-xl font-semibold">Redeeming Winnings</h3>
+      <p>
+        Winnings can be withdrawn using the available payout methods.
+        Processing times may vary depending on the method selected.
+      </p>
+
+      <h3 class="text-xl font-semibold">Privacy Policy</h3>
+      <p>
+        Your personal data is handled in accordance with our Privacy Policy.
+        HighRollers does not share your data with third parties without your consent.
+      </p>
+
+      <h3 class="text-xl font-semibold">Contact Us</h3>
+      <p>
+        For assistance, please email us at
+        <a href="mailto:support@HighRollers.me" class="text-cyan-400 underline hover:text-teal-300">
+          support&#64;HighRollers.me
+        </a>
+        or use the Contact Form on our website.
+      </p>
+    </div>
+  </div>
+</div>

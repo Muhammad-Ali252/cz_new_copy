@@ -1,0 +1,67 @@
+<div class="terms-container">
+  <div class="sticky-header">
+    <div class="modal-header">
+      <button class="--button btn" (click)="goBack()">Back</button>
+      <h2 class="title">My Referrals</h2>
+      <div class="header-spacer"></div>
+    </div>
+
+    <div class="referral-list-header">
+              <span>User</span>
+      <span class="header-info">Transactions</span>
+    </div>
+  </div>
+
+  <div class="scrollable-body">
+    <div *ngIf="isReferralsLoaded && (!referrals || referrals.length === 0)" class="no-records">
+      No records found yet
+    </div>
+
+    <div *ngIf="referrals && referrals.length > 0" class="referral-list">
+      <div *ngFor="let user of referrals" class="referral-item">
+
+        <div class="user-info">
+          <strong>{{ user.UserName }}</strong>
+        </div>
+
+        <div class="tx-info" (click)="viewTransactions(user)">
+          <span class="badge">{{ user.TotalTransactions }}</span>
+          <div class="eye-tooltip">
+            <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span class="eye-tooltip-text">View details</span>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="isTransactionModalOpen" class="modal-overlay">
+  <div class="terms-container modal-content">
+    <div class="sticky-header">
+      <div class="modal-header">
+        <button class="--button btn" (click)="closeTransactionModal()">Close</button>
+        <h2 class="title">Transactions</h2>
+        <div class="header-spacer"></div>
+      </div>
+    </div>
+    
+    <div class="scrollable-body">
+      <div *ngIf="isTransactionsLoaded && (!transactionDetails || transactionDetails.length === 0)" class="no-records">
+        No records found yet
+      </div>
+
+      <div *ngIf="transactionDetails && transactionDetails.length > 0" class="referral-list">
+        <div *ngFor="let tx of transactionDetails" class="referral-item">
+          <span>{{ tx.CustomerName }}</span>
+          <span class="badge" style="background:#266874">${{ tx.Balance }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

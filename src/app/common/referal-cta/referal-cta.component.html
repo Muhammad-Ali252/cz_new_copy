@@ -1,0 +1,87 @@
+
+<div class="mx-auto my-6 md:my-8 px-4 sm:px-6">
+  <div class="bonus-strip neon-container relative overflow-hidden rounded-xl flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4">
+
+    <!-- LEFT CONTENT -->
+    <div class="flex items-center gap-3 sm:gap-4">
+      
+      <!-- ICON -->
+      <div class="bonus-icon">
+        🎁
+      </div>
+
+      <!-- TEXT -->
+      <div class="leading-tight">
+        <h3 class="text-white font-semibold text-sm sm:text-base md:text-lg">
+          Claim <span class="text-[#7de7e5]">Referral Bonus</span>!
+        </h3>
+
+<div class="md:hidden">
+  <p class="text-gray-300 text-[9px] sm:text-xs">
+    Invite friends and <span class="text-[#7de7e5] font-semibold">Earn a {{refPercentage}}% bonus</span>
+  </p>
+  <p class="text-gray-300 text-[9px] sm:text-xs">
+    on each of their <span class="text-[#7de7e5] font-semibold">first {{refCount}} deposits!</span>
+  </p>
+</div>
+
+<div class="hidden md:block">
+  <p class="text-gray-300 md:text-sm">
+    Invite friends and <span class="text-[#7de7e5] font-semibold">Earn a {{refPercentage}}% bonus</span>on each of their <span class="text-[#7de7e5] font-semibold">first {{refCount}} deposits!</span>
+  </p>
+</div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT CTA -->
+    <button class="--button p-2" (click)="openrefral()">
+      Claim Bonus
+    </button>
+
+  </div>
+</div>
+
+
+<div class="modal-overlay z-[999]" *ngIf="showRefralModal">
+<div class="modal-gradient-wrapper">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+    
+    <button class="close-btn" (click)="closeReferal()">✕</button>
+
+    <h2 class="title"><span class="text-[#61ebf0]">Referral</span> Bonus</h2>
+
+    <div class="link-wrapper">
+      <input type="text" [value]="referralLink" readonly />
+      
+      <button class="btn-new copy-btn-wrapper" (click)="copyToClipboard()">
+        <div class="btn-new-inner">{{ buttonText }}</div>
+      </button>
+    </div>
+
+    <div class="rules-box">
+      <h3><span class="text-[#61ebf0]">Referral</span> Bonus Rules:</h3>
+      <p class="subtitle">Earn on Their First <span class="text-[#61ebf0]">{{refCount}} Deposits!</span></p>
+    
+      <div class="steps-container">
+        <div class="step">
+          <span class="step-number">1</span>
+          <p>
+          Refer a friend via your link.
+          </p>
+        </div>
+          <div class="step">
+          <span class="step-number">2</span>
+              <p>Earn a {{refPercentage}}% bonus on each of your friend's first {{refCount}} Deposits.</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-new cta-btn-wrapper" (click)="gotoreflist()">
+      <div class="btn-new-inner">View Referrals</div>
+    </button>
+    
+  </div>
+</div>
+</div>
+

@@ -1,0 +1,175 @@
+<app-loader></app-loader>
+
+<div class="main-bg relative w-full min-h-[100vh] bg-cover bg-center overflow-y-auto lg:overflow-hidden">
+  <div class="flex-1 flex flex-col lg:flex-row lg:absolute lg:inset-0">
+    <!-- LeftDiv: Logo, Welcome Text, Person Image -->
+    <div class="lg:flex flex-1 flex-col justify-between ml-1">
+      <!-- Logo -->
+      <div class="hidden md:hidden lg:flex justify-start lg:mb-0 pt-4 lg:p-[2.5rem]">
+        <img src="https://cmax-banners.pages.dev/assets/hr-logo.png" alt="Logo" class="w-[170px] h-[116px]" />
+      </div>
+      <!-- Welcome Text -->
+      <div
+        class="mobile-welcome-text flex flex-col items-start text-left text-white max-w-xl mx-auto lg:mx-0 pl-[3rem] lg:flex">
+        <h1
+          class="text-[24px] sm:text-[30px] md:text-[36px] lg:text-[42px] xl:text-[42px] 2xl:text-[42px] font-bold mb-4 leading-tight">
+          Welcome back to the <span class="text-[#7DE7E5]">HighRollers</span>
+        </h1>
+
+        <p
+          class="text-gray-300 text-[12px] sm:text-[14px] md:text-[15px] lg:text-[16px] xl:text-[16px] 2xl:text-[16px] leading-relaxed">
+          Play your favorite games, enjoy big rewards, and have fun every day.
+          Safe, simple, and exciting just the way you like it.
+        </p>
+      </div>
+      <!-- Person Image -->
+      <div class="hidden lg:flex justify-center items-end ">
+        <!-- <img src="https://cmax.pages.dev/assets/Person.png" alt="Person"
+          class="w-auto h-[100px] sm:h-[300px] md:h-[350px] lg:h-[400px] xl:h-[470px]" /> -->
+          <div class="w-auto h-[100px] sm:h-[300px] md:h-[350px] lg:h-[400px] xl:h-[470px]"></div>
+      </div>
+    </div>
+    <!-- RightDiv: Form Section -->
+    <div class="flex-1 flex items-start lg:items-center justify-center p-4 lg:p-8 lg:pr-16 pb-20 lg:pb-8">
+      <div
+        class="bg-white bg-opacity-20 lg:backdrop-blur-[1px] md:backdrop-blur-md rounded-[1.5rem] p-4 sm:p-5 md:p-6 lg:p-8 2xl:p-[3rem] w-full max-w-sm sm:max-w-sm md:max-w-md 2xl:max-w-[30rem] mx-auto lg:mx-0 shadow-2xl lg:max-h-[90vh] lg:overflow-y-auto"
+        id="formContainer">
+        <!-- Header -->
+        <div class="mb-6 lg:mb-4">
+          <div class="relative w-full mb-3 lg:mb-2">
+            <!-- Header Row -->
+            <div class="flex items-center">
+
+              <!-- Left Text -->
+              <div class="flex items-center gap-2">
+                <span class="text-[#7DE7E5] text-lg lg:text-[24px] font-semibold">
+                  Login
+                </span>
+
+                <span class="text-white text-lg lg:text-[24px]">/</span>
+
+                <a routerLink="/SignUp" class="text-white text-lg lg:text-[24px] whitespace-nowrap">
+                  Create Account
+                </a>
+              </div>
+
+              <!-- Music Icon (Always Right) -->
+              <span class="absolute right-0 top-1/2 -translate-y-1/2
+             p-2 rounded-full transition" (click)="toggleMusic()">
+                <!-- Play Icon -->
+                <svg *ngIf="!isMusicMuted" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none"
+                  viewBox="0 0 24 24" stroke="#7DE7E5" stroke-width="2">
+                  <path d="M9 18V6l12-2v12" />
+                  <circle cx="6" cy="18" r="2" />
+                  <circle cx="18" cy="16" r="2" />
+                </svg>
+
+                <!-- Muted Icon -->
+                <svg *ngIf="isMusicMuted" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18V6l12-2v12" />
+                  <circle cx="6" cy="18" r="2" />
+                  <circle cx="18" cy="16" r="2" />
+                  <line x1="3" y1="21" x2="21" y2="3" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+
+
+          <p class="text-white text-sm lg:text-[1.2rem] mb-2 lg:mb-10 xl:mb-12">
+            Enter your email and password to login
+          </p>
+        </div>
+        <!-- Form -->
+        <form [formGroup]="loginForm" (ngSubmit)="loginUser()" autocomplete="off">
+          <!-- Username Field -->
+          <div class="mb-5">
+            <div class="relative">
+              <input type="text" name="username" id="username" formControlName="username"
+                placeholder="User name or Email"
+                class="w-full text-white placeholder-white border-b border-white py-3 focus:border-b-2 focus:border-[#7DE7E5] transition-colors focus:outline-none peer bg-inherit text-sm" />
+              <span class="absolute right-10 top-1/2 text-white transform -translate-y-1/2">|</span>
+              <span>
+                <i class="fas fa-envelope text-white absolute right-3 top-1/2 transform -translate-y-1/2"></i>
+              </span>
+            </div>
+            <div *ngIf="
+                loginForm.get('username')?.invalid &&
+                loginForm.get('username')?.touched
+              " class="text-red-400 text-xs mt-1">
+              Username is required.
+            </div>
+          </div>
+          <!-- Password Field -->
+          <div class="mb-5">
+            <div class="relative">
+              <input [type]="showpassword ? 'text' : 'password'" formControlName="userPassword" name="password"
+                id="password" placeholder="Password"
+                class="w-full text-white placeholder-white border-b border-white py-3 focus:border-b-2 focus:border-[#7DE7E5] transition-colors focus:outline-none peer bg-inherit text-sm" />
+              <div class="absolute right-11 top-1/2 transform -translate-y-1/2">
+                <fa-icon class="cursor-pointer text-white hover:text-[#7DE7E5] transition-colors text-xs"
+                  (click)="togglePassword()" [icon]="showpassword ? hideicon : showicon"></fa-icon>
+              </div>
+              <span class="absolute right-9 top-1/2 text-white transform -translate-y-1/2">|</span>
+              <span>
+                <i class="fas fa-lock text-white absolute right-3 top-1/2 transform -translate-y-1/2"></i>
+              </span>
+            </div>
+            <div *ngIf="
+                loginForm.get('userPassword')?.invalid &&
+                loginForm.get('userPassword')?.touched
+              " class="text-red-400 text-xs mt-1">
+              Password is required.
+            </div>
+          </div>
+          <!-- Remember Me & Forgot Password -->
+          <div class="flex items-center justify-between mb-[4rem] mt-6">
+            <label class="flex items-center text-sm text-white cursor-pointer">
+              <input type="checkbox" formControlName="rememberMe"
+                class="form-checkbox remember-checkbox h-4 w-4 text-[#7DE7E5] bg-transparent border-white rounded focus:ring-[#7DE7E5] focus:ring-2 mr-3" />
+              <span>Remember me</span>
+            </label>
+            <a routerLink="/ForgotPassword" class="text-[#7DE7E5] text-sm hover:text-white transition-colors">
+              Forgot Password?
+            </a>
+          </div>
+          <!-- Login Button -->
+          <button type="submit" [disabled]="loginForm.invalid"
+            class="w-full mb-5 --button px-1 py-[0.55rem] font-semibold rounded-[0.45rem] transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105 text-base">
+            Login
+          </button>
+
+
+        </form>
+        <!-- Google Button -->
+        <button (click)="continueWithGoogle($event)" style="display: flex;" class="w-full mb-5 flex flex-row !flex-nowrap items-center justify-center gap-1
+         border border-gray-300 bg-white text-gray-700
+         px-2 py-2 rounded-[0.45rem] shadow-sm
+         transform hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out
+         disabled:opacity-50 disabled:cursor-not-allowed">
+
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"
+            class="w-4 h-4 md:w-5 md:h-5 flex-shrink-0" />
+
+          <span class="text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap">
+            Continue with Google
+          </span>
+        </button>
+        <!-- Sign Up Link -->
+        <p class="text-center text-xs mt-4 text-gray-300">
+          Don't have an account?
+          <a routerLink="/SignUp" class="text-[#7DE7E5] hover:text-white transition-colors ml-1">
+            Sign Up
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <!-- Bottom Character Image - Mobile Only -->
+
+  <div class="lg:hidden fixed bottom-0 left-0 pl-2 flex justify-start items-end w-[8rem] pointer-events-none">
+    <!-- <img src="https://cmax.pages.dev/assets/Person.png" alt="Character" class="w-[7rem] sm:w-[8rem] h-auto" /> -->
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<!-- Component Start -->
+<div *ngIf="!isTreasurePickRoute()"
+  class="booderr flex-col items-center w-[5rem] hover:w-60 h-[90dvh] overflow-hidden text-gray-400 bg-[var(--nav-Background)] md:gap-12 transition-all duration-300 ease-in-out fixed z-[997] top-[5rem] hidden md:flex"
+  [class.hidden]="!isSidebarOpen" [ngClass]="{ mobile: isMobile }">
+  <div class="w-full flex flex-col py-8 px-2 mobile-overlay">
+    <!-- Profile (mobile only) -->
+    <div class="block lg:hidden">
+      <img (click)="redirectTo('/dashboard/profile')" [src]="profileImage" alt="Profile"
+        class="profile h-11 w-11 rounded-full border-2 cursor-pointer" />
+      <span class="text-lg font-bold text-white">{{ userName }}</span>
+      <p>{{ email }}</p>
+    </div>
+
+    <!-- Menu Items -->
+    <div class="flex flex-col items-center w-full mt-3 md:mt-0 gap-3 border-gray-700">
+      <a class="sidebar-item" routerLink="/dashboard/home" routerLinkActive="active" (click)="closeSidebarMobile()">
+        <img src="https://cmax.pages.dev/assets/icons/sidebar-icons/home.png" alt="icon" />
+        <span>Home</span>
+      </a>
+
+      <a class="sidebar-item" routerLink="/dashboard/wallet" routerLinkActive="active" (click)="closeSidebarMobile()">
+        <img src="https://cmax.pages.dev/assets/icons/sidebar-icons/wallet.png" alt="icon" />
+        <span>Wallet</span>
+      </a>
+
+      <a class="sidebar-item" routerLink="/dashboard/account" routerLinkActive="active" (click)="closeSidebarMobile()">
+        <img src="https://cmax.pages.dev/assets/icons/sidebar-icons/gameaccount.png" alt="icon" />
+        <span>My Games</span>
+      </a>
+
+      <a class="sidebar-item" routerLink="/dashboard/spinner" routerLinkActive="active" (click)="closeSidebarMobile()">
+        <img src="https://cmax.pages.dev/assets/icons/sidebar-icons/spinner.png" alt="icon" />
+        <span>Spin</span>
+      </a>
+
+      <a class="sidebar-item" routerLink="/dashboard/lottery" routerLinkActive="active" (click)="closeSidebarMobile()">
+        <img src="https://cmax.pages.dev/assets/icons/sidebar-icons/lotteries.png" alt="icon" />
+        <span>Lottery</span>
+      </a>
+
+      <a class="sidebar-item" routerLink="/dashboard/SectrechCards" (click)="RedirectToScratchCard()"
+        routerLinkActive="active" (click)="closeSidebarMobile()">
+        <img src="https://cmax.pages.dev/assets/icons/sidebar-icons/srcatch.png" alt="icon" />
+        <span>Scratch Cards</span>
+      </a>
+
+      <!-- <a class="sidebar-item" routerLink="/dashboard/redeem" routerLinkActive="active" (click)="closeSidebarMobile()">
+        <img src="https://cmax.pages.dev/assets/icons/sidebar-icons/radeem.png" alt="icon" />
+        <span>Redeem</span>
+      </a> -->
+
+
+
+      <a *ngIf="isMobile == true" (click)="showLogoutModal()" class="sidebar-item hello border-[#451e54]">
+        <img src="https://cmax.pages.dev/assets/icons/sidebar-icons/logout.png" class="h-[4vh]" alt="icon" />
+        <span>Logout</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<app-logoutmodel [isOpen]="isLogoutModalOpen" [profileImage]="profileImage" (onCancel)="closeLogoutModal()"
+  (onConfirm)="logout()">
+</app-logoutmodel>

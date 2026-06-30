@@ -1,0 +1,213 @@
+<div
+  *ngIf="open()"
+  class="fixed inset-0 z-[1000] flex items-center justify-center modal-overlay"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-labelledby]="'user-manual-title'"
+  (click)="onBackdrop($event)"
+>
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+
+  <!-- Modal Card -->
+  <div
+    class="relative w-full md:w-[92vw] max-w-4xl h-[55vh] md:h-[65vh] max-h-screen bg-[#1a2035] rounded-2xl shadow-2xl overflow-y-auto flex flex-col border border-cyan-500/20 modal slide-up"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Header -->
+    <div
+      class="flex items-center justify-between px-5 py-4 border-b border-cyan-500/20"
+    >
+      <div class="flex items-center gap-3">
+        <div
+          class="h-9 w-9 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400"
+        >
+          <!-- camera icon -->
+          <svg viewBox="0 0 24 24" class="h-5 w-5">
+            <path
+              d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"
+              fill="currentColor"
+              opacity=".2"
+            />
+            <path d="M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <h2
+            id="user-manual-title"
+            class="text-lg font-semibold tracking-tight text-white"
+          >
+            {{ options.title }}
+          </h2>
+          <p class="text-xs text-cyan-300/70">
+            Step {{ currentIndex() + 1 }} of {{ steps().length }}
+          </p>
+        </div>
+      </div>
+
+      <button
+        *ngIf="options.closable"
+        (click)="close()"
+        class="rounded-xl p-2 hover:bg-cyan-500/10 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500/20 text-white"
+        aria-label="Close"
+      >
+        <svg viewBox="0 0 24 24" class="h-5 w-5">
+          <path
+            d="M6 6l12 12M18 6L6 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Content -->
+    <div class="flex-1 flex flex-col">
+      <!-- Image / Stage -->
+      <div class="relative bg-[#12182e] flex flex-col flex-1">
+        <!-- Description section (now above the image) -->
+        <div class="px-4 md:px-6 pt-3">
+          <div
+            class="mx-auto max-w-[calc(100%-1rem)] md:max-w-[80%] text-white p-2 md:p-3"
+          >
+            <p class="text-xs md:text-sm text-cyan-100/80 whitespace-pre-line">
+              {{ steps()[currentIndex()].description || "" }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div
+          class="h-[30vh] md:h-[40vh] max-h-[58vh] md:max-h-[60vh] p-4 md:p-6 w-full overflow-y-auto"
+        >
+          <!-- Prev (inside image area) -->
+          <button
+            (click)="prev()"
+            [disabled]="currentIndex() === 0"
+            class="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 h-11 w-11 md:h-12 md:w-12 rounded-full bg-[#1a2035]/90 shadow hover:bg-cyan-500 hover:text-black enabled:opacity-100 disabled:opacity-40 z-10 text-white"
+            aria-label="Previous step"
+          >
+            <svg viewBox="0 0 24 24" class="mx-auto h-6 w-6">
+              <path
+                d="M15 6l-6 6 6 6"
+                stroke="currentColor"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <ng-container *ngFor="let s of steps(); index as i">
+            <div
+              *ngIf="i === currentIndex()"
+              [@crossSlide]="{ value: i, params: animParams }"
+              class="w-full h-full flex items-center justify-center"
+            >
+              <picture
+                class="block max-h-full flex items-center justify-center"
+              >
+                <!-- Large/Desktop -->
+                <source
+                  *ngIf="steps()[currentIndex()].imageUrlLg"
+                  media="(min-width: 768px)"
+                  [srcset]="steps()[currentIndex()].imageUrlLg"
+                />
+
+                <!-- Small/Mobile -->
+                <source
+                  *ngIf="steps()[currentIndex()].imageUrlSm"
+                  media="(max-width: 767.98px)"
+                  [srcset]="steps()[currentIndex()].imageUrlSm"
+                />
+
+                <!-- Fallback -->
+                <img
+                  [src]="
+                    steps()[currentIndex()].imageUrl ||
+                    steps()[currentIndex()].imageUrlLg ||
+                    steps()[currentIndex()].imageUrlSm
+                  "
+                  [alt]="
+                    steps()[currentIndex()].alt ||
+                    steps()[currentIndex()].title ||
+                    'Guide image'
+                  "
+                  class="h-[25vh] md:h-[35vh] max-h-[58vh] md:max-h-[60vh] max-w-full rounded-xl object-contain shadow-lg border border-cyan-500/20"
+                  (load)="imageLoaded = true"
+                  loading="eager"
+                />
+              </picture>
+            </div>
+          </ng-container>
+
+          <div
+            *ngIf="!imageLoaded"
+            class="h-64 w-80 md:h-[420px] md:w-[560px] rounded-xl bg-[#1a2035] animate-pulse mx-auto"
+          ></div>
+
+          <!-- Next (inside image area) -->
+          <button
+            (click)="next()"
+            [disabled]="currentIndex() === steps().length - 1"
+            class="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 h-11 w-11 md:h-12 md:w-12 rounded-full bg-[#1a2035]/90 shadow hover:bg-cyan-500 hover:text-black enabled:opacity-100 disabled:opacity-40 z-10 text-white"
+            aria-label="Next step"
+          >
+            <svg viewBox="0 0 24 24" class="mx-auto h-6 w-6">
+              <path
+                d="M9 6l6 6-6 6"
+                stroke="currentColor"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="relative h-1 bg-cyan-500/10">
+          <div
+            class="h-1 bg-cyan-500 transition-[width]"
+            [style.width.%]="progress()"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div
+      class="flex items-center justify-end md:justify-between gap-3 px-5 py-4 border-t border-cyan-500/20 bg-[#1a2035] rounded-b-2xl"
+    >
+      <div class="hidden md:block text-xs text-cyan-300/70">
+        Tip: Use ← and → keys. Press ESC to close.
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          (click)="prev()"
+          [disabled]="currentIndex() === 0"
+          class="px-3 py-2 rounded-xl border border-cyan-500/30 text-sm enabled:hover:bg-cyan-500/10 disabled:opacity-40 text-white"
+        >
+          Back
+        </button>
+        <button
+          *ngIf="currentIndex() < steps().length - 1"
+          (click)="next()"
+          class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-teal-500 text-white text-sm hover:opacity-90"
+        >
+          Next
+        </button>
+        <button
+          *ngIf="currentIndex() === steps().length - 1"
+          (click)="close()"
+          class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-teal-500 text-white text-sm hover:opacity-90"
+        >
+          Finish
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

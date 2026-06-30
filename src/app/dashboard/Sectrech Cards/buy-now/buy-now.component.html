@@ -1,0 +1,691 @@
+<app-loader></app-loader>
+
+
+<img src="/BackgroundMobile.png"
+  class="absolute top-1/2 left-1/2 w-full h-auto max-h-screen object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-60"
+  alt="" />
+
+<div class="min-h-[70vh] flex flex-col items-center justify-center relative overflow-hidden">
+  <div class="w-full flex justify-between align-center pt-4 px-5 lg:pt-0">
+    <button (click)="back()" class="flex items-center gap-2 text-[#2ee4e8] px-4 py-2 rounded-xl shadow-md">
+      <svg fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="#2ee4e8" class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+      Back
+    </button>
+    <button class="relative flex items-center gap-2 px-4 py-2
+           rounded-lg bg-white/10 backdrop-blur-md
+           border border-cyan-400 text-cyan-300 font-semibold text-sm
+           shadow-[0_0_10px_rgba(34,211,238,0.5)]
+           hover:shadow-[0_0_15px_rgba(34,211,238,0.8)]
+           hover:scale-105 transition-all duration-300 overflow-hidden ml-auto" (click)="showGuide()">
+
+      <span class="absolute inset-0  --button opacity-15 blur-lg animate-pulse"></span>
+
+      <span class="relative z-10 tracking-wide">Playbook</span>
+    </button>
+
+  </div>
+
+  <!-- Main Card Container -->
+  <!-- <div class="hidden sm:flex min-h-[60vh] items-center justify-center px-6"> -->
+  <div class=" min-h-[60vh] flex items-center justify-center px-6">
+    <div class="relative w-full max-w-[690px] mx-auto">
+      <!-- Background Image -->
+      <img src="/scratchcard/Mainbody.png" alt="Loading..." class="w-full h-auto rounded-xl scratch-card-back-img" />
+
+      <!-- Overlay Content -->
+      <!-- Game Icon at Top -->
+      <div
+        class="absolute mt-2 top-1 left-1/2 -translate-x-1/2 border border-yellow-400  rounded-full px-8 py-1 text-white text-md font-semibold shadow-lg z-999">
+        <span class="text-yellow-400">$</span> {{ cardData.ticketprice }}
+      </div>
+
+      <div class="absolute inset-0 text-white p-8 sm:p-6 top-0 sm:top-12">
+        <div class="flex flex-col-reverse lg:flex-row justify-between gap-0 sm:gap-1 align-middle items-center">
+          <div class="flex flex-col items-center m-auto">
+            <!-- Title -->
+            <div class="w-full flex justify-center mt-4 sm:mt-0">
+              <svg width="100%" height="60" viewBox="0 0 340 60" preserveAspectRatio="xMidYMid meet">
+
+                <defs>
+                  <linearGradient id="goldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFACD" />
+                    <stop offset="40%" stop-color="#FFD700" />
+                    <stop offset="70%" stop-color="#E6B800" />
+                    <stop offset="100%" stop-color="#A67C00" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Main Text -->
+                <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="url(#goldGradient)"
+                  font-size="34" font-weight="900" style="filter:
+                  drop-shadow(1px 1px 0 #7a5a00)
+               drop-shadow(2px 2px 0 #5c4300)
+               drop-shadow(3px 3px 2px rgba(0,0,0,0.4));">
+                  {{ cardData?.title }}
+                </text>
+
+                <!-- Highlight -->
+                <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="rgba(255,255,255,0.35)"
+                  font-size="34" font-weight="900">
+                  {{ cardData?.title }}
+                </text>
+
+              </svg>
+            </div>
+
+            <!-- Scratch & Win Text -->
+            <p class="text-xl text-center font-bold text-yellow-400">
+              {{ isRevealed ? "You have won" : "Scratch &amp; Win!" }}
+            </p>
+
+            <!-- Scratch Area -->
+            <div #scratchArea
+              class="relative w-[270px] aspect-[5/1] h-16 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg border-4 border-[#086873] shadow-2xl shadow-cyan-500/50 flex items-center justify-center mb-3 sm:mb-8 overflow-hidden modern-scratch-area"
+              [ngClass]="{'scratching-shake': isScratching}">
+
+              <!-- Scratch Canvas (default visible) -->
+              <canvas #canvas width="380" height="70"
+                class="absolute inset-0 w-full h-full rounded-lg z-10 modern-canvas">
+              </canvas>
+
+              <!-- Modern Grain Overlay -->
+              <div class="absolute inset-0 pointer-events-none z-20 rounded-lg modern-grain"></div>
+
+              <!-- Scratch Particles -->
+              <div *ngIf="isScratching" class="scratch-particles">
+                <div *ngFor="let particle of particles" class="particle" [style.left.px]="particle.x"
+                  [style.top.px]="particle.y"></div>
+              </div>
+
+              <!-- Dark Brush Effect -->
+              <div #brushEffect *ngIf="isScratching" class="dark-brush-effect" [style.left.px]="brushPosition"
+                [style.top.px]="brushTop"></div>
+
+              <!-- Prize Text with Animation -->
+              <span *ngIf="isRevealed"
+                class="absolute inset-0 flex items-center justify-center text-2xl font-bold text-[#0E202E] z-30 prize-reveal">
+                {{ revealedPrize | currency : "USD" }}
+              </span>
+            </div>
+
+            <!-- Button -->
+            <button (click)="BuyAndOpenScratchTicket(null, true)" class="relative w-full flex items-center justify-center  py-3 rounded-full
+               bg-white/3 border border-white/10 backdrop-blur-md
+               text-white font-bold text-[18px] transition-all
+               hover:bg-white/10 hover:border-white/40
+               shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_3px_8px_rgba(0,0,0,0.4)]">
+              <!-- Soft white overlay from top -->
+              <span
+                class="absolute inset-0 rounded-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none"></span>
+              <!-- Button content -->
+              <span class="relative flex items-center gap-1.5">
+                <span> {{
+                  isScratching
+                  ? "Scratching..."
+                  : isRevealed
+                  ? "Scratch Again!"
+                  : "Scratch Now!"
+                  }}</span>
+              </span>
+            </button>
+          </div>
+          <!-- Treasure Chest (right side) -->
+          <img src="/Scratch-tresure.png" alt="Treasure"
+            class="w-[220px] mt-4 sm:mt-0 lg:w-[320px] h-auto object-contain" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fireworks Effects Container -->
+  <div *ngIf="isRevealed" class="fireworks-container fixed inset-0 z-50 pointer-events-none">
+    <!-- Multiple firework layers for depth -->
+    <div class="pyro">
+      <div class="before"></div>
+      <div class="after"></div>
+      <div class="burst-1"></div>
+      <div class="burst-2"></div>
+      <div class="burst-3"></div>
+    </div>
+    <!-- Colorful confetti -->
+    <div class="confetti-layer">
+      <div class="confetti-piece" *ngFor="let i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"></div>
+    </div>
+    <!-- Sparkle effects -->
+    <div class="sparkles">
+      <div class="sparkle-group-1"></div>
+      <div class="sparkle-group-2"></div>
+      <div class="sparkle-group-3"></div>
+    </div>
+    <!-- Smoke effect -->
+    <div class="smoke-effect"></div>
+  </div>
+  <!-- Congratulations Banner -->
+
+  <div *ngIf="isRevealed"
+    class="confettiHerePlease fixed inset-0 z-40 pointer-events-none dollarDollarBillYall moreMoneyMoreProblems">
+    <div class="dollar-50"></div>
+    <div class="dollar-49"></div>
+    <div class="dollar-48"></div>
+    <div class="dollar-47"></div>
+    <div class="dollar-46"></div>
+    <div class="dollar-45"></div>
+    <div class="dollar-44"></div>
+    <div class="dollar-43"></div>
+    <div class="dollar-42"></div>
+    <div class="dollar-41"></div>
+    <div class="dollar-40"></div>
+    <div class="dollar-39"></div>
+    <div class="dollar-38"></div>
+    <div class="dollar-37"></div>
+    <div class="dollar-36"></div>
+    <div class="dollar-35"></div>
+    <div class="dollar-34"></div>
+    <div class="dollar-33"></div>
+    <div class="dollar-32"></div>
+    <div class="dollar-31"></div>
+    <div class="dollar-30"></div>
+    <div class="dollar-29"></div>
+    <div class="dollar-28"></div>
+    <div class="dollar-27"></div>
+    <div class="dollar-26"></div>
+    <div class="dollar-25"></div>
+    <div class="dollar-24"></div>
+    <div class="dollar-23"></div>
+    <div class="dollar-22"></div>
+    <div class="dollar-21"></div>
+    <div class="dollar-20"></div>
+    <div class="dollar-19"></div>
+    <div class="dollar-18"></div>
+    <div class="dollar-17"></div>
+    <div class="dollar-16"></div>
+    <div class="dollar-15"></div>
+    <div class="dollar-14"></div>
+    <div class="dollar-13"></div>
+    <div class="dollar-12"></div>
+    <div class="dollar-11"></div>
+    <div class="dollar-10"></div>
+    <div class="dollar-9"></div>
+    <div class="dollar-8"></div>
+    <div class="dollar-7"></div>
+    <div class="dollar-6"></div>
+    <div class="dollar-5"></div>
+    <div class="dollar-4"></div>
+    <div class="dollar-3"></div>
+    <div class="dollar-2"></div>
+    <div class="dollar-1"></div>
+    <div class="dollar-0"></div>
+    <div class="coin-30"></div>
+    <div class="coin-29"></div>
+    <div class="coin-28"></div>
+    <div class="coin-27"></div>
+    <div class="coin-26"></div>
+    <div class="coin-25"></div>
+    <div class="coin-24"></div>
+    <div class="coin-23"></div>
+    <div class="coin-22"></div>
+    <div class="coin-21"></div>
+    <div class="coin-20"></div>
+    <div class="coin-19"></div>
+    <div class="coin-18"></div>
+    <div class="coin-17"></div>
+    <div class="coin-16"></div>
+    <div class="coin-15"></div>
+    <div class="coin-14"></div>
+    <div class="coin-13"></div>
+    <div class="coin-12"></div>
+    <div class="coin-11"></div>
+    <div class="coin-10"></div>
+    <div class="coin-9"></div>
+    <div class="coin-8"></div>
+    <div class="coin-7"></div>
+    <div class="coin-6"></div>
+    <div class="coin-5"></div>
+    <div class="coin-4"></div>
+    <div class="coin-3"></div>
+    <div class="coin-2"></div>
+    <div class="coin-1"></div>
+    <div class="coin-0"></div>
+    <div class="confetti-400"></div>
+    <div class="confetti-399"></div>
+    <div class="confetti-398"></div>
+    <div class="confetti-397"></div>
+    <div class="confetti-396"></div>
+    <div class="confetti-395"></div>
+    <div class="confetti-394"></div>
+    <div class="confetti-393"></div>
+    <div class="confetti-392"></div>
+    <div class="confetti-391"></div>
+    <div class="confetti-390"></div>
+    <div class="confetti-389"></div>
+    <div class="confetti-388"></div>
+    <div class="confetti-387"></div>
+    <div class="confetti-386"></div>
+    <div class="confetti-385"></div>
+    <div class="confetti-384"></div>
+    <div class="confetti-383"></div>
+    <div class="confetti-382"></div>
+    <div class="confetti-381"></div>
+    <div class="confetti-380"></div>
+    <div class="confetti-379"></div>
+    <div class="confetti-378"></div>
+    <div class="confetti-377"></div>
+    <div class="confetti-376"></div>
+    <div class="confetti-375"></div>
+    <div class="confetti-374"></div>
+    <div class="confetti-373"></div>
+    <div class="confetti-372"></div>
+    <div class="confetti-371"></div>
+    <div class="confetti-370"></div>
+    <div class="confetti-369"></div>
+    <div class="confetti-368"></div>
+    <div class="confetti-367"></div>
+    <div class="confetti-366"></div>
+    <div class="confetti-365"></div>
+    <div class="confetti-364"></div>
+    <div class="confetti-363"></div>
+    <div class="confetti-362"></div>
+    <div class="confetti-361"></div>
+    <div class="confetti-360"></div>
+    <div class="confetti-359"></div>
+    <div class="confetti-358"></div>
+    <div class="confetti-357"></div>
+    <div class="confetti-356"></div>
+    <div class="confetti-355"></div>
+    <div class="confetti-354"></div>
+    <div class="confetti-353"></div>
+    <div class="confetti-352"></div>
+    <div class="confetti-351"></div>
+    <div class="confetti-350"></div>
+    <div class="confetti-349"></div>
+    <div class="confetti-348"></div>
+    <div class="confetti-347"></div>
+    <div class="confetti-346"></div>
+    <div class="confetti-345"></div>
+    <div class="confetti-344"></div>
+    <div class="confetti-343"></div>
+    <div class="confetti-342"></div>
+    <div class="confetti-341"></div>
+    <div class="confetti-340"></div>
+    <div class="confetti-339"></div>
+    <div class="confetti-338"></div>
+    <div class="confetti-337"></div>
+    <div class="confetti-336"></div>
+    <div class="confetti-335"></div>
+    <div class="confetti-334"></div>
+    <div class="confetti-333"></div>
+    <div class="confetti-332"></div>
+    <div class="confetti-331"></div>
+    <div class="confetti-330"></div>
+    <div class="confetti-329"></div>
+    <div class="confetti-328"></div>
+    <div class="confetti-327"></div>
+    <div class="confetti-326"></div>
+    <div class="confetti-325"></div>
+    <div class="confetti-324"></div>
+    <div class="confetti-323"></div>
+    <div class="confetti-322"></div>
+    <div class="confetti-321"></div>
+    <div class="confetti-320"></div>
+    <div class="confetti-319"></div>
+    <div class="confetti-318"></div>
+    <div class="confetti-317"></div>
+    <div class="confetti-316"></div>
+    <div class="confetti-315"></div>
+    <div class="confetti-314"></div>
+    <div class="confetti-313"></div>
+    <div class="confetti-312"></div>
+    <div class="confetti-311"></div>
+    <div class="confetti-310"></div>
+    <div class="confetti-309"></div>
+    <div class="confetti-308"></div>
+    <div class="confetti-307"></div>
+    <div class="confetti-306"></div>
+    <div class="confetti-305"></div>
+    <div class="confetti-304"></div>
+    <div class="confetti-303"></div>
+    <div class="confetti-302"></div>
+    <div class="confetti-301"></div>
+    <div class="confetti-300"></div>
+    <div class="confetti-299"></div>
+    <div class="confetti-298"></div>
+    <div class="confetti-297"></div>
+    <div class="confetti-296"></div>
+    <div class="confetti-295"></div>
+    <div class="confetti-294"></div>
+    <div class="confetti-293"></div>
+    <div class="confetti-292"></div>
+    <div class="confetti-291"></div>
+    <div class="confetti-290"></div>
+    <div class="confetti-289"></div>
+    <div class="confetti-288"></div>
+    <div class="confetti-287"></div>
+    <div class="confetti-286"></div>
+    <div class="confetti-285"></div>
+    <div class="confetti-284"></div>
+    <div class="confetti-283"></div>
+    <div class="confetti-282"></div>
+    <div class="confetti-281"></div>
+    <div class="confetti-280"></div>
+    <div class="confetti-279"></div>
+    <div class="confetti-278"></div>
+    <div class="confetti-277"></div>
+    <div class="confetti-276"></div>
+    <div class="confetti-275"></div>
+    <div class="confetti-274"></div>
+    <div class="confetti-273"></div>
+    <div class="confetti-272"></div>
+    <div class="confetti-271"></div>
+    <div class="confetti-270"></div>
+    <div class="confetti-269"></div>
+    <div class="confetti-268"></div>
+    <div class="confetti-267"></div>
+    <div class="confetti-266"></div>
+    <div class="confetti-265"></div>
+    <div class="confetti-264"></div>
+    <div class="confetti-263"></div>
+    <div class="confetti-262"></div>
+    <div class="confetti-261"></div>
+    <div class="confetti-260"></div>
+    <div class="confetti-259"></div>
+    <div class="confetti-258"></div>
+    <div class="confetti-257"></div>
+    <div class="confetti-256"></div>
+    <div class="confetti-255"></div>
+    <div class="confetti-254"></div>
+    <div class="confetti-253"></div>
+    <div class="confetti-252"></div>
+    <div class="confetti-251"></div>
+    <div class="confetti-250"></div>
+    <div class="confetti-249"></div>
+    <div class="confetti-248"></div>
+    <div class="confetti-247"></div>
+    <div class="confetti-246"></div>
+    <div class="confetti-245"></div>
+    <div class="confetti-244"></div>
+    <div class="confetti-243"></div>
+    <div class="confetti-242"></div>
+    <div class="confetti-241"></div>
+    <div class="confetti-240"></div>
+    <div class="confetti-239"></div>
+    <div class="confetti-238"></div>
+    <div class="confetti-237"></div>
+    <div class="confetti-236"></div>
+    <div class="confetti-235"></div>
+    <div class="confetti-234"></div>
+    <div class="confetti-233"></div>
+    <div class="confetti-232"></div>
+    <div class="confetti-231"></div>
+    <div class="confetti-230"></div>
+    <div class="confetti-229"></div>
+    <div class="confetti-228"></div>
+    <div class="confetti-227"></div>
+    <div class="confetti-226"></div>
+    <div class="confetti-225"></div>
+    <div class="confetti-224"></div>
+    <div class="confetti-223"></div>
+    <div class="confetti-222"></div>
+    <div class="confetti-221"></div>
+    <div class="confetti-220"></div>
+    <div class="confetti-219"></div>
+    <div class="confetti-218"></div>
+    <div class="confetti-217"></div>
+    <div class="confetti-216"></div>
+    <div class="confetti-215"></div>
+    <div class="confetti-214"></div>
+    <div class="confetti-213"></div>
+    <div class="confetti-212"></div>
+    <div class="confetti-211"></div>
+    <div class="confetti-210"></div>
+    <div class="confetti-209"></div>
+    <div class="confetti-208"></div>
+    <div class="confetti-207"></div>
+    <div class="confetti-206"></div>
+    <div class="confetti-205"></div>
+    <div class="confetti-204"></div>
+    <div class="confetti-203"></div>
+    <div class="confetti-202"></div>
+    <div class="confetti-201"></div>
+    <div class="confetti-200"></div>
+    <div class="confetti-199"></div>
+    <div class="confetti-198"></div>
+    <div class="confetti-197"></div>
+    <div class="confetti-196"></div>
+    <div class="confetti-195"></div>
+    <div class="confetti-194"></div>
+    <div class="confetti-193"></div>
+    <div class="confetti-192"></div>
+    <div class="confetti-191"></div>
+    <div class="confetti-190"></div>
+    <div class="confetti-189"></div>
+    <div class="confetti-188"></div>
+    <div class="confetti-187"></div>
+    <div class="confetti-186"></div>
+    <div class="confetti-185"></div>
+    <div class="confetti-184"></div>
+    <div class="confetti-183"></div>
+    <div class="confetti-182"></div>
+    <div class="confetti-181"></div>
+    <div class="confetti-180"></div>
+    <div class="confetti-179"></div>
+    <div class="confetti-178"></div>
+    <div class="confetti-177"></div>
+    <div class="confetti-176"></div>
+    <div class="confetti-175"></div>
+    <div class="confetti-174"></div>
+    <div class="confetti-173"></div>
+    <div class="confetti-172"></div>
+    <div class="confetti-171"></div>
+    <div class="confetti-170"></div>
+    <div class="confetti-169"></div>
+    <div class="confetti-168"></div>
+    <div class="confetti-167"></div>
+    <div class="confetti-166"></div>
+    <div class="confetti-165"></div>
+    <div class="confetti-164"></div>
+    <div class="confetti-163"></div>
+    <div class="confetti-162"></div>
+    <div class="confetti-161"></div>
+    <div class="confetti-160"></div>
+    <div class="confetti-159"></div>
+    <div class="confetti-158"></div>
+    <div class="confetti-157"></div>
+    <div class="confetti-156"></div>
+    <div class="confetti-155"></div>
+    <div class="confetti-154"></div>
+    <div class="confetti-153"></div>
+    <div class="confetti-152"></div>
+    <div class="confetti-151"></div>
+    <div class="confetti-150"></div>
+    <div class="confetti-149"></div>
+    <div class="confetti-148"></div>
+    <div class="confetti-147"></div>
+    <div class="confetti-146"></div>
+    <div class="confetti-145"></div>
+    <div class="confetti-144"></div>
+    <div class="confetti-143"></div>
+    <div class="confetti-142"></div>
+    <div class="confetti-141"></div>
+    <div class="confetti-140"></div>
+    <div class="confetti-139"></div>
+    <div class="confetti-138"></div>
+    <div class="confetti-137"></div>
+    <div class="confetti-136"></div>
+    <div class="confetti-135"></div>
+    <div class="confetti-134"></div>
+    <div class="confetti-133"></div>
+    <div class="confetti-132"></div>
+    <div class="confetti-131"></div>
+    <div class="confetti-130"></div>
+    <div class="confetti-129"></div>
+    <div class="confetti-128"></div>
+    <div class="confetti-127"></div>
+    <div class="confetti-126"></div>
+    <div class="confetti-125"></div>
+    <div class="confetti-124"></div>
+    <div class="confetti-123"></div>
+    <div class="confetti-122"></div>
+    <div class="confetti-121"></div>
+    <div class="confetti-120"></div>
+    <div class="confetti-119"></div>
+    <div class="confetti-118"></div>
+    <div class="confetti-117"></div>
+    <div class="confetti-116"></div>
+    <div class="confetti-115"></div>
+    <div class="confetti-114"></div>
+    <div class="confetti-113"></div>
+    <div class="confetti-112"></div>
+    <div class="confetti-111"></div>
+    <div class="confetti-110"></div>
+    <div class="confetti-109"></div>
+    <div class="confetti-108"></div>
+    <div class="confetti-107"></div>
+    <div class="confetti-106"></div>
+    <div class="confetti-105"></div>
+    <div class="confetti-104"></div>
+    <div class="confetti-103"></div>
+    <div class="confetti-102"></div>
+    <div class="confetti-101"></div>
+    <div class="confetti-100"></div>
+    <div class="confetti-99"></div>
+    <div class="confetti-98"></div>
+    <div class="confetti-97"></div>
+    <div class="confetti-96"></div>
+    <div class="confetti-95"></div>
+    <div class="confetti-94"></div>
+    <div class="confetti-93"></div>
+    <div class="confetti-92"></div>
+    <div class="confetti-91"></div>
+    <div class="confetti-90"></div>
+    <div class="confetti-89"></div>
+    <div class="confetti-88"></div>
+    <div class="confetti-87"></div>
+    <div class="confetti-86"></div>
+    <div class="confetti-85"></div>
+    <div class="confetti-84"></div>
+    <div class="confetti-83"></div>
+    <div class="confetti-82"></div>
+    <div class="confetti-81"></div>
+    <div class="confetti-80"></div>
+    <div class="confetti-79"></div>
+    <div class="confetti-78"></div>
+    <div class="confetti-77"></div>
+    <div class="confetti-76"></div>
+    <div class="confetti-75"></div>
+    <div class="confetti-74"></div>
+    <div class="confetti-73"></div>
+    <div class="confetti-72"></div>
+    <div class="confetti-71"></div>
+    <div class="confetti-70"></div>
+    <div class="confetti-69"></div>
+    <div class="confetti-68"></div>
+    <div class="confetti-67"></div>
+    <div class="confetti-66"></div>
+    <div class="confetti-65"></div>
+    <div class="confetti-64"></div>
+    <div class="confetti-63"></div>
+    <div class="confetti-62"></div>
+    <div class="confetti-61"></div>
+    <div class="confetti-60"></div>
+    <div class="confetti-59"></div>
+    <div class="confetti-58"></div>
+    <div class="confetti-57"></div>
+    <div class="confetti-56"></div>
+    <div class="confetti-55"></div>
+    <div class="confetti-54"></div>
+    <div class="confetti-53"></div>
+    <div class="confetti-52"></div>
+    <div class="confetti-51"></div>
+    <div class="confetti-50"></div>
+    <div class="confetti-49"></div>
+    <div class="confetti-48"></div>
+    <div class="confetti-47"></div>
+    <div class="confetti-46"></div>
+    <div class="confetti-45"></div>
+    <div class="confetti-44"></div>
+    <div class="confetti-43"></div>
+    <div class="confetti-42"></div>
+    <div class="confetti-41"></div>
+    <div class="confetti-40"></div>
+    <div class="confetti-39"></div>
+    <div class="confetti-38"></div>
+    <div class="confetti-37"></div>
+    <div class="confetti-36"></div>
+    <div class="confetti-35"></div>
+    <div class="confetti-34"></div>
+    <div class="confetti-33"></div>
+    <div class="confetti-32"></div>
+    <div class="confetti-31"></div>
+    <div class="confetti-30"></div>
+    <div class="confetti-29"></div>
+    <div class="confetti-28"></div>
+    <div class="confetti-27"></div>
+    <div class="confetti-26"></div>
+    <div class="confetti-25"></div>
+    <div class="confetti-24"></div>
+    <div class="confetti-23"></div>
+    <div class="confetti-22"></div>
+    <div class="confetti-21"></div>
+    <div class="confetti-20"></div>
+    <div class="confetti-19"></div>
+    <div class="confetti-18"></div>
+    <div class="confetti-17"></div>
+    <div class="confetti-16"></div>
+    <div class="confetti-15"></div>
+    <div class="confetti-14"></div>
+    <div class="confetti-13"></div>
+    <div class="confetti-12"></div>
+    <div class="confetti-11"></div>
+    <div class="confetti-10"></div>
+    <div class="confetti-9"></div>
+    <div class="confetti-8"></div>
+    <div class="confetti-7"></div>
+    <div class="confetti-6"></div>
+    <div class="confetti-5"></div>
+    <div class="confetti-4"></div>
+    <div class="confetti-3"></div>
+    <div class="confetti-2"></div>
+    <div class="confetti-1"></div>
+    <div class="confetti-0"></div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div *ngIf="showSuccessModal" class="fixed inset-0 z-50 flex items-center justify-center">
+  <div class="absolute inset-0 bg-black/60" (click)="closeSuccessModal()" aria-hidden="true"></div>
+  <div class="relative bg-[#2d2036] border border-gray-500 rounded-2xl p-6 w-[90vw] max-w-md shadow-2xl text-center">
+    <button class="absolute -right-1 top-3 text-white w-12 flex items-center justify-center text-2xl"
+      (click)="closeSuccessModal()" aria-label="Close">
+      &times;
+    </button>
+
+    <!-- icon -->
+    <div
+      class="mx-auto mb-3 h-12 w-12 rounded-full bg-green-400/30 border border-green-300 shadow-[0_0_10px_rgba(34,197,94,0.6)] flex items-center justify-center">
+      <svg viewBox="0 0 24 24" class="h-6 w-6 text-green-300" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 6L9 17l-5-5"></path>
+      </svg>
+    </div>
+
+    <h3 class="text-yellow-400 text-xl font-extrabold mb-1">
+      🎉 Congratulations!
+    </h3>
+    <p class="text-purple-200 text-sm mb-5">
+      You’ve just won
+      <span class="font-bold" [ngClass]="cardData?.color?.text">{{ revealedPrize }}$</span>
+      from your scratch card! <br />
+      Your reward had been added to your wallet.
+    </p>
+
+    <div class="flex items-center justify-center gap-2">
+      <button class="px-4 py-2 rounded-xl border border-gray-500 text-white font-semibold"
+        style="background: linear-gradient(90deg, #77129f 0%, #5535e1 100%)" (click)="redirectToCards()">
+        Back to cards!
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ///////////////////////new cards  -->

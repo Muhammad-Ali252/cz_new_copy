@@ -1,0 +1,19 @@
+PLACEHOLDER: Roulette Wheel Image
+
+This is a placeholder for the roulette wheel background image.
+
+To replace this placeholder:
+1. Create or obtain a roulette wheel image (PNG or SVG recommended)
+2. The image should show a European roulette wheel with numbers 0-36
+3. Ideal size: 800x800 pixels or larger
+4. Replace this file with your actual wheel image
+
+For now, the wheel is rendered using CSS and HTML elements.
+
+Suggested sources:
+- Create custom SVG in design software (Illustrator, Figma, etc.)
+- Use royalty-free stock images from sites like Unsplash or Pexels
+- Commission custom artwork
+
+File format: PNG with transparency or SVG
+Recommended dimensions: 800x800px minimum

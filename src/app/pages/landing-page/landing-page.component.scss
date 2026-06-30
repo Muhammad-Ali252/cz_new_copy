@@ -1,0 +1,223 @@
+:root{
+  background-color: #0A0E1F;
+}
+.download-btn {
+  background: var(--gradient);
+  color: white;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  border: none;
+  cursor: pointer;
+}
+
+// .chk{
+//   margin-top: 15px;
+
+// }
+
+.card-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 25px;
+  padding: 2.5px;
+  background: linear-gradient(to right, transparent, rgb(0,219,222), transparent),
+              linear-gradient(to bottom, rgba(0,219,222,0.25), rgba(0,219,222,0.06), rgba(0,219,222,0.25));
+  
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.download-btn .tooltip {
+  position: absolute;
+  top: -30px;
+  left: 20%;
+  transform: translateX(-50%);
+  background-color: #6b46c1;
+  color: white;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out;
+  white-space: nowrap;
+}
+
+.download-btn:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.close-btn {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: red;
+  color: white;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.floating-icon {
+  animation: float 2s ease-in-out infinite;
+  transition: transform 0.3s ease;
+  /* Transition for the image */
+  // height: 10vh;
+  // background: none;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+
+.banner-img {
+  background-image: url('https://cmax.pages.dev/assets/landing-page/bannerbg.png');
+}
+
+.logo-image {
+  height: 40px;
+  width: 53px;
+}
+
+.header-container {
+  background: #13192E33;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+}
+
+.login-button {
+  height: 40px;
+  width: 120px;
+  background: #7DE7E5;
+  color: black;
+  border-radius: 8px;
+  font-size: 14px;
+  border: none !important;
+}
+
+.banner-text-conatiner {
+  background: rgba(255, 255, 255, 0.1);
+  height: 220px;
+  width: 842px;
+  border-radius: 32px;
+}
+.play-button{
+  height: 40px;
+  width: 251px;
+  border-radius: 8px;
+  // background: #19E4E0;
+  font-size: 14px;
+  font-weight: 400;
+  // color: black;
+}
+
+.sticky-shadow{
+   box-shadow: 0 0 20px #19E4E0 !important;
+}
+.bottom-rounded-circle{
+   box-shadow: 0 0 40px #19E4E0 !important;
+}
+.main-banner-container{
+  margin-bottom: 200px;
+}.gamepromo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0a0e1f;
+  // padding: 48px 15px;
+  opacity: 1;
+  overflow: hidden;
+  width: 100%;
+  height: auto;
+}
+
+.logos-container {
+  display: flex;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+}
+
+.slider-container {
+  width: 100%;
+  height: auto;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 0; /* Increased vertical padding to prevent clipping and allow scale space */
+}
+
+.slider-track {
+  display: flex;
+  width: max-content;
+  flex-wrap: nowrap;
+  // will-change: transform; /* Hint to browser for smoother animation */
+}
+
+@keyframes scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 40s linear infinite; /* Slightly slower for better readability and smoothness */
+  display: flex;
+  width: max-content;
+  
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+.game-promo-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  perspective: 1000px;
+  
+  .card-inner {
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    background: #0A0E1F;
+    border: 2px solid rgba(125, 231, 229, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  }
+
+  &:hover {
+    .card-inner {
+      border-color: #7DE7E5;
+      box-shadow: 0 0 25px rgba(125, 231, 229, 0.4);
+    }
+  }
+}

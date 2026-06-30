@@ -1,0 +1,341 @@
+<!-- Header -->
+<div class="flex items-center mt-4">
+  <button (click)="back()" class="flex items-center gap-2 text-[#2ee4e8] px-4 py-2 rounded-xl shadow-md">
+    <svg fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="#2ee4e8" class="w-6 h-6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+    Back
+  </button>
+</div>
+
+<!-- Filter or Search with Header / -->
+
+<div class="-mb-20 lg:mt-[50px] px-6 flex flex-col">
+  <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-2 w-full">
+
+    <div class="flex items-center gap-4 w-full mt-2 sm:w-auto">
+      <!-- Dropdown -->
+      <div class="relative inline-block text-left w-full sm:w-48 md:w-56 lg:w-[10rem]">
+        <div class="flex w-full">
+          <button type="button"
+            class="bg-transparent border border-[#2ee4e8] text-[#2ee4e8] text-sm px-3 py-2 rounded-tl-lg rounded-bl-lg"
+            (click)="dropdownOpen = !dropdownOpen">
+            ▼
+          </button>
+          <button type="button"
+            class="bg-transparent text-white text-left border border-[#2ee4e8] text-sm px-4 py-2 w-full rounded-none"
+            (click)="dropdownOpen = !dropdownOpen">
+            {{ selectedFilter }}
+          </button>
+        </div>
+
+        <ul *ngIf="dropdownOpen"
+          class="absolute mt-1 bg-gray-800 text-white border border-[#2ee4e8] shadow-lg rounded-md w-full z-50">
+          <li *ngFor="let tab of filterOptions">
+            <a class="block px-4 py-2 hover:bg-cyan-600 cursor-pointer capitalize" (click)="selectOption(tab)">
+              {{ tab }}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right side (Search) -->
+    <div class="flex sm:flex-row items-center gap-2 w-full lg:w-[30rem]">
+
+      <div class="relative flex-1">
+        <input type="text" placeholder="Search..." [(ngModel)]="searchTerm" (input)="onSearchChange()"
+          class="w-full bg-transparent text-white border border-[#2ee4e8] text-sm rounded-tl-lg rounded-bl-lg rounded-tr-none rounded-br-none py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+        <svg class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none"
+          stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+      <button (click)="onSearchChange()"
+        class="bg-[#2ee4e8] hover:bg-[#26c0c3] text-black px-4 py-2 rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none">
+        Search
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Header box -->
+<div class="flex justify-center mt-[50px] sm:-mb-[14px]">
+  <div class="relative inline-block">
+
+    <!-- Background Image (hide on mobile) -->
+    <img src="Edge.png" alt="History Background"
+      class="hidden sm:block w-full max-w-full mx-auto h-auto rounded-t-xl" />
+
+    <!-- Text Overlay -->
+    <div class="text-white font-bold text-lg
+             mt-10 sm:mt-0
+             sm:absolute sm:inset-0
+             sm:flex sm:items-center sm:justify-center">
+      Claim Rewards
+    </div>
+
+  </div>
+</div>
+
+
+<div class="flex flex-col w-full mt-2">
+  <!-- Table header -->
+  <div class="grid text-gray-400 text-sm mb-2 bg-[#13192e] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
+  </div>
+</div>
+
+<!-- Filters -->
+<div class="p-6 pt-2 h-[45vh]">
+
+  <!-- Table Scrollable Container -->
+  <div #lotteryTable class="hidden md:block bg-[#0f1425] rounded-2xl overflow-x-auto h-[65vh] shadow-xl show-scrollbar"
+    (scroll)="onLotteryScroll()" (click)="$event.stopPropagation()">
+
+    <table class="w-full text-sm text-left text-white border-collapse min-w-[900px]">
+      <!-- Table Header -->
+      <thead class="bg-[#1b2236] sticky top-0 z-10">
+        <tr>
+          <th class="py-4 px-6 font-semibold text-gray-300">Sr</th>
+          <th class="py-4 px-6 font-semibold text-gray-300">Lottery</th>
+          <th class="py-4 px-6 font-semibold text-gray-300">Purchase Date</th>
+          <th class="py-4 px-6 font-semibold text-gray-300">Draw Date</th>
+          <th class="py-4 px-6 font-semibold text-gray-300">Numbers</th>
+          <th class="py-4 px-6 font-semibold text-gray-300">Prize</th>
+          <th class="py-4 px-6 font-semibold text-gray-300">Status</th>
+          <th class="py-4 px-6 font-semibold text-gray-300">Reward</th>
+          <th class="py-4 px-6 font-semibold text-gray-300">Claim</th>
+        </tr>
+      </thead>
+
+      <!-- Table Body -->
+      <tbody>
+        <tr *ngFor="let record of lotteryRecords; let i = index"
+          class="border-b border-[#2ee4e8]/20 hover:bg-[#1b2236]/60 transition">
+          <td class="py-3 px-6">{{ record.SR }}</td>
+          <td class="py-3 px-6">{{ record.Lottery }}</td>
+          <td class="py-3 px-6">{{ record.PurchasedDate | date : "short" }}</td>
+          <td class="py-3 px-6">{{ record.DrawTime | date : "short" }}</td>
+          <td class="py-3 px-6">{{ record.Numbers }}</td>
+          <td class="py-3 px-6 font-semibold text-[#ffd700]">{{ record.Prize }}</td>
+          <td class="py-3 px-6 font-semibold" [ngClass]="{
+            'text-yellow-400': record.Status === 'Pending',
+            'text-green-400': record.Status === 'Complete',
+            'text-red-400': record.Status === 'Close'
+          }">
+            {{ record.Status }}
+          </td>
+          <td class="py-3 px-6">
+            {{
+            record.PrizeAmount > 0
+            ? record.PrizeAmount
+            : (record.Status === 'Close' && !record.IsWinner ? 'Try next Time' : '')
+            }}
+          </td>
+          <td class="py-3 px-6">
+            <!-- Claim button only if IsWinner is true AND no status -->
+            <button type="button" (click)="claimRequest(record)"
+              class="bg-[#2ee4e8] hover:bg-[#27cfd3] text-black font-semibold px-4 py-1 rounded-lg shadow"
+              *ngIf="record.IsWinner && !record.LotteryClaimRequestStatus">
+              Claim
+            </button>
+
+            <!-- Status button if IsWinner & status exists -->
+            <button type="button" *ngIf="record.IsWinner && record.LotteryClaimRequestStatus" [ngClass]="{
+              'bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-lg': record.LotteryClaimRequestStatus === 'Pending',
+              'bg-green-500/20 text-green-300 px-3 py-1 rounded-lg': record.LotteryClaimRequestStatus === 'Complete',
+              'bg-red-500/20 text-red-300 px-3 py-1 rounded-lg': record.LotteryClaimRequestStatus === 'Decline'
+            }">
+              {{ record.LotteryClaimRequestStatus }}
+              <span class="relative" *ngIf="record.LotteryClaimRequestStatus == 'Decline'">
+                <fa-icon [icon]="infoIcon" class="hover-icon text-white ml-2"></fa-icon>
+                <div class="tooltip">Reason: {{ record?.Comment }}</div>
+              </span>
+            </button>
+          </td>
+        </tr>
+
+        <!-- No Records -->
+        <tr *ngIf="lotteryRecords.length === 0">
+          <td colspan="9" class="text-center py-6 text-gray-400">
+            No records found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mobile View Cards -->
+  <div class="md:hidden h-[60dvh] backdrop-blur-sm p-4">
+    <div class="space-y-4 h-[50dvh] overflow-y-auto" (scroll)="onMobileScroll($event)"
+      *ngIf="lotteryRecords.length > 0; else noMobileRecord">
+      <div *ngFor="let record of lotteryRecords; let i = index"
+        class="bg-[#2F314F] rounded-2xl p-4 shadow-lg flex flex-col gap-2">
+        <!-- Header -->
+        <div class="flex justify-between items-center">
+          <span class="font-semibold text-white">#{{ record.SR }}</span>
+          <span class="text-White text-md">{{ record.Lottery}}</span>
+        </div>
+
+        <!-- Lottery Info -->
+        <div class=" text-white space-y-2 max-w-full">
+          <!-- <div class="flex justify-between">
+            <span class="font-semibold">Lottery:</span>
+            <span class="font-medium text-purple-300">{{ record.Lottery }}</span>
+          </div> -->
+          <div class="flex justify-between">
+            <span class="font-semibold">Purchase:</span>
+            <span class="font-medium text-gray-400 ml-3">{{ record.PurchasedDate | date:'short' }}</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span class="font-semibold">DrawTime:</span>
+            <span class="font-medium text-gray-400 ml-3">{{ record.DrawTime | date:'short' }}</span>
+          </div>
+          <div
+            class="flex justify-between overflow-x-auto scrollbar-thin scrollbar-thumb-purple-500 scrollbar-track-gray-700">
+            <span class="font-semibold">Numbers:</span>
+            <span class="font-medium text-gray-400 whitespace-nowrap">{{ record.Numbers }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-semibold">Prize:</span>
+            <span class="font-medium text-gray-400">{{ record.Prize }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-semibold">Reward:</span>
+            <span class="font-medium text-gray-400">
+              {{
+              record.PrizeAmount > 0
+              ? record.PrizeAmount
+              : (record.Status === 'Close' && !record.IsWinner ? 'Try next Time' : '')
+              }}
+            </span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-semibold">Status:</span>
+            <span [ngClass]="{
+      'text-green-400 font-medium': record.Status === 'Open',
+      'text-red-400 font-medium': record.Status === 'Close'
+    }">
+              {{ record.Status }}
+            </span>
+          </div>
+        </div>
+
+
+
+        <!-- Claim / Status -->
+        <div class="mt-2">
+          <button *ngIf="record.IsWinner && !record.LotteryClaimRequestStatus" (click)="claimRequest(record)"
+            class="download-btn mx-auto block px-6 py-2 rounded-lg text-center">
+            Claim
+          </button>
+
+
+          <button *ngIf="record.IsWinner && record.LotteryClaimRequestStatus" [ngClass]="{
+            'pending-btn': record.LotteryClaimRequestStatus === 'Pending',
+            'approved-btn': record.LotteryClaimRequestStatus === 'Complete',
+            'rejected-btn': record.LotteryClaimRequestStatus === 'Decline'
+          }" class="w-full">
+            {{ record.LotteryClaimRequestStatus }}
+            <span class="relative" *ngIf="record.LotteryClaimRequestStatus == 'Decline'">
+              <fa-icon [icon]="infoIcon" class="hover-icon text-white ml-2"></fa-icon>
+              <div class="tooltip">Reason: {{ record?.Comment }}</div>
+            </span>
+          </button>
+        </div>
+
+        <!-- View Button -->
+        <!-- <button (click)="openModal(record)" class="mt-2 text-white hover:underline flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7c-1.274 4.057-5.065 7-9.542 7s-8.268-2.943-9.542-7z" />
+          </svg>
+          View
+        </button> -->
+      </div>
+    </div>
+
+    <ng-template #noMobileRecord>
+      <div class="text-center text-gray-400 py-6">
+        No records found.
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- View Modal -->
+  <div *ngIf="isModalShown"
+    class="fixed inset-0 bg-[#D3D3D31F] z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-[#4C2A70] border-[#3A2A5D] rounded-xl w-full max-w-md text-white p-5 shadow-xl">
+      <h3 class="text-xl font-bold mb-1 text-center">Ticket Details</h3>
+      <h4 class="text-lg font-semibold text-center text-yellow-400 mb-4">
+        {{ selectedRecord.name || "" }}
+      </h4>
+
+      <!-- Purchase Info -->
+      <div class="bg-[#685A8A] rounded-lg p-4 mb-4 border border-[#3A2A5D]">
+        <h5 class="font-bold text-purple-300 mb-3">Purchase Info</h5>
+        <div class="text-sm space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="text-gray-300">No. of Tickets:</span>
+            <span class="font-medium">{{ selectedRecord.NumberOfTickets || 0 }}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-300">Purchase Date:</span>
+            <span>{{ selectedRecord.PurchaseDate }}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-300">Ticket Price:</span>
+            <span>{{ selectedRecord.TicketPrice }}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-300">Total Paid:</span>
+            <span class="font-medium text-yellow-300">{{ selectedRecord.TotalPaid || "" }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Draw Info -->
+      <div class="bg-[#685A8A] rounded-lg p-4 mb-6 border border-[#3A2A5D]">
+        <h5 class="font-bold text-purple-300 mb-3">Draw Info</h5>
+        <div class="text-sm space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="text-gray-300">Draw Date & Time:</span>
+            <span>{{ selectedRecord.DrawTime }}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-300">Time Remaining:</span>
+            <span>{{ selectedRecord.TimeRemainingInSeconds || "" }}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-300">Status:</span>
+            <span [ngClass]="{
+                'text-green-400 font-medium': selectedRecord.Status === 'Open',
+                'text-red-400 font-medium': selectedRecord.Status === 'Close'
+              }">
+              {{
+              selectedRecord.Status === "Open"
+              ? "🟢 Open"
+              : selectedRecord.Status === "Close"
+              ? "🔴 Close"
+              : "Unknown"
+              }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Close Button -->
+      <div class="text-center">
+        <button (click)="closeModal()"
+          class="gradient hover:bg-purple-700 text-white px-12 py-2.5 rounded-lg font-medium text-sm transition-all">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1158 @@
+<app-loader></app-loader>
+
+<div class="bg-[var(--background)] p-8 sm: w-full flex flex-col">
+  <div class="px-0 pt-0 md:hidden">
+    <!-- Mobile Header -->
+    <!-- <h1 class="text-white text-2xl font-medium sm:mb-6 mb-2">Wallet</h1> -->
+
+    <!-- Balance Card -->
+    <div
+      class="bg-[var(--nav-Background)] rounded-xl p-4 sm:mb-6 mb-2 relative overflow-hidden"
+    >
+      <!-- Purple blobs in background -->
+      <!-- Balance Content -->
+      <div class="relative z-10">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center gap-2">
+            <div>
+              <p class="text-gray-400 mb-2">Total Balance</p>
+              <span class="text-white text-2xl font-medium">
+                ${{ showBalance ? integerBalance : "•••••" }}
+              </span>
+              <button (click)="toggleBalance()" class="text-gray-400">
+                <fa-icon [icon]="showBalance ? showicon : hideicon"></fa-icon>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <button
+              (click)="openAddBalanceModal()"
+              class="flex-1 --button py-2 px-6 sm:px-10 rounded-md shadow-md transition text-sm"
+            >
+              Add
+            </button>
+
+            <button
+              (click)="openWithdrawBalanceModal()"
+              class="flex-1 btn-outline text-sm"
+            >
+              Withdraw
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="hidden md:flex justify-around items-center bg-[var(--nav-Background)] rounded-xl p-6 wallet-header"
+  >
+    <!-- Left: Balance and toggle -->
+    <div class="flex flex-col space-y-1">
+      <div class="flex items-center text-xl space-x-2">
+        <span class="text-gray-400 font-semibold select-none">Balance</span>
+        <button
+          aria-label="Toggle balance visibility"
+          (click)="toggleBalance()"
+          class="text-cyan-400 hover:text-cyan-300 focus:outline-none"
+        >
+          <fa-icon
+            [icon]="showBalance ? showicon : hideicon"
+            class="w-5 h-5"
+          ></fa-icon>
+        </button>
+      </div>
+      <div class="text-cyan-400 font-mono text-3xl select-none">
+        <!-- {{ showBalance ? "$" + totalBalance.toLocaleString() : "******" }} -->
+        ${{ showBalance ? integerBalance : "•••••" }}
+      </div>
+    </div>
+
+    <!-- Center: Wallet title -->
+    <h1 class="text-white font-bold ml-24 text-3xl select-none">Wallet</h1>
+
+    <!-- Right: Buttons -->
+    <div class="flex flex-col space-y-2">
+      <button (click)="openAddBalanceModal()" class="btn-primary">
+        Add Balance
+      </button>
+      <button (click)="openWithdrawBalanceModal()" class="btn-outline">
+        Withdraw Balance
+      </button>
+    </div>
+  </div>
+
+  <!-- <div class="mt-2 mb-2 w-[100%] h-[1px] bg-[#2ee4e8]"></div> -->
+  <!-- Transaction History Header -->
+  <!-- <div class="flex flex-col sm:flex-row sm:items-center my-2">
+    <h2 class="text-white text-xl mb-2 sm:mb-0 sm:mr-4">Transaction History</h2>
+    <div class="overflow-hidden whitespace-nowrap w-full sm:flex-1">
+      <p class="text-yellow-400 text-lg  animate-marquee">
+        Add your deposit today and grab amazing bonuses
+      </p>
+    </div>
+  </div> -->
+
+  <div class="h-[60dvh] backdrop-blur-sm px-2 py-4 hidden md:block">
+    <div class="px-2 reset-btn h-12 flex items-center justify-end">
+      <div
+        class="flex flex-col lg:flex-row items-center space-y-1 lg:space-y-0 lg:space-x-3 transition-opacity duration-300 ease-in-out"
+        [class.opacity-0]="!showDateFilter"
+        [class.pointer-events-none]="!showDateFilter"
+      >
+        <!-- Start Date -->
+        <div
+          class="relative flex items-center border border-[#2ee4e8] rounded-tl-lg rounded-bl-lg overflow-hidden cursor-pointer"
+        >
+          <input
+            type="date"
+            [(ngModel)]="startDate"
+            (ngModelChange)="onStartDateChange($event)"
+            class="flex-1 text-[#2ee4e8] bg-transparent focus:ring-[#2ee4e8] focus:border-[#2ee4e8] py-1 pl-6 pr-2 outline-none cursor-pointer"
+          />
+        </div>
+
+        <!-- End Date -->
+        <div
+          class="relative flex items-center border border-[#2ee4e8] rounded-none overflow-hidden cursor-pointer"
+        >
+          <input
+            type="date"
+            [(ngModel)]="endDate"
+            [min]="startDate || null"
+            class="flex-1 text-[#2ee4e8] bg-transparent focus:ring-[#2ee4e8] focus:border-[#2ee4e8] py-1 pl-6 pr-2 outline-none cursor-pointer"
+          />
+        </div>
+
+        <!-- Reset Button -->
+        <button
+          (click)="resetDates()"
+          class="border border-[#2ee4e8] text-[#2ee4e8] hover:bg-[#2ee4e8] hover:text-white rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none py-1 px-5"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Left Side: Redeem Filter -->
+    <div
+      class="flex flex-col lg:flex-row justify-between items-center -mb-8 gap-4 px-2 filters"
+    >
+      <div class="flex items-center gap-4 w-full lg:w-auto">
+        <!-- Redeem Filter -->
+        <div class="relative inline-block text-left">
+          <div class="flex">
+            <button
+              type="button"
+              class="bg-transparent border border-[#2ee4e8] text-[#2ee4e8] text-sm px-3 py-2 rounded-tl-lg rounded-bl-lg rounded-tr-none rounded-br-none"
+              (click)="dropdownOpen = !dropdownOpen"
+            >
+              ▼
+            </button>
+            <button
+              type="button"
+              class="bg-transparent text-white text-left border border-[#2ee4e8] text-sm px-4 py-2 rounded-tr-none rounded-br-none"
+              (click)="dropdownOpen = !dropdownOpen"
+            >
+              {{ selectedFilter }}
+            </button>
+          </div>
+
+          <!-- Dropdown menu -->
+          <ul
+            *ngIf="dropdownOpen"
+            class="absolute mt-1 bg-gray-800 text-white border border-[#2ee4e8] shadow-lg rounded-md w-full z-10"
+          >
+            <li>
+              <a
+                href="#"
+                class="block px-4 py-2 hover:bg-cyan-600 cursor-pointer"
+                (click)="selectFilter('All', $event)"
+              >
+                All
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="block px-4 py-2 hover:bg-cyan-600 cursor-pointer"
+                (click)="selectFilter('Credited', $event)"
+              >
+                Credited
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="block px-4 py-2 hover:bg-cyan-600 cursor-pointer"
+                (click)="selectFilter('Debited', $event)"
+              >
+                Debited
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Side: Search + Buttons -->
+      <div class="flex items-center gap-2 w-full lg:w-[30rem]">
+        <!-- Date Picker Icon -->
+        <!-- <span (click)="showDateFilter = !showDateFilter" class="cursor-pointer">
+          <img src="https://cmax.pages.dev/assets/icons/date.png" alt="Calendar-icon" />
+        </span> -->
+
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <input
+            type="text"
+            placeholder="Search..."
+            [(ngModel)]="searchControl"
+            (keyup.enter)="performSearch()"
+            (keyup)="onSearchInputChange($event)"
+            class="w-full bg-transparent text-white border border-[#2ee4e8] text-sm rounded-tl-lg rounded-bl-lg rounded-tr-none rounded-br-none py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+          />
+          <svg
+            class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+        </div>
+
+        <!-- Search Button -->
+        <button
+          (click)="performSearch()"
+          class="text-black px-4 py-2 rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none font-semibold --button"
+        >
+          Search
+        </button>
+      </div>
+    </div>
+
+    <!-- Transaction Table -->
+    <div class="flex flex-col">
+      <div class="relative w-full flex justify-center mb-0 -z-10">
+        <div class="transactions-tab">
+          <h2 class="transactions-title">Transactions</h2>
+        </div>
+      </div>
+      <div
+        class="table-header-grid grid grid-cols-[0.3fr_1.2fr_0.8fr_0.6fr_0.8fr_0.8fr_1fr] text-gray-500 mb-1 items-center px-5 py-3 rounded-lg bg-[var(--spinner-back)] backdrop-blur-sm"
+      >
+        <div class="text-gray-300">Sr</div>
+
+        <div class="text-gray-300">Type</div>
+        <div class="text-gray-300">Amount</div>
+        <div class="text-gray-300">Bonus</div>
+        <div class="text-gray-300">Status</div>
+        <div class="text-gray-300">Transaction Id</div>
+
+        <div class="text-gray-300">Date And Time</div>
+      </div>
+
+      <div
+        #transactionTable
+        (scroll)="onScroll()"
+        class="space-y-1 h-[39dvh] overflow-y-scroll"
+        *ngIf="filteredTransactions.length > 0; else noRecord"
+      >
+        <div
+          *ngFor="let transaction of filteredTransactions; let i = index"
+          class="grid grid-cols-[0.3fr_1.2fr_0.8fr_0.6fr_0.8fr_0.8fr_1fr] items-center rounded px-5 py-4 bg-gray-700"
+        >
+          <!-- Index -->
+          <div class="text-gray-100">{{ i + 1 }}</div>
+          <!-- Transaction Type -->
+
+          <div
+            [ngClass]="{
+              'text-[#008000]': transaction.type === 'credit',
+              'text-[#FF0000]': transaction.type === 'debit',
+            }"
+            class="flex flex-row gap-1"
+          >
+            <div class="flex items-center gap-1">
+              <i
+                class="fa fa-university"
+                [ngClass]="{
+                  'text-[#008000]': transaction.type === 'credit',
+                  'text-[#FF0000]': transaction.type === 'debit',
+                }"
+              ></i>
+              {{ transaction.type === "debit" ? "Debit" : "Credit" }}
+              <span> By {{ transaction.source }}</span>
+
+              <!-- <div
+                *ngIf="
+                  transaction.type === 'debit' &&
+                  transaction.status === 'Pending'
+                "
+                class="flex gap-3 text-gray-400 min-w-max"
+              >
+                <fa-icon
+                  [icon]="faEdit"
+                  class="cursor-pointer hover:text-[#EEA137] transition-colors"
+                  (click)="editWithdrawTransaction(transaction, $event)"
+                  title="Edit"
+                ></fa-icon>
+                <fa-icon
+                  [icon]="faTrash"
+                  class="cursor-pointer hover:text-red-500 transition-colors"
+                  (click)="deleteWithdrawTransaction(transaction, $event)"
+                  title="Delete"
+                ></fa-icon>
+              </div> -->
+            </div>
+            <!-- text-red-500 -->
+            <button
+              *ngIf="
+                transaction.type === 'debit' &&
+                transaction.source?.toLowerCase() === 'withdraw' &&
+                transaction.status === 'Pending'
+              "
+              (click)="openRejectionModal(transaction)"
+              class="px-2 py-0.5 bg-red-500/10 border border-red-500/50 rounded-lg text-sm font-bold bg-red-500 text-white transition-all duration-300 flex items-center gap-1 w-fit"
+            >
+              <i class="fa-solid fa-circle-xmark"></i>
+              Cancel
+            </button>
+          </div>
+
+          <!-- Amount -->
+          <div
+            class="text-white flex items-center gap-2"
+            [style.color]="transaction.type === 'credit' ? 'green' : 'red'"
+          >
+            {{
+              transaction.type === "credit"
+                ? "+"
+                : transaction.type === "debit"
+                  ? "-"
+                  : ""
+            }}${{ transaction.balance.toLocaleString() }}
+
+            <span
+              *ngIf="
+                transaction.type === 'debit' && transaction.netPaidAmount > 0
+              "
+              class="opacity-80"
+            >
+              (${{ transaction.netPaidAmount }} paid)
+            </span>
+          </div>
+
+          <!-- bonus  -->
+
+          <div
+            *ngIf="+transaction.bonus > 0; else nobonus"
+            class="text-white flex items-center gap-2"
+          >
+            $ {{ transaction.bonus }}
+          </div>
+
+          <ng-template #nobonus>
+            <div class="text-white flex items-center gap-2"></div>
+          </ng-template>
+
+          <div class="text-gray-100 d-flex gap-2 text-sm">
+            {{ transaction.status }}
+            <span class="relative" *ngIf="transaction.status == 'Decline'">
+              <fa-icon [icon]="infoIcon" class="hover-icon"></fa-icon>
+              <div class="tooltip">Reason: {{ transaction?.comment }}</div>
+            </span>
+          </div>
+          <!-- transection id  -->
+          <div class="text-gray-100 text-sm">
+            {{ transaction.orderID }}
+          </div>
+
+          <!-- time  -->
+          <div class="text-gray-100 text-sm">
+            {{ transaction.time | localTime }}
+          </div>
+        </div>
+        <div id="sentinel"></div>
+      </div>
+
+      <!-- Pagination -->
+      <!-- <div class="row">
+        <div class="mbp_pagination mt-8 text-center">
+          <ul class="page_navigation">
+            <li class="page-item" (click)="navigatePage('prev')">
+              <a class="page-link">
+                <span class="fas fa-angle-left"></span>
+              </a>
+            </li>
+
+            <ng-container *ngFor="let page of pages">
+              <li
+                class="page-item"
+                [ngClass]="{
+                  disabled: page === '...',
+                  active: page === currentPage
+                }"
+                *ngIf="page !== '...'"
+                (click)="navigateToPage(page)"
+              >
+                <a class="page-link">{{ page }}</a>
+              </li>
+              <li class="page-item disabled" *ngIf="page === '...'">
+                <span class="page-link">...</span>
+              </li>
+            </ng-container>
+
+            <li class="page-item" (click)="navigatePage('next')">
+              <a class="page-link">
+                <span class="fas fa-angle-right"></span>
+              </a>
+            </li>
+          </ul>
+
+          <p class="mt-5 mb-0 pagination_page_count text-center">
+            {{ getDisplayRange() }} of
+            {{ totalRecords }}
+          </p>
+        </div>
+      </div> -->
+    </div>
+
+    <!-- Add Balance Modal -->
+    <!-- <div
+      *ngIf="showModal"
+      class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center"
+    >
+      <div class="bg-gray-900 p-6 rounded-2xl w-full max-w-md">
+        <h2 class="text-xl font-bold text-white mb-4">Add Balance</h2>
+        <input
+          type="number"
+          [(ngModel)]="newBalance"
+          class="w-full bg-gray-800 text-white rounded-lg py-2 px-4 mb-4"
+          placeholder="Enter amount"
+        />
+        <div class="flex gap-4">
+          <button
+            (click)="addBalance()"
+            class="flex-1 bg-purple-600 text-white rounded-lg py-2"
+          >
+            Add
+          </button>
+          <button
+            (click)="hideWalletModal()"
+            class="flex-1 bg-gray-800 text-white rounded-lg py-2"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div> -->
+
+    <ng-template #noRecord>
+      <div class="no-records-found">
+        <p class="text-center">No records found.</p>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- transcation history Mobile -->
+
+  <div class="h-[60dvh] backdrop-blur-sm md:hidden">
+    <div class="flex flex-col justify-between items-center mb-6 lg:flex-row">
+      <div
+        class="flex flex-wrap justify-end lg:justify-between lg:items-center w-full lg:w-auto gap-4"
+      ></div>
+    </div>
+    <!-- Transaction Table -->
+
+    <div class="flex flex-col">
+      <div
+        class="space-y-2 h-[60vh] overflow-y-scroll"
+        (scroll)="onMobileScroll($event)"
+        *ngIf="filteredTransactions.length > 0; else noRecord"
+      >
+        <div
+          *ngFor="let transaction of filteredTransactions; let i = index"
+          class="flex justify-between items-center border-b border-gray-800 bg-[var(--nav-Background)] rounded-3xl p-4"
+        >
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            [ngClass]="{
+              'text-[#008000]': transaction.type === 'credit',
+              'text-[#FF0000]': transaction.type === 'debit',
+            }"
+          >
+            <div>
+              <i
+                class="fa fa-university"
+                [ngClass]="{
+                  'text-[#008000]': transaction.type === 'credit',
+                  'text-[#FF0000]': transaction.type === 'debit',
+                }"
+              ></i>
+              {{ transaction.type === "debit" ? "Debit" : "Credit" }}
+              <span> By {{ transaction.source }}</span>
+              <!-- Bonus  -->
+              <div
+                *ngIf="transaction.bonus > 0 && transaction.bonus != 0.0"
+                class="text-gray-400 text-sm"
+              >
+                <fa-icon
+                  [icon]="sackDollarIcon"
+                  class="text-yellow-400 mr-1"
+                ></fa-icon>
+                Bonus
+              </div>
+              <!-- Time -->
+              <div class="text-gray-400 text-sm">
+                {{ transaction.time | localTime }}
+              </div>
+            </div>
+
+            <!-- Cancel Request Button -->
+            <div
+              *ngIf="
+                transaction.type === 'debit' &&
+                transaction.source?.toLowerCase() === 'withdraw' &&
+                transaction.status === 'Pending'
+              "
+            >
+              <!-- text-red-500 -->
+              <button
+                (click)="openRejectionModal(transaction)"
+                class="px-4 py-1.5 bg-red-500/10 border border-red-500/50 rounded-lg text-sm font-semibold bg-red-500 text-white transition-all duration-300 flex items-center gap-2"
+              >
+                <i class="fa-solid fa-circle-xmark"></i>
+                Cancel Request
+              </button>
+            </div>
+          </div>
+
+          <!-- Amount -->
+          <div class="flex flex-col items-end">
+            <div
+              class="text-white flex items-center gap-2"
+              [style.color]="transaction.type === 'credit' ? 'green' : 'red'"
+            >
+              {{
+                transaction.type === "credit"
+                  ? "+"
+                  : transaction.type === "debit"
+                    ? "-"
+                    : ""
+              }}${{ transaction.balance.toLocaleString() }}
+
+              <span
+                *ngIf="
+                  transaction.type === 'debit' && transaction.netPaidAmount > 0
+                "
+                class="opacity-80"
+              >
+                (${{ transaction.netPaidAmount }} paid)
+              </span>
+            </div>
+            <div class="text-gray-400 text-sm">
+              {{ transaction.orderID }}
+            </div>
+            <div
+              *ngIf="transaction.bonus > 0 && transaction.bonus != 0.0"
+              class="text-gray-400 text-sm gap-2"
+            >
+              ${{ transaction.bonus }}
+            </div>
+            <div class="text-gray-400 d-flex gap-2 text-sm">
+              {{ transaction.status }}
+              <span class="relative" *ngIf="transaction.status == 'Decline'">
+                <fa-icon [icon]="infoIcon" class="hover-icon"></fa-icon>
+                <div class="tooltip">Reason: {{ transaction?.comment }}</div>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noRecord>
+      <div class="no-records-found">
+        <p class="text-center">No records found.</p>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<!-- Add Balance Modal -->
+<div
+  *ngIf="showModal"
+  class="fixed inset-0 bg-black/80 flex items-center justify-center modal-overlay Add_Bal z-[999]"
+  (click)="hideWalletModal()"
+>
+  <div
+    class="bg-[var(--background)] rounded-xl w-full max-w-2xl shadow-lg modal slide-up"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Header -->
+    <div
+      class="flex items-center justify-between px-6 py-2 border-b border-gray-400"
+    >
+      <h2 class="text-lg text-white">Add Balance</h2>
+      <button
+        (click)="hideWalletModal()"
+        class="text-gray-400 hover:text-white"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- <div class="add-wallet-banner">
+      <img src="/add-wallet.png" alt="Banner Add Wallet">
+    </div> -->
+
+    <!-- <div class="cash-methods flex justify-center gap-3 mt-4">
+      @for (account of accounts; track account.id) {
+      <div
+        class="image-container flex items-center gap-1 border p-[5px] rounded-[4px] cursor-pointer transition"
+        [class.border-[#7DE7E5]]="selectedAccount === account.name"
+        [class.bg-[#7DE7E5]]="selectedAccount === account.name"
+        (click)="selectAccount(account.name, $event)"
+      >
+        <img [src]="account.bg_image" [alt]="account.name" class="w-5 h-5" />
+        <span>{{ account.name }}</span>
+      </div>
+      }
+    </div> -->
+
+    <div class="flex flex-col items-center mt-4">
+      <!-- Banner Image -->
+      <div class="relative w-full max-w-full rounded-xl overflow-hidden px-4">
+        <img
+          src="https://cmax-2.pages.dev/assets/payments/walletbanner1.png"
+          alt="Balance Banner"
+          class="w-full h-36 object-fit rounded-xl overflow-hidden shadow-lg"
+        />
+
+        <!-- Optional overlay for smooth gradient or shine effect -->
+      </div>
+
+      <!-- Total Balance Section -->
+      <div
+        class="w-full mt-2 text-white text-sm sm:text-base font-semibold text-left pl-4"
+      >
+        Total Balance:
+        <!-- <span class="text-[#F9C846] text-lg sm:text-xl"
+          >${{ totalBalance }}</span
+        > -->
+        <span class="text-[#F9C846] text-lg sm:text-xl"
+          >${{ integerBalance }}</span
+        >
+      </div>
+    </div>
+
+    <div class="cash-methods flex justify-center flex-wrap gap-4 mb-4">
+      @for (account of withdrawPaymentMethods; track account.id) {
+        <div
+          class="relative flex flex-col sm:flex-row items-center justify-center gap-2 border border-gray-600 bg-gray-800/40 rounded-lg cursor-pointer transition-all duration-300 ease-in-out px-4 py-3 group hover:shadow-[0_6px_15px_-2px_rgba(13,148,136,0.5)] hover:scale-105"
+          [ngClass]="{
+            'bg-gradient-to-r from-[#24C8E5] to-[#118C86] text-white shadow-[0_8px_20px_-2px_rgba(13,148,136,0.5)] border-transparent':
+              selectedAccountType === account.name,
+          }"
+          (click)="togglePayment(account.name, account.isActive, $event)"
+        >
+          <!-- Icon -->
+          <img
+            [src]="account.bg_image"
+            [alt]="account.name"
+            class="w-4 h-4 md:w-6 md:h-6 object-contain"
+          />
+
+          <!-- Name -->
+          <span class="text-sm font-semibold hidden md:block">{{
+            account.name
+          }}</span>
+
+          <!-- Hover Overlay for Coming Soon -->
+          <div
+            *ngIf="account.name !== 'Card' && account.name !== 'CashApp'"
+            class="absolute inset-0 text-center bg-black/70 flex items-center justify-center rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-white text-xs font-medium tracking-wide"
+              >Coming Soon</span
+            >
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="p-6 bg-[var(--nav-Background)]">
+      <!-- card -->
+      <form [formGroup]="paymentForm" (ngSubmit)="pay()" *ngIf="showcard">
+        <div class="max-w-md mx-auto p-4 shadow rounded">
+          <input
+            type="number"
+            formControlName="cardNumber"
+            placeholder="Card Number"
+            class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2"
+          />
+          <div
+            *ngIf="
+              paymentForm.get('cardNumber')?.invalid &&
+              paymentForm.get('cardNumber')?.touched
+            "
+            class="text-red-500 text-sm mb-2"
+          >
+            Card number is required (13-16 digits).
+          </div>
+
+          <div class="flex gap-2">
+            <div class="w-1/2">
+              <input
+                type="number"
+                formControlName="month"
+                placeholder="MM"
+                class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2"
+              />
+              <div
+                *ngIf="
+                  paymentForm.get('month')?.invalid &&
+                  paymentForm.get('month')?.touched
+                "
+                class="text-red-500 text-sm mb-2"
+              >
+                Valid month (01-12) is required.
+              </div>
+            </div>
+
+            <div class="w-1/2">
+              <input
+                type="number"
+                formControlName="year"
+                placeholder="YYYY"
+                class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2"
+              />
+              <div
+                *ngIf="
+                  paymentForm.get('year')?.invalid &&
+                  paymentForm.get('year')?.touched
+                "
+                class="text-red-500 text-sm mb-2"
+              >
+                Valid 4-digit year is required.
+              </div>
+            </div>
+          </div>
+
+          <input
+            type="number"
+            formControlName="cvv"
+            placeholder="CVV"
+            class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2"
+          />
+          <div
+            *ngIf="
+              paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched
+            "
+            class="text-red-500 text-sm mb-2"
+          >
+            CVV is required (3 or 4 digits).
+          </div>
+
+          <input
+            type="number"
+            formControlName="amount"
+            placeholder="Amount"
+            class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2"
+          />
+          <div
+            *ngIf="
+              paymentForm.get('amount')?.invalid &&
+              paymentForm.get('amount')?.touched
+            "
+            class="text-red-500 text-sm mb-4"
+          >
+            Amount is required (min $1).
+          </div>
+
+          <div class="flex justify-between gap-2 w-full">
+            <button
+              (click)="hideWalletModal()"
+              class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center"
+            >
+              Close
+            </button>
+
+            <button
+              type="submit"
+              class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center"
+            >
+              <span
+                >Pay ${{ paymentForm.get("amount")?.value || "..." }} Now</span
+              >
+            </button>
+          </div>
+        </div>
+      </form>
+      <!-- Cash App -->
+      <form
+        [formGroup]="cashappForm"
+        (ngSubmit)="paycashApp()"
+        *ngIf="showcashApp"
+      >
+        <div class="max-w-md mx-auto p-4 shadow rounded">
+          <input
+            type="number"
+            formControlName="amount"
+            placeholder="Amount"
+            class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2"
+          />
+          <div
+            *ngIf="
+              cashappForm.get('amount')?.invalid &&
+              cashappForm.get('amount')?.touched
+            "
+            class="text-red-500 text-sm mb-4"
+          >
+            Amount is required (min $1).
+          </div>
+
+          <div class="flex justify-between gap-2 w-full">
+            <button
+              (click)="hideWalletModal()"
+              class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center"
+            >
+              Close
+            </button>
+
+            <button
+              type="submit"
+              class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center"
+            >
+              <span
+                >Pay ${{ cashappForm.get("amount")?.value || "..." }} Now</span
+              >
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Withdraw Modal -->
+
+<div
+  *ngIf="showwithdrawModal"
+  class="fixed inset-0 bg-black/80 flex items-center justify-center modal-overlay Add_Bal z-[999]"
+  (click)="hideWithdrawModal()"
+>
+  <div
+    class="bg-[var(--background)] rounded-xl w-full max-w-2xl shadow-lg modal slide-up z-50"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Header -->
+    <div
+      class="flex items-center justify-between px-6 py-3 border-b border-gray-400"
+    >
+      <h2 class="text-lg text-white">Withdraw Balance</h2>
+      <button
+        (click)="hideWithdrawModal()"
+        class="text-gray-400 hover:text-white"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex flex-col items-center mt-4">
+      <!-- Banner Image -->
+      <div class="relative w-full max-w-full rounded-xl overflow-hidden px-4">
+        <!-- <img src="/addwallet2.png" alt="Balance Banner"
+          class="w-full h-36 object-fit rounded-xl hidden md:block overflow-hidden shadow-lg" /> -->
+
+        <!-- Optional overlay for smooth gradient or shine effect -->
+      </div>
+
+      <!-- Total Balance Section -->
+      <div
+        class="w-full mt-2 text-white text-sm sm:text-base font-semibold text-left pl-4"
+      >
+        Total Balance:
+        <!-- <span class="text-[#F9C846] text-lg sm:text-xl"
+          >${{ totalBalance }}</span
+        > -->
+        <span class="text-[#F9C846] text-lg sm:text-xl"
+          >${{ integerBalance }}</span
+        >
+      </div>
+    </div>
+    <div class="p-6 bg-[var(--nav-Background)]">
+      <!-- Payment Methods Section -->
+      <div class="mb-6">
+        <div class="withdrawal-methods-grid">
+          @for (account of withdrawPaymentMethods; track account.id) {
+            @if (account.isActive) {
+              <div
+                class="withdrawal-tile"
+                [ngClass]="{
+                  'is-active-withdrawal': selectedAccountType === account.name,
+                }"
+                (click)="togglePayment(account.name, account.isActive, $event)"
+              >
+                <!-- Selected Badge -->
+                @if (selectedAccountType === account.name) {
+                  <div class="withdrawal-active-badge">
+                    <fa-icon [icon]="faCheck"></fa-icon>
+                  </div>
+                }
+
+                <div class="withdrawal-tile-content">
+                  <!-- Icon -->
+                  <div class="withdrawal-icon-container">
+                    <img [src]="account.bg_image" [alt]="account.name" />
+                  </div>
+
+                  <!-- Label -->
+                  <div class="withdrawal-method-label">
+                    <span class="withdrawal-title">
+                      {{ account.name }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+
+      <!-- Withdraw Amount Section -->
+      <div class="mb-6">
+        <label
+          for="withdrawAmount"
+          class="block text-xs text-gray-300 mb-2 font-medium"
+          >Withdraw Amount</label
+        >
+        <input
+          id="withdrawAmount"
+          [(ngModel)]="amouttowithdraw"
+          (input)="removeZero($event)"
+          type="number"
+          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
+          placeholder="Enter amount"
+        />
+      </div>
+      <!-- tipAmountSection -->
+      <div class="mb-6">
+        <label
+          for="tipAmount"
+          class="block text-xs text-gray-300 mb-2 font-medium"
+          >Tip Amount</label
+        >
+        <input
+          id="tipAmount"
+          [(ngModel)]="tipAmount"
+          (input)="removeZero($event)"
+          type="number"
+          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
+          placeholder="Enter Tip amount"
+        />
+      </div>
+
+      <!-- Account Info (shown when method is selected) -->
+      <div
+        *ngIf="selectedAccountType && selectedAccountType !== ''"
+        class="space-y-4 mb-6"
+      >
+        <div>
+          <label class="block text-xs text-gray-300 mb-2 font-medium"
+            >Account Title</label
+          >
+          <input
+            placeholder="Enter account title"
+            [(ngModel)]="accountInfo"
+            class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs text-gray-300 mb-2 font-medium"
+            >Account Number / Tag</label
+          >
+          <input
+            placeholder="Enter account number or tag"
+            [(ngModel)]="Customertag"
+            class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
+          />
+        </div>
+        <div class="mb-6">
+          <label class="block text-xs text-gray-300 mb-1">Upload QR Code</label>
+          <div class="flex items-start">
+            <input
+              id="receipt"
+              type="file"
+              (change)="onFileSelected($event)"
+              class="hidden"
+              accept="image/*"
+            />
+            <label
+              for="receipt"
+              class="cursor-pointer flex items-center bg-gray-400/70 text-white rounded-md px-3 py-2 hover:bg-gray-600 transition"
+            >
+              <svg
+                class="w-5 h-5 mr-2"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                ></path>
+              </svg>
+              Upload QR Code
+            </label>
+
+            <div *ngIf="uploadProfileImage" class="relative w-32 ml-3">
+              <img
+                [src]="uploadProfileImage"
+                alt="Selected Image"
+                class="w-full max-h-28 rounded-md border border-gray-500 object-cover"
+              />
+              <button
+                (click)="clearSelection()"
+                class="absolute top-0 right-0 bg-gray-800 text-white rounded-full p-1 hover:bg-red-500 transition transform translate-x-1/2 -translate-y-1/2"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M18 6L6 18M6 6l12 12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex justify-between gap-2 w-full">
+        <button
+          (click)="hideWithdrawModal()"
+          class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center"
+        >
+          Cancel
+        </button>
+
+        <button
+          (click)="createWithdrawRequest()"
+          class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center"
+        >
+          Withdraw
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Rejection Reason Modal -->
+<div
+  *ngIf="showRejectionModal"
+  class="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/80 modal-overlay backdrop-blur-sm"
+  (click)="closeRejectionModal()"
+>
+  <div
+    class="w-full max-w-md bg-[#13192e] border border-red-500/20 rounded-2xl shadow-2xl modal slide-up overflow-hidden"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Modal Header -->
+    <div
+      class="px-6 py-4 border-b border-gray-700/50 flex justify-between items-center"
+    >
+      <h3 class="text-xl font-bold text-white flex items-center gap-2">
+        <i class="fa-solid fa-circle-exclamation text-red-500"></i>
+        Cancel Withdrawal
+      </h3>
+      <button
+        (click)="closeRejectionModal()"
+        class="text-gray-400 hover:text-white transition-colors"
+      >
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="p-6">
+      <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+        Are you sure you want to cancel this withdrawal request? Please provide
+        a reason for the cancellation below.
+      </p>
+
+      <div class="space-y-2">
+        <label
+          class="text-xs font-semibold text-gray-500 uppercase tracking-wider"
+        >
+          Cancellation Reason <span class="text-red-500">*</span>
+        </label>
+        <textarea
+          [(ngModel)]="rejectionReason"
+          placeholder="e.g. Changed my mind, need to update details..."
+          class="w-full h-32 px-4 py-3 bg-[#0a0e1f] border border-gray-700 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-red-500/50 transition-colors resize-none"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="px-6 py-4 bg-black/20 flex gap-3">
+      <button
+        (click)="closeRejectionModal()"
+        class="flex-1 px-4 py-2.5 rounded-xl bg-gray-700/50 text-white font-semibold hover:bg-gray-600 transition-all duration-200"
+      >
+        Go Back
+      </button>
+      <button
+        (click)="confirmRejection()"
+        [disabled]="!rejectionReason.trim()"
+        class="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-red-700 text-white font-semibold hover:from-red-500 hover:to-red-600 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-red-900/20 transition-all duration-200"
+      >
+        Confirm Cancel
+      </button>
+    </div>
+  </div>
+</div>

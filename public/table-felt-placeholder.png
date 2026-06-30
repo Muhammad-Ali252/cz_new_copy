@@ -1,0 +1,20 @@
+PLACEHOLDER: Table Felt Texture
+
+This is a placeholder for the casino table felt background texture.
+
+To replace this placeholder:
+1. Create or obtain a green felt texture image
+2. The texture should tile seamlessly
+3. Ideal size: 512x512 pixels or larger
+4. Color: Casino green (#0b5d1e or similar)
+
+The game currently uses CSS gradients for the table background.
+
+Suggested approach:
+- Photograph real casino felt and edit for seamless tiling
+- Use procedural texture generators
+- Find royalty-free fabric textures online
+
+File format: PNG or JPG
+Recommended dimensions: 512x512px (tileable)
+Recommended color: Dark casino green

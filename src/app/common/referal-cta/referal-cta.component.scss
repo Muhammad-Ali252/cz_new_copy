@@ -1,0 +1,368 @@
+// Exact colors from your screenshot
+$neon-primary: #00e5ff; // The bright electric cyan
+$border-base: #004d53;  // The darker teal border base
+
+.neon-container {
+  // 1. The main border color
+  border: 1.8px solid $border-base;
+  
+  // 2. The multi-layered glow to match the screenshot
+  // - Inset 1: Subtle inner glow to lift the image off the background
+  // - Shadow 2: Sharp core neon line glow
+  // - Shadow 3: Wide atmospheric bloom
+  // box-shadow: 
+  //   inset 0 0 12px rgba($neon-primary, 0.15), 
+  //   0 0 8px rgba($neon-primary, 0.4),          
+  //   0 0 20px rgba($neon-primary, 0.2);         
+
+  // 3. To get that "highlight" at the top center like the image:
+  // We use a pseudo-element for the glossy top-edge reflection
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1.8px; 
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $neon-primary, transparent);
+    z-index: 30;
+    filter: blur(0.5px);
+  }
+
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+
+  // &:hover {
+  //   border-color: rgba($neon-primary, 0.8);
+  //   transform: scale(1.02); // Slight pop-out effect
+  //   box-shadow: 
+  //     inset 0 0 20px rgba($neon-primary, 0.25),
+  //     0 0 15px rgba($neon-primary, 0.6),
+  //     0 0 35px rgba($neon-primary, 0.3);
+      
+  //   &::before {
+  //     left: 10%;
+  //     right: 10%;
+  //     background: $neon-primary;
+  //   }
+  // }
+}
+
+.adjust-image {
+  width: 100%;
+  height: 100%;
+  object-position: center;
+  border-radius: inherit; //extra
+}
+.button-active {
+  background: var(--button-back);
+  &:hover {
+    background: var(--gradient);
+  }
+}
+.mobile {
+  z-index: 998;
+  top: 0rem;
+  height: -webkit-fill-available;
+  width: 14rem;
+  overflow-y: scroll;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.mobile.hidden {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+.mobile.visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+.hello {
+  cursor: pointer;
+}
+.profile {
+  // margin-top: 3rem;
+}
+@-webkit-keyframes animatetop {
+  from {
+    transform: translateX(0);
+    /* Start from below */
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    /* Move to final position */
+    opacity: 1;
+  }
+}
+@keyframes animatetop {
+  from {
+    transform: translateX(0);
+    /* Start from below */
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    /* Move to final position */
+    opacity: 1;
+  }
+}
+@media (max-width: 800px) {
+  .mobile {
+    z-index: 999;
+    transition: transform 0.5s ease-in-out, opacity 0.3s ease;
+    -webkit-animation-name: animatetop;
+    -webkit-animation-duration: 0.4s;
+    animation-name: animatetop;
+    animation-duration: 0.4s;
+    // opacity: 0;
+  }
+  .mobile-overlay {
+    // opacity: 0;
+  }
+}
+/* Common sidebar item style */
+.sidebar-item {
+  @apply flex items-center w-full h-12 px-3 gap-7 text-gray-400 relative transition-all duration-300;
+}
+.sidebar-item img {
+  @apply w-8 h-8;
+}
+.sidebar-item span {
+  @apply ml-2 text-base font-medium;
+}
+/* Active state (ribbon effect) */
+.sidebar-item.active {
+  @apply text-white font-semibold;
+}
+.sidebar-item.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  /* full height */
+  width: calc(100% - 0.5rem);
+  border: 3px solid #2EE4E8;
+  border-right: 20px solid transparent;
+  border-radius: 6px 0 0 6px;
+  /* thoda aur smooth */
+}
+.booderr {
+  border-right: 1px solid #2EE4E8;
+}
+
+
+
+
+
+
+
+.bonus-strip {
+  background: linear-gradient(90deg, rgba(0, 229, 255, 0.08), rgba(0, 0, 0, 0.6));
+  backdrop-filter: blur(6px);
+  border-radius: 14px;
+}
+
+/* Icon */
+.bonus-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+
+  background: rgba(125, 231, 229, 0.1);
+  border: 1px solid rgba(125, 231, 229, 0.3);
+
+  font-size: 18px;
+}
+
+/* Button */
+.claim-btn {
+  background: linear-gradient(135deg, #7de7e5, #00e5ff);
+  color: black;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+
+  transition: all 0.25s ease;
+  white-space: nowrap;
+
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.6);
+  }
+}
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 640px) {
+  .bonus-strip {
+    padding: 10px 12px;
+  }
+
+  .claim-btn {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  .bonus-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+}
+
+
+
+
+
+
+
+
+/* --- Theme Variables --- */
+$gold-primary: #61ebf0;
+$dark-navy: #131b26;
+$dark-bg: #0b0e14;
+$text-white: #ffffff;
+$text-gray: #ccc;
+
+/* --- Custom Button Component (Renamed to btn-new) --- */
+.btn-new {
+  border-radius: 13px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  background:
+  linear-gradient(
+      to bottom right,
+      #61ebf0 0%,
+      #103847 30%);
+  background-color: rgba(46, 142, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border: none;
+  padding: 2px; /* Gradient Border Thickness */
+  width: 100%;
+  
+  &:hover, &:focus {
+    background-color: #03B1B6;
+    box-shadow: 0 0 15px #0D2E3B;
+    outline: none;
+  }
+}
+
+.btn-new-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 11px; /* Inner Background */
+  background-color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0 20px;
+}
+
+/* --- Wrapper Specific Overrides --- */
+.copy-btn-wrapper {
+  height: 48px;
+  max-width: 140px;
+  font-size: 0.85rem;
+}
+
+.cta-btn-wrapper {
+  height: 60px;
+  margin-top: 25px;
+  font-size: 1rem;
+}
+
+/* --- Modal Layout Styling --- */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+.modal-gradient-wrapper {
+  background: linear-gradient(135deg, #61ebf0 0%, #103847 100%);
+  padding: 2px; /* This creates the thickness of your border */
+  border-radius: 18px; /* Slightly larger than the inner card */
+  width: 90%; 
+  max-width: 500px;
+}
+
+/* The actual modal content */
+.modal-card {
+  background: #1a1a1a; /* Must be solid to cover the wrapper's background */
+  border-radius: 16px; /* Should be 1-2px smaller than wrapper to look flush */
+  padding: 30px;
+  color: #fff;
+  position: relative;
+  /* Remove the old border property from here */
+  border: none;
+
+  .close-btn { 
+    position: absolute; top: 15px; right: 15px; 
+    background: none; border: none; color: $text-white; 
+    cursor: pointer; font-size: 1.2rem;
+  }
+
+  .title { 
+    color:#ffff;
+     text-align: center;
+      margin-bottom: 25px; 
+      letter-spacing: 1px;
+      font-size: 30px;
+  }
+
+  .link-wrapper {
+    display: flex; gap: 10px; margin-bottom: 25px;
+    input { 
+      flex: 1; background: #000; border: 1px solid #333; 
+      color: $text-gray; padding: 12px; border-radius: 11px; 
+    }
+  }
+
+  .rules-box {
+    background: rgba(255, 255, 255, 0.03); padding: 20px; 
+    border-radius: 10px; border: 1px solid #333;
+    h3 { margin: 0; color: $text-white; text-align: center; font-size: 1rem; }
+    .subtitle { text-align: center; color: #ffff; font-weight: bold; margin-bottom: 15px; }
+  }
+
+  .steps-container {
+    display: flex; flex-direction: column; gap: 10px;
+    .step { display: flex; align-items: center; gap: 15px; font-size: 0.9rem; color: $text-gray; }
+    .step-number { 
+      background: $gold-primary; color: #000; 
+      width: 24px; height: 24px; border-radius: 50%; 
+      display: flex; justify-content: center; align-items: center; 
+      font-weight: bold; flex-shrink: 0;
+    }
+  }
+}
+
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-floating {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-floating:hover {
+  animation-play-state: paused;
+  transform: scale(1.05); /* Optional: slight zoom effect on hover */
+  transition: transform 0.2s ease;
+}
