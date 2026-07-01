@@ -200,99 +200,69 @@ export class SpinnerComponent implements OnInit, OnDestroy {
   formattedTime: string = '';
   private countdownInterval: any;
 
-segmentColors: Record<string, string> = {
-  'seg-01': '#0F172A', // Deep navy (card base)
-  'seg-02': 'linear-gradient(135deg, #00E5D4, #00F0FF)', // Neon teal
-  'seg-03': '#111827', // Dark slate
-  'seg-04': '#00CFC0', // Slightly muted teal
-  'seg-05': '#0B1220', // Darker navy
-  'seg-06': '#00F0FF', // Bright cyan highlight
-  'seg-07': '#0E1A2B', // Blue-black
-  'seg-08': '#14D9C4', // Soft aqua
-  'seg-09': '#0A0F1C', // Almost black
-  'seg-10': '#1EE6D6', // Neon mint
-};
-readonly positionColors: string[] = [
-  '#0F172A',
-  'linear-gradient(135deg, #00E5D4, #00F0FF)',
-  '#111827',
-  '#00CFC0',
-  '#0B1220',
-  '#00F0FF',
-  '#0E1A2B',
-  '#14D9C4',
-  '#0A0F1C',
-  '#1EE6D6',
-];
-iconColors: Record<string, string> = {
-  'seg-01': '#FFD166', // Gold (bonus badge style)
-  'seg-02': '#FF9F43', // Orange (HOT badge glow)
-  'seg-03': '#00F5D4', // Neon aqua
-  'seg-04': '#A78BFA', // Soft purple (logo accents)
-  'seg-05': '#FFE66D', // Bright yellow
-  'seg-06': '#00E0FF', // Cyan glow
-  'seg-07': '#2AF598', // Green-teal neon
-  'seg-08': '#FFB86B', // Warm orange
-  'seg-09': '#00FFD1', // Mint neon
-  'seg-10': '#C4B5FD', // Light violet
-};
+  // --- Wheel geometry (SVG viewBox is 0 0 200 200, center 100,100) ---
+  private readonly WHEEL_VIEWBOX = 200;
+  private readonly WHEEL_R = 100;
+  private readonly TEXT_R = 50;
+  private readonly ICON_R = 72;
 
-  wheelGradient = this.buildWheelGradient();
-
-  getIconColor(segmentOrIndex: string | number): string {
-    if (typeof segmentOrIndex === 'number') {
-      const idx = segmentOrIndex;
-      const segId = this.segments[idx]?.id;
-      if (segId && this.iconColors[segId]) return this.iconColors[segId];
-
-      const base = this.positionColors[idx] || '#ffffff';
-     const finalColor = this.lightenColor(base, 35);
-      return finalColor;
-    }
-
-    const explicit = this.iconColors[segmentOrIndex];
-    if (explicit) return explicit;
-    const base = this.segmentColors[segmentOrIndex] || '#ffffff';
-    return this.lightenColor(base, 35);
+  private polar(radius: number, angleDeg: number): { x: number; y: number } {
+    const rad = (angleDeg * Math.PI) / 180;
+    return {
+      x: 100 + radius * Math.cos(rad),
+      y: 100 + radius * Math.sin(rad),
+    };
   }
 
-  private lightenColor(hex: string, amount: number): string {
-    const clean = hex.replace('#', '');
-    const normalized =
-      clean.length === 3
-        ? clean
-            .split('')
-            .map((c) => c + c)
-            .join('')
-        : clean;
-    const bigint = parseInt(normalized, 16);
-    let r = (bigint >> 16) & 255;
-    let g = (bigint >> 8) & 255;
-    let b = bigint & 255;
-
-    const pct = Math.max(0, Math.min(100, amount)) / 100;
-    r = Math.floor(r + (255 - r) * pct);
-    g = Math.floor(g + (255 - g) * pct);
-    b = Math.floor(b + (255 - b) * pct);
-
-    const toHex = (v: number) => v.toString(16).padStart(2, '0');
-    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+  private startAngle(i: number): number {
+    return -90 + i * this.segmentAngle;
   }
 
-  private buildWheelGradient(): string {
-    const slice = this.segmentAngle;
-  const borderWidth = 1; // 👈 thickness in degrees
-  const borderColor = '#0FF'; // 👈 neon border (match your theme)
-    const parts: string[] = [];
-    this.segments.forEach((s, i) => {
-      const start = i * slice;
-      const end = (i + 1) * slice + 0.25;
-      const color =
-        this.positionColors[i] || this.segmentColors[s.id] || '#444';
-    parts.push(`${borderColor} ${end - borderWidth}deg ${end}deg`);
-      parts.push(`${color} ${start}deg ${end}deg`);
-    });
-    return `conic-gradient(from -90deg, ${parts.join(',')})`;
+  private midAngle(i: number): number {
+    return this.startAngle(i) + this.segmentAngle / 2;
+  }
+
+  segmentPath(i: number): string {
+    const start = this.polar(this.WHEEL_R, this.startAngle(i));
+    const end = this.polar(this.WHEEL_R, this.startAngle(i) + this.segmentAngle);
+    const largeArc = this.segmentAngle > 180 ? 1 : 0;
+    return `M 100 100 L ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${this.WHEEL_R} ${this.WHEEL_R} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)} Z`;
+  }
+
+  segmentFill(i: number): string {
+    return i % 2 === 0 ? '#15203a' : '#1f2d4d';
+  }
+
+  textTransform(i: number): string {
+    const p = this.polar(this.TEXT_R, this.midAngle(i));
+    return `rotate(${this.midAngle(i) + 90} ${p.x.toFixed(2)} ${p.y.toFixed(2)})`;
+  }
+
+  textX(i: number): number {
+    return this.polar(this.TEXT_R, this.midAngle(i)).x;
+  }
+
+  textY(i: number): number {
+    return this.polar(this.TEXT_R, this.midAngle(i)).y;
+  }
+
+  iconLeft(i: number): string {
+    return `${(this.polar(this.ICON_R, this.midAngle(i)).x / this.WHEEL_VIEWBOX) * 100}%`;
+  }
+
+  iconTop(i: number): string {
+    return `${(this.polar(this.ICON_R, this.midAngle(i)).y / this.WHEEL_VIEWBOX) * 100}%`;
+  }
+
+  iconRotate(i: number): string {
+    return `${this.midAngle(i) + 90}deg`;
+  }
+
+  get hubSubText(): string {
+    if (this.isSpinning) return 'wait';
+    if (this.freeSpinAvailable) return 'free';
+    if (!this.isBalanceSufficient || !this.isSpinAllowed) return 'wait';
+    return '$' + this.spinAmount;
   }
 
   constructor(
@@ -395,8 +365,6 @@ iconColors: Record<string, string> = {
 
     this.segments = mapped.map((s) => ({ ...s }));
 
-    this.wheelGradient = this.buildWheelGradient();
-
     this.cdr.detectChanges();
   }
 
@@ -430,7 +398,6 @@ iconColors: Record<string, string> = {
     //   icon: icons[index % icons.length],
     // }));
 
-    this.wheelGradient = this.buildWheelGradient();
     this.isBalanceSufficient = true;
     this.isSpinAllowed = true;
     this.cdr.detectChanges();
