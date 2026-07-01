@@ -9,7 +9,7 @@
 
   position: relative;
   font-family: "Barlow Condensed", sans-serif;
-  max-width: 480px;
+  // max-width: 480px;
   margin: 0 auto;
   padding: 1rem 0 2rem;
 }
@@ -141,7 +141,11 @@
   inset: 0;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 50% 50%, rgba(231, 181, 63, 0.1), transparent 62%),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(231, 181, 63, 0.1),
+      transparent 62%
+    ),
     conic-gradient(
       from 0deg,
       var(--gold-dk),
@@ -401,13 +405,14 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  justify-content: center;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
 }
 
 .input-group {
   display: flex;
   align-items: center;
+  flex: 0 0 auto;
   border: 1px solid rgba(231, 181, 63, 0.4);
   border-radius: 12px;
   overflow: hidden;
@@ -451,13 +456,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: 1 1 auto;
   height: 48px;
   min-width: 160px;
   padding: 0 1.5rem;
   font-size: 0.95rem;
   font-weight: 800;
   color: var(--d0);
-  background: linear-gradient(135deg, var(--gold-lt), var(--gold) 60%, var(--gold-dk));
+  background: linear-gradient(
+    135deg,
+    var(--gold-lt),
+    var(--gold) 60%,
+    var(--gold-dk)
+  );
   border: none;
   border-radius: 12px;
   cursor: pointer;
