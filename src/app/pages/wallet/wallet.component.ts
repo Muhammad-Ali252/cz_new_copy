@@ -187,7 +187,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   }
   transactions: any[] = [];
   Debittransactions: any[] = [];
-  selectedTab: string = 'credit';
+  selectedTab: string = 'current';
   searchControl: string = '';
   showModal = false;
   showwithdrawModal = false;
