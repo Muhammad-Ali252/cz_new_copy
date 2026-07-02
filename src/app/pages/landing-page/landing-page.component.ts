@@ -47,12 +47,15 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './landing-page.component.scss',
 })
 export class LandingPageComponent implements OnInit {
+
+
   private toastr = inject(ToastrService);
   public pwaInstall = inject(PwaInstallService);
   public showInstallButton: boolean = true;
   isMobile: boolean = false;
   isLandingPage: boolean = true;
   activeLotteries: any = [];
+   activeSection: string = 'dashboard';
 
   constructor(
     private router: Router,
@@ -114,6 +117,13 @@ export class LandingPageComponent implements OnInit {
   RedirectToLogin(): void {
     this.router.navigate(['/login']);
   }
+   RedirectToRegister(): void {
+    this.router.navigate(['/SignUp']);
+  }
+
+
+
+
 
   async installApp(): Promise<void> {
     const result = await this.pwaInstall.promptInstall();

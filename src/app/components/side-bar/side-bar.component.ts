@@ -19,7 +19,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
   styleUrl: './side-bar.component.scss',
 })
 export class SideBarComponent implements OnInit, AfterViewInit {
-  isSidebarOpen = false;
+  isSidebarOpen = true;
   isMobile = false;
   faHouse = faHouse;
   // profileImage = 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
@@ -62,9 +62,14 @@ export class SideBarComponent implements OnInit, AfterViewInit {
     this.router.navigate(['/dashboard/edit-profile']);
   }
 
+  closeSidebar() {
+    if (this.isMobile) {
+      this.sidebarService.toggleSidebar();
+    }
+  }
+
   closeSidebarMobile() {
     if (this.isMobile) {
-      // this.isSidebarOpen = false;
       this.sidebarService.toggleSidebar();
     }
   }
@@ -77,7 +82,9 @@ export class SideBarComponent implements OnInit, AfterViewInit {
   }
   showLogoutModal() {
     this.isLogoutModalOpen = true;
-    this.isSidebarOpen = false;
+    if (this.isMobile) {
+      this.isSidebarOpen = false;
+    }
   }
 
   @HostListener('document:click', ['$event'])
@@ -86,7 +93,7 @@ export class SideBarComponent implements OnInit, AfterViewInit {
     const sidebar = document.querySelector('.mobile'); // Use the actual class name
 
     // Check if sidebar is not null before calling contains
-    if (sidebar && this.isSidebarOpen && !sidebar.contains(target)) {
+    if (this.isMobile && sidebar && this.isSidebarOpen && !sidebar.contains(target)) {
       this.isSidebarOpen = false; // Close the sidebar if clicked outside
     }
   }
@@ -100,8 +107,12 @@ export class SideBarComponent implements OnInit, AfterViewInit {
   isActive(path: string): boolean {
     return this.router.url === path;
   }
+  RedirectToWallet() {
+    this.router.navigate(['/dashboard/wallet']);
+    this.closeSidebar();
+  }
+
   RedirectToScratchCard() {
-    // this.router.navigate(['/dashboard/SectrechCards']);
     this.utilsService.toggleComponentVisibility(false);
     this.closeSidebarMobile();
   }

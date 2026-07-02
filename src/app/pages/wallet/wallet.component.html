@@ -1,643 +1,464 @@
 <app-loader></app-loader>
 
-<div class="wallet-container">
-  <!-- Page Header -->
-  <div class="wallet-header-section">
-    <h1 class="wallet-title">WALLET CENTRAL</h1>
-    <p class="wallet-subtitle">FUNDS, DEPOSITS, WITHDRAWALS, HISTORY</p>
+<!-- ==================== DESKTOP LAYOUT ==================== -->
+<div class="wallet-page">
+  <div class="page-title-section">
+    <h1 class="page-title">WALLET <span class="title-italic">CENTRAL</span></h1>
+    <p class="page-subtitle">FUNDS · DEPOSITS · WITHDRAWALS · HISTORY</p>
   </div>
 
-  <!-- Wallet Cards Row -->
-  <div class="wallet-cards-row">
-    <!-- Main Wallet Card -->
-    <div class="wallet-card main-wallet-card">
-      <div class="wallet-card-header">
-        <div class="wallet-card-label">
-          <span class="wallet-card-icon"></span>
-          MAIN WALLET
+  <!-- Wallet Cards -->
+  <div class="wallet-cards">
+    <!-- Main Wallet -->
+    <div class="wallet-card card-main">
+      <div class="card-top-row">
+        <div class="card-label">
+          <span class="label-dot dot-green"></span>
+          <span class="label-text">MAIN WALLET</span>
         </div>
-        <span class="active-badge">ACTIVE</span>
+        <span class="badge badge-green">ACTIVE</span>
       </div>
-      <div class="wallet-card-balance">
-        <span class="balance-amount">${{ showBalance ? integerBalance : "•••••" }}</span>
-        <button (click)="toggleBalance()" class="balance-toggle">
-          <fa-icon [icon]="showBalance ? showicon : hideicon"></fa-icon>
-        </button>
+      <div class="card-balance">
+        <span class="balance-value">${{ showBalance ? integerBalance : "0.00" }}</span>
       </div>
-      <p class="balance-label">TOTAL MAIN BALANCE</p>
-      <div class="wallet-card-actions">
-        <button (click)="openAddBalanceModal()" class="deposit-btn">
-          <span class="btn-icon">↓</span> DEPOSIT
+      <p class="card-sublabel">AVAILABLE BALANCE</p>
+      <div class="card-buttons">
+        <button class="btn-deposit" (click)="openAddBalanceModal()">
+          <span class="btn-icon">+</span> DEPOSIT
         </button>
-        <button (click)="openWithdrawBalanceModal()" class="withdraw-btn">
-          <span class="btn-icon">↑</span> WITHDRAW
+        <button class="btn-withdraw" (click)="openWithdrawBalanceModal()">
+          <span class="btn-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg></span> WITHDRAW
         </button>
       </div>
     </div>
 
-    <!-- Bonus Wallet Card -->
-    <div class="wallet-card bonus-wallet-card">
-      <div class="wallet-card-header">
-        <div class="wallet-card-label">
-          <span class="wallet-card-icon bonus-icon"></span>
-          BONUS WALLET
+    <!-- Bonus Wallet -->
+    <div class="wallet-card card-bonus">
+      <div class="card-top-row">
+        <div class="card-label">
+          <span class="label-dot dot-green"></span>
+          <span class="label-text">BONUS WALLET</span>
         </div>
-        <span class="bonus-active-badge">BONUS ACTIVE</span>
+        <span class="badge badge-green">BONUS ACTIVE</span>
       </div>
-      <div class="wallet-card-balance">
-        <span class="balance-amount bonus-amount">$4.00</span>
+      <div class="card-balance">
+        <span class="balance-value balance-gold">$4.00</span>
       </div>
-      <p class="balance-label">BONUS AVAILABLE</p>
-      <div class="bonus-info-row">
-        <div class="bonus-info-item">
-          <span class="bonus-info-label">REDEMPTION RATE</span>
-          <span class="bonus-info-value">1.5%</span>
+      <p class="card-sublabel">BONUS AVAILABLE</p>
+      <div class="bonus-details">
+        <div class="bonus-col">
+          <span class="bonus-col-label">REDEMPTION RATE</span>
+          <span class="bonus-col-value">10%</span>
         </div>
-        <div class="bonus-info-item">
-          <span class="bonus-info-label">STATUS</span>
-          <span class="bonus-info-value status-active">ACTIVE</span>
+        <div class="bonus-col">
+          <span class="bonus-col-label">STATUS</span>
+          <span class="bonus-col-value text-green">Active</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Transaction Section -->
-  <div class="transaction-section">
-    <!-- Tabs -->
-    <div class="transaction-tabs">
-      <button
-        class="transaction-tab"
-        [class.active]="selectedTab === 'current'"
-        (click)="selectedTab = 'current'"
-      >
-        CURRENT WALLET
-      </button>
-      <button
-        class="transaction-tab"
-        [class.active]="selectedTab === 'bonus'"
-        (click)="selectedTab = 'bonus'"
-      >
-        BONUS
-      </button>
+  <!-- Transactions Panel -->
+  <div class="transactions-panel">
+    <div class="tab-bar">
+      <button class="tab-btn tab-selected" [class.tab-selected]="selectedTab === 'current'"
+        (click)="selectedTab = 'current'">CURRENT WALLET</button>
+      <button class="tab-btn tab-unselected" [class.tab-selected]="selectedTab === 'bonus'"
+        (click)="selectedTab = 'bonus'">BONUS</button>
     </div>
 
-    <!-- Filter Row -->
-    <div class="filter-row">
+    <div class="filter-bar">
       <div class="filter-left">
-        <div class="dropdown-filter">
-          <button class="dropdown-btn" (click)="dropdownOpen = !dropdownOpen">
+        <div class="dropdown-wrap">
+          <button class="dropdown-trigger" (click)="dropdownOpen = !dropdownOpen">
             <span>{{ selectedFilter }}</span>
-            <span class="dropdown-arrow">▼</span>
+            <span class="caret">▼</span>
           </button>
-          <ul *ngIf="dropdownOpen" class="dropdown-menu">
-            <li><a (click)="selectFilter('All', $event)">All</a></li>
-            <li><a (click)="selectFilter('Credited', $event)">Credited</a></li>
-            <li><a (click)="selectFilter('Debited', $event)">Debited</a></li>
+          <ul class="dropdown-list" *ngIf="dropdownOpen">
+            <li (click)="selectFilter('All', $event)">All</li>
+            <li (click)="selectFilter('Credited', $event)">Credited</li>
+            <li (click)="selectFilter('Debited', $event)">Debited</li>
           </ul>
         </div>
       </div>
       <div class="filter-right">
-        <button class="limit-btn">LIMIT</button>
+        <button class="btn-limit">LIMIT</button>
       </div>
     </div>
 
-    <!-- Transaction Table Header -->
-    <div class="transaction-table-header">
-      <div class="th-col th-timestamp">TIMESTAMP</div>
-      <div class="th-col th-type">TYPE / METHOD</div>
-      <div class="th-col th-wallet">WALLET</div>
-      <div class="th-col th-status">STATUS</div>
-      <div class="th-col th-amount">AMOUNT</div>
+    <div class="table-head">
+      <div class="col col-date">TIMESTAMP</div>
+      <div class="col col-type">TYPE / METHOD</div>
+      <div class="col col-wallet">WALLET</div>
+      <div class="col col-status">STATUS</div>
+      <div class="col col-amount">AMOUNT</div>
     </div>
 
-    <!-- Transaction Rows -->
-    <div
-      #transactionTable
-      (scroll)="onScroll()"
-      class="transaction-table-body"
-      *ngIf="filteredTransactions.length > 0; else noRecord"
-    >
-      <div
-        *ngFor="let transaction of filteredTransactions; let i = index"
-        class="transaction-row"
-      >
-        <div class="td-col td-timestamp">
-          <span class="td-main">{{ transaction.time | localTime }}</span>
+    <div #transactionTable (scroll)="onScroll()" class="table-body"
+      *ngIf="filteredTransactions.length > 0; else noRecord">
+      <div *ngFor="let transaction of filteredTransactions; let i = index" class="table-row">
+        <div class="col col-date">
+          <span class="date-main">{{ transaction.time | localTime }}</span>
         </div>
-        <div class="td-col td-type">
-          <span
-            class="type-icon"
-            [ngClass]="{
-              'credit-icon': transaction.type === 'credit',
-              'debit-icon': transaction.type === 'debit'
-            }"
-          >●</span>
-          <span class="type-text">
-            {{ transaction.type === 'credit' ? 'CRYPTOCURRENCY' : transaction.source }}
-          </span>
+        <div class="col col-type">
+          <span class="type-index">{{ i + 1 }}</span>
+          <span class="type-label">{{ transaction.type === 'credit' ? 'CRYPTOCURRENCY' : (transaction.source |
+            uppercase) }}</span>
         </div>
-        <div class="td-col td-wallet">
-          <span class="wallet-badge current-badge">CURRENT</span>
+        <div class="col col-wallet">
+          <span class="wallet-tag">CURRENT</span>
         </div>
-        <div class="td-col td-status">
-          <span
-            class="status-badge"
-            [ngClass]="{
-              'status-pending': transaction.status === 'Pending',
-              'status-approved': transaction.status === 'Approved',
-              'status-decline': transaction.status === 'Decline'
-            }"
-          >
-            ● {{ transaction.status | uppercase }}
-            <span class="relative" *ngIf="transaction.status == 'Decline'">
-              <fa-icon [icon]="infoIcon" class="hover-icon"></fa-icon>
-              <div class="tooltip">Reason: {{ transaction?.comment }}</div>
-            </span>
+        <div class="col col-status">
+          <span class="status-tag" [class.sts-pending]="transaction.status === 'Pending'"
+            [class.sts-approved]="transaction.status === 'Approved'"
+            [class.sts-decline]="transaction.status === 'Decline'">
+            <span class="sts-dot"></span> {{ transaction.status | uppercase }}
           </span>
           <button
-            *ngIf="
-              transaction.type === 'debit' &&
-              transaction.source?.toLowerCase() === 'withdraw' &&
-              transaction.status === 'Pending'
-            "
-            (click)="openRejectionModal(transaction)"
-            class="cancel-btn-inline"
-          >
+            *ngIf="transaction.type === 'debit' && transaction.source?.toLowerCase() === 'withdraw' && transaction.status === 'Pending'"
+            (click)="openRejectionModal(transaction)" class="btn-cancel-row">
             <i class="fa-solid fa-circle-xmark"></i> CANCEL
           </button>
+          <span class="relative" *ngIf="transaction.status == 'Decline'">
+            <fa-icon [icon]="infoIcon" class="hover-icon"></fa-icon>
+            <div class="tooltip">Reason: {{ transaction?.comment }}</div>
+          </span>
         </div>
-        <div class="td-col td-amount">
-          <span
-            [ngClass]="{
-              'amount-credit': transaction.type === 'credit',
-              'amount-debit': transaction.type === 'debit'
-            }"
-          >
-            {{
-              transaction.type === 'credit'
-                ? '+'
-                : transaction.type === 'debit'
-                  ? '-'
-                  : ''
-            }}${{ transaction.balance.toLocaleString() }}
+        <div class="col col-amount">
+          <span class="amt" [class.amt-green]="transaction.type === 'credit'"
+            [class.amt-red]="transaction.type === 'debit'">
+            {{ transaction.type === 'credit' ? '+' : transaction.type === 'debit' ? '-' : '' }}${{
+            transaction.balance.toLocaleString() }}
           </span>
-          <span
-            *ngIf="transaction.type === 'debit' && transaction.netPaidAmount > 0"
-            class="paid-amount"
-          >
-            (${{ transaction.netPaidAmount }} paid)
-          </span>
+          <span class="amt-paid" *ngIf="transaction.type === 'debit' && transaction.netPaidAmount > 0">(${{
+            transaction.netPaidAmount }} paid)</span>
         </div>
       </div>
       <div id="sentinel"></div>
     </div>
 
     <ng-template #noRecord>
-      <div class="no-records-found">
+      <div class="empty-state">
         <p>No records found.</p>
       </div>
     </ng-template>
 
-    <!-- Redeem Footer -->
-    <div class="redeem-footer">
-      <span>REDEEM 2 - FEE: $1.21</span>
+    <div class="pagination-bar">
+      <span class="pagination-info">SHOWING {{ filteredTransactions.length }} - PAGE {{ currentPage }} OF 1</span>
+      <button class="pagination-next" (click)="currentPage = currentPage + 1" [disabled]="filteredTransactions.length < 10">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
     </div>
   </div>
 
-  <!-- Charts Section -->
-  <div class="charts-section">
-    <!-- Deposit History Chart -->
+  <!-- Charts Row -->
+  <div class="charts-row">
     <div class="chart-card">
-      <div class="chart-header">
-        <div class="chart-title">
-          <span class="chart-icon bar-icon">📊</span>
-          DEPOSIT HISTORY
+      <div class="chart-head">
+        <div class="chart-label">
+          <span class="chart-icon-box bar-box"></span>
+          <span class="chart-name">DEPOSIT HISTORY</span>
         </div>
-        <span class="chart-period">LAST 30 DAYS</span>
+        <span class="chart-range">LAST 30 DAYS</span>
       </div>
-      <div class="chart-placeholder deposit-chart">
-        <div class="chart-bars">
-          <div class="chart-bar" style="height: 15%"></div>
-          <div class="chart-bar" style="height: 10%"></div>
-          <div class="chart-bar" style="height: 8%"></div>
-          <div class="chart-bar" style="height: 5%"></div>
-          <div class="chart-bar" style="height: 3%"></div>
-          <div class="chart-bar" style="height: 2%"></div>
-          <div class="chart-bar" style="height: 1%"></div>
-          <div class="chart-bar highlight" style="height: 45%"></div>
-          <div class="chart-bar" style="height: 1%"></div>
-          <div class="chart-bar" style="height: 2%"></div>
-          <div class="chart-bar" style="height: 1%"></div>
-          <div class="chart-bar" style="height: 1%"></div>
-          <div class="chart-bar" style="height: 1%"></div>
-          <div class="chart-bar" style="height: 1%"></div>
+      <div class="chart-body">
+        <div class="y-axis">
+          <span>$20</span><span>$15</span><span>$10</span><span>$5</span><span>$0</span>
+        </div>
+        <div class="bar-chart">
+          <div class="bar" style="height:12%"></div>
+          <div class="bar" style="height:8%"></div>
+          <div class="bar" style="height:5%"></div>
+          <div class="bar" style="height:3%"></div>
+          <div class="bar" style="height:2%"></div>
+          <div class="bar" style="height:1%"></div>
+          <div class="bar" style="height:1%"></div>
+          <div class="bar bar-gold" style="height:55%"></div>
+          <div class="bar" style="height:1%"></div>
+          <div class="bar" style="height:2%"></div>
+          <div class="bar" style="height:1%"></div>
+          <div class="bar" style="height:1%"></div>
+          <div class="bar" style="height:1%"></div>
+          <div class="bar" style="height:1%"></div>
         </div>
       </div>
     </div>
 
-    <!-- Balance Trend Chart -->
     <div class="chart-card">
-      <div class="chart-header">
-        <div class="chart-title">
-          <span class="chart-icon line-icon">📈</span>
-          BALANCE TREND
+      <div class="chart-head">
+        <div class="chart-label">
+          <span class="chart-icon-box line-box"></span>
+          <span class="chart-name">BALANCE TREND</span>
         </div>
-        <span class="chart-period">LAST 30 DAYS</span>
+        <span class="chart-range">LAST 30 DAYS</span>
       </div>
-      <div class="chart-placeholder balance-trend-chart">
-        <svg viewBox="0 0 400 100" class="trend-svg">
+      <div class="chart-body chart-body-wide">
+        <svg viewBox="0 0 500 120" preserveAspectRatio="none" class="trend-svg">
           <defs>
-            <linearGradient id="trendGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" style="stop-color: #f59e0b; stop-opacity: 0.4" />
-              <stop offset="100%" style="stop-color: #f59e0b; stop-opacity: 0.05" />
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
             </linearGradient>
           </defs>
           <path
-            d="M0,80 L30,75 L60,72 L90,70 L120,68 L150,65 L180,62 L210,58 L240,52 L270,45 L300,38 L330,28 L360,18 L400,5 L400,100 L0,100 Z"
-            fill="url(#trendGradient)"
-          />
+            d="M0,100 L20,98 L50,96 L80,95 L110,93 L140,91 L170,88 L200,84 L230,78 L260,70 L290,60 L320,48 L350,35 L380,22 L410,14 L440,10 L470,8 L500,6 L500,120 L0,120 Z"
+            fill="url(#areaGrad)" />
           <path
-            d="M0,80 L30,75 L60,72 L90,70 L120,68 L150,65 L180,62 L210,58 L240,52 L270,45 L300,38 L330,28 L360,18 L400,5"
-            fill="none"
-            stroke="#f59e0b"
-            stroke-width="2"
-          />
+            d="M0,100 L20,98 L50,96 L80,95 L110,93 L140,91 L170,88 L200,84 L230,78 L260,70 L290,60 L320,48 L350,35 L380,22 L410,14 L440,10 L470,8 L500,6"
+            fill="none" stroke="#10b981" stroke-width="2" />
         </svg>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Mobile Transaction History -->
-<div class="wallet-container mobile-wallet">
-  <div class="transaction-section">
-    <div class="transaction-tabs">
-      <button
-        class="transaction-tab"
-        [class.active]="selectedTab === 'current'"
-        (click)="selectedTab = 'current'"
-      >
-        CURRENT WALLET
-      </button>
-      <button
-        class="transaction-tab"
-        [class.active]="selectedTab === 'bonus'"
-        (click)="selectedTab = 'bonus'"
-      >
-        BONUS
-      </button>
-    </div>
+<!-- ==================== MOBILE LAYOUT ==================== -->
+<div class="wallet-page mobile-only">
+  <div class="page-title-section">
+    <h1 class="page-title">WALLET <span class="title-italic">CENTRAL</span></h1>
+    <p class="page-subtitle">FUNDS · DEPOSITS · WITHDRAWALS · HISTORY</p>
+  </div>
 
-    <div
-      class="mobile-transaction-list"
-      (scroll)="onMobileScroll($event)"
-      *ngIf="filteredTransactions.length > 0; else noRecordMobile"
-    >
-      <div
-        *ngFor="let transaction of filteredTransactions; let i = index"
-        class="mobile-transaction-item"
-      >
+  <div class="wallet-cards wallet-cards-mobile">
+    <div class="wallet-card card-main">
+      <div class="card-top-row">
+        <div class="card-label">
+          <span class="label-dot dot-green"></span>
+          <span class="label-text">MAIN WALLET</span>
+        </div>
+        <span class="badge badge-green">ACTIVE</span>
+      </div>
+      <div class="card-balance">
+        <span class="balance-value">${{ showBalance ? integerBalance : "0.00" }}</span>
+      </div>
+      <p class="card-sublabel">AVAILABLE BALANCE</p>
+      <div class="card-buttons">
+        <button class="btn-deposit" (click)="openAddBalanceModal()"><span class="btn-icon">+</span> DEPOSIT</button>
+        <button class="btn-withdraw" (click)="openWithdrawBalanceModal()"><span class="btn-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+          WITHDRAW</button>
+      </div>
+    </div>
+    <!-- <div class="wallet-card card-bonus">
+      <div class="card-top-row">
+        <div class="card-label">
+          <span class="label-dot dot-green"></span>
+          <span class="label-text">BONUS WALLET</span>
+        </div>
+        <span class="badge badge-orange">● BONUS ACTIVE</span>
+      </div>
+      <div class="card-balance">
+        <span class="balance-value balance-gold">$4.00</span>
+      </div>
+      <p class="card-sublabel">BONUS AVAILABLE</p>
+      <div class="bonus-details">
+        <div class="bonus-col"><span class="bonus-col-label">REDEMPTION RATE</span><span class="bonus-col-value">1.5%</span></div>
+        <div class="bonus-col"><span class="bonus-col-label">STATUS</span><span class="bonus-col-value text-green">ACTIVE</span></div>
+      </div>
+    </div> -->
+  </div>
+
+  <div class="transactions-panel">
+    <div class="tab-bar">
+      <button class="tab-btn tab-selected" [class.tab-selected]="selectedTab === 'current'"
+        (click)="selectedTab = 'current'">CURRENT WALLET</button>
+      <button class="tab-btn tab-unselected" [class.tab-selected]="selectedTab === 'bonus'"
+        (click)="selectedTab = 'bonus'">BONUS</button>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-left">
+        <div class="dropdown-wrap">
+          <button class="dropdown-trigger" (click)="dropdownOpen = !dropdownOpen">
+            <span>{{ selectedFilter }}</span><span class="caret">▼</span>
+          </button>
+          <ul class="dropdown-list" *ngIf="dropdownOpen">
+            <li (click)="selectFilter('All', $event)">All</li>
+            <li (click)="selectFilter('Credited', $event)">Credited</li>
+            <li (click)="selectFilter('Debited', $event)">Debited</li>
+          </ul>
+        </div>
+      </div>
+      <div class="filter-right"><button class="btn-limit">LIMIT</button></div>
+    </div>
+    <div class="mobile-tx-list" (scroll)="onMobileScroll($event)"
+      *ngIf="filteredTransactions.length > 0; else noRecordMobile">
+      <div *ngFor="let tx of filteredTransactions; let i = index" class="mobile-tx-item">
         <div class="mobile-tx-left">
-          <span
-            class="type-icon"
-            [ngClass]="{
-              'credit-icon': transaction.type === 'credit',
-              'debit-icon': transaction.type === 'debit'
-            }"
-          >●</span>
+          <span class="type-index">{{ i + 1 }}</span>
           <div class="mobile-tx-info">
-            <span class="mobile-tx-method">
-              {{ transaction.type === 'credit' ? 'CRYPTOCURRENCY' : transaction.source }}
-            </span>
-            <span class="mobile-tx-time">{{ transaction.time | localTime }}</span>
+            <span class="mobile-tx-method">{{ tx.type === 'credit' ? 'CRYPTOCURRENCY' : (tx.source | uppercase)
+              }}</span>
+            <span class="mobile-tx-time">{{ tx.time | localTime }}</span>
           </div>
         </div>
         <div class="mobile-tx-right">
-          <span
-            [ngClass]="{
-              'amount-credit': transaction.type === 'credit',
-              'amount-debit': transaction.type === 'debit'
-            }"
-          >
-            {{
-              transaction.type === 'credit'
-                ? '+'
-                : transaction.type === 'debit'
-                  ? '-'
-                  : ''
-            }}${{ transaction.balance.toLocaleString() }}
+          <span class="amt" [class.amt-green]="tx.type === 'credit'" [class.amt-red]="tx.type === 'debit'">
+            {{ tx.type === 'credit' ? '+' : '-' }}${{ tx.balance.toLocaleString() }}
           </span>
-          <span class="status-badge status-pending" *ngIf="transaction.status === 'Pending'">
-            ● {{ transaction.status | uppercase }}
-          </span>
+          <span class="status-tag sts-pending" *ngIf="tx.status === 'Pending'"><span class="sts-dot"></span> {{
+            tx.status | uppercase }}</span>
         </div>
       </div>
     </div>
-
     <ng-template #noRecordMobile>
-      <div class="no-records-found">
+      <div class="empty-state">
         <p>No records found.</p>
       </div>
     </ng-template>
+    <div class="pagination-bar">
+      <span class="pagination-info">SHOWING {{ filteredTransactions.length }} - PAGE {{ currentPage }} OF 1</span>
+      <button class="pagination-next" (click)="currentPage = currentPage + 1" [disabled]="filteredTransactions.length < 10">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
   </div>
 </div>
 
-<!-- Add Balance Modal -->
-<div
-  *ngIf="showModal"
-  class="fixed inset-0 bg-black/80 flex items-center justify-center z-[999]"
-  (click)="hideWalletModal()"
->
-  <div
-    class="modal-container modal slide-up"
-    (click)="$event.stopPropagation()"
-  >
-    <!-- Header -->
-    <div class="modal-header">
-      <h2 class="modal-title">Add Balance</h2>
-      <button (click)="hideWalletModal()" class="modal-close">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<!-- ==================== ADD BALANCE MODAL ==================== -->
+<div *ngIf="showModal" class="modal-overlay" (click)="hideWalletModal()">
+  <div class="modal-box modal slide-up" (click)="$event.stopPropagation()">
+    <div class="modal-head">
+      <h2 class="modal-heading">Add Balance</h2>
+      <button class="modal-x" (click)="hideWalletModal()"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
+        </svg></button>
     </div>
-
-    <div class="modal-body">
-      <!-- Banner -->
-      <div class="modal-banner">
-        <img
-          src="https://cmax-2.pages.dev/assets/payments/walletbanner1.png"
-          alt="Balance Banner"
-          class="banner-image"
-        />
-      </div>
-
-      <!-- Total Balance -->
-      <div class="modal-total-balance">
-        Total Balance:
-        <span class="gold-text">${{ integerBalance }}</span>
-      </div>
-
-      <!-- Payment Methods -->
-      <div class="payment-methods-grid">
+    <div class="modal-content">
+      <div class="modal-banner"><img src="https://cmax-2.pages.dev/assets/payments/walletbanner1.png" alt="Banner"
+          class="banner-img" /></div>
+      <div class="modal-balance-line">Total Balance: <span class="gold">${{ integerBalance }}</span></div>
+      <div class="pay-methods-row">
         @for (account of withdrawPaymentMethods; track account.id) {
-          <div
-            class="payment-method-tile"
-            [class.selected]="selectedAccountType === account.name"
-            (click)="togglePayment(account.name, account.isActive, $event)"
-          >
-            <img [src]="account.bg_image" [alt]="account.name" class="payment-icon" />
-            <span class="payment-name">{{ account.name }}</span>
-            <div
-              *ngIf="account.name !== 'Card' && account.name !== 'CashApp'"
-              class="coming-soon-overlay"
-            >
-              <span>Coming Soon</span>
-            </div>
-          </div>
+        <div class="pay-tile" [class.pay-selected]="selectedAccountType === account.name"
+          (click)="togglePayment(account.name, account.isActive, $event)">
+          <img [src]="account.bg_image" [alt]="account.name" class="pay-tile-icon" />
+          <span class="pay-tile-name">{{ account.name }}</span>
+          <div *ngIf="account.name !== 'Card' && account.name !== 'CashApp'" class="soon-overlay"><span>Coming
+              Soon</span></div>
+        </div>
         }
       </div>
-
-      <!-- Card Form -->
-      <form [formGroup]="paymentForm" (ngSubmit)="pay()" *ngIf="showcard" class="payment-form">
-        <div class="form-field">
-          <input
-            type="number"
-            formControlName="cardNumber"
-            placeholder="Card Number"
-            class="form-input"
-          />
-          <div *ngIf="paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched" class="form-error">
-            Card number is required (13-16 digits).
+      <form [formGroup]="paymentForm" (ngSubmit)="pay()" *ngIf="showcard" class="pay-form">
+        <input type="number" formControlName="cardNumber" placeholder="Card Number" class="modal-input" />
+        <div *ngIf="paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched" class="field-err">
+          Card number is required (13-16 digits).</div>
+        <div class="input-row">
+          <div class="input-half"><input type="number" formControlName="month" placeholder="MM" class="modal-input" />
+            <div *ngIf="paymentForm.get('month')?.invalid && paymentForm.get('month')?.touched" class="field-err">Valid
+              month (01-12) is required.</div>
+          </div>
+          <div class="input-half"><input type="number" formControlName="year" placeholder="YYYY" class="modal-input" />
+            <div *ngIf="paymentForm.get('year')?.invalid && paymentForm.get('year')?.touched" class="field-err">Valid
+              4-digit year is required.</div>
           </div>
         </div>
-        <div class="form-row">
-          <div class="form-field half">
-            <input type="number" formControlName="month" placeholder="MM" class="form-input" />
-            <div *ngIf="paymentForm.get('month')?.invalid && paymentForm.get('month')?.touched" class="form-error">
-              Valid month (01-12) is required.
-            </div>
-          </div>
-          <div class="form-field half">
-            <input type="number" formControlName="year" placeholder="YYYY" class="form-input" />
-            <div *ngIf="paymentForm.get('year')?.invalid && paymentForm.get('year')?.touched" class="form-error">
-              Valid 4-digit year is required.
-            </div>
-          </div>
-        </div>
-        <div class="form-field">
-          <input type="number" formControlName="cvv" placeholder="CVV" class="form-input" />
-          <div *ngIf="paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched" class="form-error">
-            CVV is required (3 or 4 digits).
-          </div>
-        </div>
-        <div class="form-field">
-          <input type="number" formControlName="amount" placeholder="Amount" class="form-input" />
-          <div *ngIf="paymentForm.get('amount')?.invalid && paymentForm.get('amount')?.touched" class="form-error">
-            Amount is required (min $1).
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button (click)="hideWalletModal()" class="modal-cancel-btn">Close</button>
-          <button type="submit" class="modal-submit-btn">
-            Pay ${{ paymentForm.get("amount")?.value || "..." }} Now
-          </button>
+        <input type="number" formControlName="cvv" placeholder="CVV" class="modal-input" />
+        <div *ngIf="paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched" class="field-err">CVV is
+          required (3 or 4 digits).</div>
+        <input type="number" formControlName="amount" placeholder="Amount" class="modal-input" />
+        <div *ngIf="paymentForm.get('amount')?.invalid && paymentForm.get('amount')?.touched" class="field-err">Amount
+          is required (min $1).</div>
+        <div class="modal-btns">
+          <button type="button" (click)="hideWalletModal()" class="btn-m-cancel">Close</button>
+          <button type="submit" class="btn-m-submit">Pay ${{ paymentForm.get("amount")?.value || "..." }} Now</button>
         </div>
       </form>
-
-      <!-- Cash App Form -->
-      <form [formGroup]="cashappForm" (ngSubmit)="paycashApp()" *ngIf="showcashApp" class="payment-form">
-        <div class="form-field">
-          <input type="number" formControlName="amount" placeholder="Amount" class="form-input" />
-          <div *ngIf="cashappForm.get('amount')?.invalid && cashappForm.get('amount')?.touched" class="form-error">
-            Amount is required (min $1).
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button (click)="hideWalletModal()" class="modal-cancel-btn">Close</button>
-          <button type="submit" class="modal-submit-btn">
-            Pay ${{ cashappForm.get("amount")?.value || "..." }} Now
-          </button>
+      <form [formGroup]="cashappForm" (ngSubmit)="paycashApp()" *ngIf="showcashApp" class="pay-form">
+        <input type="number" formControlName="amount" placeholder="Amount" class="modal-input" />
+        <div *ngIf="cashappForm.get('amount')?.invalid && cashappForm.get('amount')?.touched" class="field-err">Amount
+          is required (min $1).</div>
+        <div class="modal-btns">
+          <button type="button" (click)="hideWalletModal()" class="btn-m-cancel">Close</button>
+          <button type="submit" class="btn-m-submit">Pay ${{ cashappForm.get("amount")?.value || "..." }} Now</button>
         </div>
       </form>
     </div>
   </div>
 </div>
 
-<!-- Withdraw Modal -->
-<div
-  *ngIf="showwithdrawModal"
-  class="fixed inset-0 bg-black/80 flex items-center justify-center z-[999]"
-  (click)="hideWithdrawModal()"
->
-  <div
-    class="modal-container modal slide-up z-50"
-    (click)="$event.stopPropagation()"
-  >
-    <!-- Header -->
-    <div class="modal-header">
-      <h2 class="modal-title">Withdraw Balance</h2>
-      <button (click)="hideWithdrawModal()" class="modal-close">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<!-- ==================== WITHDRAW MODAL ==================== -->
+<div *ngIf="showwithdrawModal" class="modal-overlay" (click)="hideWithdrawModal()">
+  <div class="modal-box modal slide-up z-50" (click)="$event.stopPropagation()">
+    <div class="modal-head">
+      <h2 class="modal-heading">Withdraw Balance</h2>
+      <button class="modal-x" (click)="hideWithdrawModal()"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
+        </svg></button>
     </div>
-
-    <div class="modal-body">
-      <!-- Total Balance -->
-      <div class="modal-total-balance">
-        Total Balance:
-        <span class="gold-text">${{ integerBalance }}</span>
-      </div>
-
-      <!-- Payment Methods -->
-      <div class="withdrawal-methods-grid">
+    <div class="modal-content">
+      <div class="modal-balance-line">Total Balance: <span class="gold">${{ integerBalance }}</span></div>
+      <div class="withdraw-methods">
         @for (account of withdrawPaymentMethods; track account.id) {
-          @if (account.isActive) {
-            <div
-              class="withdrawal-tile"
-              [class.is-active-withdrawal]="selectedAccountType === account.name"
-              (click)="togglePayment(account.name, account.isActive, $event)"
-            >
-              @if (selectedAccountType === account.name) {
-                <div class="withdrawal-active-badge">
-                  <fa-icon [icon]="faCheck"></fa-icon>
-                </div>
-              }
-              <div class="withdrawal-tile-content">
-                <div class="withdrawal-icon-container">
-                  <img [src]="account.bg_image" [alt]="account.name" />
-                </div>
-                <div class="withdrawal-method-label">
-                  <span class="withdrawal-title">{{ account.name }}</span>
-                </div>
-              </div>
-            </div>
+        @if (account.isActive) {
+        <div class="withdraw-tile" [class.wt-active]="selectedAccountType === account.name"
+          (click)="togglePayment(account.name, account.isActive, $event)">
+          @if (selectedAccountType === account.name) { <div class="wt-check"><fa-icon [icon]="faCheck"></fa-icon></div>
           }
+          <div class="wt-inner">
+            <div class="wt-icon"><img [src]="account.bg_image" [alt]="account.name" /></div><span class="wt-label">{{
+              account.name }}</span>
+          </div>
+        </div>
+        }
         }
       </div>
-
-      <!-- Withdraw Amount -->
-      <div class="form-field">
-        <label class="form-label">Withdraw Amount</label>
-        <input
-          [(ngModel)]="amouttowithdraw"
-          (input)="removeZero($event)"
-          type="number"
-          class="form-input"
-          placeholder="Enter amount"
-        />
-      </div>
-
-      <!-- Tip Amount -->
-      <div class="form-field">
-        <label class="form-label">Tip Amount</label>
-        <input
-          [(ngModel)]="tipAmount"
-          (input)="removeZero($event)"
-          type="number"
-          class="form-input"
-          placeholder="Enter Tip amount"
-        />
-      </div>
-
-      <!-- Account Info -->
-      <div *ngIf="selectedAccountType && selectedAccountType !== ''" class="account-info-section">
-        <div class="form-field">
-          <label class="form-label">Account Title</label>
-          <input
-            placeholder="Enter account title"
-            [(ngModel)]="accountInfo"
-            class="form-input"
-          />
-        </div>
-
-        <div class="form-field">
-          <label class="form-label">Account Number / Tag</label>
-          <input
-            placeholder="Enter account number or tag"
-            [(ngModel)]="Customertag"
-            class="form-input"
-          />
-        </div>
-
-        <div class="form-field">
-          <label class="form-label">Upload QR Code</label>
-          <div class="file-upload-area">
-            <input id="receipt" type="file" (change)="onFileSelected($event)" class="hidden" accept="image/*" />
-            <label for="receipt" class="file-upload-btn">
-              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <div class="form-group-m"><label class="form-lbl">Withdraw Amount</label><input [(ngModel)]="amouttowithdraw"
+          (input)="removeZero($event)" type="number" class="modal-input" placeholder="Enter amount" /></div>
+      <div class="form-group-m"><label class="form-lbl">Tip Amount</label><input [(ngModel)]="tipAmount"
+          (input)="removeZero($event)" type="number" class="modal-input" placeholder="Enter Tip amount" /></div>
+      <div *ngIf="selectedAccountType && selectedAccountType !== ''" class="account-fields">
+        <div class="form-group-m"><label class="form-lbl">Account Title</label><input placeholder="Enter account title"
+            [(ngModel)]="accountInfo" class="modal-input" /></div>
+        <div class="form-group-m"><label class="form-lbl">Account Number / Tag</label><input
+            placeholder="Enter account number or tag" [(ngModel)]="Customertag" class="modal-input" /></div>
+        <div class="form-group-m">
+          <label class="form-lbl">Upload QR Code</label>
+          <div class="file-row">
+            <input id="receipt" type="file" (change)="onFileSelected($event)" class="hidden-input" accept="image/*" />
+            <label for="receipt" class="file-label"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-              </svg>
-              Upload QR Code
-            </label>
-            <div *ngIf="uploadProfileImage" class="file-preview">
-              <img [src]="uploadProfileImage" alt="Selected Image" class="preview-image" />
-              <button (click)="clearSelection()" class="remove-file-btn">✕</button>
-            </div>
+              </svg>Upload QR Code</label>
+            <div *ngIf="uploadProfileImage" class="file-thumb"><img [src]="uploadProfileImage" alt="Preview"
+                class="thumb-img" /><button (click)="clearSelection()" class="thumb-remove">✕</button></div>
           </div>
         </div>
       </div>
-
-      <!-- Buttons -->
-      <div class="modal-actions">
-        <button (click)="hideWithdrawModal()" class="modal-cancel-btn">Cancel</button>
-        <button (click)="createWithdrawRequest()" class="modal-submit-btn">Withdraw</button>
+      <div class="modal-btns">
+        <button type="button" (click)="hideWithdrawModal()" class="btn-m-cancel">Cancel</button>
+        <button type="button" (click)="createWithdrawRequest()" class="btn-m-submit">Withdraw</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Rejection Reason Modal -->
-<div
-  *ngIf="showRejectionModal"
-  class="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
-  (click)="closeRejectionModal()"
->
-  <div
-    class="rejection-modal modal slide-up"
-    (click)="$event.stopPropagation()"
-  >
-    <!-- Modal Header -->
-    <div class="rejection-header">
-      <h3 class="rejection-title">
-        <i class="fa-solid fa-circle-exclamation text-red-500"></i>
-        Cancel Withdrawal
-      </h3>
-      <button (click)="closeRejectionModal()" class="modal-close">
-        <i class="fa-solid fa-xmark text-xl"></i>
-      </button>
+<!-- ==================== REJECTION MODAL ==================== -->
+<div *ngIf="showRejectionModal" class="modal-overlay" (click)="closeRejectionModal()">
+  <div class="rejection-box modal slide-up" (click)="$event.stopPropagation()">
+    <div class="rej-head">
+      <h3 class="rej-title"><i class="fa-solid fa-circle-exclamation text-red-500"></i> Cancel Withdrawal</h3>
+      <button class="modal-x" (click)="closeRejectionModal()"><i class="fa-solid fa-xmark text-xl"></i></button>
     </div>
-
-    <!-- Modal Body -->
-    <div class="rejection-body">
-      <p class="rejection-description">
-        Are you sure you want to cancel this withdrawal request? Please provide
-        a reason for the cancellation below.
-      </p>
-      <div class="rejection-field">
-        <label class="form-label">Cancellation Reason <span class="text-red-500">*</span></label>
-        <textarea
-          [(ngModel)]="rejectionReason"
-          placeholder="e.g. Changed my mind, need to update details..."
-          class="rejection-textarea"
-        ></textarea>
-      </div>
+    <div class="rej-body">
+      <p class="rej-desc">Are you sure you want to cancel this withdrawal request? Please provide a reason for the
+        cancellation below.</p>
+      <div class="form-group-m"><label class="form-lbl">Cancellation Reason <span
+            class="text-red-500">*</span></label><textarea [(ngModel)]="rejectionReason"
+          placeholder="e.g. Changed my mind, need to update details..." class="rej-textarea"></textarea></div>
     </div>
-
-    <!-- Modal Footer -->
-    <div class="rejection-footer">
-      <button (click)="closeRejectionModal()" class="rejection-back-btn">Go Back</button>
-      <button
-        (click)="confirmRejection()"
-        [disabled]="!rejectionReason.trim()"
-        class="rejection-confirm-btn"
-      >
-        Confirm Cancel
-      </button>
+    <div class="rej-foot">
+      <button (click)="closeRejectionModal()" class="rej-back">Go Back</button>
+      <button (click)="confirmRejection()" [disabled]="!rejectionReason.trim()" class="rej-confirm">Confirm
+        Cancel</button>
     </div>
   </div>
 </div>

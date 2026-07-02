@@ -1,12 +1,154 @@
-.active-tab {
-  color: #7de7e5 !important;
+/* ===== Desktop Footer ===== */
+.app-footer {
+  background: #0b0f1a;
+  border-top: 1px solid #1e293b;
+  padding: 0.75rem 0;
 }
 
-.active-tab svg {
-  stroke: #7de7e5 !important;
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0 2rem;
 }
 
-.wallet-icon {
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.footer-brand-icon {
+  color: #eab308;
+  font-size: 1.1rem;
+}
+
+.footer-brand-text {
+  color: #f1f5f9;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer-link {
+  color: #94a3b8;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: #eab308;
+}
+
+.footer-copyright {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.copyright-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* ===== Mobile Bottom Nav ===== */
+.mobile-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: #0b0f1a;
+  border-top: 1px solid #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 0.5rem;
+  z-index: 999;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  color: #94a3b8;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 0.25rem 0.5rem;
+}
+
+.nav-item:hover,
+.nav-item.active-tab {
+  color: #eab308;
+}
+
+.nav-item.active-tab .nav-icon {
+  stroke: #eab308;
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.wallet-nav-icon {
   font-size: 1rem;
-  margin-right: 8px;
+}
+
+.nav-label {
+  font-size: 0.6rem;
+  font-weight: 500;
+}
+
+.chat-badge {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  background: #eab308;
+  color: #000;
+  font-size: 0.5rem;
+  font-weight: 700;
+  min-width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2px;
+}
+
+/* ===== Responsive ===== */
+@media (min-width: 800px) {
+  .mobile-nav {
+    display: none !important;
+  }
+}
+
+@media (max-width: 799px) {
+  .app-footer {
+    display: none !important;
+  }
 }
