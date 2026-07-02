@@ -11,31 +11,15 @@
     class="mx-auto px-4 sm:px-8 md:px-14 h-full flex justify-between items-center"
   >
     <a class="flex items-center gap-2 cursor-pointer">
-      <div class="w-[36px] h-[36px] flex-shrink-0">
-        <svg viewBox="0 0 100 100" class="w-full h-full">
-          <polygon
-            points="50 1, 93 25, 93 75, 50 99, 7 75, 7 25"
-            fill="none"
-            stroke="#eab308"
-            stroke-width="4"
-          />
-          <text
-            x="50"
-            y="60"
-            text-anchor="middle"
-            fill="#eab308"
-            font-size="38"
-            font-weight="bold"
-          >
-            R
-          </text>
-        </svg>
-      </div>
-      <span
-        class="text-[1rem] font-extrabold text-white tracking-[1px] whitespace-nowrap"
+      <div
+        class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center"
       >
-        RUSH <span class="italic font-[900] text-[#eab308]">PLAYS</span>
-      </span>
+        <img
+          src="Logo/logo-opt.webp"
+          alt="Rush Plays Logo"
+          class="brand__logo-img"
+        />
+      </div>
     </a>
 
     <div class="flex items-center gap-5 sm:gap-6">
@@ -414,6 +398,7 @@
       </div>
     </div>
   </div>
+
   <!-- <div class="pt-8">
     <div
       class="flex flex-col lg:flex-row flex-nowrap overflow-x-auto lg:overflow-visible items-center justify-start lg:justify-center gap-6 px-4">
@@ -465,7 +450,56 @@
 <app-highlight-card></app-highlight-card>
 <app-hero-section></app-hero-section>
 <!-- <app-game-promo-banner></app-game-promo-banner> -->
-<app-footer></app-footer>
+<footer class="landing-footer-bar">
+  <div class="footer-inner">
+    <div
+      class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center"
+    >
+      <img
+        src="Logo/logo-opt.webp"
+        alt="Rush Plays Logo"
+        class="brand__logo-img"
+      />
+    </div>
+
+    <nav class="footer-nav">
+      <a
+        class="footer-nav-item"
+        [class.active]="activeFooterSection === 'dashboard'"
+        (click)="scrollTo('games-section'); activeFooterSection = 'dashboard'"
+      >
+        Dashboard
+      </a>
+      <a
+        class="footer-nav-item"
+        [class.active]="activeFooterSection === 'wallet'"
+        (click)="scrollTo('wallet-section'); activeFooterSection = 'wallet'"
+      >
+        Wallet
+      </a>
+      <a
+        class="footer-nav-item"
+        [class.active]="activeFooterSection === 'privacy'"
+        (click)="scrollTo('privacy-section'); activeFooterSection = 'privacy'"
+      >
+        Privacy
+      </a>
+      <a
+        class="footer-nav-item"
+        [class.active]="activeFooterSection === 'terms'"
+        (click)="scrollTo('terms-section'); activeFooterSection = 'terms'"
+      >
+        Terms
+      </a>
+    </nav>
+
+    <div class="footer-right">
+      <span class="footer-copyright">
+        <span class="copyright-dot"></span> © 2026 CASINOZE.
+      </span>
+    </div>
+  </div>
+</footer>
 
 <!-- <app-game-promo-banner></app-game-promo-banner> -->
 
