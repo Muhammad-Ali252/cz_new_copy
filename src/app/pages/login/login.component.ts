@@ -7,6 +7,9 @@ import {
   Inject,
   inject,
   ChangeDetectorRef,
+  Input,
+  Output,
+  EventEmitter,
 } from '@angular/core';
 import {
   FormBuilder,
@@ -62,6 +65,10 @@ export class LoginComponent implements OnInit {
   showpassword: boolean = false;
   showicon = faEye;
   hideicon = faEyeSlash;
+  @Input() isPopup = false;
+  @Output() closed = new EventEmitter<void>();
+  @Output() forgotPasswordRequested = new EventEmitter<void>();
+  @Output() signUpRequested = new EventEmitter<void>();
   private readonly _route: ActivatedRoute = inject(ActivatedRoute);
 
   constructor(
@@ -503,7 +510,29 @@ console.log('Final API URL:', apiUrl);
   }
 
   closeLogin() {
-    this.router.navigate(['/']);
+    if (this.isPopup) {
+      this.closed.emit();
+    } else {
+      this.router.navigate(['/']);
+    }
+  }
+
+  requestForgotPassword(event: Event) {
+    event.preventDefault();
+    if (this.isPopup) {
+      this.forgotPasswordRequested.emit();
+    } else {
+      this.router.navigate(['/ForgotPassword']);
+    }
+  }
+
+  requestSignUp(event: Event) {
+    event.preventDefault();
+    if (this.isPopup) {
+      this.signUpRequested.emit();
+    } else {
+      this.router.navigate(['/SignUp']);
+    }
   }
 
   get isMusicMuted(): boolean {

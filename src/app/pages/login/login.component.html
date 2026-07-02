@@ -54,7 +54,7 @@
             <input type="checkbox" formControlName="rememberMe" class="remember-checkbox" />
             Remember me
           </label>
-          <a routerLink="/ForgotPassword" class="forgot-link">Forgot?</a>
+          <button type="button" class="forgot-link-button" (click)="requestForgotPassword($event)">Forgot?</button>
         </div>
 
         <button type="submit" [disabled]="loginForm.invalid" class="primary-button">
@@ -74,7 +74,7 @@
 
       <p class="signup-text">
         No account?
-        <a routerLink="/SignUp">Create one free →</a>
+        <button type="button" class="signup-link-button" (click)="requestSignUp($event)">Create one free →</button>
       </p>
     </div>
   </div>

@@ -23,6 +23,9 @@ import { HighlightCardComponent } from './highlight-card/highlight-card.componen
 import { GameService } from '../../Services/game.service';
 import { PwaInstallService } from '../../Services/pwa-install.service';
 import { ToastrService } from 'ngx-toastr';
+import { LoginComponent } from '../login/login.component';
+import { SignupComponent } from '../signup/signup.component';
+import { ForgotPasswordComponent } from '../forgot-password/forgot-password.component';
 
 @Component({
   selector: 'app-landing-page',
@@ -42,6 +45,9 @@ import { ToastrService } from 'ngx-toastr';
     HeroSectionComponent,
     FooterComponent,
     HighlightCardComponent,
+    LoginComponent,
+    SignupComponent,
+    ForgotPasswordComponent,
   ],
   templateUrl: './landing-page.component.html',
   styleUrl: './landing-page.component.scss',
@@ -57,6 +63,7 @@ export class LandingPageComponent implements OnInit {
   activeLotteries: any = [];
    activeSection: string = 'dashboard';
    activeFooterSection: string = 'dashboard';
+  activeAuthModal: 'login' | 'signup' | 'forgot' | null = null;
 
   constructor(
     private router: Router,
@@ -116,10 +123,18 @@ export class LandingPageComponent implements OnInit {
   }
 
   RedirectToLogin(): void {
-    this.router.navigate(['/login']);
+    this.activeAuthModal = 'login';
   }
    RedirectToRegister(): void {
-    this.router.navigate(['/SignUp']);
+    this.activeAuthModal = 'signup';
+  }
+
+  openAuthModal(type: 'login' | 'signup' | 'forgot'): void {
+    this.activeAuthModal = type;
+  }
+
+  closeAuthModal(): void {
+    this.activeAuthModal = null;
   }
 
 

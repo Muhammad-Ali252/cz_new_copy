@@ -6,6 +6,9 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   PLATFORM_ID,
   ChangeDetectorRef,
+  Input,
+  Output,
+  EventEmitter,
 } from '@angular/core';
 import {
   FormBuilder,
@@ -79,6 +82,9 @@ export class SignupComponent implements OnInit, AfterViewInit {
     special: false,
   };
   showPasswordErrorsOnSubmit: boolean = false;
+  @Input() isPopup = false;
+  @Output() closed = new EventEmitter<void>();
+  @Output() switchToLogin = new EventEmitter<void>();
 
   // slides: Slide[] = [
   //   {
@@ -184,10 +190,10 @@ export class SignupComponent implements OnInit, AfterViewInit {
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, passwordValidator()]],
       confirmPassword: ['', Validators.required],
-      dobDay: ['', Validators.required],
-      dobMonth: ['', Validators.required],
-      dobYear: ['', Validators.required],
-      gender: ['', Validators.required]
+      // dobDay: ['', Validators.required],
+      // dobMonth: ['', Validators.required],
+      // dobYear: ['', Validators.required],
+      // gender: ['', Validators.required]
     },
     { validators: passwordMatchValidator() }
   );
@@ -337,7 +343,20 @@ export class SignupComponent implements OnInit, AfterViewInit {
   }
 
   closeSignup(): void {
-    this.router.navigate(['/']);
+    if (this.isPopup) {
+      this.closed.emit();
+    } else {
+      this.router.navigate(['/']);
+    }
+  }
+
+  openLoginPopup(event: Event): void {
+    event.preventDefault();
+    if (this.isPopup) {
+      this.switchToLogin.emit();
+    } else {
+      this.router.navigate(['/login']);
+    }
   }
 
   trackByFn(index: number, slide: Slide): string {
