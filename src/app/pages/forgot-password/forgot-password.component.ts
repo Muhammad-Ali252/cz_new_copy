@@ -1,4 +1,4 @@
-import { Component,OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -22,6 +22,9 @@ import { ErrorhandlingService } from '../../Services/error-handling.service';
 })
 export class ForgotPasswordComponent {
   forgotPasswordForm: FormGroup;
+  @Input() isPopup = false;
+  @Output() closed = new EventEmitter<void>();
+  @Output() backToLogin = new EventEmitter<void>();
 
   constructor(
 
@@ -117,12 +120,14 @@ onSubmit() {
                 closeButton: true,
               }
             );
-            // Navigate to ForgotChangePasswordComponent and pass email
-            this.router.navigate(['/ForgotChangePassword'], {
-              queryParams: { email: email }, 
-            });
+            if (this.isPopup) {
+              this.closed.emit();
+            } else {
+              this.router.navigate(['/ForgotChangePassword'], {
+                queryParams: { email: email },
+              });
+            }
             this.loaderService.hide();
-            // console.log('first' + email);
           } else { 
             // this.toastr.error(
             //   response?.errorMessage || 'Failed to send password reset email. Please try again.',
@@ -149,6 +154,10 @@ onSubmit() {
 
 
 goBack() {
-      this.router.navigate(['/login']);
+      if (this.isPopup) {
+        this.backToLogin.emit();
+      } else {
+        this.router.navigate(['/login']);
+      }
     }
 }
