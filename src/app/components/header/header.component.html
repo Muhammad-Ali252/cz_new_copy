@@ -1,440 +1,251 @@
 <app-loader></app-loader>
-<header *ngIf="isScreenWidthLessThan800() && !isTreasurePickRoute()" class="body-font sticky z-[997] w-[100%] top-0">
-  <div *ngIf="isDashboardRoute()" class="text-[var(--text)] bg-[var(--nav-Background)]">
-    <div class="relative flex justify-between items-center px-2 pt-5 pb-1 md:p-5" *ngIf="isDashboardRoute()">
-      <a class="flex title-font font-medium items-center">
-        <img src="https://cmax-banners.pages.dev/assets/hr-logo.png" alt="Logo" class="mr-2 h-16" />
+
+<!-- Mobile Header -->
+<header *ngIf="isScreenWidthLessThan800() && !isTreasurePickRoute()" class="mobile-header sticky z-[997] w-full top-0">
+  <div *ngIf="isDashboardRoute()" class="header-bg">
+    <div class="header-inner">
+      <!-- Logo -->
+      <a class="logo-link">
+        <div class="hexagon-logo">
+          <svg viewBox="0 0 100 100" class="hexagon-svg">
+            <polygon points="50 1, 93 25, 93 75, 50 99, 7 75, 7 25" fill="none" stroke="#eab308" stroke-width="3"/>
+            <text x="50" y="42" text-anchor="middle" fill="#eab308" font-size="11" font-weight="bold">RUSH</text>
+            <text x="50" y="62" text-anchor="middle" fill="#ffffff" font-size="13" font-style="italic" font-weight="bold">PLAYS</text>
+          </svg>
+        </div>
       </a>
 
-      <div class="flex items-center">
+      <!-- Right Actions -->
+      <div class="header-actions">
+        <!-- Wallet Display -->
+        <div class="wallet-display" (click)="RedirectToWallet()">
+          <i class="fas fa-wallet wallet-icon"></i>
+          <span class="wallet-amount">${{ walletAmount | number:'1.0-0' }}</span>
+        </div>
 
-        <button (click)="toggleMusic()" class="text-white text-[1.5rem] flex items-center justify-center w-10 h-10">
-          <i *ngIf="isMuted" class="fa fa-volume-mute --gradient-icon"></i>
-          <i *ngIf="!isMuted" class="fa fa-volume-up --gradient-icon"></i>
-        </button>
+        <!-- Bonus -->
+        <div class="bonus-display">
+          <i class="fas fa-coins bonus-icon"></i>
+          <span class="bonus-amount">$4.00</span>
+        </div>
 
-        <button (click)="toggleNotifications()" class="relative flex items-center justify-center w-10 h-10">
-          <i class="fas fa-bell --gradient-icon text-[1.5rem] "></i>
-          <span *ngIf="notifications.length > 0"
-            class="absolute -top-2 -right-2 flex justify-center items-center w-5 h-5 rounded-full bg-[#A6EFEF] text-black text-xs font-bold">
+        <!-- Notification Bell -->
+        <button class="icon-btn" (click)="toggleNotifications()">
+          <i class="fas fa-bell"></i>
+          <span *ngIf="notifications.length > 0" class="notification-badge">
             {{ notifications.length >= 10 ? "9+" : notifications.length }}
           </span>
         </button>
 
-        <!-- Show Notifications Component -->
-        <app-notifications *ngIf="showNotifications"
-          (closeNotification)="showNotifications = false"></app-notifications>
-
-        <button class="wallet-btn" (click)="RedirectToWallet()">
-      <div class="w-head">
-              <span class="wallet-amount2">+</span>
-              <img src="https://cmax.pages.dev/assets/icons/coins.png" class="h-6 w-6 mr-2" alt="coins" />
-      </div>
-          <span class="wallet-amount">${{ walletAmount | number:'1.0-0' }}</span>
+        <!-- Profile Avatar -->
+        <button class="avatar-btn" (click)="toggleDropdown($event)">
+          <img [src]="profileImage" alt="Profile" class="avatar-img" />
         </button>
 
         <!-- Dropdown menu -->
-        <div *ngIf="isDropdownOpen"
-          class="absolute right-0 mt-2 w-56 bg-[#0A0A0A] rounded-2xl shadow-lg border border-gray-800 top-14">
-          <div class="px-4 py-3">
-            <div class="flex items-center space-x-3">
-              <img [src]="profileImage" alt="Profile" class="w-10 h-10 rounded-full" />
-              <span class="text-white ml-2" [title]="username">👑{{ username | slice : 0 : 8 }}
-                <span *ngIf="(username || '').length > 8">..</span> ツ</span>
-            </div>
+        <div *ngIf="isDropdownOpen" class="dropdown-menu">
+          <div class="dropdown-header">
+            <img [src]="profileImage" alt="Profile" class="dropdown-avatar" />
+            <span class="dropdown-username" [title]="username">{{ username | slice : 0 : 12 }}<span *ngIf="(username || '').length > 12">..</span></span>
           </div>
-
-          <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-gray-700 to-transparent"></div>
-
-          <div class="py-2">
-            <!-- <span class="block px-4 py-2 text-white hover:bg-gray-800/50 transition-colors">
-            Upload Image
-          </span> -->
-            <span class="block px-4 py-2 text-white hover:bg-gray-800/50 transition-colors cursor-pointer"
-              (click)="saveUserProfileImage()">
-              Upload Image
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-items">
+            <span class="dropdown-item" (click)="saveUserProfileImage()">Upload Photo</span>
+            <span class="dropdown-item" (click)="deleteUserProfileImage()">Remove Photo</span>
+            <span class="dropdown-item" (click)="redirecttochngPass()">Update Password</span>
+            <span class="dropdown-item" (click)="redirecttoTermsConditions()">Terms & Conditions</span>
+            <span class="dropdown-item" (click)="redirectToKYCform()">
+              KYC Verification
+              <ng-container *ngIf="kycVerfication === 'completed'; else notVerifiedMobile">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </ng-container>
+              <ng-template #notVerifiedMobile>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 3a9 9 0 110 18 9 9 0 010-18z" />
+                </svg>
+              </ng-template>
             </span>
-
-            <a type="button" class="block px-4 py-2 text-white hover:bg-gray-800/50 transition-colors cursor-pointer"
-              (click)="redirecttochngPass()">
-              Change Password
-            </a>
-            <a type="button" class="block px-4 py-2 text-white hover:bg-gray-800/50 transition-colors cursor-pointer"
-              (click)="redirecttoTermsConditions()">
-              Term & Conditions
-            </a>
-            <a class="block px-4 py-2 text-white hover:bg-gray-800/50 transition-colors cursor-pointer"
-              (click)="redirectToHelpSupport()">
-              Help & Support
-            </a>
-            <!-- <a
-              (click)="showDeleteaccountmodel()"
-              class="block px-4 py-2 text-red-500 hover:bg-gray-800/50 transition-colors cursor-pointer"
-            >
-              Delete Account
-            </a> -->
           </div>
-
-          <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-gray-700 to-transparent"></div>
-
-          <div class="py-2 cursor-pointer">
-            <a (click)="showLogoutModal()" class="block px-4 py-2 text-red-500 hover:bg-gray-800/50 transition-colors">
-              Logout
-            </a>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-items">
+            <span class="dropdown-item logout" (click)="showLogoutModal()">Logout</span>
           </div>
         </div>
 
-        <div class="block md:hidden flex items-center justify-center w-10 h-10" (click)="toggleSidebar($event)">
-          <fa-icon [icon]="CrossIcon ? cross : dots" class="text-white text-[1.5rem]"></fa-icon>
+        <!-- Sidebar Toggle -->
+        <div class="sidebar-toggle" (click)="toggleSidebar($event)">
+          <fa-icon [icon]="CrossIcon ? cross : dots" class="toggle-icon"></fa-icon>
         </div>
-        <app-logoutmodel [isOpen]="isLogoutModalOpen" [profileImage]="profileImage" (onCancel)="closeLogoutModal()"
-          (onConfirm)="logout()">
-        </app-logoutmodel>
-        <app-deleteaccountmodel [isOpen]="isdeleteaccountmodelopen" [profileImage]="profileImage"
-          (onCancel)="closedeleteaccountmodal()" (onConfirm)="deleteaccount($event)">
-        </app-deleteaccountmodel>
+
+        <app-logoutmodel [isOpen]="isLogoutModalOpen" [profileImage]="profileImage" (onCancel)="closeLogoutModal()" (onConfirm)="logout()"></app-logoutmodel>
+        <app-deleteaccountmodel [isOpen]="isdeleteaccountmodelopen" [profileImage]="profileImage" (onCancel)="closedeleteaccountmodal()" (onConfirm)="deleteaccount($event)"></app-deleteaccountmodel>
       </div>
     </div>
   </div>
-  <div *ngIf="!isDashboardRoute()" class="border-b-gray-100 header-container h-[70px] text-white">
-    <div class="mx-auto px-4 sm:px-8 md:px-14 py-3 flex justify-between items-center">
-      <!-- Left: Logo -->
-      <div class="flex items-center">
-        <img src="https://cmax-banners.pages.dev/assets/hr-logo.png" alt="Logo" class="mr-2 w-20 h-16" />
-        <!-- <div class="text-white text-lg sm:text-xl font-bold">HighRollers</div> -->
-      </div>
 
-      <!-- Right: Desktop Nav + Login -->
-      <div class="hidden sm:flex items-center gap-6 sm:gap-10">
+  <!-- Non-dashboard mobile header -->
+  <div *ngIf="!isDashboardRoute()" class="landing-header">
+    <div class="landing-inner">
+      <div class="flex items-center">
+        <img src="https://cmax-banners.pages.dev/assets/hr-logo.png" alt="Logo" class="h-14" />
+      </div>
+      <div class="hidden sm:flex items-center gap-6">
         <nav>
-          <ul class="flex list-none p-0 m-0">
-            <li>
-              <a href="#" class="text-white hover:text-[#7DE7E5] px-4 transition">Games</a>
-            </li>
-            <li>
-              <a href="#" class="text-white hover:text-[#7DE7E5] px-4 transition">Spinner</a>
-            </li>
-            <li>
-              <a href="#" class="text-white hover:text-[#7DE7E5] px-4 transition">Lotteries</a>
-            </li>
-            <li>
-              <a href="#" class="text-white hover:text-[#7DE7E5] px-4 transition">Scratch Cards</a>
-            </li>
-            <li>
-              <a href="#" class="text-white hover:text-[#7DE7E5] px-4 transition">Contact us</a>
-            </li>
-            <li>
-              <a href="#" class="text-white hover:text-[#7DE7E5] px-4 transition">About us</a>
-            </li>
+          <ul class="flex list-none p-0 m-0 gap-6">
+            <li><a href="#" class="nav-link">Games</a></li>
+            <li><a href="#" class="nav-link">Spinner</a></li>
+            <li><a href="#" class="nav-link">Lotteries</a></li>
+            <li><a href="#" class="nav-link">Scratch Cards</a></li>
           </ul>
         </nav>
-
-        <button
-          class=" --button border-2 border-[#7DE7E5] text-gray-800 px-8 py-1.5 rounded-md hover:bg-transparent hover:--button transition duration-300">
-          Login
-        </button>
+        <button class="login-btn">Login</button>
       </div>
-
-      <!-- Hamburger Icon (Mobile) -->
       <button (click)="toggleMobileMenu()" class="sm:hidden text-white focus:outline-none">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-          stroke-linecap="round" stroke-linejoin="round">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
           <path *ngIf="!isMobileMenuOpen" d="M4 6h16M4 12h16M4 18h16" />
           <path *ngIf="isMobileMenuOpen" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
-
-    <!-- Mobile Menu -->
     <div *ngIf="isMobileMenuOpen" class="sm:hidden px-4 pb-4">
       <ul class="flex flex-col gap-3">
-        <li>
-          <a href="#" class="block text-white hover:text-[#7DE7E5]">Games</a>
-        </li>
-        <li>
-          <a href="#" class="block text-white hover:text-[#7DE7E5]">Spinner</a>
-        </li>
-        <li>
-          <a href="#" class="block text-white hover:text-[#7DE7E5]">Lotteries</a>
-        </li>
-        <li>
-          <a href="#" class="block text-white hover:text-[#7DE7E5]">Scratch Cards</a>
-        </li>
-        <li>
-          <a href="#" class="block text-white hover:text-[#7DE7E5]">Contact us</a>
-        </li>
-        <li>
-          <a href="#" class="block text-white hover:text-[#7DE7E5]">About us</a>
-        </li>
-        <li>
-          <button
-            class="w-full mt-2 bg-transparent border-2 border-cyan-500 text-cyan-500 px-4 py-2 rounded-md hover:bg-cyan-500 hover:text-gray-900 transition duration-300">
-            Login
-          </button>
-        </li>
+        <li><a href="#" class="block text-white hover:text-yellow-400">Games</a></li>
+        <li><a href="#" class="block text-white hover:text-yellow-400">Spinner</a></li>
+        <li><a href="#" class="block text-white hover:text-yellow-400">Lotteries</a></li>
+        <li><a href="#" class="block text-white hover:text-yellow-400">Scratch Cards</a></li>
+        <li><button class="w-full mt-2 bg-yellow-500 text-black px-4 py-2 rounded-md font-bold hover:bg-yellow-400 transition">Login</button></li>
       </ul>
     </div>
   </div>
 </header>
 
-<!-- web view start -->
-
-<header *ngIf="!isScreenWidthLessThan800() && !isTreasurePickRoute()" class="body-font sticky z-[999] w-[100%] top-0">
-  <div *ngIf="isDashboardRoute()" class="text-[var(--text)] bg-[var(--nav-Background)]">
-    <div *ngIf="isDashboardRoute()"
-      class="relative container justify-evenly items-center md:items-center md:justify-between flex flex-wrap p-[0.5rem] md:flex-row max-w-[3000px]">
-      <a class="flex title-font font-medium items-center mb-4 md:mb-0">
-        <img src="https://cmax-banners.pages.dev/assets/hr-logo.png" alt="Logo" class="mr-2 h-16" />
+<!-- Desktop Header -->
+<header *ngIf="!isScreenWidthLessThan800() && !isTreasurePickRoute()" class="desktop-header sticky z-[999] w-full top-0">
+  <div *ngIf="isDashboardRoute()" class="header-bg">
+    <div class="desktop-header-inner">
+      <!-- Logo -->
+      <a class="logo-link">
+        <div class="hexagon-logo">
+          <svg viewBox="0 0 100 100" class="hexagon-svg">
+            <polygon points="50 1, 93 25, 93 75, 50 99, 7 75, 7 25" fill="none" stroke="#eab308" stroke-width="3"/>
+            <text x="50" y="42" text-anchor="middle" fill="#eab308" font-size="11" font-weight="bold">RUSH</text>
+            <text x="50" y="62" text-anchor="middle" fill="#ffffff" font-size="13" font-style="italic" font-weight="bold">PLAYS</text>
+          </svg>
+        </div>
       </a>
-      <!-- Profile Section -->
-      <div class="relative flex mr-4">
 
-        <button (click)="toggleMusic()" class="text-white text-[1.5rem] mx-1 --gradient-icon">
-          <i *ngIf="isMuted" class="fa fa-volume-mute text-[#7de7e5]"></i>
-          <i *ngIf="!isMuted" class="fa fa-volume-up text-[#7de7e5]"></i>
+      <!-- Right Actions -->
+      <div class="desktop-actions">
+        <!-- Deposit Button -->
+        <button class="deposit-btn" (click)="RedirectToWallet()">
+          <span class="deposit-plus">+</span> DEPOSIT
         </button>
 
-        <button (click)="toggleNotifications()" class="notify-btn">
-          <div class="notification-icon">
-            <div class="relative w-full">
-              <i class="fas fa-bell --gradient-icon"></i>
-              <span *ngIf="notificationCount"
-                class="flex justify-center items-center w-5 h-5 rounded-full btn text-white text-sm font-semibold">{{
-                notificationCount >= 10 ? "9+" : notificationCount }}</span>
-            </div>
-            <span class="tooltip ">Notifications</span>
-          </div>
-        </button>
-
-        <div
-          class="flex items-center bg-[#1b2837] rounded-xl overflow-hidden border border-gray-700 w-max h-12 mr-2 ml-2">
-          <!-- Left side: Coins + Amount -->
-          <div class="flex items-center px-4 h-full">
-            <img src="https://cmax.pages.dev/assets/icons/coins.png" class="h-6 w-6 mr-2" alt="coins" />
-            <span class="text-white font-medium">
-              ${{ walletAmount | number:'1.0-0' }}
-
-            </span>
-          </div>
-
-          <!-- Right side: Deposit Button -->
-          <button (click)="RedirectToWallet()"
-            class="--button font-bold text-black  px-5 h-full rounded-lg  transition">
-            <span class="text-lg font-bold"> +</span> Deposit
-          </button>
+        <!-- Wallet Display -->
+        <div class="wallet-display-desktop">
+          <i class="fas fa-wallet wallet-icon-desktop"></i>
+          <span class="wallet-amount-desktop">${{ walletAmount | number:'1.0-0' }}</span>
         </div>
 
-        <!-- Show Notifications Component if true -->
-        <!-- <app-notifications *ngIf="showNotifications"></app-notifications>  -->
+        <!-- Bonus -->
+        <div class="bonus-display-desktop">
+          <i class="fas fa-coins bonus-icon-desktop"></i>
+          <span class="bonus-amount-desktop">$4.00</span>
+        </div>
 
-        <app-notifications *ngIf="showNotifications" [notifications]="notifications"
-          (closeNotification)="showNotifications = false" (notificationsCount)="receiveNotificationCount($event)"
-          (openChat)="handleOpenChat()"></app-notifications>
-        <button (click)="toggleDropdown($event)" class="flex items-center space-x-2">
-          <div class="flex items-center">
-            <img [src]="profileImage" alt="Profile" class="h-11 w-11 rounded-md border-[1px] border-gray-700" />
-
-          </div>
+        <!-- Notification Bell -->
+        <button class="icon-btn-desktop" (click)="toggleNotifications()">
+          <i class="fas fa-bell"></i>
+          <span *ngIf="notificationCount" class="notification-badge-desktop">
+            {{ notificationCount >= 10 ? "9+" : notificationCount }}
+          </span>
         </button>
+
+        <!-- Profile Avatar -->
+        <button class="avatar-btn-desktop" (click)="toggleDropdown($event)">
+          <img [src]="profileImage" alt="Profile" class="avatar-img-desktop" />
+        </button>
+
         <!-- Dropdown menu -->
-        <div *ngIf="isDropdownOpen"
-          class="absolute right-0 mt-2 w-56 bg-[#181d2e] rounded-2xl shadow-lg border border-gray-800 top-14">
-          <div class="px-4 py-3">
-            <div class="flex items-center space-x-3">
-              <img [src]="profileImage" alt="Profile" class="w-10 h-10 rounded-full" />
-              <span class="text-white ml-2" [title]="username">👑{{ username | slice : 0 : 8 }}
-                <span *ngIf="(username || '').length > 8">..</span> ツ</span>
-            </div>
+        <div *ngIf="isDropdownOpen" class="dropdown-menu-desktop">
+          <div class="dropdown-header">
+            <img [src]="profileImage" alt="Profile" class="dropdown-avatar" />
+            <span class="dropdown-username" [title]="username">{{ username | slice : 0 : 12 }}<span *ngIf="(username || '').length > 12">..</span></span>
           </div>
-
-          <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-gray-700 to-transparent"></div>
-
-          <div class="py-2">
-            <span class="block px-4 py-2 text-white hover:bg-gray-800/50 transition-colors cursor-pointer"
-              (click)="saveUserProfileImage()">
-              Upload Photo
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-items">
+            <span class="dropdown-item" (click)="saveUserProfileImage()">Upload Photo</span>
+            <span class="dropdown-item" (click)="deleteUserProfileImage()">Remove Photo</span>
+            <span class="dropdown-item" (click)="redirecttochngPass()">Update Password</span>
+            <span class="dropdown-item" (click)="redirecttoTermsConditions()">Terms & Conditions</span>
+            <span class="dropdown-item" (click)="redirectToKYCform()">
+              KYC Verification
+              <ng-container *ngIf="kycVerfication === 'completed'; else notVerifiedDesktop">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </ng-container>
+              <ng-template #notVerifiedDesktop>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 3a9 9 0 110 18 9 9 0 010-18z" />
+                </svg>
+              </ng-template>
             </span>
-            <span class="block px-4 py-2 text-white hover:bg-gray-800/50 transition-colors cursor-pointer"
-              (click)="deleteUserProfileImage()">
-              Remove Photo
-            </span>
-
-            <a type="button" class="block px-4 py-2 text-white hover:bg-gray-800/50 transition-colors cursor-pointer"
-              (click)="redirecttochngPass()">
-              Update Password
-            </a>
-            <a type="button" class="block px-4 py-2 text-white hover:bg-gray-800/50 transition-colors cursor-pointer"
-              (click)="redirecttoTermsConditions()">
-              Terms & Conditions
-            </a>
-
-            <a class="flex justify-between items-center w-full px-4 py-2 text-white transition-colors cursor-pointer"
-              [class.cursor-not-allowed]="kycVerfication === 'completed'"
-              [class.opacity-60]="kycVerfication === 'completed'"
-              (click)="kycVerfication !== 'completed' && redirectToKYCform()">
-
-              <span>KYC Verification</span>
-
-              <span class="ml-2">
-                <ng-container *ngIf="kycVerfication === 'completed'; else notVerified">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </ng-container>
-
-                <ng-template #notVerified>
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-400" fill="none"
-                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M12 9v2m0 4h.01M12 3a9 9 0 110 18 9 9 0 010-18z" />
-                  </svg>
-                </ng-template>
-              </span>
-            </a>
           </div>
-
-          <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-gray-700 to-transparent"></div>
-
-          <div class="py-2 cursor-pointer">
-            <a (click)="showLogoutModal()" class="block px-4 py-2 text-red-500 hover:bg-gray-800/50 transition-colors">
-              Logout
-            </a>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-items">
+            <span class="dropdown-item logout" (click)="showLogoutModal()">Logout</span>
           </div>
         </div>
-        <app-logoutmodel [isOpen]="isLogoutModalOpen" [profileImage]="profileImage" (onCancel)="closeLogoutModal()"
-          (onConfirm)="logout()">
-        </app-logoutmodel>
-        <app-deleteaccountmodel [isOpen]="isdeleteaccountmodelopen" [profileImage]="profileImage"
-          (onCancel)="closedeleteaccountmodal()" (onConfirm)="deleteaccount($event)">
-        </app-deleteaccountmodel>
-      </div>
-      <div class="block md:hidden" (click)="toggleSidebar($event)">
-        <fa-icon [icon]="CrossIcon ? cross : dots" class="text-white text-[2rem]"></fa-icon>
 
+        <app-logoutmodel [isOpen]="isLogoutModalOpen" [profileImage]="profileImage" (onCancel)="closeLogoutModal()" (onConfirm)="logout()"></app-logoutmodel>
+        <app-deleteaccountmodel [isOpen]="isdeleteaccountmodelopen" [profileImage]="profileImage" (onCancel)="closedeleteaccountmodal()" (onConfirm)="deleteaccount($event)"></app-deleteaccountmodel>
       </div>
     </div>
   </div>
 </header>
 
+<!-- Banner -->
 <div *ngIf="isShowBanner()" class="text-center">
   <div class="scroll-container p-2 shadow-2xl rounded-md">
     <div class="scroll-content flex w-full justify-center items-center space-x-4 font-semibold">
       <div>🚀💎 WE ACCEPT PAYMENTS VIA:</div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white"> CRYPTO</span>
-        💰 |
-      </div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white">CASH APP</span>
-        💵 |
-      </div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white">CHIME</span>
-        💵 |
-      </div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white">PAYPAL</span>
-        💵 |
-      </div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white">CARD PAYMENT</span>
-        💳✨
-      </div>
-    </div>
-
-    <div class="scroll-content hidden sm:flex w-full justify-center items-center space-x-4 font-semibold">
-      <div>🚀💎 WE ACCEPT PAYMENTS VIA:</div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white"> CRYPTO</span>
-        💰 |
-      </div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white">CASH APP</span>
-        💵 |
-      </div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white">CHIME</span>
-        💵 |
-      </div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white">PAYPAL</span>
-        💵 |
-      </div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white">CARD PAYMENT</span>
-        💳✨
-      </div>
+      <div class="payment-method flex justify-center items-center gap-2"><span class="text-white"> CRYPTO</span>💰 |</div>
+      <div class="payment-method flex justify-center items-center gap-2"><span class="text-white">CASH APP</span>💵 |</div>
+      <div class="payment-method flex justify-center items-center gap-2"><span class="text-white">CHIME</span>💵 |</div>
+      <div class="payment-method flex justify-center items-center gap-2"><span class="text-white">PAYPAL</span>💵 |</div>
+      <div class="payment-method flex justify-center items-center gap-2"><span class="text-white">CARD PAYMENT</span>💳✨</div>
     </div>
   </div>
 </div>
 
+<app-notifications *ngIf="showNotifications" [notifications]="notifications" (closeNotification)="showNotifications = false" (notificationsCount)="receiveNotificationCount($event)" (openChat)="handleOpenChat()"></app-notifications>
 
+<app-kyc-popup *ngIf="showKycPopup" (close)="closeKycPopup()"></app-kyc-popup>
 
-<app-kyc-popup *ngIf="showKycPopup" (close)="closeKycPopup()">
-</app-kyc-popup>
-
-
-
-
-
+<!-- Referral Modal -->
 <div class="modal-overlay z-[999]" *ngIf="showRefralModal">
-<div class="modal-gradient-wrapper">
+  <div class="modal-gradient-wrapper">
     <div class="modal-card" (click)="$event.stopPropagation()">
-    
-    <button class="close-btn" (click)="closeReferal()">✕</button>
-
-    <h2 class="title"><span class="text-[#61ebf0]">Referral</span> Bonus</h2>
-
-    <div class="link-wrapper">
-      <input type="text" [value]="referralLink" readonly />
-      
-      <button class="btn-new copy-btn-wrapper" (click)="copyToClipboard()">
-        <div class="btn-new-inner">{{ buttonText }}</div>
-      </button>
-    </div>
-
-    <div class="rules-box">
-      <h3><span class="text-[#61ebf0]">Referral</span> Bonus Rules:</h3>
-      <p class="subtitle">Earn on Their First <span class="text-[#61ebf0]">{{refCount}} Deposits!</span></p>
-      
-      <div class="steps-container">
-        <div class="step">
-          <span class="step-number">1</span>
-          <p>
-          Refer a friend via your link.
-          </p>
-        </div>
-          <div class="step">
-          <span class="step-number">2</span>
-          <p>
-          Get <span class="text-[#61ebf0]">{{refPercentage}}% Bonus</span> of First <span class="text-[#61ebf0]">{{refCount}} Deposit</span> of your Friend.
-          </p>
+      <button class="close-btn" (click)="closeReferal()">✕</button>
+      <h2 class="title"><span class="text-yellow-400">Referral</span> Bonus</h2>
+      <div class="link-wrapper">
+        <input type="text" [value]="referralLink" readonly />
+        <button class="btn-new copy-btn-wrapper" (click)="copyToClipboard()">
+          <div class="btn-new-inner">{{ buttonText }}</div>
+        </button>
+      </div>
+      <div class="rules-box">
+        <h3><span class="text-yellow-400">Referral</span> Bonus Rules:</h3>
+        <p class="subtitle">Earn on Their First <span class="text-yellow-400">{{refCount}} Deposits!</span></p>
+        <div class="steps-container">
+          <div class="step"><span class="step-number">1</span><p>Refer a friend via your link.</p></div>
+          <div class="step"><span class="step-number">2</span><p>Get <span class="text-yellow-400">{{refPercentage}}% Bonus</span> of First <span class="text-yellow-400">{{refCount}} Deposit</span> of your Friend.</p></div>
         </div>
       </div>
+      <button class="btn-new cta-btn-wrapper" (click)="gotoreflist()"><div class="btn-new-inner">View Referrals</div></button>
     </div>
-
-    <button class="btn-new cta-btn-wrapper" (click)="gotoreflist()">
-      <div class="btn-new-inner">View Referrals</div>
-    </button>
-    
   </div>
 </div>
-</div>
-
-
-<!-- <div *ngIf="isBannerVisible" class="fixed top-24 right-5 z-[998]">
-  <button 
-    (click)="openrefral()"
-    class="flex items-center justify-center gap-2 --button p-4 rounded-full shadow-lg animate-floating"
-    aria-label="Claim Referral Bonus">
-      <i class="fa fa-gift text-white text-xl"></i>
-      <span class="font-bold">Claim Referral Bonus</span>
-  </button>
-  <button 
-    (click)="closeBanner($event)"
-    class="absolute -top-2 -right-2 bg-red-600 hover:bg-red-700 text-white rounded-full w-6 h-6 flex items-center justify-center shadow-md border-2 border-white transition-colors"
-    aria-label="Close">
-      <i class="fa fa-times text-xs"></i>
-  </button>
-</div> -->

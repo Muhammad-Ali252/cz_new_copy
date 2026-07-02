@@ -62,9 +62,12 @@ export class SideBarComponent implements OnInit, AfterViewInit {
     this.router.navigate(['/dashboard/edit-profile']);
   }
 
+  closeSidebar() {
+    this.sidebarService.toggleSidebar();
+  }
+
   closeSidebarMobile() {
     if (this.isMobile) {
-      // this.isSidebarOpen = false;
       this.sidebarService.toggleSidebar();
     }
   }
@@ -100,8 +103,12 @@ export class SideBarComponent implements OnInit, AfterViewInit {
   isActive(path: string): boolean {
     return this.router.url === path;
   }
+  RedirectToWallet() {
+    this.router.navigate(['/dashboard/wallet']);
+    this.closeSidebar();
+  }
+
   RedirectToScratchCard() {
-    // this.router.navigate(['/dashboard/SectrechCards']);
     this.utilsService.toggleComponentVisibility(false);
     this.closeSidebarMobile();
   }

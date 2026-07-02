@@ -15,6 +15,7 @@ import { Subject, takeUntil } from 'rxjs';
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
+  currentYear = new Date().getFullYear();
   isChatVisible: boolean = false;
   constructor(
     private router: Router,
