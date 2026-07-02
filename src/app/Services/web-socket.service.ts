@@ -75,9 +75,9 @@ export class WebSocketService {
 
     const token = localStorage.getItem('token');
     // Staging Url
-    // const url = `wss://154.38.161.3:44370/api/chat?token=${token}`;
+     const url = `wss://154.38.161.3:44370/api/chat?token=${token}`;
     // Live url
-    const url = `wss://hrapi.highrollers.game/api/chat?token=${token}`;
+    //const url = `wss://hrapi.highrollers.game/api/chat?token=${token}`;
 
     this.socket = new WebSocket(url);
     this.socket.binaryType = 'arraybuffer'; // Set binary type to handle large binary data

@@ -131,11 +131,11 @@ export class LandingPageComponent implements OnInit {
     if (result === 'unavailable') {
       this.toastr.info(
         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
-        'Install High Rollers',
+        'Install CASINOZE',
         { timeOut: 6000, positionClass: 'toast-top-center' }
       );
     } else if (result === 'accepted') {
-      this.toastr.success('App installed successfully!', 'High Rollers', {
+      this.toastr.success('App installed successfully!', 'CASINOZE', {
         timeOut: 3000,
       });
     }
