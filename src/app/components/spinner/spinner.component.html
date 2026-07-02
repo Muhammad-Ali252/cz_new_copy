@@ -20,7 +20,10 @@
 
     <div class="relative z-[1] text-center mb-5 md:mb-7">
       <span class="badge-pill">
-        <span class="pulse-dot" [class.pulse-dot--warn]="!fresspinWindowIsOpen"></span>
+        <span
+          class="pulse-dot"
+          [class.pulse-dot--warn]="!fresspinWindowIsOpen"
+        ></span>
         @if (freeSpinAvailable) {
           FREE SPIN AVAILABLE
         } @else if (!fresspinWindowIsOpen) {
@@ -141,7 +144,7 @@
       </p>
     }
 
-    <div class="spin-card w-full max-w-[420px] p-4">
+    <div class="spin-card w-full p-4">
       <div class="grid grid-cols-2 gap-2.5 mb-4">
         <div class="stat-pill p-3 text-center">
           <p class="stat-label">Free Spins</p>
@@ -152,7 +155,7 @@
         <div class="stat-pill p-3 text-center">
           <p class="stat-label">Balance</p>
           <p class="stat-value stat-value--white">
-            ${{ (walletBalance ?? 0) | number: '1.2-2' }}
+            ${{ walletBalance ?? 0 | number: "1.2-2" }}
           </p>
         </div>
       </div>
@@ -200,7 +203,7 @@
               Free Spin
             } @else {
               {{
-                isBalanceSufficient ? 'Try Your Luck' : 'Insufficient Balance'
+                isBalanceSufficient ? "Try Your Luck" : "Insufficient Balance"
               }}
             }
           </span>
@@ -208,25 +211,27 @@
       </div>
     </div>
 
-    <div class="spin-card how-card w-full max-w-[420px] p-4">
+    <div class="spin-card how-card w-full p-4">
       <p class="how-title">How It Works</p>
       <div class="flex flex-col gap-3">
         <div class="how-step">
           <span class="how-num">1</span>
-          <p class="how-text">Tap <b class="how-accent">SPIN</b> in the middle of the wheel.</p>
+          <p class="how-text">
+            Tap <b class="how-accent">SPIN</b> in the middle of the wheel.
+          </p>
         </div>
         <div class="how-step">
           <span class="how-num">2</span>
           <p class="how-text">
-            You get <b class="how-accent">1 free spin every day</b> — come
-            back tomorrow for more.
+            You get <b class="how-accent">1 free spin every day</b> — come back
+            tomorrow for more.
           </p>
         </div>
         <div class="how-step">
           <span class="how-num">3</span>
           <p class="how-text">
-            Out of free spins? A paid spin costs from your balance, chosen
-            with the amount stepper above.
+            Out of free spins? A paid spin costs from your balance, chosen with
+            the amount stepper above.
           </p>
         </div>
         <div class="how-step">
@@ -258,8 +263,7 @@
     <hr class="border-gray-500 mb-4" />
     <div class="mb-4 w-full text-center">
       <p class="text-md text-gray-300">
-        Spin again for just <span class="text-[#f5cf6b]">$2</span> to win
-        more!
+        Spin again for just <span class="text-[#f5cf6b]">$2</span> to win more!
       </p>
     </div>
     <div class="flex justify-center">
