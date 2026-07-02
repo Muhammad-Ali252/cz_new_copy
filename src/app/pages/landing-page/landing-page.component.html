@@ -1,8 +1,8 @@
 <header
   [ngClass]="{
-    'absolute top-0 w-full z-20 bg-[#0b0f1a] border-b border-[#1e293b] shadow-[0_6px_24px_rgba(0,0,0,0.35)]':
+    'absolute top-0 w-full z-20 bg-[#0b0f1a] border-b border-[rgba(231,181,63,0.14)] shadow-[0_6px_24px_rgba(0,0,0,0.35)]':
       !isSticky,
-    'fixed top-0 w-full z-50 bg-[#0b0f1a] border-b border-[#1e293b] shadow-[0_6px_24px_rgba(0,0,0,0.35)]':
+    'fixed top-0 w-full z-50 bg-[#0b0f1a] border-b border-[rgba(231,181,63,0.14)] shadow-[0_6px_24px_rgba(0,0,0,0.35)]':
       isSticky,
   }"
   class="w-[100%] h-[70px] text-white transition-all duration-300"
@@ -89,13 +89,68 @@
 
       <button
         (click)="RedirectToRegister()"
-        class="bg-gradient-to-br from-[#eab308] to-[#ca8a04] text-black font-extrabold text-[0.85rem] tracking-wider uppercase px-6 py-2 rounded-[14px] hover:from-[#facc15] hover:to-[#eab308] transition duration-300 shadow-md focus:outline-none"
+        class="bg-gradient-to-br from-[#f5cf6b] to-[#c8901a] text-black font-extrabold text-[0.85rem] tracking-wider uppercase px-6 py-2 rounded-[14px] hover:from-[#facc15] hover:to-[#eab308] transition duration-300 shadow-md focus:outline-none"
       >
         Sign Up
       </button>
     </div>
   </div>
 </header>
+
+<div class="landing-sidebar-container">
+  <div class="sidebar-inner">
+    <div class="sidebar-section">
+      <span class="section-label">MAIN</span>
+      <nav class="sidebar-nav">
+        <a
+          class="sidebar-item"
+          [class.active]="activeSection === 'dashboard'"
+          (click)="scrollTo('games-section'); activeSection = 'dashboard'"
+        >
+          <i class="fas fa-home item-icon"></i>
+          <span class="item-text">Dashboard</span>
+        </a>
+
+        <a
+          class="sidebar-item"
+          [class.active]="activeSection === 'trending'"
+          (click)="scrollTo('games-section'); activeSection = 'trending'"
+        >
+          <i class="fas fa-arrow-trend-up item-icon"></i>
+          <span class="item-text">Trending Games</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <span class="section-label">LEGAL</span>
+      <nav class="sidebar-nav legal-nav">
+        <a
+          class="sidebar-item legal-item"
+          [class.active]="activeSection === 'privacy'"
+          (click)="activeSection = 'privacy'"
+        >
+          <span class="item-text">Privacy Policy</span>
+        </a>
+
+        <a
+          class="sidebar-item legal-item"
+          [class.active]="activeSection === 'terms'"
+          (click)="activeSection = 'terms'"
+        >
+          <span class="item-text">Terms & Conditions</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer-landing">
+      <button class="btn-create-account">Create Account</button>
+      <button class="btn-sign-in">Sign In</button>
+    </div>
+  </div>
+</div>
 
 <main
   class="relative h-[70vh] pt-[70px] flex justify-center items-center text-center overflow-hidden bg-gray-900 main-banner-container"

@@ -55,6 +55,7 @@ export class LandingPageComponent implements OnInit {
   isMobile: boolean = false;
   isLandingPage: boolean = true;
   activeLotteries: any = [];
+   activeSection: string = 'dashboard';
 
   constructor(
     private router: Router,
@@ -119,6 +120,10 @@ export class LandingPageComponent implements OnInit {
    RedirectToRegister(): void {
     this.router.navigate(['/SignUp']);
   }
+
+
+
+
 
   async installApp(): Promise<void> {
     const result = await this.pwaInstall.promptInstall();
