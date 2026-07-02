@@ -190,10 +190,10 @@ export class SignupComponent implements OnInit, AfterViewInit {
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, passwordValidator()]],
       confirmPassword: ['', Validators.required],
-      dobDay: ['', Validators.required],
-      dobMonth: ['', Validators.required],
-      dobYear: ['', Validators.required],
-      gender: ['', Validators.required]
+      // dobDay: ['', Validators.required],
+      // dobMonth: ['', Validators.required],
+      // dobYear: ['', Validators.required],
+      // gender: ['', Validators.required]
     },
     { validators: passwordMatchValidator() }
   );
