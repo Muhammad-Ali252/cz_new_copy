@@ -255,6 +255,36 @@ input:-webkit-autofill:active {
   }
 }
 
+.forgot-link-button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #f5bc3f;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.signup-link-button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #f5bc3f;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 /* Main Action Sign In Button */
 .primary-button {
   width: 100%;
