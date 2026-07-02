@@ -5,10 +5,17 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root',
 })
 export class SidebarService {
-  private sidebarOpen = new BehaviorSubject<boolean>(false);
+  private sidebarOpen = new BehaviorSubject<boolean>(true);
   sidebarOpen$ = this.sidebarOpen.asObservable();
 
   toggleSidebar() {
-    this.sidebarOpen.next(!this.sidebarOpen.value);
+    // Sidebar is always open on desktop; no-op
+    if (window.innerWidth < 800) {
+      this.sidebarOpen.next(!this.sidebarOpen.value);
+    }
+  }
+
+  openSidebar() {
+    this.sidebarOpen.next(true);
   }
 }

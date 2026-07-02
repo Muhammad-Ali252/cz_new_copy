@@ -1,73 +1,60 @@
 /* ===== Desktop Sidebar ===== */
 .sidebar-container {
   position: fixed;
-  top: 4.5rem;
+  top: 3.5rem;
   left: 0;
-  height: calc(100dvh - 4.5rem);
+  height: calc(100dvh - 3.5rem);
+  width: 240px;
   background: #0b0f1a;
   border-right: 1px solid #1e293b;
   z-index: 997;
-  transition: width 0.3s ease;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-
-.sidebar-open {
-  width: 240px;
-}
-
-.sidebar-closed {
-  width: 70px;
 }
 
 .sidebar-inner {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 1.5rem 0;
+  padding: 1.25rem 0.75rem;
   overflow-y: auto;
   overflow-x: hidden;
 }
 
-/* ===== Section ===== */
+/* Section */
 .sidebar-section {
-  padding: 0 0.75rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .section-label {
   display: block;
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   font-weight: 700;
   color: #475569;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   padding: 0 0.75rem;
   margin-bottom: 0.5rem;
 }
 
-.sidebar-closed .section-label {
-  display: none;
-}
-
-/* ===== Nav ===== */
+/* Nav */
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 4px;
 }
 
-/* ===== Sidebar Item ===== */
+/* Item */
 .sidebar-item {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.6rem 0.75rem;
+  gap: 0.7rem;
+  padding: 0.55rem 0.75rem;
   border-radius: 8px;
   color: #94a3b8;
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s;
@@ -75,13 +62,15 @@
 }
 
 .sidebar-item:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
   color: #e2e8f0;
 }
 
 .sidebar-item.active {
-  background: rgba(234, 179, 8, 0.1);
+  background: rgba(234, 179, 8, 0.12);
   color: #eab308;
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  box-shadow: inset 0 0 12px rgba(234, 179, 8, 0.08);
 }
 
 .sidebar-item.active .item-icon {
@@ -89,32 +78,45 @@
 }
 
 .item-icon {
-  width: 20px;
-  font-size: 1rem;
+  width: 18px;
+  font-size: 0.9rem;
   text-align: center;
   flex-shrink: 0;
 }
 
-.sidebar-closed .item-text {
-  display: none;
+/* Legal */
+.legal-nav {
+  gap: 2px;
 }
 
-.sidebar-closed .sidebar-item {
-  justify-content: center;
-  padding: 0.6rem;
+.legal-item {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.75rem;
+  color: #64748b;
 }
 
-/* ===== Divider ===== */
+.legal-item:hover {
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.legal-item.active {
+  background: rgba(234, 179, 8, 0.08);
+  color: #eab308;
+  border: 1px solid rgba(234, 179, 8, 0.25);
+}
+
+/* Divider */
 .sidebar-divider {
   height: 1px;
   background: #1e293b;
-  margin: 0.75rem 0.75rem;
+  margin: 0.6rem 0.75rem;
 }
 
-/* ===== Footer ===== */
+/* Footer */
 .sidebar-footer {
   margin-top: auto;
-  padding: 0.75rem;
+  padding: 0.6rem 0;
 }
 
 .user-card {
@@ -127,14 +129,9 @@
   padding: 0.6rem 0.75rem;
 }
 
-.sidebar-closed .user-card {
-  justify-content: center;
-  padding: 0.5rem;
-}
-
 .user-avatar {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
@@ -144,10 +141,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-}
-
-.sidebar-closed .user-info {
-  display: none;
+  flex: 1;
 }
 
 .user-name {
@@ -159,19 +153,17 @@
   text-overflow: ellipsis;
 }
 
-.user-email {
-  color: #64748b;
-  font-size: 0.65rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.user-role {
+  color: #eab308;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 .logout-btn {
-  margin-left: auto;
   background: none;
   border: none;
-  color: #ef4444;
+  color: #94a3b8;
   cursor: pointer;
   padding: 0.3rem;
   font-size: 0.85rem;
@@ -179,14 +171,10 @@
 }
 
 .logout-btn:hover {
-  color: #f87171;
+  color: #ef4444;
 }
 
-.sidebar-closed .logout-btn {
-  display: none;
-}
-
-/* ===== Mobile Overlay ===== */
+/* Mobile Overlay */
 .sidebar-overlay {
   position: fixed;
   top: 0;
@@ -197,7 +185,7 @@
   z-index: 998;
 }
 
-/* ===== Mobile Sidebar ===== */
+/* Mobile Sidebar */
 .sidebar-mobile {
   position: fixed;
   top: 0;
@@ -220,7 +208,7 @@
   transform: translateX(-100%);
 }
 
-/* ===== Mobile Profile ===== */
+/* Mobile Profile */
 .mobile-profile {
   display: flex;
   align-items: center;
@@ -253,7 +241,7 @@
   font-size: 0.7rem;
 }
 
-/* ===== Logout Item ===== */
+/* Logout */
 .logout-item {
   cursor: pointer;
 }
@@ -270,7 +258,7 @@
   background: rgba(239, 68, 68, 0.1);
 }
 
-/* ===== Responsive ===== */
+/* Responsive */
 @media (min-width: 769px) {
   .sidebar-mobile,
   .sidebar-overlay {

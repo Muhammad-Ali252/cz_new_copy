@@ -4,45 +4,25 @@
 <header *ngIf="isScreenWidthLessThan800() && !isTreasurePickRoute()" class="mobile-header sticky z-[997] w-full top-0">
   <div *ngIf="isDashboardRoute()" class="header-bg">
     <div class="header-inner">
-      <!-- Logo -->
       <a class="logo-link">
         <div class="hexagon-logo">
           <svg viewBox="0 0 100 100" class="hexagon-svg">
             <polygon points="50 1, 93 25, 93 75, 50 99, 7 75, 7 25" fill="none" stroke="#eab308" stroke-width="3"/>
-            <text x="50" y="42" text-anchor="middle" fill="#eab308" font-size="11" font-weight="bold">RUSH</text>
-            <text x="50" y="62" text-anchor="middle" fill="#ffffff" font-size="13" font-style="italic" font-weight="bold">PLAYS</text>
+            <text x="50" y="58" text-anchor="middle" fill="#eab308" font-size="36" font-weight="bold">R</text>
           </svg>
         </div>
+        <span class="logo-text">RUSH <span class="logo-italic">PLAYS</span></span>
       </a>
 
-      <!-- Right Actions -->
       <div class="header-actions">
-        <!-- Wallet Display -->
-        <div class="wallet-display" (click)="RedirectToWallet()">
-          <i class="fas fa-wallet wallet-icon"></i>
-          <span class="wallet-amount">${{ walletAmount | number:'1.0-0' }}</span>
-        </div>
-
-        <!-- Bonus -->
-        <div class="bonus-display">
-          <i class="fas fa-coins bonus-icon"></i>
-          <span class="bonus-amount">$4.00</span>
-        </div>
-
-        <!-- Notification Bell -->
         <button class="icon-btn" (click)="toggleNotifications()">
           <i class="fas fa-bell"></i>
-          <span *ngIf="notifications.length > 0" class="notification-badge">
-            {{ notifications.length >= 10 ? "9+" : notifications.length }}
-          </span>
+          <span *ngIf="notifications.length > 0" class="notification-badge">{{ notifications.length >= 10 ? "9+" : notifications.length }}</span>
         </button>
-
-        <!-- Profile Avatar -->
         <button class="avatar-btn" (click)="toggleDropdown($event)">
           <img [src]="profileImage" alt="Profile" class="avatar-img" />
         </button>
 
-        <!-- Dropdown menu -->
         <div *ngIf="isDropdownOpen" class="dropdown-menu">
           <div class="dropdown-header">
             <img [src]="profileImage" alt="Profile" class="dropdown-avatar" />
@@ -54,19 +34,7 @@
             <span class="dropdown-item" (click)="deleteUserProfileImage()">Remove Photo</span>
             <span class="dropdown-item" (click)="redirecttochngPass()">Update Password</span>
             <span class="dropdown-item" (click)="redirecttoTermsConditions()">Terms & Conditions</span>
-            <span class="dropdown-item" (click)="redirectToKYCform()">
-              KYC Verification
-              <ng-container *ngIf="kycVerfication === 'completed'; else notVerifiedMobile">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </ng-container>
-              <ng-template #notVerifiedMobile>
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 3a9 9 0 110 18 9 9 0 010-18z" />
-                </svg>
-              </ng-template>
-            </span>
+            <span class="dropdown-item" (click)="redirectToKYCform()">KYC Verification</span>
           </div>
           <div class="dropdown-divider"></div>
           <div class="dropdown-items">
@@ -74,18 +42,15 @@
           </div>
         </div>
 
-        <!-- Sidebar Toggle -->
         <div class="sidebar-toggle" (click)="toggleSidebar($event)">
           <fa-icon [icon]="CrossIcon ? cross : dots" class="toggle-icon"></fa-icon>
         </div>
-
         <app-logoutmodel [isOpen]="isLogoutModalOpen" [profileImage]="profileImage" (onCancel)="closeLogoutModal()" (onConfirm)="logout()"></app-logoutmodel>
         <app-deleteaccountmodel [isOpen]="isdeleteaccountmodelopen" [profileImage]="profileImage" (onCancel)="closedeleteaccountmodal()" (onConfirm)="deleteaccount($event)"></app-deleteaccountmodel>
       </div>
     </div>
   </div>
 
-  <!-- Non-dashboard mobile header -->
   <div *ngIf="!isDashboardRoute()" class="landing-header">
     <div class="landing-inner">
       <div class="flex items-center">
@@ -125,50 +90,41 @@
 <header *ngIf="!isScreenWidthLessThan800() && !isTreasurePickRoute()" class="desktop-header sticky z-[999] w-full top-0">
   <div *ngIf="isDashboardRoute()" class="header-bg">
     <div class="desktop-header-inner">
-      <!-- Logo -->
       <a class="logo-link">
         <div class="hexagon-logo">
           <svg viewBox="0 0 100 100" class="hexagon-svg">
             <polygon points="50 1, 93 25, 93 75, 50 99, 7 75, 7 25" fill="none" stroke="#eab308" stroke-width="3"/>
-            <text x="50" y="42" text-anchor="middle" fill="#eab308" font-size="11" font-weight="bold">RUSH</text>
-            <text x="50" y="62" text-anchor="middle" fill="#ffffff" font-size="13" font-style="italic" font-weight="bold">PLAYS</text>
+            <text x="50" y="58" text-anchor="middle" fill="#eab308" font-size="36" font-weight="bold">R</text>
           </svg>
         </div>
+        <span class="logo-text">RUSH <span class="logo-italic">PLAYS</span></span>
       </a>
 
-      <!-- Right Actions -->
       <div class="desktop-actions">
-        <!-- Deposit Button -->
         <button class="deposit-btn" (click)="RedirectToWallet()">
           <span class="deposit-plus">+</span> DEPOSIT
         </button>
 
-        <!-- Wallet Display -->
-        <div class="wallet-display-desktop">
-          <i class="fas fa-wallet wallet-icon-desktop"></i>
-          <span class="wallet-amount-desktop">${{ walletAmount | number:'1.0-0' }}</span>
+        <div class="wallet-pill" (click)="RedirectToWallet()">
+          <i class="fas fa-wallet wallet-pill-icon"></i>
+          <span class="wallet-pill-amount">${{ walletAmount | number:'1.0-0' }}</span>
+          <span class="wallet-pill-label">WALLET</span>
         </div>
 
-        <!-- Bonus -->
-        <div class="bonus-display-desktop">
-          <i class="fas fa-coins bonus-icon-desktop"></i>
-          <span class="bonus-amount-desktop">$4.00</span>
+        <div class="bonus-pill">
+          <span class="bonus-pill-label">BONUS</span>
+          <span class="bonus-pill-amount">$4.00</span>
         </div>
 
-        <!-- Notification Bell -->
         <button class="icon-btn-desktop" (click)="toggleNotifications()">
           <i class="fas fa-bell"></i>
-          <span *ngIf="notificationCount" class="notification-badge-desktop">
-            {{ notificationCount >= 10 ? "9+" : notificationCount }}
-          </span>
+          <span *ngIf="notificationCount" class="notification-badge-desktop">{{ notificationCount >= 10 ? "9+" : notificationCount }}</span>
         </button>
 
-        <!-- Profile Avatar -->
         <button class="avatar-btn-desktop" (click)="toggleDropdown($event)">
           <img [src]="profileImage" alt="Profile" class="avatar-img-desktop" />
         </button>
 
-        <!-- Dropdown menu -->
         <div *ngIf="isDropdownOpen" class="dropdown-menu-desktop">
           <div class="dropdown-header">
             <img [src]="profileImage" alt="Profile" class="dropdown-avatar" />
@@ -180,19 +136,7 @@
             <span class="dropdown-item" (click)="deleteUserProfileImage()">Remove Photo</span>
             <span class="dropdown-item" (click)="redirecttochngPass()">Update Password</span>
             <span class="dropdown-item" (click)="redirecttoTermsConditions()">Terms & Conditions</span>
-            <span class="dropdown-item" (click)="redirectToKYCform()">
-              KYC Verification
-              <ng-container *ngIf="kycVerfication === 'completed'; else notVerifiedDesktop">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </ng-container>
-              <ng-template #notVerifiedDesktop>
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 3a9 9 0 110 18 9 9 0 010-18z" />
-                </svg>
-              </ng-template>
-            </span>
+            <span class="dropdown-item" (click)="redirectToKYCform()">KYC Verification</span>
           </div>
           <div class="dropdown-divider"></div>
           <div class="dropdown-items">
@@ -207,7 +151,6 @@
   </div>
 </header>
 
-<!-- Banner -->
 <div *ngIf="isShowBanner()" class="text-center">
   <div class="scroll-container p-2 shadow-2xl rounded-md">
     <div class="scroll-content flex w-full justify-center items-center space-x-4 font-semibold">
@@ -225,7 +168,6 @@
 
 <app-kyc-popup *ngIf="showKycPopup" (close)="closeKycPopup()"></app-kyc-popup>
 
-<!-- Referral Modal -->
 <div class="modal-overlay z-[999]" *ngIf="showRefralModal">
   <div class="modal-gradient-wrapper">
     <div class="modal-card" (click)="$event.stopPropagation()">

@@ -1,22 +1,19 @@
 <!-- Desktop Footer -->
 <footer *ngIf="isDashboardRoute() && !isTreasurePickRoute()" class="app-footer">
   <div class="footer-inner">
-    <!-- Left: Nav Links -->
-    <nav class="footer-nav">
-      <a class="footer-link" (click)="changeRoute('/dashboard/home')">Dashboard</a>
-      <a class="footer-link" (click)="changeRoute('/dashboard/wallet')">Wallet</a>
-      <a class="footer-link" (click)="changeRoute('/dashboard/Terms&Conditions')">Privacy</a>
-      <a class="footer-link" (click)="changeRoute('/dashboard/Terms&Conditions')">Terms</a>
-    </nav>
-
-    <!-- Center: Copyright -->
-    <div class="footer-copyright">
-      <span>All Rights Reserved © Rush Plays {{ currentYear }}</span>
+    <div class="footer-brand" (click)="RedirectDashboard()">
+      <i class="fas fa-coins footer-brand-icon"></i>
+      <span class="footer-brand-text">RUSH PLAYS</span>
     </div>
-
-    <!-- Right: Coin Icon -->
-    <div class="footer-icon">
-      <i class="fas fa-coins"></i>
+    <nav class="footer-nav">
+      <a class="footer-link" (click)="changeRoute('/dashboard/home')">DASHBOARD</a>
+      <a class="footer-link" (click)="changeRoute('/dashboard/wallet')">WALLET</a>
+      <a class="footer-link" (click)="changeRoute('/dashboard/Terms&Conditions')">PRIVACY</a>
+      <a class="footer-link" (click)="changeRoute('/dashboard/Terms&Conditions')">TERMS</a>
+    </nav>
+    <div class="footer-copyright">
+      <span class="copyright-dot"></span>
+      <span>© 2020 RUSH PLAYS</span>
     </div>
   </div>
 </footer>
@@ -24,54 +21,28 @@
 <!-- Mobile Bottom Nav -->
 <nav *ngIf="isDashboardRoute() && isScreenWidthLessThan800() && !isTreasurePickRoute()" class="mobile-nav">
   <a routerLink="/dashboard/home" routerLinkActive="active-tab" class="nav-item">
-    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-    </svg>
+    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
     <span class="nav-label">Home</span>
   </a>
-
   <a routerLink="/dashboard/wallet" routerLinkActive="active-tab" class="nav-item">
     <fa-icon [icon]="Wallet" class="wallet-nav-icon"></fa-icon>
     <span class="nav-label">Wallet</span>
   </a>
-
   <a routerLink="/dashboard/spinner" routerLinkActive="active-tab" class="nav-item">
-    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-    </svg>
+    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
     <span class="nav-label">Spin</span>
   </a>
-
   <a routerLink="/dashboard/lottery" routerLinkActive="active-tab" class="nav-item">
-    <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-      stroke-linejoin="round" viewBox="0 0 24 24">
-      <path d="M2 6c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2v12c-2 0-2 2-4 2s-2-2-4-2-2 2-4 2-2-2-4-2-2 2-4 2V6z" />
-      <circle cx="7" cy="12" r="1.5" />
-      <circle cx="12" cy="12" r="1.5" />
-      <circle cx="17" cy="12" r="1.5" />
-      <path d="M12 5l1 2 2 .5-1.5 1.5.5 2-2-1-2 1 .5-2L9 7.5l2-.5z" />
-    </svg>
+    <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 6c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2v12c-2 0-2 2-4 2s-2-2-4-2-2 2-4 2-2-2-4-2-2 2-4 2V6z"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/></svg>
     <span class="nav-label">Lottery</span>
   </a>
-
   <a routerLink="/dashboard/SectrechCards" routerLinkActive="active-tab" class="nav-item">
-    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-      <rect x="3" y="3" width="18" height="14" rx="2" ry="2" />
-      <line x1="3" y1="9" x2="21" y2="9" />
-      <path d="M8 15h1m2 0h1m2 0h1" />
-    </svg>
+    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><path d="M8 15h1m2 0h1m2 0h1"/></svg>
     <span class="nav-label">Scratch</span>
   </a>
-
   <a (click)="showChatComponent()" [class.active-tab]="isChatVisible" class="nav-item">
     <div *ngIf="unreadCounts > 0" class="chat-badge">{{ unreadCounts > 99 ? "99+" : unreadCounts }}</div>
-    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-    </svg>
+    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
     <span class="nav-label">Chat</span>
   </a>
 </nav>

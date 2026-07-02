@@ -19,7 +19,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
   styleUrl: './side-bar.component.scss',
 })
 export class SideBarComponent implements OnInit, AfterViewInit {
-  isSidebarOpen = false;
+  isSidebarOpen = true;
   isMobile = false;
   faHouse = faHouse;
   // profileImage = 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
@@ -63,7 +63,9 @@ export class SideBarComponent implements OnInit, AfterViewInit {
   }
 
   closeSidebar() {
-    this.sidebarService.toggleSidebar();
+    if (this.isMobile) {
+      this.sidebarService.toggleSidebar();
+    }
   }
 
   closeSidebarMobile() {
@@ -80,7 +82,9 @@ export class SideBarComponent implements OnInit, AfterViewInit {
   }
   showLogoutModal() {
     this.isLogoutModalOpen = true;
-    this.isSidebarOpen = false;
+    if (this.isMobile) {
+      this.isSidebarOpen = false;
+    }
   }
 
   @HostListener('document:click', ['$event'])
@@ -89,7 +93,7 @@ export class SideBarComponent implements OnInit, AfterViewInit {
     const sidebar = document.querySelector('.mobile'); // Use the actual class name
 
     // Check if sidebar is not null before calling contains
-    if (sidebar && this.isSidebarOpen && !sidebar.contains(target)) {
+    if (this.isMobile && sidebar && this.isSidebarOpen && !sidebar.contains(target)) {
       this.isSidebarOpen = false; // Close the sidebar if clicked outside
     }
   }

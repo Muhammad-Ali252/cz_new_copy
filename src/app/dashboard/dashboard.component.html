@@ -22,16 +22,14 @@
   <!-- &&
     router.url !== '/dashboard/SectrechCards' &&
     router.url.startsWith('dashboard/buy-now') -->
-  <div *ngIf="!isTreasurePickRoute()" class="md:w-[5%] w-[0%]">
+  <div *ngIf="!isTreasurePickRoute()" class="md:w-[240px] w-[0%] flex-shrink-0">
     <app-side-bar></app-side-bar>
   </div>
   <div [ngClass]="[
       router.url === '/dashboard/Plinko' || router.url === '/dashboard/Avaitar' || router.url === '/dashboard/Baccaret' || router.url === '/dashboard/Roulette' || router.url === '/dashboard/Mines' || router.url === '/dashboard/Keno' || router.url === '/dashboard/StackBuilder'
         ? 'w-[100%]'
-        : router.url === '/dashboard/Avaitar' || router.url === '/dashboard/Baccaret' || router.url === '/dashboard/Roulette' || router.url === '/dashboard/Mines'
-        ? 'md:w-[95%] w-[100%]'
-        : 'md:w-[95%] w-[100%]',
-        isSpinnerModule()?'mb-[150px] lg:mb-0' : ''
+        : 'md:w-[calc(100%-240px)] w-[100%]',
+         isSpinnerModule()?'mb-[150px] lg:mb-0' : ''
 ]">
     <div>
       <router-outlet></router-outlet>
