@@ -2,7 +2,9 @@
   class="flex"
   [ngClass]="router.url !== '/dashboard/GuideLines' ? 'mb-[5rem]' : 'mb-[0rem]'"
 > -->
-<div class="flex" [ngClass]="
+<div
+  class="flex"
+  [ngClass]="
     router.url !== '/dashboard/GuideLines' &&
     router.url !== '/dashboard/wallet' &&
     router.url !== '/dashboard/account' &&
@@ -15,22 +17,30 @@
     router.url !== '/dashboard/StackBuilder' &&
     router.url !== '/dashboard/Mines' &&
     router.url !== '/dashboard/Plinko'
-
       ? 'mb-[5rem]'
       : 'mb-[0rem]'
-  ">
+  "
+>
   <!-- &&
     router.url !== '/dashboard/SectrechCards' &&
     router.url.startsWith('dashboard/buy-now') -->
-  <div *ngIf="!isTreasurePickRoute()" class="md:w-[240px] w-[0%] flex-shrink-0">
+  <div *ngIf="!isHiddenLayoutRoute()" class="md:w-[240px] w-[0%] flex-shrink-0">
     <app-side-bar></app-side-bar>
   </div>
-  <div [ngClass]="[
-      router.url === '/dashboard/Plinko' || router.url === '/dashboard/Avaitar' || router.url === '/dashboard/Baccaret' || router.url === '/dashboard/Roulette' || router.url === '/dashboard/Mines' || router.url === '/dashboard/Keno' || router.url === '/dashboard/StackBuilder'
+  <div
+    [ngClass]="[
+      router.url === '/dashboard/Plinko' ||
+      router.url === '/dashboard/Avaitar' ||
+      router.url === '/dashboard/Baccaret' ||
+      router.url === '/dashboard/Roulette' ||
+      router.url === '/dashboard/Mines' ||
+      router.url === '/dashboard/Keno' ||
+      router.url === '/dashboard/StackBuilder'
         ? 'w-[100%]'
         : 'md:w-[calc(100%-240px)] w-[100%]',
-         isSpinnerModule()?'mb-[150px] lg:mb-0' : ''
-]">
+      isSpinnerModule() ? 'mb-[150px] lg:mb-0' : '',
+    ]"
+  >
     <div>
       <router-outlet></router-outlet>
     </div>
