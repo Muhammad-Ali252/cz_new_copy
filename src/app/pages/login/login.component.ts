@@ -302,7 +302,7 @@ export class LoginComponent implements OnInit {
       uniqueId: 'slide-1',
       src: '/Images/landing_1.png',
       heading: 'Welcome Back!',
-      content: 'Log in to continue your journey with High Rollers.',
+      content: 'Log in to continue your journey with CASINOZE.',
     },
     {
       id: 2,
@@ -500,6 +500,10 @@ console.log('Final API URL:', apiUrl);
 
   toggleMusic() {
     this.musicService.muteUnmute();
+  }
+
+  closeLogin() {
+    this.router.navigate(['/']);
   }
 
   get isMusicMuted(): boolean {

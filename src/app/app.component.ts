@@ -699,12 +699,12 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
   //     if (result === 'unavailable') {
   //       this.toastr.info(
   //         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
-  //         'Install High Rollers',
+  //         'Install CASINOZE',
   //         { timeOut: 6000, positionClass: 'toast-top-center' },
   //       );
   //     } else if (result === 'accepted') {
   //       this.showInstallFloating = false;
-  //       this.toastr.success('App installed successfully!', 'High Rollers', {
+  //       this.toastr.success('App installed successfully!', 'CASINOZE', {
   //         timeOut: 3000,
   //       });
   //     }
@@ -728,7 +728,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
         //   { timeOut: 8000, positionClass: 'toast-top-center' }
         // );
         Swal.fire({
-          title: 'Install High Rollers',
+          title: 'Install CASINOZE',
           html: `
             <div class="text-center">
               <p class="mb-4 text-gray-300">To Get App, follow these steps:</p>
@@ -938,7 +938,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
       <ol class="list-decimal list-inside opacity-80 space-y-1">
         <li>Open iPhone Settings</li>
         <li>Go to Notifications</li>
-        <li>Select High Rollers from the list</li>
+        <li>Select CASINOZE from the list</li>
         <li>Enable "Allow Notifications"</li>
       </ol>
 

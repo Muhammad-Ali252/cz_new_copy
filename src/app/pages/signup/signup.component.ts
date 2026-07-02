@@ -167,59 +167,33 @@ export class SignupComponent implements OnInit, AfterViewInit {
     // Swiper is handled automatically; no additional logic needed
   }
 
-  // private initForm(): void {
-  //   this.signupForm = this.fb.group(
-  //     {
-  //       firstName: ['', Validators.required],
-  //       lastName: ['', Validators.required],
-  //       username: ['', Validators.required],
-  //       email: ['', [Validators.required, Validators.email]],
-  //       password: ['', [Validators.required, passwordValidator()]],
-  //       confirmPassword: ['', Validators.required],
-  //       referralcode: [''],
-  //     },
-  //     { validators: passwordMatchValidator() }
-  //   );
-  // }
   private initForm(): void {
-  // Check for values in storage if in browser
   let storedReferral = '';
   let storedAdCode = '';
 
   if (isPlatformBrowser(this.platformId)) {
     storedReferral = sessionStorage.getItem('referralCode') || '';
-    storedAdCode = sessionStorage.getItem('adCode') || ''; 
+    storedAdCode = sessionStorage.getItem('adCode') || '';
   }
 
-  this.signupForm = this.fb.group({
-    firstName: ['', Validators.required],
-    lastName: ['', Validators.required],
-    username: ['', Validators.required],
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, passwordValidator()]],
-    confirmPassword: ['', Validators.required],
-    refferCode: [storedReferral], 
-    ad: [storedAdCode],
-     isAdult: [false, Validators.requiredTrue],
-  },
-{ validators: passwordMatchValidator() });
+  this.signupForm = this.fb.group(
+    {
+      firstName: ['', Validators.required],
+      lastName: ['', Validators.required],
+      username: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, passwordValidator()]],
+      confirmPassword: ['', Validators.required],
+      dobDay: ['', Validators.required],
+      dobMonth: ['', Validators.required],
+      dobYear: ['', Validators.required],
+      gender: ['', Validators.required]
+    },
+    { validators: passwordMatchValidator() }
+  );
 }
-//   private initForm(): void {
-//   // Check for the value in session storage if in browser
-//   const storedReferral = isPlatformBrowser(this.platformId) 
-//     ? sessionStorage.getItem('referralCode') 
-//     : '';
 
-//   this.signupForm = this.fb.group({
-//     firstName: ['', Validators.required],
-//     lastName: ['', Validators.required],
-//     username: ['', Validators.required],
-//     email: ['', [Validators.required, Validators.email]],
-//     password: ['', [Validators.required, passwordValidator()]],
-//     confirmPassword: ['', Validators.required],
-//     refferCode: [storedReferral || ''], 
-//   });
-// }
+
 
   checkPasswordStrength(): void {
     const password = this.signupForm.get('password')?.value || '';
@@ -361,6 +335,11 @@ export class SignupComponent implements OnInit, AfterViewInit {
       usernameControl?.setValue(usernameValue.replace(/\s/g, ''));
     }
   }
+
+  closeSignup(): void {
+    this.router.navigate(['/']);
+  }
+
   trackByFn(index: number, slide: Slide): string {
     return `${slide.id}-${index}`;
   }
