@@ -56,6 +56,7 @@ export class LandingPageComponent implements OnInit {
   isLandingPage: boolean = true;
   activeLotteries: any = [];
    activeSection: string = 'dashboard';
+   activeFooterSection: string = 'dashboard';
 
   constructor(
     private router: Router,
