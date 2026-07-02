@@ -480,7 +480,7 @@
       <a
         class="footer-nav-item"
         [class.active]="activeFooterSection === 'privacy'"
-        (click)="scrollTo('privacy-section'); activeFooterSection = 'privacy'"
+        (click)="GoToPrivacyPolicy()"
       >
         Privacy
       </a>
@@ -488,7 +488,6 @@
         class="footer-nav-item"
         [class.active]="activeFooterSection === 'terms'"
         (click)="GoToTermsAndConditions()"
-        activeFooterSection="terms"
       >
         Terms
       </a>

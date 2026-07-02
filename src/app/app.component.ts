@@ -209,7 +209,13 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
       '/VerifyPayment',
       '/VerifyEmail',
       '/reset-pass',
+      '/Terms&Condition',
+      '/Terms&Conditions',
+      '/PrivacyPolicy',
       '/Help',
+      '/dashboard/Terms&Conditions',
+      '/dashboard/PrivacyPolicy',
+      '/dashboard/help-support',
     ].includes(currentUrl);
   }
 
