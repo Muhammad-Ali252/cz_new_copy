@@ -47,12 +47,15 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './landing-page.component.scss',
 })
 export class LandingPageComponent implements OnInit {
+
+
   private toastr = inject(ToastrService);
   public pwaInstall = inject(PwaInstallService);
   public showInstallButton: boolean = true;
   isMobile: boolean = false;
   isLandingPage: boolean = true;
   activeLotteries: any = [];
+   activeSection: string = 'dashboard';
 
   constructor(
     private router: Router,
@@ -114,6 +117,13 @@ export class LandingPageComponent implements OnInit {
   RedirectToLogin(): void {
     this.router.navigate(['/login']);
   }
+   RedirectToRegister(): void {
+    this.router.navigate(['/SignUp']);
+  }
+
+
+
+
 
   async installApp(): Promise<void> {
     const result = await this.pwaInstall.promptInstall();
@@ -121,11 +131,11 @@ export class LandingPageComponent implements OnInit {
     if (result === 'unavailable') {
       this.toastr.info(
         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
-        'Install High Rollers',
+        'Install CASINOZE',
         { timeOut: 6000, positionClass: 'toast-top-center' }
       );
     } else if (result === 'accepted') {
-      this.toastr.success('App installed successfully!', 'High Rollers', {
+      this.toastr.success('App installed successfully!', 'CASINOZE', {
         timeOut: 3000,
       });
     }
