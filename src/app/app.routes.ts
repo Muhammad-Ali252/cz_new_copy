@@ -37,6 +37,7 @@ import { VerifypaymentstripeComponent } from './pages/verifypaymentstripe/verify
 import { ViewReferalComponent } from './pages/view-referal/view-referal.component';
 import { VerifyPaymentTaptapComponent } from './pages/verify-payment-taptap/verify-payment-taptap.component';
 import { PrivacyPolicyComponent } from './pages/landing-page/privacy-policy/privacy-policy.component';
+import { QuickGamesComponent } from './pages/quick-games/quick-games.component';
 export const routes: Routes = [
   // {
   //   path: '',
@@ -114,6 +115,7 @@ export const routes: Routes = [
       { path: 'lottery', component: LotteryListComponent },
       { path: 'lottery-number', component: LotteryNumbersComponent },
       { path: 'SectrechCards', component: SectrechCardListComponent },
+      { path: 'quick-games', component: QuickGamesComponent },
       { path: 'KYCform', component: kycformComponent },
       { path: 'referallist', component: ViewReferalComponent },
 
