@@ -51,44 +51,25 @@
 
     <div *ngIf="shouldShowChat()" class="fixed bottom-4 right-4 z-[999]">
       <button
-        class="btn text-white rounded-full p-3 shadow-lg hidden md:block relative"
+        class="btn text-white rounded-full shadow-lg hidden md:block relative"
         (click)="toggleChat()"
       >
         <div
           *ngIf="unreadCounts > 0"
-          class="absolute -top-2 -right-2 w-6 h-6 flex items-center rounded-full text-black justify-center animate-pulse"
+          class="absolute -top-2 -right-2 w-6 h-6 flex items-center rounded-full text-black justify-center animate-pulse text-xs font-bold"
         >
           {{ unreadCounts > 99 ? "99+" : unreadCounts }}
         </div>
 
         <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="31"
-          height="34"
-          viewBox="0 0 31 34"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="white"
+          viewBox="0 0 24 24"
+          stroke-width="2"
         >
-          <defs>
-            <linearGradient
-              id="gradientIcon"
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
-            >
-              <stop offset="20%" stop-color="#61ebf0" />
-              <stop offset="50%" stop-color="#164d61" />
-            </linearGradient>
-          </defs>
-
-          <path
-            d="M30.6491 10.6511C30.6491 4.77776 25.3852 0 18.9138 0C14.1746 0 10.0927 2.56678 8.24121 6.24523C9.70014 5.65393 11.3106 5.31825 13.0085 5.31825C19.4799 5.31825 24.7438 10.0953 24.7438 15.9695C24.7438 17.5353 24.3487 19.0261 23.6615 20.373C27.7649 18.7001 30.6491 14.9435 30.6491 10.6511Z"
-            fill="url(#gradientIcon)"
-          />
-
-          <path
-            d="M11.7358 6.74707C5.26497 6.74707 0 11.5248 0 17.3982C0 20.8907 1.88689 24.1606 5.04924 26.1528C5.16481 29.6624 3.98355 32.7929 3.93341 32.925L3.51275 33.9999L12.0606 28.0414C18.3547 27.885 23.4717 23.1157 23.4717 17.3982C23.4711 11.5248 18.2072 6.74707 11.7358 6.74707Z"
-            fill="url(#gradientIcon)"
-          />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
         </svg>
       </button>
       <app-chat *ngIf="isChatOpen"></app-chat>
