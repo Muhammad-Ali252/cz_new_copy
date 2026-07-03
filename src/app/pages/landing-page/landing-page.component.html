@@ -58,19 +58,19 @@
   </div>
 </header>
 
-<!-- <div class="landing-sidebar-container">
+<div class="landing-sidebar-container">
   <div class="sidebar-inner">
     <div class="sidebar-section">
       <span class="section-label">MAIN</span>
       <nav class="sidebar-nav">
         <a class="sidebar-item" [class.active]="activeSection === 'dashboard'"
-          (click)="scrollTo('games-section'); activeSection = 'dashboard'">
+          (click)="scrollTo('gameScrollSection'); activeSection = 'dashboard'">
           <i class="fas fa-home item-icon"></i>
           <span class="item-text">Dashboard</span>
         </a>
 
         <a class="sidebar-item" [class.active]="activeSection === 'trending'"
-          (click)="scrollTo('games-section'); activeSection = 'trending'">
+          (click)="scrollTo('gameScrollSection'); activeSection = 'trending'">
           <i class="fas fa-arrow-trend-up item-icon"></i>
           <span class="item-text">Trending Games</span>
         </a>
@@ -94,11 +94,11 @@
     </div>
 
     <div class="sidebar-footer-landing">
-      <button class="btn-create-account">Create Account</button>
-      <button class="btn-sign-in">Sign In</button>
+      <button class="btn-create-account" (click)="RedirectToRegister()">Create Account</button>
+      <button class="btn-sign-in" (click)="RedirectToLogin()">Sign In</button>
     </div>
   </div>
-</div> -->
+</div>
 
 <main
   class="relative h-[70vh] pt-[70px] flex justify-center items-center text-center overflow-hidden bg-gray-900 main-banner-container">

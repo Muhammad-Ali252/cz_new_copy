@@ -1,7 +1,7 @@
 .tab-navigation-container {
   background: #0f172a;
   padding: 0;
-  width: 90vw;
+  // width: 90vw;
   position: relative;
   margin: 0 auto;
 
@@ -23,16 +23,16 @@
 
 /* Shared wrapper to align content width across components */
 .content-wrapper {
-  width: 91.8vw;
-  margin: 0 auto;
+  // width: 91.8vw;
+  // margin: 0 auto;
 
-  @media (max-width: 480px) {
-    width: 95vw;
-  }
+  // @media (max-width: 480px) {
+  //   width: 95vw;
+  // }
 
-  @media (max-width: 768px) {
-    width: 90vw;
-  }
+  // @media (max-width: 768px) {
+  //   width: 90vw;
+  // }
 }
 
 .tab-navigation {
@@ -199,7 +199,9 @@
       height: 2px;
     }
   }
-}/* --- Responsive Tweaks --- */
+}
+
+/* --- Responsive Tweaks --- */
 @media (max-width: 1024px) {
   .tab-button {
     font-size: 14px;
