@@ -182,7 +182,7 @@ export class SpinnerComponent {
     'seg-02': '#10B981', // emerald
     'seg-03': '#38BDF8', // sky
     'seg-04': '#8B5CF6', // violet
-    'seg-05': '#EAB308', // yellow
+    'seg-05': '#f5cf6b', // yellow
     'seg-06': '#84CC16', // lime
     'seg-07': '#06B6D4', // cyan
     'seg-08': '#FB923C', // orange
@@ -206,9 +206,9 @@ export class SpinnerComponent {
     const normalized =
       clean.length === 3
         ? clean
-            .split('')
-            .map((c) => c + c)
-            .join('')
+          .split('')
+          .map((c) => c + c)
+          .join('')
         : clean;
     const bigint = parseInt(normalized, 16);
     let r = (bigint >> 16) & 255;
@@ -267,7 +267,7 @@ export class SpinnerComponent {
         const n = typeof saved === 'string' ? parseFloat(saved) : Number(saved);
         if (!Number.isNaN(n)) this.updateBalance = n;
       }
-    } catch {}
+    } catch { }
 
     this.updateSegmentValues();
 
@@ -514,7 +514,7 @@ export class SpinnerComponent {
     const chosenIndex =
       typeof winningIndex === 'number'
         ? ((winningIndex % this.segments.length) + this.segments.length) %
-          this.segments.length
+        this.segments.length
         : Math.floor(Math.random() * this.segments.length);
 
     const currentPointerAngle = ((-this.rotation % 360) + 360) % 360;
