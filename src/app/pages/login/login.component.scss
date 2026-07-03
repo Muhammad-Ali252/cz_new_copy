@@ -27,7 +27,7 @@
 
 .login-page__content {
   position: relative;
-  width: min(400px, 100%);  
+  width: min(360px, 100%);  
   z-index: 1;
 }
 
@@ -35,11 +35,11 @@
    THE SIGN-IN CARD CONTAINER
    ========================================================================== */
 .login-card {
-  // background: #0d111c;      
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 1.25rem;      
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
-  padding: 1.6rem 1.75rem;   /* Optimized padding matching the reference layout */
+  background: linear-gradient(180deg, #0a0f1a 0%, #0d111c 100%);      
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;      
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  padding: 1.4rem 1.5rem;
   color: #ffffff;
   position: relative;
 
@@ -99,13 +99,13 @@
    TYPOGRAPHY MATCH FOR THE RUSH PLAYS SIGN-IN FORM HEADERS
    ========================================================================== */
 .login-card__title {
-  margin-bottom: 1.2rem;    
+  margin-bottom: 1rem;    
 
   h1 {
-    margin: 0 0 0.25rem;
+    margin: 0 0 0.2rem;
     /* Exactly replicates the signature compressed ultra-bold look */
     font-family: 'Barlow Condensed', 'Impact', 'Arial Black', sans-serif !important;
-    font-size: 2.1rem;      
+    font-size: 2rem;      
     font-weight: 900;       
     text-transform: uppercase; 
     letter-spacing: 0.02em; 
@@ -116,8 +116,8 @@
     margin: 0;
     font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; 
     color: rgba(255, 255, 255, 0.6);
-    font-size: 0.825rem;
-    line-height: 1.4;
+    font-size: 0.8rem;
+    line-height: 1.3;
   }
 }
 
@@ -127,7 +127,7 @@
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;             
+  gap: 0.65rem;             
 }
 
 .form-group {
@@ -162,8 +162,8 @@
     left: 1rem;
     top: 50%;
     transform: translateY(-50%);
-    color: rgba(255, 255, 255, 0.35);
-    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.95rem;
     pointer-events: none;
   }
 }
@@ -171,9 +171,9 @@
 .login-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 0.75rem 1rem 0.75rem 2.5rem; 
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 0.6rem 0.75rem 0.6rem 2.2rem ; 
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 0.5rem;
   color: #ffffff;
   outline: none;
@@ -182,12 +182,13 @@
   transition: all 0.2s ease;
 
   &:focus {
-    border-color: rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(245, 188, 63, 0.1);
   }
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.4);
   }
 }
 
@@ -196,8 +197,8 @@
   right: 1rem;
   top: 50%;
   transform: translateY(-50%);
-  color: rgba(255, 255, 255, 0.35);
-  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.95rem;
   cursor: pointer;
   transition: color 0.2s;
 
@@ -292,7 +293,7 @@ input:-webkit-autofill:active {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.8rem;         
+  padding: 0.5rem;         
   border: none;
   border-radius: 0.5rem;
   background: linear-gradient(135deg, #f9cf4b 0%, #d59c1d 100%) !important; 
@@ -301,7 +302,7 @@ input:-webkit-autofill:active {
   /* Applies exact match typography styling for the action button */
   font-family: 'Impact', 'Arial Black', sans-serif !important; 
   font-weight: 900;
-  font-size: 1.05rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   cursor: pointer;
@@ -354,7 +355,7 @@ input:-webkit-autofill:active {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 0.75rem;          
+  padding: 0.5rem;          
   border-radius: 0.5rem;
   background: #ffffff !important; 
   color: #000000 !important;      
