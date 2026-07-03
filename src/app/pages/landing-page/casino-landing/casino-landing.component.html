@@ -1,4 +1,4 @@
-<div class="mx-auto my-6 px-4 sm:px-6">
+<div class="mx-auto my-4 px-4 sm:px-6">
   <div class="relative overflow-hidden  border-b border-[#EAB308]/30
            bg-[#0b2b0b]
            px-4 sm:px-6 py-3
@@ -87,7 +87,7 @@
 
 
 <div class="bg-game-purple">
-  <div *ngIf="testimonialsImages.length > 0" class="mx-auto my-6 md:my-8 px-4 sm:px-6 ">
+  <div *ngIf="testimonialsImages.length > 0" class="mx-auto my-6 md:my-4 px-4 sm:px-6 ">
     <owl-carousel-o [options]="customOptions">
       <ng-template carouselSlide *ngFor="let testimonial of testimonialsImages; let i = index">
 
@@ -102,17 +102,17 @@
             class="absolute left-0 top-0 h-full flex flex-col justify-center px-4 sm:px-6 md:pl-10 z-20 w-full sm:w-[70%] md:w-[60%] lg:w-[45%]">
             <h2
               class="text-[1.5rem] sm:text-2xl md:text-3xl lg:text-[2.5rem] font-bold text-yellow-300 drop-shadow-lg mb-1 sm:mb-2 leading-tight">
-              {{ testimonial.Name }}
+              <!-- {{ testimonial.Name }} -->
             </h2>
           </div>
 
 
           <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 md:bottom-10 md:left-10 z-20">
-            <button *ngIf="testimonial.Route"
+            <!-- <button *ngIf="testimonial.Route"
               class="--button bg-[#7de7e5] text-black font-bold py-2 px-4 md:px-6 text-xs sm:text-sm md:text-base rounded-md shadow-lg w-fit hover:scale-105 transition-transform mt-2"
               (click)="onPlayNow(testimonial)">
               Play Now!
-            </button>
+            </button> -->
           </div>
 
 
