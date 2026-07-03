@@ -1,7 +1,7 @@
 <div class="page-container p-0 m-0">
-  <div *ngIf="showSplashScreen" class="overflow-hidden overflow-y-hidden">
+  <!-- <div *ngIf="showSplashScreen" class="overflow-hidden overflow-y-hidden">
     <app-splash-screen></app-splash-screen>
-  </div>
+  </div> -->
 
   <div *ngIf="!showSplashScreen" class="content-wrap">
     <app-header
@@ -69,7 +69,11 @@
           viewBox="0 0 24 24"
           stroke-width="2"
         >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+          ></path>
         </svg>
       </button>
       <app-chat *ngIf="isChatOpen"></app-chat>
