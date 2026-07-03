@@ -1,7 +1,7 @@
-import { Component, OnInit, HostListener, AfterViewInit } from '@angular/core';
+import { Component, OnInit, HostListener, AfterViewInit, Input, Output, EventEmitter, Inject, PLATFORM_ID } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { SidebarService } from '../../Services/sidebar-service.service';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { LogoutmodelComponent } from '../header/logoutmodel/logoutmodel.component';
 import { UtilsService } from '../../Services/utils.service';
 import { faHouse } from '@fortawesome/free-solid-svg-icons';
@@ -19,6 +19,10 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
   styleUrl: './side-bar.component.scss',
 })
 export class SideBarComponent implements OnInit, AfterViewInit {
+  @Input() mode: 'dashboard' | 'landing' = 'dashboard';
+  @Output() createAccount = new EventEmitter<void>();
+  @Output() signIn = new EventEmitter<void>();
+
   isSidebarOpen = true;
   isMobile = false;
   faHouse = faHouse;
@@ -29,7 +33,8 @@ export class SideBarComponent implements OnInit, AfterViewInit {
   constructor(
     private sidebarService: SidebarService,
     private router: Router,
-    private utilsService: UtilsService
+    private utilsService: UtilsService,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
   ngOnInit() {
@@ -126,4 +131,64 @@ redirectToGame(path: string) {
       return current === '/dashboard/TreasurePick' || current === '/dashboard/StackBuilder' || current === '/dashboard/Avatar' || current === '/dashboard/Baccaret'  ||current === '/dashboard/Keno' || current === '/dashboard/Roulette' || current === '/dashboard/Mines' || current === '/dashboard/Plinko';
     }
 
+  isLandingSectionActive(section: 'dashboard' | 'trending' | 'privacy' | 'terms'): boolean {
+    const url = this.router.url;
+    switch (section) {
+      case 'dashboard':
+        return url === '/' || url === '';
+      case 'trending':
+        return url === '/dashboard/quick-games';
+      case 'privacy':
+        return url === '/PrivacyPolicy';
+      case 'terms':
+        return url === '/Terms&Conditions' || url === '/Terms&Condition';
+      default:
+        return false;
+    }
+  }
+
+  goToLandingDashboard() {
+    this.router.navigate(['/']);
+    this.closeSidebar();
+  }
+
+  goToTrendingGames() {
+    if (this.router.url === '/' && isPlatformBrowser(this.platformId)) {
+      const el = document.getElementById('gameScrollSection');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      this.router.navigate(['/']);
+    }
+    this.closeSidebar();
+  }
+
+  goToPrivacyPolicy() {
+    this.router.navigate(['/PrivacyPolicy']);
+    this.closeSidebar();
+  }
+
+  goToTermsAndConditions() {
+    this.router.navigate(['/Terms&Conditions']);
+    this.closeSidebar();
+  }
+
+  onCreateAccount() {
+    this.closeSidebar();
+    if (this.createAccount.observed) {
+      this.createAccount.emit();
+    } else {
+      this.router.navigate(['/SignUp']);
+    }
+  }
+
+  onSignIn() {
+    this.closeSidebar();
+    if (this.signIn.observed) {
+      this.signIn.emit();
+    } else {
+      this.router.navigate(['/login']);
+    }
+  }
 }

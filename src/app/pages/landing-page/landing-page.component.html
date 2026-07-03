@@ -58,49 +58,10 @@
   </div>
 </header>
 
-<div class="landing-sidebar-container">
-  <div class="sidebar-inner">
-    <div class="sidebar-section">
-      <span class="section-label">MAIN</span>
-      <nav class="sidebar-nav">
-        <a class="sidebar-item" [class.active]="activeSection === 'dashboard'"
-          (click)="scrollTo('gameScrollSection'); activeSection = 'dashboard'">
-          <i class="fas fa-home item-icon"></i>
-          <span class="item-text">Dashboard</span>
-        </a>
+<app-side-bar mode="landing" (createAccount)="openAuthModal('signup')" (signIn)="openAuthModal('login')"></app-side-bar>
 
-        <a class="sidebar-item" [class.active]="activeSection === 'trending'"
-          (click)="scrollTo('gameScrollSection'); activeSection = 'trending'">
-          <i class="fas fa-arrow-trend-up item-icon"></i>
-          <span class="item-text">Trending Games</span>
-        </a>
-      </nav>
-    </div>
-
-    <div class="sidebar-divider"></div>
-
-    <div class="sidebar-section">
-      <span class="section-label">LEGAL</span>
-      <nav class="sidebar-nav legal-nav">
-        <a class="sidebar-item legal-item" [class.active]="activeSection === 'privacy'" (click)="GoToPrivacyPolicy()">
-          <span class="item-text">Privacy Policy</span>
-        </a>
-
-        <a class="sidebar-item legal-item" [class.active]="activeSection === 'terms'"
-          (click)="GoToTermsAndConditions()">
-          <span class="item-text">Terms & Conditions</span>
-        </a>
-      </nav>
-    </div>
-
-    <div class="sidebar-footer-landing">
-      <button class="btn-create-account" (click)="RedirectToRegister()">Create Account</button>
-      <button class="btn-sign-in" (click)="RedirectToLogin()">Sign In</button>
-    </div>
-  </div>
-</div>
-
-<main
+<div class="landing-main">
+  <main
   class="relative h-[70vh] pt-[70px] flex justify-center items-center text-center overflow-hidden bg-gray-900 main-banner-container">
   <div class="absolute inset-0 w-full h-full">
     <img src="https://cmax.pages.dev/assets/landing-page/bannerbg.png" class="w-full h-full object-cover"
@@ -346,6 +307,8 @@
 <app-highlight-card></app-highlight-card>
 <app-hero-section></app-hero-section>
 <!-- <app-game-promo-banner></app-game-promo-banner> -->
+</div>
+
 <footer class="landing-footer-bar">
   <div class="footer-inner">
     <div class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center">
