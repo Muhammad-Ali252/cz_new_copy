@@ -78,10 +78,11 @@
     </div>
 
     <!-- Floating Install App Button (mirrors bonus button, left side) -->
-    <div *ngIf="
+    <!-- <div 
+    *ngIf="
         showInstallFloating && shouldShowInstallButton() && shouldShowChat()
       " class="fixed top-[59%] left-4 z-[999] absuolute">
-      <!-- Close icon -->
+      
       <span class="close-btn" (click)="showInstallFloating = false">✕</span>
       <button class="bonus-floating-btn animate-bounce-slow" (click)="installFloating()">
         <div class="flex items-center gap-2 px-4 py-3">
@@ -93,7 +94,48 @@
           </div>
         </div>
       </button>
+    </div>  -->
+  <div
+  *ngIf="showInstallFloating && shouldShowInstallButton() && shouldShowChat()"
+  class="fixed bottom-4 left-4 right-4 max-w-[440px] mx-auto z-[19999901]
+         bg-[rgb(30,27,32)] border border-[#333333]
+         rounded-xl px-4 py-3 shadow-[0_4px_20px_rgba(0,0,0,0.5)]
+         flex items-center gap-3"
+>
+  <!-- Logo -->
+  <img src="icon-72x72.png" class="w-10 h-10 rounded" />
+
+  <!-- Text -->
+  <div class="flex-1">
+    <div class="text-white font-semibold">
+      Install Casinoze
     </div>
+    <div class="text-sm text-gray-300">
+      Add to home screen for the best experience
+    </div>
+  </div>
+
+  <!-- Button -->
+  <button
+    class="bg-[#eba030] px-5 py-2 rounded-full text-white font-semibold"
+    (click)="installFloating()"
+  >
+    Install
+  </button>
+
+  <!-- Close -->
+  <button
+    class="text-gray-400 hover:text-white text-xl"
+    (click)="showInstallFloating = false"
+  >
+    ✕
+  </button>
+</div>
+    
+
+
+
+
 
     <!-- <div *ngIf="showButton" class="z-10 absolute top-[6rem] right-4">
       <button class="download-btn floating-icons m-2 mr-5">
