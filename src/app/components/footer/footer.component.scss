@@ -23,7 +23,7 @@
 }
 
 .footer-brand-icon {
-  color: #eab308;
+  color: #f5cf6b;
   font-size: 1.1rem;
 }
 
@@ -50,7 +50,7 @@
 }
 
 .footer-link:hover {
-  color: #eab308;
+  color: #f5cf6b;
 }
 
 .footer-copyright {
@@ -102,11 +102,11 @@
 
 .nav-item:hover,
 .nav-item.active-tab {
-  color: #eab308;
+  color: #f5cf6b;
 }
 
 .nav-item.active-tab .nav-icon {
-  stroke: #eab308;
+  stroke: #f5cf6b;
 }
 
 .nav-icon {
@@ -127,7 +127,7 @@
   position: absolute;
   top: -2px;
   right: -4px;
-  background: #eab308;
+  background: #f5cf6b;
   color: #000;
   font-size: 0.5rem;
   font-weight: 700;
@@ -150,5 +150,152 @@
 @media (max-width: 799px) {
   .app-footer {
     display: none !important;
+  }
+}
+
+/* ===== Landing Page Footer Bar (Centered Links) ===== */
+.landing-footer-bar {
+  position: relative;
+  bottom: 0;
+  left: 240px;
+  /* Sidebar offset */
+  width: calc(100% - 240px);
+  background: #070a13;
+  border-top: 1px solid #141c2e;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+  z-index: 39;
+
+  @media (max-width: 768px) {
+    left: 0;
+    width: 100%;
+  }
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Brand, Nav, aur Right section me gap barabar rakhega */
+  height: 50px;
+  width: 100%;
+  position: relative;
+}
+
+/* 1. Left Section: Logo */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  /* Left side ko space occupy karne dega */
+
+  .logo-hexagon {
+    border: 1.5px solid #f5cf6b;
+    color: #f5cf6b;
+    font-weight: 800;
+    font-size: 0.65rem;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+
+  .brand-text {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+
+    .brand-highlight {
+      color: #f5cf6b;
+    }
+  }
+}
+
+/* 2. Center Section: Nav Links (Perfect Center Alignment) */
+.footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  /* Dashboard, Wallet ke darmiyan spacing */
+  flex: 2;
+  /* Center area ko weight dega taaki exact center me rahe */
+}
+
+.footer-nav-item {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: color 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    color: #ffffff;
+  }
+
+  &.active {
+    color: #f5cf6b;
+  }
+}
+
+/* 3. Right Section: Copyright */
+.footer-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  /* Right side balance maintain karne ke liye */
+}
+
+/* Copyright Text Area aur Blinking Dot */
+.footer-copyright {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  .copyright-dot {
+    width: 5px;
+    height: 5px;
+    background-color: #10b981;
+    /* Neon green color */
+    border-radius: 50%;
+
+    /* Animation apply ki hai yahan */
+    animation: dotPulse 2s infinite ease-in-out;
+  }
+}
+
+/* Smooth Blinking (Pulse + Glow) Effect Keyframes */
+@keyframes dotPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.4;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+    /* Soft glowing effect jab poora visible ho */
+    box-shadow: 0 0 8px 2px rgba(16, 185, 129, 0.8);
+  }
+
+  100% {
+    transform: scale(0.9);
+    opacity: 0.4;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
   }
 }
