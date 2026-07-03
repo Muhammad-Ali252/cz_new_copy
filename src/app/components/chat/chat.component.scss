@@ -748,3 +748,7 @@
     font-size: 12px; /* smaller on mobile */
   }
 }
+@keyframes chatPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
