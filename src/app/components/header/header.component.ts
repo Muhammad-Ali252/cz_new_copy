@@ -528,6 +528,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   RedirectToWallet() {
+    // this._errorHandleService.showModalSubject.next(true);
+    this.loaderService?.triggerWalletFunction();
+    this.router.navigate(['dashboard/wallet']);
+  }
+  openWalletModal() {
     this._errorHandleService.showModalSubject.next(true);
     // this.loaderService?.triggerWalletFunction();
     // this.router.navigate(['dashboard/wallet']);
