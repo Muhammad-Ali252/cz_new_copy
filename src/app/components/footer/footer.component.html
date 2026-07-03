@@ -1,56 +1,30 @@
-<footer
-  class="bg-[#0A0E1F] text-white relative"
-  *ngIf="
-    (!isDashboardRoute() || !isScreenWidthLessThan800()) &&
-    !isTreasurePickRoute()
-  "
-  id="footer"
->
-  <!-- Top section: Logo + Social Icons -->
-  <div
-    class="max-w-7xl mx-auto px-6 py-[0.5rem] flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-0"
-  >
-    <!-- Left: Logo + Brand -->
-    <div class="flex items-center gap-3 flex-shrink-0">
-      <img
-        src="Logo/logo-opt.webp"
-        alt="CASINOZE Logo"
-        class="h-10 w-12 object-contain"
-      />
-      <span class="text-xl font-semibold whitespace-nowrap">CASINOZE</span>
+<footer class="landing-footer-bar">
+  <div class="footer-inner">
+    <div class="w-[129px] flex-shrink-0 flex items-center justify-center">
+      <img src="Logo/logo-opt.webp" alt="Rush Plays Logo" class="brand__logo-img" />
     </div>
 
-    <!-- Right: Social Icons -->
-    <div class="flex space-x-4 items-center text-lg">
-      <a
-        href="https://www.facebook.com/HighRoller.fb"
-        target="_blank"
-        class="hover:text-cyan-400 transition"
-        ><i class="fab fa-facebook-f"></i
-      ></a>
-      <!-- <a href="#" class="hover:text-cyan-400 transition"
-        ><i class="fab fa-twitter"></i
-      ></a>
-      <a href="#" class="hover:text-cyan-400 transition"
-        ><i class="fab fa-linkedin-in"></i
-      ></a>
-      <a href="#" class="hover:text-cyan-400 transition"
-        ><i class="fab fa-instagram"></i
-      ></a> -->
-    </div>
-  </div>
+    <nav class="footer-nav">
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'dashboard'"
+        (click)="scrollTo('games-section'); activeFooterSection = 'dashboard'">
+        Dashboard
+      </a>
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'wallet'"
+        (click)="scrollTo('wallet-section'); activeFooterSection = 'wallet'">
+        Wallet
+      </a>
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'privacy'" (click)="GoToPrivacyPolicy()">
+        Privacy
+      </a>
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'terms'" (click)="GoToTermsAndConditions()">
+        Terms
+      </a>
+    </nav>
 
-  <!-- Bottom strip with center notch -->
-  <div class="relative w-full">
-    <!-- Strip -->
-    <div class="bg-[#141B2E] h-12 w-full"></div>
-
-    <!-- Center notch -->
-    <div
-      class="absolute left-1/2 -translate-x-1/2 -top-8 bg-[#141B2E] text-gray-400 text-[0.875rem] font-medium px-10 py-2 flex justify-center items-center shadow-md whitespace-nowrap"
-      style="clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%)"
-    >
-      All Rights Reserved © CASINOZE
+    <div class="footer-right">
+      <span class="footer-copyright">
+        <span class="copyright-dot"></span> © 2026 CASINOZE.
+      </span>
     </div>
   </div>
 </footer>
@@ -109,82 +83,45 @@
 </div> -->
 
 <!-- navbar on  small screens  -->
-<nav
-  *ngIf="
+<nav *ngIf="
     isDashboardRoute() && isScreenWidthLessThan800() && !isTreasurePickRoute()
   "
-  class="fixed -bottom-0 left-0 right-0 h-20 custom-bg flex items-center justify-around px-4 mt-4 z-[999] bg-[#13192e] border-t-2 border-gray-500"
->
-  <a
-    routerLink="/dashboard/home"
-    routerLinkActive="active-tab"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
+  class="fixed -bottom-0 left-0 right-0 h-20 custom-bg flex items-center justify-around px-4 mt-4 z-[999] bg-[#13192e] border-t-2 border-gray-500">
+  <a routerLink="/dashboard/home" routerLinkActive="active-tab"
+    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-      />
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
     </svg>
     <span class="text-xs mt-1">Home</span>
   </a>
 
-  <a
-    routerLinkActive="active-tab"
-    #rlaWallet="routerLinkActive"
-    (click)="changeRoute('/dashboard/wallet')"
-    routerLink="/dashboard/wallet"
-    [routerLinkActiveOptions]="{ exact: true }"
+  <a routerLinkActive="active-tab" #rlaWallet="routerLinkActive" (click)="changeRoute('/dashboard/wallet')"
+    routerLink="/dashboard/wallet" [routerLinkActiveOptions]="{ exact: true }"
     [class.active-tab]="rlaWallet.isActive && !isChatVisible"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
+    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors">
     <fa-icon [icon]="Wallet" class="wallet-icon"></fa-icon>
     <span class="text-xs mt-1">Wallet</span>
   </a>
 
-  <a
-    routerLinkActive="active-tab"
-    #rlaSpinner="routerLinkActive"
-    (click)="changeRoute('/dashboard/spinner')"
-    routerLink="/dashboard/spinner"
-    [routerLinkActiveOptions]="{ exact: true }"
+  <a routerLinkActive="active-tab" #rlaSpinner="routerLinkActive" (click)="changeRoute('/dashboard/spinner')"
+    routerLink="/dashboard/spinner" [routerLinkActiveOptions]="{ exact: true }"
     [class.active-tab]="rlaSpinner.isActive && !isChatVisible"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
+    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-      />
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
     </svg>
     <span class="text-xs mt-1">Spin</span>
   </a>
 
-  <a
-    routerLinkActive="active-tab"
-    (click)="changeRoute('/dashboard/lottery')"
-    routerLink="/dashboard/lottery"
-    #rlaLottery="routerLinkActive"
-    [routerLinkActiveOptions]="{ exact: true }"
+  <a routerLinkActive="active-tab" (click)="changeRoute('/dashboard/lottery')" routerLink="/dashboard/lottery"
+    #rlaLottery="routerLinkActive" [routerLinkActiveOptions]="{ exact: true }"
     [class.active-tab]="rlaLottery.isActive && !isChatVisible"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
-    <svg
-      class="w-5 h-5"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      viewBox="0 0 24 24"
-    >
-      <path
-        d="M2 6c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2v12c-2 0-2 2-4 2s-2-2-4-2-2 2-4 2-2-2-4-2-2 2-4 2V6z"
-      />
+    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" viewBox="0 0 24 24">
+      <path d="M2 6c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2v12c-2 0-2 2-4 2s-2-2-4-2-2 2-4 2-2-2-4-2-2 2-4 2V6z" />
       <circle cx="7" cy="12" r="1.5" />
       <circle cx="12" cy="12" r="1.5" />
       <circle cx="17" cy="12" r="1.5" />
@@ -193,26 +130,13 @@
     <span class="text-xs mt-1">Lottery</span>
   </a>
 
-  <a
-    routerLinkActive="active-tab"
-    #rlaScratchCards="routerLinkActive"
-    (click)="changeRoute('/dashboard/SectrechCards')"
-    routerLink="/dashboard/SectrechCards"
-    [routerLinkActiveOptions]="{ exact: true }"
+  <a routerLinkActive="active-tab" #rlaScratchCards="routerLinkActive" (click)="changeRoute('/dashboard/SectrechCards')"
+    routerLink="/dashboard/SectrechCards" [routerLinkActiveOptions]="{ exact: true }"
     [class.active-tab]="rlaScratchCards.isActive && !isChatVisible"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
+    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors">
     <!-- Scratch SVG -->
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      viewBox="0 0 24 24"
-      class="w-5 h-5"
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" viewBox="0 0 24 24" class="w-5 h-5">
       <!-- Scratch card icon -->
       <rect x="3" y="3" width="18" height="14" rx="2" ry="2"></rect>
       <line x1="3" y1="9" x2="21" y2="9"></line>
@@ -236,24 +160,16 @@
     <span class="text-xs mt-1">Redeem</span>
   </a> -->
 
-  <a
-    (click)="showChatComponent()"
-    [class.active-tab]="isChatVisible"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
-    <div
-      *ngIf="unreadCounts > 0"
-      class="absolute top-2 right-2 w-6 h-6 flex items-center rounded-full text-black justify-center animate-pulse bg-[#A6EFEF]"
-    >
+  <a (click)="showChatComponent()" [class.active-tab]="isChatVisible"
+    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors">
+    <div *ngIf="unreadCounts > 0"
+      class="absolute top-2 right-2 w-6 h-6 flex items-center rounded-full text-black justify-center animate-pulse bg-[#A6EFEF]">
       {{ unreadCounts > 99 ? "99+" : unreadCounts }}
     </div>
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-      ></path>
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z">
+      </path>
     </svg>
     <span class="text-xs mt-1">Chat</span>
   </a>

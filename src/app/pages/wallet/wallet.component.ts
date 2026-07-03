@@ -334,6 +334,16 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     this.getWalletBalance(1, '');
   }
 
+  resetFilters() {
+    this.searchControl = '';
+    this.currentSearchTerm = '';
+    this.startDate = null;
+    this.endDate = null;
+    this.selectedFilter = 'All';
+    this.currentPage = 1;
+    this.getWalletBalance(1, '');
+  }
+
   ngOnInit() {
     this.getWalletBalance();
     this.utilsService
@@ -344,10 +354,11 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
       });
   }
 
-  onStartDateChange(date: string) {
-    if (this.endDate && new Date(this.endDate) < new Date(date)) {
+  onStartDateChange(date: string | null) {
+    if (this.endDate && date && new Date(this.endDate) < new Date(date)) {
       this.endDate = null;
     }
+    this.performSearch();
   }
 
   resetDates() {

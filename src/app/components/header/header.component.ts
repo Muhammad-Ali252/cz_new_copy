@@ -313,7 +313,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     return (
       this.router.url.includes('login') ||
       this.router.url.includes('SignUp') ||
-      this.router.url === '/' 
+      this.router.url === '/'
     );
   }
   toggleDropdown(event: Event) {
@@ -583,7 +583,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     );
   }
   handleOpenChat() {
-  //  console.log('Header: openChatFromHeader emitted');
+    //  console.log('Header: openChatFromHeader emitted');
     this.openChatFromHeader.emit();
   }
 
@@ -623,8 +623,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
             //     ? this.walletAmount
             //     : parseFloat(response.data.totalBalance);
             this.walletAmount = response.data.totalBalance === ''
-            ? this.walletAmount
-            : Math.floor(parseFloat(response.data.totalBalance) || 0);
+              ? this.walletAmount
+              : Math.floor(parseFloat(response.data.totalBalance) || 0);
           } else {
             // console.log('Data fetch failed', response);
             // this.loaderService.hide();
@@ -677,11 +677,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
 
-showRefralModal:boolean=false;
+  showRefralModal: boolean = false;
   // referralLink = "https://highrollers.game/SignUp?refral= ";
   buttonText = "COPY LINK";
-private readonly baseUrl = "https://highrollers.game/SignUp?refral=";
-get referralLink(): string {
+  private readonly baseUrl = "https://highrollers.game/SignUp?refral=";
+  get referralLink(): string {
     const code = localStorage.getItem('code') || '';
     return `${this.baseUrl}${encodeURIComponent(code)}`;
   }
@@ -693,73 +693,73 @@ get referralLink(): string {
   }
 
   closeReferal() {
-      this.showRefralModal=false;
+    this.showRefralModal = false;
   }
-  openrefral(){
-    this.showRefralModal=true;
+  openrefral() {
+    this.showRefralModal = true;
     this.getReferalbonus();
   }
-  refPercentage:any
-  refCount:any
-getReferalbonus() {
-  this.apiCallService
-    .GetCallWithoutToken('User/Getreferralbonus')
-    .subscribe({
-      next: (response) => {
-        if (response.responseCode === 200 && response.data) {
-          const data = response.data;
-          // Safely find the specific objects based on PaymentName
-          const percentageObj = data.find((item: any) => item.PaymentName === 'referralpercentage');
-          const countObj = data.find((item: any) => item.PaymentName === 'referralcount');
-          // Assign the values if found, otherwise default to 0
-          this.refPercentage = percentageObj ? percentageObj.Bonus : '';
-          this.refCount = countObj ? countObj.Bonus : '';
-        }
-      },
-      error: (error) => {
-        this.apiCallService.handleError(error);
-      },
-    });
-}
+  refPercentage: any
+  refCount: any
+  getReferalbonus() {
+    this.apiCallService
+      .GetCallWithoutToken('User/Getreferralbonus')
+      .subscribe({
+        next: (response) => {
+          if (response.responseCode === 200 && response.data) {
+            const data = response.data;
+            // Safely find the specific objects based on PaymentName
+            const percentageObj = data.find((item: any) => item.PaymentName === 'referralpercentage');
+            const countObj = data.find((item: any) => item.PaymentName === 'referralcount');
+            // Assign the values if found, otherwise default to 0
+            this.refPercentage = percentageObj ? percentageObj.Bonus : '';
+            this.refCount = countObj ? countObj.Bonus : '';
+          }
+        },
+        error: (error) => {
+          this.apiCallService.handleError(error);
+        },
+      });
+  }
 
   // Add this variable to your class
-isBannerVisible = true;
+  isBannerVisible = true;
 
-// Add this function
-closeBanner(event: Event) {
-  // This prevents the click from bubbling up to the button underneath
-  event.stopPropagation();
-  this.isBannerVisible = false;
-}
+  // Add this function
+  closeBanner(event: Event) {
+    // This prevents the click from bubbling up to the button underneath
+    event.stopPropagation();
+    this.isBannerVisible = false;
+  }
 
-gotoreflist(){
-  this.showRefralModal=false;
-      this.router.navigate(['dashboard/referallist']);  
-}
+  gotoreflist() {
+    this.showRefralModal = false;
+    this.router.navigate(['dashboard/referallist']);
+  }
 
   getDeviceOS(): 'iOS' | 'Android' | 'Desktop' {
-  if (typeof window === 'undefined') return 'Desktop';
+    if (typeof window === 'undefined') return 'Desktop';
 
-  const ua = navigator.userAgent || navigator.vendor;
+    const ua = navigator.userAgent || navigator.vendor;
 
-  if (/android/i.test(ua)) {
-    return 'Android';
+    if (/android/i.test(ua)) {
+      return 'Android';
+    }
+
+    if (
+      /iPad|iPhone|iPod/i.test(ua) ||
+      (ua.includes('Mac') && navigator.maxTouchPoints > 1)
+    ) {
+      return 'iOS';
+    }
+
+    return 'Desktop';
   }
-
-  if (
-    /iPad|iPhone|iPod/i.test(ua) ||
-    (ua.includes('Mac') && navigator.maxTouchPoints > 1)
-  ) {
-    return 'iOS';
-  }
-
-  return 'Desktop';
-}
   async checkAndRequest() {
     const os = this.getDeviceOS();
     const permission = Notification.permission;
 
-    if ( os === 'iOS') {
+    if (os === 'iOS') {
       // Show your custom Modal here
       this.utilService.triggerFirebaseFunction(true);
     }
