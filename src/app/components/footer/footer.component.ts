@@ -32,7 +32,7 @@ export class FooterComponent {
     });
     this._utils.showComponent$.subscribe((visible: boolean) => {
       this.isChatVisible = visible;
-     // console.log('this.isChatVisible', this.isChatVisible);
+      // console.log('this.isChatVisible', this.isChatVisible);
       // if (!visible && this.token) {
       //   this.getChatCount();
       // }
@@ -49,6 +49,7 @@ export class FooterComponent {
     // }
     // return '';
   }
+  activeFooterSection: string = 'dashboard';
   ngOnInit() {
     // if (this.token) {
     //   this.getChatCount();
@@ -120,8 +121,31 @@ export class FooterComponent {
   isScreenWidthLessThan800(): boolean {
     return window.innerWidth < 800;
   }
-    isTreasurePickRoute(): boolean {
-      const current = this.router.url;
-      return current === '/dashboard/TreasurePick' || current === '/dashboard/Avaitar' || current === '/dashboard/StackBuilder' || current === '/dashboard/Baccaret' || current === '/dashboard/Roulette' || current === '/dashboard/Mines' || current === '/dashboard/Plinko' || current === '/dashboard/Keno';   
+  isTreasurePickRoute(): boolean {
+    const current = this.router.url;
+    return current === '/dashboard/TreasurePick' || current === '/dashboard/Avaitar' || current === '/dashboard/StackBuilder' || current === '/dashboard/Baccaret' || current === '/dashboard/Roulette' || current === '/dashboard/Mines' || current === '/dashboard/Plinko' || current === '/dashboard/Keno';
+  }
+
+  GoToTermsAndConditions() {
+    this.activeSection = 'terms';
+    this.router.navigate(['/Terms&Conditions']);
+  }
+
+  GoToPrivacyPolicy() {
+    this.activeSection = 'privacy';
+    this.router.navigate(['/PrivacyPolicy']);
+  }
+
+  activeSection: string = 'dashboard';
+
+  scrollTo(id: string) {
+    const element = document.getElementById(id);
+    if (element) {
+      const yOffset = -20;
+      const y =
+        element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
     }
+  }
+
 }

@@ -58,7 +58,7 @@ export class CasinoLandingComponent implements OnInit {
     private _loaderService: LoaderService,
     private breakpointObserver: BreakpointObserver,
     private _utilsService: UtilsService,
-  ) {}
+  ) { }
 
   private destroy$ = new Subject<void>();
   getDeviceOS(): 'iOS' | 'Android' | 'Desktop' {
@@ -332,4 +332,66 @@ export class CasinoLandingComponent implements OnInit {
   }
 
   getTestimonialsImages = [];
+
+
+  ///////////Refrel bonus
+
+  showRefralModal: boolean = false;
+  buttonText = "COPY LINK";
+  private readonly baseUrl = "https://highrollers.game/SignUp?refral=";
+  get referralLink(): string {
+    const code = localStorage.getItem('code') || '';
+    return `${this.baseUrl}${encodeURIComponent(code)}`;
+  }
+  copyToClipboard() {
+    navigator.clipboard.writeText(this.referralLink).then(() => {
+      this.buttonText = "COPIED!";
+      setTimeout(() => this.buttonText = "COPY LINK", 2000);
+    });
+  }
+
+  closeReferal() {
+    this.showRefralModal = false;
+  }
+  openrefral() {
+    this.showRefralModal = true;
+    // this.getReferalbonus();
+  }
+  refPercentage: any
+  refCount: any
+  getReferalbonus() {
+    this._apiCall
+      .GetCallWithoutToken('User/Getreferralbonus')
+      .subscribe({
+        next: (response) => {
+          if (response.responseCode === 200 && response.data) {
+            const data = response.data;
+            // Safely find the specific objects based on PaymentName
+            const percentageObj = data.find((item: any) => item.PaymentName === 'referralpercentage');
+            const countObj = data.find((item: any) => item.PaymentName === 'referralcount');
+            // Assign the values if found, otherwise default to 0
+            this.refPercentage = percentageObj ? percentageObj.Bonus : '';
+            this.refCount = countObj ? countObj.Bonus : '';
+          }
+        },
+        error: (error) => {
+          this.ErroHandling.handleHttpError(error);
+        },
+      });
+  }
+
+  // Add this variable to your class
+  isBannerVisible = true;
+
+  // Add this function
+  closeBanner(event: Event) {
+    // This prevents the click from bubbling up to the button underneath
+    event.stopPropagation();
+    this.isBannerVisible = false;
+  }
+
+  gotoreflist() {
+    this.showRefralModal = false;
+    this.router.navigate(['dashboard/referallist']);
+  }
 }

@@ -36,11 +36,11 @@ import {
   faSackDollar,
   faEdit,
   faTrash,
+  faCheck,
+  faChevronRight,
 } from '@fortawesome/free-solid-svg-icons';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
 import { AuthorizeNetService } from '../../Services/authorize-net.service';
-
-import { faCheck } from '@fortawesome/free-solid-svg-icons';
 import { paymentTypes } from '../../constants/PaymentTypes';
 import Swal from 'sweetalert2';
 
@@ -63,9 +63,16 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   surpriseIcon = faSurprise;
   sackDollarIcon = faSackDollar;
   faCheck = faCheck;
+  faChevronRight = faChevronRight;
 
   faEdit = faEdit;
   faTrash = faTrash;
+
+  withdrawStep: 'methods' | 'form' = 'methods';
+  selectedWithdrawMethod: any = null;
+  withdrawLimit = 100;
+  minWithdraw = 30;
+  quickWithdrawAmounts = [30, 50, 100, 200];
   showDateFilter: boolean = false;
   startDate: string | null = null;
   endDate: string | null = null;
@@ -334,6 +341,16 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     this.getWalletBalance(1, '');
   }
 
+  resetFilters() {
+    this.searchControl = '';
+    this.currentSearchTerm = '';
+    this.startDate = null;
+    this.endDate = null;
+    this.selectedFilter = 'All';
+    this.currentPage = 1;
+    this.getWalletBalance(1, '');
+  }
+
   ngOnInit() {
     this.getWalletBalance();
     this.utilsService
@@ -344,10 +361,11 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
       });
   }
 
-  onStartDateChange(date: string) {
-    if (this.endDate && new Date(this.endDate) < new Date(date)) {
+  onStartDateChange(date: string | null) {
+    if (this.endDate && date && new Date(this.endDate) < new Date(date)) {
       this.endDate = null;
     }
+    this.performSearch();
   }
 
   resetDates() {
@@ -371,15 +389,34 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
 
   openWithdrawBalanceModal() {
     this.clearSelection();
-    // this.withdrawPaymentMethods = [];
     this.selectedAccountType = '';
+    this.selectedWithdrawMethod = null;
+    this.withdrawStep = 'methods';
     this.getActivePaymentMethods();
     this.showwithdrawModal = true;
-    // this.getAccountsDropdown();
     this.amouttowithdraw = 0;
     this.tipAmount = 0;
     this.accountInfo = '';
     this.Customertag = '';
+  }
+
+  selectWithdrawMethod(method: any) {
+    if (!method || !method.isActive) {
+      return;
+    }
+    this.selectedWithdrawMethod = method;
+    this.selectedAccountType = method.name;
+    this.withdrawStep = 'form';
+  }
+
+  backToWithdrawMethods() {
+    this.withdrawStep = 'methods';
+    this.selectedWithdrawMethod = null;
+    this.selectedAccountType = '';
+  }
+
+  setWithdrawAmount(amount: number) {
+    this.amouttowithdraw = amount;
   }
 
   getCustomerID(): number | null {
@@ -1325,7 +1362,14 @@ private convertFileToBase64(file: File): Promise<string> {
     this.editingTransactionId = transaction.id || transaction.orderID || null;
     this.showwithdrawModal = true;
     this.getAccountsDropdown();
-    this.selectedAccountType = transaction.accountType || '';
+    const methodName = transaction.accountType || transaction.source || '';
+    this.selectedAccountType = methodName;
+    this.selectedWithdrawMethod =
+      this.withdrawPaymentMethods.find((m: any) => m.name === methodName) || {
+        name: methodName,
+        bg_image: '',
+      };
+    this.withdrawStep = 'form';
     this.accountInfo = transaction.accountTitle || '';
     this.Customertag = transaction.accountInfo || '';
     this.amouttowithdraw = transaction.balance;

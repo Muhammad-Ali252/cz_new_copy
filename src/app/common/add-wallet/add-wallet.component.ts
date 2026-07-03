@@ -67,7 +67,12 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   surpriseIcon = faSurprise;
   sackDollarIcon = faSackDollar;
   faCheck = faCheck;
-
+  hasSpecificAccount(accounts: string[]): boolean {
+    return this.AccountType?.some((a: any) => accounts.includes(a.name)) ?? false;
+  }
+  hasExcludedAccounts(excludedAccounts: string[]): boolean {
+    return this.AccountType?.some((a: any) => !excludedAccounts.includes(a.name)) ?? false;
+  }
   showDateFilter: boolean = false;
   startDate: string | null = null;
   endDate: string | null = null;
@@ -1098,7 +1103,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
   loadFirstPaymentMethod() {
     const FirstMethod = this.AccountType[0];
-    this.selectedAccountType = FirstMethod.name;
+    // this.selectedAccountType = FirstMethod.name;
     // this.togglePayment(
     //   FirstMethod.name,
     //   FirstMethod.isActive,

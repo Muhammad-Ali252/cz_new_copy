@@ -1,67 +1,309 @@
+<!-- ======================================================== -->
+<!-- SECTION A: POPUP OVERLAY LAYOUT VIEW SCREEN              -->
+<!-- ======================================================== -->
 <div
-  class="container mx-auto p-4 absolute sm:w-[25rem] w-[20rem] top-12 sm:right-0 -right-4"
+  *ngIf="mode === 'popup'"
+  class="container mx-auto p-4 absolute sm:w-[25rem] w-[20rem] top-12 sm:right-0 -right-4 z-50 font-sans"
 >
   <div
     *ngIf="isVisible"
-    class="bg-gradient-to-r from-[var(--nav-Background)] via-[var(--nav-Background)] to-[var(--nav-Background)] p-4 rounded-lg relative"
+    class="bg-[#111622] border border-slate-800/90 text-white p-4 rounded-2xl shadow-2xl relative flex flex-col"
   >
+    <!-- Header Row (Updated with SVG Icon and Layout Styles) -->
+    <div class="flex justify-between items-center mb-4 px-1">
+      <div class="flex items-center gap-2.5">
+        <div
+          class="w-9 h-9 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center flex-shrink-0"
+        >
+          <svg
+            class="w-4 h-4 text-[#ffbe3b]"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+            ></path>
+          </svg>
+        </div>
+        <div>
+          <h1
+            class="text-lg font-black text-white uppercase tracking-tight italic leading-none"
+          >
+            Notifications
+          </h1>
+          <p
+            class="text-[8px] text-slate-600 font-bold uppercase tracking-widest mt-0.5"
+          >
+            Signal feed
+          </p>
+        </div>
+      </div>
+      <button
+        (click)="mode = 'fullpage'"
+        class="text-[10px] font-bold text-slate-400 hover:text-white tracking-widest uppercase transition-colors"
+      >
+        View All
+      </button>
+    </div>
+
+    <!-- Mode Indicator Tabs Grid -->
+    <div class="flex border-b border-slate-800/80 mb-4 relative">
+      <button
+        (click)="switchTab('unread')"
+        class="w-1/2 py-2 text-xs font-black tracking-widest uppercase text-center relative transition-colors"
+        [ngClass]="activeTab === 'unread' ? 'text-[#ffbe3b]' : 'text-slate-500'"
+      >
+        Unread ({{ unreadCount }})
+        <div
+          *ngIf="activeTab === 'unread'"
+          class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#ffbe3b] shadow-[0_0_8px_#ffbe3b]"
+        ></div>
+      </button>
+      <button
+        (click)="switchTab('read')"
+        class="w-1/2 py-2 text-xs font-black tracking-widest uppercase text-center relative transition-colors"
+        [ngClass]="activeTab === 'read' ? 'text-[#ffbe3b]' : 'text-slate-500'"
+      >
+        Read ({{ readCount }})
+        <div
+          *ngIf="activeTab === 'read'"
+          class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#ffbe3b] shadow-[0_0_8px_#ffbe3b]"
+        ></div>
+      </button>
+    </div>
+
+    <!-- Popup Dynamic Feed Wrapper (Follows notif-panel-read specification styling) -->
     <div
       #scrollContainer
-      style="
-        max-height: 24rem;
-        overflow-y: auto;
-        overflow-x: hidden;
-        width: 100%;
-      "
-      (scroll)="onScroll($event)"
+      class="max-h-[50vh] sm:max-h-[360px] overflow-y-auto custom-scrollbar p-2 space-y-1.5 sm:space-y-2"
     >
-      <div
-        *ngIf="notifications.length === 0"
-        class="text-white text-center py-4"
-      >
-        No notifications
-      </div>
-      <div *ngIf="notifications.length > 0" class="space-y-4 w-full">
-        <div
-          *ngFor="let notification of notifications; let i = index"
-          class="cursor-pointer notification-card flex items-center bg-white bg-opacity-10 p-4 rounded-lg relative text-white w-[98%]"
-          (click)="onNotificationClick(notification)"
-          [class.removing]="notification.removing"
-        >
+      <!-- Follows Page-Panel-Unread Clean Empty State -->
+      <div *ngIf="filteredNotifications.length === 0" class="space-y-2.5">
+        <div class="py-20 flex flex-col items-center gap-3 text-center">
           <div
-            class="notification-icon text-[#7de7e5] rounded-full p-2 mr-4 flex-shrink-0"
+            class="w-16 h-16 rounded-2xl bg-slate-800/60 border border-slate-700/50 flex items-center justify-center text-3xl"
           >
-            <i class="fas fa-bell"></i>
+            ✅
           </div>
+          <p class="text-slate-400 text-sm font-bold">All caught up!</p>
+          <p class="text-slate-600 text-xs">
+            No {{ activeTab }} notifications.
+          </p>
+        </div>
+      </div>
 
-          <div class="notification-content flex-grow min-w-0">
-            <strong>{{ notification.Type }}</strong>
-            <p class="text-sm break-words">{{ notification.Notifications }}</p>
+      <!-- Dynamic Cards Stack System for Popup (Follows notif-panel-read design guidelines) -->
+      <div
+        *ngIf="filteredNotifications.length > 0"
+        class="space-y-1.5 sm:space-y-2"
+      >
+        <div
+          *ngFor="let item of filteredNotifications; let i = index"
+          (click)="onNotificationClick(item)"
+          class="p-3 sm:p-4 hover:bg-white/5 rounded-xl sm:rounded-2xl flex items-center justify-between gap-3 group cursor-pointer transition-all border border-transparent hover:border-slate-800"
+        >
+          <div class="flex items-center space-x-3 min-w-0">
+            <!-- Icon Frame Component with Custom Emoji Engine -->
             <div
-              class="notification-meta flex justify-between text-xs opacity-80"
+              class="w-8 h-8 sm:w-10 sm:h-10 bg-[#0a0f1d] border border-slate-800 rounded-xl flex items-center justify-center flex-shrink-0 text-slate-400 group-hover:text-white transition-colors"
             >
-              <span>{{
-                notification.AddedDate | date : "yyyy MM, dd, hh:mm a"
+              <span class="text-sm sm:text-lg">{{
+                getNotificationIcon(item.Type)
               }}</span>
             </div>
+            <!-- Notification Typography block -->
+            <div class="min-w-0">
+              <h4 class="text-xs font-black text-white italic truncate">
+                {{ item.Type }}
+              </h4>
+              <p class="text-[10px] text-slate-500 truncate">
+                {{ item.Notifications }}
+              </p>
+            </div>
           </div>
-
-          <div
-            class="close-btn absolute top-2 right-2 cursor-pointer opacity-70 hover:opacity-100 z-50"
-            (click)="removeNotification(i, $event)"
+          <!-- Timestamp Engine -->
+          <span
+            class="text-[9px] font-bold text-slate-600 uppercase flex-shrink-0 whitespace-nowrap"
           >
-            <i class="fas fa-times"></i>
+            {{ getDaysAgo(item.AddedDate) }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Action Control View -->
+    <div class="mt-4">
+      <button
+        (click)="mode = 'fullpage'"
+        class="w-full py-3 bg-[#161d2c] hover:bg-[#1d263a] border border-slate-800 text-xs font-bold tracking-widest uppercase text-[#ffbe3b] rounded-xl transition-all"
+      >
+        View All Notifications
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- SECTION B: FULL-SCREEN MAIN PAGE LAYOUT VIEW SCREEN      -->
+<!-- ======================================================== -->
+<div
+  *ngIf="mode === 'fullpage'"
+  class="fixed inset-0 w-screen h-screen bg-[#070a12] text-white p-6 overflow-y-auto z-[9999] font-sans flex flex-col select-none animate-fade-in"
+>
+  <div class="max-w-4xl w-full mx-auto flex flex-col flex-grow">
+    <!-- Top Row Header Section Panels -->
+    <div class="flex justify-between items-center mb-8 flex-shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div
+          class="w-9 h-9 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center flex-shrink-0"
+        >
+          <svg
+            class="w-4 h-4 text-[#ffbe3b]"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+            ></path>
+          </svg>
+        </div>
+        <div>
+          <h1
+            class="text-lg font-black text-white uppercase tracking-tight italic leading-none"
+          >
+            Notifications
+          </h1>
+          <p
+            class="text-[8px] text-slate-600 font-bold uppercase tracking-widest mt-0.5"
+          >
+            Signal feed
+          </p>
+        </div>
+      </div>
+      <button
+        (click)="mode = 'popup'"
+        class="text-[10px] font-black uppercase tracking-widest bg-[#121824] border border-slate-800 hover:border-slate-700 px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-all"
+      >
+        ← Close Feed
+      </button>
+    </div>
+
+    <!-- Main Navigation Tab Controls Grid Segment -->
+    <div
+      class="grid grid-cols-2 gap-4 bg-[#111622] p-1.5 rounded-xl border border-slate-800/50 mb-6 flex-shrink-0"
+    >
+      <button
+        (click)="switchTab('unread')"
+        [ngClass]="
+          activeTab === 'unread'
+            ? 'bg-[#192032] text-[#ffbe3b] border-slate-700/80'
+            : 'text-slate-500 border-transparent hover:text-slate-300'
+        "
+        class="flex items-center justify-center gap-2 py-2.5 rounded-lg font-bold uppercase tracking-wider text-[11px] transition-all border shadow-sm"
+      >
+        <i class="far fa-envelope text-xs"></i> Unread
+        <span
+          class="px-2 py-0.5 text-[9px] bg-black/40 rounded-full text-[#ffbe3b] font-black"
+          >{{ unreadCount }}</span
+        >
+      </button>
+      <button
+        (click)="switchTab('read')"
+        [ngClass]="
+          activeTab === 'read'
+            ? 'bg-[#192032] text-[#ffbe3b] border-slate-700/80'
+            : 'text-slate-500 border-transparent hover:text-slate-300'
+        "
+        class="flex items-center justify-center gap-2 py-2.5 rounded-lg font-bold uppercase tracking-wider text-[11px] transition-all border shadow-sm"
+      >
+        <i class="far fa-check-circle text-xs"></i> Read
+        <span
+          class="px-2 py-0.5 text-[9px] bg-black/40 rounded-full font-black text-slate-400"
+          >{{ readCount }}</span
+        >
+      </button>
+    </div>
+
+    <!-- Feed Container Scroll Workspace (Follows page-panel-read / page-panel-unread formatting specifications) -->
+    <div
+      #scrollContainer
+      class="flex-grow overflow-y-auto custom-scrollbar pr-1"
+    >
+      <!-- Follows Page-Panel-Unread Clean Empty State Layout inside Fullpage View -->
+      <div *ngIf="filteredNotifications.length === 0" class="space-y-2.5">
+        <div class="py-20 flex flex-col items-center gap-3 text-center">
+          <div
+            class="w-16 h-16 rounded-2xl bg-slate-800/60 border border-slate-700/50 flex items-center justify-center text-3xl"
+          >
+            ✅
+          </div>
+          <p class="text-slate-400 text-sm font-bold">All caught up!</p>
+          <p class="text-slate-600 text-xs">
+            No {{ activeTab }} notifications found.
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Elements Content Feed Stack (Follows page-panel-read guidelines layout specification exactly) -->
+      <div *ngIf="filteredNotifications.length > 0" class="space-y-2.5">
+        <div
+          *ngFor="let item of filteredNotifications; let i = index"
+          (click)="onNotificationClick(item)"
+          class="notif-card notif-animate"
+          style="
+            background: rgba(10, 15, 29, 0.6);
+            border: 1px solid rgba(51, 65, 85, 0.3);
+            border-radius: 16px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            opacity: 0.85;
+            transition: opacity 0.2s;
+          "
+        >
+          <!-- Exact Custom Icon Framework Container -->
+          <div
+            class="flex-shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-sm"
+            style="
+              background: rgba(30, 35, 48, 0.8);
+              border: 1px solid rgba(51, 65, 85, 0.4);
+            "
+          >
+            {{ getNotificationIcon(item.Type) }}
+          </div>
+
+          <!-- Description Meta Data Framework -->
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <span
+                class="text-[8px] font-black uppercase tracking-widest text-slate-400"
+                >{{ item.Type }}</span
+              >
+              <span
+                class="text-[8px] text-slate-500 whitespace-nowrap flex-shrink-0"
+                >{{ getDaysAgo(item.AddedDate) }}</span
+              >
+            </div>
+            <p class="text-[10px] text-slate-300 leading-snug break-words">
+              {{ item.Notifications }}
+            </p>
           </div>
         </div>
 
-        <div *ngIf="isLoading" class="text-center text-white py-2">
-          Loading more...
-        </div>
         <div
-          *ngIf="!hasMore && notifications.length > 0"
-          class="text-center text-white py-2"
+          *ngIf="isLoading"
+          class="text-center text-[10px] text-slate-500 py-4 font-bold tracking-widest uppercase"
         >
-          No more notifications.
+          Loading feeds...
         </div>
       </div>
     </div>

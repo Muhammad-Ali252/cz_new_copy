@@ -1,6 +1,7 @@
-:root{
+:root {
   background-color: #0A0E1F;
 }
+
 .download-btn {
   background: var(--gradient);
   color: white;
@@ -24,9 +25,9 @@
   inset: 0;
   border-radius: 25px;
   padding: 2.5px;
-  background: linear-gradient(to right, transparent, rgb(0,219,222), transparent),
-              linear-gradient(to bottom, rgba(0,219,222,0.25), rgba(0,219,222,0.06), rgba(0,219,222,0.25));
-  
+  background: linear-gradient(to right, transparent, rgb(0, 219, 222), transparent),
+    linear-gradient(to bottom, rgba(0, 219, 222, 0.25), rgba(0, 219, 222, 0.06), rgba(0, 219, 222, 0.25));
+
   mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -109,8 +110,8 @@
 }
 
 .brand__logo-img {
-      width: 129px;
-    height: 184px;
+  width: 129px;
+  height: 184px;
   object-fit: contain;
   display: block;
 }
@@ -171,7 +172,8 @@
   width: 842px;
   border-radius: 32px;
 }
-.play-button{
+
+.play-button {
   height: 40px;
   width: 251px;
   border-radius: 8px;
@@ -184,19 +186,24 @@
 header {
   background-color: #0b0f1a !important;
   opacity: 1 !important;
-  border-bottom-color: color-mix(in oklab, #eab308 15%, transparent) !important;
-  border-bottom-color: #c8901a !important; /* fallback */
+  border-bottom-color: color-mix(in oklab, #f5cf6b 15%, transparent) !important;
+  border-bottom-color: #c8901a !important;
+  /* fallback */
 }
 
-.sticky-shadow{
-   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+.sticky-shadow {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
 }
-.bottom-rounded-circle{
-   box-shadow: 0 0 40px #19E4E0 !important;
+
+.bottom-rounded-circle {
+  box-shadow: 0 0 40px #19E4E0 !important;
 }
-.main-banner-container{
+
+.main-banner-container {
   margin-bottom: 200px;
-}.gamepromo-container {
+}
+
+.gamepromo-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -220,7 +227,8 @@ header {
   height: auto;
   position: relative;
   overflow: hidden;
-  padding: 40px 0; /* Increased vertical padding to prevent clipping and allow scale space */
+  padding: 40px 0;
+  /* Increased vertical padding to prevent clipping and allow scale space */
 }
 
 .slider-track {
@@ -241,10 +249,11 @@ header {
 }
 
 .animate-scroll {
-  animation: scroll 40s linear infinite; /* Slightly slower for better readability and smoothness */
+  animation: scroll 40s linear infinite;
+  /* Slightly slower for better readability and smoothness */
   display: flex;
   width: max-content;
-  
+
   &:hover {
     animation-play-state: paused;
   }
@@ -253,7 +262,7 @@ header {
 .game-promo-card {
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   perspective: 1000px;
-  
+
   .card-inner {
     transform-style: preserve-3d;
     backface-visibility: hidden;
@@ -272,10 +281,11 @@ header {
 
 /* ===== Landing Page Sidebar ===== */
 .landing-sidebar-container {
-  position: fixed;
+  position: sticky;
+  float: left;
   top: 74px;
   left: 0;
-  height: calc(100vh - 70px);
+  height: calc(100vh - 74px);
   width: 240px;
   background: #0b0f1a;
   border-right: 1px solid rgba(231, 181, 63, 0.14);
@@ -283,7 +293,6 @@ header {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-
 
   @media (max-width: 768px) {
     display: none;
@@ -344,22 +353,14 @@ header {
   }
 
   &.active {
-    color: #f5cf6b;
-    background: linear-gradient(90deg, rgba(231, 181, 63, 0.14), rgba(231, 181, 63, 0.04));
-    border: 1px solid rgba(231, 181, 63, 0.35);
+    color: #000;
+    background: #f5cf6b;
+    border-color: transparent;
+    font-weight: 800;
   }
 
-  &.active::before {
-    content: "";
-    position: absolute;
-    left: -0.375rem;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 3px;
-    height: 60%;
-    border-radius: 0 3px 3px 0;
-    background: linear-gradient(180deg, #f5cf6b, #c8901a);
-    box-shadow: 0 0 8px rgba(231, 181, 63, 0.6);
+  &.active .item-icon {
+    color: #000;
   }
 }
 
@@ -428,15 +429,15 @@ header {
 }
 
 .btn-create-account {
-  
+
   border: none;
   border-radius: 10px;
- padding: 0.65rem;
+  padding: 0.65rem;
   text-transform: uppercase;
   background: linear-gradient(180deg, #f5cf6b, #c8901a);
-    color: #2e2206;
-    font-size: 0.72rem;
-    font-weight: 800;
+  color: #2e2206;
+  font-size: 0.72rem;
+  font-weight: 800;
 
   letter-spacing: 0.08em;
   cursor: pointer;
@@ -464,8 +465,8 @@ header {
   transition: all 0.2s;
 
   &:hover {
-    border-color: #eab308;
-    color: #eab308;
+    border-color: #f5cf6b;
+    color: #f5cf6b;
     background: rgba(234, 179, 8, 0.05);
   }
 }
@@ -524,22 +525,14 @@ header {
   }
 
   &.active {
-    color: #f5cf6b;
-    background: linear-gradient(90deg, rgba(231, 181, 63, 0.14), rgba(231, 181, 63, 0.04));
-    border: 1px solid rgba(231, 181, 63, 0.35);
+    color: #000;
+    background: #f5cf6b;
+    border-color: transparent;
+    font-weight: 800;
   }
 
-  &.active::before {
-    content: "";
-    position: absolute;
-    left: -0.375rem;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 3px;
-    height: 60%;
-    border-radius: 0 3px 3px 0;
-    background: linear-gradient(180deg, #f5cf6b, #c8901a);
-    box-shadow: 0 0 8px rgba(231, 181, 63, 0.6);
+  &.active .item-icon {
+    color: #000;
   }
 }
 
@@ -608,15 +601,15 @@ header {
 }
 
 .btn-create-account {
-  
+
   border: none;
   border-radius: 10px;
- padding: 0.65rem;
+  padding: 0.65rem;
   text-transform: uppercase;
   background: linear-gradient(180deg, #f5cf6b, #c8901a);
-    color: #2e2206;
-    font-size: 0.72rem;
-    font-weight: 800;
+  color: #2e2206;
+  font-size: 0.72rem;
+  font-weight: 800;
 
   letter-spacing: 0.08em;
   cursor: pointer;
@@ -644,8 +637,8 @@ header {
   transition: all 0.2s;
 
   &:hover {
-    border-color: #eab308;
-    color: #eab308;
+    border-color: #f5cf6b;
+    color: #f5cf6b;
     background: rgba(234, 179, 8, 0.05);
   }
 }
@@ -654,13 +647,14 @@ header {
 .landing-footer-bar {
   position: fixed;
   bottom: 0;
-  left: 240px; /* Sidebar offset */
-  width: calc(100% - 240px); 
-  background: #070a13; 
-  border-top: 1px solid #141c2e; 
+  left: 240px;
+  /* Sidebar offset */
+  width: calc(100% - 240px);
+  background: #070a13;
+  border-top: 1px solid #141c2e;
   padding: 0 1.5rem;
   box-sizing: border-box;
-  z-index: 39; 
+  z-index: 39;
 
   @media (max-width: 768px) {
     left: 0;
@@ -671,8 +665,9 @@ header {
 .footer-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between; /* Brand, Nav, aur Right section me gap barabar rakhega */
-  height: 50px; 
+  justify-content: space-between;
+  /* Brand, Nav, aur Right section me gap barabar rakhega */
+  height: 50px;
   width: 100%;
   position: relative;
 }
@@ -682,11 +677,12 @@ header {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex: 1; /* Left side ko space occupy karne dega */
-  
+  flex: 1;
+  /* Left side ko space occupy karne dega */
+
   .logo-hexagon {
-    border: 1.5px solid #eab308;
-    color: #eab308;
+    border: 1.5px solid #f5cf6b;
+    color: #f5cf6b;
     font-weight: 800;
     font-size: 0.65rem;
     width: 16px;
@@ -696,15 +692,15 @@ header {
     justify-content: center;
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
   }
-  
+
   .brand-text {
     color: #ffffff;
     font-weight: 700;
     font-size: 0.85rem;
     letter-spacing: 0.5px;
-    
+
     .brand-highlight {
-      color: #eab308;
+      color: #f5cf6b;
     }
   }
 }
@@ -714,14 +710,16 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem; /* Dashboard, Wallet ke darmiyan spacing */
-  flex: 2; /* Center area ko weight dega taaki exact center me rahe */
+  gap: 1.5rem;
+  /* Dashboard, Wallet ke darmiyan spacing */
+  flex: 2;
+  /* Center area ko weight dega taaki exact center me rahe */
 }
 
 .footer-nav-item {
   font-size: 0.58rem;
   font-weight: 700;
-  color: #94a3b8; 
+  color: #94a3b8;
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -734,7 +732,7 @@ header {
   }
 
   &.active {
-    color: #eab308; 
+    color: #f5cf6b;
   }
 }
 
@@ -743,7 +741,8 @@ header {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex: 1; /* Right side balance maintain karne ke liye */
+  flex: 1;
+  /* Right side balance maintain karne ke liye */
 }
 
 /* Copyright Text Area aur Blinking Dot */
@@ -760,9 +759,10 @@ header {
   .copyright-dot {
     width: 5px;
     height: 5px;
-    background-color: #10b981; /* Neon green color */
+    background-color: #10b981;
+    /* Neon green color */
     border-radius: 50%;
-    
+
     /* Animation apply ki hai yahan */
     animation: dotPulse 2s infinite ease-in-out;
   }
@@ -775,12 +775,14 @@ header {
     opacity: 0.4;
     box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
   }
+
   50% {
     transform: scale(1.1);
     opacity: 1;
     /* Soft glowing effect jab poora visible ho */
     box-shadow: 0 0 8px 2px rgba(16, 185, 129, 0.8);
   }
+
   100% {
     transform: scale(0.9);
     opacity: 0.4;

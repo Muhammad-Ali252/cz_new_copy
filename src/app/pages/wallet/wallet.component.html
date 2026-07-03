@@ -3,11 +3,12 @@
 <!-- ==================== DESKTOP LAYOUT ==================== -->
 <div class="wallet-page">
   <div class="page-title-section">
-    <h1 class="page-title">WALLET <span class="title-italic">CENTRAL</span></h1>
+    <h1 class="page-title text-2xl md:text-3xl font-black text-white tracking-tight uppercase italic">WALLET <span
+        class="title-italic">CENTRAL</span></h1>
     <p class="page-subtitle">FUNDS · DEPOSITS · WITHDRAWALS · HISTORY</p>
   </div>
 
-  <!-- Wallet Cards -->
+  <!-- Wallet Card -->
   <div class="wallet-cards">
     <!-- Main Wallet -->
     <div class="wallet-card card-main">
@@ -35,31 +36,6 @@
         </button>
       </div>
     </div>
-
-    <!-- Bonus Wallet -->
-    <div class="wallet-card card-bonus">
-      <div class="card-top-row">
-        <div class="card-label">
-          <span class="label-dot dot-green"></span>
-          <span class="label-text">BONUS WALLET</span>
-        </div>
-        <span class="badge badge-green">BONUS ACTIVE</span>
-      </div>
-      <div class="card-balance">
-        <span class="balance-value balance-gold">$4.00</span>
-      </div>
-      <p class="card-sublabel">BONUS AVAILABLE</p>
-      <div class="bonus-details">
-        <div class="bonus-col">
-          <span class="bonus-col-label">REDEMPTION RATE</span>
-          <span class="bonus-col-value">10%</span>
-        </div>
-        <div class="bonus-col">
-          <span class="bonus-col-label">STATUS</span>
-          <span class="bonus-col-value text-green">Active</span>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- Transactions Panel -->
@@ -67,8 +43,27 @@
     <div class="tab-bar">
       <button class="tab-btn tab-selected" [class.tab-selected]="selectedTab === 'current'"
         (click)="selectedTab = 'current'">CURRENT WALLET</button>
-      <button class="tab-btn tab-unselected" [class.tab-selected]="selectedTab === 'bonus'"
-        (click)="selectedTab = 'bonus'">BONUS</button>
+
+      <div class="tab-filters">
+        <div class="search-wrap">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="search-input" placeholder="Search transactions..." [(ngModel)]="searchControl"
+            (keyup.enter)="performSearch()" />
+        </div>
+        <div class="date-filters">
+          <div class="date-field">
+            <span class="date-label">From</span>
+            <input type="date" class="date-input" [(ngModel)]="startDate" (change)="onStartDateChange(startDate)" />
+          </div>
+          <div class="date-field">
+            <span class="date-label">To</span>
+            <input type="date" class="date-input" [(ngModel)]="endDate" (change)="performSearch()" />
+          </div>
+        </div>
+        <button class="btn-reset" (click)="resetFilters()" title="Reset filters">
+          <i class="fas fa-rotate-right"></i>
+        </button>
+      </div>
     </div>
 
     <div class="filter-bar">
@@ -149,8 +144,12 @@
 
     <div class="pagination-bar">
       <span class="pagination-info">SHOWING {{ filteredTransactions.length }} - PAGE {{ currentPage }} OF 1</span>
-      <button class="pagination-next" (click)="currentPage = currentPage + 1" [disabled]="filteredTransactions.length < 10">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      <button class="pagination-next" (click)="currentPage = currentPage + 1"
+        [disabled]="filteredTransactions.length < 10">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
       </button>
     </div>
   </div>
@@ -238,35 +237,44 @@
       <p class="card-sublabel">AVAILABLE BALANCE</p>
       <div class="card-buttons">
         <button class="btn-deposit" (click)="openAddBalanceModal()"><span class="btn-icon">+</span> DEPOSIT</button>
-        <button class="btn-withdraw" (click)="openWithdrawBalanceModal()"><span class="btn-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+        <button class="btn-withdraw" (click)="openWithdrawBalanceModal()"><span class="btn-icon"><svg width="12"
+              height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+              stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg></span>
           WITHDRAW</button>
       </div>
     </div>
-    <!-- <div class="wallet-card card-bonus">
-      <div class="card-top-row">
-        <div class="card-label">
-          <span class="label-dot dot-green"></span>
-          <span class="label-text">BONUS WALLET</span>
-        </div>
-        <span class="badge badge-orange">● BONUS ACTIVE</span>
-      </div>
-      <div class="card-balance">
-        <span class="balance-value balance-gold">$4.00</span>
-      </div>
-      <p class="card-sublabel">BONUS AVAILABLE</p>
-      <div class="bonus-details">
-        <div class="bonus-col"><span class="bonus-col-label">REDEMPTION RATE</span><span class="bonus-col-value">1.5%</span></div>
-        <div class="bonus-col"><span class="bonus-col-label">STATUS</span><span class="bonus-col-value text-green">ACTIVE</span></div>
-      </div>
-    </div> -->
   </div>
 
   <div class="transactions-panel">
     <div class="tab-bar">
       <button class="tab-btn tab-selected" [class.tab-selected]="selectedTab === 'current'"
         (click)="selectedTab = 'current'">CURRENT WALLET</button>
-      <button class="tab-btn tab-unselected" [class.tab-selected]="selectedTab === 'bonus'"
-        (click)="selectedTab = 'bonus'">BONUS</button>
+
+      <div class="tab-filters">
+        <div class="search-wrap">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="search-input" placeholder="Search..." [(ngModel)]="searchControl"
+            (keyup.enter)="performSearch()" />
+        </div>
+        <div class="flex flex-row">
+          <div class="date-filters">
+            <div class="date-field">
+              <span class="date-label">From</span>
+              <input type="date" class="date-input" [(ngModel)]="startDate" (change)="onStartDateChange(startDate)" />
+            </div>
+            <div class="date-field">
+              <span class="date-label">To</span>
+              <input type="date" class="date-input" [(ngModel)]="endDate" (change)="performSearch()" />
+            </div>
+          </div>
+          <button class="btn-reset" (click)="resetFilters()" title="Reset filters">
+            <i class="fas fa-rotate-right"></i>
+          </button>
+        </div>
+      </div>
     </div>
     <div class="filter-bar">
       <div class="filter-left">
@@ -281,7 +289,9 @@
           </ul>
         </div>
       </div>
-      <div class="filter-right"><button class="btn-limit">LIMIT</button></div>
+      <div class="filter-right">
+        <button class="btn-limit">LIMIT</button>
+      </div>
     </div>
     <div class="mobile-tx-list" (scroll)="onMobileScroll($event)"
       *ngIf="filteredTransactions.length > 0; else noRecordMobile">
@@ -310,8 +320,12 @@
     </ng-template>
     <div class="pagination-bar">
       <span class="pagination-info">SHOWING {{ filteredTransactions.length }} - PAGE {{ currentPage }} OF 1</span>
-      <button class="pagination-next" (click)="currentPage = currentPage + 1" [disabled]="filteredTransactions.length < 10">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      <button class="pagination-next" (click)="currentPage = currentPage + 1"
+        [disabled]="filteredTransactions.length < 10">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
       </button>
     </div>
   </div>
@@ -384,58 +398,165 @@
 
 <!-- ==================== WITHDRAW MODAL ==================== -->
 <div *ngIf="showwithdrawModal" class="modal-overlay" (click)="hideWithdrawModal()">
-  <div class="modal-box modal slide-up z-50" (click)="$event.stopPropagation()">
-    <div class="modal-head">
-      <h2 class="modal-heading">Withdraw Balance</h2>
-      <button class="modal-x" (click)="hideWithdrawModal()"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
-          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg></button>
-    </div>
-    <div class="modal-content">
-      <div class="modal-balance-line">Total Balance: <span class="gold">${{ integerBalance }}</span></div>
-      <div class="withdraw-methods">
-        @for (account of withdrawPaymentMethods; track account.id) {
-        @if (account.isActive) {
-        <div class="withdraw-tile" [class.wt-active]="selectedAccountType === account.name"
-          (click)="togglePayment(account.name, account.isActive, $event)">
-          @if (selectedAccountType === account.name) { <div class="wt-check"><fa-icon [icon]="faCheck"></fa-icon></div>
+  <div class="withdraw-modal-box" (click)="$event.stopPropagation()">
+    <!-- METHOD SELECTION -->
+    <div *ngIf="withdrawStep === 'methods'" class="withdraw-step">
+      <div class="withdraw-head">
+        <div class="withdraw-head-left">
+          <button class="withdraw-back" (click)="hideWithdrawModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5"></path>
+              <path d="M12 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+          <div class="withdraw-title-wrap">
+            <h2 class="withdraw-title">Withdraw</h2>
+            <div class="withdraw-balance-line">
+              <span>BALANCE: <strong>${{ integerBalance }}</strong></span>
+              <span class="withdraw-limit">LIMIT: <strong>${{ withdrawLimit }}</strong></span>
+            </div>
+          </div>
+        </div>
+        <button class="withdraw-close" (click)="hideWithdrawModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="withdraw-body">
+        <div class="withdraw-info-box">
+          <span class="withdraw-info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </span>
+          <div>
+            <div class="withdraw-info-title">Manual Review • Min ${{ minWithdraw }}</div>
+            <div class="withdraw-info-text">All withdrawals are reviewed and processed within 2 hours</div>
+          </div>
+        </div>
+
+        <div class="withdraw-section-label">SELECT WITHDRAWAL METHOD</div>
+        <div class="withdraw-method-list">
+          @for (method of withdrawPaymentMethods; track method.id) {
+          @if (method.isActive) {
+          <div class="withdraw-method-item" [class.wm-active]="selectedAccountType === method.name"
+            (click)="selectWithdrawMethod(method)">
+            <div class="withdraw-method-icon"><img [src]="method.bg_image" [alt]="method.name" /></div>
+            <div class="withdraw-method-meta">
+              <div class="withdraw-method-name">{{ method.name }}</div>
+              <div class="withdraw-method-sub">Withdraw to your {{ method.name }}</div>
+            </div>
+            <fa-icon [icon]="faChevronRight" class="withdraw-method-chevron"></fa-icon>
+          </div>
           }
-          <div class="wt-inner">
-            <div class="wt-icon"><img [src]="account.bg_image" [alt]="account.name" /></div><span class="wt-label">{{
-              account.name }}</span>
-          </div>
+          }
         </div>
-        }
-        }
-      </div>
-      <div class="form-group-m"><label class="form-lbl">Withdraw Amount</label><input [(ngModel)]="amouttowithdraw"
-          (input)="removeZero($event)" type="number" class="modal-input" placeholder="Enter amount" /></div>
-      <div class="form-group-m"><label class="form-lbl">Tip Amount</label><input [(ngModel)]="tipAmount"
-          (input)="removeZero($event)" type="number" class="modal-input" placeholder="Enter Tip amount" /></div>
-      <div *ngIf="selectedAccountType && selectedAccountType !== ''" class="account-fields">
-        <div class="form-group-m"><label class="form-lbl">Account Title</label><input placeholder="Enter account title"
-            [(ngModel)]="accountInfo" class="modal-input" /></div>
-        <div class="form-group-m"><label class="form-lbl">Account Number / Tag</label><input
-            placeholder="Enter account number or tag" [(ngModel)]="Customertag" class="modal-input" /></div>
-        <div class="form-group-m">
-          <label class="form-lbl">Upload QR Code</label>
-          <div class="file-row">
-            <input id="receipt" type="file" (change)="onFileSelected($event)" class="hidden-input" accept="image/*" />
-            <label for="receipt" class="file-label"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor"
-                viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-              </svg>Upload QR Code</label>
-            <div *ngIf="uploadProfileImage" class="file-thumb"><img [src]="uploadProfileImage" alt="Preview"
-                class="thumb-img" /><button (click)="clearSelection()" class="thumb-remove">✕</button></div>
-          </div>
+
+        <div class="withdraw-foot-box">
+          <div class="withdraw-foot-row">Minimum withdrawal: <strong>${{ minWithdraw }}.00</strong></div>
+          <div class="withdraw-foot-row">Processed within 2 hours</div>
+          <div class="withdraw-foot-row withdraw-foot-bullet">Withdrawals are final once processed</div>
         </div>
       </div>
-      <div class="modal-btns">
-        <button type="button" (click)="hideWithdrawModal()" class="btn-m-cancel">Cancel</button>
-        <button type="button" (click)="createWithdrawRequest()" class="btn-m-submit">Withdraw</button>
+    </div>
+
+    <!-- WITHDRAW FORM -->
+    <div *ngIf="withdrawStep === 'form'" class="withdraw-step">
+      <div class="withdraw-head">
+        <div class="withdraw-head-left">
+          <button class="withdraw-back" (click)="backToWithdrawMethods()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5"></path>
+              <path d="M12 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+          <div class="withdraw-title-wrap">
+            <h2 class="withdraw-title">Withdraw via {{ selectedWithdrawMethod?.name }}</h2>
+            <div class="withdraw-balance-line">
+              <span>BALANCE: <strong>${{ integerBalance }}</strong></span>
+              <span class="withdraw-limit">LIMIT: <strong>${{ withdrawLimit }}</strong></span>
+            </div>
+          </div>
+        </div>
+        <button class="withdraw-close" (click)="hideWithdrawModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="withdraw-body">
+        <div class="withdraw-field">
+          <label class="withdraw-label">AMOUNT (USD) <span class="withdraw-required">*</span></label>
+          <div class="withdraw-amount-input">
+            <span class="amount-dollar">$</span>
+            <input type="number" [(ngModel)]="amouttowithdraw" (input)="removeZero($event)" placeholder="0" />
+          </div>
+          <div class="withdraw-max">Max allowed: ${{ withdrawLimit }}</div>
+        </div>
+
+        <div class="withdraw-quick-amounts">
+          <button *ngFor="let amt of quickWithdrawAmounts" type="button" (click)="setWithdrawAmount(amt)"
+            [class.active]="amouttowithdraw == amt">${{ amt }}</button>
+        </div>
+
+        <div class="withdraw-field">
+          <label class="withdraw-label">
+            {{ selectedWithdrawMethod?.name === 'Paypal' ? 'YOUR PAYPAL EMAIL' : 'EMAIL / ACCOUNT TITLE' }}
+          </label>
+          <input type="text" [(ngModel)]="accountInfo"
+            [placeholder]="selectedWithdrawMethod?.name === 'Paypal' ? 'yourname@email.com' : 'Enter account title'"
+            class="withdraw-input" />
+        </div>
+
+        <div class="withdraw-field">
+          <label class="withdraw-label">ACCOUNT NAME</label>
+          <input type="text" [(ngModel)]="Customertag" placeholder="Full Name" class="withdraw-input" />
+        </div>
+
+        <div class="withdraw-field">
+          <label class="withdraw-label">QR CODE <span class="withdraw-optional">(optional)</span></label>
+          <div class="withdraw-file-drop">
+            <input id="withdraw-qr" type="file" (change)="onFileSelected($event)" class="hidden-input"
+              accept="image/*" />
+            <label for="withdraw-qr" class="withdraw-file-label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Attach a QR image of your account</span>
+            </label>
+            <div *ngIf="uploadProfileImage" class="withdraw-thumb">
+              <img [src]="uploadProfileImage" alt="Preview" />
+              <button type="button" (click)="clearSelection()">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="withdraw-notice">
+          <span class="withdraw-notice-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </span>
+          <span>Withdrawals are reviewed manually and processed within 2 hours. You'll be notified once complete.</span>
+        </div>
+
+        <button type="button" class="withdraw-submit" (click)="createWithdrawRequest()">
+          <fa-icon [icon]="faCheck"></fa-icon> SUBMIT WITHDRAWAL
+        </button>
       </div>
     </div>
   </div>

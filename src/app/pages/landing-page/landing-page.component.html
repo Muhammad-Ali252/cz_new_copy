@@ -1,111 +1,57 @@
 <div *ngIf="activeAuthModal === 'login'" class="fixed inset-0 z-[1100]">
-  <app-login
-    [isPopup]="true"
-    (closed)="closeAuthModal()"
-    (forgotPasswordRequested)="openAuthModal('forgot')"
-    (signUpRequested)="openAuthModal('signup')"
-  ></app-login>
+  <app-login [isPopup]="true" (closed)="closeAuthModal()" (forgotPasswordRequested)="openAuthModal('forgot')"
+    (signUpRequested)="openAuthModal('signup')"></app-login>
 </div>
 
 <div *ngIf="activeAuthModal === 'signup'" class="fixed inset-0 z-[1100]">
-  <app-signup
-    [isPopup]="true"
-    (closed)="closeAuthModal()"
-    (switchToLogin)="openAuthModal('login')"
-  ></app-signup>
+  <app-signup [isPopup]="true" (closed)="closeAuthModal()" (switchToLogin)="openAuthModal('login')"></app-signup>
 </div>
 
-<div
-  *ngIf="activeAuthModal === 'forgot'"
+<div *ngIf="activeAuthModal === 'forgot'"
   class="fixed inset-0 z-[1100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-  (click)="closeAuthModal()"
->
+  (click)="closeAuthModal()">
   <div class="w-full max-w-[440px] relative" (click)="$event.stopPropagation()">
-    <app-forgot-password
-      [isPopup]="true"
-      (closed)="closeAuthModal()"
-      (backToLogin)="openAuthModal('login')"
-    ></app-forgot-password>
+    <app-forgot-password [isPopup]="true" (closed)="closeAuthModal()"
+      (backToLogin)="openAuthModal('login')"></app-forgot-password>
   </div>
 </div>
 
-<header
-  [ngClass]="{
+<header [ngClass]="{
     'absolute top-0 w-full z-20 bg-[#0b0f1a] border-b border-[rgba(231,181,63,0.14)] shadow-[0_6px_24px_rgba(0,0,0,0.35)]':
       !isSticky,
     'fixed top-0 w-full z-50 bg-[#0b0f1a] border-b border-[rgba(231,181,63,0.14)] shadow-[0_6px_24px_rgba(0,0,0,0.35)]':
       isSticky,
-  }"
-  class="w-[100%] h-[70px] text-white transition-all duration-300"
->
-  <div
-    class="mx-auto px-4 sm:px-8 md:px-14 h-full flex justify-between items-center"
-  >
+  }" class="w-[100%] h-[70px] text-white transition-all duration-300">
+  <div class="mx-auto px-4 sm:px-8 md:px-14 h-full flex justify-between items-center">
     <a class="flex items-center gap-2 cursor-pointer">
-      <div
-        class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center"
-      >
-        <img
-          src="Logo/logo-opt.webp"
-          alt="Rush Plays Logo"
-          class="brand__logo-img"
-        />
+      <div class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center">
+        <img src="Logo/logo-opt.webp" alt="Rush Plays Logo" class="brand__logo-img" />
       </div>
     </a>
 
     <div class="flex items-center gap-5 sm:gap-6">
-      <button
-        (click)="toggleMusic()"
-        class="text-[#94a3b8] hover:text-[#eab308] transition duration-200 focus:outline-none"
-      >
-        <svg
-          *ngIf="!isMusicMuted"
-          xmlns="http://www.w3.org/2000/svg"
-          class="w-6 h-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
-          />
+      <button (click)="toggleMusic()"
+        class="text-[#94a3b8] hover:text-[#f5cf6b] transition duration-200 focus:outline-none">
+        <svg *ngIf="!isMusicMuted" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
         </svg>
-        <svg
-          *ngIf="isMusicMuted"
-          xmlns="http://www.w3.org/2000/svg"
-          class="w-6 h-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
-          />
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"
-          />
+        <svg *ngIf="isMusicMuted" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
         </svg>
       </button>
 
-      <button
-        (click)="RedirectToLogin()"
-        class="bg-transparent border-none text-white text-[0.85rem] font-bold tracking-wider uppercase hover:text-[#eab308] transition duration-200 focus:outline-none"
-      >
+      <button (click)="RedirectToLogin()"
+        class="bg-transparent border-none text-white text-[0.85rem] font-bold tracking-wider uppercase hover:text-[#f5cf6b] transition duration-200 focus:outline-none">
         Sign In
       </button>
 
-      <button
-        (click)="RedirectToRegister()"
-        class="bg-gradient-to-br from-[#f5cf6b] to-[#c8901a] text-black font-extrabold text-[0.85rem] tracking-wider uppercase px-6 py-2 rounded-[14px] hover:from-[#facc15] hover:to-[#eab308] transition duration-300 shadow-md focus:outline-none"
-      >
+      <button (click)="RedirectToRegister()"
+        class="bg-gradient-to-br from-[#f5cf6b] to-[#c8901a] text-black font-extrabold text-[0.85rem] tracking-wider uppercase px-6 py-2 rounded-[14px] hover:from-[#facc15] hover:to-[#f5cf6b] transition duration-300 shadow-md focus:outline-none">
         Sign Up
       </button>
     </div>
@@ -117,20 +63,14 @@
     <div class="sidebar-section">
       <span class="section-label">MAIN</span>
       <nav class="sidebar-nav">
-        <a
-          class="sidebar-item"
-          [class.active]="activeSection === 'dashboard'"
-          (click)="scrollTo('games-section'); activeSection = 'dashboard'"
-        >
+        <a class="sidebar-item" [class.active]="activeSection === 'dashboard'"
+          (click)="scrollTo('gameScrollSection'); activeSection = 'dashboard'">
           <i class="fas fa-home item-icon"></i>
           <span class="item-text">Dashboard</span>
         </a>
 
-        <a
-          class="sidebar-item"
-          [class.active]="activeSection === 'trending'"
-          (click)="scrollTo('games-section'); activeSection = 'trending'"
-        >
+        <a class="sidebar-item" [class.active]="activeSection === 'trending'"
+          (click)="scrollTo('gameScrollSection'); activeSection = 'trending'">
           <i class="fas fa-arrow-trend-up item-icon"></i>
           <span class="item-text">Trending Games</span>
         </a>
@@ -142,74 +82,55 @@
     <div class="sidebar-section">
       <span class="section-label">LEGAL</span>
       <nav class="sidebar-nav legal-nav">
-        <a
-          class="sidebar-item legal-item"
-          [class.active]="activeSection === 'privacy'"
-          (click)="GoToPrivacyPolicy()"
-        >
+        <a class="sidebar-item legal-item" [class.active]="activeSection === 'privacy'" (click)="GoToPrivacyPolicy()">
           <span class="item-text">Privacy Policy</span>
         </a>
 
-        <a
-          class="sidebar-item legal-item"
-          [class.active]="activeSection === 'terms'"
-          (click)="GoToTermsAndConditions()"
-        >
+        <a class="sidebar-item legal-item" [class.active]="activeSection === 'terms'"
+          (click)="GoToTermsAndConditions()">
           <span class="item-text">Terms & Conditions</span>
         </a>
       </nav>
     </div>
 
     <div class="sidebar-footer-landing">
-      <button class="btn-create-account">Create Account</button>
-      <button class="btn-sign-in">Sign In</button>
+      <button class="btn-create-account" (click)="RedirectToRegister()">Create Account</button>
+      <button class="btn-sign-in" (click)="RedirectToLogin()">Sign In</button>
     </div>
   </div>
 </div>
 
 <main
-  class="relative h-[70vh] pt-[70px] flex justify-center items-center text-center overflow-hidden bg-gray-900 main-banner-container"
->
+  class="relative h-[70vh] pt-[70px] flex justify-center items-center text-center overflow-hidden bg-gray-900 main-banner-container">
   <div class="absolute inset-0 w-full h-full">
-    <img
-      src="https://cmax.pages.dev/assets/landing-page/bannerbg.png"
-      class="w-full h-full object-cover"
-      alt="Banner Image"
-    />
+    <img src="https://cmax.pages.dev/assets/landing-page/bannerbg.png" class="w-full h-full object-cover"
+      alt="Banner Image" />
   </div>
 
-  <div
-    class="absolute inset-0"
-    style="
+  <div class="absolute inset-0" style="
       background: linear-gradient(
         180.03deg,
         rgba(25, 228, 224, 0.42) 3.67%,
         rgba(2, 7, 35, 0.42) 50.74%,
         rgba(4, 8, 31, 0.6) 99.98%
       );
-    "
-  ></div>
+    "></div>
 
   <div
-    class="relative z-10 w-full max-w-2xl mx-4 sm:mx-auto p-4 sm:p-5 bg-black/30 backdrop-blur-sm rounded-lg border border-white/10 banner-text-conatiner"
-  >
+    class="relative z-10 w-full max-w-2xl mx-4 sm:mx-auto p-4 sm:p-5 bg-black/30 backdrop-blur-sm rounded-lg border border-white/10 banner-text-conatiner">
     <h1 class="text-2xl sm:text-[38px] font-bold mb-2">
       <span class="text-[#7DE7E5]">Play, Improve</span>
       <span class="text-white"> &amp; Achieve</span>
     </h1>
 
-    <p
-      class="text-base sm:text-[18px] px-2 sm:px-6 mb-6 sm:mb-8 font-semibold text-white/80"
-    >
+    <p class="text-base sm:text-[18px] px-2 sm:px-6 mb-6 sm:mb-8 font-semibold text-white/80">
       Your next level of online fantasy video gaming starts here: compete, grow,
       and climb the leaderboards.
     </p>
 
     <div class="flex items-center justify-center gap-3">
-      <button
-        (click)="RedirectToLogin()"
-        class="play-button flex items-center justify-center text-sm sm:text-base px-4 py-2 --button font-semibold rounded hover:bg-transparent transition-transform duration-300 ease-in-out hover:scale-105"
-      >
+      <button (click)="RedirectToLogin()"
+        class="play-button flex items-center justify-center text-sm sm:text-base px-4 py-2 --button font-semibold rounded hover:bg-transparent transition-transform duration-300 ease-in-out hover:scale-105">
         Play
       </button>
     </div>
@@ -220,41 +141,21 @@
   </div>
 
   <div class="absolute bottom-0 left-0 w-full overflow-hidden">
-    <svg
-      class="w-full h-[60px] sm:h-[100px]"
-      viewBox="0 0 1440 100"
-      preserveAspectRatio="none"
-    >
+    <svg class="w-full h-[60px] sm:h-[100px]" viewBox="0 0 1440 100" preserveAspectRatio="none">
       <defs>
         <filter id="svgDropShadow" x="-50%" y="-50%" width="200%" height="200%">
-          <feDropShadow
-            dx="0"
-            dy="0"
-            stdDeviation="10"
-            flood-color="#19E4E0"
-            flood-opacity="1"
-          />
+          <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#19E4E0" flood-opacity="1" />
         </filter>
       </defs>
-      <path
-        d="M0,80 C480,0 960,0 1440,80 L1440,100 L0,100 Z"
-        fill="#0A0E1F"
-        filter="url(#svgDropShadow)"
-      />
+      <path d="M0,80 C480,0 960,0 1440,80 L1440,100 L0,100 Z" fill="#0A0E1F" filter="url(#svgDropShadow)" />
     </svg>
   </div>
 </main>
 
 <!-- Popular Games Section -->
-<section
-  class="relative z-10 bg-[#0A0E1F] -mt-[200px] sm:-mt-[247px] rounded-tl-full rounded-tr-full"
->
-  <h2
-    class="text-center text-lg sm:text-[22px] font-semibold text-white mb-3 px-4"
-  >
-    <span class="text-[#19E4E0] border-b-2 border-[#19E4E0]"
-      >Trending Social Games</span
-    >
+<section class="relative z-10 bg-[#0A0E1F] -mt-[200px] sm:-mt-[247px] rounded-tl-full rounded-tr-full">
+  <h2 class="text-center text-lg sm:text-[22px] font-semibold text-white mb-3 px-4">
+    <span class="text-[#19E4E0] border-b-2 border-[#19E4E0]">Trending Social Games</span>
     Right Now
   </h2>
 
@@ -272,25 +173,21 @@
         <div class="slider-container overflow-hidden relative py-5">
           <!-- Glow Overlay Effects -->
           <div
-            class="absolute left-0 top-0 w-20 h-full bg-gradient-to-r from-[#0a0e1f] to-transparent z-10 pointer-events-none"
-          ></div>
+            class="absolute left-0 top-0 w-20 h-full bg-gradient-to-r from-[#0a0e1f] to-transparent z-10 pointer-events-none">
+          </div>
           <div
-            class="absolute right-0 top-0 w-20 h-full bg-gradient-to-l from-[#0a0e1f] to-transparent z-10 pointer-events-none"
-          ></div>
+            class="absolute right-0 top-0 w-20 h-full bg-gradient-to-l from-[#0a0e1f] to-transparent z-10 pointer-events-none">
+          </div>
 
           <div class="slider-track flex animate-scroll gap-4 md:gap-8">
             <!-- First set of items -->
             <ng-container *ngFor="let game of Games">
-              <div
-                (click)="RedirectToLogin()"
-                class="group mt-2 relative w-32 h-40 sm:w-40 sm:h-52 cursor-pointer rounded-[25px] overflow-hidden transition-all duration-500 hover:scale-[1.02] transform-gpu"
-              >
+              <div (click)="RedirectToLogin()"
+                class="group mt-2 relative w-32 h-40 sm:w-40 sm:h-52 cursor-pointer rounded-[25px] overflow-hidden transition-all duration-500 hover:scale-[1.02] transform-gpu">
                 <!-- Overlay for backdrop -->
                 <!-- <div class="absolute inset-0 bg-[#0f1423]/90 backdrop-blur-2xl z-0" style="-webkit-backdrop-filter: blur(40px);"></div> -->
                 <!-- Dynamic border -->
-                <div
-                  class="card-border absolute inset-0 rounded-[25px] border-[2.5px] z-10 pointer-events-none"
-                  style="
+                <div class="card-border absolute inset-0 rounded-[25px] border-[2.5px] z-10 pointer-events-none" style="
                     border: 2.5px solid transparent;
                     background:
                       linear-gradient(rgb(15, 20, 35), rgb(15, 20, 35))
@@ -312,40 +209,26 @@
                     background-clip: padding-box, border-box, border-box;
                     -webkit-background-clip:
                       padding-box, border-box, border-box;
-                  "
-                ></div>
+                  "></div>
                 <!-- Inner content with dynamic gradient -->
-                <div
-                  class="relative z-20 h-full w-full p-3 flex flex-col items-center"
-                  style="
+                <div class="relative z-20 h-full w-full p-3 flex flex-col items-center" style="
                     background: linear-gradient(
                       rgba(0, 219, 222, 0.03),
                       rgba(0, 219, 222, 0.145),
                       rgba(0, 219, 222, 0.03)
                     );
-                  "
-                >
-                  <div
-                    class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-[20px]"
-                  >
-                    <img
-                      [src]="game.image"
-                      [alt]="game.name"
-                      class="min-w-[100%] h-full object-cover transition-all duration-700 ease-in-out scale-100 origin-center will-change-transform"
-                    />
+                  ">
+                  <div class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-[20px]">
+                    <img [src]="game.image" [alt]="game.name"
+                      class="min-w-[100%] h-full object-cover transition-all duration-700 ease-in-out scale-100 origin-center will-change-transform" />
                   </div>
                   <!-- Title & button -->
                   <div class="w-full text-center mt-auto">
                     <button
-                      class="relative w-full flex items-center justify-center gap-1.5 py-2 rounded-full bg-white/3 border border-white/10 backdrop-blur-md text-white font-medium text-[14px] transition-all hover:bg-white/10 hover:border-white/40 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_3px_8px_rgba(0,0,0,0.4)]"
-                    >
+                      class="relative w-full flex items-center justify-center gap-1.5 py-2 rounded-full bg-white/3 border border-white/10 backdrop-blur-md text-white font-medium text-[14px] transition-all hover:bg-white/10 hover:border-white/40 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_3px_8px_rgba(0,0,0,0.4)]">
                       <span
-                        class="absolute inset-0 rounded-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none"
-                      ></span>
-                      <span
-                        class="relative flex items-center gap-1.5 font-bold text-[#FFD700]"
-                        >{{ game.name }}</span
-                      >
+                        class="absolute inset-0 rounded-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none"></span>
+                      <span class="relative flex items-center gap-1.5 font-bold text-[#FFD700]">{{ game.name }}</span>
                     </button>
                   </div>
                 </div>
@@ -354,16 +237,12 @@
 
             <!-- Second set of items (for infinite loop) -->
             <ng-container *ngFor="let game of Games">
-              <div
-                (click)="RedirectToLogin()"
-                class="group mt-2 relative w-32 h-36 sm:w-40 sm:h-52 cursor-pointer rounded-[25px] overflow-hidden transition-all duration-500 hover:scale-[1.02] transform-gpu"
-              >
+              <div (click)="RedirectToLogin()"
+                class="group mt-2 relative w-32 h-36 sm:w-40 sm:h-52 cursor-pointer rounded-[25px] overflow-hidden transition-all duration-500 hover:scale-[1.02] transform-gpu">
                 <!-- Overlay for backdrop -->
                 <!-- <div class="absolute inset-0 bg-[#0f1423]/90 backdrop-blur-2xl z-0" style="-webkit-backdrop-filter: blur(40px);"></div> -->
                 <!-- Dynamic border -->
-                <div
-                  class="card-border absolute inset-0 rounded-[25px] border-[2.5px] z-10 pointer-events-none"
-                  style="
+                <div class="card-border absolute inset-0 rounded-[25px] border-[2.5px] z-10 pointer-events-none" style="
                     border: 2.5px solid transparent;
                     background:
                       linear-gradient(rgb(15, 20, 35), rgb(15, 20, 35))
@@ -385,40 +264,26 @@
                     background-clip: padding-box, border-box, border-box;
                     -webkit-background-clip:
                       padding-box, border-box, border-box;
-                  "
-                ></div>
+                  "></div>
                 <!-- Inner content with dynamic gradient -->
-                <div
-                  class="relative z-20 h-full w-full p-3 flex flex-col items-center"
-                  style="
+                <div class="relative z-20 h-full w-full p-3 flex flex-col items-center" style="
                     background: linear-gradient(
                       rgba(0, 219, 222, 0.03),
                       rgba(0, 219, 222, 0.145),
                       rgba(0, 219, 222, 0.03)
                     );
-                  "
-                >
-                  <div
-                    class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-[20px]"
-                  >
-                    <img
-                      [src]="game.image"
-                      [alt]="game.name"
-                      class="min-w-[100%] h-full object-cover transition-all duration-700 ease-in-out scale-100 origin-center will-change-transform"
-                    />
+                  ">
+                  <div class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-[20px]">
+                    <img [src]="game.image" [alt]="game.name"
+                      class="min-w-[100%] h-full object-cover transition-all duration-700 ease-in-out scale-100 origin-center will-change-transform" />
                   </div>
                   <!-- Title & button -->
                   <div class="w-full text-center mt-auto">
                     <button
-                      class="relative w-full flex items-center justify-center gap-1.5 py-2 rounded-full bg-white/3 border border-white/10 backdrop-blur-md text-white font-medium text-[14px] transition-all hover:bg-white/10 hover:border-white/40 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_3px_8px_rgba(0,0,0,0.4)]"
-                    >
+                      class="relative w-full flex items-center justify-center gap-1.5 py-2 rounded-full bg-white/3 border border-white/10 backdrop-blur-md text-white font-medium text-[14px] transition-all hover:bg-white/10 hover:border-white/40 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_3px_8px_rgba(0,0,0,0.4)]">
                       <span
-                        class="absolute inset-0 rounded-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none"
-                      ></span>
-                      <span
-                        class="relative flex items-center gap-1.5 font-bold text-[#FFD700]"
-                        >{{ game.name }}</span
-                      >
+                        class="absolute inset-0 rounded-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none"></span>
+                      <span class="relative flex items-center gap-1.5 font-bold text-[#FFD700]">{{ game.name }}</span>
                     </button>
                   </div>
                 </div>
@@ -483,43 +348,23 @@
 <!-- <app-game-promo-banner></app-game-promo-banner> -->
 <footer class="landing-footer-bar">
   <div class="footer-inner">
-    <div
-      class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center"
-    >
-      <img
-        src="Logo/logo-opt.webp"
-        alt="Rush Plays Logo"
-        class="brand__logo-img"
-      />
+    <div class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center">
+      <img src="Logo/logo-opt.webp" alt="Rush Plays Logo" class="brand__logo-img" />
     </div>
 
     <nav class="footer-nav">
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'dashboard'"
-        (click)="scrollTo('games-section'); activeFooterSection = 'dashboard'"
-      >
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'dashboard'"
+        (click)="scrollTo('games-section'); activeFooterSection = 'dashboard'">
         Dashboard
       </a>
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'wallet'"
-        (click)="scrollTo('wallet-section'); activeFooterSection = 'wallet'"
-      >
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'wallet'"
+        (click)="scrollTo('wallet-section'); activeFooterSection = 'wallet'">
         Wallet
       </a>
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'privacy'"
-        (click)="GoToPrivacyPolicy()"
-      >
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'privacy'" (click)="GoToPrivacyPolicy()">
         Privacy
       </a>
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'terms'"
-        (click)="GoToTermsAndConditions()"
-      >
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'terms'" (click)="GoToTermsAndConditions()">
         Terms
       </a>
     </nav>
