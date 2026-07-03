@@ -36,6 +36,7 @@ import { kycformComponent } from './pages/landing-page/kyc-form/kyc-form.compone
 import { VerifypaymentstripeComponent } from './pages/verifypaymentstripe/verifypaymentstripe.component';
 import { ViewReferalComponent } from './pages/view-referal/view-referal.component';
 import { VerifyPaymentTaptapComponent } from './pages/verify-payment-taptap/verify-payment-taptap.component';
+import { PrivacyPolicyComponent } from './pages/landing-page/privacy-policy/privacy-policy.component';
 export const routes: Routes = [
   // {
   //   path: '',
@@ -85,7 +86,8 @@ export const routes: Routes = [
     component: VerifyPaymentTaptapComponent,
   },
   { path: 'Terms&Condition', component: TermsAndConditionsComponent },
-
+  { path: 'Terms&Conditions', component: TermsAndConditionsComponent },
+  {path: 'PrivacyPolicy', component: PrivacyPolicyComponent},
 
   // { path: 'Refund&Cancellation', component: RefundComponent },
 
@@ -104,6 +106,7 @@ export const routes: Routes = [
       { path: 'credentials', component: CredentialsComponent },
       { path: 'changePass', component: ChangePasswordComponent },
       { path: 'Terms&Conditions', component: TermsAndConditionsComponent },
+      { path: 'PrivacyPolicy', component: PrivacyPolicyComponent },
       { path: 'GuideLines', component: Guidelines },
       { path: 'edit-profile', component: EditUserprofileComponent },
       { path: 'profile', component: ProfileComponent },

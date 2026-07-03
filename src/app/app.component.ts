@@ -187,7 +187,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     );
   }
   isBonusButton(): boolean {
-    const currentUrl = this.router.url;
+    const currentUrl = this.router.url.split('?')[0];
     return currentUrl === '/';
   }
 
@@ -197,6 +197,26 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
       this.isBonusButton() &&
       !this.pwaInstall.isInstalled()
     );
+  }
+
+  private isHiddenLayoutRoute(url: string): boolean {
+    const currentUrl = url.split('?')[0];
+    return [
+      '/',
+      '/login',
+      '/SignUp',
+      '/ForgotPassword',
+      '/VerifyPayment',
+      '/VerifyEmail',
+      '/reset-pass',
+      '/Terms&Condition',
+      '/Terms&Conditions',
+      '/PrivacyPolicy',
+      '/Help',
+      '/dashboard/Terms&Conditions',
+      '/dashboard/PrivacyPolicy',
+      '/dashboard/help-support',
+    ].includes(currentUrl);
   }
 
   ngOnInit(): void {
@@ -532,7 +552,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     this._utils.toggleComponentVisibility(true);
   }
   shouldShowChat(): boolean {
-    const currentUrl = this.router.url;
+    const currentUrl = this.router.url.split('?')[0];
     const showChat = !(
       currentUrl.includes('login') ||
       currentUrl.includes('SignUp') ||
@@ -549,18 +569,15 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
       currentUrl.includes('dashboard/StackBuilder') ||
       currentUrl.includes('dashboard/Keno') ||
       currentUrl.includes('dashboard/Plinko') ||
-      // currentUrl.includes('dashboard/changePass') ||
       currentUrl === '/' ||
+      this.isHiddenLayoutRoute(currentUrl) ||
       this.showSplashScreen
     );
-    // if (showChat) {
-    //   this.getChatCount();
-    // }
     return showChat;
   }
   shouldshowheader(): boolean {
-    const currentUrl = this.router.url;
-    const showChat = !(
+    const currentUrl = this.router.url.split('?')[0];
+    return !(
       currentUrl.includes('login') ||
       currentUrl.includes('SignUp') ||
       currentUrl.includes('ForgotPassword') ||
@@ -568,10 +585,9 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
       currentUrl.includes('VerifyEmail') ||
       currentUrl.includes('reset-pass') ||
       currentUrl === '/' ||
-      // currentUrl.includes('dashboard/changePass') ||
+      this.isHiddenLayoutRoute(currentUrl) ||
       this.showSplashScreen
     );
-    return showChat;
   }
   get token(): string | null {
     // if (this.isBrowser) {

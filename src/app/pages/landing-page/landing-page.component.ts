@@ -255,4 +255,14 @@ export class LandingPageComponent implements OnInit {
       time: { hh: '06', mm: '05', ss: '18' },
     },
   ];
+  GoToTermsAndConditions() {
+    this.activeSection = 'terms';
+    this.router.navigate(['/Terms&Conditions']);
+  }
+
+  GoToPrivacyPolicy() {
+    this.activeSection = 'privacy';
+    this.router.navigate(['/PrivacyPolicy']);
+  }
 }
+

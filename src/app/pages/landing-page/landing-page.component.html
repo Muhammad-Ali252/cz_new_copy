@@ -145,7 +145,7 @@
         <a
           class="sidebar-item legal-item"
           [class.active]="activeSection === 'privacy'"
-          (click)="activeSection = 'privacy'"
+          (click)="GoToPrivacyPolicy()"
         >
           <span class="item-text">Privacy Policy</span>
         </a>
@@ -153,7 +153,7 @@
         <a
           class="sidebar-item legal-item"
           [class.active]="activeSection === 'terms'"
-          (click)="activeSection = 'terms'"
+          (click)="GoToTermsAndConditions()"
         >
           <span class="item-text">Terms & Conditions</span>
         </a>
@@ -511,14 +511,14 @@
       <a
         class="footer-nav-item"
         [class.active]="activeFooterSection === 'privacy'"
-        (click)="scrollTo('privacy-section'); activeFooterSection = 'privacy'"
+        (click)="GoToPrivacyPolicy()"
       >
         Privacy
       </a>
       <a
         class="footer-nav-item"
         [class.active]="activeFooterSection === 'terms'"
-        (click)="scrollTo('terms-section'); activeFooterSection = 'terms'"
+        (click)="GoToTermsAndConditions()"
       >
         Terms
       </a>
