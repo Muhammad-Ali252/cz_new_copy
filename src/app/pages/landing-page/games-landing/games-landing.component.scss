@@ -630,3 +630,148 @@ button {
 
 
 // Custom Neon 2
+/* ===============================
+   PREMIUM GAME CARD
+================================= */
+
+.game-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  transition: all .35s ease;
+}
+
+.game-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, .35),
+      rgba(255, 255, 255, .08),
+      rgba(255, 255, 255, .02));
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+.game-card:hover {
+
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, .45),
+    0 0 30px rgba(255, 255, 255, .08);
+
+}
+
+.game-card img {
+
+  transition: .45s;
+
+}
+
+.game-card:hover img {
+
+  transform: scale(1.08);
+
+}
+
+.game-card::after {
+
+  content: '';
+
+  position: absolute;
+
+  left: -120%;
+
+  top: 0;
+
+  width: 60%;
+
+  height: 100%;
+
+  transform: skewX(-25deg);
+
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, .18),
+      transparent);
+
+  transition: 1s;
+
+}
+
+.game-card:hover::after {
+
+  left: 140%;
+
+}
+
+/* Bonus Coin */
+
+.bonus-coin {
+
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, .45),
+    inset 0 -4px 8px rgba(0, 0, 0, .3),
+    0 5px 12px rgba(0, 0, 0, .35);
+
+}
+
+/* Hot Badge */
+
+.hot-pill {
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, .12);
+
+}
+
+/* Footer */
+
+.game-footer {
+
+  background: linear-gradient(180deg,
+      #131a2d,
+      #0b1120);
+
+}
+
+/* Desktop */
+
+@media(min-width:768px) {
+
+  .game-card {
+
+    height: 275px;
+
+  }
+
+}
+
+/* Mobile */
+
+@media(max-width:767px) {
+
+  .game-card {
+
+    height: 220px;
+
+  }
+
+  .game-card img {
+
+    max-height: 110px;
+
+  }
+
+}

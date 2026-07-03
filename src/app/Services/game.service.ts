@@ -35,8 +35,9 @@ export class GameService {
       downloadLink: 'https://www.egame99.club/',
       provider: 'Dragon Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#3333ff',
+      bgclr: "#FDBB2D",
+      color2: "#D00000",
+      color3: "#7B1FA2"
     },
     {
       id: 2,
@@ -48,8 +49,9 @@ export class GameService {
       buttonText: 'Add Player',
       downloadLink: 'https://download.gamevault999.com/',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#4facfe'
+      bgclr: "#00dbde",
+      color2: "#4facfe",
+      color3: "#00c853"
     },
     {
       id: 3,
@@ -62,8 +64,9 @@ export class GameService {
       downloadLink: 'https://www.goldentreasure.mobi/',
       provider: 'Golden',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#ffcc00'
+      bgclr: "#00dbde",
+      color2: "#ffcc00",
+      color3: "#00c853"
     },
     {
       id: 4,
@@ -75,8 +78,9 @@ export class GameService {
       downloadLink: 'https://dl.juwa777.com/',
       provider: 'Juwa',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#00c853'
+      bgclr: "#00dbde",
+      color2: "#00c853",
+      color3: "#7B1FA2"
     },
     {
       id: 5,
@@ -89,8 +93,9 @@ export class GameService {
       downloadLink: 'https://www.ultrapanda.mobi/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#ffd200'
+      bgclr: "#FF4B6E",
+      color2: "#8A4DFF",
+      color3: "#2196F3"
     },
     {
       id: 6,
@@ -103,7 +108,8 @@ export class GameService {
       provider: 'Master Gaming',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#00d2ff'
+      color2: '#00d2ff',
+      color3: '#7B1FA2'
     },
     {
       id: 7,
@@ -115,8 +121,9 @@ export class GameService {
       downloadLink: 'http://m.lasvegassweeps.com/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#ff4b2b'
+      bgclr: "#8E54E9",
+      color2: "#6A11CB",
+      color3: "#FF8C00"
     },
     {
       id: 8,
@@ -129,7 +136,8 @@ export class GameService {
       provider: 'Game Vault',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#fc00ff'
+      color2: '#fc00ff',
+      color3: '#00c853'
     },
     {
       id: 9,
@@ -142,7 +150,8 @@ export class GameService {
       provider: 'Milky',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#ffd200'
+      color2: '#ffd200',
+      color3: '#00c853'
     },
     {
       id: 10,
@@ -155,7 +164,8 @@ export class GameService {
       provider: 'Fire Kirin',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#e100ff'
+      color2: '#e100ff',
+      color3: '#00c853'
     },
     {
       id: 11,
@@ -168,7 +178,8 @@ export class GameService {
       provider: 'Orion',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#afa16a'
+      color2: '#afa16a',
+      color3: '#00c853'
     },
     {
       id: 12,
@@ -181,7 +192,8 @@ export class GameService {
       provider: 'Master Gaming',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#0575e6'
+      color2: '#0575e6',
+      color3: '#00c853'
     },
     {
       id: 13,
@@ -195,7 +207,8 @@ export class GameService {
       provider: 'Master Gaming',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#5b86e5'
+      color2: '#5b86e5',
+      color3: '#00c853'
     },
     {
       id: 14,
@@ -208,7 +221,8 @@ export class GameService {
       provider: 'Master Gaming',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#fa71cd'
+      color2: '#fa71cd',
+      color3: '#00c853'
     },
     // {
     //   id: 15,
@@ -231,8 +245,9 @@ export class GameService {
       downloadLink: 'cashvault777.com',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#EF7C5F'
+      bgclr: "#8E54E9",
+      color2: "#6A11CB",
+      color3: "#FF8C00"
     },
     {
       id: 17,
@@ -245,7 +260,8 @@ export class GameService {
       provider: 'Master Gaming',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#5fe3fa'
+      color2: '#5fe3fa',
+      color3: '#00c853'
     },
     {
       id: 18,
@@ -258,7 +274,8 @@ export class GameService {
       provider: 'Master Gaming',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#4a00e0'
+      color2: '#4a00e0',
+      color3: '#00c853'
     },
     {
       id: 19,
@@ -271,7 +288,8 @@ export class GameService {
       provider: 'Master Gaming',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#1E1CB0'
+      color2: '#1E1CB0',
+      color3: '#00c853'
     },
     {
       id: 20,
@@ -284,7 +302,8 @@ export class GameService {
       provider: 'Master Gaming',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#99f2c8'
+      color2: '#99f2c8',
+      color3: '#00c853'
     },
     // {
     //   id: 21,
@@ -308,7 +327,8 @@ export class GameService {
       provider: 'Master Gaming',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#f9d423'
+      color2: '#f9d423',
+      color3: '#00c853'
     },
     {
       id: 23,
@@ -321,7 +341,8 @@ export class GameService {
       provider: 'Master Gaming',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#D9ECC7'
+      color2: '#D9ECC7',
+      color3: '#00c853'
     },
     {
       id: 24,
@@ -334,9 +355,10 @@ export class GameService {
       provider: 'Master Gaming',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#00ffe0'
+      color2: '#00ffe0',
+      color3: '#00c853'
     },
-     {
+    {
       id: 10014,
       name: 'Juwa2',
       image: 'https://cmax-2.pages.dev/assets/game/juwa2.png',
@@ -347,7 +369,8 @@ export class GameService {
       provider: 'Juwa',
       isHot: false,
       bgclr: '#00dbde',
-      color2: '#00c853'
+      color2: '#00c853',
+      color3: '#7B1FA2'
     },
   ];
   constructor(
@@ -359,9 +382,9 @@ export class GameService {
   setGameData(data: any): void {
     this.gameData = data;
   }
-get SystemGames() {
-  return this.systemGames;
-}
+  get SystemGames() {
+    return this.systemGames;
+  }
   private systemGames: any[] = [
     {
       id: 25,
