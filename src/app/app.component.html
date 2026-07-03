@@ -1,7 +1,7 @@
 <div class="page-container p-0 m-0">
-  <div *ngIf="showSplashScreen" class="overflow-hidden overflow-y-hidden">
+  <!-- <div *ngIf="showSplashScreen" class="overflow-hidden overflow-y-hidden">
     <app-splash-screen></app-splash-screen>
-  </div>
+  </div> -->
 
   <div *ngIf="!showSplashScreen" class="content-wrap">
     <app-header *ngIf="shouldshowheader()" (openChatFromHeader)="openChatHandler()"></app-header>

@@ -15,7 +15,6 @@ import {
 import { ApiCallService } from '../../Services/api-call-service.service';
 import { NotificationService } from '../../Services/notification.service';
 import { Router } from '@angular/router';
-import { CarouselSlideDirective } from 'ngx-owl-carousel-o';
 
 @Component({
   selector: 'app-notifications',
@@ -26,6 +25,8 @@ import { CarouselSlideDirective } from 'ngx-owl-carousel-o';
 })
 export class NotificationsComponent implements OnInit, AfterViewInit {
   @Input() notifications: any[] = [];
+  @Input() mode: 'popup' | 'fullpage' = 'popup'; 
+  
   @Output() closeNotification = new EventEmitter<void>();
   @Output() notificationsCount = new EventEmitter<number>();
   @Output() openChat = new EventEmitter<void>();
@@ -38,6 +39,12 @@ export class NotificationsComponent implements OnInit, AfterViewInit {
   isLoading = false;
   hasMore = true;
 
+  // Real-time state trackers
+  activeTab: 'unread' | 'read' = 'unread';
+  unreadCount = 0;
+  readCount = 0;
+  filteredNotifications: any[] = [];
+
   constructor(
     private eRef: ElementRef,
     private apiCallService: ApiCallService,
@@ -48,18 +55,86 @@ export class NotificationsComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.notificationService.notifications$.subscribe((notifs) => {
-      this.notifications = notifs;
-      this.notificationsCount.emit(notifs.length);
+      // Backend real incoming data mapped directly
+      this.notifications = notifs || [];
+      this.notificationsCount.emit(this.notifications.length);
+      
+      this.calculateCounts();
+      this.applyTabFilter();
       this.cdr.detectChanges();
     });
   }
 
   ngAfterViewInit() {
-    if (this.scrollContainer) {
+    this.attachScrollListener();
+  }
+
+  calculateCounts() {
+    this.unreadCount = this.notifications.filter(n => !n.IsRead).length;
+    this.readCount = this.notifications.filter(n => n.IsRead).length;
+  }
+
+  switchTab(tab: 'unread' | 'read') {
+    this.activeTab = tab;
+    this.applyTabFilter();
+    this.cdr.detectChanges();
+    setTimeout(() => this.attachScrollListener(), 50);
+  }
+
+  applyTabFilter() {
+    if (this.activeTab === 'unread') {
+      this.filteredNotifications = this.notifications.filter(n => !n.IsRead);
+    } else {
+      this.filteredNotifications = this.notifications.filter(n => n.IsRead);
+    }
+  }
+
+  private attachScrollListener() {
+    if (this.scrollContainer && this.scrollContainer.nativeElement) {
       this.scrollContainer.nativeElement.addEventListener(
         'scroll',
         this.onScroll.bind(this)
       );
+    }
+  }
+
+  // Exact Context Specific Icons Matching UI Layouts
+  getNotificationIcon(type: string): string {
+    const formattedType = type?.toLowerCase() || '';
+    if (formattedType.includes('player created') || formattedType.includes('playercreated')) {
+      return '🎮';
+    } else if (formattedType.includes('bonus') || formattedType.includes('score') || formattedType.includes('addscore')) {
+      return '🎁';
+    } else if (formattedType.includes('info')) {
+      return '🔔';
+    }
+    return '🔔';
+  }
+
+  // Accurate Relative Time / Days Ago Calculation Logic
+  getDaysAgo(dateString: any): string {
+    if (!dateString) return 'just now';
+    
+    const now = new Date();
+    const pastDate = new Date(dateString);
+    const msPerMinute = 60 * 1000;
+    const msPerHour = msPerMinute * 60;
+    const msPerDay = msPerHour * 24;
+    
+    const elapsed = now.getTime() - pastDate.getTime();
+    
+    if (elapsed < msPerMinute) {
+      return 'just now';
+    } else if (elapsed < msPerHour) {
+      const minutes = Math.round(elapsed / msPerMinute);
+      return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`;
+    } else if (elapsed < msPerDay) {
+      const hours = Math.round(elapsed / msPerHour);
+      return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
+    } else {
+      const days = Math.round(elapsed / msPerDay);
+      if (days === 1) return 'a day ago';
+      return `${days} days ago`;
     }
   }
 
@@ -73,79 +148,78 @@ export class NotificationsComponent implements OnInit, AfterViewInit {
       this.notificationService.loadMoreNotifications();
     }
   }
+
   onNotificationClick(notification: any) {
+    notification.IsRead = true; 
     const notificationId = notification.Id;
     const type = notification.Type;
     let lastWord = '';
-    if (notification?.Type == 'AddScore' && notification?.Notifications) {
+    
+    if (notification?.Type === 'AddScore' && notification?.Notifications) {
       const words = notification.Notifications.trim().split(/\s+/);
       lastWord = words[words.length - 1];
     }
+    
     this.apiCallService
       .PostCallWithToken(
         '',
         `NotificationMessages/ReadMessages?NotificationId=${notificationId}&Type=${type}`
       )
-      .subscribe();
+      .subscribe(() => {
+        if (this.mode === 'popup') {
+          this.notificationService.loadNotifications(true);
+        } else {
+          this.calculateCounts();
+          this.applyTabFilter();
+          this.cdr.detectChanges();
+        }
+      });
+      
     this.navigateByType(type, lastWord);
 
-    this.notificationService.loadNotifications(true);
-    this.isVisible = false;
-    this.closeNotification.emit();
+    if (this.mode === 'popup') {
+      this.isVisible = false;
+      this.closeNotification.emit();
+    }
   }
+
   navigateByType(type: string, gameName: string = '') {
     switch (type.toLowerCase()) {
-      case 'wallet':
-        this.router.navigate(['/dashboard/wallet']);
-        break;
-      case 'radeem':
-        this.router.navigate(['/dashboard/redeem']);
-        break;
-      case 'home':
-        this.router.navigate(['/dashboard/home']);
-        break;
-      case 'lottery':
-        this.router.navigate(['/dashboard/lottery']);
-        break;
+      case 'wallet': this.router.navigate(['/dashboard/wallet']); break;
+      case 'radeem': this.router.navigate(['/dashboard/redeem']); break;
+      case 'home': this.router.navigate(['/dashboard/home']); break;
+      case 'lottery': this.router.navigate(['/dashboard/lottery']); break;
       case 'addscore':
         localStorage.setItem('GN', gameName);
         this.router.navigate(['/dashboard/credentials']);
         break;
-      case 'message':
-        this.openChat.emit(); // Emit event to open chat
-        break;
-      default:
-        this.router.navigate(['/dashboard/home']);
-        break;
+      case 'message': this.openChat.emit(); break;
+      default: this.router.navigate(['/dashboard/home']); break;
     }
   }
 
   removeNotification(index: number, event: Event) {
-    event.stopPropagation();   // stop parent click
+    event.stopPropagation();   
     event.preventDefault();
-    ;
-    const notification = this.notifications[index];
-    const notificationId = notification.Id;
-    const type = notification.Type;
+    
+    const targetItem = this.filteredNotifications[index];
+    targetItem.removing = true;
 
-    // Call the read API when closing
     this.apiCallService
-      .PostCallWithToken(
-        '',
-        `NotificationMessages/ReadMessages?NotificationId=${notificationId}&Type=${type}`
-      )
+      .PostCallWithToken('', `NotificationMessages/ReadMessages?NotificationId=${targetItem.Id}&Type=${targetItem.Type}`)
       .subscribe();
-
-    this.notifications[index].removing = true;
+    
     setTimeout(() => {
-      this.notificationService.removeNotification(index);
+      this.notifications = this.notifications.filter(n => n.Id !== targetItem.Id);
+      this.calculateCounts();
+      this.applyTabFilter();
       this.cdr.detectChanges();
-    }, 600);
+    }, 350);
   }
 
   @HostListener('document:click', ['$event'])
   handleClickOutside(event: MouseEvent) {
-    if (!this.eRef.nativeElement.contains(event.target)) {
+    if (this.mode === 'popup' && !this.eRef.nativeElement.contains(event.target)) {
       this.isVisible = false;
       this.closeNotification.emit();
     }
