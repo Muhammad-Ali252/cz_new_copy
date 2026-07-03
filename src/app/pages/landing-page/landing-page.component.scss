@@ -281,10 +281,11 @@ header {
 
 /* ===== Landing Page Sidebar ===== */
 .landing-sidebar-container {
-  position: fixed;
+  position: sticky;
+  float: left;
   top: 74px;
   left: 0;
-  height: calc(100vh - 70px);
+  height: calc(100vh - 74px);
   width: 240px;
   background: #0b0f1a;
   border-right: 1px solid rgba(231, 181, 63, 0.14);
@@ -292,7 +293,6 @@ header {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-
 
   @media (max-width: 768px) {
     display: none;
@@ -353,22 +353,14 @@ header {
   }
 
   &.active {
-    color: #f5cf6b;
-    background: linear-gradient(90deg, rgba(231, 181, 63, 0.14), rgba(231, 181, 63, 0.04));
-    border: 1px solid rgba(231, 181, 63, 0.35);
+    color: #000;
+    background: #f5cf6b;
+    border-color: transparent;
+    font-weight: 800;
   }
 
-  &.active::before {
-    content: "";
-    position: absolute;
-    left: -0.375rem;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 3px;
-    height: 60%;
-    border-radius: 0 3px 3px 0;
-    background: linear-gradient(180deg, #f5cf6b, #c8901a);
-    box-shadow: 0 0 8px rgba(231, 181, 63, 0.6);
+  &.active .item-icon {
+    color: #000;
   }
 }
 
@@ -533,22 +525,14 @@ header {
   }
 
   &.active {
-    color: #f5cf6b;
-    background: linear-gradient(90deg, rgba(231, 181, 63, 0.14), rgba(231, 181, 63, 0.04));
-    border: 1px solid rgba(231, 181, 63, 0.35);
+    color: #000;
+    background: #f5cf6b;
+    border-color: transparent;
+    font-weight: 800;
   }
 
-  &.active::before {
-    content: "";
-    position: absolute;
-    left: -0.375rem;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 3px;
-    height: 60%;
-    border-radius: 0 3px 3px 0;
-    background: linear-gradient(180deg, #f5cf6b, #c8901a);
-    box-shadow: 0 0 8px rgba(231, 181, 63, 0.6);
+  &.active .item-icon {
+    color: #000;
   }
 }
 

@@ -4,10 +4,7 @@
   </div> -->
 
   <div *ngIf="!showSplashScreen" class="content-wrap">
-    <app-header
-      *ngIf="shouldshowheader()"
-      (openChatFromHeader)="openChatHandler()"
-    ></app-header>
+    <app-header *ngIf="shouldshowheader()" (openChatFromHeader)="openChatHandler()"></app-header>
 
     <!-- <div *ngIf="isShowBonusBanner()" class="bonus-banner-container">
       <div class="bonus-scroll-container">
@@ -44,52 +41,33 @@
         </div>
       </div>
     </div> -->
-    <!-- <div *ngIf="addBalance">
+    <div *ngIf="addBalance">
       <app-add-wallet [showModal]="addBalance"></app-add-wallet>
-    </div> -->
+    </div>
     <router-outlet></router-outlet>
 
     <div *ngIf="shouldShowChat()" class="fixed bottom-4 right-4 z-[999]">
-      <button
-        class="btn text-white rounded-full shadow-lg hidden md:block relative"
-        (click)="toggleChat()"
-      >
-        <div
-          *ngIf="unreadCounts > 0"
-          class="absolute -top-2 -right-2 w-6 h-6 flex items-center rounded-full text-black justify-center animate-pulse text-xs font-bold"
-        >
+      <button class="btn text-white rounded-full shadow-lg hidden md:block relative" (click)="toggleChat()">
+        <div *ngIf="unreadCounts > 0"
+          class="absolute -top-2 -right-2 w-6 h-6 flex items-center rounded-full text-black justify-center animate-pulse text-xs font-bold">
           {{ unreadCounts > 99 ? "99+" : unreadCounts }}
         </div>
 
-        <svg
-          width="20"
-          height="20"
-          fill="none"
-          stroke="white"
-          viewBox="0 0 24 24"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
-          ></path>
+        <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z">
+          </path>
         </svg>
       </button>
       <app-chat *ngIf="isChatOpen"></app-chat>
     </div>
 
     <div *ngIf="isBonusButton()" class="fixed top-36 right-4 z-[999]">
-      <button
-        class="bonus-floating-btn animate-bounce-slow"
-        (click)="redirectToSignup()"
-      >
+      <button class="bonus-floating-btn animate-bounce-slow" (click)="redirectToSignup()">
         <div class="flex items-center gap-2 px-4 py-3">
           <span class="text-2xl">🎁</span>
           <div class="flex flex-col items-start">
-            <span class="text-[10px] uppercase tracking-wider text-white/70"
-              >Limited Offer</span
-            >
+            <span class="text-[10px] uppercase tracking-wider text-white/70">Limited Offer</span>
             <span class="text-sm font-bold text-white whitespace-nowrap">
               Avail {{ signupBonus > 0 ? signupBonus + "%" : "HUGE" }} Signup
               Bonus
@@ -100,23 +78,15 @@
     </div>
 
     <!-- Floating Install App Button (mirrors bonus button, left side) -->
-    <div
-      *ngIf="
+    <div *ngIf="
         showInstallFloating && shouldShowInstallButton() && shouldShowChat()
-      "
-      class="fixed top-[59%] left-4 z-[999] absuolute"
-    >
+      " class="fixed top-[59%] left-4 z-[999] absuolute">
       <!-- Close icon -->
       <span class="close-btn" (click)="showInstallFloating = false">✕</span>
-      <button
-        class="bonus-floating-btn animate-bounce-slow"
-        (click)="installFloating()"
-      >
+      <button class="bonus-floating-btn animate-bounce-slow" (click)="installFloating()">
         <div class="flex items-center gap-2 px-4 py-3">
           <div class="flex flex-col items-start">
-            <span class="text-[10px] uppercase tracking-wider text-white/70"
-              >Free &amp; Fast</span
-            >
+            <span class="text-[10px] uppercase tracking-wider text-white/70">Free &amp; Fast</span>
             <span class="text-sm font-bold text-white whitespace-nowrap">
               Install App
             </span>
@@ -139,10 +109,7 @@
     </div> -->
   </div>
 
-  <app-footer
-    *ngIf="shouldshowheader()"
-    [chatUnreadCount]="unreadCounts"
-  ></app-footer>
+  <app-footer *ngIf="shouldshowheader()" [chatUnreadCount]="unreadCounts"></app-footer>
   <!-- Fixed Cartoon Character -->
   <!-- <img *ngIf="showCharacterImage" src="https://cmax.pages.dev/assets/FixedCartoonCharacter.png" alt="Character"
     class="fixed-character" /> -->
