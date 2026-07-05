@@ -601,11 +601,26 @@
 
 // ---- Responsive ----
 
+// Tablets / smaller laptops – widen the wrapper so it isn't cramped
+@media (max-width: 1024px) {
+  .spin-wrap {
+    width: 90vw;
+    max-width: 90vw;
+  }
+}
+
+// Large phones / small tablets
 @media (max-width: 768px) {
-  .spin-heading {
-    font-size: 1.5rem;
+  .spin-wrap {
+    width: 92vw;
+    max-width: 92vw;
   }
 
+  .spin-heading {
+    font-size: 1.6rem;
+  }
+
+  // Stack the counter and spin button so each keeps a comfortable width
   .amount-controls-row {
     grid-template-columns: 1fr;
     width: 100%;
@@ -617,8 +632,93 @@
   }
 }
 
+// Phones
+@media (max-width: 640px) {
+  .spin-wrap {
+    width: 94vw;
+    max-width: 94vw;
+    padding: 0.75rem 0.75rem 1.5rem;
+  }
+
+  .spin-heading {
+    font-size: 1.4rem;
+  }
+
+  .stat-value {
+    font-size: 1.15rem;
+  }
+
+  .status-line {
+    font-size: 0.8rem;
+  }
+}
+
+// Small phones
 @media (max-width: 480px) {
   .wheel-stage {
     max-width: 300px;
+  }
+
+  .spin-heading {
+    font-size: 1.25rem;
+  }
+
+  .stat-label {
+    font-size: 8px;
+  }
+
+  .stat-value {
+    font-size: 1.05rem;
+  }
+
+  .spin-btn-new {
+    font-size: 0.9rem;
+    padding: 0 1rem;
+  }
+
+  // Scale the pointer down with the wheel
+  .wheel-pointer {
+    width: 46px;
+    height: 76px;
+    top: -14px;
+  }
+}
+
+// Very small phones (e.g. 320px wide)
+@media (max-width: 360px) {
+  .spin-wrap {
+    width: 96vw;
+    max-width: 96vw;
+    padding: 0.5rem 0.5rem 1.25rem;
+  }
+
+  .wheel-stage {
+    max-width: 260px;
+  }
+
+  .spin-heading {
+    font-size: 1.15rem;
+  }
+
+  .stat-value {
+    font-size: 0.95rem;
+  }
+
+  .amount-input {
+    font-size: 0.9rem;
+  }
+
+  .spin-btn-new {
+    font-size: 0.82rem;
+    padding: 0 0.6rem;
+  }
+
+  .header-timer-label {
+    font-size: 9px;
+  }
+
+  .playbook-btn {
+    font-size: 0.72rem;
+    padding: 0.4rem 0.8rem;
   }
 }

@@ -2,7 +2,9 @@
   <div class="spin-aura"></div>
 
   @if (showHeaderSection) {
-    <div class="relative z-[1] flex justify-end items-center gap-3 mb-3">
+    <div
+      class="relative z-[1] flex flex-wrap justify-end items-center gap-3 mb-3"
+    >
       @if (
         fresspinWindowIsOpen && !freeSpinAvailable && freeSpinRemainingTime > 0
       ) {
