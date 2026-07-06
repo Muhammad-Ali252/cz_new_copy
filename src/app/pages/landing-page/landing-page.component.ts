@@ -26,6 +26,7 @@ import { ToastrService } from 'ngx-toastr';
 import { LoginComponent } from '../login/login.component';
 import { SignupComponent } from '../signup/signup.component';
 import { ForgotPasswordComponent } from '../forgot-password/forgot-password.component';
+import { SideBarComponent } from '../../components/side-bar/side-bar.component';
 
 @Component({
   selector: 'app-landing-page',
@@ -33,6 +34,7 @@ import { ForgotPasswordComponent } from '../forgot-password/forgot-password.comp
   imports: [
     CarouselModule,
     CommonModule,
+    SideBarComponent,
     CasinoLandingComponent,
     GamesLandingComponent,
     AboutUsComponent,
@@ -53,6 +55,9 @@ import { ForgotPasswordComponent } from '../forgot-password/forgot-password.comp
   styleUrl: './landing-page.component.scss',
 })
 export class LandingPageComponent implements OnInit {
+NavigateToHome() {
+    this.router.navigate(['/']); 
+  }
 
 
   private toastr = inject(ToastrService);
@@ -147,11 +152,11 @@ export class LandingPageComponent implements OnInit {
     if (result === 'unavailable') {
       this.toastr.info(
         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
-        'Install CASINOZE',
+        'Install Casinoze',
         { timeOut: 6000, positionClass: 'toast-top-center' }
       );
     } else if (result === 'accepted') {
-      this.toastr.success('App installed successfully!', 'CASINOZE', {
+      this.toastr.success('App installed successfully!', 'Casinoze', {
         timeOut: 3000,
       });
     }

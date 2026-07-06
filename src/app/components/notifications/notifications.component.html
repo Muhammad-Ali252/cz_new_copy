@@ -1,6 +1,3 @@
-<!-- ======================================================== -->
-<!-- SECTION A: POPUP OVERLAY LAYOUT VIEW SCREEN              -->
-<!-- ======================================================== -->
 <div
   *ngIf="mode === 'popup'"
   class="container mx-auto p-4 absolute sm:w-[25rem] w-[20rem] top-12 sm:right-0 -right-4 z-50 font-sans"
@@ -9,7 +6,6 @@
     *ngIf="isVisible"
     class="bg-[#111622] border border-slate-800/90 text-white p-4 rounded-2xl shadow-2xl relative flex flex-col"
   >
-    <!-- Header Row (Updated with SVG Icon and Layout Styles) -->
     <div class="flex justify-between items-center mb-4 px-1">
       <div class="flex items-center gap-2.5">
         <div
@@ -50,7 +46,6 @@
       </button>
     </div>
 
-    <!-- Mode Indicator Tabs Grid -->
     <div class="flex border-b border-slate-800/80 mb-4 relative">
       <button
         (click)="switchTab('unread')"
@@ -75,13 +70,20 @@
         ></div>
       </button>
     </div>
+    <div class="flex justify-end mb-3 px-1">
+      <button
+        *ngIf="activeTab === 'unread' && unreadCount > 0"
+        (click)="markAllNotificationsAsRead()"
+        class="text-[10px] font-black text-[#ffbe3b] hover:text-[#e0a52e] uppercase tracking-wider flex items-center gap-1 transition-colors"
+      >
+        ✓ Mark all as read
+      </button>
+    </div>
 
-    <!-- Popup Dynamic Feed Wrapper (Follows notif-panel-read specification styling) -->
     <div
       #scrollContainer
       class="max-h-[50vh] sm:max-h-[360px] overflow-y-auto custom-scrollbar p-2 space-y-1.5 sm:space-y-2"
     >
-      <!-- Follows Page-Panel-Unread Clean Empty State -->
       <div *ngIf="filteredNotifications.length === 0" class="space-y-2.5">
         <div class="py-20 flex flex-col items-center gap-3 text-center">
           <div
@@ -96,7 +98,6 @@
         </div>
       </div>
 
-      <!-- Dynamic Cards Stack System for Popup (Follows notif-panel-read design guidelines) -->
       <div
         *ngIf="filteredNotifications.length > 0"
         class="space-y-1.5 sm:space-y-2"
@@ -104,10 +105,14 @@
         <div
           *ngFor="let item of filteredNotifications; let i = index"
           (click)="onNotificationClick(item)"
-          class="p-3 sm:p-4 hover:bg-white/5 rounded-xl sm:rounded-2xl flex items-center justify-between gap-3 group cursor-pointer transition-all border border-transparent hover:border-slate-800"
+          [ngClass]="
+            activeTab === 'unread'
+              ? 'bg-[#e7b53f0d] relative before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[6px] before:bg-[#e7b53f] before:rounded-l-2xl hover:bg-[#e7b53f1c]'
+              : 'hover:bg-white/5 border border-transparent hover:border-slate-800'
+          "
+          class="p-3 sm:p-4 rounded-xl sm:rounded-2xl flex items-center justify-between gap-3 group cursor-pointer transition-all overflow-hidden"
         >
-          <div class="flex items-center space-x-3 min-w-0">
-            <!-- Icon Frame Component with Custom Emoji Engine -->
+          <div class="flex items-center space-x-3 min-w-0 pointer-events-none">
             <div
               class="w-8 h-8 sm:w-10 sm:h-10 bg-[#0a0f1d] border border-slate-800 rounded-xl flex items-center justify-center flex-shrink-0 text-slate-400 group-hover:text-white transition-colors"
             >
@@ -115,19 +120,27 @@
                 getNotificationIcon(item.Type)
               }}</span>
             </div>
-            <!-- Notification Typography block -->
             <div class="min-w-0">
               <h4 class="text-xs font-black text-white italic truncate">
                 {{ item.Type }}
               </h4>
-              <p class="text-[10px] text-slate-500 truncate">
+              <p
+                [ngClass]="
+                  activeTab === 'unread' ? 'text-slate-400' : 'text-slate-500'
+                "
+                class="text-[10px] truncate"
+              >
                 {{ item.Notifications }}
               </p>
             </div>
           </div>
-          <!-- Timestamp Engine -->
           <span
-            class="text-[9px] font-bold text-slate-600 uppercase flex-shrink-0 whitespace-nowrap"
+            [ngClass]="
+              activeTab === 'unread'
+                ? 'text-slate-400 font-extrabold'
+                : 'text-slate-600'
+            "
+            class="text-[9px] font-bold uppercase flex-shrink-0 whitespace-nowrap pointer-events-none"
           >
             {{ getDaysAgo(item.AddedDate) }}
           </span>
@@ -135,7 +148,6 @@
       </div>
     </div>
 
-    <!-- Footer Action Control View -->
     <div class="mt-4">
       <button
         (click)="mode = 'fullpage'"
@@ -147,15 +159,11 @@
   </div>
 </div>
 
-<!-- ======================================================== -->
-<!-- SECTION B: FULL-SCREEN MAIN PAGE LAYOUT VIEW SCREEN      -->
-<!-- ======================================================== -->
 <div
   *ngIf="mode === 'fullpage'"
   class="fixed inset-0 w-screen h-screen bg-[#070a12] text-white p-6 overflow-y-auto z-[9999] font-sans flex flex-col select-none animate-fade-in"
 >
   <div class="max-w-4xl w-full mx-auto flex flex-col flex-grow">
-    <!-- Top Row Header Section Panels -->
     <div class="flex justify-between items-center mb-8 flex-shrink-0">
       <div class="flex items-center gap-2.5">
         <div
@@ -196,7 +204,6 @@
       </button>
     </div>
 
-    <!-- Main Navigation Tab Controls Grid Segment -->
     <div
       class="grid grid-cols-2 gap-4 bg-[#111622] p-1.5 rounded-xl border border-slate-800/50 mb-6 flex-shrink-0"
     >
@@ -232,12 +239,10 @@
       </button>
     </div>
 
-    <!-- Feed Container Scroll Workspace (Follows page-panel-read / page-panel-unread formatting specifications) -->
     <div
       #scrollContainer
       class="flex-grow overflow-y-auto custom-scrollbar pr-1"
     >
-      <!-- Follows Page-Panel-Unread Clean Empty State Layout inside Fullpage View -->
       <div *ngIf="filteredNotifications.length === 0" class="space-y-2.5">
         <div class="py-20 flex flex-col items-center gap-3 text-center">
           <div
@@ -252,7 +257,6 @@
         </div>
       </div>
 
-      <!-- Main Elements Content Feed Stack (Follows page-panel-read guidelines layout specification exactly) -->
       <div *ngIf="filteredNotifications.length > 0" class="space-y-2.5">
         <div
           *ngFor="let item of filteredNotifications; let i = index"
@@ -270,7 +274,6 @@
             transition: opacity 0.2s;
           "
         >
-          <!-- Exact Custom Icon Framework Container -->
           <div
             class="flex-shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-sm"
             style="
@@ -281,7 +284,6 @@
             {{ getNotificationIcon(item.Type) }}
           </div>
 
-          <!-- Description Meta Data Framework -->
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between gap-2 mb-0.5">
               <span

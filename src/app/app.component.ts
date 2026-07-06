@@ -380,105 +380,133 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     //   // console.log('token does not exist and navigated to landing');
     // }
   }
-  showRetryPopup(canRequest: boolean) {
-    const retryTime = localStorage.getItem('notif_retry_after');
+showRetryPopup(canRequest: boolean) {
+  const retryTime = localStorage.getItem('notif_retry_after');
 
-    // if (retryTime && Date.now() < +retryTime) return;
+  Swal.fire({
+    title: '<span style="color: #e7b53f; font-family: \'Plus Jakarta Sans\', sans-serif; font-weight: 700;">Notifications Disabled</span>',
+    html: `
+      <div class="flex flex-col items-center justify-center pt-3 pb-2 text-center" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        <div class="w-20 h-20 bg-gradient-to-tr from-[rgba(231,181,63,0.04)] to-[rgba(231,181,63,0.12)] border-2 border-[rgba(231,181,63,0.25)] rounded-full flex items-center justify-center mb-5 animate-pulse shadow-inner">
+          <span class="material-icons text-[#e7b53f] text-4xl font-light">info</span>
+        </div>
 
-    Swal.fire({
-      title: 'Notifications Disabled',
-      html:
-        `
-  <div class="text-left text-sm space-y-3">
+        <p style="color: #94a3b8; font-size: 0.82rem; max-width: 280px; margin-bottom: 1.25rem; font-weight: 500; line-height: 1.5;">
+          Enable notifications to stay updated with alerts and offers.
+        </p>
 
-    <p class="text-gray-300">
-      Enable notifications to stay updated with alerts and offers.
-    </p>
-
-    <div class="bg-black/20 p-3 rounded-lg border border-white/10 space-y-3">
-
-      ` +
-        this.modalText +
-        `
-
-    </div>
-
-  </div>
-`,
-      icon: 'info',
-      iconColor: '#7de7e5',
-      showCancelButton: true,
-      confirmButtonText: 'I Understand',
-      cancelButtonText: 'Close',
-      background: '#0a0e1f',
-      color: '#ffffff',
-      customClass: {
-        popup: 'swal-compact',
-        confirmButton: 'btn-primary rounded-lg px-6 py-2',
-        cancelButton: 'rounded-lg px-6 py-2',
-      },
-    }).then((result) => {
-      if (result.dismiss === Swal.DismissReason.cancel) {
-        this.onMaybeLater();
-      } else {
-        // this.onEnableClick();
+        <div class="w-full text-left p-4 rounded-xl transition-all" 
+             style="background: #080c10; border: 1px solid rgba(231, 181, 63, 0.15); color: #e2e8f0; font-size: 0.78rem; line-height: 1.4;">
+          ${this.modalText}
+        </div>
+      </div>
+    `,
+    showCancelButton: true,
+    confirmButtonText: 'I Understand',
+    cancelButtonText: 'Close',
+    background: '#06090d',
+    color: '#e2e8f0',
+    customClass: {
+      popup: 'rounded-3xl border p-6 max-w-sm shadow-2xl backdrop-blur-md',
+      confirmButton: 'w-full py-3 px-4 font-extrabold text-sm rounded-xl transition-all active:scale-[0.98]',
+      cancelButton: 'w-full py-3 px-4 bg-transparent text-slate-400 font-bold text-sm rounded-xl mt-2 transition-all',
+      actions: 'flex flex-col w-full gap-1 mt-4'
+    },
+    didOpen: (popup) => {
+      popup.style.borderColor = 'rgba(231, 181, 63, 0.25)';
+      const confirmBtn = popup.querySelector('.swal2-confirm') as HTMLElement;
+      const cancelBtn = popup.querySelector('.swal2-cancel') as HTMLElement;
+      
+      if (confirmBtn) {
+        confirmBtn.style.background = 'rgba(231, 181, 63, 0.08)';
+        confirmBtn.style.border = '1px solid rgba(231, 181, 63, 0.3)';
+        confirmBtn.style.color = '#e7b53f';
+        confirmBtn.onmouseover = () => confirmBtn.style.background = 'rgba(231, 181, 63, 0.15)';
+        confirmBtn.onmouseout = () => confirmBtn.style.background = 'rgba(231, 181, 63, 0.08)';
       }
-    });
-  }
-  showSoftPrompt() {
-    const retryTime = localStorage.getItem('notif_retry_after');
-
-    // if (retryTime && Date.now() < +retryTime) {
-    //   return; // ⛔ don't show yet
-    // }
-
-    Swal.fire({
-      title: 'Enable Notifications',
-      html:
-        `
-  <div class="text-left text-sm space-y-3">
-
-    <p class="text-gray-300">
-      Enable notifications to stay updated with alerts and offers.
-    </p>
-
-    <div class="bg-black/20 p-3 rounded-lg border border-white/10 space-y-3">
-
-
-      ` +
-        this.modalText +
-        `
-
-    </div>
-
-  </div>
-`,
-      icon: 'info',
-      iconColor: '#7de7e5',
-      showCancelButton: true,
-      confirmButtonText: 'Enable Now',
-      cancelButtonText: 'Close',
-      background: '#0a0e1f',
-      color: '#ffffff',
-      customClass: {
-        popup: 'swal-compact',
-        confirmButton: 'btn-primary rounded-lg px-6 py-2',
-        cancelButton: 'rounded-lg px-6 py-2',
-      },
-      showClass: {
-        popup: 'animate__animated animate__fadeInUp animate__faster',
-      },
-      hideClass: {
-        popup: 'animate__animated animate__fadeOutDown animate__faster',
-      },
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.handleNotificationEnable('click');
-      } else if (result.dismiss === Swal.DismissReason.cancel) {
-        this.onMaybeLater();
+      if (cancelBtn) {
+        cancelBtn.style.border = '1px solid rgba(148, 163, 184, 0.15)';
+        cancelBtn.onmouseover = () => { cancelBtn.style.background = 'rgba(255,255,255,0.03)'; cancelBtn.style.color = '#e2e8f0'; };
+        cancelBtn.onmouseout = () => { cancelBtn.style.background = 'transparent'; cancelBtn.style.color = '#94a3b8'; };
       }
-    });
-  }
+    },
+    showClass: {
+      popup: 'animate__animated animate__fadeInUp animate__faster'
+    },
+    hideClass: {
+      popup: 'animate__animated animate__fadeOutDown animate__faster'
+    }
+  }).then((result) => {
+    if (result.dismiss === Swal.DismissReason.cancel) {
+      this.onMaybeLater();
+    }
+  });
+}
+
+showSoftPrompt() {
+  const retryTime = localStorage.getItem('notif_retry_after');
+
+  Swal.fire({
+    title: '<span style="color: #e7b53f; font-family: \'Plus Jakarta Sans\', sans-serif; font-weight: 700;">Enable Notifications</span>',
+    html: `
+      <div class="flex flex-col items-center justify-center pt-3 pb-2 text-center" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        <div class="w-20 h-20 bg-gradient-to-tr from-[rgba(231,181,63,0.04)] to-[rgba(231,181,63,0.12)] border-2 border-[rgba(231,181,63,0.25)] rounded-full flex items-center justify-center mb-5 animate-bounce shadow-inner">
+          <span class="material-icons text-[#e7b53f] text-4xl">notifications_active</span>
+        </div>
+
+        <p style="color: #94a3b8; font-size: 0.82rem; max-width: 280px; margin-bottom: 1.25rem; font-weight: 500; line-height: 1.5;">
+          Stay in the loop! Enable instant alerts for rewards, bonuses, and gameplay scores.
+        </p>
+
+        <div class="w-full text-left p-4 rounded-xl" 
+             style="background: #080c10; border: 1px solid rgba(231, 181, 63, 0.15); color: #e2e8f0; font-size: 0.78rem; line-height: 1.4;">
+          ${this.modalText}
+        </div>
+      </div>
+    `,
+    showCancelButton: true,
+    confirmButtonText: 'Enable Now',
+    cancelButtonText: 'Maybe Later',
+    background: '#06090d',
+    color: '#ffffff',
+    customClass: {
+      popup: 'rounded-3xl border p-6 max-w-sm shadow-2xl backdrop-blur-md',
+      confirmButton: 'w-full py-3 px-4 text-slate-950 font-black text-sm rounded-xl transition-all shadow-lg active:scale-[0.98]',
+      cancelButton: 'w-full py-3 px-4 bg-transparent text-slate-400 font-bold text-sm rounded-xl mt-2 transition-all',
+      actions: 'flex flex-col w-full gap-1 mt-4'
+    },
+    didOpen: (popup) => {
+      popup.style.borderColor = 'rgba(231, 181, 63, 0.25)';
+      const confirmBtn = popup.querySelector('.swal2-confirm') as HTMLElement;
+      const cancelBtn = popup.querySelector('.swal2-cancel') as HTMLElement;
+      
+      if (confirmBtn) {
+        confirmBtn.style.background = '#e7b53f';
+        confirmBtn.style.border = 'none';
+        confirmBtn.style.color = '#0a0f1d';
+        confirmBtn.onmouseover = () => confirmBtn.style.background = '#f5cf6b';
+        confirmBtn.onmouseout = () => confirmBtn.style.background = '#e7b53f';
+      }
+      if (cancelBtn) {
+        cancelBtn.style.border = '1px solid rgba(148, 163, 184, 0.15)';
+        cancelBtn.onmouseover = () => { cancelBtn.style.background = 'rgba(255,255,255,0.03)'; cancelBtn.style.color = '#e2e8f0'; };
+        cancelBtn.onmouseout = () => { cancelBtn.style.background = 'transparent'; cancelBtn.style.color = '#94a3b8'; };
+      }
+    },
+    showClass: {
+      popup: 'animate__animated animate__fadeInUp animate__faster'
+    },
+    hideClass: {
+      popup: 'animate__animated animate__fadeOutDown animate__faster'
+    }
+  }).then((result) => {
+    if (result.isConfirmed) {
+      this.handleNotificationEnable('click');
+    } else if (result.dismiss === Swal.DismissReason.cancel) {
+      this.onMaybeLater();
+    }
+  });
+}
   onMaybeLater() {
     // this.setRetry(3);
   }
@@ -715,12 +743,12 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
   //     if (result === 'unavailable') {
   //       this.toastr.info(
   //         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
-  //         'Install CASINOZE',
+  //         'Install Casinoze',
   //         { timeOut: 6000, positionClass: 'toast-top-center' },
   //       );
   //     } else if (result === 'accepted') {
   //       this.showInstallFloating = false;
-  //       this.toastr.success('App installed successfully!', 'CASINOZE', {
+  //       this.toastr.success('App installed successfully!', 'Casinoze', {
   //         timeOut: 3000,
   //       });
   //     }
@@ -744,7 +772,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
         //   { timeOut: 8000, positionClass: 'toast-top-center' }
         // );
         Swal.fire({
-          title: 'Install CASINOZE',
+          title: 'Install Casinoze',
           html: `
             <div class="text-center">
               <p class="mb-4 text-gray-300">To Get App, follow these steps:</p>
@@ -943,52 +971,58 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     }
   }
   modalText: string = '';
-  showGuidedModal(os: string, permission: string) {
-    if (os === 'iOS') {
-      this.modalText = `
-    <div>
-      <p class="font-semibold text-main-color2">
-        To enable notifications on iPhone:
-      </p>
-
-      <ol class="list-decimal list-inside opacity-80 space-y-1">
-        <li>Open iPhone Settings</li>
-        <li>Go to Notifications</li>
-        <li>Select CASINOZE from the list</li>
-        <li>Enable "Allow Notifications"</li>
-      </ol>
-
-      <p class="mt-3 text-sm opacity-70">
-        If notifications are still blocked, go to:
-        <br>
-        Settings → Safari → Notifications
-      </p>
-    </div>
-  `;
-    } else if (os === 'Android') {
-      this.modalText = `<div>
-        <p class="font-semibold text-main-color2">📱 Mobile (Android)</p>
-        <ol class="list-decimal list-inside opacity-80 space-y-1">
-          <li>Tap <b>⋮</b> (3 dots) in browser</li>
-          <li>Open <b>Info / Settings</b> (ⓘ)</li>
-          <li>Go to <b>Permissions</b></li>
-          <li>Set <b>Notifications → Allow</b></li>
+showGuidedModal(os: string, permission: string) {
+  if (os === 'iOS') {
+    this.modalText = `
+      <div class="text-xs text-slate-300" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        <p class="font-bold text-[#e7b53f] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
+          🍎 Apple iOS Settings
+        </p>
+        <ol class="list-decimal list-inside space-y-2 pl-1 style-list" style="color: #94a3b8;">
+          <li>Open iPhone <span style="color: #ffffff; font-weight: 600;">Settings</span></li>
+          <li>Go to <span style="color: #ffffff; font-weight: 600;">Notifications</span></li>
+          <li>Select <span style="color: #e7b53f; font-weight: 600;">Casinoze</span> from the app list</li>
+          <li>Toggle <span class="font-bold text-emerald-400">Allow Notifications</span></li>
         </ol>
-      </div>`;
-    } else {
-      this.modalText = `<div>
-        <p class="font-semibold text-main-color2">💻 Desktop (Chrome)</p>
-        <ol class="list-decimal list-inside opacity-80 space-y-1">
-          <li>Click <b>ⓘ / 🔒</b> in address bar</li>
-          <li>Open <b>Site Settings</b></li>
-          <li>Set <b>Notifications → Allow</b></li>
+        <p class="mt-4 pt-2.5 border-t text-[11px] text-slate-500 italic" style="border-top: 1px solid rgba(231, 181, 63, 0.15);">
+          Still blocked? Check: Settings → Safari → Notifications
+        </p>
+      </div>
+    `;
+  } else if (os === 'Android') {
+    this.modalText = `
+      <div class="text-xs text-slate-300" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        <p class="font-bold text-[#e7b53f] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
+          📱 Mobile (Android Chrome)
+        </p>
+        <ol class="list-decimal list-inside space-y-2 pl-1 style-list" style="color: #94a3b8;">
+          <li>Tap the <span style="color: #ffffff; font-weight: 600;">⋮</span> icon at top-right</li>
+          <li>Open <span style="color: #ffffff; font-weight: 600;">Settings / Info</span> (ⓘ)</li>
+          <li>Navigate to <span style="color: #ffffff; font-weight: 600;">Permissions</span></li>
+          <li>Set <span class="font-bold text-emerald-400">Notifications → Allow</span></li>
         </ol>
-      </div>`;
-    }
-    if (permission == 'denied') {
-      this.showRetryPopup(true);
-    } else {
-      this.showSoftPrompt();
-    }
+      </div>
+    `;
+  } else {
+    this.modalText = `
+      <div class="text-xs text-slate-300" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        <p class="font-bold text-[#e7b53f] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
+          💻 Desktop (Google Chrome)
+        </p>
+        <ol class="list-decimal list-inside space-y-2 pl-1 style-list" style="color: #94a3b8;">
+          <li>Click the <span style="color: #ffffff; font-weight: 600;">ⓘ / 🔒 Lock</span> on address bar</li>
+          <li>Open <span style="color: #ffffff; font-weight: 600;">Site Settings</span> list</li>
+          <li>Locate <span style="color: #ffffff; font-weight: 600;">Notifications</span> menu</li>
+          <li>Change dropdown selector to <span class="font-bold text-emerald-400">Allow</span></li>
+        </ol>
+      </div>
+    `;
   }
+  
+  if (permission == 'denied') {
+    this.showRetryPopup(true);
+  } else {
+    this.showSoftPrompt();
+  }
+}
 }

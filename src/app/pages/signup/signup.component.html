@@ -7,31 +7,74 @@
     <!-- Header Block containing Logo and Close trigger -->
     <div class="signup-card__header">
       <div class="brand">
-        <img src="Logo/logo-opt.webp" alt="CASINOZE Logo" class="brand__logo-img" />
+        <img
+          src="Logo/logo-opt.webp"
+          alt="Casinoze Logo"
+          class="brand__logo-img"
+        />
       </div>
-      <button class="close-btn" type="button" (click)="closeSignup()" aria-label="Close signup form">×</button>
+      <button
+        class="close-btn"
+        type="button"
+        (click)="closeSignup()"
+        aria-label="Close signup form"
+      >
+        ×
+      </button>
     </div>
 
     <!-- Promotional Section Headline -->
     <div class="signup-card__title">
-      <h1>JOIN CASINOZE</h1>
+      <h1>JOIN Casinoze</h1>
       <p>Create your free account and start playing.</p>
     </div>
 
     <!-- Active Structural Interactive Form Input Stack -->
-    <form [formGroup]="signupForm" (ngSubmit)="createUser()" autocomplete="off" class="signup-form">
-      
+    <form
+      [formGroup]="signupForm"
+      (ngSubmit)="createUser()"
+      autocomplete="off"
+      class="signup-form"
+    >
       <!-- First & Last Name Combined Flex Row -->
       <div class="row row--2">
         <div class="form-group">
           <label class="sr-only" for="firstName">First Name</label>
-          <input id="firstName" type="text" formControlName="firstName" placeholder="First Name" class="input-field" />
-          <div *ngIf="signupForm.get('firstName')?.invalid && signupForm.get('firstName')?.touched" class="error-text">First name is required.</div>
+          <input
+            id="firstName"
+            type="text"
+            formControlName="firstName"
+            placeholder="First Name"
+            class="input-field"
+          />
+          <div
+            *ngIf="
+              signupForm.get('firstName')?.invalid &&
+              signupForm.get('firstName')?.touched
+            "
+            class="error-text"
+          >
+            First name is required.
+          </div>
         </div>
         <div class="form-group">
           <label class="sr-only" for="lastName">Last Name</label>
-          <input id="lastName" type="text" formControlName="lastName" placeholder="Last Name" class="input-field" />
-          <div *ngIf="signupForm.get('lastName')?.invalid && signupForm.get('lastName')?.touched" class="error-text">Last name is required.</div>
+          <input
+            id="lastName"
+            type="text"
+            formControlName="lastName"
+            placeholder="Last Name"
+            class="input-field"
+          />
+          <div
+            *ngIf="
+              signupForm.get('lastName')?.invalid &&
+              signupForm.get('lastName')?.touched
+            "
+            class="error-text"
+          >
+            Last name is required.
+          </div>
         </div>
       </div>
 
@@ -39,20 +82,50 @@
       <div class="form-group">
         <div class="input-with-icon">
           <i class="fas fa-user"></i>
-          <input id="username" type="text" formControlName="username" placeholder="Username" class="input-field" (input)="restrictWhiteSpaces()" />
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            placeholder="Username"
+            class="input-field"
+            (input)="restrictWhiteSpaces()"
+          />
         </div>
-        <div *ngIf="signupForm.get('username')?.invalid && signupForm.get('username')?.touched" class="error-text">Username is required.</div>
+        <div
+          *ngIf="
+            signupForm.get('username')?.invalid &&
+            signupForm.get('username')?.touched
+          "
+          class="error-text"
+        >
+          Username is required.
+        </div>
       </div>
 
       <!-- Electronic Communication Target (Email Address) -->
       <div class="form-group">
         <div class="input-with-icon">
           <i class="fas fa-envelope"></i>
-          <input id="email" type="email" formControlName="email" placeholder="Email Address" class="input-field" />
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="Email Address"
+            class="input-field"
+          />
         </div>
-        <div *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched" class="error-text">
-          <div *ngIf="signupForm.get('email')?.errors?.['required']">Email is required.</div>
-          <div *ngIf="signupForm.get('email')?.errors?.['email']">Invalid email format.</div>
+        <div
+          *ngIf="
+            signupForm.get('email')?.invalid && signupForm.get('email')?.touched
+          "
+          class="error-text"
+        >
+          <div *ngIf="signupForm.get('email')?.errors?.['required']">
+            Email is required.
+          </div>
+          <div *ngIf="signupForm.get('email')?.errors?.['email']">
+            Invalid email format.
+          </div>
         </div>
       </div>
 
@@ -83,8 +156,21 @@
       <div class="form-group">
         <div class="input-with-icon">
           <i class="fas fa-lock"></i>
-          <input id="password" [type]="showpassword ? 'text' : 'password'" formControlName="password" placeholder="Password (8+ chars)" class="input-field" (input)="checkPasswordStrength()" (focus)="isPasswordFocused = true" (blur)="isPasswordFocused = false" />
-          <fa-icon class="password-toggle" (click)="togglePassword()" [icon]="showpassword ? hideicon : showicon"></fa-icon>
+          <input
+            id="password"
+            [type]="showpassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Password (8+ chars)"
+            class="input-field"
+            (input)="checkPasswordStrength()"
+            (focus)="isPasswordFocused = true"
+            (blur)="isPasswordFocused = false"
+          />
+          <fa-icon
+            class="password-toggle"
+            (click)="togglePassword()"
+            [icon]="showpassword ? hideicon : showicon"
+          ></fa-icon>
         </div>
       </div>
 
@@ -92,14 +178,37 @@
       <div class="form-group">
         <div class="input-with-icon">
           <i class="fas fa-shield-alt"></i>
-          <input id="confirmPassword" [type]="Confirmshowpassword ? 'text' : 'password'" formControlName="confirmPassword" placeholder="Confirm Password" class="input-field" />
-          <fa-icon class="password-toggle" (click)="toggleConfirmPassword()" [icon]="Confirmshowpassword ? hideicon : showicon"></fa-icon>
+          <input
+            id="confirmPassword"
+            [type]="Confirmshowpassword ? 'text' : 'password'"
+            formControlName="confirmPassword"
+            placeholder="Confirm Password"
+            class="input-field"
+          />
+          <fa-icon
+            class="password-toggle"
+            (click)="toggleConfirmPassword()"
+            [icon]="Confirmshowpassword ? hideicon : showicon"
+          ></fa-icon>
         </div>
-        <div *ngIf="signupForm.errors?.['passwordMismatch'] && (signupForm.get('confirmPassword')?.dirty || signupForm.get('confirmPassword')?.touched)" class="error-text">Passwords do not match.</div>
+        <div
+          *ngIf="
+            signupForm.errors?.['passwordMismatch'] &&
+            (signupForm.get('confirmPassword')?.dirty ||
+              signupForm.get('confirmPassword')?.touched)
+          "
+          class="error-text"
+        >
+          Passwords do not match.
+        </div>
       </div>
 
       <!-- Process Submissions System Actions Trigger -->
-      <button type="submit" class="primary-button" [disabled]="signupForm.invalid">
+      <button
+        type="submit"
+        class="primary-button"
+        [disabled]="signupForm.invalid"
+      >
         CREATE ACCOUNT
         <span class="arrow">→</span>
       </button>
@@ -108,13 +217,25 @@
       <div class="divider"><span>OR</span></div>
 
       <!-- Third-Party Federated Google Integration Node -->
-      <button type="button" (click)="continueWithGoogle()" class="google-button">
-        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
+      <button
+        type="button"
+        (click)="continueWithGoogle()"
+        class="google-button"
+      >
+        <img
+          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+          alt="Google"
+        />
         Continue with Google
       </button>
     </form>
 
     <!-- Account Verification Redirection Trigger Base Footer -->
-    <p class="footer-text">Already have an account? <a href="#" (click)="openLoginPopup($event)" class="signin-link">Sign In →</a></p>
+    <p class="footer-text">
+      Already have an account?
+      <a href="#" (click)="openLoginPopup($event)" class="signin-link"
+        >Sign In →</a
+      >
+    </p>
   </div>
 </div>

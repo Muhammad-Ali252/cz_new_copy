@@ -45,6 +45,17 @@
         (click)="selectedTab = 'current'">CURRENT WALLET</button>
 
       <div class="tab-filters">
+        <div class="dropdown-wrap">
+          <button class="dropdown-trigger" (click)="dropdownOpen = !dropdownOpen">
+            <span>{{ selectedFilter }}</span>
+            <span class="caret">▼</span>
+          </button>
+          <ul class="dropdown-list" *ngIf="dropdownOpen">
+            <li (click)="selectFilter('All', $event)">All</li>
+            <li (click)="selectFilter('Credited', $event)">Credited</li>
+            <li (click)="selectFilter('Debited', $event)">Debited</li>
+          </ul>
+        </div>
         <div class="search-wrap">
           <i class="fas fa-search search-icon"></i>
           <input type="text" class="search-input" placeholder="Search transactions..." [(ngModel)]="searchControl"
@@ -66,7 +77,7 @@
       </div>
     </div>
 
-    <div class="filter-bar">
+    <!-- <div class="filter-bar">
       <div class="filter-left">
         <div class="dropdown-wrap">
           <button class="dropdown-trigger" (click)="dropdownOpen = !dropdownOpen">
@@ -83,7 +94,7 @@
       <div class="filter-right">
         <button class="btn-limit">LIMIT</button>
       </div>
-    </div>
+    </div> -->
 
     <div class="table-head">
       <div class="col col-date">TIMESTAMP</div>

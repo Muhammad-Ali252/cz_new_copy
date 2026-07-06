@@ -1,39 +1,75 @@
 <!-- Desktop Sidebar -->
-<div *ngIf="!isTreasurePickRoute()" class="sidebar-container" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+<div *ngIf="!isTreasurePickRoute()" class="sidebar-container" [class.sidebar-open]="isSidebarOpen"
+  [class.sidebar-closed]="!isSidebarOpen" [class.sidebar-landing]="mode === 'landing'">
   <div class="sidebar-inner">
+    <!-- MAIN -->
     <div class="sidebar-section">
       <span class="section-label">MAIN</span>
       <nav class="sidebar-nav">
-        <a class="sidebar-item" routerLink="/dashboard/home" routerLinkActive="active" (click)="closeSidebar()">
-          <i class="fas fa-home item-icon"></i>
-          <span class="item-text">Dashboard</span>
-        </a>
-        <a class="sidebar-item" routerLink="/dashboard/account" routerLinkActive="active" (click)="closeSidebar()">
+        <!-- Dashboard -->
+        <ng-container *ngIf="mode === 'dashboard'; else landingDashboard">
+          <a class="sidebar-item" routerLink="/dashboard/home" routerLinkActive="active" (click)="closeSidebar()">
+            <i class="fas fa-home item-icon"></i>
+            <span class="item-text">Dashboard</span>
+          </a>
+        </ng-container>
+        <ng-template #landingDashboard>
+          <a class="sidebar-item" [class.active]="isLandingSectionActive('dashboard')"
+            (click)="goToLandingDashboard()">
+            <i class="fas fa-home item-icon"></i>
+            <span class="item-text">Dashboard</span>
+          </a>
+        </ng-template>
+
+        <!-- My Games (dashboard only) -->
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/account"
+          routerLinkActive="active" (click)="closeSidebar()">
           <i class="fas fa-gamepad item-icon"></i>
           <span class="item-text">My Games</span>
         </a>
-        <a class="sidebar-item" routerLink="/dashboard/spinner" routerLinkActive="active" (click)="closeSidebar()">
+
+        <!-- Spin & Win (dashboard only) -->
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/spinner"
+          routerLinkActive="active" (click)="closeSidebar()">
           <i class="fas fa-clock item-icon"></i>
           <span class="item-text">Spin & Win</span>
         </a>
-        <a class="sidebar-item" routerLink="/dashboard/wallet" routerLinkActive="active" (click)="closeSidebar()">
+
+        <!-- Wallet (dashboard only) -->
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/wallet"
+          routerLinkActive="active" (click)="closeSidebar()">
           <i class="fas fa-wallet item-icon"></i>
           <span class="item-text">Wallet</span>
         </a>
-        <a class="sidebar-item" routerLink="/dashboard/history" routerLinkActive="active" (click)="closeSidebar()">
+
+        <!-- History (dashboard only) -->
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/history"
+          routerLinkActive="active" (click)="closeSidebar()">
           <i class="fas fa-file-alt item-icon"></i>
           <span class="item-text">History</span>
         </a>
-        <a class="sidebar-item" routerLink="/dashboard/lottery" routerLinkActive="active" (click)="closeSidebar()">
-          <i class="fas fa-arrow-trend-up item-icon"></i>
-          <span class="item-text">Trending Games</span>
-        </a>
+
+        <!-- Trending Games -->
+        <ng-container *ngIf="mode === 'dashboard'; else landingTrending">
+          <a class="sidebar-item" routerLink="/dashboard/quick-games" routerLinkActive="active"
+            (click)="closeSidebar()">
+            <i class="fas fa-arrow-trend-up item-icon"></i>
+            <span class="item-text">Trending Games</span>
+          </a>
+        </ng-container>
+        <ng-template #landingTrending>
+          <a class="sidebar-item" [class.active]="isLandingSectionActive('trending')" (click)="goToTrendingGames()">
+            <i class="fas fa-arrow-trend-up item-icon"></i>
+            <span class="item-text">Trending Games</span>
+          </a>
+        </ng-template>
       </nav>
     </div>
 
     <div class="sidebar-divider"></div>
 
-    <div class="sidebar-section">
+    <!-- ACCOUNT (dashboard only) -->
+    <div class="sidebar-section" *ngIf="mode === 'dashboard'">
       <span class="section-label">ACCOUNT</span>
       <nav class="sidebar-nav">
         <a class="sidebar-item" routerLink="/dashboard/profile" routerLinkActive="active" (click)="closeSidebar()">
@@ -51,21 +87,37 @@
       </nav>
     </div>
 
-    <div class="sidebar-divider"></div>
+    <div class="sidebar-divider" *ngIf="mode === 'dashboard'"></div>
 
+    <!-- LEGAL -->
     <div class="sidebar-section">
       <span class="section-label">LEGAL</span>
       <nav class="sidebar-nav legal-nav">
-        <a class="sidebar-item legal-item" routerLink="/dashboard/Terms&Conditions" routerLinkActive="active" (click)="closeSidebar()">
-          <span class="item-text">Privacy Policy</span>
-        </a>
-        <a class="sidebar-item legal-item" routerLink="/dashboard/Terms&Conditions" routerLinkActive="active" (click)="closeSidebar()">
-          <span class="item-text">Terms & Conditions</span>
-        </a>
+        <ng-container *ngIf="mode === 'dashboard'; else landingLegal">
+          <a class="sidebar-item legal-item" routerLink="/dashboard/Terms&Conditions" routerLinkActive="active"
+            (click)="closeSidebar()">
+            <span class="item-text">Privacy Policy</span>
+          </a>
+          <a class="sidebar-item legal-item" routerLink="/dashboard/Terms&Conditions" routerLinkActive="active"
+            (click)="closeSidebar()">
+            <span class="item-text">Terms & Conditions</span>
+          </a>
+        </ng-container>
+        <ng-template #landingLegal>
+          <a class="sidebar-item legal-item" [class.active]="isLandingSectionActive('privacy')"
+            (click)="goToPrivacyPolicy()">
+            <span class="item-text">Privacy Policy</span>
+          </a>
+          <a class="sidebar-item legal-item" [class.active]="isLandingSectionActive('terms')"
+            (click)="goToTermsAndConditions()">
+            <span class="item-text">Terms & Conditions</span>
+          </a>
+        </ng-template>
       </nav>
     </div>
 
-    <div class="sidebar-footer">
+    <!-- Dashboard Footer: user card -->
+    <div class="sidebar-footer" *ngIf="mode === 'dashboard'">
       <div class="user-card">
         <img [src]="profileImage" alt="Profile" class="user-avatar" />
         <div class="user-info">
@@ -77,6 +129,12 @@
         </button>
       </div>
     </div>
+
+    <!-- Landing Footer: auth buttons -->
+    <div class="sidebar-footer-landing" *ngIf="mode === 'landing'">
+      <button class="btn-create-account" (click)="onCreateAccount()">Create Account</button>
+      <button class="btn-sign-in" (click)="onSignIn()">Sign In</button>
+    </div>
   </div>
 </div>
 
@@ -84,9 +142,11 @@
 <div *ngIf="isSidebarOpen && isMobile" class="sidebar-overlay" (click)="closeSidebar()"></div>
 
 <!-- Mobile Sidebar -->
-<div *ngIf="isMobile && !isTreasurePickRoute()" class="sidebar-mobile" [class.mobile-open]="isSidebarOpen" [class.mobile-closed]="!isSidebarOpen">
+<div *ngIf="isMobile && !isTreasurePickRoute()" class="sidebar-mobile" [class.mobile-open]="isSidebarOpen"
+  [class.mobile-closed]="!isSidebarOpen" [class.sidebar-landing]="mode === 'landing'">
   <div class="sidebar-inner">
-    <div class="mobile-profile">
+    <!-- Mobile profile (dashboard only) -->
+    <div class="mobile-profile" *ngIf="mode === 'dashboard'">
       <img (click)="redirectTo('/dashboard/profile')" [src]="profileImage" alt="Profile" class="mobile-avatar" />
       <div class="mobile-user-info">
         <span class="mobile-user-name">{{ userName }}</span>
@@ -97,54 +157,108 @@
     <div class="sidebar-section">
       <span class="section-label">MAIN</span>
       <nav class="sidebar-nav">
-        <a class="sidebar-item" routerLink="/dashboard/home" routerLinkActive="active" (click)="closeSidebarMobile()">
-          <i class="fas fa-home item-icon"></i><span class="item-text">Dashboard</span>
-        </a>
-        <a class="sidebar-item" routerLink="/dashboard/account" routerLinkActive="active" (click)="closeSidebarMobile()">
+        <ng-container *ngIf="mode === 'dashboard'; else landingMobileDashboard">
+          <a class="sidebar-item" routerLink="/dashboard/home" routerLinkActive="active"
+            (click)="closeSidebarMobile()">
+            <i class="fas fa-home item-icon"></i><span class="item-text">Dashboard</span>
+          </a>
+        </ng-container>
+        <ng-template #landingMobileDashboard>
+          <a class="sidebar-item" [class.active]="isLandingSectionActive('dashboard')"
+            (click)="goToLandingDashboard(); closeSidebarMobile()">
+            <i class="fas fa-home item-icon"></i><span class="item-text">Dashboard</span>
+          </a>
+        </ng-template>
+
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/account"
+          routerLinkActive="active" (click)="closeSidebarMobile()">
           <i class="fas fa-gamepad item-icon"></i><span class="item-text">My Games</span>
         </a>
-        <a class="sidebar-item" routerLink="/dashboard/spinner" routerLinkActive="active" (click)="closeSidebarMobile()">
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/spinner"
+          routerLinkActive="active" (click)="closeSidebarMobile()">
           <i class="fas fa-clock item-icon"></i><span class="item-text">Spin & Win</span>
         </a>
-        <a class="sidebar-item" routerLink="/dashboard/wallet" routerLinkActive="active" (click)="closeSidebarMobile()">
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/wallet"
+          routerLinkActive="active" (click)="closeSidebarMobile()">
           <i class="fas fa-wallet item-icon"></i><span class="item-text">Wallet</span>
         </a>
-        <a class="sidebar-item" routerLink="/dashboard/history" routerLinkActive="active" (click)="closeSidebarMobile()">
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/history"
+          routerLinkActive="active" (click)="closeSidebarMobile()">
           <i class="fas fa-file-alt item-icon"></i><span class="item-text">History</span>
         </a>
-        <a class="sidebar-item" routerLink="/dashboard/lottery" routerLinkActive="active" (click)="closeSidebarMobile()">
-          <i class="fas fa-arrow-trend-up item-icon"></i><span class="item-text">Trending Games</span>
-        </a>
+
+        <ng-container *ngIf="mode === 'dashboard'; else landingMobileTrending">
+          <a class="sidebar-item" routerLink="/dashboard/quick-games" routerLinkActive="active"
+            (click)="closeSidebarMobile()">
+            <i class="fas fa-arrow-trend-up item-icon"></i><span class="item-text">Trending Games</span>
+          </a>
+        </ng-container>
+        <ng-template #landingMobileTrending>
+          <a class="sidebar-item" [class.active]="isLandingSectionActive('trending')"
+            (click)="goToTrendingGames(); closeSidebarMobile()">
+            <i class="fas fa-arrow-trend-up item-icon"></i><span class="item-text">Trending Games</span>
+          </a>
+        </ng-template>
       </nav>
     </div>
+
     <div class="sidebar-divider"></div>
-    <div class="sidebar-section">
+
+    <div class="sidebar-section" *ngIf="mode === 'dashboard'">
       <span class="section-label">ACCOUNT</span>
       <nav class="sidebar-nav">
-        <a class="sidebar-item" routerLink="/dashboard/profile" routerLinkActive="active" (click)="closeSidebarMobile()">
+        <a class="sidebar-item" routerLink="/dashboard/profile" routerLinkActive="active"
+          (click)="closeSidebarMobile()">
           <i class="fas fa-user item-icon"></i><span class="item-text">My Profile</span>
         </a>
-        <a class="sidebar-item" (click)="closeSidebarMobile()"><i class="fas fa-coins item-icon"></i><span class="item-text">Balance</span></a>
-        <a class="sidebar-item" (click)="closeSidebarMobile()"><i class="fas fa-bell item-icon"></i><span class="item-text">Notifications</span></a>
+        <a class="sidebar-item" (click)="closeSidebarMobile()"><i class="fas fa-coins item-icon"></i><span
+            class="item-text">Balance</span></a>
+        <a class="sidebar-item" (click)="closeSidebarMobile()"><i class="fas fa-bell item-icon"></i><span
+            class="item-text">Notifications</span></a>
       </nav>
     </div>
-    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-divider" *ngIf="mode === 'dashboard'"></div>
+
     <div class="sidebar-section">
       <span class="section-label">LEGAL</span>
       <nav class="sidebar-nav legal-nav">
-        <a class="sidebar-item legal-item" routerLink="/dashboard/Terms&Conditions" routerLinkActive="active" (click)="closeSidebarMobile()">
-          <span class="item-text">Privacy Policy</span>
-        </a>
-        <a class="sidebar-item legal-item" routerLink="/dashboard/Terms&Conditions" routerLinkActive="active" (click)="closeSidebarMobile()">
-          <span class="item-text">Terms & Conditions</span>
-        </a>
+        <ng-container *ngIf="mode === 'dashboard'; else landingMobileLegal">
+          <a class="sidebar-item legal-item" routerLink="/dashboard/Terms&Conditions" routerLinkActive="active"
+            (click)="closeSidebarMobile()">
+            <span class="item-text">Privacy Policy</span>
+          </a>
+          <a class="sidebar-item legal-item" routerLink="/dashboard/Terms&Conditions" routerLinkActive="active"
+            (click)="closeSidebarMobile()">
+            <span class="item-text">Terms & Conditions</span>
+          </a>
+        </ng-container>
+        <ng-template #landingMobileLegal>
+          <a class="sidebar-item legal-item" [class.active]="isLandingSectionActive('privacy')"
+            (click)="goToPrivacyPolicy(); closeSidebarMobile()">
+            <span class="item-text">Privacy Policy</span>
+          </a>
+          <a class="sidebar-item legal-item" [class.active]="isLandingSectionActive('terms')"
+            (click)="goToTermsAndConditions(); closeSidebarMobile()">
+            <span class="item-text">Terms & Conditions</span>
+          </a>
+        </ng-template>
       </nav>
     </div>
-    <div class="sidebar-divider"></div>
-    <a class="sidebar-item logout-item" (click)="showLogoutModal(); closeSidebarMobile()">
-      <i class="fas fa-arrow-right-from-bracket item-icon logout-icon"></i><span class="item-text logout-text">Logout</span>
+
+    <div class="sidebar-divider" *ngIf="mode === 'dashboard'"></div>
+
+    <a *ngIf="mode === 'dashboard'" class="sidebar-item logout-item" (click)="showLogoutModal(); closeSidebarMobile()">
+      <i class="fas fa-arrow-right-from-bracket item-icon logout-icon"></i><span
+        class="item-text logout-text">Logout</span>
     </a>
+
+    <div class="sidebar-footer-landing" *ngIf="mode === 'landing'">
+      <button class="btn-create-account" (click)="onCreateAccount()">Create Account</button>
+      <button class="btn-sign-in" (click)="onSignIn()">Sign In</button>
+    </div>
   </div>
 </div>
 
-<app-logoutmodel [isOpen]="isLogoutModalOpen" [profileImage]="profileImage" (onCancel)="closeLogoutModal()" (onConfirm)="logout()"></app-logoutmodel>
+<app-logoutmodel [isOpen]="isLogoutModalOpen" [profileImage]="profileImage" (onCancel)="closeLogoutModal()"
+  (onConfirm)="logout()"></app-logoutmodel>

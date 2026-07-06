@@ -1,33 +1,39 @@
-.terms-container {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 90vw;
-  max-width: 64rem; /* 1024px */
-  height: 80vh;
-  padding: 24px;
-  border-radius: 24px;
-  display: flex;
-  flex-direction: column;
+.privacy-container {
+  width: 100%;
+  min-height: 100%;
 }
 
-.terms-content {
-  flex: 1;
-  overflow-y: auto;
-}
-
-/* Custom Scrollbar for premium dark look */
-.terms-content::-webkit-scrollbar {
+.privacy-container::-webkit-scrollbar {
   width: 6px;
 }
-.terms-content::-webkit-scrollbar-track {
+
+.privacy-container::-webkit-scrollbar-track {
   background: transparent;
 }
-.terms-content::-webkit-scrollbar-thumb {
+
+.privacy-container::-webkit-scrollbar-thumb {
   background: #1e293b;
   border-radius: 9999px;
 }
-.terms-content::-webkit-scrollbar-thumb:hover {
+
+.privacy-container::-webkit-scrollbar-thumb:hover {
   background: #334155;
+}
+
+:host {
+  display: block;
+  background: #0b0f1a;
+  min-height: 100vh;
+}
+
+.landing-page-content {
+  margin-left: 240px;
+  min-height: 100vh;
+  padding-top: 70px;
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    margin-left: 0;
+    padding-top: 0;
+  }
 }
