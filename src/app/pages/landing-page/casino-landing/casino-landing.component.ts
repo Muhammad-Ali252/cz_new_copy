@@ -7,6 +7,7 @@ import {
   OnInit,
   PLATFORM_ID,
   ViewEncapsulation,
+  ViewChild,
 } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
@@ -98,6 +99,14 @@ export class CasinoLandingComponent implements OnInit {
   }
 
   croswsIcon = faXmark;
+  @ViewChild('referalCta') referalCta!: ReferalCtaComponent;
+
+  triggerReferalModal() {
+    if (this.referalCta) {
+      this.referalCta.openrefral();
+    }
+  }
+
   AddPlayerNameModal = false;
   AddPlayerModal = false;
   captchaImages: any;
