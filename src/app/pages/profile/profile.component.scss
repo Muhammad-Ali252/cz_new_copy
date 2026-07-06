@@ -160,71 +160,177 @@
 }
 
 /* ============ LEVEL / RANK ============ */
-.medal-wrap {
-  position: relative;
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Whole card is interactive — border lights up gold on hover */
+.lvl-card {
+  cursor: pointer;
+  transition: border-color 0.2s ease;
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(231, 181, 63, 0.35), transparent 70%);
-    z-index: 0;
+  &:hover {
+    border-color: rgba(231, 181, 63, 0.4);
   }
 }
 
-.medal {
-  position: relative;
-  z-index: 1;
-  width: 80px;
-  height: 80px;
+/* Decorative radial glow anchored to the top-left of the card */
+.lvl-card-glow {
+  position: absolute;
+  inset: -40% 40% auto -10%;
+  height: 160px;
+  background: radial-gradient(60% 60% at 30% 0%, rgba(231, 181, 63, 0.14), transparent 70%);
+  pointer-events: none;
+}
+
+.lvl-badge {
+  width: 56px;
+  height: 56px;
+}
+
+.lvl-badge .medal {
+  width: 56px;
+  height: 56px;
   object-fit: contain;
-  filter: drop-shadow(0 0 8px rgba(231, 181, 63, 0.45));
+  filter: drop-shadow(0 4px 12px rgba(231, 181, 63, 0.35));
+}
+
+@media (min-width: 768px) {
+  .lvl-badge,
+  .lvl-badge .medal {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.rank-name {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .rank-name { font-size: 20px; }
+}
+
+.rank-level {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f5cf6b;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.xp-line {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
 }
 
 .view-all {
-  color: #e7b53f;
-  border: 1px solid rgba(231, 181, 63, 0.55);
+  flex-shrink: 0;
+  color: #f5cf6b;
+  background: rgba(231, 181, 63, 0.1);
+  border: 0.8px solid rgba(231, 181, 63, 0.25);
   border-radius: 999px;
-  padding: 5px 14px;
+  padding: 4px 10px;
   font-family: "Inter", sans-serif;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 900;
   letter-spacing: 1.15px;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
   transition: background 0.2s ease;
 
-  &:hover { background: rgba(231, 181, 63, 0.1); }
+  &:hover { background: rgba(231, 181, 63, 0.18); }
 }
 
 .xp-track {
+  position: relative;
   width: 100%;
   height: 9px;
   background: rgba(10, 15, 29, 0.85);
+  border: 1px solid rgba(51, 65, 85, 0.6);
   border-radius: 999px;
   overflow: hidden;
 }
 
 .xp-fill {
+  position: relative;
   height: 100%;
   min-width: 0;
-  background: linear-gradient(90deg, #e7b53f, #f5cf6b);
+  background: linear-gradient(90deg, #b8881f, #e7b53f 55%, #f5cf6b);
   border-radius: 999px;
-  transition: width 0.4s ease;
+  box-shadow: 0 0 12px rgba(231, 181, 63, 0.6);
+  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* animated shine sweep */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: translateX(-100%);
+    animation: lvlShimmer 2.4s ease-in-out infinite;
+  }
 }
 
-.stat-box {
-  background: rgba(255, 255, 255, 0.02);
-  border: 0.8px solid rgba(51, 65, 85, 0.3);
-  border-radius: 12px;
-  padding: 10px 14px;
+@keyframes lvlShimmer {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(220%); }
+}
+
+.xp-pct {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b6c2d6;
+  font-variant-numeric: tabular-nums;
+}
+
+.xp-next {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Perk chips (Score Redeem / Withdraw limit) */
+.lvl-perk-row {
+  display: flex;
+  gap: 8px;
+}
+
+.perk-chip {
+  flex: 1 1 0%;
+  min-width: 0;
+  background: rgba(10, 15, 29, 0.6);
+  border: 0.8px solid rgba(51, 65, 85, 0.5);
+  border-radius: 10px;
+  padding: 7.2px 9.6px;
+}
+
+.pk-l {
+  font-family: "Inter", sans-serif;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.32px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #b6c2d6;
+}
+
+.pk-v {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  color: #e7b53f;
+  margin-top: 1px;
 }
 
 /* ============ BALANCES ============ */

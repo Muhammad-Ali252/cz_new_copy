@@ -40,22 +40,22 @@
   </div>
 
   <!-- ============ LEVEL / RANK CARD ============ -->
-  <div class="profile-card p-6">
-    <div class="flex items-start gap-5">
+  <div class="profile-card lvl-card p-4 relative overflow-hidden">
+    <!-- decorative top-left glow -->
+    <div class="lvl-card-glow"></div>
+
+    <div class="relative flex items-center gap-4">
       <!-- Medal -->
-      <div class="medal-wrap shrink-0">
+      <div class="lvl-badge shrink-0">
         <img src="Images/profile/bronze.png" alt="Rank medal" class="medal" />
       </div>
 
       <!-- Right column -->
       <div class="flex-1 min-w-0">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="font-barlow text-white text-lg font-black leading-none">{{ rankName }}</h3>
-              <span class="gold text-xs font-bold">· Level {{ level }}</span>
-            </div>
-            <p class="caps-label mt-1">{{ xp }} XP</p>
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="rank-name font-barlow">{{ rankName }}<span class="rank-level">· Level {{ level }}</span></p>
+            <p class="xp-line">{{ xp }} XP</p>
           </div>
           <button type="button" class="view-all">View All</button>
         </div>
@@ -65,19 +65,19 @@
           <div class="xp-fill" [style.width.%]="xpPercent"></div>
         </div>
         <div class="flex items-center justify-between mt-1.5">
-          <span class="caps-label">{{ xpPercent }}%</span>
-          <span class="caps-label">{{ xpToNext | number }} XP to {{ nextRank }}</span>
+          <span class="xp-pct">{{ xpPercent }}%</span>
+          <span class="xp-next">{{ xpToNext | number }} XP to {{ nextRank }}</span>
         </div>
 
-        <!-- Stat boxes -->
-        <div class="grid grid-cols-2 gap-3 mt-4">
-          <div class="stat-box">
-            <p class="caps-label">Score Redeem Limit</p>
-            <p class="font-barlow gold-dark text-sm font-black mt-0.5">${{ scoreRedeemLimit }}</p>
+        <!-- Perk chips -->
+        <div class="lvl-perk-row mt-3">
+          <div class="perk-chip">
+            <p class="pk-l">Score Redeem Limit</p>
+            <p class="pk-v">${{ scoreRedeemLimit }}</p>
           </div>
-          <div class="stat-box">
-            <p class="caps-label">Withdraw Limit</p>
-            <p class="font-barlow gold-dark text-sm font-black mt-0.5">${{ withdrawLimit }}</p>
+          <div class="perk-chip">
+            <p class="pk-l">Withdraw Limit</p>
+            <p class="pk-v">${{ withdrawLimit }}</p>
           </div>
         </div>
       </div>
