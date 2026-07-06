@@ -36,7 +36,7 @@
 }
 
 .swal2-popup {
-  background: #2a2a2a !important;
+  background: #06090d !important;
   /* Same as app modal */
   color: var(--text) !important;
   border-radius: 1.5rem !important;
@@ -167,7 +167,7 @@
   border-radius: 13px;
   cursor: pointer;
   transition: 0.3s ease;
-  background: linear-gradient(to bottom right, #61ebf0 0%, #103847 30%);
+  // background: linear-gradient(to bottom right, #61ebf0 0%, #103847 30%);
   background-color: rgba(46, 142, 255, 0.2);
   display: flex;
   align-items: center;
