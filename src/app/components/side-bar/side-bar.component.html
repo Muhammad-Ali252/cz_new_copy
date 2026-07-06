@@ -14,37 +14,36 @@
           </a>
         </ng-container>
         <ng-template #landingDashboard>
-          <a class="sidebar-item" [class.active]="isLandingSectionActive('dashboard')"
-            (click)="goToLandingDashboard()">
+          <a class="sidebar-item" [class.active]="isLandingSectionActive('dashboard')" (click)="goToLandingDashboard()">
             <i class="fas fa-home item-icon"></i>
             <span class="item-text">Dashboard</span>
           </a>
         </ng-template>
 
         <!-- My Games (dashboard only) -->
-        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/account"
-          routerLinkActive="active" (click)="closeSidebar()">
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/account" routerLinkActive="active"
+          (click)="closeSidebar()">
           <i class="fas fa-gamepad item-icon"></i>
           <span class="item-text">My Games</span>
         </a>
 
         <!-- Spin & Win (dashboard only) -->
-        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/spinner"
-          routerLinkActive="active" (click)="closeSidebar()">
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/spinner" routerLinkActive="active"
+          (click)="closeSidebar()">
           <i class="fas fa-clock item-icon"></i>
           <span class="item-text">Spin & Win</span>
         </a>
 
         <!-- Wallet (dashboard only) -->
-        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/wallet"
-          routerLinkActive="active" (click)="closeSidebar()">
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/wallet" routerLinkActive="active"
+          (click)="closeSidebar()">
           <i class="fas fa-wallet item-icon"></i>
           <span class="item-text">Wallet</span>
         </a>
 
         <!-- History (dashboard only) -->
-        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/history"
-          routerLinkActive="active" (click)="closeSidebar()">
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/history" routerLinkActive="active"
+          (click)="closeSidebar()">
           <i class="fas fa-file-alt item-icon"></i>
           <span class="item-text">History</span>
         </a>
@@ -158,8 +157,7 @@
       <span class="section-label">MAIN</span>
       <nav class="sidebar-nav">
         <ng-container *ngIf="mode === 'dashboard'; else landingMobileDashboard">
-          <a class="sidebar-item" routerLink="/dashboard/home" routerLinkActive="active"
-            (click)="closeSidebarMobile()">
+          <a class="sidebar-item" routerLink="/dashboard/home" routerLinkActive="active" (click)="closeSidebarMobile()">
             <i class="fas fa-home item-icon"></i><span class="item-text">Dashboard</span>
           </a>
         </ng-container>
@@ -170,20 +168,20 @@
           </a>
         </ng-template>
 
-        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/account"
-          routerLinkActive="active" (click)="closeSidebarMobile()">
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/account" routerLinkActive="active"
+          (click)="closeSidebarMobile()">
           <i class="fas fa-gamepad item-icon"></i><span class="item-text">My Games</span>
         </a>
-        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/spinner"
-          routerLinkActive="active" (click)="closeSidebarMobile()">
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/spinner" routerLinkActive="active"
+          (click)="closeSidebarMobile()">
           <i class="fas fa-clock item-icon"></i><span class="item-text">Spin & Win</span>
         </a>
-        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/wallet"
-          routerLinkActive="active" (click)="closeSidebarMobile()">
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/wallet" routerLinkActive="active"
+          (click)="closeSidebarMobile()">
           <i class="fas fa-wallet item-icon"></i><span class="item-text">Wallet</span>
         </a>
-        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/history"
-          routerLinkActive="active" (click)="closeSidebarMobile()">
+        <a *ngIf="mode === 'dashboard'" class="sidebar-item" routerLink="/dashboard/history" routerLinkActive="active"
+          (click)="closeSidebarMobile()">
           <i class="fas fa-file-alt item-icon"></i><span class="item-text">History</span>
         </a>
 

@@ -39,6 +39,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
 import { GameService } from '../../Services/game.service';
 import { AddRedeemComponent } from '../../common/add-redeem/add-redeem.component';
+import { GameCardComponent } from '../../components/game-card/game-card.component';
 import { Router } from '@angular/router';
 
 @Component({
@@ -51,6 +52,7 @@ import { Router } from '@angular/router';
     LoaderComponent,
     ReactiveFormsModule,
     AddRedeemComponent,
+    GameCardComponent,
   ],
   templateUrl: './account.component.html',
   styleUrl: './account.component.scss',
@@ -160,6 +162,8 @@ export class AccountComponent {
 
   offerOnGame: number = 0;
   upToScore: number = 0;
+  selectedWallet: 'main' | 'bonus' = 'main';
+  promoCode: string = '';
   user = faUser;
   lock = faLock;
   openAddScoreModal(GameName: any): void {
@@ -491,6 +495,19 @@ export class AccountComponent {
   getGameImage(gameName: string): string {
     const game = this.games.find((g: any) => g.name === gameName);
     return game ? game.image : ''; // Return empty string if no game is found
+  }
+
+  resolveGame(gameName: string): any {
+    const game = this.games.find((g: any) => g.name === gameName);
+    if (game) return game;
+    const systemGame = this._gameService.SystemGames.find((g: any) => g.name === gameName);
+    if (systemGame) return systemGame;
+    return {
+      name: gameName,
+      image: this.getGameImage(gameName),
+      bgclr: '#ec4899',
+      color2: '#0ea5e9',
+    };
   }
 
   // filter section

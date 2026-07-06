@@ -199,31 +199,6 @@ game.color2 +
   </button>
 </div>
 
-<!-- Add Player Modal -->
-
-<div *ngIf="AddPlayerModal"
-  class="fixed inset-0 bg-black/80 flex items-center justify-center modal-overlay Add_Bal z-[999]"
-  (click)="CloseAddPlayer()">
-  <div class="p-6 rounded-2xl w-full max-w-md modal slide-up" (click)="$event.stopPropagation()">
-    <div class="flex justify-between items-center mb-10">
-      <h2 class="text-xl font-bold">Add Player</h2>
-      <button (click)="CloseAddPlayer()" class="text-gray-400">
-        <i class="bi bi-x"></i>
-        <fa-icon [icon]="croswsIcon" class=""></fa-icon>
-      </button>
-    </div>
-    <p class="text-center text-gray-300 mb-6 text-lg font-medium">
-      Ready to join the action? Be the next player in
-      <span class="text-[#7de7e5] font-bold">{{ gamename }} </span>!
-    </p>
-    <form [formGroup]="scoreForm" class="flex flex-col gap-4 justify-center items-center">
-      <button type="submit" class="p-2.5 rounded-lg --button" (click)="onPlayerSubmit()">
-        Add Player
-      </button>
-    </form>
-  </div>
-</div>
-
 <!-- instant games cards  -->
 
 <div class="mb-10" id="quick-scrolling-id">

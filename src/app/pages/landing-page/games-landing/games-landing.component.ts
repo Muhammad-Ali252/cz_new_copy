@@ -694,25 +694,21 @@ quickGames: any[] = [
       this.gameService.setGameData(this.matchedGameDetails);
       this.RedirecttoCredentials();
     } else {
-      if (matchedGameOffer?.IsOnUpdate !== 'True') {
-        this.OpenAddPlayer(details); //uncomment me
-      } else {
+      if (matchedGameOffer?.IsOnUpdate === 'True') {
         this.errorHandling.showAlert(
           'warning',
           'Game is under update!. Please try again later.',
         );
         return;
       }
-      // this.RedirecttoCredentials(); // comment me
-
-      // Game nahi mila
-      // if (specialGames.includes(gameName)) {
-      //   this.openAddScoreModal();
-      //   this.toastr.info('Player is missing!', 'Info');
-      // } else {
-      //   this.OpenAddPlayer();
-      //   this.toastr.info('Player is missing!', 'Info');
-      // }
+      // Open credentials screen so the user can create an account from the new panel
+      localStorage.setItem('GN', details.name);
+      this.gameService.setGameData({
+        GameName: details.name,
+        GameId: details.id,
+        IsOnUpdate: matchedGameOffer?.IsOnUpdate || 'False',
+      });
+      this.RedirecttoCredentials();
     }
   }
   croswsIcon = faXmark;

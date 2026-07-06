@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { ApiCallService } from '../../Services/api-call-service.service';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
+import { GameCardComponent } from '../../components/game-card/game-card.component';
 import { GameService } from '../../Services/game.service';
 import { LoaderService } from '../../Services/loader-service.service';
 
@@ -22,7 +23,7 @@ interface QuickGameCard {
 @Component({
   selector: 'app-quick-games',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, GameCardComponent],
   templateUrl: './quick-games.component.html',
   styleUrl: './quick-games.component.scss',
 })
@@ -38,7 +39,7 @@ export class QuickGamesComponent implements OnInit {
     private errorHandling: ErrorhandlingService,
     private router: Router,
     @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.loadGames();
@@ -160,24 +161,29 @@ export class QuickGamesComponent implements OnInit {
   }
 
   playGame(game: QuickGameCard): void {
-    const link = game.redirectLink;
-    if (!link || link === '#') return;
-
-    if (link.startsWith('http')) {
-      if (isPlatformBrowser(this.platformId)) {
-        window.open(link, '_blank');
-      }
-      return;
-    }
-
-    if (game.isSystem) {
-      this.router.navigate([link]);
-      return;
-    }
-
-    // External/home games without an internal route
     if (isPlatformBrowser(this.platformId)) {
-      window.open(link, '_blank');
+      localStorage.setItem('GN', game.name);
     }
+
+    const offerData = this.gameService.getArrayInLocalStorage('bis_offer');
+    const matchedOffer = offerData.find(
+      (g: any) => g.GameName === game.name
+    );
+
+    if (matchedOffer?.IsOnUpdate === 'True') {
+      this.errorHandling.showAlert(
+        'warning',
+        'Game is under update!. Please try again later.'
+      );
+      return;
+    }
+
+    this.gameService.setGameData({
+      GameName: game.name,
+      GameId: game.id,
+      IsOnUpdate: matchedOffer?.IsOnUpdate || 'False',
+    });
+
+    this.router.navigate(['/dashboard/credentials']);
   }
 }

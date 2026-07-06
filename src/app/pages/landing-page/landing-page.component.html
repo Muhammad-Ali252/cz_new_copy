@@ -23,36 +23,58 @@
       isSticky,
   }" class="w-[100%] h-[70px] text-white transition-all duration-300">
   <div class="mx-auto px-4 sm:px-8 md:px-14 h-full flex justify-between items-center">
-    <a class="flex items-center gap-2 cursor-pointer">
-      <div class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center">
-        <img src="Logo/logo-opt.webp" alt="Rush Plays Logo" class="brand__logo-img" />
+
+    <!-- Desktop header -->
+    <div class="hidden md:flex w-full items-center justify-between">
+      <a class="flex items-center gap-2 cursor-pointer" routerLink="/">
+        <div class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center">
+          <img src="Logo/logo-opt.webp" alt="Rush Plays Logo" class="brand__logo-img" />
+        </div>
+      </a>
+
+      <div class="flex items-center gap-5 sm:gap-6">
+        <button (click)="toggleMusic()"
+          class="text-[#94a3b8] hover:text-[#f5cf6b] transition duration-200 focus:outline-none">
+          <svg *ngIf="!isMusicMuted" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg *ngIf="isMusicMuted" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+
+        <button (click)="RedirectToLogin()"
+          class="bg-transparent border-none text-white text-[0.85rem] font-bold tracking-wider uppercase hover:text-[#f5cf6b] transition duration-200 focus:outline-none">
+          Sign In
+        </button>
+
+        <button (click)="RedirectToRegister()"
+          class="bg-gradient-to-br from-[#f5cf6b] to-[#c8901a] text-black font-extrabold text-[0.85rem] tracking-wider uppercase px-6 py-2 rounded-[14px] hover:from-[#facc15] hover:to-[#f5cf6b] transition duration-300 shadow-md focus:outline-none">
+          Sign Up
+        </button>
       </div>
-    </a>
+    </div>
 
-    <div class="flex items-center gap-5 sm:gap-6">
-      <button (click)="toggleMusic()"
-        class="text-[#94a3b8] hover:text-[#f5cf6b] transition duration-200 focus:outline-none">
-        <svg *ngIf="!isMusicMuted" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
-          stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round"
-            d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-        </svg>
-        <svg *ngIf="isMusicMuted" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
-          stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round"
-            d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+    <!-- Mobile header -->
+    <div class="flex md:hidden w-full items-center justify-between">
+      <button (click)="toggleLandingSidebar()" class="text-white p-2 -ml-2 focus:outline-none" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
 
-      <button (click)="RedirectToLogin()"
-        class="bg-transparent border-none text-white text-[0.85rem] font-bold tracking-wider uppercase hover:text-[#f5cf6b] transition duration-200 focus:outline-none">
-        Sign In
-      </button>
+      <a routerLink="/" class="flex items-center justify-center">
+        <img src="Logo/logo-opt.webp" alt="Rush Plays Logo" class="h-10 object-contain" />
+      </a>
 
       <button (click)="RedirectToRegister()"
-        class="bg-gradient-to-br from-[#f5cf6b] to-[#c8901a] text-black font-extrabold text-[0.85rem] tracking-wider uppercase px-6 py-2 rounded-[14px] hover:from-[#facc15] hover:to-[#f5cf6b] transition duration-300 shadow-md focus:outline-none">
-        Sign Up
+        class="bg-gradient-to-br from-[#f5cf6b] to-[#c8901a] text-black font-extrabold text-[0.75rem] tracking-wider uppercase px-4 py-1.5 rounded-[12px] hover:from-[#facc15] hover:to-[#f5cf6b] transition duration-300 shadow-md focus:outline-none">
+        Join Now
       </button>
     </div>
   </div>
@@ -311,19 +333,13 @@
 
 <footer class="landing-footer-bar">
   <div class="footer-inner">
-    <div class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center">
-      <img src="Logo/logo-opt.webp" alt="Rush Plays Logo" class="brand__logo-img" />
-    </div>
+    <a class="footer-brand" routerLink="/">
+      <div class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center">
+        <img src="Logo/logo-opt.webp" alt="Rush Plays Logo" class="brand__logo-img" />
+      </div>
+    </a>
 
     <nav class="footer-nav">
-      <a class="footer-nav-item" [class.active]="activeFooterSection === 'dashboard'"
-        (click)="scrollTo('games-section'); activeFooterSection = 'dashboard'">
-        Dashboard
-      </a>
-      <a class="footer-nav-item" [class.active]="activeFooterSection === 'wallet'"
-        (click)="scrollTo('wallet-section'); activeFooterSection = 'wallet'">
-        Wallet
-      </a>
       <a class="footer-nav-item" [class.active]="activeFooterSection === 'privacy'" (click)="GoToPrivacyPolicy()">
         Privacy
       </a>
@@ -334,7 +350,7 @@
 
     <div class="footer-right">
       <span class="footer-copyright">
-        <span class="copyright-dot"></span> © 2026 CASINOZE.
+        <span class="copyright-dot"></span> © 2026 RUSH PLAYS
       </span>
     </div>
   </div>

@@ -1,12 +1,12 @@
-<div *ngIf="showModal" class="fixed inset-0 bg-black/80 flex items-center justify-center modal-overlay z-999"
-  (click)="closeModal()">
-  <div class="bg-[var(--background)] rounded-xl w-full max-w-md shadow-lg modal slide-up z-999"
-    (click)="$event.stopPropagation()">
+<div *ngIf="showModal" class="modal-overlay" (click)="closeModal()">
+  <div class="modal-card slide-up max-h-[80vh] overflow-y-auto" (click)="$event.stopPropagation()">
     <!-- Header -->
-    <div class="flex items-center justify-between px-6 py-2 border-b border-gray-400">
-      <!-- <h2 class="text-lg text-white">Redeem {{ selectedGame }}</h2> -->
-      <h2 class="text-lg text-white">Redeem</h2>
-      <button (click)="closeModal()" class="text-gray-400 hover:text-white">
+    <div class="modal-header">
+      <div>
+        <h2>REDEEM</h2>
+        <p class="modal-subtitle">{{ selectedGame || 'Game' }}</p>
+      </div>
+      <button (click)="closeModal()" class="close-btn">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18" />
@@ -15,265 +15,144 @@
       </button>
     </div>
 
-
-    <form [formGroup]="redeemForm" (click)="$event.stopPropagation()" class="p-1 space-y-2">
-      <!-- Header --><!-- Info banner (running line) -->
-<div *ngIf="isFromFreeSpin" class="relative overflow-hidden rounded-lg bg-[#0b1320]/70 border border-cyan-500 px-3 py-2 text-xs sm:text-sm text-white">
-  <div
-    class="whitespace-nowrap animate-marquee"
-    style="animation-duration: 12s;"
-  >
-    <span class="font-semibold text-cyan-200">Info:</span>
-    Score below 10 (from free play) will still be redeemed, but it won’t add to wallet — it will be lost. 
-    Play more to reach the eligible score to redeem into wallet. 
-  </div>
-</div>
-      <!-- Payment method toggle -->
-      <!-- <div class="grid grid-cols-2 w-full sm:w-2/3 md:w-1/2 lg:w-2/3 bg-gray-900/60 rounded-lg overflow-hidden mx-auto">
-        <button type="button" [class.bg-cyan-500]="selectedPaymentMethod === 'wallet'"
-          [class.text-white]="selectedPaymentMethod === 'wallet'" [ngClass]="{
-            'border border-cyan-500': selectedPaymentMethod !== 'wallet',
-            'border-transparent': selectedPaymentMethod === 'wallet'
-          }"
-          class="py-2 text-center rounded-tl-lg rounded-bl-lg text-gray-300 hover:bg-cyan-500 hover:text-white transition"
-          (click)="setPaymentMethod('wallet')">
-          Wallet
-        </button>
-        <button type="button" [class.bg-cyan-500]="selectedPaymentMethod === 'withdraw'"
-          [class.text-white]="selectedPaymentMethod === 'withdraw'" [ngClass]="{
-            'border border-cyan-500': selectedPaymentMethod !== 'withdraw',
-            'border-transparent': selectedPaymentMethod === 'withdraw'
-          }"
-          class="py-2 text-center rounded-tr-lg rounded-br-lg text-gray-300 hover:bg-cyan-500 hover:text-white transition"
-          (click)="setPaymentMethod('withdraw')">
-          Withdraw
-        </button>
-      </div> -->
-
-    <!-- Score Display Section -->
-<div class="flex justify-center mb-6" *ngIf="selectedGame">
-
-
-
-  <!-- <div *ngIf="requestId" class="mt-6 p-4 rounded-lg bg-gradient-to-r from-[#7de7e5]/10 to-[#7de7e5]/5 border border-[#7de7e5]/30">
-
-</div> -->
-
-
-
-<div class="bg-gradient-to-r from-[#7de7e5]/10 to-[#7de7e5]/5 border-2 border-[#7de7e5] rounded-xl px-6 py-4 w-full text-center">
-
-    <div class="flex items-center gap-3" *ngIf="requestId">
-    <div class="flex-1 min-w-0">
-      <p class="text-gray-400 text-xs leading-relaxed">
-        <span class="text-[#7de7e5] font-mono font-semibold break-all">Retry For {{ requestId }}</span>
-        <span class="mx-2">•</span>
-        If you're unable to Redeem score after 2-3 retry attempts, please contact our support team and provide this Request ID.
-      </p>
+    <!-- Free spin info -->
+    <div *ngIf="isFromFreeSpin" class="info-banner">
+      <span class="font-semibold text-cyan-200">Info:</span>
+      Score below 10 (from free play) will still be redeemed, but it won’t add to your wallet — it will be lost. Play
+      more to reach the eligible score to redeem into wallet.
     </div>
-    <button
-      type="button"
-      (click)="CopyToClipBoard(requestId)"
-      class="p-1.5 sm:p-2  --button rounded-lg transition-colors duration-200 flex-shrink-0"
-      title="Copy Request ID"
-    >
-      <fa-icon [icon]="copy" class="text-[#7de7e5] text-sm sm:text-base"></fa-icon>
-    </button>
-  </div>
 
-<!-- Current Score Section -->
-<div class="flex items-center justify-between bg-black/20 rounded px-2 py-2 mb-1">
-  <span class="text-xs text-gray-300">Current Score</span>
+    <!-- Retry banner -->
+    <div *ngIf="requestId" class="retry-banner">
+      <div class="flex-1 min-w-0">
+        <p class="text-xs leading-relaxed">
+          <span class="font-mono font-semibold break-all">Retry For {{ requestId }}</span>
+          <span class="mx-2">•</span>
+          If you're unable to Redeem score after 2-3 retry attempts, please contact our support team and provide this
+          Request ID.
+        </p>
+      </div>
+      <button type="button" (click)="CopyToClipBoard(requestId)" title="Copy Request ID">
+        <fa-icon [icon]="copy"></fa-icon>
+      </button>
+    </div>
 
-  <span class="text-[10px] text-gray-500 flex items-center gap-2">
-    @if (isScoreLoading) {
-      <div class="flex items-center justify-center gap-1">
-        <span class="text-gray-400 text-xs">Loading</span>
-        <span class="flex gap-1">
-          <span class="w-1 h-1  --button rounded-full animate-bounce" style="animation-delay: 0s;"></span>
-          <span class="w-1 h-1  --button rounded-full animate-bounce" style="animation-delay: 0.2s;"></span>
-          <span class="w-1 h-1  --button rounded-full animate-bounce" style="animation-delay: 0.4s;"></span>
+    <!-- Score display -->
+    <div class="score-display">
+      <div class="score-row">
+        <span>Current Score</span>
+        <span class="score-value">
+          @if (isScoreLoading) {
+          <span class="loading-dots">
+            <span></span><span></span><span></span>
+          </span>
+          } @else {
+          @if (currentScore === '' || currentScore === null || currentScore === undefined) {
+          <fa-icon (click)="getScoreforAddding()" [icon]="refresh" class="refresh-icon"></fa-icon>
+          } @else {
+          <strong>{{ currentScore }}</strong>
+          }
+          }
+          <fa-icon (click)="getScoreforAddding()" [icon]="refresh" class="refresh-icon"></fa-icon>
         </span>
       </div>
-    } @else {
-      @if (currentScore === '' || currentScore === null || currentScore === undefined) {
-        <fa-icon (click)="getScoreforAddding()" [icon]="refresh" class="text-[#7de7e5] cursor-pointer hover:opacity-80 transition"></fa-icon>
-      } @else {
-        <p class="text-[#7de7e5] font-bold text-sm">{{ currentScore }}</p>
-      }
-    }
-
-    <fa-icon (click)="getScoreforAddding()" [icon]="refresh" class="w-4 h-4 cursor-pointer hover:opacity-80 transition"></fa-icon>
-  </span>
-</div>
-
-  <!-- Eligible Score Section -->
-  <div class="flex items-center justify-between bg-black/20 rounded px-2 py-2 mb-2">
-    <span class="text-xs text-gray-300">Eligible Score</span>
-    <span class="text-sm font-bold text-amber-300">{{ eligibleScore }}</span>
-    <span class="text-[10px] text-gray-500">({{ redeemMultiplier }} X) of Deposit</span>
-  </div>
-
-  <!-- Info Messages -->
-  <!-- <div class="space-y-1.5">
-    Case 1: Redeem Eligible Score
-    <div class="flex gap-2 bg-gradient-to-r from-[#7de7e5]/5 to-transparent border-l-2 border-[#7de7e5] rounded-r-lg p-2">
-      <div class="flex-1 min-w-0">
-        <span class="text-[#7de7e5] font-semibold block text-xs mb-0.5">Redeem Eligible Score ({{ eligibleScore }}):</span>
-        <span class="text-gray-300 text-xs leading-tight">Full amount will be added to your wallet. No deduction.</span>
+      <div class="score-row">
+        <span>Eligible Score</span>
+        <span class="score-value">{{ eligibleScore || '-' }} <span class="text-[10px] text-gray-500 font-normal">({{
+            redeemMultiplier || '-' }} X) of Deposit</span></span>
       </div>
     </div>
-    
-    Case 2: Redeem Less than Eligible Score
-    <div class="flex gap-2 bg-gradient-to-r from-orange-400/5 to-transparent border-l-2 border-orange-400 rounded-r-lg p-2">
-      <div class="flex-1 min-w-0">
-        <span class="text-orange-400 font-semibold block text-xs mb-0.5">If Redeem Less than {{ eligibleScore }}:</span>
-        <span class="text-gray-300 text-xs leading-tight">Bonus will be deducted, remaining added to your wallet.</span>
+
+    <!-- Info messages -->
+    <div class="info-list">
+      <div class="info-item purple">
+        <div class="info-bar"></div>
+        <p>Free Play Score is 10% Redeemable</p>
+      </div>
+      <div class="info-item amber">
+        <div class="info-bar"></div>
+        <div>
+          <p>Max Redeem: {{ maxEligibleScre || '-' }} ({{maxRedeemX || '-'}}X of Add Score)</p>
+          <span class="info-sub">${{ maxEligibleScre || '0' }} will be added to your Wallet</span>
+        </div>
+      </div>
+      <div class="info-item teal">
+        <div class="info-bar"></div>
+        <div>
+          <p>Redeem Eligible: {{ eligibleScore || '-' }}</p>
+          <span class="info-sub">Full amount added to wallet. No deduction.</span>
+        </div>
+      </div>
+      <div class="info-item orange">
+        <div class="info-bar"></div>
+        <div>
+          <p>If Redeeming Less than {{ eligibleScore || '-' }}</p>
+          <span class="info-sub">Bonus deducted, remaining added to wallet.</span>
+        </div>
       </div>
     </div>
-  </div> -->
-<div class="bg-slate-900/40 border border-slate-700/60 rounded-xl p-3 space-y-2">
-  <div class="flex gap-2 items-center">
-    <div class="w-1 h-4 bg-purple-400 rounded-full"></div>
-    <p class="text-purple-300 font-semibold text-xs">Free Play Score is 10% Redeemable</p>
-  </div>
 
-  <div class="border-t border-slate-700/50"></div>
-
-  <div class="flex gap-2 items-start">
-    <div class="w-1 h-8 bg-amber-400 rounded-full mt-0.5"></div>
-    <div class="text-left">
-      <p class="text-amber-400 font-semibold text-xs">Max Redeem: {{ maxEligibleScre }} ({{maxRedeemX}}X of Add Score)</p>
-      <p class="text-gray-400 text-[10px] leading-tight">${{ maxEligibleScre }} will be added to your Wallet</p>
-    </div>
-  </div>
-
-  <div class="flex gap-2 items-start">
-    <div class="w-1 h-8 bg-[#7de7e5] rounded-full mt-0.5"></div>
-    <div class="text-left">
-      <p class="text-[#7de7e5] font-semibold text-xs">Redeem Eligible: {{ eligibleScore }}</p>
-      <p class="text-gray-400 text-[10px] leading-tight">Full amount added to wallet. No deduction.</p>
-    </div>
-  </div>
-
-  <div class="flex gap-2 items-start">
-    <div class="w-1 h-8 bg-orange-400 rounded-full mt-0.5"></div>
-    <div class="text-left">
-      <p class="text-orange-400 font-semibold text-xs">If Redeeming Less than {{ eligibleScore }}</p>
-      <p class="text-gray-400 text-[10px] leading-tight">Bonus deducted, remaining added to wallet.</p>
-    </div>
-  </div>
-</div>
-</div>
-
-
-
-
-
-</div>
-
-
-
-
-      <!-- Game dropdown + Score side-by-side on md+ -->
-      <div class="flex flex-col md:flex-row md:space-x-4">
-        <!-- Game dropdown -->
-        <div class="relative flex-1">
-          <label class="block text-xs text-white mb-1">Game</label>
-          <div
-            class="w-full bg-gray-200/70 text-gray-800 rounded-md px-4 py-3 mb-2 md:mb-0 cursor-pointer flex justify-between items-center"
-            (click)="
-              isFromRedeem ? (gameDropdownOpen = !gameDropdownOpen) : null
-            " [class.cursor-not-allowed]="!isFromRedeem" [attr.aria-disabled]="!isFromRedeem">
-            <span>{{ selectedGame || "Select game" }}</span>
-            <!-- <svg class="h-4 w-4 ml-2 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg> -->
+    <form [formGroup]="redeemForm" (click)="$event.stopPropagation()" class="modal-form">
+      <!-- Game + Score -->
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label>Game</label>
+          <div class="select-display" (click)="isFromRedeem ? (gameDropdownOpen = !gameDropdownOpen) : null"
+            [class.cursor-not-allowed]="!isFromRedeem">
+            <span>{{ selectedGame || 'Select game' }}</span>
+            <i class="fas fa-chevron-down text-[10px]" *ngIf="isFromRedeem"></i>
           </div>
-          <ul *ngIf="gameDropdownOpen"
-            class="absolute mt-1 bg-gray-800 text-white border border-cyan-500 shadow-lg rounded-md w-full z-10 h-[150px] overflow-y-auto">
+          <ul *ngIf="gameDropdownOpen" class="dropdown-list">
             <li *ngFor="let game of filteredGameDropdownData">
-              <a class="block px-4 py-0 hover:bg-cyan-600 cursor-pointer" (click)="selectGame(game.name, $event)"
-                ([ngModel])="(selectedGame)">
+              <a (click)="selectGame(game.name, $event)">
                 {{ game.name }}
               </a>
             </li>
           </ul>
         </div>
 
-        <!-- Score -->
-        <div class="flex-1">
-          <label class="block text-xs text-white mb-1">Score</label>
-       <input type="number" 
-       class="w-full bg-gray-100 text-gray-500 rounded-md px-4 py-3 cursor-not-allowed" 
-       [value]="currentScore" 
-       readonly />
-          <div class="h-5 text-red-400 text-sm">
-            <ng-container *ngIf="
-                redeemForm.get('score')?.hasError('required') &&
-                redeemForm.get('score')?.touched
-              ">
-              Score is required.
-            </ng-container>
-            <ng-container *ngIf="
-                redeemForm.get('score')?.hasError('min') &&
-                redeemForm.get('score')?.touched
-              ">
-              Score must be greater than 0.
-            </ng-container>
-            <ng-container *ngIf="
-                redeemForm.get('score')?.hasError('notInteger') &&
-                redeemForm.get('score')?.touched
-              ">
-              Score must be an integer.
-            </ng-container>
+        <div class="form-group">
+          <label>Score</label>
+          <input type="number" [value]="currentScore" readonly class="cursor-not-allowed" />
+          <div class="error-text">
+            <ng-container
+              *ngIf="redeemForm.get('score')?.hasError('required') && redeemForm.get('score')?.touched">Score is
+              required.</ng-container>
+            <ng-container *ngIf="redeemForm.get('score')?.hasError('min') && redeemForm.get('score')?.touched">Score
+              must be greater than 0.</ng-container>
+            <ng-container
+              *ngIf="redeemForm.get('score')?.hasError('notInteger') && redeemForm.get('score')?.touched">Score must be
+              an integer.</ng-container>
           </div>
         </div>
       </div>
 
       <!-- Withdraw fields -->
-      <div *ngIf="selectedPaymentMethod === 'withdraw'" class="relative flex-1 !-mt-1">
-        <label class="block text-xs text-white mb-1">Account Type</label>
-        <!-- clickable select-like div -->
-        <div
-          class="w-full bg-gray-200/70 text-gray-800 rounded-md px-4 py-3 mb-2 md:mb-0 cursor-pointer flex justify-between items-center"
-          (click)="accountTypeDropdownOpen = !accountTypeDropdownOpen">
-          <span>{{ accountType || "Choose a Type" }}</span>
-          <svg class="h-4 w-4 ml-2 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
+      <div *ngIf="selectedPaymentMethod === 'withdraw'" class="form-group relative">
+        <label>Account Type</label>
+        <div class="select-display" (click)="accountTypeDropdownOpen = !accountTypeDropdownOpen">
+          <span>{{ accountType || 'Choose a Type' }}</span>
+          <i class="fas fa-chevron-down text-[10px]"></i>
         </div>
-
-        <!-- dropdown list -->
-        <ul *ngIf="accountTypeDropdownOpen"
-          class="absolute mt-1 bg-gray-800 text-white border border-cyan-500 shadow-lg rounded-md w-full z-10">
+        <ul *ngIf="accountTypeDropdownOpen" class="dropdown-list">
           <li *ngFor="let game of accountTypeData">
-            <a class="block px-4 py-2 hover:bg-cyan-600 cursor-pointer" (click)="onAccountTypeChange(game)">
-              {{ game.name }}
-            </a>
+            <a (click)="onAccountTypeChange(game)">{{ game.name }}</a>
           </li>
         </ul>
       </div>
 
-      <div *ngIf="isAccountTypeSelected">
-        <label class="block text-xs text-gray-400 mb-1">Account Title</label>
-        <input
-          class="w-full bg-gray-200/70 text-gray-800 placeholder-gray-800 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-          formControlName="accountInfo" [(ngModel)]="accountInfo" placeholder="Enter Title" />
+      <div class="form-group" *ngIf="isAccountTypeSelected">
+        <label>Account Title</label>
+        <input formControlName="accountInfo" [(ngModel)]="accountInfo" placeholder="Enter Title" />
       </div>
 
-      <div *ngIf="accountType === 'Chime'">
-        <label class="block text-xs text-gray-400 mb-1">Account Number/ Tag</label>
-        <input
-          class="w-full bg-gray-200/70 text-gray-800 placeholder-gray-800 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-          formControlName="CustomerTag" [(ngModel)]="CustomerTag" placeholder="Enter Tag" />
+      <div class="form-group" *ngIf="accountType === 'Chime'">
+        <label>Account Number/ Tag</label>
+        <input formControlName="CustomerTag" [(ngModel)]="CustomerTag" placeholder="Enter Tag" />
       </div>
 
-      <!-- Submit -->
-      <button type="button"
-        class="mx-auto block w-full sm:w-1/2 rounded-md bg-gradient-to-r from-cyan-400 to-teal-500 text-white py-2 font-medium hover:opacity-90 transition"
-        (click)="submitRedeem()">
-        Redeem
+      <button type="button" class="btn-gold-modal" (click)="submitRedeem()">
+        REDEEM <i class="fas fa-arrow-right"></i>
       </button>
     </form>
   </div>
