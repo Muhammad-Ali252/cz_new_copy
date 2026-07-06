@@ -15,3 +15,12 @@
     padding-top: 0;
   }
 }
+
+.legal-bullet-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #e7b53f;
+    flex-shrink: 0;
+    margin-top: .45rem;
+}

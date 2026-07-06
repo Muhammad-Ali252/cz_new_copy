@@ -55,6 +55,9 @@ import { SideBarComponent } from '../../components/side-bar/side-bar.component';
   styleUrl: './landing-page.component.scss',
 })
 export class LandingPageComponent implements OnInit {
+NavigateToHome() {
+    this.router.navigate(['/']); 
+  }
 
 
   private toastr = inject(ToastrService);

@@ -28,35 +28,32 @@
     ></app-forgot-password>
   </div>
 </div>
-
 <header
-  [ngClass]="{
-    'absolute top-0 w-full z-20 bg-[#0b0f1a] border-b border-[rgba(231,181,63,0.14)] shadow-[0_6px_24px_rgba(0,0,0,0.35)]':
-      !isSticky,
-    'fixed top-0 w-full z-50 bg-[#0b0f1a] border-b border-[rgba(231,181,63,0.14)] shadow-[0_6px_24px_rgba(0,0,0,0.35)]':
-      isSticky,
-  }"
-  class="w-[100%] h-[70px] text-white transition-all duration-300"
+  mode="landing"
+  [ngClass]="{ 'fixed z-50': isSticky, 'absolute z-20': !isSticky }"
+  class="top-0 w-full h-[70px] bg-[#0b0f1a] text-white border-b border-[rgba(231,181,63,0.14)] shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-all duration-300"
 >
   <div
     class="mx-auto px-4 sm:px-8 md:px-14 h-full flex justify-between items-center"
   >
-    <a class="flex items-center gap-2 cursor-pointer">
-      <div
-        class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center"
-      >
+    <a
+      (click)="NavigateToHome()"
+      class="flex items-center cursor-pointer h-full"
+    >
+      <div class="w-[130px] h-full flex items-center justify-center">
         <img
           src="Logo/logo-opt.webp"
           alt="Casinoze Logo"
-          class="brand__logo-img"
+          class="max-h-[50px] w-auto object-contain"
         />
       </div>
     </a>
 
-    <div class="flex items-center gap-5 sm:gap-6">
+    <div class="flex items-center gap-4 sm:gap-6">
       <button
         (click)="toggleMusic()"
-        class="text-[#94a3b8] hover:text-[#f5cf6b] transition duration-200 focus:outline-none"
+        class="text-[#94a3b8] hover:text-[#f5cf6b] transition duration-200 focus:outline-none flex items-center justify-center"
+        aria-label="Toggle Music"
       >
         <svg
           *ngIf="!isMusicMuted"
@@ -73,6 +70,7 @@
             d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
           />
         </svg>
+
         <svg
           *ngIf="isMusicMuted"
           xmlns="http://www.w3.org/2000/svg"
@@ -97,21 +95,20 @@
 
       <button
         (click)="RedirectToLogin()"
-        class="bg-transparent border-none text-white text-[0.85rem] font-bold tracking-wider uppercase hover:text-[#f5cf6b] transition duration-200 focus:outline-none"
+        class="bg-transparent border-none text-white text-[0.85rem] font-bold tracking-wider uppercase hover:text-[#f5cf6b] transition duration-200 focus:outline-none whitespace-nowrap"
       >
         Sign In
       </button>
 
       <button
         (click)="RedirectToRegister()"
-        class="bg-gradient-to-br from-[#f5cf6b] to-[#c8901a] text-black font-extrabold text-[0.85rem] tracking-wider uppercase px-6 py-2 rounded-[14px] hover:from-[#facc15] hover:to-[#f5cf6b] transition duration-300 shadow-md focus:outline-none"
+        class="bg-gradient-to-br from-[#f5cf6b] to-[#c8901a] text-black font-extrabold text-[0.85rem] tracking-wider uppercase px-5 py-2.5 rounded-[12px] hover:from-[#facc15] hover:to-[#f5cf6b] transition duration-300 shadow-md focus:outline-none whitespace-nowrap"
       >
         Sign Up
       </button>
     </div>
   </div>
 </header>
-
 <app-side-bar
   mode="landing"
   (createAccount)="openAuthModal('signup')"
