@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Route, Router } from '@angular/router';
 import { LoaderService } from '../../Services/loader-service.service';
 import { ApiCallService } from '../../Services/api-call-service.service';
@@ -9,7 +10,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
   standalone: true,
   selector: 'app-profile',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss',
 })
@@ -27,6 +28,7 @@ export class ProfileComponent {
     //? User Data from Local Storage
     this.email = localStorage.getItem('email') ?? '';
     this.name = localStorage.getItem('userName') ?? '';
+    this.username = localStorage.getItem('userName') ?? '';
 
     //? Profile Image Dynamic Update
     this.utilsService.profileImage$.subscribe((image) => {
@@ -36,7 +38,33 @@ export class ProfileComponent {
   // * User Profile Data
   email: string = '';
   name: string = '';
+  username: string = '';
   profileImage: string = '';
+
+  //* Default assets (placed in public/Images/profile/)
+  defaultAvatar: string = 'Images/profile/default-male.jpg';
+
+  //* Placeholder data for the visual shell (wire to real APIs later)
+  country: string = 'United States';
+  rankName: string = 'Bronze';
+  level: number = 0;
+  xp: number = 0;
+  xpPercent: number = 0;
+  nextRank: string = 'Silver';
+  xpToNext: number = 2000;
+  scoreRedeemLimit: number = 100;
+  withdrawLimit: number = 100;
+  mainWallet: number = 0;
+  bonusWallet: number = 0;
+
+  //* Copy a field value to the clipboard
+  copyToClipboard(value: string, label: string = 'Copied') {
+    if (!value) return;
+    navigator.clipboard
+      .writeText(value)
+      .then(() => this.toastr.success(`${label} copied to clipboard`, 'Success'))
+      .catch(() => this.toastr.error('Unable to copy', 'Error'));
+  }
 
   //* Router navigation function
   changeRoute(path: string) {
