@@ -71,6 +71,7 @@ export class LoginComponent implements OnInit {
   @Output() signUpRequested = new EventEmitter<void>();
   private readonly _route: ActivatedRoute = inject(ActivatedRoute);
 
+
   constructor(
     private fb: FormBuilder,
     private apiCallService: ApiCallService,
