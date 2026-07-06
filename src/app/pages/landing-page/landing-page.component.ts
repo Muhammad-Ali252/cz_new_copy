@@ -26,6 +26,7 @@ import { ToastrService } from 'ngx-toastr';
 import { LoginComponent } from '../login/login.component';
 import { SignupComponent } from '../signup/signup.component';
 import { ForgotPasswordComponent } from '../forgot-password/forgot-password.component';
+import { SideBarComponent } from '../../components/side-bar/side-bar.component';
 
 @Component({
   selector: 'app-landing-page',
@@ -33,6 +34,7 @@ import { ForgotPasswordComponent } from '../forgot-password/forgot-password.comp
   imports: [
     CarouselModule,
     CommonModule,
+    SideBarComponent,
     CasinoLandingComponent,
     GamesLandingComponent,
     AboutUsComponent,

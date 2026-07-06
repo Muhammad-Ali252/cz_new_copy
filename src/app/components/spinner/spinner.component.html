@@ -2,7 +2,9 @@
   <div class="spin-aura"></div>
 
   @if (showHeaderSection) {
-    <div class="relative z-[1] flex justify-end items-center gap-3 mb-3">
+    <div
+      class="relative z-[1] flex flex-wrap justify-end items-center gap-3 mb-3"
+    >
       @if (
         fresspinWindowIsOpen && !freeSpinAvailable && freeSpinRemainingTime > 0
       ) {
@@ -145,7 +147,7 @@
     }
 
     <div class="spin-card w-full p-4">
-      <div class="grid grid-cols-2 gap-2.5 mb-4">
+      <div class="grid grid-cols-2 gap-2.5">
         <div class="stat-pill p-3 text-center">
           <p class="stat-label">Free Spins</p>
           <p class="stat-value stat-value--gold">
@@ -159,7 +161,9 @@
           </p>
         </div>
       </div>
+    </div>
 
+    <div class="spin-card w-full p-4">
       <div class="amount-controls-row">
         <div class="input-group">
           <button

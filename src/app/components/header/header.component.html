@@ -1,28 +1,20 @@
 <app-loader></app-loader>
 
 <!-- Mobile Header -->
-<header
-  *ngIf="isScreenWidthLessThan800() && !isTreasurePickRoute()"
-  class="mobile-header sticky z-[997] w-full top-0"
->
+<header *ngIf="isScreenWidthLessThan800() && !isTreasurePickRoute()" class="mobile-header sticky z-[997] w-full top-0">
   <div *ngIf="isDashboardRoute()" class="header-bg">
     <div class="header-inner">
       <a class="logo-link">
         <div class="w-[129px] flex-shrink-0 flex items-center justify-center">
-          <img
-            src="Logo/logo-opt.webp"
-            alt="Casinoze Logo"
-            class="brand__logo-img"
-          />
+          <img src="Logo/logo-opt.webp" alt="Rush Plays Logo" class="brand__logo-img" />
         </div>
       </a>
 
       <div class="header-actions">
         <button class="icon-btn" (click)="toggleNotifications()">
           <i class="fas fa-bell"></i>
-          <span *ngIf="notifications.length > 0" class="notification-badge">{{
-            notifications.length >= 10 ? "9+" : notifications.length
-          }}</span>
+          <span *ngIf="notifications.length > 0" class="notification-badge">{{ notifications.length >= 10 ? "9+" :
+            notifications.length }}</span>
         </button>
         <button class="avatar-btn" (click)="toggleDropdown($event)">
           <img [src]="profileImage" alt="Profile" class="avatar-img" />
@@ -31,55 +23,30 @@
         <div *ngIf="isDropdownOpen" class="dropdown-menu">
           <div class="dropdown-header">
             <img [src]="profileImage" alt="Profile" class="dropdown-avatar" />
-            <span class="dropdown-username" [title]="username"
-              >{{ username | slice: 0 : 12
-              }}<span *ngIf="(username || '').length > 12">..</span></span
-            >
+            <span class="dropdown-username" [title]="username">{{ username | slice : 0 : 12 }}<span
+                *ngIf="(username || '').length > 12">..</span></span>
           </div>
           <div class="dropdown-divider"></div>
           <div class="dropdown-items">
-            <span class="dropdown-item" (click)="saveUserProfileImage()"
-              >Upload Photo</span
-            >
-            <span class="dropdown-item" (click)="deleteUserProfileImage()"
-              >Remove Photo</span
-            >
-            <span class="dropdown-item" (click)="redirecttochngPass()"
-              >Update Password</span
-            >
-            <span class="dropdown-item" (click)="redirecttoTermsConditions()"
-              >Terms & Conditions</span
-            >
-            <span class="dropdown-item" (click)="redirectToKYCform()"
-              >KYC Verification</span
-            >
+            <span class="dropdown-item" (click)="saveUserProfileImage()">Upload Photo</span>
+            <span class="dropdown-item" (click)="deleteUserProfileImage()">Remove Photo</span>
+            <span class="dropdown-item" (click)="redirecttochngPass()">Update Password</span>
+            <span class="dropdown-item" (click)="redirecttoTermsConditions()">Terms & Conditions</span>
+            <span class="dropdown-item" (click)="redirectToKYCform()">KYC Verification</span>
           </div>
           <div class="dropdown-divider"></div>
           <div class="dropdown-items">
-            <span class="dropdown-item logout" (click)="showLogoutModal()"
-              >Logout</span
-            >
+            <span class="dropdown-item logout" (click)="showLogoutModal()">Logout</span>
           </div>
         </div>
 
         <div class="sidebar-toggle" (click)="toggleSidebar($event)">
-          <fa-icon
-            [icon]="CrossIcon ? cross : dots"
-            class="toggle-icon"
-          ></fa-icon>
+          <fa-icon [icon]="CrossIcon ? cross : dots" class="toggle-icon"></fa-icon>
         </div>
-        <app-logoutmodel
-          [isOpen]="isLogoutModalOpen"
-          [profileImage]="profileImage"
-          (onCancel)="closeLogoutModal()"
-          (onConfirm)="logout()"
-        ></app-logoutmodel>
-        <app-deleteaccountmodel
-          [isOpen]="isdeleteaccountmodelopen"
-          [profileImage]="profileImage"
-          (onCancel)="closedeleteaccountmodal()"
-          (onConfirm)="deleteaccount($event)"
-        ></app-deleteaccountmodel>
+        <app-logoutmodel [isOpen]="isLogoutModalOpen" [profileImage]="profileImage" (onCancel)="closeLogoutModal()"
+          (onConfirm)="logout()"></app-logoutmodel>
+        <app-deleteaccountmodel [isOpen]="isdeleteaccountmodelopen" [profileImage]="profileImage"
+          (onCancel)="closedeleteaccountmodal()" (onConfirm)="deleteaccount($event)"></app-deleteaccountmodel>
       </div>
     </div>
   </div>
@@ -87,11 +54,7 @@
   <div *ngIf="!isDashboardRoute()" class="landing-header">
     <div class="landing-inner">
       <div class="flex items-center">
-        <img
-          src="https://cmax-banners.pages.dev/assets/hr-logo.png"
-          alt="Logo"
-          class="h-14"
-        />
+        <img src="https://cmax-banners.pages.dev/assets/hr-logo.png" alt="Logo" class="h-14" />
       </div>
       <div class="hidden sm:flex items-center gap-6">
         <nav>
@@ -104,19 +67,9 @@
         </nav>
         <button class="login-btn">Login</button>
       </div>
-      <button
-        (click)="toggleMobileMenu()"
-        class="sm:hidden text-white focus:outline-none"
-      >
-        <svg
-          class="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          viewBox="0 0 24 24"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
+      <button (click)="toggleMobileMenu()" class="sm:hidden text-white focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          stroke-linecap="round" stroke-linejoin="round">
           <path *ngIf="!isMobileMenuOpen" d="M4 6h16M4 12h16M4 18h16" />
           <path *ngIf="isMobileMenuOpen" d="M6 18L18 6M6 6l12 12" />
         </svg>
@@ -124,28 +77,12 @@
     </div>
     <div *ngIf="isMobileMenuOpen" class="sm:hidden px-4 pb-4">
       <ul class="flex flex-col gap-3">
-        <li>
-          <a href="#" class="block text-white hover:text-yellow-400">Games</a>
-        </li>
-        <li>
-          <a href="#" class="block text-white hover:text-yellow-400">Spinner</a>
-        </li>
-        <li>
-          <a href="#" class="block text-white hover:text-yellow-400"
-            >Lotteries</a
-          >
-        </li>
-        <li>
-          <a href="#" class="block text-white hover:text-yellow-400"
-            >Scratch Cards</a
-          >
-        </li>
-        <li>
-          <button
-            class="w-full mt-2 bg-yellow-500 text-black px-4 py-2 rounded-md font-bold hover:bg-yellow-400 transition"
-          >
-            Login
-          </button>
+        <li><a href="#" class="block text-white hover:text-yellow-400">Games</a></li>
+        <li><a href="#" class="block text-white hover:text-yellow-400">Spinner</a></li>
+        <li><a href="#" class="block text-white hover:text-yellow-400">Lotteries</a></li>
+        <li><a href="#" class="block text-white hover:text-yellow-400">Scratch Cards</a></li>
+        <li><button
+            class="w-full mt-2 bg-yellow-500 text-black px-4 py-2 rounded-md font-bold hover:bg-yellow-400 transition">Login</button>
         </li>
       </ul>
     </div>
@@ -153,54 +90,35 @@
 </header>
 
 <!-- Desktop Header -->
-<header
-  *ngIf="!isScreenWidthLessThan800() && !isTreasurePickRoute()"
-  class="desktop-header sticky z-[999] w-full top-0"
->
+<header *ngIf="!isScreenWidthLessThan800() && !isTreasurePickRoute()"
+  class="desktop-header sticky z-[999] w-full top-0">
   <div *ngIf="isDashboardRoute()" class="header-bg">
     <div class="desktop-header-inner">
       <a class="logo-link">
         <div class="w-[129px] flex-shrink-0 flex items-center justify-center">
-          <img
-            src="Logo/logo-opt.webp"
-            alt="Casinoze Logo"
-            class="brand__logo-img"
-          />
+          <img src="Logo/logo-opt.webp" alt="Rush Plays Logo" class="brand__logo-img" />
         </div>
       </a>
 
       <div class="desktop-actions">
-        <button class="deposit-btn" (click)="RedirectToWallet()">
-          <span class="deposit-plus"
-            ><svg
-              class="w-3.5 h-3.5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              stroke-width="2.5"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 4v16m8-8H4"
-              ></path></svg
-          ></span>
-          DEPOSIT
+        <button class="deposit-btn" (click)="openWalletModal()">
+          <span class="deposit-plus"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+            </svg></span> DEPOSIT
         </button>
 
         <div class="balance-pill wallet-pill" (click)="RedirectToWallet()">
           <span class="balance-label">WALLET</span>
-          <span class="balance-amount"
-            >${{ walletAmount | number: "1.2-2" }}</span
-          >
+          <span class="balance-amount">${{ walletAmount | number:'1.2-2' }}</span>
           <span class="status-dot dot-green"></span>
         </div>
 
+
         <button class="icon-btn-desktop" (click)="toggleNotifications()">
           <i class="far fa-bell"></i>
-          <span *ngIf="notificationCount" class="notification-badge-desktop">{{
-            notificationCount >= 10 ? "9+" : notificationCount
-          }}</span>
+          <span *ngIf="notificationCount" class="notification-badge-desktop">{{ notificationCount >= 10 ? "9+" :
+            notificationCount }}</span>
         </button>
 
         <button class="avatar-btn-desktop" (click)="toggleDropdown($event)">
@@ -210,49 +128,27 @@
         <div *ngIf="isDropdownOpen" class="dropdown-menu-desktop">
           <div class="dropdown-header">
             <img [src]="profileImage" alt="Profile" class="dropdown-avatar" />
-            <span class="dropdown-username" [title]="username"
-              >{{ username | slice: 0 : 12
-              }}<span *ngIf="(username || '').length > 12">..</span></span
-            >
+            <span class="dropdown-username" [title]="username">{{ username | slice : 0 : 12 }}<span
+                *ngIf="(username || '').length > 12">..</span></span>
           </div>
           <div class="dropdown-divider"></div>
           <div class="dropdown-items">
-            <span class="dropdown-item" (click)="saveUserProfileImage()"
-              >Upload Photo</span
-            >
-            <span class="dropdown-item" (click)="deleteUserProfileImage()"
-              >Remove Photo</span
-            >
-            <span class="dropdown-item" (click)="redirecttochngPass()"
-              >Update Password</span
-            >
-            <span class="dropdown-item" (click)="redirecttoTermsConditions()"
-              >Terms & Conditions</span
-            >
-            <span class="dropdown-item" (click)="redirectToKYCform()"
-              >KYC Verification</span
-            >
+            <span class="dropdown-item" (click)="saveUserProfileImage()">Upload Photo</span>
+            <span class="dropdown-item" (click)="deleteUserProfileImage()">Remove Photo</span>
+            <span class="dropdown-item" (click)="redirecttochngPass()">Update Password</span>
+            <span class="dropdown-item" (click)="redirecttoTermsConditions()">Terms & Conditions</span>
+            <span class="dropdown-item" (click)="redirectToKYCform()">KYC Verification</span>
           </div>
           <div class="dropdown-divider"></div>
           <div class="dropdown-items">
-            <span class="dropdown-item logout" (click)="showLogoutModal()"
-              >Logout</span
-            >
+            <span class="dropdown-item logout" (click)="showLogoutModal()">Logout</span>
           </div>
         </div>
 
-        <app-logoutmodel
-          [isOpen]="isLogoutModalOpen"
-          [profileImage]="profileImage"
-          (onCancel)="closeLogoutModal()"
-          (onConfirm)="logout()"
-        ></app-logoutmodel>
-        <app-deleteaccountmodel
-          [isOpen]="isdeleteaccountmodelopen"
-          [profileImage]="profileImage"
-          (onCancel)="closedeleteaccountmodal()"
-          (onConfirm)="deleteaccount($event)"
-        ></app-deleteaccountmodel>
+        <app-logoutmodel [isOpen]="isLogoutModalOpen" [profileImage]="profileImage" (onCancel)="closeLogoutModal()"
+          (onConfirm)="logout()"></app-logoutmodel>
+        <app-deleteaccountmodel [isOpen]="isdeleteaccountmodelopen" [profileImage]="profileImage"
+          (onCancel)="closedeleteaccountmodal()" (onConfirm)="deleteaccount($event)"></app-deleteaccountmodel>
       </div>
     </div>
   </div>
@@ -260,36 +156,24 @@
 
 <div *ngIf="isShowBanner()" class="text-center">
   <div class="scroll-container p-2 shadow-2xl rounded-md">
-    <div
-      class="scroll-content flex w-full justify-center items-center space-x-4 font-semibold"
-    >
+    <div class="scroll-content flex w-full justify-center items-center space-x-4 font-semibold">
       <div>🚀💎 WE ACCEPT PAYMENTS VIA:</div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white"> CRYPTO</span>💰 |
+      <div class="payment-method flex justify-center items-center gap-2"><span class="text-white"> CRYPTO</span>💰 |
       </div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white">CASH APP</span>💵 |
+      <div class="payment-method flex justify-center items-center gap-2"><span class="text-white">CASH APP</span>💵 |
       </div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white">CHIME</span>💵 |
+      <div class="payment-method flex justify-center items-center gap-2"><span class="text-white">CHIME</span>💵 |</div>
+      <div class="payment-method flex justify-center items-center gap-2"><span class="text-white">PAYPAL</span>💵 |
       </div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white">PAYPAL</span>💵 |
-      </div>
-      <div class="payment-method flex justify-center items-center gap-2">
-        <span class="text-white">CARD PAYMENT</span>💳✨
+      <div class="payment-method flex justify-center items-center gap-2"><span class="text-white">CARD PAYMENT</span>💳✨
       </div>
     </div>
   </div>
 </div>
 
-<app-notifications
-  *ngIf="showNotifications"
-  [notifications]="notifications"
-  (closeNotification)="showNotifications = false"
-  (notificationsCount)="receiveNotificationCount($event)"
-  (openChat)="handleOpenChat()"
-></app-notifications>
+<app-notifications *ngIf="showNotifications" [notifications]="notifications"
+  (closeNotification)="showNotifications = false" (notificationsCount)="receiveNotificationCount($event)"
+  (openChat)="handleOpenChat()"></app-notifications>
 
 <app-kyc-popup *ngIf="showKycPopup" (close)="closeKycPopup()"></app-kyc-popup>
 
@@ -306,24 +190,14 @@
       </div>
       <div class="rules-box">
         <h3><span class="text-yellow-400">Referral</span> Bonus Rules:</h3>
-        <p class="subtitle">
-          Earn on Their First
-          <span class="text-yellow-400">{{ refCount }} Deposits!</span>
-        </p>
+        <p class="subtitle">Earn on Their First <span class="text-yellow-400">{{refCount}} Deposits!</span></p>
         <div class="steps-container">
-          <div class="step">
-            <span class="step-number">1</span>
+          <div class="step"><span class="step-number">1</span>
             <p>Refer a friend via your link.</p>
           </div>
-          <div class="step">
-            <span class="step-number">2</span>
-            <p>
-              Get
-              <span class="text-yellow-400">{{ refPercentage }}% Bonus</span> of
-              First
-              <span class="text-yellow-400">{{ refCount }} Deposit</span> of
-              your Friend.
-            </p>
+          <div class="step"><span class="step-number">2</span>
+            <p>Get <span class="text-yellow-400">{{refPercentage}}% Bonus</span> of First <span
+                class="text-yellow-400">{{refCount}} Deposit</span> of your Friend.</p>
           </div>
         </div>
       </div>
