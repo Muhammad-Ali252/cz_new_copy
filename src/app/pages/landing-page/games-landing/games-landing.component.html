@@ -20,11 +20,12 @@
 <div id="games-scroll-id" *ngIf="isToken && isDashboardPage"
   class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-4 py-2 sm:pb-4"
   [ngClass]="!isToken ? 'mx-0 2xl:mx-28' : ''">
-  <ng-container *ngFor="let game of displayedGames">
+  <div *ngFor="let game of displayedGames; let i = index" class="game-card-wrapper">
 
     <div (click)="isMobile() ? OnPlayNow(game) : null" class="group mt-3 relative
-           w-[145px] h-[230px]
-           sm:w-[195px] sm:h-[245px]
+           w-[100px] h-[150px]
+           sm:w-[140px] sm:h-[210px]
+           md:w-[190px] md:h-[225px]
            rounded-[15px]
            overflow-hidden
            cursor-pointer
@@ -44,7 +45,7 @@
         <div class="relative w-full h-full rounded-[15px] overflow-hidden bg-[#111827]">
 
           <!-- TOP GRADIENT -->
-          <div class="absolute inset-x-0 top-0 h-[78%]" [ngStyle]="{
+          <div class="absolute inset-x-0 top-0 h-[84%]" [ngStyle]="{
   background:
     'linear-gradient(180deg,' +
     game.bgclr +
@@ -67,112 +68,117 @@
           <div class="relative z-20 h-full flex flex-col">
 
             <!-- TOP BADGES -->
-            <div class="flex justify-between items-start px-3 pt-3">
+            <div class="relative px-3 pt-3">
 
-              <!-- BONUS -->
-              <div *ngIf="game?.bonus" class="w-12 h-12 rounded-full
-                     bg-gradient-to-b
-                     from-[#FFE88B]
-                     via-[#F7C638]
-                     to-[#D38A00]
-                     border-2 border-[#FFD65A]
-                     shadow-[0_4px_10px_rgba(0,0,0,.35)]
-                     flex flex-col items-center justify-center">
-                <div class="text-[12px] font-black leading-none text-white">
-                  {{game.bonus}}%
+              <!-- HOT Ribbon FIXED -->
+              <!-- HOT Ribbon -->
+              <div *ngIf="game.isHot" class="absolute top-0 left-0 z-30 w-[58px] h-[58px] overflow-hidden">
+
+                <div class="absolute -left-[24px] top-[5px]
+           w-[78px] text-center
+           -rotate-45
+           bg-[#ED314E]
+           text-white text-[10px] font-extrabold
+           py-[2px]
+           shadow-[0_2px_6px_rgba(0,0,0,.5)]
+           border-y border-white/30 tracking-wide">
+
+                  HOT
                 </div>
 
-                <div class="text-[7px] font-bold leading-none text-white">
-                  BONUS
-                </div>
               </div>
 
-              <!-- HOT -->
-              <div *ngIf="game.isHot" class="bg-[#0b1020]/90
-                     rounded-full
-                     px-3
-                     py-1
-                     flex
-                     items-center
-                     gap-1
-                     shadow-lg">
+              <!-- BONUS (unchanged but stable) -->
+              <!-- BONUS Badge -->
+              <div *ngIf="game?.bonus" class="absolute -top-0.5 -right-0.5 z-30">
 
-                <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                <div class="relative
+             min-w-[42px] h-[22px]
+             rounded-bl-[10px]
+             bg-[#ED314E]
+             border border-white/30
+             shadow-[0_3px_8px_rgba(0,0,0,.45)]
+             flex items-center justify-center
+             px-2">
 
-                <span class="text-white font-bold text-[12px]">
-                  HOT
-                </span>
+                  <span class="text-white text-[11px] font-extrabold leading-none">
+                    {{ game.bonus }}%
+                  </span>
+
+                  <!-- Shine -->
+                  <div class="absolute top-[2px] left-[4px] right-[4px]
+                 h-[5px] rounded-full
+                 bg-white/30">
+                  </div>
+
+                </div>
 
               </div>
 
             </div>
 
             <!-- IMAGE -->
-            <div class="flex-1 flex items-center justify-center px-6">
+            <div class="flex-1 flex items-center justify-center w-full">
 
-              <img [src]="game.image" [alt]="game.name" class="max-w-full
-                     max-h-[120px]
+              <img [src]="game.image" [alt]="game.name" class="max-w-[85%]
+                     max-h-[150px]
                      object-contain
                      transition-all
                      duration-500
-                     group-hover:scale-110" />
+                     group-hover:scale-110
+                     animate-flip-on-hover
+                     animate-continuous-flip" />
 
             </div>
 
             <!-- FOOTER -->
             <div class="relative
                    bg-[#111827]
-                   h-[60px]
+                   h-[40px]
                    border-t
                    border-white/10
                    px-3
                    flex
                    flex-col
                    justify-center">
-
+              <!--
               <h3 class="font-bold
                      uppercase
                      truncate
                      text-white
                      text-[15px]">
                 {{ game.name === 'Juwa2' ? 'Juwa2.0' : game.name }}
-              </h3>
+              </h3> -->
 
-              <div class="flex items-center justify-between mt-1">
+              <div class="mt-1">
 
-                <div class="flex items-center gap-1">
-
-                  <span class="w-2 h-2 rounded-full" [ngStyle]="{
-                    background: game.buttonText ? '#22c55e' : '#64748b'
-                  }"></span>
-
-                  <span class="uppercase
-                         text-[11px]
-                         font-semibold" [class.text-green-400]="game.buttonText"
-                    [class.text-slate-400]="!game.buttonText">
-                    {{ game.buttonText ? 'ACTIVE' : 'PLAY' }}
+                <!-- Game Name (smaller) -->
+                <div class="flex items-start">
+                  <span class="font-semibold ml-1 uppercase truncate text-white text-[11px]">
+                    {{ game.name === 'Juwa2' ? 'Juwa2.0' : game.name }}
                   </span>
-
                 </div>
 
-                <!-- Desktop Button -->
-                <button *ngIf="!isMobile() && game.buttonText != ''" (click)="OnPlayNow(game)" class="px-3
-                       py-1
-                       rounded-full
-                       text-[11px]
-                       font-bold
-                       text-white
-                       transition
-                       duration-300" [ngStyle]="{
-                 background:
-'linear-gradient(90deg,' +
-game.bgclr +
-',' +
-game.color2 +
-')'
-                }">
-                  {{ isToken ? game.buttonText : 'Play Game' }}
-                </button>
+                <!-- Button Row (second line) -->
+                <div class="flex items-start mt-1">
+
+                  <!-- Desktop Button -->
+                  <button *ngIf="!isMobile() && game.buttonText != ''" (click)="OnPlayNow(game)"
+                    class="flex items-start text-[9px] font-bold text-[#5D6783] transition-colors duration-300 hover:text-[#F3C14A]">
+
+                    <!-- Play Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                      class="w-3 h-3 text-[#5D6783] transition-colors duration-300 group-hover:text-[#F3C14A]"
+                      viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+
+                    <!-- Text -->
+                    {{ isToken ? game.buttonText : 'Play Game' }}
+
+                  </button>
+
+                </div>
 
               </div>
 
@@ -186,108 +192,161 @@ game.color2 +
 
     </div>
 
-  </ng-container>
-</div>
-
-<!-- Load more button -->
-
-<div *ngIf="hasMoreGames && isToken && isDashboardPage" class="col-span-full flex justify-center mt-4">
-  <button
-    class="mt-3 --button text-gray-800 font-semibold text-sm sm:text-base py-2 px-4 sm:px-5 rounded-md hover:bg-white transition"
-    (click)="toggleShowAll()">
-    {{ showAllGames ? "Show less" : "Show more" }}
-  </button>
+  </div>
 </div>
 
 <!-- instant games cards  -->
 
-<div class="mb-10" id="quick-scrolling-id">
-  <app-tab-navigation *ngIf="isToken && isDashboardPage" [activeTab]="QuickgameTab[0].value" [tabs]="QuickgameTab"
-    (tabChange)="onTabChange($event)">
-  </app-tab-navigation>
+<div class="mb-2 " id="quick-scrolling-id">
+  <h2 class="text-[20px]  pl-4 font-extrabold italic uppercase leading-none">
+    <span class="text-white drop-shadow-[1px_1px_0px_rgba(0,0,0,0.5)]">
+      QUICK
+    </span>
+    <span class="bg-gradient-to-b from-[#FFF8D6] via-[#FFD970] to-[#F2B13A]
+           bg-clip-text text-transparent
+           drop-shadow-[1px_1px_0px_rgba(0,0,0,0.4)]">
+      GAMES
+    </span>
+  </h2>
   <div *ngIf="isToken && isDashboardPage"
-    class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 2xl:grid-cols-8 3xl:grid-cols-10 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-4 mt-4 py-2 sm:pb-4"
+    class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-4 mt-4 py-2 sm:pb-4"
     [ngClass]="!isToken ? 'mx-0 2xl:mx-28' : ''">
-    <ng-container *ngFor="let game of quickGames">
-      <div (click)="redirectTo(game)"
-        class="group mt-2 relative w-30 h-36 sm:w-40 sm:h-52 cursor-pointer rounded-[25px] overflow-hidden transition-all duration-500 hover:scale-[1.02]">
-        <!-- Overlay for backdrop -->
-        <div class="absolute inset-0 bg-[#0f1423]/90 backdrop-blur-2xl z-0"></div>
+    <div *ngFor="let game of quickGames; let i = index" class="quick-game-card-wrapper">
+      <div (click)="isMobile() ? redirectTo(game) : null" class="group mt-3 relative
+             w-[100px] h-[150px]
+             sm:w-[140px] sm:h-[210px]
+             md:w-[190px] md:h-[225px]
+             rounded-[15px]
+             overflow-hidden
+             cursor-pointer
+             transition-all
+             duration-300
+             hover:-translate-y-2
+             hover:scale-[1.02]">
 
-        <!-- Dynamic border -->
-        <div class="absolute inset-0 rounded-[25px] border-[2px] z-10 pointer-events-none" [ngStyle]="{
-            background:
-              'linear-gradient(rgba(15,20,35,1), rgba(15,20,35,1)) padding-box, ' +
-              'linear-gradient(to right, transparent, ' +
-              game.color +
-              ' 50%, transparent) border-box, ' +
-              'linear-gradient(to bottom, ' +
-              game.color +
-              '40, ' +
-              game.color +
-              '10 50%, ' +
-              game.color +
-              '40) border-box',
-          }" style="border-color: transparent"></div>
+        <!-- Card Border -->
+        <div class="absolute inset-0 rounded-[15px] p-[1px]" [ngStyle]="{
+  background:
+    'linear-gradient(180deg,' +
+    game.bgclr +
+    ',rgba(255,255,255,.15),#1b2236)'
+}">
 
-        <!-- Inner content with dynamic gradient -->
-        <div class="relative z-20 h-full w-full p-3 flex flex-col items-center" [ngStyle]="{
-            background:
-              'linear-gradient(to bottom, ' +
-              game.color +
-              '08, ' +
-              game.color +
-              '25, ' +
-              game.color +
-              '08)',
-          }">
-          <!-- <div class="flex justify-between items-start w-full mb-1 gap-1">
-            <span class="flex flex-col items-center justify-center
-                   bg-gradient-to-b from-[#f3c87a] to-[#ba8b42]
-                   rounded-full px-2 py-0.5 text-black font-bold text-center shadow-lg">
-              <span class="text-[10px] font-bold leading-[1]">30%</span>
-              <span class="text-[6px] leading-[1]">BONUS</span>
-            </span>
+          <div class="relative w-full h-full rounded-[15px] overflow-hidden bg-[#111827]">
 
-            <span class="flex items-center gap-1 px-2 py-1 rounded-full
-                   bg-white/10 backdrop-blur-md
-                   text-[7px] sm:text-[8px] md:text-[9px] font-bold text-white
-                   shadow-[0_2px_6px_rgba(255,255,255,0.2)]">
-              <span class="w-3 h-3 rounded-full bg-gradient-to-r from-orange-500 to-red-600 flex-shrink-0"></span>
-              <span class="text-[#F2C749]">HOT</span>
-            </span>
-          </div> -->
+            <!-- TOP GRADIENT -->
+            <div class="absolute inset-x-0 top-0 h-[84%]" [ngStyle]="{
+  background:
+    'linear-gradient(180deg,' +
+    game.bgclr +
+    ' 0%,' +
+    game.color2 +
+    ' 55%,' +
+    game.color3 +
+    ' 100%)'
+}"></div>
 
-          <!-- Image -->
-          <div class="flex-grow w-full flex items-center justify-center min-h-0 overflow-hidden">
-            <img [src]="game.image"
-              class="max-w-[85%] max-h-full object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)] transform group-hover:scale-110 transition-transform duration-500" />
-          </div>
+            <!-- Glow -->
+            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500" [ngStyle]="{
+  background:
+    'radial-gradient(circle at center,' +
+    game.color2 +
+    '55,transparent 70%)'
+}"></div>
 
-          <!-- Title & button -->
-          <div class="w-full text-center mt-auto">
-            <h3
-              class="font-black text-[14px] mb-2 truncate px-1 tracking-tight bg-gradient-to-b from-[#E0B367] via-[#FFD700] to-[#E0B367] bg-clip-text text-transparent">
-              {{ game.name }}
-            </h3>
+            <!-- CONTENT -->
+            <div class="relative z-20 h-full flex flex-col">
 
-            <button
-              class="relative w-full flex items-center justify-center gap-1.5 py-2 rounded-full bg-white/3 border border-white/10 backdrop-blur-md text-white font-medium text-[14px] transition-all hover:bg-white/10 hover:border-white/40 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_3px_8px_rgba(0,0,0,0.4)]"
-              *ngIf="!isMobile() && game.buttonText != ''">
-              <!-- Soft white overlay from top -->
-              <span
-                class="absolute inset-0 rounded-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none"></span>
+              <!-- TOP BADGES -->
+              <div class="relative px-3 pt-3">
 
-              <!-- Button content -->
-              <span class="relative flex items-center gap-1.5">
-                <span>▶</span>
-                <span>Play Game</span>
-              </span>
-            </button>
+                <!-- HOT Ribbon -->
+                <div *ngIf="game.isHot" class="absolute top-0 left-0 z-30 w-[58px] h-[58px] overflow-hidden">
+                  <div class="absolute -left-[24px] top-[5px]
+             w-[78px] text-center
+             -rotate-45
+             bg-[#ED314E]
+             text-white text-[10px] font-extrabold
+             py-[2px]
+             shadow-[0_2px_6px_rgba(0,0,0,.5)]
+             border-y border-white/30 tracking-wide">
+                    HOT
+                  </div>
+                </div>
+
+                <!-- BONUS Badge -->
+                <div *ngIf="game?.bonus" class="absolute -top-0.5 -right-0.5 z-30">
+                  <div class="relative
+               min-w-[42px] h-[22px]
+               rounded-bl-[10px]
+               bg-[#ED314E]
+               border border-white/30
+               shadow-[0_3px_8px_rgba(0,0,0,.45)]
+               flex items-center justify-center
+               px-2">
+                    <span class="text-white text-[11px] font-extrabold leading-none">
+                      {{ game.bonus }}%
+                    </span>
+                    <div class="absolute top-[2px] left-[4px] right-[4px]
+                   h-[5px] rounded-full
+                   bg-white/30">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- IMAGE -->
+              <div class="flex-1 flex items-center justify-center w-full">
+                <img [src]="game.image" [alt]="game.name" class="max-w-[80%]
+                       max-h-[120px]
+                       object-contain
+                       transition-all
+                       duration-500
+                       group-hover:scale-110
+                       animate-flip-on-hover
+                       animate-continuous-flip" />
+              </div>
+
+              <!-- FOOTER -->
+              <div class="relative
+                     bg-[#111827]
+                     h-[40px]
+                     border-t
+                     border-white/10
+                     px-3
+                     flex
+                     flex-col
+                     justify-center">
+                <div class="mt-1">
+                  <!-- Game Name (smaller) -->
+                  <div class="flex items-start">
+                    <span class="font-semibold ml-1 uppercase truncate text-white text-[11px]">
+                      {{ game.name }}
+                    </span>
+                  </div>
+
+                  <!-- Button Row (second line) -->
+                  <div class="flex items-start mt-1">
+                    <!-- Desktop Button -->
+                    <button *ngIf="!isMobile() && game.buttonText != ''" (click)="redirectTo(game)"
+                      class="flex items-start text-[9px] font-bold text-[#5D6783] transition-colors duration-300 hover:text-[#F3C14A]">
+                      <!-- Play Icon -->
+                      <svg xmlns="http://www.w3.org/2000/svg"
+                        class="w-3 h-3 text-[#5D6783] transition-colors duration-300 group-hover:text-[#F3C14A]"
+                        viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                      <!-- Text -->
+                      {{ game.buttonText }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </ng-container>
+    </div>
   </div>
 </div>
 

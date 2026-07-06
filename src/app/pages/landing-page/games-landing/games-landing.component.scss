@@ -172,12 +172,12 @@
   .button-active {
     // background-color: var(--button-back);
     // cursor: pointer;
-    background: var(--gradient);
-    // background-color: var(--button-back);
+    // background: var(--gradient);
+    // // background-color: var(--button-back);
 
-    &:hover {
-      background: var(--gradient);
-    }
+    // &:hover {
+    //   background: var(--gradient);
+    // }
 
     // &:hover {
     // }
@@ -207,6 +207,121 @@
     margin-top: 0.5rem;
     margin-bottom: 1.8rem;
   }
+}
+
+/* Flip Animation */
+@keyframes flipY {
+  0% {
+    transform: rotateY(0deg);
+  }
+
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+/* Continuous flip animation with random intervals */
+@keyframes continuousFlipY {
+
+  0%,
+  100% {
+    transform: rotateY(0deg);
+  }
+
+  50% {
+    transform: rotateY(360deg);
+  }
+}
+
+.group:hover .animate-flip-on-hover {
+  animation: flipY 0.6s ease-in-out;
+}
+
+/* Apply continuous flip with staggered delays */
+.animate-continuous-flip {
+  animation: continuousFlipY 5s ease-in-out infinite;
+}
+
+/* Stagger animation delays for each card using nth-child */
+.game-card-wrapper:nth-child(1) .animate-continuous-flip {
+  animation-delay: 0s;
+}
+
+.game-card-wrapper:nth-child(2) .animate-continuous-flip {
+  animation-delay: 0.5s;
+}
+
+.game-card-wrapper:nth-child(3) .animate-continuous-flip {
+  animation-delay: 1s;
+}
+
+.game-card-wrapper:nth-child(4) .animate-continuous-flip {
+  animation-delay: 1.5s;
+}
+
+.game-card-wrapper:nth-child(5) .animate-continuous-flip {
+  animation-delay: 2s;
+}
+
+.game-card-wrapper:nth-child(6) .animate-continuous-flip {
+  animation-delay: 2.5s;
+}
+
+.game-card-wrapper:nth-child(7) .animate-continuous-flip {
+  animation-delay: 3s;
+}
+
+.game-card-wrapper:nth-child(8) .animate-continuous-flip {
+  animation-delay: 3.5s;
+}
+
+.game-card-wrapper:nth-child(9) .animate-continuous-flip {
+  animation-delay: 4s;
+}
+
+.game-card-wrapper:nth-child(10) .animate-continuous-flip {
+  animation-delay: 4.5s;
+}
+
+.game-card-wrapper:nth-child(n+11) .animate-continuous-flip {
+  animation-delay: calc((var(--child, 1) - 10) * 0.5s);
+}
+
+/* Quick Games Card Staggered Animations */
+.quick-game-card-wrapper:nth-child(1) .animate-continuous-flip {
+  animation-delay: 0s;
+}
+
+.quick-game-card-wrapper:nth-child(2) .animate-continuous-flip {
+  animation-delay: 0.5s;
+}
+
+.quick-game-card-wrapper:nth-child(3) .animate-continuous-flip {
+  animation-delay: 1s;
+}
+
+.quick-game-card-wrapper:nth-child(4) .animate-continuous-flip {
+  animation-delay: 1.5s;
+}
+
+.quick-game-card-wrapper:nth-child(5) .animate-continuous-flip {
+  animation-delay: 2s;
+}
+
+.quick-game-card-wrapper:nth-child(6) .animate-continuous-flip {
+  animation-delay: 2.5s;
+}
+
+.quick-game-card-wrapper:nth-child(7) .animate-continuous-flip {
+  animation-delay: 3s;
+}
+
+.quick-game-card-wrapper:nth-child(8) .animate-continuous-flip {
+  animation-delay: 3.5s;
+}
+
+.quick-game-card-wrapper:nth-child(9) .animate-continuous-flip {
+  animation-delay: 4s;
 }
 
 .margin-grid {
@@ -273,12 +388,12 @@
 
 // Button Styles
 button {
-  transition: all 0.3s ease;
+  // transition: all 0.3s ease;
 
-  &:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 10px rgba(244, 179, 49, 0.5);
-  }
+  // &:hover {
+  //   transform: scale(1.05);
+  //   box-shadow: 0 0 10px rgba(244, 179, 49, 0.5);
+  // }
 }
 
 .chat {
