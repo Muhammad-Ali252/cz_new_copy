@@ -1,82 +1,186 @@
-<div class="container mx-auto px-4 md:py-8 max-w-md">
-  <!-- Profile Header -->
-  <div class="flex flex-col items-center mb-12">
-    <div class="relative mb-4">
-      <img [src]="profileImage" alt="Profile Picture" class="w-28 h-28 rounded-full object-cover" />
-      <button (click)="saveUserProfileImage()" class="absolute bottom-0 right-0 bg-white rounded-full p-2 shadow-lg">
-        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z">
-          </path>
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z">
-          </path>
-        </svg>
-      </button>
+<div class="profile-page w-full max-w-[820px] mx-auto px-4 py-6 space-y-6">
+
+  <!-- ============ HEADER / BANNER CARD ============ -->
+  <div class="profile-card header-card overflow-hidden">
+    <!-- Cover banner -->
+    <div class="banner-wrap">
+      <img src="Images/profile/default-banner.jpg" alt="" class="banner-img" />
+      <div class="banner-fade"></div>
     </div>
-    <h1 class="text-2xl font-semibold text-white mb-1">{{ name }}</h1>
-    <p class="text-gray-400">{{ email }}</p>
-  </div>
 
-  <!-- Settings Section -->
-  <div class="space-y-6">
-    <h2 class="text-xl text-white mb-4">General</h2>
-
-    <!-- Menu Items -->
-    <div class="space-y-2">
-      <!-- Remove Image  -->
-      <a (click)="deleteUserProfileImage()"
-        class="flex items-center justify-between cursor-pointer p-4 rounded-lg bg-gray-400/50 hover:bg-gray-400/70 transition-colors">
-        <div class="flex items-center space-x-3">
-          <svg class="w-6 h-6 text-gray-400" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
-            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-            <g id="SVGRepo_iconCarrier">
-              <rect x="0" fill="none" width="24" height="24"></rect>
-              <g>
-                <path
-                  d="M20.587 3.423L22 4.837 20 6.84V18c0 1.105-.895 2-2 2H6.84l-2.007 2.006-1.414-1.414 17.167-17.17zM12.42 14.42l1 1 1-1c.63-.504 1.536-.456 2.11.11L18 16V8.84l-5.58 5.58zM15.16 6H6v6.38l2.19-2.19 1.39 1.39L4 17.163V6c0-1.105.895-2 2-2h11.162l-2 2z">
-                </path>
-              </g>
-            </g>
-          </svg>
-
-          <span class="text-white">Remove Image</span>
+    <!-- Info row (overlaps banner) -->
+    <div class="px-4 pb-4 -mt-8 flex flex-col sm:flex-row sm:items-end gap-3">
+      <!-- Avatar + change photo -->
+      <div class="flex flex-col items-center gap-1 shrink-0">
+        <div class="avatar-wrap relative group cursor-pointer" (click)="saveUserProfileImage()">
+          <div class="avatar-frame">
+            <img [src]="profileImage || defaultAvatar" alt="Profile Picture"
+              class="avatar-img object-cover" />
+          </div>
+          <!-- hover dim overlay -->
+          <div class="avatar-overlay"></div>
+          <!-- gold camera badge -->
+          <span class="avatar-badge" aria-hidden="true">
+            <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </span>
         </div>
-        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-      </a>
-      <!-- Change Password -->
-      <a (click)="changeRoute('/dashboard/changePass')"
-        class="flex items-center justify-between cursor-pointer p-4 rounded-lg bg-gray-400/50 hover:bg-gray-400/70 transition-colors">
-        <div class="flex items-center space-x-3">
-          <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z">
-            </path>
-          </svg>
-          <span class="text-white">Change Password</span>
-        </div>
-        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-      </a>
+        <button type="button" (click)="saveUserProfileImage()" class="change-photo mt-0.5">Change Photo</button>
+      </div>
 
-      <!-- Forgot Password -->
-      <a (click)="changeRoute('/ForgotPassword')"
-        class="flex items-center justify-between cursor-pointer p-4 rounded-lg bg-gray-400/50 hover:bg-gray-400/70 transition-colors">
-        <div class="flex items-center space-x-3">
-          <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
-            </path>
-          </svg>
-          <span class="text-white">Forgot Password</span>
-        </div>
-        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-      </a>
+      <!-- Name + username -->
+      <div class="pb-1 min-w-0 text-center sm:text-left">
+        <h1 class="name-h1 font-barlow text-white truncate">{{ name }}</h1>
+        <p class="username">{{ '@' + username }}</p>
+      </div>
     </div>
   </div>
+
+  <!-- ============ LEVEL / RANK CARD ============ -->
+  <div class="profile-card lvl-card p-4 relative overflow-hidden">
+    <!-- decorative top-left glow -->
+    <div class="lvl-card-glow"></div>
+
+    <div class="relative flex items-center gap-4">
+      <!-- Medal -->
+      <div class="lvl-badge shrink-0">
+        <img src="Images/profile/bronze.png" alt="Rank medal" class="medal" />
+      </div>
+
+      <!-- Right column -->
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="rank-name font-barlow">{{ rankName }}<span class="rank-level">· Level {{ level }}</span></p>
+            <p class="xp-line">{{ xp }} XP</p>
+          </div>
+          <button type="button" class="view-all">View All</button>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="xp-track mt-3">
+          <div class="xp-fill" [style.width.%]="xpPercent"></div>
+        </div>
+        <div class="flex items-center justify-between mt-1.5">
+          <span class="xp-pct">{{ xpPercent }}%</span>
+          <span class="xp-next">{{ xpToNext | number }} XP to {{ nextRank }}</span>
+        </div>
+
+        <!-- Perk chips -->
+        <div class="lvl-perk-row mt-3">
+          <div class="perk-chip">
+            <p class="pk-l">Score Redeem Limit</p>
+            <p class="pk-v">${{ scoreRedeemLimit }}</p>
+          </div>
+          <div class="perk-chip">
+            <p class="pk-l">Withdraw Limit</p>
+            <p class="pk-v">${{ withdrawLimit }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ACCOUNT INFO + BALANCES ============ -->
+  <div class="grid md:grid-cols-2 gap-6">
+
+    <!-- Account info -->
+    <div class="profile-card p-6">
+      <p class="caps-label mb-5">Account Info</p>
+
+      <div class="space-y-5">
+        <!-- Email -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="caps-label mb-1">Email</p>
+            <p class="font-jakarta text-white text-sm font-bold truncate">{{ email }}</p>
+          </div>
+          <button type="button" class="copy-btn" (click)="copyToClipboard(email, 'Email')" aria-label="Copy email">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Username -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="caps-label mb-1">Username</p>
+            <p class="font-jakarta text-white text-sm font-bold truncate">{{ '@' + username }}</p>
+          </div>
+          <button type="button" class="copy-btn" (click)="copyToClipboard(username, 'Username')"
+            aria-label="Copy username">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Country -->
+        <div class="min-w-0">
+          <p class="caps-label mb-1">Country</p>
+          <p class="font-jakarta text-white text-sm font-bold truncate">{{ country }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Balances -->
+    <div class="profile-card p-6 flex flex-col">
+      <p class="caps-label mb-5">Balances</p>
+
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="wallet-label"><span class="dot dot-gold"></span>Main Wallet</span>
+          <span class="font-inter gold-light text-sm font-black">${{ mainWallet | number: '1.2-2' }}</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="wallet-label"><span class="dot dot-green"></span>Bonus Wallet</span>
+          <span class="font-inter dollar-green text-sm font-black">${{ bonusWallet | number: '1.2-2' }}</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mt-auto pt-5">
+        <button type="button" class="btn-gold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M12 5v14M5 12h14" />
+          </svg>
+          Deposit
+        </button>
+        <button type="button" class="btn-ghost">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M19 12l-7 7-7-7" />
+          </svg>
+          Withdraw
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VERIFY IDENTITY BANNER ============ -->
+  <div class="profile-card p-5 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-4 min-w-0">
+      <div class="verify-icon shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <p class="font-barlow text-white font-black uppercase tracking-wide leading-tight">Verify Your Identity</p>
+        <p class="text-slate-400 text-sm truncate">Unlock card &amp; CashApp payments</p>
+      </div>
+    </div>
+    <button type="button" class="btn-gold shrink-0 whitespace-nowrap">
+      Verify Now
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </button>
+  </div>
+
 </div>

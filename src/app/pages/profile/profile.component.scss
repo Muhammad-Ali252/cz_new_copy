@@ -1,0 +1,429 @@
+/* ============================================================
+   app-profile — rushplays.com pixel-perfect rebuild
+   Fonts are scoped to this component only (Inter default),
+   leaving the app-wide Libre Franklin / Roboto untouched.
+   ============================================================ */
+
+:host {
+  display: block;
+  font-family: "Inter", sans-serif;
+  color: #ffffff;
+}
+
+/* ---- Font helpers ---- */
+.font-inter { font-family: "Inter", sans-serif; }
+.font-barlow { font-family: "Barlow Condensed", sans-serif; }
+.font-jakarta { font-family: "Plus Jakarta Sans", sans-serif; }
+
+/* ---- Accent colors ---- */
+.gold { color: #e7b53f; }
+.gold-dark { color: #e7b53f; }
+.gold-light { color: #f5cf6b; }
+.dollar-green { color: #34d399; }
+
+/* ---- Card surface (bg rgba(255,255,255,.03), 0.8px slate border, 24px radius) ---- */
+.profile-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 0.8px solid rgba(51, 65, 85, 0.3);
+  border-radius: 24px;
+}
+
+/* ---- Tiny uppercase caps label (Barlow Condensed 700, ~9.3px, spacing 1.3px) ---- */
+.caps-label {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 0.66rem;
+  line-height: 1.2;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+/* ============ HEADER / BANNER ============ */
+/* Header card uses a slightly larger 28px radius than the 24px cards below */
+.header-card {
+  border-radius: 28px;
+}
+
+.banner-wrap {
+  position: relative;
+  width: 100%;
+  height: 96px;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .banner-wrap { height: 128px; }
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Bottom fade so the info row reads cleanly over the banner */
+.banner-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: linear-gradient(to top, #1a1f2e, transparent);
+  pointer-events: none;
+}
+
+.avatar-wrap {
+  width: 64px;
+  height: 64px;
+}
+
+.avatar-frame {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  border: 2px solid #1a1f2e;
+  overflow: hidden;
+  background: #1a1f2e;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Dim overlay revealed on hover of the avatar */
+.avatar-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.group:hover .avatar-overlay { opacity: 1; }
+
+.avatar-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: #e7b53f;
+  color: #1a1f2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #1a1f2e;
+  box-shadow: 0 0 10px rgba(231, 181, 63, 0.35);
+}
+
+.change-photo {
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #f5cf6b;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:hover { opacity: 0.85; }
+}
+
+.name-h1 {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 24px;
+}
+
+@media (min-width: 640px) {
+  .name-h1 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+.username {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* ============ LEVEL / RANK ============ */
+/* Whole card is interactive — border lights up gold on hover */
+.lvl-card {
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: rgba(231, 181, 63, 0.4);
+  }
+}
+
+/* Decorative radial glow anchored to the top-left of the card */
+.lvl-card-glow {
+  position: absolute;
+  inset: -40% 40% auto -10%;
+  height: 160px;
+  background: radial-gradient(60% 60% at 30% 0%, rgba(231, 181, 63, 0.14), transparent 70%);
+  pointer-events: none;
+}
+
+.lvl-badge {
+  width: 56px;
+  height: 56px;
+}
+
+.lvl-badge .medal {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(231, 181, 63, 0.35));
+}
+
+@media (min-width: 768px) {
+  .lvl-badge,
+  .lvl-badge .medal {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.rank-name {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .rank-name { font-size: 20px; }
+}
+
+.rank-level {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f5cf6b;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.xp-line {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.view-all {
+  flex-shrink: 0;
+  color: #f5cf6b;
+  background: rgba(231, 181, 63, 0.1);
+  border: 0.8px solid rgba(231, 181, 63, 0.25);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.15px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover { background: rgba(231, 181, 63, 0.18); }
+}
+
+.xp-track {
+  position: relative;
+  width: 100%;
+  height: 9px;
+  background: rgba(10, 15, 29, 0.85);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.xp-fill {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  background: linear-gradient(90deg, #b8881f, #e7b53f 55%, #f5cf6b);
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(231, 181, 63, 0.6);
+  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* animated shine sweep */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: translateX(-100%);
+    animation: lvlShimmer 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes lvlShimmer {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(220%); }
+}
+
+.xp-pct {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b6c2d6;
+  font-variant-numeric: tabular-nums;
+}
+
+.xp-next {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Perk chips (Score Redeem / Withdraw limit) */
+.lvl-perk-row {
+  display: flex;
+  gap: 8px;
+}
+
+.perk-chip {
+  flex: 1 1 0%;
+  min-width: 0;
+  background: rgba(10, 15, 29, 0.6);
+  border: 0.8px solid rgba(51, 65, 85, 0.5);
+  border-radius: 10px;
+  padding: 7.2px 9.6px;
+}
+
+.pk-l {
+  font-family: "Inter", sans-serif;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.32px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #b6c2d6;
+}
+
+.pk-v {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  color: #e7b53f;
+  margin-top: 1px;
+}
+
+/* ============ BALANCES ============ */
+.wallet-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.dot-gold { background: #e7b53f; box-shadow: 0 0 6px rgba(231, 181, 63, 0.6); }
+.dot-green { background: #34d399; box-shadow: 0 0 6px rgba(52, 211, 153, 0.6); }
+
+/* ============ COPY BUTTON ============ */
+.copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 0.8px solid rgba(51, 65, 85, 0.4);
+  color: #94a3b8;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  &:hover { background: rgba(255, 255, 255, 0.08); color: #f5cf6b; }
+}
+
+/* ============ BUTTONS ============ */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #e7b53f;
+  color: #0a0e1f;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  box-shadow: 0 0 16px rgba(231, 181, 63, 0.2);
+  cursor: pointer;
+  transition: filter 0.2s ease;
+
+  &:hover { filter: brightness(1.05); }
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  color: #cbd5e1;
+  border: 0.8px solid rgba(51, 65, 85, 0.6);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover { background: rgba(255, 255, 255, 0.05); }
+}
+
+/* ============ VERIFY BANNER ============ */
+.verify-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(231, 181, 63, 0.12);
+  color: #e7b53f;
+}
