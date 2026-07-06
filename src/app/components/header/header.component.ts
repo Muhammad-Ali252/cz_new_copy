@@ -121,11 +121,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (result === 'unavailable') {
       this.toastr.info(
         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
-        'Install CASINOZE',
+        'Install Casinoze',
         { timeOut: 6000, positionClass: 'toast-top-center' }
       );
     } else if (result === 'accepted') {
-      this.toastr.success('App installed successfully!', 'CASINOZE', { timeOut: 3000 });
+      this.toastr.success('App installed successfully!', 'Casinoze', { timeOut: 3000 });
     }
   }
 
