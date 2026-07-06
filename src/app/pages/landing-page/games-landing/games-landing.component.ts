@@ -198,88 +198,125 @@ export class GamesLandingComponent {
   //     color: '#00dbde',
   //   },
   // ];
-quickGames: any[] = [
-  {
-    id: 5,
-    name: 'Aviator',
-    lookup: 'aviator',
-    image: 'Images/Avaitar.png',
-    redirectLink: '/dashboard/Avaitar',
-    color: '#00dbde',
-  },
-  {
-    id: 6,
-    name: 'Baccarat',
-    lookup: 'bacchrat',
-    image: 'Images/Baccarat.png',
-    redirectLink: '/dashboard/Baccaret',
-    color: '#00dbde',
-  },
-  {
-    id: 4,
-    name: 'Treasure',
-    lookup: 'Treasure',
-    image: 'Images/treasure-vault.png',
-    redirectLink: '/dashboard/TreasurePick',
-    color: '#00dbde',
-  },
-  {
-    id: 8,
-    name: 'Mines',
-    lookup: 'Mines',
-    image: '/bomb.png',
-    redirectLink: '/dashboard/Mines',
-    color: '#00dbde',
-  },
-  {
-    id: 9,
-    name: 'Plinko',
-    lookup: 'Plinko',
-    image: '/plinko.png',
-    redirectLink: '/dashboard/Plinko',
-    color: '#00dbde',
-  },
-  {
-    id: 7,
-    name: 'Roulette',
-    lookup: 'roulette',
-    image: '/Rouleet.png',
-    redirectLink: '/dashboard/Roulette',
-    color: '#00dbde',
-  },
-  {
-    id: 1,
-    name: 'Spin',
-    lookup: 'spinner',
-    image: 'Images/spin.png',
-    redirectLink: '/dashboard/spinner',
-    color: '#00dbde',
-  },
-  // {
-  //   id: 10,
-  //   name: 'Stack Builder',
-  //   lookup: 'StackBuilder',
-  //   image: 'Images/stack-builder.png',
-  //   redirectLink: '/dashboard/StackBuilder',
-  //   color: '#00dbde',
-  // },
-  {
-    id: 11,
-    name: 'Kino',
-    lookup: 'kino',
-    image: 'Images/keno.png',
-    redirectLink: '/dashboard/Keno',
-    color: '#00dbde',
-  },
-  {
-    id: 3,
-    name: 'Scratch',
-    lookup: 'scratch',
-    image: 'Images/sactrach.png',
-    redirectLink: '/dashboard/SectrechCards',
-    color: '#00dbde',
-  },
-];
+  quickGames: any[] = [
+    {
+      id: 5,
+      name: 'Aviator',
+      lookup: 'aviator',
+      image: 'Images/Avaitar.png',
+      redirectLink: '/dashboard/Avaitar',
+      bgclr: '#00dbde',
+      color2: '#00a0a0',
+      color3: '#004a4a',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play'
+    },
+    {
+      id: 6,
+      name: 'Baccarat',
+      lookup: 'bacchrat',
+      image: 'Images/Baccarat.png',
+      redirectLink: '/dashboard/Baccaret',
+      bgclr: '#7c3aed',
+      color2: '#6d28d9',
+      color3: '#5b21b6',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play'
+    },
+    {
+      id: 4,
+      name: 'Treasure',
+      lookup: 'Treasure',
+      image: 'Images/treasure-vault.png',
+      redirectLink: '/dashboard/TreasurePick',
+      bgclr: '#f59e0b',
+      color2: '#d97706',
+      color3: '#b45309',
+      bonus: 0,
+      isHot: true,
+      buttonText: 'Play'
+    },
+    {
+      id: 8,
+      name: 'Mines',
+      lookup: 'Mines',
+      image: '/bomb.png',
+      redirectLink: '/dashboard/Mines',
+      bgclr: '#ef4444',
+      color2: '#dc2626',
+      color3: '#b91c1c',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play'
+    },
+    {
+      id: 9,
+      name: 'Plinko',
+      lookup: 'Plinko',
+      image: '/plinko.png',
+      redirectLink: '/dashboard/Plinko',
+      bgclr: '#ec4899',
+      color2: '#db2777',
+      color3: '#be185d',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play'
+    },
+    {
+      id: 7,
+      name: 'Roulette',
+      lookup: 'roulette',
+      image: '/Rouleet.png',
+      redirectLink: '/dashboard/Roulette',
+      bgclr: '#06b6d4',
+      color2: '#0891b2',
+      color3: '#0e7490',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play'
+    },
+    {
+      id: 1,
+      name: 'Spin',
+      lookup: 'spinner',
+      image: 'Images/spin.png',
+      redirectLink: '/dashboard/spinner',
+      bgclr: '#10b981',
+      color2: '#059669',
+      color3: '#047857',
+      bonus: 0,
+      isHot: true,
+      buttonText: 'Play'
+    },
+    {
+      id: 11,
+      name: 'Kino',
+      lookup: 'kino',
+      image: 'Images/keno.png',
+      redirectLink: '/dashboard/Keno',
+      bgclr: '#3b82f6',
+      color2: '#2563eb',
+      color3: '#1d4ed8',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play'
+    },
+    {
+      id: 3,
+      name: 'Scratch',
+      lookup: 'scratch',
+      image: 'Images/sactrach.png',
+      redirectLink: '/dashboard/SectrechCards',
+      bgclr: '#f97316',
+      color2: '#ea580c',
+      color3: '#c2410c',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play'
+    },
+  ];
   // redirectTo(link: string) {
   //   if (link.startsWith('http')) {
   //     window.open(link, '_blank');
@@ -289,29 +326,29 @@ quickGames: any[] = [
   // }
 
   redirectTo(game: any) {
-  // 1. Handle external links
-  if (game.redirectLink.startsWith('http')) {
-    window.open(game.redirectLink, '_blank');
-    return;
-  }
-  // 2. Retrieve and parse data from LocalStorage
-  const storedGames = JSON.parse(localStorage.getItem('bis_offer') || '[]');
-  // 3. Find the specific game in the stored array
-  // Ensure the name in quickGames matches the GameName in your local storage
-  const gameStatus = storedGames.find((g: any) => g.GameName === game.lookup);
-  // 4. Check if game is on update
-  if (gameStatus && gameStatus.IsOnUpdate === 'True') {
-    // Show error (e.g., Alert, Snackbar, or Toast)
-       this.errorHandling.showAlert(
+    // 1. Handle external links
+    if (game.redirectLink.startsWith('http')) {
+      window.open(game.redirectLink, '_blank');
+      return;
+    }
+    // 2. Retrieve and parse data from LocalStorage
+    const storedGames = JSON.parse(localStorage.getItem('bis_offer') || '[]');
+    // 3. Find the specific game in the stored array
+    // Ensure the name in quickGames matches the GameName in your local storage
+    const gameStatus = storedGames.find((g: any) => g.GameName === game.lookup);
+    // 4. Check if game is on update
+    if (gameStatus && gameStatus.IsOnUpdate === 'True') {
+      // Show error (e.g., Alert, Snackbar, or Toast)
+      this.errorHandling.showAlert(
         'warning',
         'Game is under update!. Please try again later.',
       );
-    return;
-  }
+      return;
+    }
 
-  // 5. If everything is fine, proceed to navigate
-  this.router.navigate([game.redirectLink]);
-}
+    // 5. If everything is fine, proceed to navigate
+    this.router.navigate([game.redirectLink]);
+  }
 
   constructor(
     public router: Router,
@@ -525,7 +562,7 @@ quickGames: any[] = [
   }
 
   // Load more / pagination for featured games
-  showAllGames: boolean = false;
+  showAllGames: boolean = true;
   get displayedGames() {
     const sortedGames = [...this.filteredGames].sort(
       (a, b) => b.isHot - a.isHot,
@@ -837,113 +874,113 @@ quickGames: any[] = [
   }
 
 
-//   generateGameAccountIdentifier(CustomerName: string, gameId: any): string {
-//     // 1. Clean the name: Remove anything that isn't a letter or number
-//     let cleanedName = CustomerName.replace(/[^a-zA-Z0-9]/g, () => {
-//       return String.fromCharCode(97 + Math.floor(Math.random() * 26));
-//     });
+  //   generateGameAccountIdentifier(CustomerName: string, gameId: any): string {
+  //     // 1. Clean the name: Remove anything that isn't a letter or number
+  //     let cleanedName = CustomerName.replace(/[^a-zA-Z0-9]/g, () => {
+  //       return String.fromCharCode(97 + Math.floor(Math.random() * 26));
+  //     });
 
-//     // --- NEW FIX START ---
-//     // if only numbers
-//     if (/^\d+$/.test(cleanedName)) {
-//       // replce first 2 with alpahbet
-//       const randomChar1 = String.fromCharCode(97 + Math.floor(Math.random() * 26));
-//       const randomChar2 = String.fromCharCode(97 + Math.floor(Math.random() * 26));
+  //     // --- NEW FIX START ---
+  //     // if only numbers
+  //     if (/^\d+$/.test(cleanedName)) {
+  //       // replce first 2 with alpahbet
+  //       const randomChar1 = String.fromCharCode(97 + Math.floor(Math.random() * 26));
+  //       const randomChar2 = String.fromCharCode(97 + Math.floor(Math.random() * 26));
 
-//       cleanedName = randomChar1 + randomChar2 + cleanedName.slice(2);
-//     }
-//     // --- NEW FIX END ---
+  //       cleanedName = randomChar1 + randomChar2 + cleanedName.slice(2);
+  //     }
+  //     // --- NEW FIX END ---
 
-//     // Then take the first 5 chars
-//     let prefix: string = cleanedName.slice(0, 5).toLowerCase();
+  //     // Then take the first 5 chars
+  //     let prefix: string = cleanedName.slice(0, 5).toLowerCase();
 
-//     // 2. Pad if shorter than 5
-//     if (prefix.length < 5) {
-//       const charsNeeded = 5 - prefix.length;
-//       for (let i = 0; i < charsNeeded; i++) {
-//         prefix += String.fromCharCode(97 + Math.floor(Math.random() * 26));
-//       }
-//     }
+  //     // 2. Pad if shorter than 5
+  //     if (prefix.length < 5) {
+  //       const charsNeeded = 5 - prefix.length;
+  //       for (let i = 0; i < charsNeeded; i++) {
+  //         prefix += String.fromCharCode(97 + Math.floor(Math.random() * 26));
+  //       }
+  //     }
 
-//     // 3. Get game initials
-//     let gameInitials: string = this._utilsService.gameNameInitials(gameId);
+  //     // 3. Get game initials
+  //     let gameInitials: string = this._utilsService.gameNameInitials(gameId);
 
-//     // 4. Generate the 3 random components (2 digits, 1 letter)
-//     const digit1 = Math.floor(Math.random() * 10).toString();
-//     const digit2 = Math.floor(Math.random() * 10).toString();
-//     const letter = String.fromCharCode(97 + Math.floor(Math.random() * 26));
+  //     // 4. Generate the 3 random components (2 digits, 1 letter)
+  //     const digit1 = Math.floor(Math.random() * 10).toString();
+  //     const digit2 = Math.floor(Math.random() * 10).toString();
+  //     const letter = String.fromCharCode(97 + Math.floor(Math.random() * 26));
 
-//     // 5. Place them in an array and shuffle
-//     let components = [digit1, digit2, letter];
-//     for (let i = components.length - 1; i > 0; i--) {
-//       const j = Math.floor(Math.random() * (i + 1));
-//       [components[i], components[j]] = [components[j], components[i]];
-//     }
+  //     // 5. Place them in an array and shuffle
+  //     let components = [digit1, digit2, letter];
+  //     for (let i = components.length - 1; i > 0; i--) {
+  //       const j = Math.floor(Math.random() * (i + 1));
+  //       [components[i], components[j]] = [components[j], components[i]];
+  //     }
 
-//     // 6. Join the shuffled components and return
-//     const randomPart = components.join('');
-//     return `${prefix}${randomPart}${gameInitials}`;
-// }
+  //     // 6. Join the shuffled components and return
+  //     const randomPart = components.join('');
+  //     return `${prefix}${randomPart}${gameInitials}`;
+  // }
 
-generateGameAccountIdentifier(CustomerName: string, gameId: any): string {
-  // 1. Clean the name: Replace special characters with random letters
-  let cleanedName = CustomerName.replace(/[^a-zA-Z0-9]/g, () => {
-    return String.fromCharCode(97 + Math.floor(Math.random() * 26));
-  });
+  generateGameAccountIdentifier(CustomerName: string, gameId: any): string {
+    // 1. Clean the name: Replace special characters with random letters
+    let cleanedName = CustomerName.replace(/[^a-zA-Z0-9]/g, () => {
+      return String.fromCharCode(97 + Math.floor(Math.random() * 26));
+    });
 
-  // If username starts with a number,
-  // replace first 2 characters with random letters
-  if (/^\d/.test(cleanedName)) {
-    const randomChar1 = String.fromCharCode(
-      97 + Math.floor(Math.random() * 26)
-    );
-    const randomChar2 = String.fromCharCode(
-      97 + Math.floor(Math.random() * 26)
-    );
+    // If username starts with a number,
+    // replace first 2 characters with random letters
+    if (/^\d/.test(cleanedName)) {
+      const randomChar1 = String.fromCharCode(
+        97 + Math.floor(Math.random() * 26)
+      );
+      const randomChar2 = String.fromCharCode(
+        97 + Math.floor(Math.random() * 26)
+      );
 
-    if (cleanedName.length >= 2) {
-      cleanedName =
-        randomChar1 +
-        randomChar2 +
-        cleanedName.slice(2);
-    } else {
-      cleanedName = randomChar1 + randomChar2;
+      if (cleanedName.length >= 2) {
+        cleanedName =
+          randomChar1 +
+          randomChar2 +
+          cleanedName.slice(2);
+      } else {
+        cleanedName = randomChar1 + randomChar2;
+      }
     }
-  }
 
-  // Then take the first 5 chars
-  let prefix: string = cleanedName.slice(0, 5).toLowerCase();
+    // Then take the first 5 chars
+    let prefix: string = cleanedName.slice(0, 5).toLowerCase();
 
-  // Pad if shorter than 5
-  while (prefix.length < 5) {
-    prefix += String.fromCharCode(
+    // Pad if shorter than 5
+    while (prefix.length < 5) {
+      prefix += String.fromCharCode(
+        97 + Math.floor(Math.random() * 26)
+      );
+    }
+
+    // Get game initials
+    const gameInitials: string =
+      this._utilsService.gameNameInitials(gameId);
+
+    // Generate the 3 random components (2 digits, 1 letter)
+    const digit1 = Math.floor(Math.random() * 10).toString();
+    const digit2 = Math.floor(Math.random() * 10).toString();
+    const letter = String.fromCharCode(
       97 + Math.floor(Math.random() * 26)
     );
+
+    // Shuffle components
+    const components = [digit1, digit2, letter];
+
+    for (let i = components.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [components[i], components[j]] = [components[j], components[i]];
+    }
+
+    const randomPart = components.join('');
+
+    return `${prefix}${randomPart}${gameInitials}`;
   }
-
-  // Get game initials
-  const gameInitials: string =
-    this._utilsService.gameNameInitials(gameId);
-
-  // Generate the 3 random components (2 digits, 1 letter)
-  const digit1 = Math.floor(Math.random() * 10).toString();
-  const digit2 = Math.floor(Math.random() * 10).toString();
-  const letter = String.fromCharCode(
-    97 + Math.floor(Math.random() * 26)
-  );
-
-  // Shuffle components
-  const components = [digit1, digit2, letter];
-
-  for (let i = components.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [components[i], components[j]] = [components[j], components[i]];
-  }
-
-  const randomPart = components.join('');
-
-  return `${prefix}${randomPart}${gameInitials}`;
-}
 
   ///////////////////////////Hitting Hot Games
 
