@@ -126,78 +126,133 @@ export class GamesLandingComponent {
     },
   ];
 
+
   // quickGames: any[] = [
   //   {
   //     id: 5,
   //     name: 'Aviator',
+  //     lookup: 'aviator',
   //     image: 'Images/Avaitar.png',
   //     redirectLink: '/dashboard/Avaitar',
-  //     color: '#00dbde',
+  //     bgclr: '#00dbde',
+  //     color2: '#00a0a0',
+  //     color3: '#004a4a',
+  //     bonus: 0,
+  //     isHot: false,
+  //     buttonText: 'Play'
   //   },
   //   {
   //     id: 6,
   //     name: 'Baccarat',
+  //     lookup: 'bacchrat',
   //     image: 'Images/Baccarat.png',
   //     redirectLink: '/dashboard/Baccaret',
-  //     color: '#00dbde',
+  //     bgclr: '#7c3aed',
+  //     color2: '#6d28d9',
+  //     color3: '#5b21b6',
+  //     bonus: 0,
+  //     isHot: false,
+  //     buttonText: 'Play'
   //   },
   //   {
   //     id: 4,
   //     name: 'Treasure',
+  //     lookup: 'Treasure',
   //     image: 'Images/treasure-vault.png',
   //     redirectLink: '/dashboard/TreasurePick',
-  //     color: '#00dbde',
+  //     bgclr: '#f59e0b',
+  //     color2: '#d97706',
+  //     color3: '#b45309',
+  //     bonus: 0,
+  //     isHot: true,
+  //     buttonText: 'Play'
   //   },
   //   {
   //     id: 8,
   //     name: 'Mines',
+  //     lookup: 'Mines',
   //     image: '/bomb.png',
   //     redirectLink: '/dashboard/Mines',
-  //     color: '#00dbde',
+  //     bgclr: '#ef4444',
+  //     color2: '#dc2626',
+  //     color3: '#b91c1c',
+  //     bonus: 0,
+  //     isHot: false,
+  //     buttonText: 'Play'
   //   },
   //   {
   //     id: 9,
   //     name: 'Plinko',
+  //     lookup: 'Plinko',
   //     image: '/plinko.png',
   //     redirectLink: '/dashboard/Plinko',
-  //     color: '#00dbde',
+  //     bgclr: '#ec4899',
+  //     color2: '#db2777',
+  //     color3: '#be185d',
+  //     bonus: 0,
+  //     isHot: false,
+  //     buttonText: 'Play'
   //   },
   //   {
   //     id: 7,
   //     name: 'Roulette',
+  //     lookup: 'roulette',
   //     image: '/Rouleet.png',
   //     redirectLink: '/dashboard/Roulette',
-  //     color: '#00dbde',
+  //     bgclr: '#06b6d4',
+  //     color2: '#0891b2',
+  //     color3: '#0e7490',
+  //     bonus: 0,
+  //     isHot: false,
+  //     buttonText: 'Play'
   //   },
   //   {
   //     id: 1,
   //     name: 'Spin',
+  //     lookup: 'spinner',
   //     image: 'Images/spin.png',
   //     redirectLink: '/dashboard/spinner',
-  //     color: '#00dbde',
-  //   },
-  //   {
-  //     id: 10,
-  //     name: 'Stack Builder',
-  //     image: 'Images/stack-builder.png',
-  //     redirectLink: '/dashboard/StackBuilder',
-  //     color: '#00dbde',
+  //     bgclr: '#10b981',
+  //     color2: '#059669',
+  //     color3: '#047857',
+  //     bonus: 0,
+  //     isHot: true,
+  //     buttonText: 'Play'
   //   },
   //   {
   //     id: 11,
   //     name: 'Kino',
+  //     lookup: 'kino',
   //     image: 'Images/keno.png',
   //     redirectLink: '/dashboard/Keno',
-  //     color: '#00dbde',
+  //     bgclr: '#3b82f6',
+  //     color2: '#2563eb',
+  //     color3: '#1d4ed8',
+  //     bonus: 0,
+  //     isHot: false,
+  //     buttonText: 'Play'
   //   },
   //   {
   //     id: 3,
   //     name: 'Scratch',
+  //     lookup: 'scratch',
   //     image: 'Images/sactrach.png',
   //     redirectLink: '/dashboard/SectrechCards',
-  //     color: '#00dbde',
+  //     bgclr: '#f97316',
+  //     color2: '#ea580c',
+  //     color3: '#c2410c',
+  //     bonus: 0,
+  //     isHot: false,
+  //     buttonText: 'Play'
   //   },
   // ];
+  // redirectTo(link: string) {
+  //   if (link.startsWith('http')) {
+  //     window.open(link, '_blank');
+  //   } else {
+  //     this.router.navigate([link]);
+  //   }
+  // }
   quickGames: any[] = [
     {
       id: 5,
@@ -205,9 +260,9 @@ export class GamesLandingComponent {
       lookup: 'aviator',
       image: 'Images/Avaitar.png',
       redirectLink: '/dashboard/Avaitar',
-      bgclr: '#00dbde',
-      color2: '#00a0a0',
-      color3: '#004a4a',
+      bgclr: '#00E5FF',
+      color2: '#00B8D4',
+      color3: '#006064',
       bonus: 0,
       isHot: false,
       buttonText: 'Play'
@@ -218,9 +273,9 @@ export class GamesLandingComponent {
       lookup: 'bacchrat',
       image: 'Images/Baccarat.png',
       redirectLink: '/dashboard/Baccaret',
-      bgclr: '#7c3aed',
-      color2: '#6d28d9',
-      color3: '#5b21b6',
+      bgclr: '#A855F7',
+      color2: '#7E22CE',
+      color3: '#4C1D95',
       bonus: 0,
       isHot: false,
       buttonText: 'Play'
@@ -231,9 +286,9 @@ export class GamesLandingComponent {
       lookup: 'Treasure',
       image: 'Images/treasure-vault.png',
       redirectLink: '/dashboard/TreasurePick',
-      bgclr: '#f59e0b',
-      color2: '#d97706',
-      color3: '#b45309',
+      bgclr: '#FFD54F',
+      color2: '#F59E0B',
+      color3: '#B45309',
       bonus: 0,
       isHot: true,
       buttonText: 'Play'
@@ -244,9 +299,9 @@ export class GamesLandingComponent {
       lookup: 'Mines',
       image: '/bomb.png',
       redirectLink: '/dashboard/Mines',
-      bgclr: '#ef4444',
-      color2: '#dc2626',
-      color3: '#b91c1c',
+      bgclr: '#FF5252',
+      color2: '#E53935',
+      color3: '#8B0000',
       bonus: 0,
       isHot: false,
       buttonText: 'Play'
@@ -257,9 +312,9 @@ export class GamesLandingComponent {
       lookup: 'Plinko',
       image: '/plinko.png',
       redirectLink: '/dashboard/Plinko',
-      bgclr: '#ec4899',
-      color2: '#db2777',
-      color3: '#be185d',
+      bgclr: '#FF4FA3',
+      color2: '#EC4899',
+      color3: '#9D174D',
       bonus: 0,
       isHot: false,
       buttonText: 'Play'
@@ -270,9 +325,9 @@ export class GamesLandingComponent {
       lookup: 'roulette',
       image: '/Rouleet.png',
       redirectLink: '/dashboard/Roulette',
-      bgclr: '#06b6d4',
-      color2: '#0891b2',
-      color3: '#0e7490',
+      bgclr: '#38BDF8',
+      color2: '#0284C7',
+      color3: '#075985',
       bonus: 0,
       isHot: false,
       buttonText: 'Play'
@@ -283,9 +338,9 @@ export class GamesLandingComponent {
       lookup: 'spinner',
       image: 'Images/spin.png',
       redirectLink: '/dashboard/spinner',
-      bgclr: '#10b981',
-      color2: '#059669',
-      color3: '#047857',
+      bgclr: '#34D399',
+      color2: '#10B981',
+      color3: '#065F46',
       bonus: 0,
       isHot: true,
       buttonText: 'Play'
@@ -296,9 +351,9 @@ export class GamesLandingComponent {
       lookup: 'kino',
       image: 'Images/keno.png',
       redirectLink: '/dashboard/Keno',
-      bgclr: '#3b82f6',
-      color2: '#2563eb',
-      color3: '#1d4ed8',
+      bgclr: '#60A5FA',
+      color2: '#2563EB',
+      color3: '#1E3A8A',
       bonus: 0,
       isHot: false,
       buttonText: 'Play'
@@ -309,22 +364,14 @@ export class GamesLandingComponent {
       lookup: 'scratch',
       image: 'Images/sactrach.png',
       redirectLink: '/dashboard/SectrechCards',
-      bgclr: '#f97316',
-      color2: '#ea580c',
-      color3: '#c2410c',
+      bgclr: '#FB923C',
+      color2: '#F97316',
+      color3: '#9A3412',
       bonus: 0,
       isHot: false,
       buttonText: 'Play'
-    },
+    }
   ];
-  // redirectTo(link: string) {
-  //   if (link.startsWith('http')) {
-  //     window.open(link, '_blank');
-  //   } else {
-  //     this.router.navigate([link]);
-  //   }
-  // }
-
   redirectTo(game: any) {
     // 1. Handle external links
     if (game.redirectLink.startsWith('http')) {

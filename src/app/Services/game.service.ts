@@ -49,9 +49,9 @@ export class GameService {
       buttonText: 'Add Player',
       downloadLink: 'https://download.gamevault999.com/',
       isHot: false,
-      bgclr: "#00dbde",
-      color2: "#4facfe",
-      color3: "#00c853"
+      bgclr: "#EA4168",
+      color2: "#8F5BEC",
+      color3: "#1C9CEA"
     },
     {
       id: 3,
@@ -64,9 +64,9 @@ export class GameService {
       downloadLink: 'https://www.goldentreasure.mobi/',
       provider: 'Golden',
       isHot: false,
-      bgclr: "#00dbde",
-      color2: "#ffcc00",
-      color3: "#00c853"
+      bgclr: "#EA4168",
+      color2: "#8F5BEC",
+      color3: "#1C9CEA"
     },
     {
       id: 4,
@@ -78,9 +78,9 @@ export class GameService {
       downloadLink: 'https://dl.juwa777.com/',
       provider: 'Juwa',
       isHot: false,
-      bgclr: "#00dbde",
-      color2: "#00c853",
-      color3: "#7B1FA2"
+      bgclr: "#EA4168",
+      color2: "#8F5BEC",
+      color3: "#1C9CEA"
     },
     {
       id: 5,
@@ -93,9 +93,9 @@ export class GameService {
       downloadLink: 'https://www.ultrapanda.mobi/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: "#FF4B6E",
-      color2: "#8A4DFF",
-      color3: "#2196F3"
+      bgclr: "#0CC869",
+      color2: "#17a960",
+      color3: "#633A8D"
     },
     {
       id: 6,
@@ -107,9 +107,9 @@ export class GameService {
       downloadLink: 'https://www.vblink777.club/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#00d2ff',
-      color3: '#7B1FA2'
+      bgclr: '#F10707',
+      color2: '#C95252',
+      color3: '#730999'
     },
     {
       id: 7,
@@ -121,9 +121,9 @@ export class GameService {
       downloadLink: 'http://m.lasvegassweeps.com/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: "#8E54E9",
-      color2: "#6A11CB",
-      color3: "#FF8C00"
+      bgclr: "#1AD4EF",
+      color2: "#FFC800",
+      color3: "#b951b2"
     },
     {
       id: 8,
@@ -135,9 +135,9 @@ export class GameService {
       downloadLink: 'https://www.gameroom777.com/',
       provider: 'Game Vault',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#fc00ff',
-      color3: '#00c853'
+      bgclr: '#0C101D',
+      color2: '#413B5D',
+      color3: '#101525'
     },
     {
       id: 9,
@@ -149,9 +149,9 @@ export class GameService {
       downloadLink: 'https://milkywayapp.xyz/',
       provider: 'Milky',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#ffd200',
-      color3: '#00c853'
+      bgclr: '#BCD2DF',
+      color2: '#5C554E',
+      color3: '#89D3D4'
     },
     {
       id: 10,
@@ -163,9 +163,9 @@ export class GameService {
       downloadLink: 'http://start.firekirin.xyz:8580/',
       provider: 'Fire Kirin',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#e100ff',
-      color3: '#00c853'
+      bgclr: '#25FC65',
+      color2: '#37B55C',
+      color3: '#ADB8B0'
     },
     {
       id: 11,
@@ -177,9 +177,9 @@ export class GameService {
       downloadLink: 'http://start.orionstars.vip:8580/',
       provider: 'Orion',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#afa16a',
-      color3: '#00c853'
+      bgclr: '#A1BBAA',
+      color2: '#ACC6B1',
+      color3: '#1E203B'
     },
     {
       id: 12,
@@ -191,9 +191,9 @@ export class GameService {
       downloadLink: 'https://yolo777.game/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#0575e6',
-      color3: '#00c853'
+      bgclr: '#0BEAD7',
+      color2: '#01EEB9',
+      color3: '#1B2FDF'
     },
     {
       id: 13,
@@ -206,9 +206,9 @@ export class GameService {
       downloadLink: 'https://www.cashmachine777.com/m',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#5b86e5',
-      color3: '#00c853'
+      bgclr: '#A0B2D5',
+      color2: '#254E5B',
+      color3: '#232667'
     },
     {
       id: 14,
@@ -259,9 +259,9 @@ export class GameService {
       downloadLink: 'http://www.mrallinone777.com',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#5fe3fa',
-      color3: '#00c853'
+      bgclr: '#425293',
+      color2: '#17164B',
+      color3: '#8DB4EC'
     },
     {
       id: 18,
@@ -273,9 +273,9 @@ export class GameService {
       downloadLink: 'http://www.cashfrenzy777.com/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#4a00e0',
-      color3: '#00c853'
+      bgclr: '#2CCAC5',
+      color2: '#1A4E8F',
+      color3: '#309EB7'
     },
     {
       id: 19,
@@ -287,9 +287,9 @@ export class GameService {
       downloadLink: 'http://www.mafia77777.com',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#1E1CB0',
-      color3: '#00c853'
+      bgclr: '#7851DA',
+      color2: '#9066B2',
+      color3: '#F58C1E'
     },
     {
       id: 20,
@@ -368,9 +368,9 @@ export class GameService {
       downloadLink: 'https://m.juwa2.com/',
       provider: 'Juwa',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#00c853',
-      color3: '#7B1FA2'
+      bgclr: "#EA4168",
+      color2: "#8F5BEC",
+      color3: "#1C9CEA"
     },
   ];
   constructor(
