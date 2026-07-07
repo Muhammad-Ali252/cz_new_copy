@@ -495,7 +495,7 @@ export class GamesLandingComponent {
         ? 'Play Now'
         : game.IsOnUpdate
           ? 'On Update'
-          : 'Add Player';
+          : 'Play';
     });
     this.scoreForm = this.fb.group({
       PlayerName: ['', Validators.required],
@@ -713,7 +713,7 @@ export class GamesLandingComponent {
             const matchedGame = getPlayerGames.find(
               (matchingGame: any) => matchingGame.GameName === game.name,
             );
-            game.buttonText = matchedGame ? 'Play Now' : 'Add Player';
+            game.buttonText = matchedGame ? 'Play Now' : 'Play';
             game.IsOnUpdate = matchedGame ? matchedGame.IsOnUpdate : 'False';
           });
           if (isAddPlayer != 0) {

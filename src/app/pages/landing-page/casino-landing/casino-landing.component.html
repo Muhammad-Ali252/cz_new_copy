@@ -1,8 +1,8 @@
 <div class="mx-auto my-4 px-4 sm:px-6">
-  <div class="relative overflow-hidden  border-b border-[#EAB308]/30
-           bg-[#0b2b0b]
-           px-4 sm:px-6 py-3
-           flex items-center justify-between">
+  <div class="relative overflow-hidden border-b border-[#EAB308]/30
+              bg-[#0b2b0b]
+              px-4 sm:px-6 py-3
+              flex items-center justify-between">
 
     <!-- Background Pattern -->
     <div class="absolute inset-0 opacity-10 pointer-events-none">
@@ -12,47 +12,39 @@
     </div>
 
     <!-- Left -->
-    <div class="relative flex items-center gap-4">
+    <div class="relative flex items-center gap-3 sm:gap-4">
 
       <!-- Icon -->
-      <div class="w-12 h-12 rounded-xl border border-[#8b7d2b]
-               bg-[#1d3a12]
-               flex items-center justify-center
-               shadow-[0_0_12px_rgba(255,190,0,.25)]">
-        <span class="text-xl">🎁</span>
+      <div class=" hidden md:block w-10 h-10 sm:w-12 sm:h-12 rounded-xl border border-[#8b7d2b]
+                  bg-[#1d3a12]
+                  flex items-center justify-center
+                  shadow-[0_0_12px_rgba(255,190,0,.25)]">
+        <span class="flex items-center justify-center
+               w-full h-full
+               text-lg sm:text-xl
+               leading-none">
+          🎁
+        </span>
       </div>
 
       <!-- Text -->
       <div class="leading-tight">
 
+        <!-- Mobile font smaller, Desktop same -->
         <h3 class="font-bold uppercase tracking-wide
-                 text-[#ffd54d] text-sm">
-          Claim
+                   text-[#ffd54d]
+                   text-xs sm:text-sm">
+          Claim <br class="sm:hidden">
           Referral Bonus
         </h3>
 
+        <!-- Desktop Only -->
         <div class="hidden md:block">
           <p class="text-[#d7d7d7] text-sm">
             Invite friends and
             <span class="text-[#ffe35a] font-semibold">
               Earn a {{refPercentage}}% bonus
             </span>
-            on each of their
-            <span class="text-[#ffe35a] font-semibold">
-              first {{refCount}} deposits!
-            </span>
-          </p>
-        </div>
-
-        <div class="md:hidden">
-          <p class="text-[10px] text-gray-300">
-            Invite friends and
-            <span class="text-[#ffe35a] font-semibold">
-              Earn a {{refPercentage}}% bonus
-            </span>
-          </p>
-
-          <p class="text-[10px] text-gray-300">
             on each of their
             <span class="text-[#ffe35a] font-semibold">
               first {{refCount}} deposits!
@@ -73,13 +65,15 @@
              text-black
              font-bold
              uppercase
-             text-sm
+             text-[10px] sm:text-sm
              rounded-lg
-             px-2 py-2
+             px-2 sm:px-3
+             py-2
              shadow-[0_0_18px_rgba(245,184,43,.45)]
              transition" (click)="triggerReferalModal()">
 
       Claim Bonus <span class="font-bold">→</span>
+
     </button>
 
   </div>
