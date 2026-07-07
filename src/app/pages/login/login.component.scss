@@ -158,30 +158,33 @@
   box-sizing: border-box;
 
   i {
-      position: absolute;
-  left: 0.9rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #94a3b8;
-  font-size: 0.9rem;
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.95rem;
+    pointer-events: none;
   }
 }
 
 .login-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 0.65rem 2.5rem 0.65rem 2.2rem; // 👈 space for left icon + right toggle
-  background: rgba(10, 15, 29, 0.8);
-  border: 1px solid rgba(51, 65, 85, 0.6);
-  border-radius: 8px;
-  color: rgb(226, 232, 240);
+  padding: 0.6rem 0.75rem 0.6rem 2.2rem ; 
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.5rem;
+  color: #ffffff;
   outline: none;
-  font-size: 0.78rem;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  transition: border-color 0.2s;
+  font-size: 0.9rem;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  transition: all 0.2s ease;
 
   &:focus {
-    border-color: rgba(231, 181, 63, 0.6); // 👈 golden focus like reference
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(245, 188, 63, 0.1);
   }
 
   &::placeholder {
@@ -189,25 +192,18 @@
   }
 }
 
-.password-group {
-  position: relative;
-}
-
-.toggle-btn {
+.password-toggle {
   position: absolute;
+  right: 1rem;
   top: 50%;
-  right: 0.7rem;
   transform: translateY(-50%);
-  background: none;
-  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.95rem;
   cursor: pointer;
-  color: #94a3b8;
-  display: flex;
-  padding: 0;
-  transition: color 0.15s;
+  transition: color 0.2s;
 
   &:hover {
-    color: #e7b53f;
+    color: rgba(255, 255, 255, 0.7);
   }
 }
 
