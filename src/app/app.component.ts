@@ -384,17 +384,22 @@ showRetryPopup(canRequest: boolean) {
   const retryTime = localStorage.getItem('notif_retry_after');
 
   Swal.fire({
-    title: '<span style="color: #e7b53f; font-family: \'Plus Jakarta Sans\', sans-serif; font-weight: 700;">Notifications Disabled</span>',
+    title: '<p class="spin-heading text-2xl font-black text-white leading-none pt-2" style="font-family: \'Plus Jakarta Sans\', sans-serif;">Notifications Disabled</p>',
     html: `
-      <div class="flex flex-col items-center justify-center pt-3 pb-2 text-center" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-        <div class="w-20 h-20 bg-gradient-to-tr from-[rgba(231,181,63,0.04)] to-[rgba(231,181,63,0.12)] border-2 border-[rgba(231,181,63,0.25)] rounded-full flex items-center justify-center mb-5 animate-pulse shadow-inner">
-          <span class="material-icons text-[#e7b53f] text-4xl font-light">info</span>
+      <div class="flex flex-col items-center justify-center pt-2 pb-1 text-center" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        
+        <!-- Icon Wrapper matching the Prize UI drop-shadow & style -->
+        <div class="w-[72px] h-[72px] rounded-[24px] flex items-center justify-center mb-4 transition-all"
+             style="background: rgba(231,181,63,.1); border: 1px solid rgba(231,181,63,.3); filter: drop-shadow(0 4px 10px rgba(231,181,63,.4));">
+          <span class="material-icons text-[#e7b53f] text-4xl animate-pulse">info</span>
         </div>
 
-        <p style="color: #94a3b8; font-size: 0.82rem; max-width: 280px; margin-bottom: 1.25rem; font-weight: 500; line-height: 1.5;">
+        <!-- Subtitle/Message matching text-slate-300 -->
+        <p class="text-sm text-slate-300 leading-relaxed px-2 mb-5">
           Enable notifications to stay updated with alerts and offers.
         </p>
 
+        <!-- Instruction Guide Box matching the inner styling -->
         <div class="w-full text-left p-4 rounded-xl transition-all" 
              style="background: #080c10; border: 1px solid rgba(231, 181, 63, 0.15); color: #e2e8f0; font-size: 0.78rem; line-height: 1.4;">
           ${this.modalText}
@@ -408,26 +413,39 @@ showRetryPopup(canRequest: boolean) {
     color: '#e2e8f0',
     customClass: {
       popup: 'rounded-3xl border p-6 max-w-sm shadow-2xl backdrop-blur-md',
-      confirmButton: 'w-full py-3 px-4 font-extrabold text-sm rounded-xl transition-all active:scale-[0.98]',
-      cancelButton: 'w-full py-3 px-4 bg-transparent text-slate-400 font-bold text-sm rounded-xl mt-2 transition-all',
-      actions: 'flex flex-col w-full gap-1 mt-4'
+      confirmButton: 'w-full py-3 rounded-xl font-black text-sm uppercase tracking-[.12em] spin-heading transition-all active:scale-[0.98]',
+      cancelButton: 'w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-[.1em] text-slate-300 mt-2.5 transition-all',
+      actions: 'flex flex-col w-full gap-2.5 mt-6' // Matches the "mt-6 flex flex-col gap-2.5" exactly
     },
     didOpen: (popup) => {
-      popup.style.borderColor = 'rgba(231, 181, 63, 0.25)';
+      popup.style.borderColor = 'rgba(231, 181, 63, 0.2)';
       const confirmBtn = popup.querySelector('.swal2-confirm') as HTMLElement;
       const cancelBtn = popup.querySelector('.swal2-cancel') as HTMLElement;
       
+      // Primary Button Styles (Same as Done button)
       if (confirmBtn) {
-        confirmBtn.style.background = 'rgba(231, 181, 63, 0.08)';
-        confirmBtn.style.border = '1px solid rgba(231, 181, 63, 0.3)';
-        confirmBtn.style.color = '#e7b53f';
-        confirmBtn.onmouseover = () => confirmBtn.style.background = 'rgba(231, 181, 63, 0.15)';
-        confirmBtn.onmouseout = () => confirmBtn.style.background = 'rgba(231, 181, 63, 0.08)';
+        confirmBtn.style.background = '#e7b53f';
+        confirmBtn.style.color = '#0a0f1d';
+        confirmBtn.style.boxShadow = '0 0 20px rgba(231,181,63,.3)';
+        confirmBtn.style.border = 'none';
+        
+        confirmBtn.onmouseover = () => confirmBtn.style.background = '#f5cf6b';
+        confirmBtn.onmouseout = () => confirmBtn.style.background = '#e7b53f';
       }
+      
+      // Secondary Button Styles (Same as Go to my wallet button)
       if (cancelBtn) {
-        cancelBtn.style.border = '1px solid rgba(148, 163, 184, 0.15)';
-        cancelBtn.onmouseover = () => { cancelBtn.style.background = 'rgba(255,255,255,0.03)'; cancelBtn.style.color = '#e2e8f0'; };
-        cancelBtn.onmouseout = () => { cancelBtn.style.background = 'transparent'; cancelBtn.style.color = '#94a3b8'; };
+        cancelBtn.style.background = 'rgba(51,65,85,.4)';
+        cancelBtn.style.border = '1px solid rgba(71,85,105,.4)';
+        
+        cancelBtn.onmouseover = () => { 
+          cancelBtn.style.background = 'rgba(51,65,85,.6)'; 
+          cancelBtn.style.color = '#ffffff'; 
+        };
+        cancelBtn.onmouseout = () => { 
+          cancelBtn.style.background = 'rgba(51,65,85,.4)'; 
+          cancelBtn.style.color = '#cbd5e1'; 
+        };
       }
     },
     showClass: {
