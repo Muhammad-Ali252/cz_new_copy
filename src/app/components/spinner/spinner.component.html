@@ -2,39 +2,22 @@
   <div class="spin-aura"></div>
 
   @if (showHeaderSection) {
-    <div
-      class="relative z-[1] flex flex-wrap justify-end items-center gap-3 mb-3"
-    >
-      @if (
-        fresspinWindowIsOpen && !freeSpinAvailable && freeSpinRemainingTime > 0
-      ) {
-        <div class="header-timer-pill">
-          <span class="header-timer-label">Next Free Spin</span>
-          <span class="header-timer-value tabular-nums">{{
-            freeSpinFormattedTime
-          }}</span>
-        </div>
-      }
-      <button class="playbook-btn" (click)="showGuide()">
-        <span class="relative z-10 tracking-wide">Playbook</span>
-      </button>
-    </div>
+    <button class="playbook-btn" (click)="showGuide()">
+      <span class="relative z-10 tracking-wide">Playbook</span>
+    </button>
+  }
 
-    <div class="relative z-[1] text-center mb-5 md:mb-7">
-      <span class="badge-pill">
-        <span
-          class="pulse-dot"
-          [class.pulse-dot--warn]="!fresspinWindowIsOpen"
-        ></span>
-        @if (freeSpinAvailable) {
-          FREE SPIN AVAILABLE
-        } @else if (!fresspinWindowIsOpen) {
-          DEPOSIT TO UNLOCK FREE SPIN
-        } @else {
-          NEXT FREE SPIN SOON
-        }
+  @if (showHeaderSection) {
+    <div class="spin-intro">
+      <span class="welcome-badge">
+        <span class="welcome-dot"></span>
+        Welcome bonus — your first spin is free
       </span>
-      <h1 class="spin-heading">Unlock Exclusive Rewards with Every Spin!</h1>
+      <h1 class="spin-title">Spin <span class="amp">&amp;</span> Win</h1>
+      <p class="spin-subtitle">
+        Give the wheel a spin and win instant rewards. Your welcome prize lands
+        in your <span class="bonus-wallet">Bonus Wallet</span>.
+      </p>
     </div>
   }
 
@@ -108,20 +91,22 @@
       </p>
     }
 
-    <div class="spin-card w-full p-4">
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="stat-pill p-3 text-center">
-          <p class="stat-label">Free Spins</p>
-          <p class="stat-value stat-value--gold">
-            {{ freeSpinAvailable ? 1 : 0 }}
-          </p>
-        </div>
-        <div class="stat-pill p-3 text-center">
-          <p class="stat-label">Balance</p>
-          <p class="stat-value stat-value--white">
-            ${{ walletBalance ?? 0 | number: "1.2-2" }}
-          </p>
-        </div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <p class="stat-card-label">Free spins</p>
+        <p class="stat-card-value stat-card-value--gold">
+          {{ freeSpinAvailable ? 1 : 0 }}
+        </p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-card-label">Main</p>
+        <p class="stat-card-value stat-card-value--white">
+          ${{ walletBalance ?? 0 | number: "1.2-2" }}
+        </p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-card-label">Bonus</p>
+        <p class="stat-card-value stat-card-value--teal">$0.00</p>
       </div>
     </div>
 
