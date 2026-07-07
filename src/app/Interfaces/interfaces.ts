@@ -65,7 +65,8 @@ import { IconProp } from '@fortawesome/fontawesome-svg-core';
 export interface SpinnerSegment {
   id: string; // unique per wedge
   prize: string; // display label (e.g. '$5' or 'Free Spin')
-  icon: string; // Font Awesome icon reference
+  icon: string; // Font Awesome / ng-icon reference (fallback when no image)
+  image?: string; // optional prize artwork rendered on the wedge
 }
 export interface GameCard {
   id: number;
