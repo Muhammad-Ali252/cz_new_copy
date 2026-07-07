@@ -383,6 +383,11 @@ body {
   overflow-x: hidden;
 }
 
+/* Lock background scroll while the Level Journey modal is open */
+body.lvlm-open {
+  overflow: hidden;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   transition: all 0.3s ease;

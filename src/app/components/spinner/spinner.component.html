@@ -2,78 +2,28 @@
   <div class="spin-aura"></div>
 
   @if (showHeaderSection) {
-    <div
-      class="relative z-[1] flex flex-wrap justify-end items-center gap-3 mb-3"
-    >
-      @if (
-        fresspinWindowIsOpen && !freeSpinAvailable && freeSpinRemainingTime > 0
-      ) {
-        <div class="header-timer-pill">
-          <span class="header-timer-label">Next Free Spin</span>
-          <span class="header-timer-value tabular-nums">{{
-            freeSpinFormattedTime
-          }}</span>
-        </div>
-      }
-      <button class="playbook-btn" (click)="showGuide()">
-        <span class="relative z-10 tracking-wide">Playbook</span>
-      </button>
-    </div>
+    <button class="playbook-btn" (click)="showGuide()">
+      <span class="relative z-10 tracking-wide">Playbook</span>
+    </button>
+  }
 
-    <div class="relative z-[1] text-center mb-5 md:mb-7">
-      <span class="badge-pill">
-        <span
-          class="pulse-dot"
-          [class.pulse-dot--warn]="!fresspinWindowIsOpen"
-        ></span>
-        @if (freeSpinAvailable) {
-          FREE SPIN AVAILABLE
-        } @else if (!fresspinWindowIsOpen) {
-          DEPOSIT TO UNLOCK FREE SPIN
-        } @else {
-          NEXT FREE SPIN SOON
-        }
+  @if (showHeaderSection) {
+    <div class="spin-intro">
+      <span class="welcome-badge">
+        <span class="welcome-dot"></span>
+        Welcome bonus — your first spin is free
       </span>
-      <h1 class="spin-heading">Unlock Exclusive Rewards with Every Spin!</h1>
+      <h1 class="spin-title">Spin <span class="amp">&amp;</span> Win</h1>
+      <p class="spin-subtitle">
+        Give the wheel a spin and win instant rewards. Your welcome prize lands
+        in your <span class="bonus-wallet">Bonus Wallet</span>.
+      </p>
     </div>
   }
 
   <div class="relative z-[1] flex flex-col items-center gap-4">
     <div class="wheel-stage">
-      <div class="wheel-pointer" [class.wobble]="isSpinning">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="59"
-          height="97"
-          viewBox="0 0 59 97"
-          fill="none"
-        >
-          <path
-            d="M32.2045 93.8627C31.083 98.0353 27.9171 98.0353 26.7955 93.8627L19.3304 51.8423C18.3104 48.0476 19.7755 40 22.0349 40L36.9651 40C39.2245 40 40.6896 48.0476 39.6696 51.8423L32.2045 93.8627Z"
-            fill="#0a0f1d"
-          />
-          <circle
-            cx="29.4999"
-            cy="29.4998"
-            r="29.3201"
-            transform="rotate(89.6477 29.4999 29.4998)"
-            fill="url(#pointerGradient)"
-          />
-          <defs>
-            <linearGradient
-              id="pointerGradient"
-              x1="29.2251"
-              y1="13.4288"
-              x2="29.2251"
-              y2="46.2602"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0%" stop-color="#f5cf6b" />
-              <stop offset="100%" stop-color="#b8881f" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
+      <div class="wheel-pointer" [class.wobble]="isSpinning"></div>
 
       <div class="wheel-ring">
         <div class="wheel-inner">
@@ -89,6 +39,16 @@
               [class.win]="i === highlightedIndex"
             >
               <path [attr.d]="segmentPath(i)" [attr.fill]="segmentFill(i)" />
+              <image
+                class="seg-image"
+                [attr.href]="segImage(i)"
+                [attr.x]="imageX(i)"
+                [attr.y]="imageY(i)"
+                [attr.width]="19"
+                [attr.height]="19"
+                [attr.transform]="imageTransform(i)"
+                preserveAspectRatio="xMidYMid meet"
+              />
               <text
                 class="seg-label"
                 [attr.x]="textX(i)"
@@ -100,21 +60,6 @@
               </text>
             </g>
           </svg>
-
-          <div
-            class="icon-layer"
-            [style.transform]="'rotate(' + rotation + 'deg)'"
-          >
-            <ng-icon
-              *ngFor="let segment of segments; let i = index"
-              class="icon-badge"
-              [class.win]="i === highlightedIndex"
-              [style.left]="iconLeft(i)"
-              [style.top]="iconTop(i)"
-              [style.--icon-rotate]="iconRotate(i)"
-              [name]="segment.icon"
-            ></ng-icon>
-          </div>
         </div>
       </div>
 
@@ -146,21 +91,45 @@
       </p>
     }
 
-    <div class="spin-card w-full p-4">
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="stat-pill p-3 text-center">
-          <p class="stat-label">Free Spins</p>
-          <p class="stat-value stat-value--gold">
-            {{ freeSpinAvailable ? 1 : 0 }}
-          </p>
-        </div>
-        <div class="stat-pill p-3 text-center">
-          <p class="stat-label">Balance</p>
-          <p class="stat-value stat-value--white">
-            ${{ walletBalance ?? 0 | number: "1.2-2" }}
-          </p>
-        </div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <p class="stat-card-label">Free spins</p>
+        <p class="stat-card-value stat-card-value--gold">
+          {{ freeSpinAvailable ? 1 : 0 }}
+        </p>
       </div>
+      <div class="stat-card">
+        <p class="stat-card-label">Main</p>
+        <p class="stat-card-value stat-card-value--white">
+          ${{ walletBalance ?? 0 | number: "1.2-2" }}
+        </p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-card-label">Bonus</p>
+        <p class="stat-card-value stat-card-value--teal">$0.00</p>
+      </div>
+    </div>
+
+    <div class="pay-banner">
+      <div class="pay-banner__left">
+        <svg
+          class="pay-banner__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 17l6-6 4 4 8-8" />
+          <path d="M17 7h4v4" />
+        </svg>
+        <span class="pay-banner__text">Out of free spins? Pay to spin</span>
+      </div>
+      <span class="pay-banner__price"
+        >${{ spinAmount ? (spinAmount | number: "1.2-2") : "0.00" }}</span
+      >
     </div>
 
     <div class="spin-card w-full p-4">

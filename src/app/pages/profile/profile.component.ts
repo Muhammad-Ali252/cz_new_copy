@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, Renderer2, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Route, Router } from '@angular/router';
 import { LoaderService } from '../../Services/loader-service.service';
@@ -14,15 +14,37 @@ import { ToastrService } from 'ngx-toastr';
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss',
 })
-export class ProfileComponent {
+export class ProfileComponent implements AfterViewInit, OnDestroy {
+  //? Reference to the modal root so we can teleport it to <body>
+  @ViewChild('lvlmBackdrop') lvlmBackdrop?: ElementRef<HTMLElement>;
+
   constructor(
     private router: Router,
     private loaderService: LoaderService,
     private apiCallService: ApiCallService,
     private handleerror: ErrorhandlingService,
     private toastr: ToastrService,
-    private utilsService: UtilsService
+    private utilsService: UtilsService,
+    private renderer: Renderer2
   ) { }
+
+  //? Move the modal out of the component subtree onto <body> so no
+  //? transformed / clipped ancestor can affect its fixed positioning.
+  ngAfterViewInit() {
+    const el = this.lvlmBackdrop?.nativeElement;
+    if (el) {
+      this.renderer.appendChild(document.body, el);
+    }
+  }
+
+  ngOnDestroy() {
+    //? Clean up the teleported node and restore body scroll
+    const el = this.lvlmBackdrop?.nativeElement;
+    if (el && el.parentNode) {
+      el.parentNode.removeChild(el);
+    }
+    this.renderer.removeClass(document.body, 'lvlm-open');
+  }
 
   ngOnInit() {
     //? User Data from Local Storage
@@ -57,12 +79,57 @@ export class ProfileComponent {
   mainWallet: number = 0;
   bonusWallet: number = 0;
 
+  //* ---- Level Journey modal ----
+  showLevelModal: boolean = false;
+
+  openLevelModal() {
+    this.showLevelModal = true;
+    this.renderer.addClass(document.body, 'lvlm-open');
+  }
+
+  closeLevelModal() {
+    this.showLevelModal = false;
+    this.renderer.removeClass(document.body, 'lvlm-open');
+  }
+
+  //* Dummy ladder data for the Level Journey popup
+  levels: Array<{
+    name: string;
+    level: number;
+    state: 'current' | 'unlocked' | 'locked';
+    xp?: number;
+    unlockXp?: number;
+    scoreLimit: string;
+    withdraw: string;
+    img?: string;
+    icon: string;
+  }> = [
+    { name: 'Bronze', level: 0, state: 'current', xp: 0, scoreLimit: '100', withdraw: '100', img: 'Images/profile/bronze.png', icon: '🥉' },
+    { name: 'Silver', level: 1, state: 'locked', unlockXp: 2000, scoreLimit: '200', withdraw: '200', img: 'Images/profile/silver.webp', icon: '🥈' },
+    { name: 'Gold', level: 2, state: 'locked', unlockXp: 10000, scoreLimit: '500', withdraw: '500', img: 'Images/profile/golden.png', icon: '🥇' },
+    { name: 'Crown', level: 3, state: 'locked', unlockXp: 30000, scoreLimit: '800', withdraw: '800', img: 'Images/profile/crown1.webp', icon: '👑' },
+    { name: 'Diamond', level: 4, state: 'locked', unlockXp: 66000, scoreLimit: '5,000', withdraw: '5,000', img: 'Images/profile/diamond-icon.webp', icon: '💎' },
+    { name: 'Ace', level: 5, state: 'locked', unlockXp: 122000, scoreLimit: '10,000', withdraw: '10,000', img: 'Images/profile/level_image_8bb88b7f076e472cb56aad618cbd21fa.webp', icon: '🃏' },
+  ];
+
+  //* Tracks which Account Info field was just copied (drives the checkmark animation)
+  copiedField: string | null = null;
+  private copyResetTimer: ReturnType<typeof setTimeout> | null = null;
+
   //* Copy a field value to the clipboard
   copyToClipboard(value: string, label: string = 'Copied') {
     if (!value) return;
     navigator.clipboard
       .writeText(value)
-      .then(() => this.toastr.success(`${label} copied to clipboard`, 'Success'))
+      .then(() => {
+        // Swap the button icon to a checkmark, then revert after a short delay
+        this.copiedField = label;
+        if (this.copyResetTimer) clearTimeout(this.copyResetTimer);
+        this.copyResetTimer = setTimeout(() => {
+          this.copiedField = null;
+          this.copyResetTimer = null;
+        }, 1800);
+      })
       .catch(() => this.toastr.error('Unable to copy', 'Error'));
   }
 

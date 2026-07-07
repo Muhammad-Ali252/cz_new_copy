@@ -258,6 +258,44 @@ export class SpinnerComponent implements OnInit, OnDestroy {
     return `${this.midAngle(i) + 90}deg`;
   }
 
+  // --- Prize artwork rendered on each wedge (reference uses per-segment images) ---
+  private readonly IMAGE_SIZE = 19;
+
+  // Downloaded prize artwork (public/Images/Spinner). Reused across the 10 wedges
+  // for now — swap these out per-segment later without touching the geometry.
+  private readonly SPINNER_IMG_BASE = '/Images/Spinner/';
+  wheelImages: string[] = [
+    'prize_57750614-ae7d-43be-a151-5865b58abba9_df67e3509cef4dc69dc401c2d52b51e7.webp', // $1
+    'prize_38b5d6eb-f2de-4905-88e5-217004a13af3_19db33966e744581afc7f63a3ddef9e2.webp', // $2
+    'prize_e9cfd4df-61b0-4ca8-a4b5-edda3e9c4623_6aefbb6593df4d1da22414c331e7d635.webp', // $3
+    'prize_9753e2d8-9915-4741-8979-9666323be2a6_c957eb4140264c11a6c692cf78662d5c.webp', // $4
+    'prize_1d73b9f7-e9c1-4d9f-abb8-63498a1d8e61_acf51b231ff04578adf0b815268bdd39.webp', // $10
+    'prize_3981d4d5-9b69-4679-b12d-697f03b6c23c_c89f3503a5ec4b9ab989f283e1a14d70.webp', // $100
+    'prize_58803e3b-71af-4e7c-bf06-1cb714e15c0e_cc9340f3b49a47f49661f3200f54944f.webp', // Better Luck
+    'prize_57750614-ae7d-43be-a151-5865b58abba9_df67e3509cef4dc69dc401c2d52b51e7.webp', // $1 (reuse)
+    'prize_38b5d6eb-f2de-4905-88e5-217004a13af3_19db33966e744581afc7f63a3ddef9e2.webp', // $2 (reuse)
+    'prize_e9cfd4df-61b0-4ca8-a4b5-edda3e9c4623_6aefbb6593df4d1da22414c331e7d635.webp', // $3 (reuse)
+  ];
+
+  segImage(i: number): string {
+    const seg = this.segments[i];
+    const file = seg?.image ?? this.wheelImages[i % this.wheelImages.length];
+    return this.SPINNER_IMG_BASE + file;
+  }
+
+  imageX(i: number): number {
+    return this.polar(this.ICON_R, this.midAngle(i)).x - this.IMAGE_SIZE / 2;
+  }
+
+  imageY(i: number): number {
+    return this.polar(this.ICON_R, this.midAngle(i)).y - this.IMAGE_SIZE / 2;
+  }
+
+  imageTransform(i: number): string {
+    const c = this.polar(this.ICON_R, this.midAngle(i));
+    return `rotate(${this.midAngle(i) + 90} ${c.x.toFixed(2)} ${c.y.toFixed(2)})`;
+  }
+
   get hubSubText(): string {
     if (this.isSpinning) return 'wait';
     if (this.freeSpinAvailable) return 'free';

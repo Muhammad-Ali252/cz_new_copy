@@ -40,7 +40,7 @@
   </div>
 
   <!-- ============ LEVEL / RANK CARD ============ -->
-  <div class="profile-card lvl-card p-4 relative overflow-hidden">
+  <div class="profile-card lvl-card p-4 relative overflow-hidden" (click)="openLevelModal()">
     <!-- decorative top-left glow -->
     <div class="lvl-card-glow"></div>
 
@@ -57,7 +57,7 @@
             <p class="rank-name font-barlow">{{ rankName }}<span class="rank-level">· Level {{ level }}</span></p>
             <p class="xp-line">{{ xp }} XP</p>
           </div>
-          <button type="button" class="view-all">View All</button>
+          <button type="button" class="view-all" (click)="openLevelModal()">View All</button>
         </div>
 
         <!-- Progress bar -->
@@ -98,10 +98,14 @@
             <p class="caps-label mb-1">Email</p>
             <p class="font-jakarta text-white text-sm font-bold truncate">{{ email }}</p>
           </div>
-          <button type="button" class="copy-btn" (click)="copyToClipboard(email, 'Email')" aria-label="Copy email">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button type="button" class="copy-btn" [class.copied]="copiedField === 'Email'"
+            (click)="copyToClipboard(email, 'Email')" aria-label="Copy email">
+            <svg class="copy-ic w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect x="9" y="9" width="13" height="13" rx="2" />
               <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+            <svg class="check-ic w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
             </svg>
           </button>
         </div>
@@ -112,11 +116,14 @@
             <p class="caps-label mb-1">Username</p>
             <p class="font-jakarta text-white text-sm font-bold truncate">{{ '@' + username }}</p>
           </div>
-          <button type="button" class="copy-btn" (click)="copyToClipboard(username, 'Username')"
-            aria-label="Copy username">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button type="button" class="copy-btn" [class.copied]="copiedField === 'Username'"
+            (click)="copyToClipboard(username, 'Username')" aria-label="Copy username">
+            <svg class="copy-ic w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect x="9" y="9" width="13" height="13" rx="2" />
               <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+            <svg class="check-ic w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
             </svg>
           </button>
         </div>
@@ -183,4 +190,102 @@
     </button>
   </div>
 
+</div>
+
+<!-- ============ LEVEL JOURNEY MODAL ============ -->
+<div #lvlmBackdrop class="lvlm-backdrop" [class.hidden]="!showLevelModal" (click)="closeLevelModal()">
+  <div class="lvlm-box" (click)="$event.stopPropagation()">
+    <!-- top glow -->
+    <div class="lvlm-glow"></div>
+
+    <!-- header -->
+    <div class="lvlm-head">
+      <div class="min-w-0">
+        <p class="lvlm-title font-barlow">Level Journey</p>
+        <p class="lvlm-sub">Earn XP on every deposit &amp; spin to climb the ranks.</p>
+      </div>
+      <button type="button" class="lvlm-close" (click)="closeLevelModal()" aria-label="Close">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- your XP -->
+    <div class="lvlm-xp">
+      <span class="lvlm-xp-label">Your XP</span>
+      <span class="lvlm-xp-val font-barlow">{{ xp | number }}</span>
+    </div>
+
+    <!-- ladder -->
+    <div class="lvlm-scroll">
+      <div class="lvlm-ladder">
+        <div class="lvlm-row" [ngClass]="'lvlm-' + lvl.state" *ngFor="let lvl of levels">
+          <!-- timeline rail -->
+          <div class="lvlm-rail">
+            <span class="lvlm-node">
+              <span class="lvlm-node-dot" *ngIf="lvl.state === 'current'"></span>
+              <svg *ngIf="lvl.state === 'locked'" class="lvlm-node-ic" fill="none" stroke="currentColor"
+                stroke-width="2" viewBox="0 0 24 24">
+                <rect x="5" y="11" width="14" height="9" rx="2" />
+                <path d="M8 11V8a4 4 0 018 0v3" />
+              </svg>
+              <svg *ngIf="lvl.state === 'unlocked'" class="lvlm-node-ic" fill="none" stroke="currentColor"
+                stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- medal -->
+          <div class="lvlm-badge-wrap">
+            <img *ngIf="lvl.img" [src]="lvl.img" [alt]="lvl.name" class="lvlm-badge-img" />
+            <div *ngIf="!lvl.img" class="lvlm-badge-fallback">{{ lvl.icon }}</div>
+          </div>
+
+          <!-- info -->
+          <div class="lvlm-row-info">
+            <div class="flex items-center gap-2 flex-wrap">
+              <p class="lvlm-name font-barlow">{{ lvl.name }}</p>
+              <span class="lvlm-lvl">Level {{ lvl.level }}</span>
+              <span class="lvlm-here" *ngIf="lvl.state === 'current'">You are here</span>
+            </div>
+
+            <p class="lvlm-xpline" [class.is-current]="lvl.state === 'current'">
+              <svg *ngIf="lvl.state !== 'current'" class="lvlm-lock-ic" fill="none" stroke="currentColor"
+                stroke-width="2" viewBox="0 0 24 24">
+                <rect x="5" y="11" width="14" height="9" rx="2" />
+                <path d="M8 11V8a4 4 0 018 0v3" />
+              </svg>
+              <ng-container *ngIf="lvl.state === 'current'">{{ lvl.xp | number }} XP</ng-container>
+              <ng-container *ngIf="lvl.state !== 'current'">Unlock at {{ lvl.unlockXp | number }} XP</ng-container>
+            </p>
+
+            <div class="lvlm-perks">
+              <span class="lvlm-perk">
+                <span class="lvlm-perk-label">Score limit</span>
+                <span class="lvlm-perk-val">${{ lvl.scoreLimit }}</span>
+              </span>
+              <span class="lvlm-perk">
+                <span class="lvlm-perk-label">Withdraw</span>
+                <span class="lvlm-perk-val">${{ lvl.withdraw }}</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- status pill -->
+          <div class="lvlm-status">
+            <span class="lvlm-pill"
+              [ngClass]="{
+                'lvlm-pill-current': lvl.state === 'current',
+                'lvlm-pill-done': lvl.state === 'unlocked',
+                'lvlm-pill-locked': lvl.state === 'locked'
+              }">
+              {{ lvl.state === 'current' ? 'Current' : lvl.state === 'unlocked' ? 'Done' : 'Locked' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

@@ -173,21 +173,28 @@
   padding: 0.25rem 0.5rem;
 }
 
-.bottom-nav-item.active,
-.bottom-nav-item:hover {
-  color: #f5cf6b;
-}
 
 .bottom-nav-icon {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
+
 }
 
 .bottom-nav-label {
-  font-size: 0.55rem;
-  font-weight: 700;
+  font-size: 8px !important;
+  font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+.bottom-nav-item.active,
+.bottom-nav-item:hover {
+  color: #f5cf6b;
+
+  .bottom-nav-icon-wrap {
+    background: rgba(231, 181, 63, 0.12);
+    box-shadow: 0 0 12px rgba(231, 181, 63, 0.18);
+  }
 }
 
 .bottom-nav-deposit {
@@ -231,10 +238,15 @@
 }
 
 .bottom-nav-icon-wrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  transition: all 0.2s ease;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+
 }
 
 .notification-dot {
