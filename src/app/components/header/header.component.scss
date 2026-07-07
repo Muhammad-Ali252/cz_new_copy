@@ -132,12 +132,14 @@
     background: #e7b53f;
     color: #0a0f1d;
     font-weight: 900;
-    font-size: 0.8rem;
+    font-size:12px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif; 
     border: none;
     border-radius: 12px;
     padding: 0.45rem 0.9rem;
     cursor: pointer;
     transition: background 0.2s;
+    letter-spacing:.1em;
 }
 
 .deposit-btn:hover {
@@ -227,18 +229,22 @@
     font-weight: 700;
     min-width: 15px;
     height: 15px;
-    border-radius: 50%;
+    border-radius: 30%;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0 3px;
+     border: 2px solid #334155;
+    
+   
 }
+
 
 /* ===== Avatar ===== */
 .avatar-btn {
     background: none;
     border: 2px solid #334155;
-    border-radius: 50%;
+    border-radius: 30%;
     padding: 0;
     cursor: pointer;
     overflow: hidden;
