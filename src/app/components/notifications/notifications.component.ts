@@ -15,6 +15,7 @@ import {
 import { ApiCallService } from '../../Services/api-call-service.service';
 import { NotificationService } from '../../Services/notification.service';
 import { Router } from '@angular/router';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-notifications',
@@ -87,6 +88,45 @@ export class NotificationsComponent implements OnInit, AfterViewInit {
     } else {
       this.filteredNotifications = this.notifications.filter(n => n.IsRead);
     }
+  }
+
+  // Production Ready Mark All As Read Implementation
+  markAllNotificationsAsRead() {
+    const unreadNotifications = this.notifications.filter(n => !n.IsRead);
+    if (unreadNotifications.length === 0) return;
+
+    this.isLoading = true;
+
+    // Har unread notification ke liye API payload parallel calls generate karta hai
+    const apiRequests = unreadNotifications.map(notification => {
+      return this.apiCallService.PostCallWithToken(
+        '',
+        `NotificationMessages/ReadMessages?NotificationId=${notification.Id}&Type=${notification.Type}`
+      );
+    });
+
+    // Sub calls complete hone par single stream trigger hoti hai
+    forkJoin(apiRequests).subscribe({
+      next: () => {
+        // UI locally instantly sync state manage karta hai
+        this.notifications.forEach(n => {
+          if (!n.IsRead) n.IsRead = true;
+        });
+
+        if (this.mode === 'popup') {
+          this.notificationService.loadNotifications(true);
+        } else {
+          this.calculateCounts();
+          this.applyTabFilter();
+          this.cdr.detectChanges();
+        }
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error('Error marking all notifications as read:', err);
+        this.isLoading = false;
+      }
+    });
   }
 
   private attachScrollListener() {

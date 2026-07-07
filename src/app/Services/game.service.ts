@@ -35,9 +35,10 @@ export class GameService {
       downloadLink: 'https://www.egame99.club/',
       provider: 'Dragon Gaming',
       isHot: false,
-      bgclr: "#FDBB2D",
-      color2: "#D00000",
-      color3: "#7B1FA2"
+      bgclr: "#FF9E00",
+      color2: "#E01E5A",
+      color3: "#3F0E40",
+      description: 'Dive into a classic collection of highly immersive arcade mechanics and slot simulation games. Engineered with top-tier physics engines, it delivers smooth reel transitions and rewarding bonus rounds perfect for both casual enthusiasts and high rollers looking for long play sessions.'
     },
     {
       id: 2,
@@ -49,24 +50,25 @@ export class GameService {
       buttonText: 'Add Player',
       downloadLink: 'https://download.gamevault999.com/',
       isHot: false,
-      bgclr: "#00dbde",
-      color2: "#4facfe",
-      color3: "#00c853"
+      bgclr: "#E91E63",
+      color2: "#29B6F6",
+      color3: "#0288D1",
+      description: 'Unlock a secure digital vault featuring a premium, curated selection of high-stakes slot thrills and sweepstakes layouts. Experience real-time multiplayer updates, enhanced cybersecurity for profile tracking, and ultra-crisp audio tracking that heightens the tension with every spin.'
     },
     {
       id: 3,
       name: 'GoldenTreasure',
       image: 'https://cmax-2.pages.dev/assets/game/GoldenTreasure-game.png',
-      coverImage:
-        'https://cmax-2.pages.dev/assets/game/GoldenTreasure-game-old.png',
+      coverImage: 'https://cmax-2.pages.dev/assets/game/GoldenTreasure-game-old.png',
       offer: 0,
       buttonText: 'Add Player',
       downloadLink: 'https://www.goldentreasure.mobi/',
       provider: 'Golden',
       isHot: false,
-      bgclr: "#00dbde",
-      color2: "#ffcc00",
-      color3: "#00c853"
+      bgclr: "#EC407A",
+      color2: "#AB47BC",
+      color3: "#26C6DA",
+      description: 'Embark on an epic ancient quest to uncover lost fortunes, legendary artifacts, and hidden golden multipliers buried deep within mysterious chambers. Features an intricate progressive jackpot tier system that rewards patience and tactical line adjustments.'
     },
     {
       id: 4,
@@ -78,24 +80,25 @@ export class GameService {
       downloadLink: 'https://dl.juwa777.com/',
       provider: 'Juwa',
       isHot: false,
-      bgclr: "#00dbde",
-      color2: "#00c853",
-      color3: "#7B1FA2"
+      bgclr: "#9C27B0",
+      color2: "#2196F3",
+      color3: "#00E5FF",
+      description: 'Experience a fast-paced, action-packed social fish hunting sweepstakes arena that challenges your reflexes and strategy. Lock onto multi-point deep-sea creatures, customize your cannon power modifiers, and compete with active global players in real-time lobbies.'
     },
     {
       id: 5,
       name: 'UltraPanda',
       image: 'https://cmax-2.pages.dev/assets/game/UltraPanda-game.png',
-      coverImage:
-        'https://cmax-2.pages.dev/assets/game/UltraPanda-game-old.png',
+      coverImage: 'https://cmax-2.pages.dev/assets/game/UltraPanda-game-old.png',
       offer: 0,
       buttonText: 'Add Player',
       downloadLink: 'https://www.ultrapanda.mobi/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: "#FF4B6E",
-      color2: "#8A4DFF",
-      color3: "#2196F3"
+      bgclr: "#00E676",
+      color2: "#6A1B9A",
+      color3: "#311B92",
+      description: 'Join forces with the ultimate panda guardian in an environment designed for ultra-rewarding reels and community jackpot drops. Packed with expanding sticky wilds, multi-lane combo bonuses, and an aesthetic that blends eastern mythology with arcade style.'
     },
     {
       id: 6,
@@ -107,9 +110,10 @@ export class GameService {
       downloadLink: 'https://www.vblink777.club/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#00d2ff',
-      color3: '#7B1FA2'
+      bgclr: '#FF1744',
+      color2: '#880E4F',
+      color3: '#0A0010',
+      description: 'Connect instantly to high-octane multiplayer card rooms and classic casino tables optimized for low latency. This seamless hub blends standard sweepstakes mechanics with high-fidelity streaming elements, ensuring you never miss a beat during quick betting intervals.'
     },
     {
       id: 7,
@@ -121,9 +125,10 @@ export class GameService {
       downloadLink: 'http://m.lasvegassweeps.com/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: "#8E54E9",
-      color2: "#6A11CB",
-      color3: "#FF8C00"
+      bgclr: "#00E5FF",
+      color2: "#76FF03",
+      color3: "#FFEA00",
+      description: 'Bring the dazzling neon lights, roaring crowd sounds, and high-roller adrenaline of the classic Las Vegas strip straight to your screen. Features multi-game quick switching, optimized scaling for mobile formats, and generous introductory reward systems.'
     },
     {
       id: 8,
@@ -135,9 +140,10 @@ export class GameService {
       downloadLink: 'https://www.gameroom777.com/',
       provider: 'Game Vault',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#fc00ff',
-      color3: '#00c853'
+      bgclr: '#1A237E',
+      color2: '#0D47A1',
+      color3: '#10121A',
+      description: 'Your premium digital hub for multi-choice arcade classics, fish target ranges, and physics-based skill challenges. GameRoom offers localized leaderboards, customizable UI skins, and highly responsive pointer controls tailored for perfect targeting accuracy.'
     },
     {
       id: 9,
@@ -149,9 +155,10 @@ export class GameService {
       downloadLink: 'https://milkywayapp.xyz/',
       provider: 'Milky',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#ffd200',
-      color3: '#00c853'
+      bgclr: '#263238',
+      color2: '#004D40',
+      color3: '#006064',
+      description: 'Blast off on a cosmic journey across an expansive galaxy of deep-space rewards, shifting nebulas, and unconventional reel structures. Includes zero-gravity multiplier cascades and daily cosmic debris drops that grant sudden mystery spins to users.'
     },
     {
       id: 10,
@@ -163,9 +170,10 @@ export class GameService {
       downloadLink: 'http://start.firekirin.xyz:8580/',
       provider: 'Fire Kirin',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#e100ff',
-      color3: '#00c853'
+      bgclr: '#00E676',
+      color2: '#FF6D00',
+      color3: '#3E2723',
+      description: 'Unleash absolute explosive firepower in the undisputed gold standard of online fish hunting games. Track the legendary Kirin dragon, load high-yield laser nets, and enjoy optimized particle animations that turn every successful capture into an arcade spectacle.'
     },
     {
       id: 11,
@@ -177,9 +185,10 @@ export class GameService {
       downloadLink: 'http://start.orionstars.vip:8580/',
       provider: 'Orion',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#afa16a',
-      color3: '#00c853'
+      bgclr: '#00E676',
+      color2: '#212121',
+      color3: '#0A0A0A',
+      description: 'A stellar network of sweepstakes platforms featuring highly advanced multi-line mechanics, rapid bonus re-triggers, and sleek modern rendering. OrionStar specializes in keeping the action continuous with minimal loading breaks between major prize drops.'
     },
     {
       id: 12,
@@ -191,24 +200,25 @@ export class GameService {
       downloadLink: 'https://yolo777.game/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#0575e6',
-      color3: '#00c853'
+      bgclr: '#00E5FF',
+      color2: '#2979FF',
+      color3: '#1A237E',
+      description: 'Take bold risks, play outside your comfort zone, and embrace the thrill in a neon lounge built specifically for high-energy sessions. It features double-or-nothing modifiers, surprise sudden-death tournaments, and an interactive chat wheel functionality.'
     },
     {
       id: 13,
       name: 'CashMachine',
       image: 'https://cmax-2.pages.dev/assets/game/cash-machine-jackpots.png',
-      coverImage:
-        'https://cmax-2.pages.dev/assets/game/cash-machine-jackpots-old.jpg',
+      coverImage: 'https://cmax-2.pages.dev/assets/game/cash-machine-jackpots-old.jpg',
       offer: 0,
       buttonText: 'Add Player',
       downloadLink: 'https://www.cashmachine777.com/m',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#5b86e5',
-      color3: '#00c853'
+      bgclr: '#607D8B',
+      color2: '#37474F',
+      color3: '#1A237E',
+      description: 'Pull the vintage mechanical levers on a distinct mathematical matching system that translates directly into cash payouts. No complicated plots—just raw numbers, direct alignments, and clear red-hot jackpot milestones that update instantly across the system.'
     },
     {
       id: 14,
@@ -220,21 +230,11 @@ export class GameService {
       downloadLink: 'http://app.bluedragon777.com/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#fa71cd',
-      color3: '#00c853'
+      bgclr: '#0288D1',
+      color2: '#26C6DA',
+      color3: '#004D40',
+      description: 'Conquer the deep waters and tame the mythical blue dragon in an ecosystem rich with underwater caverns, massive treasure boxes, and legendary boss fights. Harness special freeze power-ups to stall high-value targets before they escape the board.'
     },
-    // {
-    //   id: 15,
-    //   name: 'RiverPay',
-    //   image: 'https://cmax-2.pages.dev/assets/game/river-pay.png',
-    //   coverImage: 'https://cmax-2.pages.dev/assets/game/river-pay-old.jpeg',
-    //   offer: 0,
-    //   buttonText: 'Add Player',
-    //   downloadLink: 'https://bet777.eu/',
-    //   provider: 'Master Gaming',
-    //   isHot: false,
-    // },
     {
       id: 16,
       name: 'CashVault',
@@ -245,9 +245,10 @@ export class GameService {
       downloadLink: 'cashvault777.com',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: "#8E54E9",
-      color2: "#6A11CB",
-      color3: "#FF8C00"
+      bgclr: "#E91E63",
+      color2: "#29B6F6",
+      color3: "#0288D1",
+      description: 'Crack complex safe combinations and decipher high-security numeric matrices to unlock progressive multiplier rooms. CashVault blends classic safe-cracker logic with quick-win sweepstakes loops designed for maximum feedback loops.'
     },
     {
       id: 17,
@@ -259,9 +260,10 @@ export class GameService {
       downloadLink: 'http://www.mrallinone777.com',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#5fe3fa',
-      color3: '#00c853'
+      bgclr: '#1A237E',
+      color2: '#90CAF9',
+      color3: '#121620',
+      description: 'An expansive all-in-one suite packing your absolute favorite slots, lottery-style keno grids, and specialty pull-tab scratchers under a singular dashboard. Ideal for players who enjoy switching playstyles on the fly without changing platforms.'
     },
     {
       id: 18,
@@ -273,9 +275,10 @@ export class GameService {
       downloadLink: 'http://www.cashfrenzy777.com/',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#4a00e0',
-      color3: '#00c853'
+      bgclr: '#4DB6AC',
+      color2: '#00ACC1',
+      color3: '#006064',
+      description: 'Ride an unstoppable wave of rapid free-spin cycles, hourly token distribution systems, and global community achievement milestones. This high-volatility setting keeps your engagement peaked with bright animations and constant mini-game alerts.'
     },
     {
       id: 19,
@@ -287,9 +290,10 @@ export class GameService {
       downloadLink: 'http://www.mafia77777.com',
       provider: 'Master Gaming',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#1E1CB0',
-      color3: '#00c853'
+      bgclr: '#AA00FF',
+      color2: '#FF6D00',
+      color3: '#FF3D00',
+      description: 'Climb the dangerous underground ranks in a gritty, high-stakes underworld turf battle format. Establish your cartel domain by unlocking customized high-yield slots themed around iconic mob heists, bank vaults, and high-speed getaway runs.'
     },
     {
       id: 20,
@@ -303,19 +307,9 @@ export class GameService {
       isHot: false,
       bgclr: '#00dbde',
       color2: '#99f2c8',
-      color3: '#00c853'
+      color3: '#00c853',
+      description: 'Test your raw fortunes within a neon-soaked, wheel-based layout precision-tuned for massive clover and horseshoe multiplier triggers. Offers a streamlined interface that executes smoothly even on limited hardware constraints.'
     },
-    // {
-    //   id: 21,
-    //   name: 'Gem',
-    //   image: 'https://cmax-2.pages.dev/assets/game/gem.png',
-    //   coverImage: 'https://cmax-2.pages.dev/assets/game/gem-old.png',
-    //   offer: 0,
-    //   buttonText: 'Add Player',
-    //   downloadLink: 'https://www.gem77777.com',
-    //   provider: 'Master Gaming',
-    //   isHot: false,
-    // },
     {
       id: 22,
       name: 'WinStar',
@@ -328,7 +322,8 @@ export class GameService {
       isHot: false,
       bgclr: '#00dbde',
       color2: '#f9d423',
-      color3: '#00c853'
+      color3: '#00c853',
+      description: 'Align bright star constellations and celestial objects across dynamic paylines to kick off stunning widescreen cinematic bonuses. Watch out for randomly occurring solar flares that transform base icons into wild sticky multipliers.'
     },
     {
       id: 23,
@@ -342,7 +337,8 @@ export class GameService {
       isHot: false,
       bgclr: '#00dbde',
       color2: '#D9ECC7',
-      color3: '#00c853'
+      color3: '#00c853',
+      description: 'An elite virtual lounge crafted meticulously for gaming purists seeking high-limit blackjack models, single-deck configurations, and premium poker rooms. Features clean table layouts that omit clutter for zero distractions.'
     },
     {
       id: 24,
@@ -356,7 +352,8 @@ export class GameService {
       isHot: false,
       bgclr: '#00dbde',
       color2: '#00ffe0',
-      color3: '#00c853'
+      color3: '#00c853',
+      description: 'Map out your winning coordinates by aligning celestial icons. LuckyStar introduces unique multi-directional cluster payouts where matching symbols vertically, horizontally, or diagonally sparks sudden chain reactions.'
     },
     {
       id: 10014,
@@ -368,10 +365,11 @@ export class GameService {
       downloadLink: 'https://m.juwa2.com/',
       provider: 'Juwa',
       isHot: false,
-      bgclr: '#00dbde',
-      color2: '#00c853',
-      color3: '#7B1FA2'
-    },
+      bgclr: '#C51162',
+      color2: '#7B1FA2',
+      color3: '#00E5FF',
+      description: 'The highly anticipated, powerhouse sequel updating classic fish targeting structures with ultra-crisp high-definition assets, intelligent creature behavior AI, and massive multi-stage kraken and leviathan global boss events.'
+    }
   ];
   constructor(
     private apiCallService: ApiCallService,
@@ -384,8 +382,7 @@ export class GameService {
   }
   get SystemGames() {
     return this.systemGames;
-  }
-  private systemGames: any[] = [
+  } private systemGames: any[] = [
     {
       id: 25,
       name: 'Aviator',
@@ -396,8 +393,9 @@ export class GameService {
       downloadLink: '/dashboard/Avaitar',
       provider: 'Master Gaming',
       isHot: true,
-      bgclr: '#00dbde',
-      color2: '#00ffe0'
+      bgclr: '#FF0055', // Vibrant Crimson
+      color2: '#7A00FF', // Deep Purple
+      color3: '#00E5FF'  // Electric Cyan
     },
     {
       id: 26,
@@ -409,8 +407,9 @@ export class GameService {
       downloadLink: '/dashboard/Baccaret',
       provider: 'Master Gaming',
       isHot: true,
-      bgclr: '#00dbde',
-      color2: '#00ffe0'
+      bgclr: '#00FF87', // Neon Green
+      color2: '#60EFFF', // Ice Blue
+      color3: '#0061FF'  // Electric Blue
     },
     {
       id: 27,
@@ -422,8 +421,9 @@ export class GameService {
       downloadLink: '/dashboard/TreasurePick',
       provider: 'Master Gaming',
       isHot: true,
-      bgclr: '#00dbde',
-      color2: '#00ffe0'
+      bgclr: '#FF9900', // Bright Orange
+      color2: '#FF007A', // Hot Pink
+      color3: '#310062'  // Dark Violet
     },
     {
       id: 28,
@@ -435,8 +435,9 @@ export class GameService {
       downloadLink: '/dashboard/Mines',
       provider: 'Master Gaming',
       isHot: true,
-      bgclr: '#00dbde',
-      color2: '#00ffe0'
+      bgclr: '#FFE600', // Laser Yellow
+      color2: '#FF005C', // Vivid Magenta
+      color3: '#5200FF'  // Intense Blue-Purple
     },
     {
       id: 29,
@@ -448,8 +449,9 @@ export class GameService {
       downloadLink: '/dashboard/Plinko',
       provider: 'Master Gaming',
       isHot: true,
-      bgclr: '#00dbde',
-      color2: '#00ffe0'
+      bgclr: '#00FFFF', // Bright Cyan
+      color2: '#FF00FF', // Pure Magenta
+      color3: '#2600FF'  // Deep Ultramarine
     },
     {
       id: 30,
@@ -461,22 +463,10 @@ export class GameService {
       downloadLink: '/dashboard/Roulette',
       provider: 'Master Gaming',
       isHot: true,
-      bgclr: '#00dbde',
-      color2: '#00ffe0'
+      bgclr: '#FF3300', // Flame Red
+      color2: '#B700FF', // Bright Violet
+      color3: '#000839'  // Midnight Blue
     },
-    // {
-    //   id: 31,
-    //   name: 'Stack Builder',
-    //   image: '/Images/stack-builder.png',
-    //   coverImage: '/Images/stack-builder.png',
-    //   offer: 0,
-    //   buttonText: 'Play Now',
-    //   downloadLink: '/dashboard/StackBuilder',
-    //   provider: 'Master Gaming',
-    //   isHot: true,
-    //   bgclr: '#00dbde',
-    //   color2: '#00ffe0'
-    // },
     {
       id: 32,
       name: 'Kino',
@@ -487,8 +477,9 @@ export class GameService {
       downloadLink: '/dashboard/Keno',
       provider: 'Master Gaming',
       isHot: true,
-      bgclr: '#00dbde',
-      color2: '#00ffe0'
+      bgclr: '#9DFF00', // Lime Green
+      color2: '#00EFFF', // Cyan Glow
+      color3: '#001A4E'  // Deep Sea Navy
     },
     {
       id: 33,
@@ -500,8 +491,9 @@ export class GameService {
       downloadLink: '/dashboard/SectrechCards',
       provider: 'Master Gaming',
       isHot: true,
-      bgclr: '#00dbde',
-      color2: '#00ffe0'
+      bgclr: '#FF00C4', // Neon Pink
+      color2: '#FF9900', // Neon Orange
+      color3: '#4A00E0'  // Rich Royal Purple
     },
     {
       id: 34,
@@ -513,10 +505,11 @@ export class GameService {
       downloadLink: '/dashboard/spinner',
       provider: 'Master Gaming',
       isHot: true,
-      bgclr: '#00dbde',
-      color2: '#00ffe0'
+      bgclr: '#00FFCC', // Mint Aqua
+      color2: '#3A1175', // Dark Velvet Purple
+      color3: '#10002B'  // Near Black
     },
-  ]
+  ];
   // Getter function
   getGameData(): any {
     return this.gameData;

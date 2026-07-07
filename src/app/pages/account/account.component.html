@@ -17,15 +17,14 @@
   <div *ngIf="viewMode == 'grid'">
     <div #accountGrid (scroll)="onGridViewScroll()" class="games-grid"
       *ngIf="filteredAccounts().length > 0; else noRecord">
-      <div *ngFor="let account of filteredAccounts()" class="game-card" (click)="redirectionToCredentials(account)">
-        <div class="game-card-bg">
-          <img [src]="getGameImage(account.GameName)" alt="{{ account.GameName }}" class="game-logo" />
-        </div>
-        <div class="game-card-footer">
-          <span class="game-name">{{ account.GameName }}</span>
-          <span class="game-status"><span class="status-dot"></span> ACTIVE</span>
-        </div>
-      </div>
+      <app-game-card
+        *ngFor="let account of filteredAccounts()"
+        [game]="resolveGame(account.GameName)"
+        statusLabel="ACTIVE"
+        [statusActive]="true"
+        [rotate]="true"
+        (cardClick)="redirectionToCredentials(account)"
+      ></app-game-card>
     </div>
   </div>
 
@@ -79,121 +78,108 @@
   </ng-template>
 </div>
 
-<div *ngIf="showAddScoreModal" class="modal-overlay bg-black/80" style="z-index: 999" (click)="closeAddScoreModal()">
-  <div class="rounded-3xl p-6 w-[32rem] modal slide-up" (click)="$event.stopPropagation()">
-    <div class="flex justify-between items-center mb-10">
-      <h2 class="text-xl font-bold">Add Score</h2>
-      <button (click)="closeAddScoreModal()" class="text-gray-400 hover:text-white">
+<div *ngIf="showAddScoreModal" class="modal-overlay" (click)="closeAddScoreModal()">
+  <div class="modal modal-card slide-up" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2>ADD SCORE</h2>
+        <p class="modal-subtitle">{{ gameName || 'Game' }} · $1/pt</p>
+      </div>
+      <button (click)="closeAddScoreModal()">
         <fa-icon [icon]="cross"></fa-icon>
       </button>
     </div>
 
-    <!-- Score Display Section -->
-    <div class="flex justify-center mb-6">
-      <div
-        class="bg-gradient-to-r from-[#7de7e5]/10 to-[#7de7e5]/5 border-2 border-[#7de7e5] rounded-xl px-6 py-4 w-full text-center">
-        <div class="flex items-center justify-center gap-2 mb-2">
-          <p class="text-gray-400 text-sm">Current Score</p>
-          <fa-icon (click)="getScoreforAddding()" [icon]="refresh" class="w-4 h-4"></fa-icon>
-        </div>
-        <!-- @if (currentScore === '' || currentScore === null || currentScore === undefined) {
-       <fa-icon (click)="getScoreforAddding()" [icon]="refresh" class="text-[#7de7e5] text-3xl cursor-pointer hover:opacity-80 transition"></fa-icon>
-    } @else {
-      <p class="text-[#7de7e5] text-3xl font-bold">{{ currentScore }}</p>
-    } -->
-        @if (isScoreLoading) {
-        <div class="flex items-center justify-center gap-1">
-          <span class="text-gray-400 text-sm">Loading</span>
-          <span class="flex gap-1">
-            <span class="w-1 h-1 bg-[#7de7e5] rounded-full animate-bounce" style="animation-delay: 0s"></span>
-            <span class="w-1 h-1 bg-[#7de7e5] rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
-            <span class="w-1 h-1 bg-[#7de7e5] rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
-          </span>
-        </div>
-        } @else {
-        @if (
-        currentScore === "" ||
-        currentScore === null ||
-        currentScore === undefined ||
-        currentScore == "allow"
-        ) {
-        <fa-icon (click)="getScoreforAddding()" [icon]="refresh"
-          class="text-[#7de7e5] text-3xl cursor-pointer hover:opacity-80 transition"></fa-icon>
-        } @else {
-        <p class="text-[#7de7e5] text-3xl font-bold">{{ currentScore }}</p>
-        }
-        }
-      </div>
+    <div class="wallet-toggle">
+      <button type="button" [class.active]="selectedWallet === 'main'" (click)="selectedWallet = 'main'">
+        MAIN WALLET
+      </button>
+      <button type="button" [class.active]="selectedWallet === 'bonus'" (click)="selectedWallet = 'bonus'">
+        BONUS WALLET
+      </button>
     </div>
-    <form [formGroup]="scoreForm" class="flex flex-col gap-4 justify-center items-center">
-      <div class="mb-4 w-full">
-        <input type="number" formControlName="score" [placeholder]="getPlaceholder()"
-          class="w-full bg-[#13192e] border border-gray-700 rounded-lg px-4 py-2 text-white" />
 
-        <div class="h-5 text-red-500 text-sm">
-          <ng-container *ngIf="
-              scoreForm.get('score')?.hasError('required') &&
-              scoreForm.get('score')?.touched
-            ">
-            Score is required.
-          </ng-container>
-          <ng-container *ngIf="
-              scoreForm.get('score')?.hasError('min') &&
-              scoreForm.get('score')?.touched
-            ">
-            Score must be at least 1.
-          </ng-container>
-          <!-- <ng-container *ngIf="scoreForm.get('score')?.hasError('max') && scoreForm.get('score')?.touched">
-            Score must not exceed 1000.
-          </ng-container> -->
-          <ng-container *ngIf="
-              scoreForm.get('score')?.hasError('notInteger') &&
-              scoreForm.get('score')?.touched
-            ">
-            Score must be an integer.
-          </ng-container>
+    <div class="current-score-row">
+      <span>Current Score</span>
+      <span class="score-value">
+        @if (isScoreLoading) {
+        <span class="loading-dots">
+          <span></span><span></span><span></span>
+        </span>
+        } @else {
+        @if (currentScore === '' || currentScore === null || currentScore === undefined || currentScore === 'allow') {
+        <fa-icon (click)="getScoreforAddding()" [icon]="refresh" class="refresh-icon"></fa-icon>
+        } @else {
+        <strong>{{ currentScore }}</strong>
+        }
+        }
+        <fa-icon (click)="getScoreforAddding()" [icon]="refresh" class="refresh-icon"></fa-icon>
+      </span>
+    </div>
+
+    <form [formGroup]="scoreForm" (ngSubmit)="IsScoreValid()" class="modal-form">
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label>SCORE AMOUNT</label>
+          <input type="number" formControlName="score" [placeholder]="getPlaceholder()" />
+          <div class="error-text">
+            <ng-container *ngIf="scoreForm.get('score')?.hasError('required') && scoreForm.get('score')?.touched">Score is required.</ng-container>
+            <ng-container *ngIf="scoreForm.get('score')?.hasError('min') && scoreForm.get('score')?.touched">Score must be at least 1.</ng-container>
+            <ng-container *ngIf="scoreForm.get('score')?.hasError('notInteger') && scoreForm.get('score')?.touched">Score must be an integer.</ng-container>
+          </div>
+        </div>
+        <div class="form-group total-cost">
+          <label>TOTAL COST</label>
+          <div class="cost-box">
+            <i class="fas fa-dollar-sign"></i>
+            <span>{{ scoreForm.get('score')?.value || '0' }}</span>
+          </div>
         </div>
       </div>
-      <button type="submit" [disabled]="scoreForm.invalid" [ngClass]="{
-          'cursor-not-allowed': scoreForm.invalid,
-          'cursor-pointer': !scoreForm.invalid,
-        }" class="back hover:bg-purple-700 p-3 rounded-lg" (click)="IsScoreValid()">
-        Add Score
+
+      <div class="form-group">
+        <label>PROMO CODE (optional)</label>
+        <input type="text" name="promoCode" [(ngModel)]="promoCode" placeholder="Enter promo code" />
+      </div>
+
+      <button type="submit" [disabled]="scoreForm.invalid" class="btn-gold-modal">
+        ADD SCORE <i class="fas fa-arrow-right"></i>
       </button>
     </form>
   </div>
 </div>
 
 <!-- Confirm Payment Modal -->
-<div *ngIf="showPaymentModal" class="fixed modal-overlay inset-0 bg-black/80 flex items-center justify-center"
-  (click)="closePaymentModal()">
-  <div class="rounded-xl p-6 w-[40rem] modal slide-up" (click)="$event.stopPropagation()">
-    <div class="flex justify-between items-center mb-6">
-      <h2 class="text-xl font-bold">Add Score</h2>
-      <button (click)="closePaymentModal()" class="text-gray-400 hover:text-white">
-        X
+<div *ngIf="showPaymentModal" class="modal-overlay" (click)="closePaymentModal()">
+  <div class="modal modal-card slide-up" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2>ADD SCORE</h2>
+        <p class="modal-subtitle">Confirm your purchase</p>
+      </div>
+      <button (click)="closePaymentModal()">
+        <fa-icon [icon]="cross"></fa-icon>
       </button>
     </div>
-    <form [formGroup]="paymentForm" class="flex flex-col gap-4 justify-center items-center">
-      <div class="grid grid-cols-2 gap-4 mb-4">
-        <div>
-          <label class="text-gray-400 text-sm">Purchase</label>
-          <input type="text" formControlName="purchase" [(ngModel)]="addedScore" readonly
-            class="w-full bg-[#13192e] border border-gray-700 rounded-lg px-4 py-2 text-white mt-1" />
+
+    <form [formGroup]="paymentForm" (ngSubmit)="onPaymentSubmit()" class="modal-form">
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label>PURCHASE</label>
+          <input type="text" formControlName="purchase" [(ngModel)]="addedScore" readonly />
         </div>
-        <div>
-          <label class="text-gray-400 text-sm">Score</label>
-          <input type="text" formControlName="confirmScore" [(ngModel)]="roundedUpdatedGivenScore" readonly
-            class="w-full bg-[#13192e] border border-gray-700 rounded-lg px-4 py-2 text-white mt-1" />
+        <div class="form-group">
+          <label>SCORE</label>
+          <input type="text" formControlName="confirmScore" [(ngModel)]="roundedUpdatedGivenScore" readonly />
         </div>
       </div>
-      <p class="text-gray-400 text-sm mb-4" *ngIf="offerOnGame > 0">
-        With the current offer, your score will be increased by
-        {{ offerOnGame }}% for a purchase of ${{ addedScore }}, resulting in a
-        total score of {{ updatedGivenScore }}.
+
+      <p class="offer-text" *ngIf="offerOnGame > 0">
+        With the current offer, your score will be increased by {{ offerOnGame }}% for a purchase of ${{ addedScore }}, resulting in a total score of {{ updatedGivenScore }}.
       </p>
-      <button type="submit" (click)="onPaymentSubmit()" class="back hover:bg-purple-700 p-4 rounded-lg">
-        Confirm
+
+      <button type="submit" class="btn-gold-modal">
+        CONFIRM <i class="fas fa-arrow-right"></i>
       </button>
     </form>
   </div>

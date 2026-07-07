@@ -17,33 +17,13 @@
   </div>
 
   <div class="games-grid" *ngIf="filteredGames.length > 0; else noGames">
-    <div
+    <app-game-card
       *ngFor="let game of filteredGames"
-      class="game-card"
-      (click)="playGame(game)"
-      [ngStyle]="{
-        background: 'linear-gradient(135deg, ' + game.bgclr + ' 0%, ' + game.color2 + ' 100%)'
-      }"
-    >
-      <div class="game-card-bg">
-        <img [src]="game.image" [alt]="game.name" class="game-logo" />
-      </div>
-      <div class="game-card-footer">
-        <span class="game-name">{{ game.name === 'Juwa2' ? 'Juwa2.0' : game.name }}</span>
-        <span class="game-status" [class.active]="getStatus(game).active">
-          <span class="status-dot" *ngIf="getStatus(game).active"></span>
-          <svg
-            *ngIf="!getStatus(game).active"
-            class="play-icon"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="M8 5v14l11-7z" />
-          </svg>
-          {{ getStatus(game).label }}
-        </span>
-      </div>
-    </div>
+      [game]="game"
+      [statusLabel]="getStatus(game).label"
+      [statusActive]="getStatus(game).active"
+      (cardClick)="playGame(game)"
+    ></app-game-card>
   </div>
 
   <ng-template #noGames>

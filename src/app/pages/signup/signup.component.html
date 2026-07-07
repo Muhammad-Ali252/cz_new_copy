@@ -1,120 +1,127 @@
-<app-loader></app-loader>
-
 <div class="signup-page">
-  <div class="signup-page__overlay"></div>
-
   <div class="signup-card">
-    <!-- Header Block containing Logo and Close trigger -->
-    <div class="signup-card__header">
-      <div class="brand">
-        <img src="Logo/logo-opt.webp" alt="CASINOZE Logo" class="brand__logo-img" />
-      </div>
-      <button class="close-btn" type="button" (click)="closeSignup()" aria-label="Close signup form">×</button>
+
+    <!-- HEADER -->
+    <div class="signup-header">
+      <img src="Logo/logo-opt.webp" class="logo" />
+
+      <button class="close-btn" type="button" (click)="closeSignup()">×</button>
     </div>
 
-    <!-- Promotional Section Headline -->
-    <div class="signup-card__title">
-      <h1>JOIN CASINOZE</h1>
-      <p>Create your free account and start playing.</p>
-    </div>
+    <!-- TITLE -->
+    <h2 class="title">JOIN CASINOZE</h2>
+    <p class="subtitle">Create your free account and start playing.</p>
 
-    <!-- Active Structural Interactive Form Input Stack -->
-    <form [formGroup]="signupForm" (ngSubmit)="createUser()" autocomplete="off" class="signup-form">
-      
-      <!-- First & Last Name Combined Flex Row -->
-      <div class="row row--2">
-        <div class="form-group">
-          <label class="sr-only" for="firstName">First Name</label>
-          <input id="firstName" type="text" formControlName="firstName" placeholder="First Name" class="input-field" />
-          <div *ngIf="signupForm.get('firstName')?.invalid && signupForm.get('firstName')?.touched" class="error-text">First name is required.</div>
-        </div>
-        <div class="form-group">
-          <label class="sr-only" for="lastName">Last Name</label>
-          <input id="lastName" type="text" formControlName="lastName" placeholder="Last Name" class="input-field" />
-          <div *ngIf="signupForm.get('lastName')?.invalid && signupForm.get('lastName')?.touched" class="error-text">Last name is required.</div>
-        </div>
+    <!-- FORM -->
+    <form class="form">
+
+      <!-- NAME -->
+      <div class="row">
+        <input type="text" placeholder="First Name" class="input" />
+        <input type="text" placeholder="Last Name" class="input" />
       </div>
 
-      <!-- User Identification (Username) Block -->
-      <div class="form-group">
-        <div class="input-with-icon">
-          <i class="fas fa-user"></i>
-          <input id="username" type="text" formControlName="username" placeholder="Username" class="input-field" (input)="restrictWhiteSpaces()" />
-        </div>
-        <div *ngIf="signupForm.get('username')?.invalid && signupForm.get('username')?.touched" class="error-text">Username is required.</div>
+      <!-- USERNAME -->
+      <div class="input-group">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5z" stroke="currentColor" stroke-width="1.5" />
+            <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <input type="text" placeholder="Username" class="input" />
       </div>
 
-      <!-- Electronic Communication Target (Email Address) -->
-      <div class="form-group">
-        <div class="input-with-icon">
-          <i class="fas fa-envelope"></i>
-          <input id="email" type="email" formControlName="email" placeholder="Email Address" class="input-field" />
-        </div>
-        <div *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched" class="error-text">
-          <div *ngIf="signupForm.get('email')?.errors?.['required']">Email is required.</div>
-          <div *ngIf="signupForm.get('email')?.errors?.['email']">Invalid email format.</div>
-        </div>
+      <!-- REFERRAL -->
+      <div class="input-group">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="8" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5" />
+            <path d="M12 8v13M3 12h18" stroke="currentColor" stroke-width="1.5" />
+            <path d="M7 8a2 2 0 114 0M13 8a2 2 0 114 0" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <input type="text" placeholder="Referral Code (Optional)" class="input" />
       </div>
 
-      <!-- Synchronized Birthday Component and Gender Pick Selection -->
-      <!-- <div class="row row--2 align-end">
-        <div class="form-group">
-          <label class="input-label">DATE OF BIRTH</label>
-          <div class="dob-row">
-            <input id="dobDay" type="text" formControlName="dobDay" placeholder="DD" maxlength="2" class="dob-field" />
-            <input id="dobMonth" type="text" formControlName="dobMonth" placeholder="MM" maxlength="2" class="dob-field" />
-            <input id="dobYear" type="text" formControlName="dobYear" placeholder="YYYY" maxlength="4" class="dob-field" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="input-label">GENDER</label>
-          <div class="select-wrapper">
-            <select id="gender" formControlName="gender" class="input-field input-select">
-              <option value="">Gender</option>
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-        </div>
-      </div> -->
-
-      <!-- Primary Core Access Token Configuration Field -->
-      <div class="form-group">
-        <div class="input-with-icon">
-          <i class="fas fa-lock"></i>
-          <input id="password" [type]="showpassword ? 'text' : 'password'" formControlName="password" placeholder="Password (8+ chars)" class="input-field" (input)="checkPasswordStrength()" (focus)="isPasswordFocused = true" (blur)="isPasswordFocused = false" />
-          <fa-icon class="password-toggle" (click)="togglePassword()" [icon]="showpassword ? hideicon : showicon"></fa-icon>
-        </div>
+      <!-- EMAIL -->
+      <div class="input-group">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5" />
+            <path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <input type="email" placeholder="Email Address" class="input" />
       </div>
 
-      <!-- Access Token Replication Field Validation -->
-      <div class="form-group">
-        <div class="input-with-icon">
-          <i class="fas fa-shield-alt"></i>
-          <input id="confirmPassword" [type]="Confirmshowpassword ? 'text' : 'password'" formControlName="confirmPassword" placeholder="Confirm Password" class="input-field" />
-          <fa-icon class="password-toggle" (click)="toggleConfirmPassword()" [icon]="Confirmshowpassword ? hideicon : showicon"></fa-icon>
-        </div>
-        <div *ngIf="signupForm.errors?.['passwordMismatch'] && (signupForm.get('confirmPassword')?.dirty || signupForm.get('confirmPassword')?.touched)" class="error-text">Passwords do not match.</div>
+      <!-- PASSWORD -->
+      <div class="input-group">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 11V7a4 4 0 118 0v4" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <input type="password" placeholder="Password (8+ chars)" class="input" />
+        <span class="eye">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
       </div>
 
-      <!-- Process Submissions System Actions Trigger -->
-      <button type="submit" class="primary-button" [disabled]="signupForm.invalid">
-        CREATE ACCOUNT
-        <span class="arrow">→</span>
+      <!-- CONFIRM PASSWORD -->
+      <div class="input-group">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <input type="password" placeholder="Confirm Password" class="input" />
+        <span class="eye">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+      </div>
+
+      <!-- BUTTON -->
+      <button class="primary-btn">
+        CREATE ACCOUNT →
       </button>
 
-      <!-- Horizontal Rule Visual Demarcation Break -->
-      <div class="divider"><span>OR</span></div>
+      <!-- DIVIDER -->
+      <div class="divider">
+        <span>OR</span>
+      </div>
 
-      <!-- Third-Party Federated Google Integration Node -->
-      <button type="button" (click)="continueWithGoogle()" class="google-button">
-        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
+      <!-- GOOGLE -->
+      <button type="button" class="google-btn">
+        <svg class="google-icon" viewBox="0 0 48 48">
+          <path fill="#EA4335"
+            d="M24 9.5c3.54 0 6.69 1.22 9.19 3.61l6.85-6.85C35.9 2.54 30.37 0 24 0 14.61 0 6.36 5.44 2.44 13.32l7.98 6.2C12.26 13.39 17.68 9.5 24 9.5z" />
+          <path fill="#4285F4"
+            d="M46.5 24.5c0-1.63-.15-3.2-.42-4.7H24v9h12.7c-.55 2.9-2.17 5.36-4.62 7.01l7.2 5.6c4.2-3.87 6.62-9.58 6.62-16.91z" />
+          <path fill="#FBBC05"
+            d="M10.42 28.52A14.5 14.5 0 019.5 24c0-1.57.27-3.09.76-4.52l-7.98-6.2A23.93 23.93 0 000 24c0 3.87.92 7.53 2.56 10.68l7.86-6.16z" />
+          <path fill="#34A853"
+            d="M24 48c6.48 0 11.92-2.14 15.9-5.8l-7.2-5.6c-2 1.35-4.56 2.15-8.7 2.15-6.32 0-11.74-3.89-13.58-9.52l-7.86 6.16C6.36 42.56 14.61 48 24 48z" />
+        </svg>
         Continue with Google
       </button>
+
     </form>
 
-    <!-- Account Verification Redirection Trigger Base Footer -->
-    <p class="footer-text">Already have an account? <a href="#" (click)="openLoginPopup($event)" class="signin-link">Sign In →</a></p>
+    <!-- FOOTER -->
+    <p class="footer">
+      Already have an account?
+      <a href="#" class="signin-link" (click)="openLoginPopup($event)">
+        Sign In →
+      </a>
+    </p>
+
   </div>
 </div>

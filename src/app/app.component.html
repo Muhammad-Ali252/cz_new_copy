@@ -4,7 +4,10 @@
   </div> -->
 
   <div *ngIf="!showSplashScreen" class="content-wrap">
-    <app-header *ngIf="shouldshowheader()" (openChatFromHeader)="openChatHandler()"></app-header>
+    <app-header
+      *ngIf="shouldshowheader()"
+      (openChatFromHeader)="openChatHandler()"
+    ></app-header>
 
     <!-- <div *ngIf="isShowBonusBanner()" class="bonus-banner-container">
       <div class="bonus-scroll-container">
@@ -47,27 +50,46 @@
     <router-outlet></router-outlet>
 
     <div *ngIf="shouldShowChat()" class="fixed bottom-4 right-4 z-[999]">
-      <button class="btn text-white rounded-full shadow-lg hidden md:block relative" (click)="toggleChat()">
-        <div *ngIf="unreadCounts > 0"
-          class="absolute -top-2 -right-2 w-6 h-6 flex items-center rounded-full text-black justify-center animate-pulse text-xs font-bold">
+      <button
+        class="btn text-white rounded-full shadow-lg hidden md:block relative"
+        (click)="toggleChat()"
+      >
+        <div
+          *ngIf="unreadCounts > 0"
+          class="absolute -top-2 -right-2 w-6 h-6 flex items-center rounded-full text-black justify-center animate-pulse text-xs font-bold"
+        >
           {{ unreadCounts > 99 ? "99+" : unreadCounts }}
         </div>
 
-        <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round"
-            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z">
-          </path>
+        <svg
+          width="20"
+          height="20"
+          fill="none"
+          stroke="white"
+          viewBox="0 0 24 24"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+          ></path>
         </svg>
       </button>
       <app-chat *ngIf="isChatOpen"></app-chat>
     </div>
 
     <div *ngIf="isBonusButton()" class="fixed top-36 right-4 z-[999]">
-      <button class="bonus-floating-btn animate-bounce-slow" (click)="redirectToSignup()">
+      <button
+        class="bonus-floating-btn animate-bounce-slow"
+        (click)="redirectToSignup()"
+      >
         <div class="flex items-center gap-2 px-4 py-3">
           <span class="text-2xl">🎁</span>
           <div class="flex flex-col items-start">
-            <span class="text-[10px] uppercase tracking-wider text-white/70">Limited Offer</span>
+            <span class="text-[10px] uppercase tracking-wider text-white/70"
+              >Limited Offer</span
+            >
             <span class="text-sm font-bold text-white whitespace-nowrap">
               Avail {{ signupBonus > 0 ? signupBonus + "%" : "HUGE" }} Signup
               Bonus
@@ -95,47 +117,39 @@
         </div>
       </button>
     </div>  -->
-  <div
-  *ngIf="showInstallFloating && shouldShowInstallButton() && shouldShowChat()"
-  class="fixed bottom-4 left-4 right-4 max-w-[440px] mx-auto z-[19999901]
-         bg-[rgb(30,27,32)] border border-[#333333]
-         rounded-xl px-4 py-3 shadow-[0_4px_20px_rgba(0,0,0,0.5)]
-         flex items-center gap-3"
->
-  <!-- Logo -->
-  <img src="icon-72x72.png" class="w-10 h-10 rounded" />
+    <div
+      *ngIf="
+        showInstallFloating && shouldShowInstallButton() && shouldShowChat()
+      "
+      class="fixed bottom-4 left-4 right-4 max-w-[440px] mx-auto z-[19999901] bg-[rgb(30,27,32)] border border-[#333333] rounded-xl px-4 py-3 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex items-center gap-3"
+    >
+      <!-- Logo -->
+      <img src="icon-72x72.png" class="w-10 h-10 rounded" />
 
-  <!-- Text -->
-  <div class="flex-1">
-    <div class="text-white font-semibold">
-      Install Casinoze
+      <!-- Text -->
+      <div class="flex-1">
+        <div class="text-white font-semibold">Install Casinoze</div>
+        <div class="text-sm text-gray-300">
+          Add to home screen for the best experience
+        </div>
+      </div>
+
+      <!-- Button -->
+      <button
+        class="bg-[#eba030] px-5 py-2 rounded-full text-white font-semibold"
+        (click)="installFloating()"
+      >
+        Install
+      </button>
+
+      <!-- Close -->
+      <button
+        class="text-gray-400 hover:text-white text-xl"
+        (click)="showInstallFloating = false"
+      >
+        ✕
+      </button>
     </div>
-    <div class="text-sm text-gray-300">
-      Add to home screen for the best experience
-    </div>
-  </div>
-
-  <!-- Button -->
-  <button
-    class="bg-[#eba030] px-5 py-2 rounded-full text-white font-semibold"
-    (click)="installFloating()"
-  >
-    Install
-  </button>
-
-  <!-- Close -->
-  <button
-    class="text-gray-400 hover:text-white text-xl"
-    (click)="showInstallFloating = false"
-  >
-    ✕
-  </button>
-</div>
-    
-
-
-
-
 
     <!-- <div *ngIf="showButton" class="z-10 absolute top-[6rem] right-4">
       <button class="download-btn floating-icons m-2 mr-5">
@@ -151,7 +165,10 @@
     </div> -->
   </div>
 
-  <app-footer *ngIf="shouldshowheader()" [chatUnreadCount]="unreadCounts"></app-footer>
+  <app-footer
+    *ngIf="shouldshowheader()"
+    [chatUnreadCount]="unreadCounts"
+  ></app-footer>
   <!-- Fixed Cartoon Character -->
   <!-- <img *ngIf="showCharacterImage" src="https://cmax.pages.dev/assets/FixedCartoonCharacter.png" alt="Character"
     class="fixed-character" /> -->

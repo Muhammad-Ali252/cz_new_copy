@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>CASINOZE</title>
+    <title>Casinoze</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="Logo/icon-72x72.png" />
@@ -10,8 +10,11 @@
     <meta name="theme-color" content="#0A0E1F" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="CASINOZE" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Casinoze" />
     <link rel="apple-touch-icon" href="Logo/icon-72x72.png" />
     <link
       href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap"
@@ -33,19 +36,26 @@
     />
     <!-- <script type="text/javascript" src="https://sandbox.web.squarecdn.com/v1/square.js"></script> -->
     <!-- <script type="text/javascript" src="https://js.authorize.net/v3/Accept.js" charset="utf-8"></script> -->
-    <script type="text/javascript" src="https://js.authorize.net/v1/Accept.js" charset="utf-8"></script>
+    <script
+      type="text/javascript"
+      src="https://js.authorize.net/v1/Accept.js"
+      charset="utf-8"
+    ></script>
     <!-- <script type="text/javascript" src="https://jstest.authorize.net/v1/Accept.js"></script> -->
     <!-- <script src="https://js.stripe.com/v3/"></script> -->
     <!-- <script src="https://sandbox.web.squarecdn.com/v1/square.js"></script> -->
-    <script type="text/javascript" src="https://web.squarecdn.com/v1/square.js"></script>
-      <script>
-    window.__pwaInstallPrompt = null;
-    window.addEventListener('beforeinstallprompt', function(e) {
-      e.preventDefault();
-      window.__pwaInstallPrompt = e;
-     // console.log('✅ PWA prompt captured early in index.html');
-    });
-  </script>
+    <script
+      type="text/javascript"
+      src="https://web.squarecdn.com/v1/square.js"
+    ></script>
+    <script>
+      window.__pwaInstallPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        window.__pwaInstallPrompt = e;
+        // console.log('✅ PWA prompt captured early in index.html');
+      });
+    </script>
     <!-- Meta Pixel Code -->
     <script>
       !(function (f, b, e, v, n, t, s) {
@@ -78,43 +88,101 @@
     <!-- End Meta Pixel Code -->
 
     <!-- Google analytics code start -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZ82X0Q91D"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-TZ82X0Q91D"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
 
-  <!-- Google Analytics code end -->
+    <!-- Google Analytics code end -->
 
-  <!-- Tiktok pixel start -->
-   <script>
-      !function (w, d, t) {
-        w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
-        var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
-        ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+    <!-- Tiktok pixel start -->
+    <script>
+      !(function (w, d, t) {
+        w.TiktokAnalyticsObject = t;
+        var ttq = (w[t] = w[t] || []);
+        ((ttq.methods = [
+          "page",
+          "track",
+          "identify",
+          "instances",
+          "debug",
+          "on",
+          "off",
+          "once",
+          "ready",
+          "alias",
+          "group",
+          "enableCookie",
+          "disableCookie",
+          "holdConsent",
+          "revokeConsent",
+          "grantConsent",
+        ]),
+          (ttq.setAndDefer = function (t, e) {
+            t[e] = function () {
+              t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
+            };
+          }));
+        for (var i = 0; i < ttq.methods.length; i++)
+          ttq.setAndDefer(ttq, ttq.methods[i]);
+        ((ttq.instance = function (t) {
+          for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++)
+            ttq.setAndDefer(e, ttq.methods[n]);
+          return e;
+        }),
+          (ttq.load = function (e, n) {
+            var r = "https://analytics.tiktok.com/i18n/pixel/events.js",
+              o = n && n.partner;
+            ((ttq._i = ttq._i || {}),
+              (ttq._i[e] = []),
+              (ttq._i[e]._u = r),
+              (ttq._t = ttq._t || {}),
+              (ttq._t[e] = +new Date()),
+              (ttq._o = ttq._o || {}),
+              (ttq._o[e] = n || {}));
+            n = document.createElement("script");
+            ((n.type = "text/javascript"),
+              (n.async = !0),
+              (n.src = r + "?sdkid=" + e + "&lib=" + t));
+            e = document.getElementsByTagName("script")[0];
+            e.parentNode.insertBefore(n, e);
+          }));
 
-        ttq.load('D82NE6RC77U4051PKAI0');
+        ttq.load("D82NE6RC77U4051PKAI0");
         ttq.page();
-      }(window, document, 'ttq');
+      })(window, document, "ttq");
     </script>
     <!-- Tiktok pixel end -->
 
     <!-- Snap Pixel Code -->
-<script type='text/javascript'>
-(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function()
-{a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};
-a.queue=[];var s='script';r=t.createElement(s);r.async=!0;
-r.src=n;var u=t.getElementsByTagName(s)[0];
-u.parentNode.insertBefore(r,u);})(window,document,
-'https://sc-static.net/scevent.min.js');
+    <script type="text/javascript">
+      (function (e, t, n) {
+        if (e.snaptr) return;
+        var a = (e.snaptr = function () {
+          a.handleRequest
+            ? a.handleRequest.apply(a, arguments)
+            : a.queue.push(arguments);
+        });
+        a.queue = [];
+        var s = "script";
+        r = t.createElement(s);
+        r.async = !0;
+        r.src = n;
+        var u = t.getElementsByTagName(s)[0];
+        u.parentNode.insertBefore(r, u);
+      })(window, document, "https://sc-static.net/scevent.min.js");
 
-// Initialize with your Pixel ID
-snaptr('init', '03f66586-5c6c-44be-8318-431367d612a8');
-</script>
-<!-- End Snap Pixel Code -->
-
-
+      // Initialize with your Pixel ID
+      snaptr("init", "03f66586-5c6c-44be-8318-431367d612a8");
+    </script>
+    <!-- End Snap Pixel Code -->
   </head>
 
   <body>

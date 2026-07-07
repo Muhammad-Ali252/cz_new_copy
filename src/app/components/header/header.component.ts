@@ -80,6 +80,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   notifications: any[] = []; // Ensure notifications is an array
   showAlert: boolean = true; // Flag to control alert visibility
   @Output() openChatFromHeader = new EventEmitter<void>();
+  @Output() openAuth = new EventEmitter<'login' | 'signup'>();
 
   closeAlert() {
     this.showAlert = false; // Set the flag to false to hide the alert
@@ -120,11 +121,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (result === 'unavailable') {
       this.toastr.info(
         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
-        'Install CASINOZE',
+        'Install Casinoze',
         { timeOut: 6000, positionClass: 'toast-top-center' }
       );
     } else if (result === 'accepted') {
-      this.toastr.success('App installed successfully!', 'CASINOZE', { timeOut: 3000 });
+      this.toastr.success('App installed successfully!', 'Casinoze', { timeOut: 3000 });
     }
   }
 
@@ -555,6 +556,18 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   isScreenWidthLessThan800(): boolean {
     return typeof window !== 'undefined' && window.innerWidth < 800;
+  }
+
+  get isLoggedIn(): boolean {
+    return typeof window !== 'undefined' && !!localStorage.getItem('token');
+  }
+
+  openJoinNow(): void {
+    if (this.openAuth.observed) {
+      this.openAuth.emit('signup');
+    } else {
+      this.router.navigate(['/SignUp']);
+    }
   }
 
   OpenDownload() {
