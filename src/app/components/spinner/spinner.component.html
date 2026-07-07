@@ -15,8 +15,8 @@
       </span>
       <h1 class="spin-title">Spin <span class="amp">&amp;</span> Win</h1>
       <p class="spin-subtitle">
-        Give the wheel a spin and win instant rewards. Your welcome prize lands
-        in your <span class="bonus-wallet">Bonus Wallet</span>.
+        Give the wheel a spin and win instant rewards. Your welcome prize will
+        be credited to your account.
       </p>
     </div>
   }
@@ -125,7 +125,15 @@
           <path d="M3 17l6-6 4 4 8-8" />
           <path d="M17 7h4v4" />
         </svg>
-        <span class="pay-banner__text">Out of free spins? Pay to spin</span>
+        <div class="pay-banner__copy">
+          <span class="pay-banner__text">Out of free spins? Pay to spin</span>
+          @if (fresspinWindowIsOpen && !freeSpinAvailable && freeSpinRemainingTime > 0) {
+            <span class="pay-banner__timer">
+              Next free spin in
+              <span class="pay-banner__timer-value">{{ freeSpinFormattedTime }}</span>
+            </span>
+          }
+        </div>
       </div>
       <span class="pay-banner__price"
         >${{ spinAmount ? (spinAmount | number: "1.2-2") : "0.00" }}</span

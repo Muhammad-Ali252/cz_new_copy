@@ -446,6 +446,25 @@
   gap: 8px;
 }
 
+.pay-banner__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pay-banner__timer {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.pay-banner__timer-value {
+  font-weight: 800;
+  color: var(--gold-lt);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
 .pay-banner__icon {
   flex: 0 0 auto;
   width: 16px;
