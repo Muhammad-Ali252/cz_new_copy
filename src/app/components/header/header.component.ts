@@ -80,6 +80,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   notifications: any[] = []; // Ensure notifications is an array
   showAlert: boolean = true; // Flag to control alert visibility
   @Output() openChatFromHeader = new EventEmitter<void>();
+  @Output() openAuth = new EventEmitter<'login' | 'signup'>();
 
   closeAlert() {
     this.showAlert = false; // Set the flag to false to hide the alert
@@ -555,6 +556,18 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   isScreenWidthLessThan800(): boolean {
     return typeof window !== 'undefined' && window.innerWidth < 800;
+  }
+
+  get isLoggedIn(): boolean {
+    return typeof window !== 'undefined' && !!localStorage.getItem('token');
+  }
+
+  openJoinNow(): void {
+    if (this.openAuth.observed) {
+      this.openAuth.emit('signup');
+    } else {
+      this.router.navigate(['/SignUp']);
+    }
   }
 
   OpenDownload() {

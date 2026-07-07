@@ -187,6 +187,7 @@ export class SignupComponent implements OnInit, AfterViewInit {
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
       username: ['', Validators.required],
+      referralCode: [storedReferral],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, passwordValidator()]],
       confirmPassword: ['', Validators.required],

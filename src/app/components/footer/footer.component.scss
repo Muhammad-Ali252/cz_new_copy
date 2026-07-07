@@ -140,9 +140,117 @@
   padding: 0 2px;
 }
 
+/* ===== Mobile Bottom Nav ===== */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: #0b0f1a;
+  border-top: 1px solid #1e293b;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 0 0.25rem 0.4rem;
+  z-index: 999;
+}
+
+.bottom-nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.15rem;
+  min-width: 56px;
+  color: #94a3b8;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 0.25rem 0.5rem;
+}
+
+.bottom-nav-item.active,
+.bottom-nav-item:hover {
+  color: #f5cf6b;
+}
+
+.bottom-nav-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.bottom-nav-label {
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bottom-nav-deposit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-top: -22px;
+}
+
+.deposit-fab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f5cf6b 0%, #c8901a 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 24px rgba(245, 207, 107, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.deposit-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(245, 207, 107, 0.45);
+}
+
+.deposit-label {
+  color: #f5cf6b;
+  font-size: 0.55rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bottom-nav-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-dot {
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  border: 1.5px solid #0b0f1a;
+}
+
 /* ===== Responsive ===== */
 @media (min-width: 800px) {
-  .mobile-nav {
+  .mobile-bottom-nav {
     display: none !important;
   }
 }

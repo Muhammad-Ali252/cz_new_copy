@@ -87,12 +87,12 @@
 
 
 <div class="bg-game-purple">
-  <div *ngIf="testimonialsImages.length > 0" class="mx-auto my-6 md:my-4 px-4 sm:px-6 ">
+  <div *ngIf="testimonialsImages.length > 0" class="mx-auto my-6 md:my-2 px-4 sm:px-6 ">
     <owl-carousel-o [options]="customOptions">
       <ng-template carouselSlide *ngFor="let testimonial of testimonialsImages; let i = index">
 
         <div
-          class="relative mx-1 my-2 rounded-[1.7rem] h-[21vh] sm:h-[34vh] md:h-[40vh] overflow-hidden bg-black border border-[#EAB308]/30 ">
+          class="relative mx-1 my-2 rounded-[1.7rem] h-[21vh] sm:h-[34vh] md:h-[34vh] overflow-hidden bg-black border border-[#EAB308]/30 ">
 
           <img [src]="testimonial.ImageBase64" [alt]="testimonial.Name" class="adjust-image" />
 

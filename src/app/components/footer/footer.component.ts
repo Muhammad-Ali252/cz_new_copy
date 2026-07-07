@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faFacebook, faTwitter } from '@fortawesome/free-brands-svg-icons';
@@ -6,21 +6,30 @@ import { UtilsService } from '../../Services/utils.service';
 import { NgIf } from '@angular/common';
 import { faWallet } from '@fortawesome/free-solid-svg-icons';
 import { ApiCallService } from '../../Services/api-call-service.service';
+import { NotificationService } from '../../Services/notification.service';
+import { ErrorhandlingService } from '../../Services/error-handling.service';
+import { NotificationsComponent } from '../notifications/notifications.component';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-footer',
-  imports: [FontAwesomeModule, NgIf, RouterModule],
+  imports: [FontAwesomeModule, NgIf, RouterModule, NotificationsComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })
-export class FooterComponent {
+export class FooterComponent implements OnInit {
   currentYear = new Date().getFullYear();
   isChatVisible: boolean = false;
+  showNotifications = false;
+  notifications: any[] = [];
+  notificationCount = 0;
+
   constructor(
     private router: Router,
     private _utils: UtilsService,
-    private apiCallService: ApiCallService
+    private apiCallService: ApiCallService,
+    private notificationService: NotificationService,
+    private errorHandlingService: ErrorhandlingService
   ) {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -51,18 +60,18 @@ export class FooterComponent {
   }
   activeFooterSection: string = 'dashboard';
   ngOnInit() {
-    // if (this.token) {
-    //   this.getChatCount();
-    // }
-    // const token = this._utils.getItem('token');
-    // if (token && token !== '') {
-    //   this.getChatCount();
-    // }
     this._utils
       .getTriggerChatUnReadCountObservable()
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => {
         this.getChatCount();
+      });
+
+    this.notificationService.notifications$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((notifs) => {
+        this.notifications = notifs || [];
+        this.notificationCount = this.notifications.length;
       });
   }
   unreadCounts: number = 0;
@@ -127,11 +136,13 @@ export class FooterComponent {
   }
 
   GoToTermsAndConditions() {
+    this.activeFooterSection = 'terms';
     this.activeSection = 'terms';
     this.router.navigate(['/Terms&Conditions']);
   }
 
   GoToPrivacyPolicy() {
+    this.activeFooterSection = 'privacy';
     this.activeSection = 'privacy';
     this.router.navigate(['/PrivacyPolicy']);
   }
@@ -146,6 +157,22 @@ export class FooterComponent {
         element.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
+  }
+
+  toggleNotifications() {
+    this.showNotifications = !this.showNotifications;
+    if (this.showNotifications && this.notifications.length === 0) {
+      this.notificationService.loadNotifications(true);
+    }
+  }
+
+  openDepositModal() {
+    this.errorHandlingService.showModalSubject.next(true);
+  }
+
+  onNotificationOpenChat() {
+    this.showNotifications = false;
+    this._utils.toggleComponentVisibility(true);
   }
 
 }

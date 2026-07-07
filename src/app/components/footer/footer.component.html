@@ -1,398 +1,78 @@
 <footer class="landing-footer-bar">
   <div class="footer-inner">
-    <div class="w-[129px] flex-shrink-0 flex items-center justify-center">
-      <img
-        src="Logo/logo-opt.webp"
-        alt="Casinoze Logo"
-        class="brand__logo-img"
-      />
-    </div>
+    <a class="footer-brand" [routerLink]="isDashboardRoute() ? '/dashboard/home' : '/'">
+      <div class="w-[129px] flex-shrink-0 flex items-center justify-center">
+        <img src="Logo/logo-opt.webp" alt="Rush Plays Logo" class="brand__logo-img" />
+      </div>
+    </a>
 
     <nav class="footer-nav">
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'dashboard'"
-        (click)="scrollTo('games-section'); activeFooterSection = 'dashboard'"
-      >
-        Dashboard
-      </a>
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'wallet'"
-        (click)="scrollTo('wallet-section'); activeFooterSection = 'wallet'"
-      >
-        Wallet
-      </a>
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'privacy'"
-        (click)="GoToPrivacyPolicy()"
-      >
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'privacy'" (click)="GoToPrivacyPolicy()">
         Privacy
       </a>
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'terms'"
-        (click)="GoToTermsAndConditions()"
-      >
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'terms'" (click)="GoToTermsAndConditions()">
         Terms
       </a>
     </nav>
 
     <div class="footer-right">
       <span class="footer-copyright">
-        <span class="copyright-dot"></span> © 2026 Casinoze.
+        <span class="copyright-dot"></span> © 2026 Casinoze
       </span>
     </div>
   </div>
 </footer>
 
-<!-- <div *ngIf="!isDashboardRoute() || !isScreenWidthLessThan800()" id="footer"
-  class="relative bottom-0 left-0 right-0 bg-[var(--landing-back)] p-4 md:p-8" style="padding: 2rem 2rem 1.5rem">
-  <div class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center justify-between ng-star-inserted">
-    <div class="flex items-center flex-wrap first-letter justify-between">
-      <div class="flex gap-2 items-center">
-        <div>
-          <img src="https://cmax-banners.pages.dev/assets/hr-logo.png" alt="logo" class="w-16 sm:w-20 md:w-24 lg:w-auto" />
-        </div>
-        <span class="text-xl sm:text-2xl md:text-3xl text-white">Casinoze</span>
-      </div>
+<!-- Mobile Bottom Nav -->
+<nav *ngIf="isDashboardRoute() && isScreenWidthLessThan800() && !isTreasurePickRoute()" class="mobile-bottom-nav">
+  <a routerLink="/dashboard/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+    class="bottom-nav-item">
+    <svg class="bottom-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+    </svg>
+    <span class="bottom-nav-label">Home</span>
+  </a>
+
+  <a routerLink="/dashboard/wallet" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+    class="bottom-nav-item">
+    <svg class="bottom-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+    </svg>
+    <span class="bottom-nav-label">Wallet</span>
+  </a>
+
+  <button (click)="openDepositModal()" class="bottom-nav-deposit">
+    <span class="deposit-fab">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+      </svg>
+    </span>
+    <span class="deposit-label">Deposit</span>
+  </button>
+
+  <button (click)="toggleNotifications()" class="bottom-nav-item" [class.active]="showNotifications">
+    <div class="bottom-nav-icon-wrap">
+      <svg class="bottom-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+      </svg>
+      <span *ngIf="notificationCount > 0" class="notification-dot"></span>
     </div>
+    <span class="bottom-nav-label">Alerts</span>
+  </button>
 
-    <div class="flex justify-center items-center">
-      <p style="color: #9196a5" class="text-center">
-        All Rights Reserved © Casinoze.
-      </p>
-    </div>
-  </div>
-</div> -->
-
-<!-- <div *ngIf="!isDashboardRoute() || !isScreenWidthLessThan800()" id="footer"
-  class="relative bottom-0 left-0 right-0 bg-gray-900 text-white pt-8 pb-6">
-  <div class="container mx-auto flex flex-wrap items-center justify-between px-6 flex-col sm:flex-row">
-    <div class="flex items-center gap-3">
-      <img src="https://cmax-banners.pages.dev/assets/hr-logo.png" alt="Casinoze Logo" class="h-10 w-12" />
-      <span class="text-xl font-semibold mt-1">Casinoze</span>
-    </div>
-
-    <div class="flex flex-col mt-4 sm:mt-0 items-center justify-center"> -->
-<!-- <a
-        href="#"
-        aria-label="Facebook"
-        class="text-gray-400 hover:text-white transition"
-      >
-        <i class="fab fa-facebook-f"></i>
-      </a> -->
-<!-- <a (click)="changeRoute('/Terms&Condition')" class="text-gray-400 hover:text-white transition cursor-pointer">
-        <p>Terms&Conditions</p>
-      </a>
-      <a (click)="changeRoute('/Refund&Cancellation')" class="text-gray-400 hover:text-white transition cursor-pointer">
-        <p>Refund&Cancellation Policy</p>
-      </a> -->
-<!-- </div>
-  </div> -->
-
-<!-- Footer Line -->
-<!-- <hr class="border-gray-600 my-4" />
-
-  <div class="container mx-auto text-center text-sm text-gray-500">
-    © Casinoze. All rights reserved. Unauthorized use prohibited.
-  </div>
-</div> -->
-
-<!-- navbar on  small screens  -->
-<nav
-  *ngIf="
-    isDashboardRoute() && isScreenWidthLessThan800() && !isTreasurePickRoute()
-  "
-  class="fixed -bottom-0 left-0 right-0 h-20 custom-bg flex items-center justify-around px-4 mt-4 z-[999] bg-[#13192e] border-t-2 border-gray-500"
->
-  <a
-    routerLink="/dashboard/home"
-    routerLinkActive="active-tab"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-      />
+  <a routerLink="/dashboard/profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+    class="bottom-nav-item">
+    <svg class="bottom-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
     </svg>
-    <span class="text-xs mt-1">Home</span>
-  </a>
-
-  <a
-    routerLinkActive="active-tab"
-    #rlaWallet="routerLinkActive"
-    (click)="changeRoute('/dashboard/wallet')"
-    routerLink="/dashboard/wallet"
-    [routerLinkActiveOptions]="{ exact: true }"
-    [class.active-tab]="rlaWallet.isActive && !isChatVisible"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
-    <fa-icon [icon]="Wallet" class="wallet-icon"></fa-icon>
-    <span class="text-xs mt-1">Wallet</span>
-  </a>
-
-  <a
-    routerLinkActive="active-tab"
-    #rlaSpinner="routerLinkActive"
-    (click)="changeRoute('/dashboard/spinner')"
-    routerLink="/dashboard/spinner"
-    [routerLinkActiveOptions]="{ exact: true }"
-    [class.active-tab]="rlaSpinner.isActive && !isChatVisible"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-      />
-    </svg>
-    <span class="text-xs mt-1">Spin</span>
-  </a>
-
-  <a
-    routerLinkActive="active-tab"
-    (click)="changeRoute('/dashboard/lottery')"
-    routerLink="/dashboard/lottery"
-    #rlaLottery="routerLinkActive"
-    [routerLinkActiveOptions]="{ exact: true }"
-    [class.active-tab]="rlaLottery.isActive && !isChatVisible"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
-    <svg
-      class="w-5 h-5"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      viewBox="0 0 24 24"
-    >
-      <path
-        d="M2 6c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2v12c-2 0-2 2-4 2s-2-2-4-2-2 2-4 2-2-2-4-2-2 2-4 2V6z"
-      />
-      <circle cx="7" cy="12" r="1.5" />
-      <circle cx="12" cy="12" r="1.5" />
-      <circle cx="17" cy="12" r="1.5" />
-      <path d="M12 5l1 2 2 .5-1.5 1.5.5 2-2-1-2 1 .5-2L9 7.5l2-.5z" />
-    </svg>
-    <span class="text-xs mt-1">Lottery</span>
-  </a>
-
-  <a
-    routerLinkActive="active-tab"
-    #rlaScratchCards="routerLinkActive"
-    (click)="changeRoute('/dashboard/SectrechCards')"
-    routerLink="/dashboard/SectrechCards"
-    [routerLinkActiveOptions]="{ exact: true }"
-    [class.active-tab]="rlaScratchCards.isActive && !isChatVisible"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
-    <!-- Scratch SVG -->
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      viewBox="0 0 24 24"
-      class="w-5 h-5"
-    >
-      <!-- Scratch card icon -->
-      <rect x="3" y="3" width="18" height="14" rx="2" ry="2"></rect>
-      <line x1="3" y1="9" x2="21" y2="9"></line>
-      <path d="M8 15h1m2 0h1m2 0h1"></path>
-    </svg>
-
-    <span class="text-xs mt-1">Scratch</span>
-  </a>
-
-  <!-- <a routerLinkActive="active-tab" #rlaRedeem="routerLinkActive" (click)="changeRoute('/dashboard/redeem')"
-    routerLink="/dashboard/redeem" [routerLinkActiveOptions]="{ exact: true }"
-    [class.active-tab]="rlaRedeem.isActive && !isChatVisible"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors">
-    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <polyline points="20 12 20 22 4 22 4 12"></polyline>
-      <rect x="2" y="7" width="20" height="5"></rect>
-      <line x1="12" y1="22" x2="12" y2="7"></line>
-      <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
-      <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
-    </svg>
-    <span class="text-xs mt-1">Redeem</span>
-  </a> -->
-
-  <a
-    (click)="showChatComponent()"
-    [class.active-tab]="isChatVisible"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
-    <div
-      *ngIf="unreadCounts > 0"
-      class="absolute top-2 right-2 w-6 h-6 flex items-center rounded-full text-black justify-center animate-pulse bg-[#A6EFEF]"
-    >
-      {{ unreadCounts > 99 ? "99+" : unreadCounts }}
-    </div>
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-      ></path>
-    </svg>
-    <span class="text-xs mt-1">Chat</span>
+    <span class="bottom-nav-label">Profile</span>
   </a>
 </nav>
 
-<!-- <div
-  *ngIf="!isDashboardRoute() || !isScreenWidthLessThan800()"
-  id="footer"
-  class="relative bottom-0 left-0 right-0 bg-[var(--landing-back)] p-4 md:p-8"
-  style="padding: 2rem 2rem 1.5rem"
->
-  <div class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center justify-between ng-star-inserted">
-    <div
-      class="flex items-center flex-wrap first-letter justify-between"
-    >
-      <div class="flex gap-2 items-center">
-        <div>
-          <img
-            src="https://cmax-banners.pages.dev/assets/hr-logo.png"
-            alt="logo"
-            class="w-16 sm:w-20 md:w-24 lg:w-auto"
-          />
-        </div>
-        <span class="text-xl sm:text-2xl md:text-3xl text-white"
-          >Casinoze</span
-        >
-      </div>
-    </div>
-
-    <div class="flex justify-center items-center">
-      <p style="color: #9196a5" class="text-center">
-        All Rights Reserved © Casinoze. Top Online Casino Games
-      </p>
-    </div>
-  </div>
-</div> -->
-
-<!-- navbar on  small screens  -->
-<!-- <nav
-  *ngIf="isDashboardRoute() && isScreenWidthLessThan800()"
-  class="fixed bottom-0 left-0 right-0 h-16 bg-gradient-to-r from-purple-900 to-purple-950 flex items-center justify-around px-4 mt-4"
->
-  <a
-    (click)="changeRoute('/dashboard/home')"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-      ></path>
-    </svg>
-    <span class="text-xs mt-1">Home</span>
-  </a>
-
-  <button
-    (click)="showChatComponent()"
-    class="flex flex-col items-center cursor-pointer justify-center text-gray-300 hover:text-white transition-colors"
-  >
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-      ></path>
-    </svg>
-    <span class="text-xs mt-1">Chat</span>
-  </button>
-
-  <a
-    (click)="changeRoute('/dashboard/spinner')"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-      ></path>
-    </svg>
-    <span class="text-xs mt-1">Spin</span>
-  </a>
-
-  <a
-    (click)="changeRoute('/dashboard/wallet')"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
-      ></path>
-    </svg>
-    <span class="text-xs mt-1">Wallet</span>
-  </a>
-
-  <a
-    (click)="changeRoute('/dashboard/profile')"
-    class="flex flex-col items-center justify-center cursor-pointer text-gray-300 hover:text-white transition-colors"
-  >
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-      ></path>
-    </svg>
-    <span class="text-xs mt-1">Profile</span>
-  </a>
-</nav> -->
-
-<!-- <div class=" bg-gray-900">
-   <div class="max-w-2xl mx-auto text-white py-10">
-      <div class="text-center">
-         <h3 class="text-3xl mb-3"> Download Casinoze app </h3>
-         <p> Enjoy every moment. All day, every day. </p>
-         <div class="flex justify-center my-10">
-            <div class="flex items-center border w-auto rounded-lg px-4 py-2  mx-2">
-               <img src="https://cdn-icons-png.flaticon.com/512/888/888857.png" class="w-7 md:w-8">
-               <div class="text-left ml-3">
-                  <p class='text-xs text-gray-200'>Download on </p>
-                  <p class="text-sm md:text-base"> Google Play Store </p>
-               </div>
-            </div>
-            <div class="flex items-center border w-auto rounded-lg px-4 py-2 mx-2">
-               <img src="https://cdn-icons-png.flaticon.com/512/888/888841.png" class="w-7 md:w-8">
-               <div class="text-left ml-3">
-                  <p class='text-xs text-gray-200'>Download on </p>
-                  <p class="text-sm md:text-base"> Apple Store </p>
-               </div>
-            </div>
-         </div>
-      </div>
-      <div class=" flex flex-col md:flex-row md:justify-between items-center text-sm text-gray-400">
-         <p class="order-2 md:order-1 mt-8 md:mt-0"> &copy; All Rights Reserved © Casinoze.</p>
-         <div class="order-1 md:order-2">
-            <span class="px-2">About us</span>
-            <span class="px-2 border-l">Contact us</span>
-            <span class="px-2 border-l">Privacy Policy</span>
-         </div>
-      </div>
-   </div>
-</div> -->
+<app-notifications *ngIf="showNotifications" [notifications]="notifications" mode="popup"
+  (closeNotification)="showNotifications = false" (notificationsCount)="notificationCount = $event"
+  (openChat)="onNotificationOpenChat()"></app-notifications>

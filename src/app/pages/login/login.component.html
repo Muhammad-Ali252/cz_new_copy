@@ -7,108 +7,52 @@
     <div class="login-card">
       <div class="login-card__header">
         <div class="brand">
-          <img
-            src="Logo/logo-opt.webp"
-            alt="Casinoze Logo"
-            class="brand__logo-img"
-          />
+          <img src="Logo/logo-opt.webp" alt="Casinoze Logo" class="brand__logo-img" />
         </div>
 
-        <button
-          type="button"
-          class="login-card__close"
-          (click)="closeLogin()"
-          aria-label="Close login form"
-        >
+        <button type="button" class="login-card__close" (click)="closeLogin()" aria-label="Close login form">
           &times;
         </button>
       </div>
 
       <div class="login-card__title">
-        <h1>WELCOME BACK</h1>
+        <h1 class="title">WELCOME BACK</h1>
         <p>Sign in to your account to continue playing.</p>
       </div>
 
-      <form
-        [formGroup]="loginForm"
-        (ngSubmit)="loginUser()"
-        autocomplete="off"
-        class="login-form"
-      >
-        <div class="form-group">
-          <label for="username" class="field-label">EMAIL OR USERNAME</label>
-          <div class="input-group">
-            <i class="fas fa-user"></i>
-            <input
-              type="text"
-              id="username"
-              formControlName="username"
-              placeholder="you@example.com"
-              class="login-input"
-            />
-          </div>
-          <div
-            *ngIf="
-              loginForm.get('username')?.invalid &&
-              loginForm.get('username')?.touched
-            "
-            class="error-text"
-          >
-            Username or email is required.
-          </div>
-        </div>
+      <form [formGroup]="loginForm" (ngSubmit)="loginUser()" autocomplete="off" class="login-form">
 
         <div class="form-group">
           <label for="password" class="field-label">PASSWORD</label>
-          <div class="input-group">
+
+          <div class="input-group password-group">
             <i class="fas fa-lock"></i>
-            <input
-              [type]="showpassword ? 'text' : 'password'"
-              id="password"
-              formControlName="userPassword"
-              placeholder="••••••••"
-              class="login-input"
-            />
-            <fa-icon
-              class="password-toggle"
-              (click)="togglePassword()"
-              [icon]="showpassword ? hideicon : showicon"
-            ></fa-icon>
+
+            <input [type]="showpassword ? 'text' : 'password'" id="password" formControlName="userPassword"
+              placeholder="••••••••" class="login-input" />
+
+            <button type="button" class="toggle-btn" (click)="togglePassword()">
+              <fa-icon [icon]="showpassword ? hideicon : showicon"></fa-icon>
+            </button>
           </div>
-          <div
-            *ngIf="
-              loginForm.get('userPassword')?.invalid &&
-              loginForm.get('userPassword')?.touched
-            "
-            class="error-text"
-          >
+
+          <div *ngIf="loginForm.get('userPassword')?.invalid && loginForm.get('userPassword')?.touched"
+            class="error-text">
             Password is required.
           </div>
         </div>
 
         <div class="login-options">
           <label class="remember-label">
-            <input
-              type="checkbox"
-              formControlName="rememberMe"
-              class="remember-checkbox"
-            />
+            <input type="checkbox" formControlName="rememberMe" class="remember-checkbox" />
             Remember me
           </label>
-          <button
-            type="button"
-            class="forgot-link-button"
-            (click)="requestForgotPassword($event)"
-          >
+          <button type="button" class="forgot-link-button" (click)="requestForgotPassword($event)">
             Forgot?
           </button>
         </div>
 
-        <button
-          type="submit"
-          [disabled]="loginForm.invalid"
-          class="primary-button"
-        >
+        <button type="submit" [disabled]="loginForm.invalid" class="primary-button">
           SIGN IN
           <span class="arrow">→</span>
         </button>
@@ -118,25 +62,14 @@
         <span>OR</span>
       </div>
 
-      <button
-        type="button"
-        (click)="continueWithGoogle($event)"
-        class="google-button"
-      >
-        <img
-          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-          alt="Google logo"
-        />
+      <button type="button" (click)="continueWithGoogle($event)" class="google-button">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google logo" />
         Continue with Google
       </button>
 
       <p class="signup-text">
         No account?
-        <button
-          type="button"
-          class="signup-link-button"
-          (click)="requestSignUp($event)"
-        >
+        <button type="button" class="signup-link-button" (click)="requestSignUp($event)">
           Create one free →
         </button>
       </p>

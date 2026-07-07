@@ -32,7 +32,7 @@
   display: block;
   font-size: 0.65rem;
   font-weight: 700;
-  color: #5c6b82;
+  color: #6b7a96;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   padding: 0 0.75rem;
@@ -176,17 +176,17 @@
 .user-name {
   color: #ffffff;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .user-role {
-  color: #f5cf6b;
-  font-size: 0.6rem;
+  color: #e7b53f;
+  font-size: 11.5px !important;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: .05em;
 }
 
 .logout-btn {
@@ -277,6 +277,7 @@
   transform: translateX(-100%);
   transition: transform 0.3s ease;
   overflow-y: auto;
+  z-index: 9999;
 }
 
 .sidebar-mobile.mobile-open {

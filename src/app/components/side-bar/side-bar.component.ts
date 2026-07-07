@@ -35,7 +35,7 @@ export class SideBarComponent implements OnInit, AfterViewInit {
     private router: Router,
     private utilsService: UtilsService,
     @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.sidebarService.sidebarOpen$.subscribe((isOpen) => {
@@ -121,15 +121,15 @@ export class SideBarComponent implements OnInit, AfterViewInit {
     this.utilsService.toggleComponentVisibility(false);
     this.closeSidebarMobile();
   }
-redirectToGame(path: string) {
-  this.router.navigate([path]);
-  this.utilsService.toggleComponentVisibility(false);
-  this.closeSidebarMobile();
-}
-    isTreasurePickRoute(): boolean {
-      const current = this.router.url;
-      return current === '/dashboard/TreasurePick' || current === '/dashboard/StackBuilder' || current === '/dashboard/Avatar' || current === '/dashboard/Baccaret'  ||current === '/dashboard/Keno' || current === '/dashboard/Roulette' || current === '/dashboard/Mines' || current === '/dashboard/Plinko';
-    }
+  redirectToGame(path: string) {
+    this.router.navigate([path]);
+    this.utilsService.toggleComponentVisibility(false);
+    this.closeSidebarMobile();
+  }
+  isTreasurePickRoute(): boolean {
+    const current = this.router.url;
+    return current === '/dashboard/TreasurePick' || current === '/dashboard/StackBuilder' || current === '/dashboard/Avatar' || current === '/dashboard/Baccaret' || current === '/dashboard/Keno' || current === '/dashboard/Roulette' || current === '/dashboard/Mines' || current === '/dashboard/Plinko';
+  }
 
   isLandingSectionActive(section: 'dashboard' | 'trending' | 'privacy' | 'terms'): boolean {
     const url = this.router.url;

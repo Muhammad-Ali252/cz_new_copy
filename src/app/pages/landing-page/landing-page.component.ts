@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit, inject } from '@angular/core';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
+import { RouterModule } from '@angular/router';
 import { CasinoLandingComponent } from './casino-landing/casino-landing.component';
 import { GamesLandingComponent } from './games-landing/games-landing.component';
 import { AboutUsComponent } from './about-us/about-us.component';
@@ -27,6 +28,7 @@ import { LoginComponent } from '../login/login.component';
 import { SignupComponent } from '../signup/signup.component';
 import { ForgotPasswordComponent } from '../forgot-password/forgot-password.component';
 import { SideBarComponent } from '../../components/side-bar/side-bar.component';
+import { SidebarService } from '../../Services/sidebar-service.service';
 
 @Component({
   selector: 'app-landing-page',
@@ -34,6 +36,7 @@ import { SideBarComponent } from '../../components/side-bar/side-bar.component';
   imports: [
     CarouselModule,
     CommonModule,
+    RouterModule,
     SideBarComponent,
     CasinoLandingComponent,
     GamesLandingComponent,
@@ -75,7 +78,8 @@ NavigateToHome() {
     private breakpointObserver: BreakpointObserver,
     private musicService: MusicService,
     private landingPageService: LandingPageService,
-    private gameService: GameService
+    private gameService: GameService,
+    private sidebarService: SidebarService
   ) {
     // this.Games = [...this.gameService.getGames(),...this.gameService?.SystemGames];
      this.Games = [...this.gameService.getGames()];
@@ -125,6 +129,10 @@ NavigateToHome() {
   isMobileMenuOpen = false;
   toggleMobileMenu() {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  }
+
+  toggleLandingSidebar() {
+    this.sidebarService.toggleSidebar();
   }
 
   RedirectToLogin(): void {
