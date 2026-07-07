@@ -65,7 +65,7 @@
     </div>
 
     <!-- Button -->
-    <button (click)="openrefral()" class="relative z-10
+    <button #referalButton class="relative z-10
              bg-gradient-to-b
              from-[#E99F30]
              to-[#EBA030]
@@ -77,7 +77,7 @@
              rounded-lg
              px-2 py-2
              shadow-[0_0_18px_rgba(245,184,43,.45)]
-             transition">
+             transition" (click)="triggerReferalModal()">
 
       Claim Bonus <span class="font-bold">→</span>
     </button>
@@ -121,5 +121,5 @@
       </ng-template>
     </owl-carousel-o>
   </div>
-  <app-referal-cta></app-referal-cta>
+  <app-referal-cta #referalCta></app-referal-cta>
 </div>
