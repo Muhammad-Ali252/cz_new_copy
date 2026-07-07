@@ -41,9 +41,9 @@
   align-items: center;
   padding: 0.45rem 1rem;
   border-radius: 999px;
-  background: rgba(231, 181, 63, 0.08);
-  border: 1px solid rgba(231, 181, 63, 0.35);
-  color: var(--gold-lt);
+  background: rgba(245, 207, 107, 0.1);
+  border: 1px solid rgba(245, 207, 107, 0.35);
+  color: #f5cf6b;
   font-weight: 700;
   font-size: 0.8rem;
   cursor: pointer;
@@ -51,7 +51,7 @@
 
   &:hover {
     border-color: var(--gold);
-    box-shadow: 0 0 12px rgba(231, 181, 63, 0.35);
+    box-shadow: 0 0 12px rgba(245, 207, 107, 0.35);
   }
 }
 
