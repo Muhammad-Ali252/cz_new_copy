@@ -49,35 +49,34 @@
     </div>
     <router-outlet></router-outlet>
 
-    <div *ngIf="shouldShowChat()" class="fixed bottom-4 right-4 z-[999]">
-      <button
-        class="btn text-white rounded-full shadow-lg hidden md:block relative"
-        (click)="toggleChat()"
-      >
-        <div
-          *ngIf="unreadCounts > 0"
-          class="absolute -top-2 -right-2 w-6 h-6 flex items-center rounded-full text-black justify-center animate-pulse text-xs font-bold"
-        >
-          {{ unreadCounts > 99 ? "99+" : unreadCounts }}
-        </div>
+   <div *ngIf="shouldShowChat()" class="fixed bottom-4 right-4 z-[999]">
+  <button
+    class="bg-gradient-to-r from-[#f5cf6b] to-[#e7b53f] 
+           rounded-full p-4 shadow-lg hidden md:block relative"
+    (click)="toggleChat()"
+  >
+    <!-- Black SVG chat bubble -->
+    <svg
+      width="22"
+      height="22"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="2"
+    >
+      <path
+        stroke="#000"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+      />
+    </svg>
+  </button>
 
-        <svg
-          width="20"
-          height="20"
-          fill="none"
-          stroke="white"
-          viewBox="0 0 24 24"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
-          ></path>
-        </svg>
-      </button>
-      <app-chat *ngIf="isChatOpen"></app-chat>
-    </div>
+  <app-chat *ngIf="isChatOpen"></app-chat>
+</div>
+
+
+
 
     <div *ngIf="isBonusButton()" class="fixed top-36 right-4 z-[999]">
       <button
@@ -117,53 +116,50 @@
         </div>
       </button>
     </div>  -->
-    <div
-      *ngIf="
-        showInstallFloating && shouldShowInstallButton() && shouldShowChat()
-      "
-      class="fixed bottom-4 left-4 right-4 max-w-[440px] mx-auto z-[19999901] bg-[rgb(30,27,32)] border border-[#333333] rounded-xl px-4 py-3 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex items-center gap-3"
-    >
-      <!-- Logo -->
-      <img src="icon-72x72.png" class="w-10 h-10 rounded" />
+       <div
+  *ngIf="showInstallFloating && shouldShowInstallButton() && shouldShowChat()"
+  class="fixed bottom-4 left-4 right-4 max-w-[440px] mx-auto 
+         z-[19999901] bg-[rgb(12,18,31)] border border-[rgb(30,42,61)] 
+         rounded-[14px] px-4 py-3 
+         shadow-[0_8px_28px_rgba(0,0,0,0.55)] 
+         flex items-center gap-3 animate-slideUp font-jakarta"
+>
+  <!-- Logo -->
+  <img src="icon-72x72.png" class="w-10 h-10 rounded" />
 
-      <!-- Text -->
-      <div class="flex-1">
-        <div class="text-white font-semibold">Install Casinoze</div>
-        <div class="text-sm text-gray-300">
-          Add to home screen for the best experience
-        </div>
-      </div>
-
-      <!-- Button -->
-      <button
-        class="bg-[#eba030] px-5 py-2 rounded-full text-white font-semibold"
-        (click)="installFloating()"
-      >
-        Install
-      </button>
-
-      <!-- Close -->
-      <button
-        class="text-gray-400 hover:text-white text-xl"
-        (click)="showInstallFloating = false"
-      >
-        ✕
-      </button>
-    </div>
-
-    <!-- <div *ngIf="showButton" class="z-10 absolute top-[6rem] right-4">
-      <button class="download-btn floating-icons m-2 mr-5">
-
-        <img
-          src="/Images/download icon.png"
-          alt="Download"
-          class="w-8 h-8"
-          (click)="OpenDownload()"
-        />
-        <span class="close-btn" (click)="hideButton()">✖</span>
-      </button>
-    </div> -->
+  <!-- Text -->
+  <div class="flex-1 font-jakarta">
+  <div class="text-white font-bold text-[14px]">
+    Install Casinoze
   </div>
+  <div class="text-sm text-slate-100">
+    Add to home screen for the best experience
+  </div>
+</div>
+
+
+  <!-- Install Button -->
+  <button
+    class="bg-gradient-to-r from-[#f5cf6b] to-[#e7b53f] 
+           text-[#0a0f1d] px-[18px] py-[9px] 
+           rounded-full text-[13px] font-bold 
+           cursor-pointer whitespace-nowrap border-none"
+    (click)="installFloating()"
+  >
+    Install
+  </button>
+
+  <!-- Close Button -->
+  <button
+    class="bg-none border-none text-gray-400 hover:text-white 
+           text-[22px] cursor-pointer px-[6px] py-[2px] leading-none"
+    (click)="showInstallFloating = false"
+  >
+    ✕
+  </button>
+</div>
+
+
 
   <app-footer
     *ngIf="shouldshowheader()"
