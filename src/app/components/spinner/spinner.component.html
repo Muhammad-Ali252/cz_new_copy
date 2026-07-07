@@ -89,6 +89,16 @@
               [class.win]="i === highlightedIndex"
             >
               <path [attr.d]="segmentPath(i)" [attr.fill]="segmentFill(i)" />
+              <image
+                class="seg-image"
+                [attr.href]="segImage(i)"
+                [attr.x]="imageX(i)"
+                [attr.y]="imageY(i)"
+                [attr.width]="19"
+                [attr.height]="19"
+                [attr.transform]="imageTransform(i)"
+                preserveAspectRatio="xMidYMid meet"
+              />
               <text
                 class="seg-label"
                 [attr.x]="textX(i)"
@@ -100,21 +110,6 @@
               </text>
             </g>
           </svg>
-
-          <div
-            class="icon-layer"
-            [style.transform]="'rotate(' + rotation + 'deg)'"
-          >
-            <ng-icon
-              *ngFor="let segment of segments; let i = index"
-              class="icon-badge"
-              [class.win]="i === highlightedIndex"
-              [style.left]="iconLeft(i)"
-              [style.top]="iconTop(i)"
-              [style.--icon-rotate]="iconRotate(i)"
-              [name]="segment.icon"
-            ></ng-icon>
-          </div>
         </div>
       </div>
 
