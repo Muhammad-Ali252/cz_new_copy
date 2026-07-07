@@ -290,18 +290,43 @@
   text-transform: uppercase;
 }
 
+// Pointer "nob" — CSS border-triangle pointing down into the wheel, with a
+// gold ball resting on top (exact replica of rushplays.com/spin).
 .wheel-pointer {
   position: absolute;
-  top: -20px;
+  top: 2px;
   left: 50%;
-  width: 59px;
-  height: 97px;
+  width: 0;
+  height: 0;
+  border-left: 14.4px solid transparent;
+  border-right: 14.4px solid transparent;
+  border-top: 29.6px solid var(--gold-lt);
   transform: translateX(-50%);
-  transform-origin: 50% 30px;
+  transform-origin: 50% 0;
   z-index: 7;
   pointer-events: none;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55))
     drop-shadow(0 0 8px rgba(231, 181, 63, 0.7));
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: -38px;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 40% 35%,
+      #fff,
+      var(--gold) 60%,
+      var(--gold-dk)
+    );
+    box-shadow:
+      0 0 12px rgba(231, 181, 63, 0.9),
+      inset 0 1px 2px rgba(255, 255, 255, 0.6);
+    transform: translateX(-9px);
+  }
 }
 
 .wheel-pointer.wobble {
@@ -666,9 +691,17 @@
 
   // Scale the pointer down with the wheel
   .wheel-pointer {
-    width: 46px;
-    height: 76px;
-    top: -14px;
+    top: 0;
+    border-left-width: 11px;
+    border-right-width: 11px;
+    border-top-width: 23px;
+
+    &::after {
+      width: 14px;
+      height: 14px;
+      top: -30px;
+      transform: translateX(-7px);
+    }
   }
 }
 

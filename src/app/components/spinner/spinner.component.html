@@ -40,40 +40,7 @@
 
   <div class="relative z-[1] flex flex-col items-center gap-4">
     <div class="wheel-stage">
-      <div class="wheel-pointer" [class.wobble]="isSpinning">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="59"
-          height="97"
-          viewBox="0 0 59 97"
-          fill="none"
-        >
-          <path
-            d="M32.2045 93.8627C31.083 98.0353 27.9171 98.0353 26.7955 93.8627L19.3304 51.8423C18.3104 48.0476 19.7755 40 22.0349 40L36.9651 40C39.2245 40 40.6896 48.0476 39.6696 51.8423L32.2045 93.8627Z"
-            fill="#0a0f1d"
-          />
-          <circle
-            cx="29.4999"
-            cy="29.4998"
-            r="29.3201"
-            transform="rotate(89.6477 29.4999 29.4998)"
-            fill="url(#pointerGradient)"
-          />
-          <defs>
-            <linearGradient
-              id="pointerGradient"
-              x1="29.2251"
-              y1="13.4288"
-              x2="29.2251"
-              y2="46.2602"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0%" stop-color="#f5cf6b" />
-              <stop offset="100%" stop-color="#b8881f" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
+      <div class="wheel-pointer" [class.wobble]="isSpinning"></div>
 
       <div class="wheel-ring">
         <div class="wheel-inner">
