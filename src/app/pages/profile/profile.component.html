@@ -1,5 +1,4 @@
 <div class="profile-page w-full max-w-[820px] mx-auto px-4 py-6 space-y-6">
-
   <!-- ============ HEADER / BANNER CARD ============ -->
   <div class="profile-card header-card overflow-hidden">
     <!-- Cover banner -->
@@ -12,35 +11,63 @@
     <div class="px-4 pb-4 -mt-8 flex flex-col sm:flex-row sm:items-end gap-3">
       <!-- Avatar + change photo -->
       <div class="flex flex-col items-center gap-1 shrink-0">
-        <div class="avatar-wrap relative group cursor-pointer" (click)="saveUserProfileImage()">
+        <div
+          class="avatar-wrap relative group cursor-pointer"
+          (click)="saveUserProfileImage()"
+        >
           <div class="avatar-frame">
-            <img [src]="profileImage || defaultAvatar" alt="Profile Picture"
-              class="avatar-img object-cover" />
+            <img
+              [src]="profileImage || defaultAvatar"
+              alt="Profile Picture"
+              class="avatar-img object-cover"
+            />
           </div>
           <!-- hover dim overlay -->
           <div class="avatar-overlay"></div>
           <!-- gold camera badge -->
           <span class="avatar-badge" aria-hidden="true">
-            <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            <svg
+              class="w-2.5 h-2.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
+              />
             </svg>
           </span>
         </div>
-        <button type="button" (click)="saveUserProfileImage()" class="change-photo mt-0.5">Change Photo</button>
+        <button
+          type="button"
+          (click)="saveUserProfileImage()"
+          class="change-photo mt-0.5"
+        >
+          Change Photo
+        </button>
       </div>
 
       <!-- Name + username -->
       <div class="pb-1 min-w-0 text-center sm:text-left">
         <h1 class="name-h1 font-barlow text-white truncate">{{ name }}</h1>
-        <p class="username">{{ '@' + username }}</p>
+        <p class="username">{{ "@" + username }}</p>
       </div>
     </div>
   </div>
 
   <!-- ============ LEVEL / RANK CARD ============ -->
-  <div class="profile-card lvl-card p-4 relative overflow-hidden" (click)="openLevelModal()">
+  <div
+    class="profile-card lvl-card p-4 relative overflow-hidden"
+    (click)="openLevelModal()"
+  >
     <!-- decorative top-left glow -->
     <div class="lvl-card-glow"></div>
 
@@ -54,10 +81,14 @@
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <p class="rank-name font-barlow">{{ rankName }}<span class="rank-level">· Level {{ level }}</span></p>
+            <p class="rank-name font-barlow">
+              {{ rankName }}<span class="rank-level">· Level {{ level }}</span>
+            </p>
             <p class="xp-line">{{ xp }} XP</p>
           </div>
-          <button type="button" class="view-all" (click)="openLevelModal()">View All</button>
+          <button type="button" class="view-all" (click)="openLevelModal()">
+            View All
+          </button>
         </div>
 
         <!-- Progress bar -->
@@ -66,7 +97,9 @@
         </div>
         <div class="flex items-center justify-between mt-1.5">
           <span class="xp-pct">{{ xpPercent }}%</span>
-          <span class="xp-next">{{ xpToNext | number }} XP to {{ nextRank }}</span>
+          <span class="xp-next"
+            >{{ xpToNext | number }} XP to {{ nextRank }}</span
+          >
         </div>
 
         <!-- Perk chips -->
@@ -86,7 +119,6 @@
 
   <!-- ============ ACCOUNT INFO + BALANCES ============ -->
   <div class="grid md:grid-cols-2 gap-6">
-
     <!-- Account info -->
     <div class="profile-card p-6">
       <p class="caps-label mb-5">Account Info</p>
@@ -96,16 +128,39 @@
         <div class="flex items-center justify-between gap-3">
           <div class="min-w-0">
             <p class="caps-label mb-1">Email</p>
-            <p class="font-jakarta text-white text-sm font-bold truncate">{{ email }}</p>
+            <p class="font-jakarta text-white text-sm font-bold truncate">
+              {{ email }}
+            </p>
           </div>
-          <button type="button" class="copy-btn" [class.copied]="copiedField === 'Email'"
-            (click)="copyToClipboard(email, 'Email')" aria-label="Copy email">
-            <svg class="copy-ic w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button
+            type="button"
+            class="copy-btn"
+            [class.copied]="copiedField === 'Email'"
+            (click)="copyToClipboard(email, 'Email')"
+            aria-label="Copy email"
+          >
+            <svg
+              class="copy-ic w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
               <rect x="9" y="9" width="13" height="13" rx="2" />
               <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
             </svg>
-            <svg class="check-ic w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
+            <svg
+              class="check-ic w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M20 6L9 17l-5-5"
+              />
             </svg>
           </button>
         </div>
@@ -114,16 +169,39 @@
         <div class="flex items-center justify-between gap-3">
           <div class="min-w-0">
             <p class="caps-label mb-1">Username</p>
-            <p class="font-jakarta text-white text-sm font-bold truncate">{{ '@' + username }}</p>
+            <p class="font-jakarta text-white text-sm font-bold truncate">
+              {{ "@" + username }}
+            </p>
           </div>
-          <button type="button" class="copy-btn" [class.copied]="copiedField === 'Username'"
-            (click)="copyToClipboard(username, 'Username')" aria-label="Copy username">
-            <svg class="copy-ic w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button
+            type="button"
+            class="copy-btn"
+            [class.copied]="copiedField === 'Username'"
+            (click)="copyToClipboard(username, 'Username')"
+            aria-label="Copy username"
+          >
+            <svg
+              class="copy-ic w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
               <rect x="9" y="9" width="13" height="13" rx="2" />
               <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
             </svg>
-            <svg class="check-ic w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
+            <svg
+              class="check-ic w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M20 6L9 17l-5-5"
+              />
             </svg>
           </button>
         </div>
@@ -131,7 +209,9 @@
         <!-- Country -->
         <div class="min-w-0">
           <p class="caps-label mb-1">Country</p>
-          <p class="font-jakarta text-white text-sm font-bold truncate">{{ country }}</p>
+          <p class="font-jakarta text-white text-sm font-bold truncate">
+            {{ country }}
+          </p>
         </div>
       </div>
     </div>
@@ -142,25 +222,49 @@
 
       <div class="space-y-4">
         <div class="flex items-center justify-between">
-          <span class="wallet-label"><span class="dot dot-gold"></span>Main Wallet</span>
-          <span class="font-inter gold-light text-sm font-black">${{ mainWallet | number: '1.2-2' }}</span>
+          <span class="wallet-label"
+            ><span class="dot dot-gold"></span>Main Wallet</span
+          >
+          <span class="font-inter gold-light text-sm font-black"
+            >${{ mainWallet | number: "1.2-2" }}</span
+          >
         </div>
         <div class="flex items-center justify-between">
-          <span class="wallet-label"><span class="dot dot-green"></span>Bonus Wallet</span>
-          <span class="font-inter dollar-green text-sm font-black">${{ bonusWallet | number: '1.2-2' }}</span>
+          <span class="wallet-label"
+            ><span class="dot dot-green"></span>Bonus Wallet</span
+          >
+          <span class="font-inter dollar-green text-sm font-black"
+            >${{ bonusWallet | number: "1.2-2" }}</span
+          >
         </div>
       </div>
 
       <div class="grid grid-cols-2 gap-3 mt-auto pt-5">
         <button type="button" class="btn-gold">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            viewBox="0 0 24 24"
+          >
             <path stroke-linecap="round" d="M12 5v14M5 12h14" />
           </svg>
           Deposit
         </button>
         <button type="button" class="btn-ghost">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M19 12l-7 7-7-7" />
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 5v14M19 12l-7 7-7-7"
+            />
           </svg>
           Withdraw
         </button>
@@ -172,28 +276,62 @@
   <div class="profile-card p-5 flex items-center justify-between gap-4">
     <div class="flex items-center gap-4 min-w-0">
       <div class="verify-icon shrink-0">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 12l2 2 4-4"
+          />
         </svg>
       </div>
       <div class="min-w-0">
-        <p class="font-barlow text-white font-black uppercase tracking-wide leading-tight">Verify Your Identity</p>
-        <p class="text-slate-400 text-sm truncate">Unlock card &amp; CashApp payments</p>
+        <p
+          class="font-barlow text-white font-black uppercase tracking-wide leading-tight"
+        >
+          Verify Your Identity
+        </p>
+        <p class="text-slate-400 text-sm truncate">
+          Unlock card &amp; CashApp payments
+        </p>
       </div>
     </div>
     <button type="button" class="btn-gold shrink-0 whitespace-nowrap">
       Verify Now
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+      <svg
+        class="w-4 h-4"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M5 12h14M13 6l6 6-6 6"
+        />
       </svg>
     </button>
   </div>
-
 </div>
 
 <!-- ============ LEVEL JOURNEY MODAL ============ -->
-<div #lvlmBackdrop class="lvlm-backdrop" [class.hidden]="!showLevelModal" (click)="closeLevelModal()">
+<div
+  #lvlmBackdrop
+  class="lvlm-backdrop"
+  [class.hidden]="!showLevelModal"
+  (click)="closeLevelModal()"
+>
   <div class="lvlm-box" (click)="$event.stopPropagation()">
     <!-- top glow -->
     <div class="lvlm-glow"></div>
@@ -202,11 +340,28 @@
     <div class="lvlm-head">
       <div class="min-w-0">
         <p class="lvlm-title font-barlow">Level Journey</p>
-        <p class="lvlm-sub">Earn XP on every deposit &amp; spin to climb the ranks.</p>
+        <p class="lvlm-sub">
+          Earn XP on every deposit &amp; spin to climb the ranks.
+        </p>
       </div>
-      <button type="button" class="lvlm-close" (click)="closeLevelModal()" aria-label="Close">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+      <button
+        type="button"
+        class="lvlm-close"
+        (click)="closeLevelModal()"
+        aria-label="Close"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 6l12 12M18 6L6 18"
+          />
         </svg>
       </button>
     </div>
@@ -220,27 +375,57 @@
     <!-- ladder -->
     <div class="lvlm-scroll">
       <div class="lvlm-ladder">
-        <div class="lvlm-row" [ngClass]="'lvlm-' + lvl.state" *ngFor="let lvl of levels">
+        <div
+          class="lvlm-row"
+          [ngClass]="'lvlm-' + lvl.state"
+          *ngFor="let lvl of levels"
+        >
           <!-- timeline rail -->
           <div class="lvlm-rail">
             <span class="lvlm-node">
-              <span class="lvlm-node-dot" *ngIf="lvl.state === 'current'"></span>
-              <svg *ngIf="lvl.state === 'locked'" class="lvlm-node-ic" fill="none" stroke="currentColor"
-                stroke-width="2" viewBox="0 0 24 24">
+              <span
+                class="lvlm-node-dot"
+                *ngIf="lvl.state === 'current'"
+              ></span>
+              <svg
+                *ngIf="lvl.state === 'locked'"
+                class="lvlm-node-ic"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
                 <rect x="5" y="11" width="14" height="9" rx="2" />
                 <path d="M8 11V8a4 4 0 018 0v3" />
               </svg>
-              <svg *ngIf="lvl.state === 'unlocked'" class="lvlm-node-ic" fill="none" stroke="currentColor"
-                stroke-width="3" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              <svg
+                *ngIf="lvl.state === 'unlocked'"
+                class="lvlm-node-ic"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
               </svg>
             </span>
           </div>
 
           <!-- medal -->
           <div class="lvlm-badge-wrap">
-            <img *ngIf="lvl.img" [src]="lvl.img" [alt]="lvl.name" class="lvlm-badge-img" />
-            <div *ngIf="!lvl.img" class="lvlm-badge-fallback">{{ lvl.icon }}</div>
+            <img
+              *ngIf="lvl.img"
+              [src]="lvl.img"
+              [alt]="lvl.name"
+              class="lvlm-badge-img"
+            />
+            <div *ngIf="!lvl.img" class="lvlm-badge-fallback">
+              {{ lvl.icon }}
+            </div>
           </div>
 
           <!-- info -->
@@ -248,17 +433,19 @@
             <div class="flex items-center gap-2 flex-wrap">
               <p class="lvlm-name font-barlow">{{ lvl.name }}</p>
               <span class="lvlm-lvl">Level {{ lvl.level }}</span>
-              <span class="lvlm-here" *ngIf="lvl.state === 'current'">You are here</span>
+              <span class="lvlm-here" *ngIf="lvl.state === 'current'"
+                >You are here</span
+              >
             </div>
 
             <p class="lvlm-xpline" [class.is-current]="lvl.state === 'current'">
-              <svg *ngIf="lvl.state !== 'current'" class="lvlm-lock-ic" fill="none" stroke="currentColor"
-                stroke-width="2" viewBox="0 0 24 24">
-                <rect x="5" y="11" width="14" height="9" rx="2" />
-                <path d="M8 11V8a4 4 0 018 0v3" />
-              </svg>
-              <ng-container *ngIf="lvl.state === 'current'">{{ lvl.xp | number }} XP</ng-container>
-              <ng-container *ngIf="lvl.state !== 'current'">Unlock at {{ lvl.unlockXp | number }} XP</ng-container>
+              🔒
+              <ng-container *ngIf="lvl.state === 'current'"
+                >{{ lvl.xp | number }} XP</ng-container
+              >
+              <ng-container *ngIf="lvl.state !== 'current'"
+                >Unlock at {{ lvl.unlockXp | number }} XP</ng-container
+              >
             </p>
 
             <div class="lvlm-perks">
@@ -275,13 +462,21 @@
 
           <!-- status pill -->
           <div class="lvlm-status">
-            <span class="lvlm-pill"
+            <span
+              class="lvlm-pill"
               [ngClass]="{
                 'lvlm-pill-current': lvl.state === 'current',
                 'lvlm-pill-done': lvl.state === 'unlocked',
-                'lvlm-pill-locked': lvl.state === 'locked'
-              }">
-              {{ lvl.state === 'current' ? 'Current' : lvl.state === 'unlocked' ? 'Done' : 'Locked' }}
+                'lvlm-pill-locked': lvl.state === 'locked',
+              }"
+            >
+              {{
+                lvl.state === "current"
+                  ? "Current"
+                  : lvl.state === "unlocked"
+                    ? "Done"
+                    : "Locked"
+              }}
             </span>
           </div>
         </div>
