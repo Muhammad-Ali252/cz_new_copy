@@ -33,8 +33,8 @@
 
 .playbook-btn {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: 20px;
+  right: 24px;
   z-index: 2;
   overflow: hidden;
   display: inline-flex;
@@ -674,6 +674,15 @@
     padding: 20px 8px;
   }
 
+  // Playbook joins normal flow (right-aligned above the header) so it can't
+  // overlap the centered welcome badge on narrow screens.
+  .playbook-btn {
+    position: static;
+    display: block;
+    width: fit-content;
+    margin: 0 0 10px auto;
+  }
+
   .spin-title {
     font-size: 1.6rem;
   }
@@ -709,6 +718,15 @@
 @media (max-width: 480px) {
   .wheel-stage {
     max-width: 300px;
+  }
+
+  // Tighten the 3 stat cards so labels stay comfortable at ~320px
+  .stat-grid {
+    gap: 6px;
+  }
+
+  .stat-card {
+    padding: 8px 6px;
   }
 
   .spin-title {
