@@ -112,12 +112,24 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
     { name: 'Ace', level: 5, state: 'locked', unlockXp: 122000, scoreLimit: '10,000', withdraw: '10,000', img: 'Images/profile/level_image_8bb88b7f076e472cb56aad618cbd21fa.webp', icon: '🃏' },
   ];
 
+  //* Tracks which Account Info field was just copied (drives the checkmark animation)
+  copiedField: string | null = null;
+  private copyResetTimer: ReturnType<typeof setTimeout> | null = null;
+
   //* Copy a field value to the clipboard
   copyToClipboard(value: string, label: string = 'Copied') {
     if (!value) return;
     navigator.clipboard
       .writeText(value)
-      .then(() => this.toastr.success(`${label} copied to clipboard`, 'Success'))
+      .then(() => {
+        // Swap the button icon to a checkmark, then revert after a short delay
+        this.copiedField = label;
+        if (this.copyResetTimer) clearTimeout(this.copyResetTimer);
+        this.copyResetTimer = setTimeout(() => {
+          this.copiedField = null;
+          this.copyResetTimer = null;
+        }, 1800);
+      })
       .catch(() => this.toastr.error('Unable to copy', 'Error'));
   }
 
