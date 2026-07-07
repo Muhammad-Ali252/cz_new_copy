@@ -110,6 +110,28 @@
       </div>
     </div>
 
+    <div class="pay-banner">
+      <div class="pay-banner__left">
+        <svg
+          class="pay-banner__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 17l6-6 4 4 8-8" />
+          <path d="M17 7h4v4" />
+        </svg>
+        <span class="pay-banner__text">Out of free spins? Pay to spin</span>
+      </div>
+      <span class="pay-banner__price"
+        >${{ spinAmount ? (spinAmount | number: "1.2-2") : "0.00" }}</span
+      >
+    </div>
+
     <div class="spin-card w-full p-4">
       <div class="amount-controls-row">
         <div class="input-group">

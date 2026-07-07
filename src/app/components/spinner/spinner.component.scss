@@ -9,10 +9,10 @@
 
   position: relative;
   font-family: "Barlow Condensed", sans-serif;
-  width: 85vw;
-  max-width: 85vw;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 20px 24px;
 }
 
 .spin-aura {
@@ -425,6 +425,46 @@
   }
 }
 
+// ---- Pay-to-spin banner (exact replica of rushplays.com/spin) ----
+
+.pay-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(rgba(26, 34, 52, 0.55), rgba(15, 22, 35, 0.7));
+  border: 0.8px solid rgba(51, 65, 85, 0.5);
+  border-radius: 16px;
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+.pay-banner__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pay-banner__icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: var(--gold-lt);
+}
+
+.pay-banner__text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.pay-banner__price {
+  font-size: 14px;
+  font-weight: 900;
+  color: #fff;
+}
+
 // ---- Amount controls / spin button ----
 
 .amount-controls-row {
@@ -625,23 +665,16 @@
 }
 
 // ---- Responsive ----
-
-// Tablets / smaller laptops – widen the wrapper so it isn't cramped
-@media (max-width: 1024px) {
-  .spin-wrap {
-    width: 90vw;
-    max-width: 90vw;
-  }
-}
+// Wrapper stays centered with max-width:1200px; only side padding shrinks
+// on smaller screens (matches rushplays px-2 md:px-6).
 
 // Large phones / small tablets
 @media (max-width: 768px) {
   .spin-wrap {
-    width: 92vw;
-    max-width: 92vw;
+    padding: 20px 8px;
   }
 
-  .spin-heading {
+  .spin-title {
     font-size: 1.6rem;
   }
 
@@ -659,17 +692,11 @@
 
 // Phones
 @media (max-width: 640px) {
-  .spin-wrap {
-    width: 94vw;
-    max-width: 94vw;
-    padding: 0.75rem;
-  }
-
-  .spin-heading {
+  .spin-title {
     font-size: 1.4rem;
   }
 
-  .stat-value {
+  .stat-card-value {
     font-size: 1.15rem;
   }
 
@@ -684,15 +711,15 @@
     max-width: 300px;
   }
 
-  .spin-heading {
+  .spin-title {
     font-size: 1.25rem;
   }
 
-  .stat-label {
-    font-size: 8px;
+  .stat-card-label {
+    font-size: 10px;
   }
 
-  .stat-value {
+  .stat-card-value {
     font-size: 1.05rem;
   }
 
@@ -720,20 +747,18 @@
 // Very small phones (e.g. 320px wide)
 @media (max-width: 360px) {
   .spin-wrap {
-    width: 96vw;
-    max-width: 96vw;
-    padding: 0.5rem;
+    padding: 20px 6px;
   }
 
   .wheel-stage {
     max-width: 260px;
   }
 
-  .spin-heading {
+  .spin-title {
     font-size: 1.15rem;
   }
 
-  .stat-value {
+  .stat-card-value {
     font-size: 0.95rem;
   }
 
