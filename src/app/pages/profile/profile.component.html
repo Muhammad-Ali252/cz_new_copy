@@ -40,7 +40,7 @@
   </div>
 
   <!-- ============ LEVEL / RANK CARD ============ -->
-  <div class="profile-card lvl-card p-4 relative overflow-hidden">
+  <div class="profile-card lvl-card p-4 relative overflow-hidden" (click)="openLevelModal()">
     <!-- decorative top-left glow -->
     <div class="lvl-card-glow"></div>
 
@@ -98,10 +98,14 @@
             <p class="caps-label mb-1">Email</p>
             <p class="font-jakarta text-white text-sm font-bold truncate">{{ email }}</p>
           </div>
-          <button type="button" class="copy-btn" (click)="copyToClipboard(email, 'Email')" aria-label="Copy email">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button type="button" class="copy-btn" [class.copied]="copiedField === 'Email'"
+            (click)="copyToClipboard(email, 'Email')" aria-label="Copy email">
+            <svg class="copy-ic w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect x="9" y="9" width="13" height="13" rx="2" />
               <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+            <svg class="check-ic w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
             </svg>
           </button>
         </div>
@@ -112,11 +116,14 @@
             <p class="caps-label mb-1">Username</p>
             <p class="font-jakarta text-white text-sm font-bold truncate">{{ '@' + username }}</p>
           </div>
-          <button type="button" class="copy-btn" (click)="copyToClipboard(username, 'Username')"
-            aria-label="Copy username">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button type="button" class="copy-btn" [class.copied]="copiedField === 'Username'"
+            (click)="copyToClipboard(username, 'Username')" aria-label="Copy username">
+            <svg class="copy-ic w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect x="9" y="9" width="13" height="13" rx="2" />
               <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+            <svg class="check-ic w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
             </svg>
           </button>
         </div>
