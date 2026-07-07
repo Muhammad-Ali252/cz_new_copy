@@ -252,7 +252,7 @@
           </svg>
           Deposit
         </button>
-        <button type="button" class="btn-ghost">
+        <button type="button" class="btn-ghost" (click)="openWithdraw()">
           <svg
             class="w-4 h-4"
             fill="none"
@@ -306,7 +306,11 @@
         </p>
       </div>
     </div>
-    <button type="button" class="btn-gold shrink-0 whitespace-nowrap">
+    <button
+      type="button"
+      class="btn-gold shrink-0 whitespace-nowrap"
+      (click)="openKycForm()"
+    >
       Verify Now
       <svg
         class="w-4 h-4"
@@ -322,6 +326,87 @@
         />
       </svg>
     </button>
+  </div>
+
+  <!-- ============ CHANGE PASSWORD BANNER ============ -->
+  <div class="profile-card p-5 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-4 min-w-0">
+      <div class="verify-icon shrink-0">
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <rect x="5" y="11" width="14" height="9" rx="2" />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M8 11V8a4 4 0 018 0v3"
+          />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <p
+          class="font-barlow text-white font-black uppercase tracking-wide leading-tight"
+        >
+          Change Your Password
+        </p>
+        <p class="text-slate-400 text-sm truncate">
+          Update your account password
+        </p>
+      </div>
+    </div>
+    <button
+      type="button"
+      class="btn-gold shrink-0 whitespace-nowrap"
+      (click)="openChangePassword()"
+    >
+      Change Password
+      <svg
+        class="w-4 h-4"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M5 12h14M13 6l6 6-6 6"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ============ MY GAME ACCOUNTS ============ -->
+  <div class="profile-card overflow-hidden">
+    <!-- Header -->
+    <div
+      class="ga-head flex items-center justify-between px-4 py-3"
+    >
+      <p class="caps-label">My Game Accounts</p>
+      <span class="ga-badge">{{ gameAccounts.length }} active</span>
+    </div>
+
+    <!-- Grid -->
+    <div class="ga-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4">
+      <div
+        class="ga-tile"
+        *ngFor="let g of gameAccounts"
+        (click)="playGame(g.route)"
+      >
+        <div class="ga-icon">
+          <img [src]="g.image" [alt]="g.name" />
+        </div>
+        <div class="w-full min-w-0 text-center">
+          <p class="ga-name">{{ g.name }}</p>
+          <p class="ga-user">{{ g.username }}</p>
+        </div>
+        <div class="ga-play">▶ Play</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -489,11 +574,11 @@
 <div #addFundsBackdrop>
   <div
     *ngIf="showAddFunds"
-    class="fixed inset-0 bg-black/80 flex items-center justify-center modal-overlay Add_Bal af-overlay"
+    class="fixed inset-0 bg-black/80 flex items-center justify-center af-overlay"
     (click)="closeAddFunds()"
   >
     <div
-      class="w-full max-w-lg modal slide-up overflow-hidden af-modal"
+      class="w-full max-w-lg overflow-hidden af-modal"
       (click)="$event.stopPropagation()"
     >
       <!-- Header -->
@@ -646,6 +731,148 @@
         </div>
 
         <p class="pm-footer">Min deposit $5.00</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WITHDRAW MODAL ============ -->
+<div #withdrawBackdrop>
+  <div
+    *ngIf="showWithdraw"
+    class="fixed inset-0 bg-black/80 flex items-center justify-center af-overlay"
+    (click)="closeWithdraw()"
+  >
+    <div
+      class="w-full max-w-lg overflow-hidden wd-modal"
+      (click)="$event.stopPropagation()"
+    >
+      <!-- Header -->
+      <div class="wd-head flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="wd-hicon shrink-0">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 19V5M5 12l7-7 7 7"
+              />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <h2 class="wd-title">Withdraw</h2>
+            <p class="wd-sub">
+              <span class="wd-sub-l">Balance:</span>
+              <span class="wd-sub-v">${{ mainWallet | number: "1.2-2" }}</span>
+              <span class="wd-sub-l wd-sub-gap">Limit:</span>
+              <span class="wd-sub-v">${{ withdrawLimit }}</span>
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          (click)="closeWithdraw()"
+          aria-label="Close"
+          class="wd-x flex items-center justify-center shrink-0"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="wd-body">
+        <!-- Manual review banner -->
+        <div class="wd-banner">
+          <svg
+            class="wd-banner-ic"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2" />
+          </svg>
+          <div class="min-w-0">
+            <p class="wd-banner-title">Manual Review · Min $30</p>
+            <p class="wd-banner-sub">
+              All withdrawals are reviewed and processed within 2 hours
+            </p>
+          </div>
+        </div>
+
+        <!-- Section label -->
+        <div class="dm-section-label">
+          <svg
+            class="w-3 h-3 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 4h8a2 2 0 012 2v6a2 2 0 01-2 2h-8a2 2 0 01-2-2v-6a2 2 0 012-2z"
+            />
+          </svg>
+          Select Withdrawal Method
+          <span class="dm-sec-rule"></span>
+        </div>
+
+        <!-- Withdrawal methods -->
+        <div class="wd-methods">
+          <div class="dm-method-btn" *ngFor="let w of withdrawMethods">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="dm-method-icon">
+                <img [src]="w.img" [alt]="w.title" />
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="dm-method-title">{{ w.title }}</span>
+                <span class="dm-method-sub">{{ w.sub }}</span>
+              </div>
+            </div>
+            <svg
+              class="dm-method-chev shrink-0"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Info footer -->
+        <div class="dm-info-box">
+          <div class="dm-info-line" *ngFor="let line of withdrawInfo">
+            <span class="dm-info-dot"></span>
+            <p class="dm-info-text">
+              {{ line.pre }}<span class="dm-info-strong" *ngIf="line.strong">{{ line.strong }}</span>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>

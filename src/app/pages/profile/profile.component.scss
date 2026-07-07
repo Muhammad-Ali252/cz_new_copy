@@ -841,13 +841,21 @@
   .af-overlay { align-items: flex-end; padding: 0; }
 }
 
-/* Panel — matches the deployed .dm-box: navy surface, slate hairline, 24px radius */
+/* Panel — matches the deployed .dm-box: navy surface, slate hairline, 24px radius.
+   Fully self-contained (does NOT use the global .modal class, which would inject
+   its own padding, gradient bg, gold top line and mobile !important overrides). */
 .af-modal {
   padding: 0;
   background: #0d1117;
   border: 0.8px solid rgba(51, 65, 85, 0.6);
   border-radius: 24px;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+  animation: afPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes afPop {
+  0% { transform: translateY(12px) scale(0.98); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
 }
 
 /* Header */
@@ -1060,4 +1068,360 @@
   font-size: 10px;
   color: #6b7280;
   margin-top: 2px;
+}
+
+/* ============================================================
+   WITHDRAW MODAL  (mirrors the deployed .dm-box withdraw popup)
+   ============================================================ */
+
+.wd-modal {
+  padding: 0;
+  background: #0f1623;
+  border: 0.8px solid rgba(51, 65, 85, 0.5);
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+  animation: afPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Mobile: both popups become bottom sheets (matches the deployed rounded-t-3xl) */
+@media (max-width: 640px) {
+  .af-modal,
+  .wd-modal {
+    max-width: none;
+    border-radius: 20px 20px 0 0;
+    animation: afSheet 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes afSheet {
+  0% { transform: translateY(100%); opacity: 0.6; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.wd-head {
+  padding: 14px 16px;
+  border-bottom: 0.8px solid rgba(51, 65, 85, 0.4);
+}
+
+/* Emerald up-arrow badge */
+.wd-hicon {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(21, 184, 134, 0.1);
+  border: 0.8px solid rgba(21, 184, 134, 0.22);
+  color: #34d399;
+
+  svg { width: 16px; height: 16px; }
+}
+
+.wd-title {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.35px;
+  color: #ffffff;
+}
+
+.wd-sub {
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-top: 3px;
+}
+.wd-sub-l { color: #94a3b8; }
+.wd-sub-v { color: #e5b236; margin-left: 3px; }
+.wd-sub-gap { margin-left: 9px; }
+
+.wd-x {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: #64748b;
+  transition: color 0.15s, background 0.15s;
+
+  &:hover { color: #ffffff; background: rgba(51, 65, 85, 0.4); }
+}
+
+.wd-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px 16px;
+  max-height: 70vh;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar { width: 5px; }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(71, 85, 105, 0.5);
+    border-radius: 999px;
+  }
+  scrollbar-width: thin;
+  scrollbar-color: rgba(71, 85, 105, 0.5) transparent;
+}
+
+/* Manual-review banner */
+.wd-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(21, 184, 134, 0.05);
+  border: 0.8px solid rgba(21, 184, 134, 0.16);
+}
+
+.wd-banner-ic {
+  width: 16px;
+  height: 16px;
+  color: #34d399;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.wd-banner-title {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #6ee7b7;
+}
+
+.wd-banner-sub {
+  font-family: "Inter", sans-serif;
+  font-size: 10.5px;
+  color: #94a3b8;
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+/* Section label with leading icon + trailing hairline */
+.dm-section-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Inter", sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  color: #a9b6cc;
+  text-transform: uppercase;
+  letter-spacing: 1.26px;
+  padding: 0 2px;
+}
+.dm-sec-rule {
+  flex: 1;
+  height: 1px;
+  background: rgba(51, 65, 85, 0.4);
+  margin-left: 4px;
+}
+
+.wd-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dm-method-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 14px;
+  background: rgba(15, 22, 35, 0.7);
+  border: 0.8px solid rgba(51, 65, 85, 0.45);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+
+  &:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+    background: rgba(20, 28, 42, 0.85);
+  }
+}
+
+/* White logo tile */
+.dm-method-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 0.8px solid rgba(99, 102, 241, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  flex-shrink: 0;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.dm-method-title {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.dm-method-sub {
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.dm-method-chev {
+  width: 16px;
+  height: 16px;
+  color: #64748b;
+}
+
+/* Info footer box */
+.dm-info-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(10, 15, 29, 0.6);
+  border: 0.8px solid rgba(51, 65, 85, 0.4);
+}
+
+.dm-info-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dm-info-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #475569;
+  flex-shrink: 0;
+}
+
+.dm-info-text {
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  color: #64748b;
+}
+
+.dm-info-strong {
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+/* ============================================================
+   MY GAME ACCOUNTS  (mirrors the deployed profile section)
+   ============================================================ */
+
+.ga-head {
+  border-bottom: 0.8px solid rgba(51, 65, 85, 0.5);
+}
+
+/* Gold "N active" pill */
+.ga-badge {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  color: #f5cf6b;
+  background: rgba(231, 181, 63, 0.1);
+  border: 0.8px solid rgba(231, 181, 63, 0.2);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.ga-grid {
+  gap: 10px;
+  padding: 12px;
+}
+
+/* Game account tile */
+.ga-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: #0a0f1d;
+  border: 0.8px solid #1e293b;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+
+  &:hover {
+    border-color: rgba(231, 181, 63, 0.5);
+    background: #0c1120;
+  }
+}
+
+.ga-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 2px;
+  }
+}
+
+.ga-name {
+  font-family: "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: -0.29px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ga-user {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  color: #b6c2d6;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ga-play {
+  width: 100%;
+  text-align: center;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  color: #f5cf6b;
+  background: rgba(231, 181, 63, 0.1);
+  border: 0.8px solid rgba(231, 181, 63, 0.2);
+  border-radius: 8px;
+  padding: 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  transition: background 0.18s ease;
+}
+.ga-tile:hover .ga-play {
+  background: rgba(231, 181, 63, 0.18);
 }

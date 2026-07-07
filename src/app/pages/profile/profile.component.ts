@@ -21,6 +21,9 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
   //? Reference to the Add Funds modal root so we can teleport it to <body>
   @ViewChild('addFundsBackdrop') addFundsBackdrop?: ElementRef<HTMLElement>;
 
+  //? Reference to the Withdraw modal root so we can teleport it to <body>
+  @ViewChild('withdrawBackdrop') withdrawBackdrop?: ElementRef<HTMLElement>;
+
   constructor(
     private router: Router,
     private loaderService: LoaderService,
@@ -42,6 +45,10 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
     if (af) {
       this.renderer.appendChild(document.body, af);
     }
+    const wd = this.withdrawBackdrop?.nativeElement;
+    if (wd) {
+      this.renderer.appendChild(document.body, wd);
+    }
   }
 
   ngOnDestroy() {
@@ -53,6 +60,10 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
     const af = this.addFundsBackdrop?.nativeElement;
     if (af && af.parentNode) {
       af.parentNode.removeChild(af);
+    }
+    const wd = this.withdrawBackdrop?.nativeElement;
+    if (wd && wd.parentNode) {
+      wd.parentNode.removeChild(wd);
     }
     this.renderer.removeClass(document.body, 'lvlm-open');
   }
@@ -179,6 +190,51 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
     },
   ];
 
+  //* ---- Withdraw modal ----
+  showWithdraw: boolean = false;
+
+  openWithdraw() {
+    this.showWithdraw = true;
+    this.renderer.addClass(document.body, 'lvlm-open');
+  }
+
+  closeWithdraw() {
+    this.showWithdraw = false;
+    this.renderer.removeClass(document.body, 'lvlm-open');
+  }
+
+  //* Dummy withdrawal methods for the Withdraw popup (visual shell)
+  withdrawMethods: Array<{ title: string; sub: string; img: string }> = [
+    { title: 'PayPal', sub: 'Withdraw to your PayPal', img: 'https://cmax-2.pages.dev/assets/payments/paypal.svg' },
+    { title: 'Chime', sub: 'Withdraw to your Chime', img: 'https://cmax-2.pages.dev/assets/payments/chime.png' },
+  ];
+
+  //* Bulleted info lines shown at the bottom of the Withdraw popup
+  withdrawInfo: Array<{ pre: string; strong?: string }> = [
+    { pre: 'Minimum withdrawal: ', strong: '$30.00' },
+    { pre: 'Processed within ', strong: '2 hours' },
+    { pre: 'Withdrawals are final once processed' },
+  ];
+
+  //* ---- My Game Accounts ----
+  //* Dummy data for now — sourced from the Dashboard games (games-landing quickGames).
+  //* Replace `username` with real linked-account handles when the API is wired.
+  gameAccounts: Array<{ name: string; username: string; image: string; route: string }> = [
+    { name: 'Aviator', username: '@aviator_8821', image: 'Images/Avaitar.png', route: '/dashboard/Avaitar' },
+    { name: 'Baccarat', username: '@vip_baccarat', image: 'Images/Baccarat.png', route: '/dashboard/Baccaret' },
+    { name: 'Treasure', username: '@treasure_hunt', image: 'Images/treasure-vault.png', route: '/dashboard/TreasurePick' },
+    { name: 'Mines', username: '@miner_4471', image: 'bomb.png', route: '/dashboard/Mines' },
+    { name: 'Plinko', username: '@plinko_pro', image: 'plinko.png', route: '/dashboard/Plinko' },
+    { name: 'Roulette', username: '@roulette_king', image: 'Rouleet.png', route: '/dashboard/Roulette' },
+    { name: 'Keno', username: '@keno_player', image: 'Images/keno.png', route: '/dashboard/Keno' },
+    { name: 'Scratch', username: '@lucky_scratch', image: 'Images/sactrach.png', route: '/dashboard/SectrechCards' },
+  ];
+
+  //* Launch a game account
+  playGame(route: string) {
+    this.router.navigate([route]);
+  }
+
   //* Tracks which Account Info field was just copied (drives the checkmark animation)
   copiedField: string | null = null;
   private copyResetTimer: ReturnType<typeof setTimeout> | null = null;
@@ -203,6 +259,16 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
   //* Router navigation function
   changeRoute(path: string) {
     this.router.navigate([path]);
+  }
+
+  //* Open the existing KYC Verification form (same route the header/add-wallet use)
+  openKycForm() {
+    this.router.navigate(['dashboard/KYCform']);
+  }
+
+  //* Open the existing Change Password page
+  openChangePassword() {
+    this.router.navigate(['dashboard/changePass']);
   }
 
   // * File Upload Function
