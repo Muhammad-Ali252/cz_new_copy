@@ -129,9 +129,9 @@
     display: flex;
     align-items: center;
     gap: 0.3rem;
-    background: #f5cf6b;
-    color: #000;
-    font-weight: 600;
+    background: #e7b53f;
+    color: #0a0f1d;
+    font-weight: 900;
     font-size: 0.8rem;
     border: none;
     border-radius: 12px;
@@ -141,7 +141,7 @@
 }
 
 .deposit-btn:hover {
-    background: #facc15;
+    background: #F5CF6B;
 }
 
 // .deposit-plus {
@@ -221,7 +221,7 @@
     position: absolute;
     top: -2px;
     right: -2px;
-    background: #ef4444;
+    background: #e7b53f;
     color: #fff;
     font-size: 0.55rem;
     font-weight: 700;
@@ -256,7 +256,7 @@
 .avatar-btn-desktop {
     background: none;
     border: 2px solid #334155;
-    border-radius: 50%;
+    border-radius: 30%;
     padding: 0;
     cursor: pointer;
     overflow: hidden;
