@@ -18,6 +18,9 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
   //? Reference to the modal root so we can teleport it to <body>
   @ViewChild('lvlmBackdrop') lvlmBackdrop?: ElementRef<HTMLElement>;
 
+  //? Reference to the Add Funds modal root so we can teleport it to <body>
+  @ViewChild('addFundsBackdrop') addFundsBackdrop?: ElementRef<HTMLElement>;
+
   constructor(
     private router: Router,
     private loaderService: LoaderService,
@@ -35,13 +38,21 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
     if (el) {
       this.renderer.appendChild(document.body, el);
     }
+    const af = this.addFundsBackdrop?.nativeElement;
+    if (af) {
+      this.renderer.appendChild(document.body, af);
+    }
   }
 
   ngOnDestroy() {
-    //? Clean up the teleported node and restore body scroll
+    //? Clean up the teleported nodes and restore body scroll
     const el = this.lvlmBackdrop?.nativeElement;
     if (el && el.parentNode) {
       el.parentNode.removeChild(el);
+    }
+    const af = this.addFundsBackdrop?.nativeElement;
+    if (af && af.parentNode) {
+      af.parentNode.removeChild(af);
     }
     this.renderer.removeClass(document.body, 'lvlm-open');
   }
@@ -110,6 +121,62 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
     { name: 'Crown', level: 3, state: 'locked', unlockXp: 30000, scoreLimit: '800', withdraw: '800', img: 'Images/profile/crown1.webp', icon: '👑' },
     { name: 'Diamond', level: 4, state: 'locked', unlockXp: 66000, scoreLimit: '5,000', withdraw: '5,000', img: 'Images/profile/diamond-icon.webp', icon: '💎' },
     { name: 'Ace', level: 5, state: 'locked', unlockXp: 122000, scoreLimit: '10,000', withdraw: '10,000', img: 'Images/profile/level_image_8bb88b7f076e472cb56aad618cbd21fa.webp', icon: '🃏' },
+  ];
+
+  //* ---- Add Funds modal ----
+  showAddFunds: boolean = false;
+
+  openAddFunds() {
+    this.showAddFunds = true;
+    this.renderer.addClass(document.body, 'lvlm-open');
+  }
+
+  closeAddFunds() {
+    this.showAddFunds = false;
+    this.renderer.removeClass(document.body, 'lvlm-open');
+  }
+
+  //* Dummy payment methods for the Add Funds popup (visual shell — wire to real APIs later).
+  //* `icon` renders an inline SVG glyph; `img` renders a brand logo. `tone` picks the status pill color.
+  fundSections: Array<{
+    label: string;
+    lead: 'bolt' | 'bitcoin' | null;
+    methods: Array<{
+      title: string;
+      subtitle: string;
+      bonus: number;
+      status: string;
+      tone: 'green' | 'gold';
+      icon?: 'card-gold' | 'apple' | 'card' | 'bitcoin';
+      img?: string;
+    }>;
+  }> = [
+    {
+      label: 'Instant',
+      lead: 'bolt',
+      methods: [
+        { title: 'Card', subtitle: 'Visa · Mastercard', bonus: 60, status: 'INSTANT', tone: 'green', icon: 'card-gold' },
+        { title: 'CashApp', subtitle: 'Pay via CashApp link', bonus: 50, status: 'INSTANT', tone: 'green', img: 'https://cmax-2.pages.dev/assets/payments/cashapp.png' },
+        { title: 'Google Pay', subtitle: 'Pay with Google Pay', bonus: 50, status: 'INSTANT', tone: 'green', img: 'https://cmax-2.pages.dev/assets/payments/google-pay.webp' },
+        { title: 'Apple Pay', subtitle: 'Pay with Apple Pay', bonus: 50, status: 'INSTANT', tone: 'green', icon: 'apple' },
+        { title: 'PayPal (Instant)', subtitle: 'Pay instantly with PayPal', bonus: 50, status: 'INSTANT', tone: 'green', img: 'https://cmax-2.pages.dev/assets/payments/paypal.svg' },
+        { title: 'Debit / Credit Card', subtitle: 'Pay by card via PayPal', bonus: 50, status: 'INSTANT', tone: 'green', icon: 'card' },
+      ],
+    },
+    {
+      label: 'Crypto',
+      lead: 'bitcoin',
+      methods: [
+        { title: 'Crypto', subtitle: 'BTC · ETH · USDT via NowPayments', bonus: 90, status: 'AUTO', tone: 'gold', icon: 'bitcoin' },
+      ],
+    },
+    {
+      label: 'Manual · Approved Within Minutes',
+      lead: null,
+      methods: [
+        { title: 'Chime', subtitle: 'Send to our Chime tag', bonus: 70, status: 'MANUAL', tone: 'gold', img: 'https://cmax-2.pages.dev/assets/payments/chime.png' },
+      ],
+    },
   ];
 
   //* Tracks which Account Info field was just copied (drives the checkmark animation)
