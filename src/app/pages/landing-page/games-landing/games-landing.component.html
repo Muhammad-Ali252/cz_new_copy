@@ -17,9 +17,8 @@
   </div>
 </div> -->
 
-<div id="games-scroll-id" *ngIf="isToken && isDashboardPage"
-  class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4"
-  [ngClass]="!isToken ? 'mx-0 2xl:mx-28' : ''">
+<div id="games-scroll-id"
+  class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4">
   <div *ngFor="let game of displayedGames; let i = index" class="game-card-wrapper">
 
     <div (click)="isMobile() ? OnPlayNow(game) : null" class="group mt-3 relative
@@ -241,9 +240,8 @@
       GAMES
     </span>
   </h2>
-  <div *ngIf="isToken && isDashboardPage"
-    class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4"
-    [ngClass]="!isToken ? 'mx-0 2xl:mx-28' : ''">
+  <div
+    class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4">
     <div *ngFor="let game of quickGames; let i = index" class="quick-game-card-wrapper">
       <div (click)="isMobile() ? redirectTo(game) : null" class="group mt-3 relative
           w-[115px] h-[165px]

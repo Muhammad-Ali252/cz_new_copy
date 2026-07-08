@@ -373,6 +373,9 @@ export class GamesLandingComponent {
     }
   ];
   redirectTo(game: any) {
+    if (!this.isToken) {
+      this.redirectToSignUp();
+    }
     // 1. Handle external links
     if (game.redirectLink.startsWith('http')) {
       window.open(game.redirectLink, '_blank');
@@ -469,6 +472,7 @@ export class GamesLandingComponent {
     // this.scoreCaptchaForm = this.fb.group({
     //   captchaCode: ['', Validators.required],
     // });
+
     this.games = this.gameService.getGames();
     // if (
     //   this._loaderService.getArrayInLocalStorage() &&
