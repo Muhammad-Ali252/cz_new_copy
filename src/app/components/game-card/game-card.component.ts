@@ -20,12 +20,22 @@ export class GameCardComponent {
     return name === 'Juwa2' ? 'Juwa2.0' : name;
   }
 
-  get cardBackground(): string {
-    const bg = this.game?.bgclr || '#00dbde';
-    const c2 = this.game?.color2 || '#3333ff';
-    return `linear-gradient(135deg, ${bg} 0%, ${c2} 100%)`;
+get cardBackground(): string {
+  if (!this.game) {
+    return 'linear-gradient(180deg,#ef3d67 0%,#7b5cff 45%,#1db8ff 100%)';
   }
 
+  const bg = this.game.bgclr || '#ef3d67';
+  const c2 = this.game.color2 || '#7b5cff';
+  const c3 = this.game.color3 || '#1db8ff';
+
+  return `linear-gradient(
+    180deg,
+    ${bg} 0%,
+    ${c2} 45%,
+    ${c3} 100%
+  )`;
+}
   get cardImage(): string {
     return this.game?.image || this.game?.coverImage || '/Images/placeholder.png';
   }
