@@ -223,3 +223,65 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Custom Scroller Layout bars configurations */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.35);
+  border-radius: 99px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.6);
+}
+
+/* Base Reveal Animation configuration rules */
+.notif-animate {
+  animation: itemReveal 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes itemReveal {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes removeNotificationItem {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.97) translateY(-3px);
+  }
+}
+
+.notif-card.removing {
+  animation: removeNotificationItem 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+  pointer-events: none !important;
+}
+
+/* Spec matching glow hovering background filters rules */
+.notif-card:hover {
+  background: rgba(14, 22, 42, 0.9) !important;
+  border-color: rgba(71, 85, 105, 0.55) !important;
+  opacity: 1 !important;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

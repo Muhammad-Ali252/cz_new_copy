@@ -37,7 +37,7 @@ $c-border2: #1e293b;
 
 .page-title {
   margin: 0;
-  font-size: 26px;
+  font-size: 1.875rem;
   font-weight: 800;
   color: $c-text;
   letter-spacing: 1px;
@@ -46,13 +46,13 @@ $c-border2: #1e293b;
 .title-italic {
   font-style: italic;
   font-weight: 900;
-  color: $c-gold;
+  color: #f5cf6b;
 }
 
 .page-subtitle {
   margin: 3px 0 0;
-  font-size: 10px;
-  color: $c-muted;
+  font-size: 12px;
+  color: white;
   letter-spacing: 3px;
   text-transform: uppercase;
 }
@@ -182,13 +182,12 @@ $c-border2: #1e293b;
 }
 
 .btn-deposit {
-  background: $c-gold;
+  background:#e7b53f ;
   color: #000;
 }
 
 .btn-deposit:hover {
-  filter: brightness(.92);
-  transform: translateY(-1px);
+  background: #F5CF6B;
 }
 
 .btn-withdraw {
@@ -272,7 +271,7 @@ $c-border2: #1e293b;
 }
 
 .tab-selected {
-  background: $c-gold !important;
+  background: #e7b53f ;
   color: #000 !important;
 }
 
@@ -481,12 +480,14 @@ $c-border2: #1e293b;
   padding: 10px 20px;
   border-top: 1px solid $c-border2;
   border-bottom: 1px solid $c-border2;
+  color: #b6c2d6 !important;
+  font-size: 14px;
 }
 
 .col {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  color: $c-muted;
+  color: #b6c2d6 !important;
   letter-spacing: .8px;
   text-transform: uppercase;
 }

@@ -1,0 +1,149 @@
+[33m9277e23[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mMubasher-002[m[33m)[m Merge branch 'dev-Ali' of github.com:WordSenseSoft/casinoze_frontend into Mubasher-002
+[33m8e3b1b3[m[33m ([m[1;31morigin/Mubasher-002[m[33m)[m changes
+[33m3d676e3[m[33m ([m[1;31morigin/dev-Ali[m[33m)[m Changes
+[33m4262551[m Changes
+[33mcfb0607[m Merge remote-tracking branch 'origin/Mubasher-002' into dev-Ali
+[33m9a13e33[m changes
+[33mb015323[m Changes
+[33m35be5a6[m Merge remote-tracking branch 'origin/merging' into dev-Ali
+[33mf5ccefc[m Changes
+[33m8f7b083[m[33m ([m[1;31morigin/merging[m[33m)[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33mdfe41cb[m Merge remote-tracking branch 'origin/Ashan-01' into merging
+[33m20894b0[m Merge remote-tracking branch 'origin/Mubasher-002' into dev-Ali
+[33m87e4591[m final changes for Home Page
+[33m955ad31[m Changes
+[33me66a8dd[m Merge remote-tracking branch 'origin/atiq' into merging
+[33m377c8d8[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33mbc322a4[m Merge remote-tracking branch 'origin/Mubasher-002' into merging
+[33mf2cbdb8[m changes
+[33m2597b80[m Merge remote-tracking branch 'origin/Ashan-01' into merging
+[33m765e123[m  issues fixation
+[33m41af342[m changes
+[33m73add74[m Merge remote-tracking branch 'origin/Mubasher-002' into dev-Ali
+[33m806fd87[m Changes
+[33m1958e0d[m changes
+[33mf455fe9[m Merge remote-tracking branch 'origin/Ashan-01' into atiq
+[33m272a0ef[m Buttons active mobile responsivnness games cards refreal bonus modal design
+[33m054e571[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33m1d9e43f[m Merge branch 'My-Profile' into merging
+[33ma58de19[m Merge remote-tracking branch 'origin/Mubasher-002' into dev-Ali
+[33mb210598[m Changes
+[33m177c3bb[m Merge branch 'Mubasher-002' into atiq
+[33m4c6761c[m Merge branch 'Mubasher-002' into atiq
+[33mf443900[m changes
+[33mfe09530[m Merge remote-tracking branch 'origin/merging' into dev-Ali
+[33m307e258[m changes
+[33mb9f715d[m Merge remote-tracking branch 'origin/Mubasher-002' into atiq
+[33m22fbd1e[m Merge remote-tracking branch 'origin/Ashan-01' into atiq
+[33md5a8bf4[m Merge branch 'dev-hafiz' into atiq
+[33mcc78d17[m Merge remote-tracking branch 'origin/dev-Ali' into atiq
+[33me0eb4b4[m changes
+[33mcda1023[m changes
+[33m854c322[m Add animated checkmark feedback to copy buttons
+[33m18cabad[m Merge remote-tracking branch 'origin/merging' into dev-hafiz
+[33m20dad63[m Spinner is Finalized and Completely responsive
+[33m5ad2868[m Spinner is Finalized
+[33m857b50f[m 70% finalized
+[33m4344388[m Working
+[33m48b17fe[m Working on Spinner
+[33m76247a6[m Add Level Journey modal with progression timeline
+[33mc2c4fb5[m chnages for refrreal modal
+[33m3648765[m merging from ali
+[33m012621b[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33mcdaca2b[m Merge remote-tracking branch 'origin/Mubasher-002' into merging
+[33m89098b1[m Merge remote-tracking branch 'origin/dev-Ali' into Ashan-01
+[33m82f6fd4[m updated code
+[33mc481326[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33me40bbbc[m Changes
+[33mf2e6c00[m changes
+[33m7d413fd[m Merge remote-tracking branch 'origin/Ashan-01' into merging
+[33m641bb80[m Merge branch 'My-Profile' into merging
+[33m7fee1af[m credentials screen update
+[33m593ab60[m apply chnages
+[33m961da96[m changes for games cards
+[33m4e9cfe4[m working
+[33mc299b26[m Redesign profile header and avatar styles
+[33m2cfdec9[m Merge remote-tracking branch 'origin/merging' into dev-Ali
+[33m43c4772[m Changes
+[33m798d922[m Redesign profile page UI with enhanced layout
+[33mbb97431[m Spinner is Completed
+[33m744ef18[m Spinnser is Responsive
+[33mee6af48[m Working
+[33m4271cba[m updates sidebar and my games section
+[33m770bb76[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33m6988978[m Merge remote-tracking branch 'origin/Ashan-01' into merging
+[33m64b6f85[m Merge remote-tracking branch 'origin/Mubasher-002' into merging
+[33m4a74f99[m Merge remote-tracking branch 'origin/Mubasher-002' into dev-Ali
+[33m4e066eb[m Changes
+[33m5c869fa[m Merge remote-tracking branch 'origin/dev-Ali' into Ashan-01
+[33mad6aba1[m Games CArds Final Version
+[33m1f176df[m changes
+[33mddc0647[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33m9412bf7[m quick games addition in trending games
+[33m3f5cb69[m changes
+[33m58ebaab[m Update Loader
+[33m913afcf[m Update wallet.component.html
+[33mbb2d7cd[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33m7a6c2fe[m Update header.component.ts
+[33mde22030[m Merge remote-tracking branch 'origin/merging' into dev-Ali
+[33m0119608[m Merge branch 'Ali-chat' into dev-Ali
+[33m93e7b2f[m Update Chat UI
+[33m905ba81[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33me1b03af[m Merge branch 'dev-afnan' into merging
+[33m4b30d0b[m Redesign withdraw modal with two-step flow
+[33m862770f[m Merge remote-tracking branch 'origin/Ali-chat' into dev-afnan
+[33mf6c6e94[m changes updates
+[33m5f508b6[m Merge remote-tracking branch 'origin/merging' into dev-Ali
+[33mea87937[m Comment splash screen
+[33m6a5da19[m Merge remote-tracking branch 'origin/dev-afnan' into Ashan-01
+[33m4c4e1c8[m Merge remote-tracking branch 'origin/Ashan-01' into dev-Ali
+[33ma91055c[m Changes
+[33m8aa1e43[m Refreal changes
+[33m7f816a3[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33m7f13b5f[m Changes
+[33mdeab4f3[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33m8e541f0[m Revamp header/footer and my games page UI
+[33m06e2adb[m changes
+[33mc2e0dd1[m Changes
+[33m512b2fa[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33mf1ecfcc[m Merge remote-tracking branch 'origin/Mubasher-001' into merging
+[33m0a5e636[m Merge remote-tracking branch 'origin/Ashan-01' into merging
+[33m6df0d67[m[33m ([m[1;31morigin/merging-Ali[m[33m, [m[1;32mmerging-Ali[m[33m, [m[1;32mMubasher-001[m[33m)[m Merge remote-tracking branch 'origin/Mubasher-001' into dev-Ali
+[33m589e4f6[m Changes
+[33mf4b7d06[m Terms & conditions And Privacy policy updated
+[33ma3f234a[m[33m ([m[1;31morigin/Mubasher-001[m[33m)[m Changes
+[33m804508f[m Changes
+[33mbf62a45[m Merge branch 'Mubasher-001' into Ashan-01
+[33m34f4465[m Changes
+[33m2d4371a[m Merge branch 'Mubasher-001' into Ashan-01
+[33ma1af86c[m Update referal-cta.component.html
+[33m7348fb5[m Merge remote-tracking branch 'origin/Mubasher-001' into merging
+[33m36e5d7b[m Changes
+[33m6875418[m Update package-lock.json
+[33m3b2a53b[m Merge remote-tracking branch 'origin/dev-Ali' into merging
+[33md6de7f2[m Merge remote-tracking branch 'origin/Ashan-01' into merging
+[33ma583157[m Merge remote-tracking branch 'origin/Mubasher-001' into dev-Ali
+[33m4c9ae48[m Changes
+[33m9c24480[m Changes
+[33m212a822[m Latest footer
+[33me3b7832[m Merge remote-tracking branch 'origin/dev-Ali' into Ashan-01
+[33maedc766[m Changes
+[33m6c088d6[m Changes
+[33m68c6110[m Merge remote-tracking branch 'origin/Mubasher-001' into dev-Ali
+[33mcf7e3b0[m landing side-bar
+[33m4913562[m Changes
+[33m1116194[m latest header
+[33mae3773f[m api url update
+[33m3594df5[m Refactor UI: sidebar, header, footer, and wallet styling
+[33mf165672[m header sidebar and footer
+[33mf0011ed[m Merge branch 'dev-hafiz' into dev-afnan
+[33m055a1b5[m Merge branch 'dev-hafiz' into dev-afnan
+[33mfc8730d[m changes
+[33mab9c379[m[33m ([m[1;31morigin/dev-hafiz[m[33m)[m Merge remote-tracking branch 'origin/dev-afnan' into dev-hafiz
+[33mc3f4624[m Working
+[33m18e090e[m working
+[33mfcad0d0[m Refactor spinner wheel to SVG-based rendering
+[33mb956bc1[m Merge branch 'dev-hafiz' into dev-afnan
+[33mc000c47[m up
+[33m17b2761[m Support BootstrapContext in server bootstrap
+[33m64d6900[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mdev-hafiz[m[33m)[m up

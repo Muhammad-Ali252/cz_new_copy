@@ -46,7 +46,7 @@
 
       <button class="close-btn" (click)="closeReferal()">✕</button>
 
-      <h2 class="title"><span class="text-[#FFD54F]">Referral</span> Bonus</h2>
+      <h2 class="title">Referral <span class="text-accent-color">Bonus</span></h2>
 
       <div class="link-wrapper">
         <input type="text" [value]="referralLink" readonly />
@@ -57,19 +57,17 @@
       </div>
 
       <div class="rules-box">
-        <h3><span class="text-[#FFD54F]">Referral</span> Bonus Rules:</h3>
-        <p class="subtitle">Earn on Their First <span class="text-[#FFD54F]">{{refCount}} Deposits!</span></p>
+        <h3>Referral Bonus Rules:</h3>
+        <p class="subtitle">Earn on Their First <span class="text-accent-color">{{refCount}} Deposits!</span></p>
 
         <div class="steps-container">
           <div class="step">
             <span class="step-number">1</span>
-            <p>
-              Refer a friend via your link.
-            </p>
+            <p>Refer a friend via your link.</p>
           </div>
           <div class="step">
             <span class="step-number">2</span>
-            <p>Earn a {{refPercentage}}% bonus on each of your friend's first {{refCount}} Deposits.</p>
+            <p>Earn a <span class="text-accent-color">{{refPercentage}}%</span> bonus on each of your friend's first {{refCount}} Deposits.</p>
           </div>
         </div>
       </div>

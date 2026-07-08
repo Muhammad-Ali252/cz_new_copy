@@ -1,7 +1,5 @@
 <div class="mx-auto my-4 px-4 sm:px-6">
-  <div class="relative overflow-hidden border-b border-[#EAB308]/30
-              bg-[#0b2b0b]
-              px-4 sm:px-6 py-3
+  <div class="relative overflow-hidden border-b border-[#EAB308]/30 bg-[#0b2b0b] px-4 sm:px-6 py-3
               flex items-center justify-between">
 
     <!-- Background Pattern -->
@@ -16,24 +14,17 @@
 
       <!-- Icon -->
       <div class=" hidden md:block w-10 h-10 sm:w-12 sm:h-12 rounded-xl border border-[#8b7d2b]
-                  bg-[#1d3a12]
-                  flex items-center justify-center
-                  shadow-[0_0_12px_rgba(255,190,0,.25)]">
-        <span class="flex items-center justify-center
-               w-full h-full
-               text-lg sm:text-xl
-               leading-none">
-          🎁
-        </span>
+                  bg-[#1d3a12] flex items-center justify-center shadow-[0_0_12px_rgba(255,190,0,.25)]">
+            <span class="flex items-center justify-center w-full h-full text-lg sm:text-xl leading-none">
+                   🎁
+            </span>
       </div>
 
       <!-- Text -->
       <div class="leading-tight">
 
         <!-- Mobile font smaller, Desktop same -->
-        <h3 class="font-bold uppercase tracking-wide
-                   text-[#ffd54d]
-                   text-xs sm:text-sm">
+        <h3 class="font-bold uppercase tracking-wide text-[#ffd54d] text-xs sm:text-sm">
           Claim <br class="sm:hidden">
           Referral Bonus
         </h3>
@@ -42,13 +33,9 @@
         <div class="hidden md:block">
           <p class="text-[#d7d7d7] text-sm">
             Invite friends and
-            <span class="text-[#ffe35a] font-semibold">
-              Earn a {{refPercentage}}% bonus
-            </span>
+            <span class="text-[#ffe35a] font-semibold"> Earn a {{refPercentage}}% bonus </span>
             on each of their
-            <span class="text-[#ffe35a] font-semibold">
-              first {{refCount}} deposits!
-            </span>
+            <span class="text-[#ffe35a] font-semibold"> first {{refCount}} deposits! </span>
           </p>
         </div>
 
@@ -57,23 +44,12 @@
     </div>
 
     <!-- Button -->
-    <button #referalButton class="relative z-10
-             bg-gradient-to-b
-             from-[#E99F30]
-             to-[#EBA030]
-             hover:brightness-110
-             text-black
-             font-bold
-             uppercase
-             text-[10px] sm:text-sm
-             rounded-lg
-             px-2 sm:px-3
-             py-2
-             shadow-[0_0_18px_rgba(245,184,43,.45)]
-             transition" (click)="triggerReferalModal()">
+    <button #referalButton class="relative z-10 bg-gradient-to-b from-[#E99F30] to-[#EBA030]
+             hover:brightness-110 text-black font-bold uppercase text-[10px] sm:text-sm rounded-lg
+             px-2 sm:px-3 py-2 shadow-[0_0_18px_rgba(245,184,43,.45)]transition" 
+             (click)="triggerReferalModal()">
 
-      Claim Bonus <span class="font-bold">→</span>
-
+            Claim Bonus <span class="font-bold">→</span>
     </button>
 
   </div>
