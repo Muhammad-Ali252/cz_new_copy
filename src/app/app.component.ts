@@ -384,24 +384,20 @@ showRetryPopup(canRequest: boolean) {
   const retryTime = localStorage.getItem('notif_retry_after');
 
   Swal.fire({
-    title: '<p class="spin-heading text-2xl font-black text-white leading-none pt-2" style="font-family: \'Plus Jakarta Sans\', sans-serif;">Notifications Disabled</p>',
+    title: '<p class="spin-heading text-lg sm:text-xl font-bold text-white leading-none pt-4" style="font-family: \'Plus Jakarta Sans\', sans-serif; letter-spacing: -0.5px;">Notifications Disabled</p>',
     html: `
       <div class="flex flex-col items-center justify-center pt-2 pb-1 text-center" style="font-family: 'Plus Jakarta Sans', sans-serif;">
         
-        <!-- Icon Wrapper matching the Prize UI drop-shadow & style -->
-        <div class="w-[72px] h-[72px] rounded-[24px] flex items-center justify-center mb-4 transition-all"
-             style="background: rgba(231,181,63,.1); border: 1px solid rgba(231,181,63,.3); filter: drop-shadow(0 4px 10px rgba(231,181,63,.4));">
-          <span class="material-icons text-[#e7b53f] text-4xl animate-pulse">info</span>
-        </div>
+       
 
-        <!-- Subtitle/Message matching text-slate-300 -->
-        <p class="text-sm text-slate-300 leading-relaxed px-2 mb-5">
+        <!-- Subtitle/Message matching text-muted slate gray -->
+        <p class="text-xs sm:text-sm text-[#8a99ad] leading-relaxed px-1 sm:px-2 mb-5">
           Enable notifications to stay updated with alerts and offers.
         </p>
 
-        <!-- Instruction Guide Box matching the inner styling -->
-        <div class="w-full text-left p-4 rounded-xl transition-all" 
-             style="background: #080c10; border: 1px solid rgba(231, 181, 63, 0.15); color: #e2e8f0; font-size: 0.78rem; line-height: 1.4;">
+        <!-- Instruction Guide Box matching the theme inner field background & crisp borders -->
+        <div class="w-full text-left p-3 sm:p-4 rounded-xl transition-all break-words overflow-x-auto" 
+             style="background: #090c12; border: 1px solid #233247; color: #ffffff; font-size: 0.82rem; line-height: 1.4;">
           ${this.modalText}
         </div>
       </div>
@@ -409,42 +405,75 @@ showRetryPopup(canRequest: boolean) {
     showCancelButton: true,
     confirmButtonText: 'I Understand',
     cancelButtonText: 'Close',
-    background: '#06090d',
-    color: '#e2e8f0',
+    
+    background: '#0f141c',
+    color: '#ffffff',
+    
     customClass: {
-      popup: 'rounded-3xl border p-6 max-w-sm shadow-2xl backdrop-blur-md',
-      confirmButton: 'w-full py-3 rounded-xl font-black text-sm uppercase tracking-[.12em] spin-heading transition-all active:scale-[0.98]',
-      cancelButton: 'w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-[.1em] text-slate-300 mt-2.5 transition-all',
-      actions: 'flex flex-col w-full gap-2.5 mt-6' // Matches the "mt-6 flex flex-col gap-2.5" exactly
+      // Made responsive using fluid width constraints and relative padding adjustments
+      popup: 'premium-themed-popup relative overflow-hidden rounded-2xl p-5 sm:p-6 w-full max-w-[calc(100%-2rem)] sm:max-w-sm shadow-2xl backdrop-blur-md mx-auto',
+      confirmButton: 'w-full py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-[0.98]',
+      cancelButton: 'w-full py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm uppercase tracking-wider mt-2.5 transition-all active:scale-[0.98]',
+      actions: 'flex flex-col w-full gap-2.5 mt-5'
     },
+    
     didOpen: (popup) => {
-      popup.style.borderColor = 'rgba(231, 181, 63, 0.2)';
+      // 1. Inject strong override styles directly into the popup element tree
+      const styleEl = document.createElement('style');
+      styleEl.innerHTML = `
+        /* Overwrite SweetAlert's default styles completely on sides and bottom */
+        .premium-themed-popup {
+          border: 1px solid #233247 !important;
+          outline: none !important;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5) !important;
+        }
+        
+        /* The exact gold reflection stroke anchored flawlessly to the top edge */
+        .premium-themed-popup::before {
+          content: "" !important;
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          width: 100% !important;
+          height: 1.5px !important;
+          background: linear-gradient(90deg, transparent 15%, rgba(244, 194, 59, 0.3) 35%, #f4c23b 50%, rgba(244, 194, 59, 0.3) 65%, transparent 85%) !important;
+          z-index: 10 !important;
+        }
+      `;
+      popup.appendChild(styleEl);
+      
       const confirmBtn = popup.querySelector('.swal2-confirm') as HTMLElement;
       const cancelBtn = popup.querySelector('.swal2-cancel') as HTMLElement;
       
-      // Primary Button Styles (Same as Done button)
+      // 2. Primary Button Layout (#233247 dark-slate border match)
       if (confirmBtn) {
-        confirmBtn.style.background = '#e7b53f';
-        confirmBtn.style.color = '#0a0f1d';
-        confirmBtn.style.boxShadow = '0 0 20px rgba(231,181,63,.3)';
-        confirmBtn.style.border = 'none';
+        confirmBtn.style.background = '#151d2a';
+        confirmBtn.style.color = '#ffffff';
+        confirmBtn.style.border = '1px solid #233247';
+        confirmBtn.style.boxShadow = 'none';
         
-        confirmBtn.onmouseover = () => confirmBtn.style.background = '#f5cf6b';
-        confirmBtn.onmouseout = () => confirmBtn.style.background = '#e7b53f';
+        confirmBtn.onmouseover = () => {
+          confirmBtn.style.background = '#1c2637';
+          confirmBtn.style.borderColor = '#2e3f56';
+        };
+        confirmBtn.onmouseout = () => {
+          confirmBtn.style.background = '#151d2a';
+          confirmBtn.style.borderColor = '#233247';
+        };
       }
       
-      // Secondary Button Styles (Same as Go to my wallet button)
+      // 3. Secondary Cancel Button Layout
       if (cancelBtn) {
-        cancelBtn.style.background = 'rgba(51,65,85,.4)';
-        cancelBtn.style.border = '1px solid rgba(71,85,105,.4)';
+        cancelBtn.style.background = 'transparent';
+        cancelBtn.style.color = '#8a99ad';
+        cancelBtn.style.border = 'none';
+        cancelBtn.style.boxShadow = 'none';
         
         cancelBtn.onmouseover = () => { 
-          cancelBtn.style.background = 'rgba(51,65,85,.6)'; 
           cancelBtn.style.color = '#ffffff'; 
         };
         cancelBtn.onmouseout = () => { 
-          cancelBtn.style.background = 'rgba(51,65,85,.4)'; 
-          cancelBtn.style.color = '#cbd5e1'; 
+          cancelBtn.style.color = '#8a99ad'; 
         };
       }
     },
@@ -460,6 +489,7 @@ showRetryPopup(canRequest: boolean) {
     }
   });
 }
+
 
 showSoftPrompt() {
   const retryTime = localStorage.getItem('notif_retry_after');
