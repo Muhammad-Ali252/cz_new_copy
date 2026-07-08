@@ -146,9 +146,10 @@
         </div>
 
         <!-- Type -->
+        <!-- Type -->
         <div class="col col-type">
           <span class="type-label">
-            {{ transaction.type === "credit" ? "DEPOSIT" : "WITHDRAWAL" }}
+            {{ transaction.type | titlecase }} by {{ transaction.source }}
           </span>
         </div>
 
