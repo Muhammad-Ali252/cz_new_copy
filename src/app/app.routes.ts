@@ -45,11 +45,11 @@ export const routes: Routes = [
   //   canActivate: [authGuardGuard],
   // },
   {
-  path: '',
-  pathMatch: 'full',
-  component: LandingPageComponent,
-  canActivate: [authGuardGuard],
-},
+    path: '',
+    pathMatch: 'full',
+    component: LandingPageComponent,
+    canActivate: [authGuardGuard],
+  },
   {
     path: 'ForgotPassword',
     component: ForgotPasswordComponent,
@@ -88,7 +88,7 @@ export const routes: Routes = [
   },
   { path: 'Terms&Condition', component: TermsAndConditionsComponent },
   { path: 'Terms&Conditions', component: TermsAndConditionsComponent },
-  {path: 'PrivacyPolicy', component: PrivacyPolicyComponent},
+  { path: 'PrivacyPolicy', component: PrivacyPolicyComponent },
 
   // { path: 'Refund&Cancellation', component: RefundComponent },
 
@@ -125,8 +125,8 @@ export const routes: Routes = [
       { path: 'Roulette', loadComponent: () => import('../app/games/component/Roullet/game-layout/game-layout.component').then(m => m.GameLayoutComponent) },
       { path: 'Mines', loadComponent: () => import('../app/games/component/Mines/mines.component').then(m => m.MinesComponent) },
       { path: 'Plinko', loadComponent: () => import('../app/games/component/Plinko/plinko.component').then(m => m.PlinkoComponent) },
-  // {path: 'StackBuilder', loadComponent: () => import('../app/games/component/stack-builder/stack-builder.component').then(m => m.StackBuilderComponent) },
-  {path: 'Keno', loadComponent: () => import('../app/games/component/keno/keno.component').then(m => m.KenoComponent) },
+      // {path: 'StackBuilder', loadComponent: () => import('../app/games/component/stack-builder/stack-builder.component').then(m => m.StackBuilderComponent) },
+      { path: 'Keno', loadComponent: () => import('../app/games/component/keno/keno.component').then(m => m.KenoComponent) },
       {
         path: 'buy-now/:cardData',
         loadComponent: () =>

@@ -1,482 +1,91 @@
 <div *ngIf="activeAuthModal === 'login'" class="fixed inset-0 z-[1100]">
-  <app-login
-    [isPopup]="true"
-    (closed)="closeAuthModal()"
-    (forgotPasswordRequested)="openAuthModal('forgot')"
-    (signUpRequested)="openAuthModal('signup')"
-  ></app-login>
+  <app-login [isPopup]="true" (closed)="closeAuthModal()" (forgotPasswordRequested)="openAuthModal('forgot')"
+    (signUpRequested)="openAuthModal('signup')"></app-login>
 </div>
 
 <div *ngIf="activeAuthModal === 'signup'" class="fixed inset-0 z-[1100]">
-  <app-signup
-    [isPopup]="true"
-    (closed)="closeAuthModal()"
-    (switchToLogin)="openAuthModal('login')"
-  ></app-signup>
+  <app-signup [isPopup]="true" (closed)="closeAuthModal()" (switchToLogin)="openAuthModal('login')"></app-signup>
 </div>
 
-<div
-  *ngIf="activeAuthModal === 'forgot'"
+<div *ngIf="activeAuthModal === 'forgot'"
   class="fixed inset-0 z-[1100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-  (click)="closeAuthModal()"
->
+  (click)="closeAuthModal()">
   <div class="w-full max-w-[440px] relative" (click)="$event.stopPropagation()">
-    <app-forgot-password
-      [isPopup]="true"
-      (closed)="closeAuthModal()"
-      (backToLogin)="openAuthModal('login')"
-    ></app-forgot-password>
+    <app-forgot-password [isPopup]="true" (closed)="closeAuthModal()"
+      (backToLogin)="openAuthModal('login')"></app-forgot-password>
   </div>
 </div>
 <header
-  mode="landing"
-  [ngClass]="{ 'fixed z-50': isSticky, 'absolute z-20': !isSticky }"
-  class="top-0 w-full h-[70px] bg-[#0b0f1a] text-white border-b border-[rgba(231,181,63,0.14)] shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-all duration-300"
->
-  <div
-    class="mx-auto px-4 sm:px-8 md:px-14 h-full flex justify-between items-center"
-  >
-    <a
-      (click)="NavigateToHome()"
-      class="flex items-center cursor-pointer h-full"
-    >
+  class="fixed top-0 left-0 right-0 z-[9999] h-[70px] bg-[#0b0f1a] text-white border-b border-[rgba(231,181,63,0.14)] shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-all duration-300">
+  <div class="mx-auto px-4 sm:px-8 md:px-14 h-full flex justify-between items-center">
+    <a (click)="NavigateToHome()" class="flex items-center cursor-pointer h-full">
       <div class="w-[130px] h-full flex items-center justify-center">
-        <img
-          src="Logo/logo-opt.webp"
-          alt="Casinoze Logo"
-          class="max-h-[50px] w-auto object-contain"
-        />
+        <img src="Logo/logo-opt.webp" alt="Casinoze Logo" class="max-h-[50px] w-auto object-contain" />
       </div>
     </a>
 
     <div class="flex items-center gap-4 sm:gap-6">
-      <button
-        (click)="toggleMusic()"
+      <button (click)="toggleMusic()"
         class="text-[#94a3b8] hover:text-[#f5cf6b] transition duration-200 focus:outline-none flex items-center justify-center"
-        aria-label="Toggle Music"
-      >
-        <svg
-          *ngIf="!isMusicMuted"
-          xmlns="http://www.w3.org/2000/svg"
-          class="w-6 h-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
-          />
+        aria-label="Toggle Music">
+        <svg *ngIf="!isMusicMuted" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
         </svg>
 
-        <svg
-          *ngIf="isMusicMuted"
-          xmlns="http://www.w3.org/2000/svg"
-          class="w-6 h-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
-          />
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"
-          />
+        <svg *ngIf="isMusicMuted" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
         </svg>
       </button>
 
-      <button
-        (click)="RedirectToLogin()"
-        class="bg-transparent border-none text-white text-[0.85rem] font-bold tracking-wider uppercase hover:text-[#f5cf6b] transition duration-200 focus:outline-none whitespace-nowrap"
-      >
+      <button (click)="RedirectToLogin()"
+        class="bg-transparent border-none text-white text-[0.85rem] font-bold tracking-wider uppercase hover:text-[#f5cf6b] transition duration-200 focus:outline-none whitespace-nowrap">
         Sign In
       </button>
 
-      <button
-        (click)="RedirectToRegister()"
-        class="bg-gradient-to-br from-[#f5cf6b] to-[#c8901a] text-black font-extrabold text-[0.85rem] tracking-wider uppercase px-5 py-2.5 rounded-[12px] hover:from-[#facc15] hover:to-[#f5cf6b] transition duration-300 shadow-md focus:outline-none whitespace-nowrap"
-      >
+      <button (click)="RedirectToRegister()"
+        class="bg-gradient-to-br from-[#f5cf6b] to-[#c8901a] text-black font-extrabold text-[0.85rem] tracking-wider uppercase px-5 py-2.5 rounded-[12px] hover:from-[#facc15] hover:to-[#f5cf6b] transition duration-300 shadow-md focus:outline-none whitespace-nowrap">
         Sign Up
       </button>
     </div>
   </div>
 </header>
-<app-side-bar
-  mode="landing"
-  (createAccount)="openAuthModal('signup')"
-  (signIn)="openAuthModal('login')"
-></app-side-bar>
+<app-side-bar mode="landing" (createAccount)="openAuthModal('signup')" (signIn)="openAuthModal('login')"></app-side-bar>
 
-<div class="landing-main">
-  <main
-    class="relative h-[70vh] pt-[70px] flex justify-center items-center text-center overflow-hidden bg-gray-900 main-banner-container"
-  >
-    <div class="absolute inset-0 w-full h-full">
-      <img
-        src="https://cmax.pages.dev/assets/landing-page/bannerbg.png"
-        class="w-full h-full object-cover"
-        alt="Banner Image"
-      />
-    </div>
+<div class="landing-main mt-24 px-4 mb-10">
 
-    <div
-      class="absolute inset-0"
-      style="
-        background: linear-gradient(
-          180.03deg,
-          rgba(25, 228, 224, 0.42) 3.67%,
-          rgba(2, 7, 35, 0.42) 50.74%,
-          rgba(4, 8, 31, 0.6) 99.98%
-        );
-      "
-    ></div>
 
-    <div
-      class="relative z-10 w-full max-w-2xl mx-4 sm:mx-auto p-4 sm:p-5 bg-black/30 backdrop-blur-sm rounded-lg border border-white/10 banner-text-conatiner"
-    >
-      <h1 class="text-2xl sm:text-[38px] font-bold mb-2">
-        <span class="text-[#7DE7E5]">Play, Improve</span>
-        <span class="text-white"> &amp; Achieve</span>
-      </h1>
-
-      <p
-        class="text-base sm:text-[18px] px-2 sm:px-6 mb-6 sm:mb-8 font-semibold text-white/80"
-      >
-        Your next level of online fantasy video gaming starts here: compete,
-        grow, and climb the leaderboards.
-      </p>
-
-      <div class="flex items-center justify-center gap-3">
-        <button
-          (click)="RedirectToLogin()"
-          class="play-button flex items-center justify-center text-sm sm:text-base px-4 py-2 --button font-semibold rounded hover:bg-transparent transition-transform duration-300 ease-in-out hover:scale-105"
-        >
-          Play
-        </button>
-      </div>
-
-      <div class="mt-3 text-center">
-        <!-- <div class="text-xs text-white/80">Install for the best experience</div> -->
-      </div>
-    </div>
-
-    <div class="absolute bottom-0 left-0 w-full overflow-hidden">
-      <svg
-        class="w-full h-[60px] sm:h-[100px]"
-        viewBox="0 0 1440 100"
-        preserveAspectRatio="none"
-      >
-        <defs>
-          <filter
-            id="svgDropShadow"
-            x="-50%"
-            y="-50%"
-            width="200%"
-            height="200%"
-          >
-            <feDropShadow
-              dx="0"
-              dy="0"
-              stdDeviation="10"
-              flood-color="#19E4E0"
-              flood-opacity="1"
-            />
-          </filter>
-        </defs>
-        <path
-          d="M0,80 C480,0 960,0 1440,80 L1440,100 L0,100 Z"
-          fill="#0A0E1F"
-          filter="url(#svgDropShadow)"
-        />
-      </svg>
-    </div>
-  </main>
-
-  <!-- Popular Games Section -->
-  <section
-    class="relative z-10 bg-[#0A0E1F] -mt-[200px] sm:-mt-[247px] rounded-tl-full rounded-tr-full"
-  >
-    <h2
-      class="text-center text-lg sm:text-[22px] font-semibold text-white mb-3 px-4"
-    >
-      <span class="text-[#19E4E0] border-b-2 border-[#19E4E0]"
-        >Trending Social Games</span
-      >
-      Right Now
-    </h2>
-
-    <!-- <div
-    class="flex flex-wrap justify-center gap-4 sm:gap-7 px-4 py-6 rounded-none rounded-br-[32px] rounded-bl-[32px] max-w-6xl mx-auto shadow-lg"
-    style="background: linear-gradient(4.94deg, #13192e 4.27%, #0a0e1f 96.32%)">
-    <span *ngFor="let game of Games">
-      <img [src]="game?.image" (click)="RedirectToLogin()" alt="Orion Stars"
-        class="h-12 sm:h-16 object-contain cursor-pointer transition-transform duration-300 ease-in-out hover:scale-105" />
-    </span>
-  </div> -->
-    <div class="flex justify-center">
-      <div class="gamepromo-container w-full">
-        <div class="logos-container">
-          <div class="slider-container overflow-hidden relative py-5">
-            <!-- Glow Overlay Effects -->
-            <div
-              class="absolute left-0 top-0 w-20 h-full bg-gradient-to-r from-[#0a0e1f] to-transparent z-10 pointer-events-none"
-            ></div>
-            <div
-              class="absolute right-0 top-0 w-20 h-full bg-gradient-to-l from-[#0a0e1f] to-transparent z-10 pointer-events-none"
-            ></div>
-
-            <div class="slider-track flex animate-scroll gap-4 md:gap-8">
-              <!-- First set of items -->
-              <ng-container *ngFor="let game of Games">
-                <div
-                  (click)="RedirectToLogin()"
-                  class="group mt-2 relative w-32 h-40 sm:w-40 sm:h-52 cursor-pointer rounded-[25px] overflow-hidden transition-all duration-500 hover:scale-[1.02] transform-gpu"
-                >
-                  <!-- Overlay for backdrop -->
-                  <!-- <div class="absolute inset-0 bg-[#0f1423]/90 backdrop-blur-2xl z-0" style="-webkit-backdrop-filter: blur(40px);"></div> -->
-                  <!-- Dynamic border -->
-                  <div
-                    class="card-border absolute inset-0 rounded-[25px] border-[2.5px] z-10 pointer-events-none"
-                    style="
-                      border: 2.5px solid transparent;
-                      background:
-                        linear-gradient(rgb(15, 20, 35), rgb(15, 20, 35))
-                          padding-box,
-                        linear-gradient(
-                            to right,
-                            transparent,
-                            rgb(0, 219, 222),
-                            transparent
-                          )
-                          border-box,
-                        linear-gradient(
-                            to bottom,
-                            rgba(0, 219, 222, 0.25),
-                            rgba(0, 219, 222, 0.06) 50%,
-                            rgba(0, 219, 222, 0.25)
-                          )
-                          border-box;
-                      background-clip: padding-box, border-box, border-box;
-                      -webkit-background-clip:
-                        padding-box, border-box, border-box;
-                    "
-                  ></div>
-                  <!-- Inner content with dynamic gradient -->
-                  <div
-                    class="relative z-20 h-full w-full p-3 flex flex-col items-center"
-                    style="
-                      background: linear-gradient(
-                        rgba(0, 219, 222, 0.03),
-                        rgba(0, 219, 222, 0.145),
-                        rgba(0, 219, 222, 0.03)
-                      );
-                    "
-                  >
-                    <div
-                      class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-[20px]"
-                    >
-                      <img
-                        [src]="game.image"
-                        [alt]="game.name"
-                        class="min-w-[100%] h-full object-cover transition-all duration-700 ease-in-out scale-100 origin-center will-change-transform"
-                      />
-                    </div>
-                    <!-- Title & button -->
-                    <div class="w-full text-center mt-auto">
-                      <button
-                        class="relative w-full flex items-center justify-center gap-1.5 py-2 rounded-full bg-white/3 border border-white/10 backdrop-blur-md text-white font-medium text-[14px] transition-all hover:bg-white/10 hover:border-white/40 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_3px_8px_rgba(0,0,0,0.4)]"
-                      >
-                        <span
-                          class="absolute inset-0 rounded-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none"
-                        ></span>
-                        <span
-                          class="relative flex items-center gap-1.5 font-bold text-[#FFD700]"
-                          >{{ game.name }}</span
-                        >
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </ng-container>
-
-              <!-- Second set of items (for infinite loop) -->
-              <ng-container *ngFor="let game of Games">
-                <div
-                  (click)="RedirectToLogin()"
-                  class="group mt-2 relative w-32 h-36 sm:w-40 sm:h-52 cursor-pointer rounded-[25px] overflow-hidden transition-all duration-500 hover:scale-[1.02] transform-gpu"
-                >
-                  <!-- Overlay for backdrop -->
-                  <!-- <div class="absolute inset-0 bg-[#0f1423]/90 backdrop-blur-2xl z-0" style="-webkit-backdrop-filter: blur(40px);"></div> -->
-                  <!-- Dynamic border -->
-                  <div
-                    class="card-border absolute inset-0 rounded-[25px] border-[2.5px] z-10 pointer-events-none"
-                    style="
-                      border: 2.5px solid transparent;
-                      background:
-                        linear-gradient(rgb(15, 20, 35), rgb(15, 20, 35))
-                          padding-box,
-                        linear-gradient(
-                            to right,
-                            transparent,
-                            rgb(0, 219, 222),
-                            transparent
-                          )
-                          border-box,
-                        linear-gradient(
-                            to bottom,
-                            rgba(0, 219, 222, 0.25),
-                            rgba(0, 219, 222, 0.06) 50%,
-                            rgba(0, 219, 222, 0.25)
-                          )
-                          border-box;
-                      background-clip: padding-box, border-box, border-box;
-                      -webkit-background-clip:
-                        padding-box, border-box, border-box;
-                    "
-                  ></div>
-                  <!-- Inner content with dynamic gradient -->
-                  <div
-                    class="relative z-20 h-full w-full p-3 flex flex-col items-center"
-                    style="
-                      background: linear-gradient(
-                        rgba(0, 219, 222, 0.03),
-                        rgba(0, 219, 222, 0.145),
-                        rgba(0, 219, 222, 0.03)
-                      );
-                    "
-                  >
-                    <div
-                      class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-[20px]"
-                    >
-                      <img
-                        [src]="game.image"
-                        [alt]="game.name"
-                        class="min-w-[100%] h-full object-cover transition-all duration-700 ease-in-out scale-100 origin-center will-change-transform"
-                      />
-                    </div>
-                    <!-- Title & button -->
-                    <div class="w-full text-center mt-auto">
-                      <button
-                        class="relative w-full flex items-center justify-center gap-1.5 py-2 rounded-full bg-white/3 border border-white/10 backdrop-blur-md text-white font-medium text-[14px] transition-all hover:bg-white/10 hover:border-white/40 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_3px_8px_rgba(0,0,0,0.4)]"
-                      >
-                        <span
-                          class="absolute inset-0 rounded-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none"
-                        ></span>
-                        <span
-                          class="relative flex items-center gap-1.5 font-bold text-[#FFD700]"
-                          >{{ game.name }}</span
-                        >
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </ng-container>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- <div class="pt-8">
-    <div
-      class="flex flex-col lg:flex-row flex-nowrap overflow-x-auto lg:overflow-visible items-center justify-start lg:justify-center gap-6 px-4">
-      <img src="https://cmax.pages.dev/assets/landing-page/wheelOfFate.png" alt="Wheel Of Fate"
-        (click)="RedirectToLogin()"
-        class="min-w-[306px] w-[306px] h-[159px] lg:w-[437px] lg:h-[228px] rounded-[32px] object-contain cursor-pointer transition-transform duration-300 ease-in-out hover:scale-105" />
-
-      <img src="https://cmax.pages.dev/assets/landing-page/luckyWin.png" alt="Lucky Win" (click)="RedirectToLogin()"
-        class="min-w-[306px] w-[306px] h-[159px] lg:w-[437px] lg:h-[228px] rounded-[32px] object-contain cursor-pointer transition-transform duration-300 ease-in-out hover:scale-105" />
-
-      <img src="https://cmax.pages.dev/assets/landing-page/luckyScratch.png" alt="Lucky Scratch"
-        (click)="RedirectToLogin()"
-        class="min-w-[306px] w-[306px] h-[159px] lg:w-[437px] lg:h-[228px] rounded-[32px] object-contain cursor-pointer transition-transform duration-300 ease-in-out hover:scale-105" />
-    </div>
-  </div> -->
-  </section>
-
-  <!-- <div class="z-10 absolute top-[12rem] right-4 group">
-  <button
-    class="relative flex items-center gap-3 px-6 py-3 rounded-xl bg-white/10 backdrop-blur-md border border-cyan-400 text-cyan-300 font-semibold shadow-[0_0_15px_rgba(34,211,238,0.6)] hover:shadow-[0_0_25px_rgba(34,211,238,0.9)] hover:scale-105 transition-all duration-300 overflow-hidden"
-    (click)="RedirectToLogin()">
-    <span class="absolute inset-0  --button opacity-20 blur-xl animate-pulse"></span>
-
-    <img src="/Images/sidebar-icons/games.png" alt="play" class="w-7 h-7 relative z-10" />
-
-    <span class="relative z-10 tracking-wide">Start Winning</span>
-  </button>
-</div> -->
-
-  <!-- <div *ngIf="!isMobile" class="py-6 mx-[8.5rem]">
-  <app-casino-landing></app-casino-landing>
-</div> -->
-
-  <!-- <ng-container *ngIf="isMobile">
-  <div class="mt-2 md:mt-10 mb-2 md:mb-10">
-    <app-casino-landing></app-casino-landing>
-  </div>
-</ng-container> -->
-
-  <!-- <app-landing-carosel></app-landing-carosel> -->
   <div id="gameScrollSection">
+    <app-casino-landing></app-casino-landing>
     <app-games-landing></app-games-landing>
   </div>
-  <!-- <app-game-promo-banner></app-game-promo-banner> -->
-  <app-customer-reviews></app-customer-reviews>
   <div id="contactScrollSection">
-    <app-contact-us></app-contact-us>
   </div>
-  <app-highlight-card></app-highlight-card>
-  <app-hero-section></app-hero-section>
-  <!-- <app-game-promo-banner></app-game-promo-banner> -->
 </div>
 
 <footer class="landing-footer-bar">
   <div class="footer-inner">
-    <div
-      class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center"
-    >
-      <img
-        src="Logo/logo-opt.webp"
-        alt="Casinoze Logo"
-        class="brand__logo-img"
-      />
+    <div class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center">
+      <img src="Logo/logo-opt.webp" alt="Casinoze Logo" class="brand__logo-img" />
     </div>
 
     <nav class="footer-nav">
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'dashboard'"
-        (click)="scrollTo('games-section'); activeFooterSection = 'dashboard'"
-      >
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'dashboard'"
+        (click)="scrollTo('games-section'); activeFooterSection = 'dashboard'">
         Dashboard
       </a>
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'wallet'"
-        (click)="scrollTo('wallet-section'); activeFooterSection = 'wallet'"
-      >
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'wallet'"
+        (click)="scrollTo('wallet-section'); activeFooterSection = 'wallet'">
         Wallet
       </a>
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'privacy'"
-        (click)="GoToPrivacyPolicy()"
-      >
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'privacy'" (click)="GoToPrivacyPolicy()">
         Privacy
       </a>
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'terms'"
-        (click)="GoToTermsAndConditions()"
-      >
+      <a class="footer-nav-item" [class.active]="activeFooterSection === 'terms'" (click)="GoToTermsAndConditions()">
         Terms
       </a>
     </nav>
@@ -488,37 +97,3 @@
     </div>
   </div>
 </footer>
-
-<!-- <app-game-promo-banner></app-game-promo-banner> -->
-
-<!-- <app-lottery-cards [lottery]="activeLotteries"></app-lottery-cards> -->
-<!-- <app-sectrech-card-list></app-sectrech-card-list> -->
-
-<!-- <app-spinner></app-spinner> -->
-
-<!-- <app-lottery-winners [lotteryName]="activeLotteries"></app-lottery-winners> -->
-<!-- <app-shining-stars-of-games></app-shining-stars-of-games> -->
-<!-- <app-how-it-work></app-how-it-work> -->
-<!-- <app-on-boarding-steps></app-on-boarding-steps> -->
-<!-- <app-spin></app-spin> -->
-<!-- <app-about-us></app-about-us> -->
-<!-- <div class="grid grid-cols-1 md:grid-cols-3 gap-6 px-4">
-  <app-lottery-cards *ngFor="let card of cardList" [cardData]="card"></app-lottery-cards>
-</div> -->
-
-<!-- <div *ngIf="!isMobile">
-  <app-contact-us></app-contact-us>
-</div>
-
-<ng-container *ngIf="isMobile">
- <div class="mt-10">
-  <app-contact-us></app-contact-us>
-</div>
-</ng-container> -->
-
-<!-- <app-subscribe-newsletterge></app-subscribe-newsletterge> -->
-
-<!-- <app-terms-and-conditions></app-terms-and-conditions> -->
-<!-- <app-subscribe-newsletterge></app-subscribe-newsletterge> -->
-<!-- N1    <app-footer></app-footer> -->
-<!-- <app-testimonials></app-testimonials>  -->
