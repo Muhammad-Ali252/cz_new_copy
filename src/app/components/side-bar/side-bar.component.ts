@@ -191,4 +191,10 @@ export class SideBarComponent implements OnInit, AfterViewInit {
       this.router.navigate(['/login']);
     }
   }
+
+  isLandingMode(): boolean {
+  // Agar explicit input mode 'landing' ho ya route '/' ya blank ho ya user login na ho
+  const currentUrl = this.router.url.split('?')[0];
+  return this.mode === 'landing' || currentUrl === '/' || currentUrl === '';
+}
 }
