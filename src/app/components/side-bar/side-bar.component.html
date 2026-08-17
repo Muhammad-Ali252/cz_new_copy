@@ -2,7 +2,7 @@
 <div *ngIf="!isTreasurePickRoute()" class="sidebar-container" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
   <div class="sidebar-inner">
     
-    <!-- ================= LANDING / GUEST MODE (Route '/') ================= -->
+    <!-- LANDING / GUEST MODE -->
     <ng-container *ngIf="isLandingMode(); else loggedInDesktopNav">
       <div class="sidebar-section">
         <span class="section-label">MAIN</span>
@@ -41,14 +41,13 @@
         </nav>
       </div>
 
-      <!-- Guest CTA Footer -->
       <div class="sidebar-footer-landing">
         <button class="btn-create-account" (click)="onCreateAccount()">CREATE ACCOUNT</button>
         <button class="btn-sign-in" (click)="onSignIn()">SIGN IN</button>
       </div>
     </ng-container>
 
-    <!-- ================= DASHBOARD / LOGGED IN MODE ================= -->
+    <!-- DASHBOARD / LOGGED IN MODE -->
     <ng-template #loggedInDesktopNav>
       <div class="sidebar-section">
         <span class="section-label">MAIN</span>
@@ -140,7 +139,6 @@
         </nav>
       </div>
 
-      <!-- User Card Footer -->
       <div class="sidebar-footer">
         <div class="user-card">
           <img [src]="profileImage" alt="Profile" class="user-avatar" />
@@ -161,15 +159,26 @@
 </div>
 
 <!-- Mobile Overlay -->
-<div *ngIf="isSidebarOpen && isMobile" class="sidebar-overlay" (click)="closeSidebar()"></div>
+<div *ngIf="isSidebarOpen && isMobile" class="sidebar-overlay" (click)="closeSidebarMobile()"></div>
 
-<!-- Mobile Sidebar -->
+<!-- Mobile Sidebar Drawer -->
 <div *ngIf="isMobile && !isTreasurePickRoute()" class="sidebar-mobile" [class.mobile-open]="isSidebarOpen" [class.mobile-closed]="!isSidebarOpen">
+  
+  <!-- Mobile Header with Close Button -->
+  <div class="mobile-sidebar-header">
+    <span class="mobile-header-title">{{ isLandingMode() ? 'MENU' : 'NAVIGATION' }}</span>
+    <button class="mobile-close-btn" (click)="closeSidebarMobile()" aria-label="Close menu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+
   <div class="sidebar-inner">
 
-    <!-- ================= LANDING / GUEST MOBILE ================= -->
+    <!-- LANDING / GUEST MOBILE -->
     <ng-container *ngIf="isLandingMode(); else loggedInMobileNav">
-      <div class="sidebar-section" style="margin-top: 1rem;">
+      <div class="sidebar-section">
         <span class="section-label">MAIN</span>
         <nav class="sidebar-nav">
           <a class="sidebar-item" [class.active]="isLandingSectionActive('dashboard')" (click)="goToLandingDashboard()">
@@ -206,13 +215,13 @@
         </nav>
       </div>
 
-      <div class="sidebar-footer-landing" style="margin-top: auto;">
+      <div class="sidebar-footer-landing">
         <button class="btn-create-account" (click)="onCreateAccount()">CREATE ACCOUNT</button>
         <button class="btn-sign-in" (click)="onSignIn()">SIGN IN</button>
       </div>
     </ng-container>
 
-    <!-- ================= LOGGED IN MOBILE ================= -->
+    <!-- LOGGED IN MOBILE -->
     <ng-template #loggedInMobileNav>
       <div class="mobile-profile">
         <img (click)="redirectTo('/dashboard/profile')" [src]="profileImage" alt="Profile" class="mobile-avatar" />
@@ -315,9 +324,11 @@
       <div class="sidebar-divider"></div>
 
       <a class="sidebar-item logout-item" (click)="showLogoutModal(); closeSidebarMobile()">
-        <svg class="w-4 h-4 logout-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H3"></path>
-        </svg>
+        <span class="icon-box logout-icon-box">
+          <svg class="w-4 h-4 logout-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H3"></path>
+          </svg>
+        </span>
         <span class="item-text logout-text">Logout</span>
       </a>
     </ng-template>

@@ -23,13 +23,14 @@ export class SideBarComponent implements OnInit, AfterViewInit {
   @Output() createAccount = new EventEmitter<void>();
   @Output() signIn = new EventEmitter<void>();
 
-  isSidebarOpen = true;
+  isSidebarOpen = false; // Initial load par closed rahega mobile par
   isMobile = false;
   faHouse = faHouse;
-  // profileImage = 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
   profileImage: string = '';
   userName: any;
   email: any;
+  isLogoutModalOpen: boolean = false;
+
   constructor(
     private sidebarService: SidebarService,
     private router: Router,
@@ -38,53 +39,63 @@ export class SideBarComponent implements OnInit, AfterViewInit {
   ) { }
 
   ngOnInit() {
+    this.checkScreenSize();
     this.sidebarService.sidebarOpen$.subscribe((isOpen) => {
       this.isSidebarOpen = isOpen;
     });
-    this.checkScreenSize();
   }
+
   ngAfterViewInit(): void {
-    setInterval(() => {
-      this.profileImage =
-        localStorage.getItem('profileImage') ?? 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
-      this.userName = localStorage.getItem('userName') ?? '';
-      this.email = localStorage.getItem('email') ?? '';
-    }, 2000);
+    if (isPlatformBrowser(this.platformId)) {
+      setInterval(() => {
+        this.profileImage = localStorage.getItem('profileImage') ?? 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
+        this.userName = localStorage.getItem('userName') ?? '';
+        this.email = localStorage.getItem('email') ?? '';
+      }, 2000);
+    }
   }
+
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
     this.checkScreenSize();
   }
 
   checkScreenSize() {
-    this.isMobile = window.innerWidth < 800; // Adjust the width as needed
-  }
+    if (isPlatformBrowser(this.platformId)) {
+      const wasMobile = this.isMobile;
+      this.isMobile = window.innerWidth <= 768;
 
-  RedirectToGuidelines() {
-    this.router.navigate(['/dashboard/GuideLines']);
-  }
-  RedirectToSetting() {
-    this.router.navigate(['/dashboard/edit-profile']);
+      // Agar desktop par shift ho to default open, mobile par initial closed
+      if (!this.isMobile && wasMobile) {
+        this.isSidebarOpen = true;
+      } else if (this.isMobile && !wasMobile) {
+        this.isSidebarOpen = false;
+      } else if (!this.isMobile) {
+        this.isSidebarOpen = true;
+      }
+    }
   }
 
   closeSidebar() {
     if (this.isMobile) {
+      this.isSidebarOpen = false;
       this.sidebarService.toggleSidebar();
     }
   }
 
   closeSidebarMobile() {
-    if (this.isMobile) {
-      this.sidebarService.toggleSidebar();
-    }
+    this.isSidebarOpen = false;
+    this.sidebarService.toggleSidebar();
   }
-  isLogoutModalOpen: boolean = false;
+
   closeLogoutModal() {
     this.isLogoutModalOpen = false;
   }
+
   logout() {
     this.utilsService.triggerLogoutFunction();
   }
+
   showLogoutModal() {
     this.isLogoutModalOpen = true;
     if (this.isMobile) {
@@ -92,43 +103,42 @@ export class SideBarComponent implements OnInit, AfterViewInit {
     }
   }
 
-  @HostListener('document:click', ['$event'])
-  onClick(event: MouseEvent) {
-    const target = event.target as HTMLElement;
-    const sidebar = document.querySelector('.mobile'); // Use the actual class name
-
-    // Check if sidebar is not null before calling contains
-    if (this.isMobile && sidebar && this.isSidebarOpen && !sidebar.contains(target)) {
-      this.isSidebarOpen = false; // Close the sidebar if clicked outside
-    }
-  }
-
-  // * Router navigation function
   redirectTo(path: string) {
     this.router.navigate([path]);
     this.utilsService.toggleComponentVisibility(false);
+    this.closeSidebarMobile();
   }
 
   isActive(path: string): boolean {
     return this.router.url === path;
   }
+
   RedirectToWallet() {
     this.router.navigate(['/dashboard/wallet']);
-    this.closeSidebar();
+    this.closeSidebarMobile();
   }
 
   RedirectToScratchCard() {
     this.utilsService.toggleComponentVisibility(false);
     this.closeSidebarMobile();
   }
+
   redirectToGame(path: string) {
     this.router.navigate([path]);
     this.utilsService.toggleComponentVisibility(false);
     this.closeSidebarMobile();
   }
+
   isTreasurePickRoute(): boolean {
     const current = this.router.url;
-    return current === '/dashboard/TreasurePick' || current === '/dashboard/StackBuilder' || current === '/dashboard/Avatar' || current === '/dashboard/Baccaret' || current === '/dashboard/Keno' || current === '/dashboard/Roulette' || current === '/dashboard/Mines' || current === '/dashboard/Plinko';
+    return current === '/dashboard/TreasurePick' || 
+           current === '/dashboard/StackBuilder' || 
+           current === '/dashboard/Avatar' || 
+           current === '/dashboard/Baccaret' || 
+           current === '/dashboard/Keno' || 
+           current === '/dashboard/Roulette' || 
+           current === '/dashboard/Mines' || 
+           current === '/dashboard/Plinko';
   }
 
   isLandingSectionActive(section: 'dashboard' | 'trending' | 'privacy' | 'terms'): boolean {
@@ -149,7 +159,7 @@ export class SideBarComponent implements OnInit, AfterViewInit {
 
   goToLandingDashboard() {
     this.router.navigate(['/']);
-    this.closeSidebar();
+    this.closeSidebarMobile();
   }
 
   goToTrendingGames() {
@@ -161,21 +171,21 @@ export class SideBarComponent implements OnInit, AfterViewInit {
     } else {
       this.router.navigate(['/']);
     }
-    this.closeSidebar();
+    this.closeSidebarMobile();
   }
 
   goToPrivacyPolicy() {
     this.router.navigate(['/PrivacyPolicy']);
-    this.closeSidebar();
+    this.closeSidebarMobile();
   }
 
   goToTermsAndConditions() {
     this.router.navigate(['/Terms&Conditions']);
-    this.closeSidebar();
+    this.closeSidebarMobile();
   }
 
   onCreateAccount() {
-    this.closeSidebar();
+    this.closeSidebarMobile();
     if (this.createAccount.observed) {
       this.createAccount.emit();
     } else {
@@ -184,7 +194,7 @@ export class SideBarComponent implements OnInit, AfterViewInit {
   }
 
   onSignIn() {
-    this.closeSidebar();
+    this.closeSidebarMobile();
     if (this.signIn.observed) {
       this.signIn.emit();
     } else {
@@ -193,8 +203,7 @@ export class SideBarComponent implements OnInit, AfterViewInit {
   }
 
   isLandingMode(): boolean {
-  // Agar explicit input mode 'landing' ho ya route '/' ya blank ho ya user login na ho
-  const currentUrl = this.router.url.split('?')[0];
-  return this.mode === 'landing' || currentUrl === '/' || currentUrl === '';
-}
+    const currentUrl = this.router.url.split('?')[0];
+    return this.mode === 'landing' || currentUrl === '/' || currentUrl === '';
+  }
 }
