@@ -1,22 +1,47 @@
 ﻿.signup-page {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(2, 6, 23, 0.8);
-  backdrop-filter: blur(10px);
+  padding: 1rem;
+  background: rgba(5, 7, 12, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow-y: auto;
+  z-index: 99999;
+  color: #ffffff;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    sans-serif;
 }
 
 /* CARD */
 .signup-card {
-  width: 420px;
-  background: #0b1220;
-  border-radius: 18px;
-  border: 1px solid #1f2a3a;
-  box-shadow: 0 20px 70px rgba(0,0,0,0.7);
-  padding: 22px;
-  color: #fff;
+  width: min(420px, 100%);
+  background: linear-gradient(180deg, #0a0f1a 0%, #0d111c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  padding: 1.4rem 1.5rem;
+  color: #ffffff;
+  position: relative;
+  height: stretch;
+  overflow-y: auto;
+}
+
+/* Premium upper glowing gold line border accent */
+.signup-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f5bc3f, transparent);
 }
 
 /* HEADER */
@@ -31,28 +56,42 @@
 }
 
 .close-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #111827;
-  border: 1px solid #2a3446;
-  color: #94a3b8;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.1rem;
+  line-height: 1;
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 /* TITLE */
 .title {
   margin-top: 10px;
-  font-size: 24px;
+  font-family:
+    "Barlow Condensed", "Impact", "Arial Black", sans-serif !important;
+  font-size: 2rem;
   font-weight: 900;
-  font-family: 'Barlow Condensed', sans-serif;
-  letter-spacing: 1px;
   text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #ffffff;
 }
 
 .subtitle {
-  color: #9ca3af;
-  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+  line-height: 1.3;
   margin-bottom: 14px;
 }
 
@@ -73,24 +112,23 @@
 .input {
   width: 100%;
   height: 40px;
-
-  background: rgb(10, 15, 29);
-  border: 1px solid rgba(51, 65, 85, 0.6);
-  border-radius: 8px;
-
-  color: rgb(226, 232, 240);
-  font-size: 0.78rem;
-  font-family: "Plus Jakarta Sans", sans-serif;
-
-  padding: 0.6em 0.75em;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.5rem;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    sans-serif;
+  padding: 0.6rem 0.75rem;
   outline: none;
-
-  transition: border-color 0.25s, box-shadow 0.25s;
+  transition: all 0.2s ease;
   box-sizing: border-box;
 }
 
 .input::placeholder {
-  color: #6b7280;
+  color: rgba(255, 255, 255, 0.4);
 }
 
 /* INPUT GROUP */
@@ -109,19 +147,19 @@
   transform: translateY(-50%);
 }
 
-
 .icon svg {
   width: 18px;
   height: 18px;
-  color: #6b7280; /* subtle gray like design */
+  color: rgba(255, 255, 255, 0.5);
 }
 .input:focus {
-  border-color: rgb(231, 181, 63);
-  box-shadow: 0 0 0 1px rgba(231, 181, 63, 0.4);
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(245, 188, 63, 0.1);
 }
 
 .input-group:focus-within .icon svg {
-  color: #fbbf24; /* gold highlight */
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .eye {
@@ -130,67 +168,66 @@
   top: 50%;
   transform: translateY(-50%);
   cursor: pointer;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s;
+}
+
+.eye:hover {
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .eye svg {
   width: 18px;
   height: 18px;
-  color: #6b7280;
+  color: inherit;
 }
 
 .input-group:focus-within .eye svg {
-  color: #fbbf24; /* gold highlight */
+  color: rgba(255, 255, 255, 0.7);
 }
-
 
 /* BUTTON */
 .primary-btn {
   width: 100%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-
-  height: 48px;
-  padding: 0.75rem 1rem;
-  margin-top: 0.2rem;
-
-  border-radius: 8px;
+  gap: 0.4rem;
+  padding: 0.5rem;
   border: none;
-
-  background: rgb(231, 181, 63);
-  color: #fff;
-
-  font-family: 'Barlow Condensed', sans-serif;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, #f9cf4b 0%, #d59c1d 100%) !important;
+  color: #050811 !important;
+  font-family: "Impact", "Arial Black", sans-serif !important;
   font-weight: 900;
-  font-size: 0.85rem;
-
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-
+  letter-spacing: 0.12em;
   cursor: pointer;
-
-  box-shadow: rgba(231, 181, 63, 0.25) 0px 0px 20px;
-  transition: all 0.15s ease;
+  transition: all 0.2s ease;
+  margin-top: 0.2rem;
 }
 
-
 .primary-btn:hover {
-  background: rgb(245, 200, 90);
-  box-shadow: rgba(231, 181, 63, 0.45) 0px 0px 25px;
-  transform: translateY(-1px);
+  opacity: 0.95;
+  box-shadow: 0 0 20px rgba(249, 207, 75, 0.3);
 }
 
 .primary-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
 }
 
 /* DIVIDER */
 .divider {
+  margin: 0.75rem 0;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 10px 0;
+  gap: 0.8rem;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.75rem;
+  font-family: "Impact", "Arial Black", sans-serif !important;
+  font-weight: 900;
+  letter-spacing: 0.05em;
 }
 
 .divider::before,
@@ -198,42 +235,75 @@
   content: "";
   flex: 1;
   height: 1px;
-  background: #2a3446;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 /* GOOGLE */
 .google-btn {
-  height: 46px;
-  border-radius: 10px;
-  background: #e5e7eb;
-  color: #111;
-  font-weight: 600;
-  border: none;
-  display: flex;
+  width: 100%;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: none;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
   cursor: pointer;
+  transition: opacity 0.2s ease;
 }
 
 .google-icon {
-  width: 20px;
-  height: 20px;
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .google-btn:hover {
-  background: #d1d5db;
+  opacity: 0.93;
 }
 
 /* FOOTER */
 .footer {
   text-align: center;
-  margin-top: 14px;
-  color: #9ca3af;
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
 }
 
 .footer a {
-  color: #fbbf24;
+  color: #f5bc3f;
   font-weight: 600;
   text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* FORCE HARD AUTOFILL COMPATIBILITY (PREVENTS WHITE GLITCH FIELDS) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+  box-shadow: inset 0 0 0 30px #0d111c !important;
+}
+
+/* RESPONSIVE LAYOUT CLEANUP DEFAULTS */
+@media (max-width: 480px) {
+  .signup-card {
+    padding: 1.25rem 1.25rem;
+    border-radius: 1rem;
+  }
+  .title {
+    font-size: 1.8rem;
+  }
 }

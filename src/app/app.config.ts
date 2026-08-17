@@ -31,9 +31,9 @@ export const appConfig: ApplicationConfig = {
     ),
     provideHttpClient(withFetch()),
     provideToastr({}),
-    provideServiceWorker('ngsw-worker.js', {
-      enabled: true,
-      registrationStrategy: 'registerImmediately',
-    }),
+    // provideServiceWorker('ngsw-worker.js', {
+    //   enabled: true,
+    //   registrationStrategy: 'registerImmediately',
+    // }),
   ],
 };
