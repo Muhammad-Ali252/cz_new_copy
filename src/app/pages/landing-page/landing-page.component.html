@@ -1,14 +1,14 @@
-<div *ngIf="activeAuthModal === 'login'" class="fixed inset-0 z-[1100]">
+<div *ngIf="activeAuthModal === 'login'" class="fixed inset-0 z-[99999]">
   <app-login [isPopup]="true" (closed)="closeAuthModal()" (forgotPasswordRequested)="openAuthModal('forgot')"
     (signUpRequested)="openAuthModal('signup')"></app-login>
 </div>
 
-<div *ngIf="activeAuthModal === 'signup'" class="fixed inset-0 z-[1100]">
+<div *ngIf="activeAuthModal === 'signup'" class="fixed inset-0 z-[99999]">
   <app-signup [isPopup]="true" (closed)="closeAuthModal()" (switchToLogin)="openAuthModal('login')"></app-signup>
 </div>
 
 <div *ngIf="activeAuthModal === 'forgot'"
-  class="fixed inset-0 z-[1100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+  class="fixed inset-0 z-[99999] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
   (click)="closeAuthModal()">
   <div class="w-full max-w-[440px] relative" (click)="$event.stopPropagation()">
     <app-forgot-password [isPopup]="true" (closed)="closeAuthModal()"

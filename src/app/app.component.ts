@@ -56,7 +56,7 @@ import { AddWalletComponent } from './common/add-wallet/add-wallet.component';
 import { UserManualComponent } from './common/user-manual/user-manual.component';
 import { CommonModalComponent } from './common/common-modal/common-modal.component';
 import { PwaInstallService } from './Services/pwa-install.service';
-import { FirebaseService } from './Services/firebase.service';
+// import { FirebaseService } from './Services/firebase.service';
 import Swal from 'sweetalert2';
 declare let fbq: Function;
 declare var gtag: Function;
@@ -94,7 +94,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
 
   public pwaInstall = inject(PwaInstallService);
   private toastr = inject(ToastrService);
-  private _firebaseService = inject(FirebaseService);
+  // private _firebaseService = inject(FirebaseService);
   public showInstallFloating: boolean = true;
 
   private isBrowser: boolean;
@@ -153,14 +153,14 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
           }
 
           // ✅ TikTok Pixel PageView (Add This)
-    if (typeof (window as any).ttq !== 'undefined') {
-        (window as any).ttq.page();
-    }
+          if (typeof (window as any).ttq !== 'undefined') {
+            (window as any).ttq.page();
+          }
 
-    // ✅ Snapchat Pixel PageView (Add This)
-  if (typeof (window as any).snaptr !== 'undefined') {
-    (window as any).snaptr('track', 'PAGE_VIEW');
-  }
+          // ✅ Snapchat Pixel PageView (Add This)
+          if (typeof (window as any).snaptr !== 'undefined') {
+            (window as any).snaptr('track', 'PAGE_VIEW');
+          }
 
           // Ensure the viewport is reset to the top on every navigation (mobile fix)
           try {
@@ -221,16 +221,16 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
 
   ngOnInit(): void {
     //  this.handleRouting();
-    if (isPlatformBrowser(this.platformId)) {
-      this._firebaseService.listen();
+    // if (isPlatformBrowser(this.platformId)) {
+    //   this._firebaseService.listen();
 
-      this.isIOS =
-        /iPad|iPhone|iPod/.test(navigator.userAgent) &&
-        !(window as any).MSStream;
-      this.isStandalone = window.matchMedia(
-        '(display-mode: standalone)',
-      ).matches;
-    }
+    //   this.isIOS =
+    //     /iPad|iPhone|iPod/.test(navigator.userAgent) &&
+    //     !(window as any).MSStream;
+    //   this.isStandalone = window.matchMedia(
+    //     '(display-mode: standalone)',
+    //   ).matches;
+    // }
     this._utils.showComponent$.subscribe((show) => {
       this.isChatOpen = show;
       // console.log('this.isChatOpen', this.isChatOpen);
@@ -253,9 +253,9 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     this.ErroHandling.showModalSubject.subscribe(
       (value: boolean) => (this.addBalance = value),
     );
-    this._utils.getTriggerFirebaseObservable().subscribe((show) => {
-      this.checkAndRequest();
-    });
+    // this._utils.getTriggerFirebaseObservable().subscribe((show) => {
+    //   this.checkAndRequest();
+    // });
     // Ensure splash screen is visible for at least 5 seconds
     setTimeout(() => {
       this.showSplashScreen = false;
@@ -364,7 +364,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
       //     break;
       //   }
       // }
-      this.checkAndRequest();
+      // this.checkAndRequest();
     }
 
     // //get the token from local storage
@@ -380,15 +380,16 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     //   // console.log('token does not exist and navigated to landing');
     // }
   }
-showRetryPopup(canRequest: boolean) {
-  const retryTime = localStorage.getItem('notif_retry_after');
+  showRetryPopup(canRequest: boolean) {
+    const retryTime = localStorage.getItem('notif_retry_after');
 
-  Swal.fire({
-    title: '<p class="spin-heading text-lg sm:text-xl font-bold text-white leading-none pt-4" style="font-family: \'Plus Jakarta Sans\', sans-serif; letter-spacing: -0.5px;">Notifications Disabled</p>',
-    html: `
+    Swal.fire({
+      title:
+        '<p class="spin-heading text-lg sm:text-xl font-bold text-white leading-none pt-4" style="font-family: \'Plus Jakarta Sans\', sans-serif; letter-spacing: -0.5px;">Notifications Disabled</p>',
+      html: `
       <div class="flex flex-col items-center justify-center pt-2 pb-1 text-center" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-        
-       
+
+
 
         <!-- Subtitle/Message matching text-muted slate gray -->
         <p class="text-xs sm:text-sm text-[#8a99ad] leading-relaxed px-1 sm:px-2 mb-5">
@@ -396,38 +397,41 @@ showRetryPopup(canRequest: boolean) {
         </p>
 
         <!-- Instruction Guide Box matching the theme inner field background & crisp borders -->
-        <div class="w-full text-left p-3 sm:p-4 rounded-xl transition-all break-words overflow-x-auto" 
+        <div class="w-full text-left p-3 sm:p-4 rounded-xl transition-all break-words overflow-x-auto"
              style="background: #090c12; border: 1px solid #233247; color: #ffffff; font-size: 0.82rem; line-height: 1.4;">
           ${this.modalText}
         </div>
       </div>
     `,
-    showCancelButton: true,
-    confirmButtonText: 'I Understand',
-    cancelButtonText: 'Close',
-    
-    background: '#0f141c',
-    color: '#ffffff',
-    
-    customClass: {
-      // Made responsive using fluid width constraints and relative padding adjustments
-      popup: 'premium-themed-popup relative overflow-hidden rounded-2xl p-5 sm:p-6 w-full max-w-[calc(100%-2rem)] sm:max-w-sm shadow-2xl backdrop-blur-md mx-auto',
-      confirmButton: 'w-full py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-[0.98]',
-      cancelButton: 'w-full py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm uppercase tracking-wider mt-2.5 transition-all active:scale-[0.98]',
-      actions: 'flex flex-col w-full gap-2.5 mt-5'
-    },
-    
-    didOpen: (popup) => {
-      // 1. Inject strong override styles directly into the popup element tree
-      const styleEl = document.createElement('style');
-      styleEl.innerHTML = `
+      showCancelButton: true,
+      confirmButtonText: 'I Understand',
+      cancelButtonText: 'Close',
+
+      background: '#0f141c',
+      color: '#ffffff',
+
+      customClass: {
+        // Made responsive using fluid width constraints and relative padding adjustments
+        popup:
+          'premium-themed-popup relative overflow-hidden rounded-2xl p-5 sm:p-6 w-full max-w-[calc(100%-2rem)] sm:max-w-sm shadow-2xl backdrop-blur-md mx-auto',
+        confirmButton:
+          'w-full py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-[0.98]',
+        cancelButton:
+          'w-full py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm uppercase tracking-wider mt-2.5 transition-all active:scale-[0.98]',
+        actions: 'flex flex-col w-full gap-2.5 mt-5',
+      },
+
+      didOpen: (popup) => {
+        // 1. Inject strong override styles directly into the popup element tree
+        const styleEl = document.createElement('style');
+        styleEl.innerHTML = `
         /* Overwrite SweetAlert's default styles completely on sides and bottom */
         .premium-themed-popup {
           border: 1px solid #233247 !important;
           outline: none !important;
           box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5) !important;
         }
-        
+
         /* The exact gold reflection stroke anchored flawlessly to the top edge */
         .premium-themed-popup::before {
           content: "" !important;
@@ -440,63 +444,63 @@ showRetryPopup(canRequest: boolean) {
           z-index: 10 !important;
         }
       `;
-      popup.appendChild(styleEl);
-      
-      const confirmBtn = popup.querySelector('.swal2-confirm') as HTMLElement;
-      const cancelBtn = popup.querySelector('.swal2-cancel') as HTMLElement;
-      
-      // 2. Primary Button Layout (#233247 dark-slate border match)
-      if (confirmBtn) {
-        confirmBtn.style.background = '#151d2a';
-        confirmBtn.style.color = '#ffffff';
-        confirmBtn.style.border = '1px solid #233247';
-        confirmBtn.style.boxShadow = 'none';
-        
-        confirmBtn.onmouseover = () => {
-          confirmBtn.style.background = '#1c2637';
-          confirmBtn.style.borderColor = '#2e3f56';
-        };
-        confirmBtn.onmouseout = () => {
+        popup.appendChild(styleEl);
+
+        const confirmBtn = popup.querySelector('.swal2-confirm') as HTMLElement;
+        const cancelBtn = popup.querySelector('.swal2-cancel') as HTMLElement;
+
+        // 2. Primary Button Layout (#233247 dark-slate border match)
+        if (confirmBtn) {
           confirmBtn.style.background = '#151d2a';
-          confirmBtn.style.borderColor = '#233247';
-        };
+          confirmBtn.style.color = '#ffffff';
+          confirmBtn.style.border = '1px solid #233247';
+          confirmBtn.style.boxShadow = 'none';
+
+          confirmBtn.onmouseover = () => {
+            confirmBtn.style.background = '#1c2637';
+            confirmBtn.style.borderColor = '#2e3f56';
+          };
+          confirmBtn.onmouseout = () => {
+            confirmBtn.style.background = '#151d2a';
+            confirmBtn.style.borderColor = '#233247';
+          };
+        }
+
+        // 3. Secondary Cancel Button Layout
+        if (cancelBtn) {
+          cancelBtn.style.background = 'transparent';
+          cancelBtn.style.color = '#8a99ad';
+          cancelBtn.style.border = 'none';
+          cancelBtn.style.boxShadow = 'none';
+
+          cancelBtn.onmouseover = () => {
+            cancelBtn.style.color = '#ffffff';
+          };
+          cancelBtn.onmouseout = () => {
+            cancelBtn.style.color = '#8a99ad';
+          };
+        }
+      },
+      showClass: {
+        popup: 'animate__animated animate__fadeInUp animate__faster',
+      },
+      hideClass: {
+        popup: 'animate__animated animate__fadeOutDown animate__faster',
+      },
+    }).then((result) => {
+      if (result.dismiss === Swal.DismissReason.cancel) {
+        this.onMaybeLater();
       }
-      
-      // 3. Secondary Cancel Button Layout
-      if (cancelBtn) {
-        cancelBtn.style.background = 'transparent';
-        cancelBtn.style.color = '#8a99ad';
-        cancelBtn.style.border = 'none';
-        cancelBtn.style.boxShadow = 'none';
-        
-        cancelBtn.onmouseover = () => { 
-          cancelBtn.style.color = '#ffffff'; 
-        };
-        cancelBtn.onmouseout = () => { 
-          cancelBtn.style.color = '#8a99ad'; 
-        };
-      }
-    },
-    showClass: {
-      popup: 'animate__animated animate__fadeInUp animate__faster'
-    },
-    hideClass: {
-      popup: 'animate__animated animate__fadeOutDown animate__faster'
-    }
-  }).then((result) => {
-    if (result.dismiss === Swal.DismissReason.cancel) {
-      this.onMaybeLater();
-    }
-  });
-}
+    });
+  }
 
+  showSoftPrompt() {
+    const retryTime = localStorage.getItem('notif_retry_after');
 
-showSoftPrompt() {
-  const retryTime = localStorage.getItem('notif_retry_after');
-
-  Swal.fire({
-    title: '<span style="color: #e7b53f; font-family: \'Plus Jakarta Sans\', sans-serif; font-weight: 700;">Enable Notifications</span>',
-    html: `
+    Swal.fire({
+      title:
+        '<span style="color: #e7b53f; font-family: \'Plus Jakarta Sans\', sans-serif; font-weight: 700;">Enable Notifications</span>',
+      html: `
       <div class="flex flex-col items-center justify-center pt-3 pb-2 text-center" style="font-family: 'Plus Jakarta Sans', sans-serif;">
         <div class="w-20 h-20 bg-gradient-to-tr from-[rgba(231,181,63,0.04)] to-[rgba(231,181,63,0.12)] border-2 border-[rgba(231,181,63,0.25)] rounded-full flex items-center justify-center mb-5 animate-bounce shadow-inner">
           <span class="material-icons text-[#e7b53f] text-4xl">notifications_active</span>
@@ -506,55 +510,65 @@ showSoftPrompt() {
           Stay in the loop! Enable instant alerts for rewards, bonuses, and gameplay scores.
         </p>
 
-        <div class="w-full text-left p-4 rounded-xl" 
+        <div class="w-full text-left p-4 rounded-xl"
              style="background: #080c10; border: 1px solid rgba(231, 181, 63, 0.15); color: #e2e8f0; font-size: 0.78rem; line-height: 1.4;">
           ${this.modalText}
         </div>
       </div>
     `,
-    showCancelButton: true,
-    confirmButtonText: 'Enable Now',
-    cancelButtonText: 'Maybe Later',
-    background: '#06090d',
-    color: '#ffffff',
-    customClass: {
-      popup: 'rounded-3xl border p-6 max-w-sm shadow-2xl backdrop-blur-md',
-      confirmButton: 'w-full py-3 px-4 text-slate-950 font-black text-sm rounded-xl transition-all shadow-lg active:scale-[0.98]',
-      cancelButton: 'w-full py-3 px-4 bg-transparent text-slate-400 font-bold text-sm rounded-xl mt-2 transition-all',
-      actions: 'flex flex-col w-full gap-1 mt-4'
-    },
-    didOpen: (popup) => {
-      popup.style.borderColor = 'rgba(231, 181, 63, 0.25)';
-      const confirmBtn = popup.querySelector('.swal2-confirm') as HTMLElement;
-      const cancelBtn = popup.querySelector('.swal2-cancel') as HTMLElement;
-      
-      if (confirmBtn) {
-        confirmBtn.style.background = '#e7b53f';
-        confirmBtn.style.border = 'none';
-        confirmBtn.style.color = '#0a0f1d';
-        confirmBtn.onmouseover = () => confirmBtn.style.background = '#f5cf6b';
-        confirmBtn.onmouseout = () => confirmBtn.style.background = '#e7b53f';
+      showCancelButton: true,
+      confirmButtonText: 'Enable Now',
+      cancelButtonText: 'Maybe Later',
+      background: '#06090d',
+      color: '#ffffff',
+      customClass: {
+        popup: 'rounded-3xl border p-6 max-w-sm shadow-2xl backdrop-blur-md',
+        confirmButton:
+          'w-full py-3 px-4 text-slate-950 font-black text-sm rounded-xl transition-all shadow-lg active:scale-[0.98]',
+        cancelButton:
+          'w-full py-3 px-4 bg-transparent text-slate-400 font-bold text-sm rounded-xl mt-2 transition-all',
+        actions: 'flex flex-col w-full gap-1 mt-4',
+      },
+      didOpen: (popup) => {
+        popup.style.borderColor = 'rgba(231, 181, 63, 0.25)';
+        const confirmBtn = popup.querySelector('.swal2-confirm') as HTMLElement;
+        const cancelBtn = popup.querySelector('.swal2-cancel') as HTMLElement;
+
+        if (confirmBtn) {
+          confirmBtn.style.background = '#e7b53f';
+          confirmBtn.style.border = 'none';
+          confirmBtn.style.color = '#0a0f1d';
+          confirmBtn.onmouseover = () =>
+            (confirmBtn.style.background = '#f5cf6b');
+          confirmBtn.onmouseout = () =>
+            (confirmBtn.style.background = '#e7b53f');
+        }
+        if (cancelBtn) {
+          cancelBtn.style.border = '1px solid rgba(148, 163, 184, 0.15)';
+          cancelBtn.onmouseover = () => {
+            cancelBtn.style.background = 'rgba(255,255,255,0.03)';
+            cancelBtn.style.color = '#e2e8f0';
+          };
+          cancelBtn.onmouseout = () => {
+            cancelBtn.style.background = 'transparent';
+            cancelBtn.style.color = '#94a3b8';
+          };
+        }
+      },
+      showClass: {
+        popup: 'animate__animated animate__fadeInUp animate__faster',
+      },
+      hideClass: {
+        popup: 'animate__animated animate__fadeOutDown animate__faster',
+      },
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // this.handleNotificationEnable('click');
+      } else if (result.dismiss === Swal.DismissReason.cancel) {
+        this.onMaybeLater();
       }
-      if (cancelBtn) {
-        cancelBtn.style.border = '1px solid rgba(148, 163, 184, 0.15)';
-        cancelBtn.onmouseover = () => { cancelBtn.style.background = 'rgba(255,255,255,0.03)'; cancelBtn.style.color = '#e2e8f0'; };
-        cancelBtn.onmouseout = () => { cancelBtn.style.background = 'transparent'; cancelBtn.style.color = '#94a3b8'; };
-      }
-    },
-    showClass: {
-      popup: 'animate__animated animate__fadeInUp animate__faster'
-    },
-    hideClass: {
-      popup: 'animate__animated animate__fadeOutDown animate__faster'
-    }
-  }).then((result) => {
-    if (result.isConfirmed) {
-      this.handleNotificationEnable('click');
-    } else if (result.dismiss === Swal.DismissReason.cancel) {
-      this.onMaybeLater();
-    }
-  });
-}
+    });
+  }
   onMaybeLater() {
     // this.setRetry(3);
   }
@@ -563,65 +577,65 @@ showSoftPrompt() {
     localStorage.setItem('notif_retry_after', next.toString());
   }
   // private _isProcessingNotification = false;
-  async handleNotificationEnable(source: 'click' | 'init' = 'click') {
-    // Prevent running multiple times in parallel
-    // if (this._isProcessingNotification) return;
-    // this._isProcessingNotification = true;
+  // async handleNotificationEnable(source: 'click' | 'init' = 'click') {
+  //   // Prevent running multiple times in parallel
+  //   // if (this._isProcessingNotification) return;
+  //   // this._isProcessingNotification = true;
 
-    try {
-      // Browser support check
-      if (!('Notification' in window)) {
-        console.log('Notifications not supported');
-        return;
-      }
+  //   try {
+  //     // Browser support check
+  //     if (!('Notification' in window)) {
+  //       console.log('Notifications not supported');
+  //       return;
+  //     }
 
-      const permission = Notification.permission;
+  //     const permission = Notification.permission;
 
-      // CASE 1: Already allowed → directly init Firebase
-      if (permission === 'granted') {
-        const token = await this._firebaseService.init();
-        this.sendfcmToken(token);
-        return;
-      }
+  //     // CASE 1: Already allowed → directly init Firebase
+  //     if (permission === 'granted') {
+  //       const token = await this._firebaseService.init();
+  //       this.sendfcmToken(token);
+  //       return;
+  //     }
 
-      // CASE 2: Not decided yet → request permission
-      if (permission === 'default') {
-        const result = await Notification.requestPermission();
+  //     // CASE 2: Not decided yet → request permission
+  //     if (permission === 'default') {
+  //       const result = await Notification.requestPermission();
 
-        if (result === 'granted') {
-          console.log('User allowed notifications');
+  //       if (result === 'granted') {
+  //         console.log('User allowed notifications');
 
-          const token = await this._firebaseService.init();
-          this.sendfcmToken(token);
-        } else {
-          console.log('User denied notifications');
+  //         const token = await this._firebaseService.init();
+  //         this.sendfcmToken(token);
+  //       } else {
+  //         console.log('User denied notifications');
 
-          if (source === 'click') {
-            // this.setRetry(6);
-          } else {
-            this.showRetryPopup(true);
-          }
-        }
+  //         if (source === 'click') {
+  //           // this.setRetry(6);
+  //         } else {
+  //           this.showRetryPopup(true);
+  //         }
+  //       }
 
-        return;
-      }
+  //       return;
+  //     }
 
-      // CASE 3: Denied → no popup will ever show
-      if (permission === 'denied') {
-        console.log('Notifications blocked by user');
+  //     // CASE 3: Denied → no popup will ever show
+  //     if (permission === 'denied') {
+  //       console.log('Notifications blocked by user');
 
-        if (source === 'click') {
-          // this.setRetry(6);
-        } else {
-          this.showRetryPopup(true);
-        }
-      }
-    } catch (error) {
-      console.error('Notification error:', error);
-    } finally {
-      // this._isProcessingNotification = false;
-    }
-  }
+  //       if (source === 'click') {
+  //         // this.setRetry(6);
+  //       } else {
+  //         this.showRetryPopup(true);
+  //       }
+  //     }
+  //   } catch (error) {
+  //     console.error('Notification error:', error);
+  //   } finally {
+  //     // this._isProcessingNotification = false;
+  //   }
+  // }
   openChatHandler() {
     console.log('AppComponent: openChatFromHeader received');
     this.isChatOpen = true;
@@ -1001,27 +1015,27 @@ showSoftPrompt() {
 
     return 'Desktop';
   }
-  async checkAndRequest() {
-    const os = this.getDeviceOS();
-    if (os == 'iOS' || this.isIOS) {
-      // this.toastr.info(os, 'Info');
+  // async checkAndRequest() {
+  //   const os = this.getDeviceOS();
+  //   if (os == 'iOS' || this.isIOS) {
+  //     // this.toastr.info(os, 'Info');
 
-      this.showGuidedModal(os, 'denied');
-    }
-    const permission = Notification.permission;
-    if (permission === 'denied') {
-      // Show your custom Modal here
-      this.showGuidedModal(os, permission);
-      // this.toastr.info(os, 'Info');
-    } else {
-      // Logic to trigger the real FCM prompt
-      this.handleNotificationEnable('init');
-    }
-  }
+  //     this.showGuidedModal(os, 'denied');
+  //   }
+  //   const permission = Notification.permission;
+  //   if (permission === 'denied') {
+  //     // Show your custom Modal here
+  //     this.showGuidedModal(os, permission);
+  //     // this.toastr.info(os, 'Info');
+  //   } else {
+  //     // Logic to trigger the real FCM prompt
+  //     this.handleNotificationEnable('init');
+  //   }
+  // }
   modalText: string = '';
-showGuidedModal(os: string, permission: string) {
-  if (os === 'iOS') {
-    this.modalText = `
+  showGuidedModal(os: string, permission: string) {
+    if (os === 'iOS') {
+      this.modalText = `
       <div class="text-xs text-slate-300" style="font-family: 'Plus Jakarta Sans', sans-serif;">
         <p class="font-bold text-[#e7b53f] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
           🍎 Apple iOS Settings
@@ -1037,8 +1051,8 @@ showGuidedModal(os: string, permission: string) {
         </p>
       </div>
     `;
-  } else if (os === 'Android') {
-    this.modalText = `
+    } else if (os === 'Android') {
+      this.modalText = `
       <div class="text-xs text-slate-300" style="font-family: 'Plus Jakarta Sans', sans-serif;">
         <p class="font-bold text-[#e7b53f] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
           📱 Mobile (Android Chrome)
@@ -1051,8 +1065,8 @@ showGuidedModal(os: string, permission: string) {
         </ol>
       </div>
     `;
-  } else {
-    this.modalText = `
+    } else {
+      this.modalText = `
       <div class="text-xs text-slate-300" style="font-family: 'Plus Jakarta Sans', sans-serif;">
         <p class="font-bold text-[#e7b53f] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
           💻 Desktop (Google Chrome)
@@ -1065,12 +1079,12 @@ showGuidedModal(os: string, permission: string) {
         </ol>
       </div>
     `;
+    }
+
+    if (permission == 'denied') {
+      this.showRetryPopup(true);
+    } else {
+      this.showSoftPrompt();
+    }
   }
-  
-  if (permission == 'denied') {
-    this.showRetryPopup(true);
-  } else {
-    this.showSoftPrompt();
-  }
-}
 }

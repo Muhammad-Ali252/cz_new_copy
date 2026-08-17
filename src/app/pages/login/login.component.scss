@@ -2,21 +2,24 @@
    GLOBAL VIEWPORT BACKDROP MODAL LAYOUT
    ========================================================================== */
 .login-page {
-  position: fixed;        
-  inset: 0;               
+  position: fixed;
+  inset: 0;
   width: 100vw;
   height: 100vh;
-  display: flex;          
-  align-items: center;    
+  display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 1rem;          
-  background: rgba(5, 7, 12, 0.65); 
-  backdrop-filter: blur(16px);       
-  -webkit-backdrop-filter: blur(16px); 
-  overflow-y: auto;       
-  z-index: 99999;         
+  padding: 1rem;
+  background: rgba(5, 7, 12, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow-y: auto;
+  z-index: 99999;
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    sans-serif;
 }
 
 .login-page__overlay {
@@ -27,7 +30,7 @@
 
 .login-page__content {
   position: relative;
-  width: min(360px, 100%);  
+  width: min(360px, 100%);
   z-index: 1;
 }
 
@@ -35,9 +38,9 @@
    THE SIGN-IN CARD CONTAINER
    ========================================================================== */
 .login-card {
-  background: linear-gradient(180deg, #0a0f1a 0%, #0d111c 100%);      
+  background: linear-gradient(180deg, #0a0f1a 0%, #0d111c 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1rem;      
+  border-radius: 1rem;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
   padding: 1.4rem 1.5rem;
   color: #ffffff;
@@ -45,7 +48,7 @@
 
   /* Premium upper glowing gold line border accent */
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 25%;
@@ -59,7 +62,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1rem;    
+  margin-bottom: 1rem;
 }
 
 .brand {
@@ -68,8 +71,8 @@
 }
 
 .brand__logo-img {
-  height: 30px;             
-  width: auto;  
+  height: 30px;
+  width: auto;
   display: block;
   object-fit: contain;
 }
@@ -79,7 +82,7 @@
   height: 1.75rem;
   display: grid;
   place-items: center;
-  border-radius: 0.4rem;   
+  border-radius: 0.4rem;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: transparent;
   color: rgba(255, 255, 255, 0.5);
@@ -99,22 +102,26 @@
    TYPOGRAPHY MATCH FOR THE Casinoze SIGN-IN FORM HEADERS
    ========================================================================== */
 .login-card__title {
-  margin-bottom: 1rem;    
+  margin-bottom: 1rem;
 
   h1 {
     margin: 0 0 0.2rem;
     /* Exactly replicates the signature compressed ultra-bold look */
-    font-family: 'Barlow Condensed', 'Impact', 'Arial Black', sans-serif !important;
-    font-size: 2rem;      
-    font-weight: 900;       
-    text-transform: uppercase; 
-    letter-spacing: 0.02em; 
+    font-family:
+      "Barlow Condensed", "Impact", "Arial Black", sans-serif !important;
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: #ffffff;
   }
 
   p {
     margin: 0;
-    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; 
+    font-family:
+      "Plus Jakarta Sans",
+      -apple-system,
+      sans-serif;
     color: rgba(255, 255, 255, 0.6);
     font-size: 0.8rem;
     line-height: 1.3;
@@ -127,7 +134,7 @@
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;             
+  gap: 0.65rem;
 }
 
 .form-group {
@@ -139,21 +146,22 @@
 /* Uppercase input field titles */
 .field-label {
   display: block;
-  font-family: 'Barlow Condensed', 'Impact', 'Arial Black', sans-serif !important;
+  font-family:
+    "Barlow Condensed", "Impact", "Arial Black", sans-serif !important;
   font-size: 0.75rem;
-  font-weight: 800; 
-  letter-spacing: 0.06em;
+  font-weight: 800;
+  letter-spacing: 0.09em;
   color: #94a3b8;
   text-transform: uppercase;
   margin-bottom: 0.25rem;
-  -webkit-font-smoothing: antialiased;    
-  -moz-osx-font-smoothing: grayscale;   
-  text-rendering: optimizeLegibility;    
-  transform: translateZ(0);               
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transform: translateZ(0);
 }
 
 .input-group {
-  position: relative;       
+  position: relative;
   width: 100%;
   box-sizing: border-box;
 
@@ -171,14 +179,17 @@
 .login-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 0.6rem 0.75rem 0.6rem 2.2rem ; 
+  padding: 0.6rem 0.75rem 0.6rem 2.2rem;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 0.5rem;
   color: #ffffff;
   outline: none;
   font-size: 0.9rem;
-  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    sans-serif;
   transition: all 0.2s ease;
 
   &:focus {
@@ -209,12 +220,12 @@
 
 /* FORCE HARD AUTOFILL COMPATIBILITY (PREVENTS WHITE GLITCH FIELDS) */
 input:-webkit-autofill,
-input:-webkit-autofill:hover, 
-input:-webkit-autofill:focus, 
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
   -webkit-text-fill-color: #ffffff !important;
   transition: background-color 5000s ease-in-out 0s;
-  box-shadow: inset 0 0 0 30px #0d111c !important; 
+  box-shadow: inset 0 0 0 30px #0d111c !important;
 }
 
 /* ==========================================================================
@@ -293,18 +304,18 @@ input:-webkit-autofill:active {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.5rem;         
+  padding: 0.5rem;
   border: none;
   border-radius: 0.5rem;
-  background: linear-gradient(135deg, #f9cf4b 0%, #d59c1d 100%) !important; 
+  background: linear-gradient(135deg, #f9cf4b 0%, #d59c1d 100%) !important;
   color: #050811 !important;
-  
+
   /* Applies exact match typography styling for the action button */
-  font-family: 'Impact', 'Arial Black', sans-serif !important; 
+  font-family: "Impact", "Arial Black", sans-serif !important;
   font-weight: 900;
   font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.12em;
   cursor: pointer;
   transition: all 0.2s ease;
 
@@ -329,19 +340,19 @@ input:-webkit-autofill:active {
 
 /* OR Horizontal Divider Split */
 .social-divider {
-  margin: 0.75rem 0;        
+  margin: 0.75rem 0;
   display: flex;
   align-items: center;
   gap: 0.8rem;
   color: rgba(255, 255, 255, 0.3);
   font-size: 0.75rem;
-  font-family: 'Impact', 'Arial Black', sans-serif !important;
+  font-family: "Impact", "Arial Black", sans-serif !important;
   font-weight: 900;
   letter-spacing: 0.05em;
 
   &::before,
   &::after {
-    content: '';
+    content: "";
     flex: 1;
     height: 1px;
     background: rgba(255, 255, 255, 0.08);
@@ -355,12 +366,15 @@ input:-webkit-autofill:active {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 0.5rem;          
+  padding: 0.5rem;
   border-radius: 0.5rem;
-  background: #ffffff !important; 
-  color: #000000 !important;      
+  background: #ffffff !important;
+  color: #000000 !important;
   border: none;
-  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    sans-serif;
   font-weight: 700;
   font-size: 0.9rem;
   cursor: pointer;
@@ -378,7 +392,7 @@ input:-webkit-autofill:active {
 
 /* Footer Section Texts */
 .signup-text {
-  margin: 1rem 0 0;       
+  margin: 1rem 0 0;
   text-align: center;
   color: rgba(255, 255, 255, 0.5);
   font-size: 0.85rem;

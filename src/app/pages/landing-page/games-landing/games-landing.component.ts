@@ -126,7 +126,6 @@ export class GamesLandingComponent {
     },
   ];
 
-
   // quickGames: any[] = [
   //   {
   //     id: 5,
@@ -265,7 +264,7 @@ export class GamesLandingComponent {
       color3: '#006064',
       bonus: 0,
       isHot: false,
-      buttonText: 'Play'
+      buttonText: 'Play',
     },
     {
       id: 6,
@@ -278,7 +277,7 @@ export class GamesLandingComponent {
       color3: '#4C1D95',
       bonus: 0,
       isHot: false,
-      buttonText: 'Play'
+      buttonText: 'Play',
     },
     {
       id: 4,
@@ -291,7 +290,7 @@ export class GamesLandingComponent {
       color3: '#B45309',
       bonus: 0,
       isHot: true,
-      buttonText: 'Play'
+      buttonText: 'Play',
     },
     {
       id: 8,
@@ -304,7 +303,7 @@ export class GamesLandingComponent {
       color3: '#8B0000',
       bonus: 0,
       isHot: false,
-      buttonText: 'Play'
+      buttonText: 'Play',
     },
     {
       id: 9,
@@ -317,7 +316,7 @@ export class GamesLandingComponent {
       color3: '#9D174D',
       bonus: 0,
       isHot: false,
-      buttonText: 'Play'
+      buttonText: 'Play',
     },
     {
       id: 7,
@@ -330,7 +329,7 @@ export class GamesLandingComponent {
       color3: '#075985',
       bonus: 0,
       isHot: false,
-      buttonText: 'Play'
+      buttonText: 'Play',
     },
     {
       id: 1,
@@ -343,7 +342,7 @@ export class GamesLandingComponent {
       color3: '#065F46',
       bonus: 0,
       isHot: true,
-      buttonText: 'Play'
+      buttonText: 'Play',
     },
     {
       id: 11,
@@ -356,7 +355,7 @@ export class GamesLandingComponent {
       color3: '#1E3A8A',
       bonus: 0,
       isHot: false,
-      buttonText: 'Play'
+      buttonText: 'Play',
     },
     {
       id: 3,
@@ -369,8 +368,8 @@ export class GamesLandingComponent {
       color3: '#9A3412',
       bonus: 0,
       isHot: false,
-      buttonText: 'Play'
-    }
+      buttonText: 'Play',
+    },
   ];
   redirectTo(game: any) {
     if (!this.isToken) {
@@ -920,7 +919,6 @@ export class GamesLandingComponent {
     return combined.charAt(0).toUpperCase() + combined.slice(1); // Ensure first character is uppercase
   }
 
-
   //   generateGameAccountIdentifier(CustomerName: string, gameId: any): string {
   //     // 1. Clean the name: Remove anything that isn't a letter or number
   //     let cleanedName = CustomerName.replace(/[^a-zA-Z0-9]/g, () => {
@@ -979,17 +977,14 @@ export class GamesLandingComponent {
     // replace first 2 characters with random letters
     if (/^\d/.test(cleanedName)) {
       const randomChar1 = String.fromCharCode(
-        97 + Math.floor(Math.random() * 26)
+        97 + Math.floor(Math.random() * 26),
       );
       const randomChar2 = String.fromCharCode(
-        97 + Math.floor(Math.random() * 26)
+        97 + Math.floor(Math.random() * 26),
       );
 
       if (cleanedName.length >= 2) {
-        cleanedName =
-          randomChar1 +
-          randomChar2 +
-          cleanedName.slice(2);
+        cleanedName = randomChar1 + randomChar2 + cleanedName.slice(2);
       } else {
         cleanedName = randomChar1 + randomChar2;
       }
@@ -1000,21 +995,16 @@ export class GamesLandingComponent {
 
     // Pad if shorter than 5
     while (prefix.length < 5) {
-      prefix += String.fromCharCode(
-        97 + Math.floor(Math.random() * 26)
-      );
+      prefix += String.fromCharCode(97 + Math.floor(Math.random() * 26));
     }
 
     // Get game initials
-    const gameInitials: string =
-      this._utilsService.gameNameInitials(gameId);
+    const gameInitials: string = this._utilsService.gameNameInitials(gameId);
 
     // Generate the 3 random components (2 digits, 1 letter)
     const digit1 = Math.floor(Math.random() * 10).toString();
     const digit2 = Math.floor(Math.random() * 10).toString();
-    const letter = String.fromCharCode(
-      97 + Math.floor(Math.random() * 26)
-    );
+    const letter = String.fromCharCode(97 + Math.floor(Math.random() * 26));
 
     // Shuffle components
     const components = [digit1, digit2, letter];
