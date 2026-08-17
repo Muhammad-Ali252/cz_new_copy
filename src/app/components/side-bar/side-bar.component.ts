@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, AfterViewInit, Input, Output, EventEmitter, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, AfterViewInit, Input, Output, EventEmitter, Inject, PLATFORM_ID } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { SidebarService } from '../../Services/sidebar-service.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
@@ -6,6 +6,7 @@ import { LogoutmodelComponent } from '../header/logoutmodel/logoutmodel.componen
 import { UtilsService } from '../../Services/utils.service';
 import { faHouse } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-side-bar',
@@ -18,18 +19,21 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
   templateUrl: './side-bar.component.html',
   styleUrl: './side-bar.component.scss',
 })
-export class SideBarComponent implements OnInit, AfterViewInit {
+export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
   @Input() mode: 'dashboard' | 'landing' = 'dashboard';
   @Output() createAccount = new EventEmitter<void>();
   @Output() signIn = new EventEmitter<void>();
 
-  isSidebarOpen = false; // Initial load par closed rahega mobile par
+  isSidebarOpen = false;
   isMobile = false;
   faHouse = faHouse;
   profileImage: string = '';
   userName: any;
   email: any;
   isLogoutModalOpen: boolean = false;
+
+  private sidebarSub?: Subscription;
+  private profileIntervalId?: any;
 
   constructor(
     private sidebarService: SidebarService,
@@ -40,19 +44,34 @@ export class SideBarComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.checkScreenSize();
-    this.sidebarService.sidebarOpen$.subscribe((isOpen) => {
+
+    this.sidebarSub = this.sidebarService.sidebarOpen$.subscribe((isOpen) => {
       this.isSidebarOpen = isOpen;
     });
   }
 
   ngAfterViewInit(): void {
     if (isPlatformBrowser(this.platformId)) {
-      setInterval(() => {
-        this.profileImage = localStorage.getItem('profileImage') ?? 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
-        this.userName = localStorage.getItem('userName') ?? '';
-        this.email = localStorage.getItem('email') ?? '';
+      this.updateUserProfile();
+      this.profileIntervalId = setInterval(() => {
+        this.updateUserProfile();
       }, 2000);
     }
+  }
+
+  ngOnDestroy(): void {
+    if (this.sidebarSub) {
+      this.sidebarSub.unsubscribe();
+    }
+    if (this.profileIntervalId) {
+      clearInterval(this.profileIntervalId);
+    }
+  }
+
+  private updateUserProfile() {
+    this.profileImage = localStorage.getItem('profileImage') ?? 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
+    this.userName = localStorage.getItem('userName') ?? '';
+    this.email = localStorage.getItem('email') ?? '';
   }
 
   @HostListener('window:resize', ['$event'])
@@ -65,12 +84,19 @@ export class SideBarComponent implements OnInit, AfterViewInit {
       const wasMobile = this.isMobile;
       this.isMobile = window.innerWidth <= 768;
 
-      // Agar desktop par shift ho to default open, mobile par initial closed
-      if (!this.isMobile && wasMobile) {
-        this.isSidebarOpen = true;
-      } else if (this.isMobile && !wasMobile) {
+      if (this.isMobile && !wasMobile) {
         this.isSidebarOpen = false;
-      } else if (!this.isMobile) {
+        if (typeof this.sidebarService.setSidebarState === 'function') {
+          this.sidebarService.setSidebarState(false);
+        }
+      } else if (!this.isMobile && wasMobile) {
+        this.isSidebarOpen = true;
+        if (typeof this.sidebarService.setSidebarState === 'function') {
+          this.sidebarService.setSidebarState(true);
+        }
+      } else if (this.isMobile) {
+        this.isSidebarOpen = false;
+      } else {
         this.isSidebarOpen = true;
       }
     }
@@ -78,14 +104,15 @@ export class SideBarComponent implements OnInit, AfterViewInit {
 
   closeSidebar() {
     if (this.isMobile) {
-      this.isSidebarOpen = false;
-      this.sidebarService.toggleSidebar();
+      this.closeSidebarMobile();
     }
   }
 
   closeSidebarMobile() {
     this.isSidebarOpen = false;
-    this.sidebarService.toggleSidebar();
+    if (typeof this.sidebarService.setSidebarState === 'function') {
+      this.sidebarService.setSidebarState(false);
+    }
   }
 
   closeLogoutModal() {
@@ -99,7 +126,7 @@ export class SideBarComponent implements OnInit, AfterViewInit {
   showLogoutModal() {
     this.isLogoutModalOpen = true;
     if (this.isMobile) {
-      this.isSidebarOpen = false;
+      this.closeSidebarMobile();
     }
   }
 
