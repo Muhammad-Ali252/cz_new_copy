@@ -46,11 +46,11 @@ export class FirebaseService {
     if (isEdge) {
       return null;
     }
-    const permission = await Notification.requestPermission();
-    if (permission !== 'granted') {
-      // this.toastr.error('Notification permission is not granted');
-      return null;
-    }
+    // const permission = await Notification.requestPermission();
+    // if (permission !== 'granted') {
+    //   // this.toastr.error('Notification permission is not granted');
+    //   return null;
+    // }
 
     const token = await getToken(this.messaging, {
       vapidKey:

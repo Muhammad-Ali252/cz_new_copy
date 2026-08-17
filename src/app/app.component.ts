@@ -337,7 +337,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
   //   }
   // }
   async ngAfterViewInit() {
-    const permission = await Notification.requestPermission();
+    // const permission = await Notification.requestPermission();
     if (this.token) {
       // const permission = Notification.permission;
       // switch (permission) {

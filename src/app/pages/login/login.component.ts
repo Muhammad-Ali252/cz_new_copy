@@ -71,7 +71,6 @@ export class LoginComponent implements OnInit {
   @Output() signUpRequested = new EventEmitter<void>();
   private readonly _route: ActivatedRoute = inject(ActivatedRoute);
 
-
   constructor(
     private fb: FormBuilder,
     private apiCallService: ApiCallService,
@@ -165,7 +164,7 @@ export class LoginComponent implements OnInit {
       const os = this.getDeviceOS();
       var fcmToken;
       if (os !== 'iOS') {
-        fcmToken = await this._firebaseService.init();
+        // fcmToken = await this._firebaseService.init();
       }
       // generate random 3 alphabets and 3 digits and store in deviceUId
       const letters = Array.from({ length: 3 }, () =>
@@ -389,10 +388,10 @@ export class LoginComponent implements OnInit {
       apiUrl += `&RefferCode=${referralCode}`;
     }
     if (adCode) {
-  apiUrl += `&ad=${adCode}`; 
-   }
+      apiUrl += `&ad=${adCode}`;
+    }
 
-console.log('Final API URL:', apiUrl);
+    console.log('Final API URL:', apiUrl);
     this.apiCallService.PostCallWithoutToken(null, apiUrl).subscribe(
       (response) => {
         // handle 400 response early
