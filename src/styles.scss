@@ -129,13 +129,13 @@
   cursor: pointer;
   transition: 0.3s ease;
   background: linear-gradient(to bottom right,
-      #61ebf0 0%,
-      #103847 30%) !important;
-  background-color: rgba(46, 142, 255, 0.2);
+      #f9cf4b 0%,
+      #d59c1d 30%) !important;
+  background-color: rgba(245, 188, 63, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: #050811;
   /* smaller button */
   border-radius: 0.5rem !important;
   /* rounded-md */
@@ -200,34 +200,34 @@
 }
 
 :root {
-  --font-family: "Libre Franklin", "Helvetica Neue";
-  --nav-Background: #181d2e;
+  --font-family: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
+  --nav-Background: #0b0f1a;
   --text: #ffffff;
   --text-black: #1d1c1c;
   --text-light: #c3b8c8;
   --background: #0a0e1f;
-  --gradient: linear-gradient(180deg, #156a67 0%, #1e8a8a 100%);
+  --gradient: linear-gradient(135deg, #f9cf4b 0%, #d59c1d 100%);
   --active: linear-gradient(90deg,
-      rgba(116, 21, 163, 1) 0%,
-      rgba(90, 48, 217, 1) 100%);
+      rgba(245, 188, 63, 1) 0%,
+      rgba(213, 156, 29, 1) 100%);
   --active-hover: linear-gradient(90deg,
-      rgba(90, 48, 217, 1) 0%,
-      rgba(116, 21, 163, 1) 100%);
-  --button-back: #7de7e5;
-  --spinner-back: rgba(21, 22, 51, 0.89);
-  --darkGradient: linear-gradient(180deg, #470e5e 0%, #150b41 100%);
-  --card-back: rgba(67, 42, 78, 0.719);
-  --landing-back: #0e0e1a;
-  --landing-card: rgb(23, 32, 41);
-  --main-color2: #7de7e5;
-  --card-back2: #1e8a8a;
+      rgba(213, 156, 29, 1) 0%,
+      rgba(245, 188, 63, 1) 100%);
+  --button-back: #f5bc3f;
+  --spinner-back: rgba(10, 14, 31, 0.89);
+  --darkGradient: linear-gradient(180deg, #1a1200 0%, #0d111c 100%);
+  --card-back: rgba(13, 17, 28, 0.85);
+  --landing-back: #0a0f1a;
+  --landing-card: #0d111c;
+  --main-color2: #f5bc3f;
+  --card-back2: #d59c1d;
 
   .btn-primary {
     @apply --button font-semibold py-2 px-14 rounded-md shadow-md transition;
   }
 
   .btn-outline {
-    @apply relative text-cyan-400 py-2 px-14 rounded-md transition overflow-hidden;
+    @apply relative text-[#f5bc3f] py-2 px-14 rounded-md transition overflow-hidden;
 
     background: transparent;
     z-index: 1;
@@ -238,12 +238,9 @@
     position: absolute;
     inset: 0;
     padding: 2px;
-    /* thickness of border */
     border-radius: 0.375rem;
-    /* same as rounded-md */
-    background: linear-gradient(to bottom right, #61ebf0 20%, #164d61 50%);
+    background: linear-gradient(to bottom right, #f5bc3f 20%, #854d0e 50%);
 
-    /* Make inside transparent so button bg shows */
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
@@ -257,18 +254,18 @@
   border-radius: 13px;
   cursor: pointer;
   transition: 0.3s ease;
-  background: linear-gradient(to bottom right, #61ebf0 0%, #103847 30%);
-  background-color: rgba(46, 142, 255, 0.2);
+  background: linear-gradient(to bottom right, #f9cf4b 0%, #d59c1d 100%);
+  background-color: rgba(245, 188, 63, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: #050811;
 }
 
 .--button:hover,
 .--button:focus {
-  background-color: #03b1b6;
-  box-shadow: 0 0 10px #0d2e3b;
+  background-color: #f5bc3f;
+  box-shadow: 0 0 10px rgba(245, 188, 63, 0.3);
   outline: none;
 }
 
@@ -286,7 +283,7 @@
 }
 
 .--gradient-icon {
-  background: linear-gradient(to bottom right, #61ebf0 20%, #164d61 50%);
+  background: linear-gradient(to bottom right, #f5bc3f 20%, #854d0e 50%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -318,7 +315,7 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #1e8a8a;
+  background-color: #d59c1d;
   border-radius: 4px;
 }
 
