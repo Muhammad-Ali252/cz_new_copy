@@ -72,9 +72,9 @@ export class NotificationService {
   }
 
   async init() {
-    const permission = await Notification.requestPermission();
+    // const permission = await Notification.requestPermission();
 
-    if (permission !== 'granted') return;
+    // if (permission !== 'granted') return;
 
     const messaging = getMessaging();
 
