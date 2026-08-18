@@ -513,7 +513,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
       this.toastr.info('Amount must be within 5 to 300', 'Invalid Amount');
     }
   }
-  showBalance: boolean = false;
+  showBalance: boolean = true;
 
   addWalletRequestPayload() {
     return {
