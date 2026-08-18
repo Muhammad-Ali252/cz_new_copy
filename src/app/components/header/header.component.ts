@@ -5,6 +5,7 @@ import {
   OnInit,
   OnDestroy,
   ChangeDetectorRef,
+  Input,
   Output,
   Inject,
   PLATFORM_ID,
@@ -58,6 +59,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+  @Input() mode: 'dashboard' | 'landing' = 'dashboard';
   isMuted: boolean = false;
   private clickListener!: () => void;
   private toastr = inject(ToastrService);
@@ -300,9 +302,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   isDashboardRoute(): boolean {
     return (
-      this.router.url.includes('dashboard') &&
-      !this.router.url.includes('login') &&
-      !this.router.url.includes('SignUp')
+      this.mode === 'dashboard' ||
+      (this.router.url.includes('dashboard') &&
+        !this.router.url.includes('login') &&
+        !this.router.url.includes('SignUp'))
     );
   }
   isMobileMenuOpen = false;
@@ -313,6 +316,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   isLandingRoute(): boolean {
     return (
+      this.mode === 'landing' ||
       this.router.url.includes('login') ||
       this.router.url.includes('SignUp') ||
       this.router.url === '/'

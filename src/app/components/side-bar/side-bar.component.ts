@@ -1,4 +1,15 @@
-import { Component, OnInit, OnDestroy, HostListener, AfterViewInit, Input, Output, EventEmitter, Inject, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  HostListener,
+  AfterViewInit,
+  Input,
+  Output,
+  EventEmitter,
+  Inject,
+  PLATFORM_ID,
+} from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { SidebarService } from '../../Services/sidebar-service.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
@@ -39,8 +50,8 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
     private sidebarService: SidebarService,
     private router: Router,
     private utilsService: UtilsService,
-    @Inject(PLATFORM_ID) private platformId: Object
-  ) { }
+    @Inject(PLATFORM_ID) private platformId: Object,
+  ) {}
 
   ngOnInit() {
     this.checkScreenSize();
@@ -69,7 +80,9 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private updateUserProfile() {
-    this.profileImage = localStorage.getItem('profileImage') ?? 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
+    this.profileImage =
+      localStorage.getItem('profileImage') ??
+      'https://cmax-2.pages.dev/assets/icons/profileimage.png';
     this.userName = localStorage.getItem('userName') ?? '';
     this.email = localStorage.getItem('email') ?? '';
   }
@@ -158,17 +171,21 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
 
   isTreasurePickRoute(): boolean {
     const current = this.router.url;
-    return current === '/dashboard/TreasurePick' || 
-           current === '/dashboard/StackBuilder' || 
-           current === '/dashboard/Avatar' || 
-           current === '/dashboard/Baccaret' || 
-           current === '/dashboard/Keno' || 
-           current === '/dashboard/Roulette' || 
-           current === '/dashboard/Mines' || 
-           current === '/dashboard/Plinko';
+    return (
+      current === '/dashboard/TreasurePick' ||
+      current === '/dashboard/StackBuilder' ||
+      current === '/dashboard/Avatar' ||
+      current === '/dashboard/Baccaret' ||
+      current === '/dashboard/Keno' ||
+      current === '/dashboard/Roulette' ||
+      current === '/dashboard/Mines' ||
+      current === '/dashboard/Plinko'
+    );
   }
 
-  isLandingSectionActive(section: 'dashboard' | 'trending' | 'privacy' | 'terms'): boolean {
+  isLandingSectionActive(
+    section: 'dashboard' | 'trending' | 'privacy' | 'terms',
+  ): boolean {
     const url = this.router.url;
     switch (section) {
       case 'dashboard':

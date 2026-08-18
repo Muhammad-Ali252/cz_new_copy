@@ -1,17 +1,20 @@
 .game-card {
-     transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    border-radius: 16px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
-    border: 1px solid rgba(35, 44, 64, 0.7);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  border: 1px solid rgba(35, 44, 64, 0.7);
 }
 
 .game-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(245, 207, 107, .25);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+  border-color: rgba(245, 207, 107, 0.25);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
 .game-card-inner {
@@ -29,11 +32,11 @@
   width: 58%;
   height: 58%;
   object-fit: contain;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .45));
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
 }
 
 .game-logo.rotate {
-  animation: logoRotate 5s linear infinite;
+  // animation: logoRotate 5s linear infinite;
 }
 
 @keyframes logoRotate {
@@ -52,7 +55,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  border-top: 1px solid rgba(255, 255, 255, .05);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .game-name {
@@ -72,13 +75,12 @@
 .game-status {
   display: inline-flex;
   align-items: center;
-     gap: .25rem;
-    font-size: 7px;
-    font-weight: 700;
-    color: #2bd8a0;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-
+  gap: 0.25rem;
+  font-size: 7px;
+  font-weight: 700;
+  color: #2bd8a0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .game-status.active {
@@ -99,7 +101,7 @@
   color: #f5cf6b;
 }
 
-@media (max-width:768px) {
+@media (max-width: 768px) {
   .game-card {
     border-radius: 18px;
   }
