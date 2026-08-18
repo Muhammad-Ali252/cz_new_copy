@@ -59,6 +59,8 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+  @Output() createAccount = new EventEmitter<void>();
+  @Output() signIn = new EventEmitter<void>();
   @Input() mode: 'dashboard' | 'landing' = 'dashboard';
   isMuted: boolean = false;
   private clickListener!: () => void;
@@ -78,6 +80,27 @@ export class HeaderComponent implements OnInit, OnDestroy {
   isDropdownOpen = false;
   kycVerfication: string | null = '';
 
+  get isMusicMuted(): boolean {
+    return this.musicService.isMusicMuted();
+  }
+  RedirectToLogin(): void {
+    this.activeAuthModal = 'login';
+  }
+  RedirectToRegister(): void {
+    this.activeAuthModal = 'signup';
+  }
+  NavigateToHome() {
+    this.router.navigate(['/']);
+  }
+
+  activeAuthModal: 'login' | 'signup' | 'forgot' | null = null;
+  openAuthModal(type: 'login' | 'signup' | 'forgot'): void {
+    this.activeAuthModal = type;
+  }
+
+  closeAuthModal(): void {
+    this.activeAuthModal = null;
+  }
   profileImage = 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
   notifications: any[] = []; // Ensure notifications is an array
   showAlert: boolean = true; // Flag to control alert visibility
@@ -101,7 +124,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     // private GameService: GameService,
     private _errorHandleService: ErrorhandlingService,
     private notificationService: NotificationService,
-    @Inject(PLATFORM_ID) private platformId: Object
+    @Inject(PLATFORM_ID) private platformId: Object,
   ) {
     // if (typeof window !== 'undefined' && window.localStorage) {
     // }
@@ -124,10 +147,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
       this.toastr.info(
         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
         'Install Casinoze',
-        { timeOut: 6000, positionClass: 'toast-top-center' }
+        { timeOut: 6000, positionClass: 'toast-top-center' },
       );
     } else if (result === 'accepted') {
-      this.toastr.success('App installed successfully!', 'Casinoze', { timeOut: 3000 });
+      this.toastr.success('App installed successfully!', 'Casinoze', {
+        timeOut: 3000,
+      });
     }
   }
 
@@ -296,7 +321,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
           this._errorHandleService.handleHttpError(error);
           this.loaderService.hide();
           // this.toastr.error('An error occurred during login. Please try again.');
-        }
+        },
       );
   }
 
@@ -419,7 +444,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
       (error) => {
         // console.error('Error fetching header values', error);
         this.loaderService.hide();
-      }
+      },
     );
   }
 
@@ -472,7 +497,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
               (error) => {
                 // console.error('Error saving profile image:', error);
                 this.loaderService.hide();
-              }
+              },
             );
         } catch (error) {
           // console.error('Error processing image file:', error);
@@ -602,7 +627,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
       },
       (error) => {
         this._errorHandleService.handleHttpError(error);
-      }
+      },
     );
   }
   handleOpenChat() {
@@ -645,12 +670,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
             //   response.data.totalBalance === ''
             //     ? this.walletAmount
             //     : parseFloat(response.data.totalBalance);
-            this.walletAmount = response.data.totalBalance === ''
-              ? this.walletAmount
-              : Math.floor(parseFloat(response.data.totalBalance) || 0);
-            this.bonusWalletAmount = response.data.totalBonusBalance === ''
-              ? this.bonusWalletAmount
-              : Math.floor(parseFloat(response.data.totalBonusBalance) || 0);
+            this.walletAmount =
+              response.data.totalBalance === ''
+                ? this.walletAmount
+                : Math.floor(parseFloat(response.data.totalBalance) || 0);
+            this.bonusWalletAmount =
+              response.data.totalBonusBalance === ''
+                ? this.bonusWalletAmount
+                : Math.floor(parseFloat(response.data.totalBonusBalance) || 0);
           } else {
             // console.log('Data fetch failed', response);
             // this.loaderService.hide();
@@ -661,7 +688,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
           // console.error('Data fetch error', error);
           // this.loaderService.hide();
           this._errorHandleService.handleHttpError(error);
-        }
+        },
       );
   }
   isTreasurePickRoute(): boolean {
@@ -698,23 +725,22 @@ export class HeaderComponent implements OnInit, OnDestroy {
         },
         (error) => {
           //this._errorHandleService.handleHttpError(error);
-        }
+        },
       );
   }
 
-
   showRefralModal: boolean = false;
   // referralLink = "https://highrollers.game/SignUp?refral= ";
-  buttonText = "COPY LINK";
-  private readonly baseUrl = "https://highrollers.game/SignUp?refral=";
+  buttonText = 'COPY LINK';
+  private readonly baseUrl = 'https://highrollers.game/SignUp?refral=';
   get referralLink(): string {
     const code = localStorage.getItem('code') || '';
     return `${this.baseUrl}${encodeURIComponent(code)}`;
   }
   copyToClipboard() {
     navigator.clipboard.writeText(this.referralLink).then(() => {
-      this.buttonText = "COPIED!";
-      setTimeout(() => this.buttonText = "COPY LINK", 2000);
+      this.buttonText = 'COPIED!';
+      setTimeout(() => (this.buttonText = 'COPY LINK'), 2000);
     });
   }
 
@@ -725,27 +751,29 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.showRefralModal = true;
     this.getReferalbonus();
   }
-  refPercentage: any
-  refCount: any
+  refPercentage: any;
+  refCount: any;
   getReferalbonus() {
-    this.apiCallService
-      .GetCallWithoutToken('User/Getreferralbonus')
-      .subscribe({
-        next: (response) => {
-          if (response.responseCode === 200 && response.data) {
-            const data = response.data;
-            // Safely find the specific objects based on PaymentName
-            const percentageObj = data.find((item: any) => item.PaymentName === 'referralpercentage');
-            const countObj = data.find((item: any) => item.PaymentName === 'referralcount');
-            // Assign the values if found, otherwise default to 0
-            this.refPercentage = percentageObj ? percentageObj.Bonus : '';
-            this.refCount = countObj ? countObj.Bonus : '';
-          }
-        },
-        error: (error) => {
-          this.apiCallService.handleError(error);
-        },
-      });
+    this.apiCallService.GetCallWithoutToken('User/Getreferralbonus').subscribe({
+      next: (response) => {
+        if (response.responseCode === 200 && response.data) {
+          const data = response.data;
+          // Safely find the specific objects based on PaymentName
+          const percentageObj = data.find(
+            (item: any) => item.PaymentName === 'referralpercentage',
+          );
+          const countObj = data.find(
+            (item: any) => item.PaymentName === 'referralcount',
+          );
+          // Assign the values if found, otherwise default to 0
+          this.refPercentage = percentageObj ? percentageObj.Bonus : '';
+          this.refCount = countObj ? countObj.Bonus : '';
+        }
+      },
+      error: (error) => {
+        this.apiCallService.handleError(error);
+      },
+    });
   }
 
   // Add this variable to your class
@@ -788,6 +816,25 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (os === 'iOS') {
       // Show your custom Modal here
       this.utilService.triggerFirebaseFunction(true);
+    }
+  }
+
+  onCreateAccount() {
+    // this.closeSidebarMobile();
+    if (this.createAccount.observed) {
+      this.createAccount.emit();
+    } else {
+      this.router.navigate(['/SignUp']);
+    }
+  }
+
+  onSignIn() {
+    // this.closeSidebarMobile();
+    // debugger;
+    if (this.signIn.observed) {
+      this.signIn.emit();
+    } else {
+      this.router.navigate(['/login']);
     }
   }
 }

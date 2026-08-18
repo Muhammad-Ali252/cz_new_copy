@@ -29,6 +29,7 @@ import { SignupComponent } from '../signup/signup.component';
 import { ForgotPasswordComponent } from '../forgot-password/forgot-password.component';
 import { SideBarComponent } from '../../components/side-bar/side-bar.component';
 import { SidebarService } from '../../Services/sidebar-service.service';
+import { HeaderComponent } from '../../components/header/header.component';
 
 @Component({
   selector: 'app-landing-page',
@@ -53,15 +54,15 @@ import { SidebarService } from '../../Services/sidebar-service.service';
     LoginComponent,
     SignupComponent,
     ForgotPasswordComponent,
+    HeaderComponent,
   ],
   templateUrl: './landing-page.component.html',
   styleUrl: './landing-page.component.scss',
 })
 export class LandingPageComponent implements OnInit {
-NavigateToHome() {
-    this.router.navigate(['/']); 
+  NavigateToHome() {
+    this.router.navigate(['/']);
   }
-
 
   private toastr = inject(ToastrService);
   public pwaInstall = inject(PwaInstallService);
@@ -69,8 +70,8 @@ NavigateToHome() {
   isMobile: boolean = false;
   isLandingPage: boolean = true;
   activeLotteries: any = [];
-   activeSection: string = 'dashboard';
-   activeFooterSection: string = 'dashboard';
+  activeSection: string = 'dashboard';
+  activeFooterSection: string = 'dashboard';
   activeAuthModal: 'login' | 'signup' | 'forgot' | null = null;
 
   constructor(
@@ -79,10 +80,10 @@ NavigateToHome() {
     private musicService: MusicService,
     private landingPageService: LandingPageService,
     private gameService: GameService,
-    private sidebarService: SidebarService
+    private sidebarService: SidebarService,
   ) {
     // this.Games = [...this.gameService.getGames(),...this.gameService?.SystemGames];
-     this.Games = [...this.gameService.getGames()];
+    this.Games = [...this.gameService.getGames()];
   }
 
   hideInstallBtn(event: Event) {
@@ -118,7 +119,7 @@ NavigateToHome() {
   @HostListener('window:scroll', [])
   onWindowScroll() {
     const banner = document.querySelector(
-      '.main-banner-container'
+      '.main-banner-container',
     ) as HTMLElement;
     if (banner) {
       const bannerHeight = banner.offsetHeight;
@@ -135,13 +136,6 @@ NavigateToHome() {
     this.sidebarService.toggleSidebar();
   }
 
-  RedirectToLogin(): void {
-    this.activeAuthModal = 'login';
-  }
-   RedirectToRegister(): void {
-    this.activeAuthModal = 'signup';
-  }
-
   openAuthModal(type: 'login' | 'signup' | 'forgot'): void {
     this.activeAuthModal = type;
   }
@@ -150,10 +144,6 @@ NavigateToHome() {
     this.activeAuthModal = null;
   }
 
-
-
-
-
   async installApp(): Promise<void> {
     const result = await this.pwaInstall.promptInstall();
 
@@ -161,7 +151,7 @@ NavigateToHome() {
       this.toastr.info(
         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
         'Install Casinoze',
-        { timeOut: 6000, positionClass: 'toast-top-center' }
+        { timeOut: 6000, positionClass: 'toast-top-center' },
       );
     } else if (result === 'accepted') {
       this.toastr.success('App installed successfully!', 'Casinoze', {
@@ -212,10 +202,6 @@ NavigateToHome() {
 
   toggleMusic() {
     this.musicService.muteUnmute();
-  }
-
-  get isMusicMuted(): boolean {
-    return this.musicService.isMusicMuted();
   }
 
   cardList = [
@@ -278,4 +264,3 @@ NavigateToHome() {
     this.router.navigate(['/PrivacyPolicy']);
   }
 }
-
