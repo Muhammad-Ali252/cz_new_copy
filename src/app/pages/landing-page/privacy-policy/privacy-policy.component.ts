@@ -14,4 +14,8 @@ import { FooterComponent } from "../../../components/footer/footer.component";
 })
 export class PrivacyPolicyComponent {
 
+  get layoutMode(): 'dashboard' | 'landing' {
+    return localStorage.getItem('token') ? 'dashboard' : 'landing';
+  }
+
 }

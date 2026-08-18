@@ -1,6 +1,8 @@
 .privacy-container {
-  width: 100%;
-  min-height: 100%;
+  background: #0b0f1a;
+  min-height: 100vh;
+  padding: 28px 32px;
+  box-sizing: border-box;
 }
 
 .privacy-container::-webkit-scrollbar {
@@ -27,9 +29,10 @@
 }
 
 .landing-page-content {
-  margin-left: 240px;
+  // margin-left: 240px;
+  width: 100%;
   min-height: 100vh;
-  padding-top: 70px;
+  // padding-top: 70px;
   box-sizing: border-box;
 
   @media (max-width: 768px) {

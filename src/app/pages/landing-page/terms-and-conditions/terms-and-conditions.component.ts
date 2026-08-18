@@ -16,6 +16,10 @@ export class TermsAndConditionsComponent {
 
   constructor(private location: Location) { }
 
+  get layoutMode(): 'dashboard' | 'landing' {
+    return localStorage.getItem('token') ? 'dashboard' : 'landing';
+  }
+
   CloseModal() {
     this.location.back();
   }

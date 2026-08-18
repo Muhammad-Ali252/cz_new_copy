@@ -5,9 +5,10 @@
 }
 
 .landing-page-content {
-  margin-left: 240px;
+  // margin-left: 240px;
   min-height: 100vh;
-  padding-top: 70px;
+  width: 100%;
+  // padding-top: 70px;
   box-sizing: border-box;
 
   @media (max-width: 768px) {
@@ -17,10 +18,10 @@
 }
 
 .legal-bullet-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #e7b53f;
-    flex-shrink: 0;
-    margin-top: .45rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e7b53f;
+  flex-shrink: 0;
+  margin-top: 0.45rem;
 }
