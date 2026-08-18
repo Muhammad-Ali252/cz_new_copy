@@ -38,9 +38,16 @@
 
       <!-- Logged In View -->
       <ng-container *ngIf="isLoggedIn">
-        <!-- Wallet Pill -->
-        <div class="balance-pill-mobile" (click)="RedirectToWallet()">
-          <span class="balance-amount">${{ walletAmount | number: "1.2-2" }}</span>
+        <!-- Wallet Pills -->
+        <div class="balance-pills-mobile">
+          <div class="balance-pill-mobile" (click)="RedirectToWallet()">
+            <span class="balance-label-mobile">Wallet</span>
+            <span class="balance-amount">${{ walletAmount | number: "1.2-2" }}</span>
+          </div>
+          <div class="balance-pill-mobile bonus-pill-mobile" (click)="RedirectToWallet()">
+            <span class="balance-label-mobile">Bonus Wallet</span>
+            <span class="balance-amount bonus-amount">${{ bonusWalletAmount | number: "1.2-2" }}</span>
+          </div>
         </div>
 
         <!-- Music Toggle -->
@@ -110,6 +117,12 @@
           <span class="balance-label">WALLET</span>
           <span class="balance-amount">${{ walletAmount | number: "1.2-2" }}</span>
           <span class="status-dot dot-green"></span>
+        </div>
+
+        <div class="balance-pill bonus-wallet-pill" (click)="RedirectToWallet()">
+          <span class="balance-label">BONUS WALLET</span>
+          <span class="balance-amount bonus-amount">${{ bonusWalletAmount | number: "1.2-2" }}</span>
+          <span class="status-dot dot-gold"></span>
         </div>
 
         <button class="icon-btn-desktop" (click)="toggleNotifications()">

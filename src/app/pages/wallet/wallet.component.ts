@@ -188,6 +188,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   public totalBalance = 0;
+  public totalBonusBalance = 0;
 
   get privateValue(): number {
     return this.totalBalance;
@@ -237,6 +238,10 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
               response.data.totalBalance === ''
                 ? this.totalBalance
                 : parseFloat(response.data.totalBalance);
+            this.totalBonusBalance =
+              response.data.totalBonusBalance === ''
+                ? this.totalBonusBalance
+                : parseFloat(response.data.totalBonusBalance);
 
             // Combine and transform creditWallets and debitWallets
             const creditTransactions = response.data.creditWallets.map(
@@ -1227,6 +1232,9 @@ private convertFileToBase64(file: File): Promise<string> {
   // Helper to keep the template clean
   get integerBalance(): string {
     return Math.floor(this.totalBalance).toLocaleString();
+  }
+  get integerBonusBalance(): string {
+    return Math.floor(this.totalBonusBalance).toLocaleString();
   }
   getAccount(acc: any) {
     const types = paymentTypes;

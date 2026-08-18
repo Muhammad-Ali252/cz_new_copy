@@ -227,6 +227,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.showKycPopup = false;
   }
   walletAmount: number = 0; // Example - you’ll set this dynamically from API
+  bonusWalletAmount: number = 0;
 
   ngOnDestroy() {
     // this.destroy$.next();
@@ -643,6 +644,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
             this.walletAmount = response.data.totalBalance === ''
               ? this.walletAmount
               : Math.floor(parseFloat(response.data.totalBalance) || 0);
+            this.bonusWalletAmount = response.data.totalBonusBalance === ''
+              ? this.bonusWalletAmount
+              : Math.floor(parseFloat(response.data.totalBonusBalance) || 0);
           } else {
             // console.log('Data fetch failed', response);
             // this.loaderService.hide();

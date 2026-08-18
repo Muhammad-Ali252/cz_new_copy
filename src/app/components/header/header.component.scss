@@ -64,17 +64,52 @@
   }
 }
 
-.balance-pill-mobile {
+.balance-pills-mobile {
   display: flex;
   align-items: center;
+  gap: 0.35rem;
+}
+
+.balance-pill-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
   background: #1a2235;
   border: 1px solid #334155;
   border-radius: 8px;
-  padding: 0.25rem 0.5rem;
+  padding: 0.2rem 0.4rem;
   cursor: pointer;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: #22c55e;
+  white-space: nowrap;
+}
+
+.balance-label-mobile {
+  color: #94a3b8;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 360px) {
+  .balance-label-mobile {
+    display: none;
+  }
+
+  .balance-pill-mobile {
+    padding: 0.35rem 0.4rem;
+  }
+}
+
+.bonus-pill-mobile {
+  border-color: #e7b53f;
+}
+
+.bonus-amount {
+  color: #e7b53f !important;
 }
 
 .notification-badge-mobile {
@@ -194,6 +229,18 @@
 
 .dot-green {
   background: #22c55e;
+}
+
+.dot-gold {
+  background: #e7b53f;
+}
+
+.bonus-wallet-pill {
+  border-color: #e7b53f;
+
+  &:hover {
+    border-color: #f5cf6b;
+  }
 }
 
 .icon-btn-desktop {
