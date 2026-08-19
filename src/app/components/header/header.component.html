@@ -287,7 +287,7 @@
 
 <!-- Desktop Header landing page -->
 <header
-  *ngIf="!isDashboardRoute()"
+  *ngIf="!isDashboardRoute() && !isScreenWidthLessThan800()"
   class="fixed top-0 left-0 right-0 z-[9999] h-[70px] bg-[#0b0f1a] text-white border-b border-[rgba(231,181,63,0.14)] shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-all duration-300"
 >
   <div
