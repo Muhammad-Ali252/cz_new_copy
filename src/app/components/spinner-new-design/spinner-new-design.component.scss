@@ -105,13 +105,15 @@
 
 .spin-button {
   padding: 12px 30px;
-  background: var(--gradient);
+  background: #ea9f31;
+  color: #050811;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .spin-button:hover:not(:disabled) {
-  background-color: #2563eb;
+  background: #c4871a;
   transform: translateY(-2px);
 }
 
@@ -154,8 +156,9 @@
 .modal-content button {
   margin-top: 1rem;
   padding: 0.5rem 1.5rem;
-  background: var(--gradient);
-  color: white;
+  background: #ea9f31;
+  color: #050811;
+  font-weight: 600;
   border: none;
   border-radius: 0.5rem;
   cursor: pointer;
@@ -163,7 +166,7 @@
 }
 
 .modal-content button:hover {
-  background: var(--gradient);
+  background: #c4871a;
 }
 
 @media (max-width: 900px) {
@@ -258,7 +261,7 @@
   justify-content: center;
   padding: 4px;
   border-radius: 50%;
-  background: linear-gradient(140deg, #8aebf8 0%, #37d4ca 45%, #0bb8a0 70%, #a3fff6 100%);
+  background: linear-gradient(140deg, #f0d48a 0%, #ea9f31 45%, #c4871a 70%, #f0d48a 100%);
 }
 
 .wheel-shell {
@@ -266,9 +269,9 @@
   display: inline-flex;
   padding: 4px;
   border-radius: 50%;
-  background: linear-gradient(90deg, #22d3ee 0%, #0d9488 100%);
+  background: linear-gradient(90deg, #ea9f31 0%, #c4871a 100%);
   box-shadow:
-    0 0 0 2px rgba(6, 182, 212, 0.6),
+    0 0 0 2px rgba(234, 159, 49, 0.6),
     0 4px 10px rgba(0, 0, 0, 0.45);
 }
 
@@ -590,9 +593,9 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: linear-gradient(90deg, #22d3ee 0%, #0d9488 100%);
+  background: linear-gradient(90deg, #ea9f31 0%, #c4871a 100%);
   box-shadow:
-    0 0 0 2px rgba(6, 182, 212, 0.6),
+    0 0 0 2px rgba(234, 159, 49, 0.6),
     0 4px 10px rgba(0, 0, 0, 0.45);
 }
 
@@ -601,7 +604,7 @@
   width: calc(100% - var(--ring-width) * 2);
   height: calc(100% - var(--ring-width) * 2);
   border-radius: 50%;
-  background: linear-gradient(90deg, #06b6d4 0%, #0f766e 100%);
+  background: linear-gradient(90deg, #c4871a 0%, #a07824 100%);
 }
 
 .central-hub__label {
@@ -943,14 +946,14 @@
   transform: translateY(-50%);
   font-size: 1rem;
   pointer-events: none;
-  background: linear-gradient(90deg, #77129f 0%, #5535e1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+   background: #ea9f31;
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   background-clip: text;
 }
 
 .fa-chevron-down {
-  background: linear-gradient(90deg, #77129f 0%, #5535e1 100%) !important;
+  background: #ea9f31 !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   background-clip: text !important;
@@ -1093,13 +1096,13 @@
   padding: 0 1.5rem;
   font-size: 1rem;
   font-weight: 600;
-  color: #ffffff;
-  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #c084fc 100%);
+  color: #050811;
+  background: #ea9f31;
   border: none;
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+  box-shadow: 0 4px 15px rgba(234, 159, 49, 0.4);
   position: relative;
   overflow: hidden;
   white-space: nowrap;

@@ -609,10 +609,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
+  font-weight: 700;
   font-size: 0.72rem;
   color: var(--d0);
-  background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+  background: #ea9f31;
 }
 
 .how-text {
@@ -636,9 +636,9 @@
 }
 
 .spin-btn {
-  background: linear-gradient(135deg, #ea9f31, #ea9f31 60%, #b8881f);
-  color: #0a0f1d;
-  font-weight: 800;
+  background: #ea9f31;
+  color: #050811;
+  font-weight: 700;
   padding: 0.65rem 1.5rem;
   border-radius: 10px;
   border: none;

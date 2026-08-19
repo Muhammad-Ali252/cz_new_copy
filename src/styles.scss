@@ -72,8 +72,8 @@
   height: 6px !important;
   border-bottom-left-radius: 1.5rem !important;
   border-bottom-right-radius: 1.5rem !important;
-  background: linear-gradient(90deg, #7c3aed 0%, #4f46e5 100%) !important;
-  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.18) !important;
+  background: #ea9f31 !important;
+  box-shadow: 0 6px 18px rgba(234, 159, 49, 0.18) !important;
   z-index: 2100 !important;
   will-change: width !important;
   transition: width 0.1s linear !important;
@@ -85,7 +85,7 @@
   top: 0;
   bottom: 0;
   width: 100%;
-  background: linear-gradient(90deg, #7c3aed 0%, #4f46e5 100%);
+  background: #ea9f31;
   border-bottom-left-radius: inherit;
   border-bottom-right-radius: inherit;
   box-shadow: inherit;
@@ -106,11 +106,7 @@
   right: 0;
   top: -4px;
   height: 4px;
-  background: linear-gradient(
-    90deg,
-    rgba(124, 58, 237, 0.12),
-    rgba(79, 70, 229, 0.08)
-  );
+  background: rgba(234, 159, 49, 0.15);
   border-radius: inherit;
   pointer-events: none;
 }
@@ -210,17 +206,9 @@
   --text-black: #1d1c1c;
   --text-light: #c3b8c8;
   --background: #0a0e1f;
-  --gradient: linear-gradient(135deg, #ea9f31 0%, #ea9f31 50%, #c4871a 100%);
-  --active: linear-gradient(
-    90deg,
-    rgba(234, 159, 49, 1) 0%,
-    rgba(196, 135, 26, 1) 100%
-  );
-  --active-hover: linear-gradient(
-    90deg,
-    rgba(196, 135, 26, 1) 0%,
-    rgba(234, 159, 49, 1) 100%
-  );
+  --gradient: #ea9f31;
+  --active: #ea9f31;
+  --active-hover: #c4871a;
   --button-back: #ea9f31;
   --spinner-back: rgba(10, 14, 31, 0.89);
   --darkGradient: linear-gradient(180deg, #1a1200 0%, #0d111c 100%);
@@ -232,6 +220,7 @@
 
   .btn-primary {
     @apply --button font-semibold py-2 px-14 rounded-md shadow-md transition;
+    background: #ea9f31;
   }
 
   .btn-outline {
@@ -247,7 +236,7 @@
     inset: 0;
     padding: 2px;
     border-radius: 0.375rem;
-    background: linear-gradient(to bottom right, #ea9f31 20%, #6b5110 50%);
+    background: #ea9f31;
 
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
@@ -262,17 +251,17 @@
   border-radius: 13px;
   cursor: pointer;
   transition: 0.3s ease;
-  background: linear-gradient(to bottom right, #ea9f31 0%, #c4871a 100%);
-  background-color: rgba(234, 159, 49, 0.2);
+  background: #ea9f31;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #050811;
+  font-weight: 600;
 }
 
 .--button:hover,
 .--button:focus {
-  background-color: #ea9f31;
+  background: #c4871a;
   box-shadow: 0 0 10px rgba(234, 159, 49, 0.3);
   outline: none;
 }

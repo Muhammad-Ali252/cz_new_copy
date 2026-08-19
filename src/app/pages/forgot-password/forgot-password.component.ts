@@ -12,6 +12,7 @@ import { ToastrService } from 'ngx-toastr';
 import { LoaderComponent } from '../../components/loader/loader.component';
 import { LoaderService } from '../../Services/loader-service.service';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
+import { MusicService } from '../../Services/music.service';
 
 @Component({
   selector: 'app-forgot-password',
@@ -27,17 +28,25 @@ export class ForgotPasswordComponent {
   @Output() backToLogin = new EventEmitter<void>();
 
   constructor(
-
     private fb: FormBuilder,
     private apiCallService: ApiCallService,
     private router: Router,
     private toastr: ToastrService,
     private loaderService: LoaderService,
-    private errorHandling: ErrorhandlingService
+    private errorHandling: ErrorhandlingService,
+    private musicService: MusicService
   ) {
     this.forgotPasswordForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
     });
+  }
+
+  toggleMusic() {
+    this.musicService.muteUnmute();
+  }
+
+  get isMusicMuted(): boolean {
+    return this.musicService.isMusicMuted();
   }
 
 

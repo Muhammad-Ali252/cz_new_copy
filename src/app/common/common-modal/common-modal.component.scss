@@ -155,37 +155,39 @@
   letter-spacing: 0.5px;
 
   &.primary {
-    background: linear-gradient(135deg, #19e4e0 0%, #0e7e7c 100%);
+    background: #ea9f31;
     color: #0a0e1f;
-    box-shadow: 0 8px 20px rgba(25, 228, 224, 0.2);
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(234, 159, 49, 0.2);
 
     &:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 25px rgba(25, 228, 224, 0.3);
+      box-shadow: 0 12px 25px rgba(234, 159, 49, 0.3);
       filter: brightness(1.1);
     }
   }
 
   &.outline {
-    background: rgba(25, 228, 224, 0.05);
-    border: 1.5px solid rgba(25, 228, 224, 0.3);
-    color: #19e4e0;
+    background: rgba(234, 159, 49, 0.05);
+    border: 1.5px solid rgba(234, 159, 49, 0.3);
+    color: #ea9f31;
 
     &:hover {
-      background: rgba(25, 228, 224, 0.1);
-      border-color: #19e4e0;
+      background: rgba(234, 159, 49, 0.1);
+      border-color: #ea9f31;
       transform: translateY(-3px);
     }
   }
 
   &.danger {
-    background: linear-gradient(135deg, #ff4b2b 0%, #ff416c 100%);
+    background: #dc2626;
     color: white;
-    box-shadow: 0 8px 20px rgba(255, 75, 43, 0.2);
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
 
     &:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 25px rgba(255, 75, 43, 0.3);
+      box-shadow: 0 12px 25px rgba(220, 38, 38, 0.3);
       filter: brightness(1.1);
     }
   }

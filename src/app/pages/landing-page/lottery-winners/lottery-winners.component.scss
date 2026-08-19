@@ -6,9 +6,10 @@
  }
 
  .tab-button.active {
-   background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
-   color: white;
-   box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+   background: #ea9f31;
+   color: #050811;
+   font-weight: 600;
+   box-shadow: 0 4px 15px rgba(234, 159, 49, 0.3);
  }
 
  .winners-grid {
@@ -37,13 +38,13 @@
    left: 0;
    right: 0;
    height: 3px;
-   background: linear-gradient(90deg, #a855f7 0%, #7c3aed 100%);
- }
+    background: #ea9f31;
+  }
 
- .winner-card:hover {
-   transform: translateY(-5px);
-   box-shadow: 0 20px 40px rgba(168, 85, 247, 0.2);
- }
+  .winner-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(234, 159, 49, 0.2);
+  }
 
  .card-content {
    position: relative;

@@ -1193,9 +1193,10 @@ $c-border2: #1e293b;
 }
 
 .pay-tile.pay-selected {
-  background: linear-gradient(135deg, #0891b2, #0d9488);
+  background: #ea9f31;
   border-color: transparent;
-  box-shadow: 0 6px 16px rgba(8, 145, 178, 0.3);
+  color: #050811;
+  box-shadow: 0 6px 16px rgba(234, 159, 49, 0.3);
 }
 
 .soon-overlay {
@@ -1307,11 +1308,12 @@ $c-border2: #1e293b;
 .btn-m-submit {
   flex: 1;
   padding: 9px 16px;
-  background: linear-gradient(135deg, #0891b2, #0d9488);
+  background: #ea9f31;
   border: none;
   border-radius: 12px;
-  color: #fff;
+  color: #050811;
   font-size: 12px;
+  font-weight: 600;
   font-weight: 700;
   cursor: pointer;
   transition: filter 0.15s;
@@ -1787,13 +1789,13 @@ $c-border2: #1e293b;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: #ea9f31;
   border: none;
   border-radius: 12px;
   padding: 14px;
-  color: #fff;
+  color: #050811;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;

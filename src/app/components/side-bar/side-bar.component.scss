@@ -169,19 +169,19 @@
     border-radius: 9px;
     padding: 0.75rem;
     text-transform: uppercase;
-    background: linear-gradient(180deg, #fad66b 0%, #d49e25 100%);
+    background: #ea9f31;
     color: #1a1303;
     font-size: 0.78rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.06em;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(212, 158, 37, 0.25);
+    box-shadow: 0 4px 14px rgba(234, 159, 49, 0.25);
     transition: all 0.2s ease;
 
     &:hover {
       filter: brightness(1.08);
       transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(212, 158, 37, 0.35);
+      box-shadow: 0 6px 18px rgba(234, 159, 49, 0.35);
     }
   }
 

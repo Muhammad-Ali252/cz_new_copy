@@ -77,7 +77,13 @@
   object-fit: contain;
 }
 
-.login-card__close {
+.login-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.login-card__icon-btn {
   width: 1.75rem;
   height: 1.75rem;
   display: grid;
@@ -95,6 +101,11 @@
     color: #ffffff;
     border-color: rgba(255, 255, 255, 0.25);
     background: rgba(255, 255, 255, 0.03);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
   }
 }
 
@@ -307,12 +318,12 @@ input:-webkit-autofill:active {
   padding: 0.5rem;
   border: none;
   border-radius: 0.5rem;
-  background: linear-gradient(135deg, #ea9f31 0%, #c4871a 100%) !important;
+  background: #ea9f31 !important;
   color: #050811 !important;
 
   /* Applies exact match typography styling for the action button */
   font-family: "Impact", "Arial Black", sans-serif !important;
-  font-weight: 900;
+  font-weight: 700;
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
