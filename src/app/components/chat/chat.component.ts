@@ -19,10 +19,8 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 import { NgModule } from '@angular/core';
-
 import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
-
 import { FormsModule } from '@angular/forms';
 import {
   ComingMessage,
@@ -39,6 +37,7 @@ import { GameService } from '../../Services/game.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { MusicService } from '../../Services/music.service';
 import { UtilsService } from '../../Services/utils.service';
+
 @Component({
   selector: 'app-chat',
   standalone: true,
@@ -61,6 +60,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   videoStream: MediaStream | null = null;
   @ViewChild('imageModal') imageModal!: ElementRef;
   selectedImageUrl: string | null = null;
+
   constructor(
     private _websocketService: WebSocketService,
     private toastr: ToastrService,
@@ -70,6 +70,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     private musicService: MusicService,
     private _utilsService: UtilsService
   ) {}
+
   Download = faDownload;
   Minimize = faMinus;
   Maximize = faExpand;
@@ -81,6 +82,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   messages: UserReceive[] = [];
   private destroy$ = new Subject<void>();
   loading: boolean = false;
+
   ngOnInit(): void {
     this.handleIncomingMsg();
     this.MessageHistory();
@@ -91,23 +93,13 @@ export class ChatComponent implements OnInit, OnDestroy {
       .subscribe(() => {
         this.MessageHistory();
       });
-
-    // if (window.visualViewport) {
-    //   window.visualViewport.addEventListener('resize', () => {
-    //     const viewportHeight = window.visualViewport?.height || 0;
-    //     const screenHeight = window.innerHeight;
-
-    //     // If the viewport height is near full screen → keyboard closed
-    //     if (viewportHeight > screenHeight * 0.9) {
-    //       this.isInputFocused = false;
-    //     }
-    //   });
-    // }
   }
+
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
   }
+
   getAllChat() {
     const payload = {
       pageNumber: 1,
@@ -119,6 +111,7 @@ export class ChatComponent implements OnInit, OnDestroy {
         if (response.responseCode === 200) {
           this._utilsService.triggerChatReadFunction();
           this.messages = response.data;
+          this.getCustomerEngagement();
         } else {
           this._apiCall.handleError(response);
         }
@@ -141,16 +134,16 @@ export class ChatComponent implements OnInit, OnDestroy {
         .catch((error) => {
           // console.error('Error opening camera', error);
         });
-    } else {
-      // console.error('Camera API not supported');
     }
   }
+
   closeCamera() {
     if (this.videoStream) {
       this.videoStream.getTracks().forEach((track) => track.stop());
     }
     this.isCameraOpen = false;
   }
+
   capturePicture() {
     const video = this.videoElement.nativeElement;
     const canvas = this.canvasElement.nativeElement;
@@ -163,7 +156,6 @@ export class ChatComponent implements OnInit, OnDestroy {
     this.capturedImage = canvas.toDataURL('image/png');
     this.showPreview = true;
     this.base64 = this.capturedImage || undefined;
-    // console.log('Picture captured:', this.capturedImage);
   }
 
   retakePhoto() {
@@ -171,15 +163,11 @@ export class ChatComponent implements OnInit, OnDestroy {
     this.showPreview = false;
   }
 
-  ////////////// Open Gallery
-
   showOptionsMenu = false;
 
   toggleOptionsMenu() {
     this.showOptionsMenu = !this.showOptionsMenu;
   }
-
-  ////////// Handle Image file selection
 
   triggerFileInput(fileInput: HTMLInputElement) {
     fileInput.click();
@@ -194,23 +182,18 @@ export class ChatComponent implements OnInit, OnDestroy {
   imageURL?: string;
 
   onFileSelected(event: Event) {
-    // this.clearSelection();
     const input = event.target as HTMLInputElement;
 
     if (input?.files?.length) {
       const selectedFile = input.files[0];
 
-      // Generate Image base64
       const reader = new FileReader();
       reader.onload = () => {
         this.base64 = reader.result as string;
-        // console.log('Base64:', this.base64);
       };
       reader.readAsDataURL(selectedFile);
 
-      // Generate Image URL
       this.imageURL = URL.createObjectURL(selectedFile);
-      // console.log('Image URL:', this.imageURL);
     }
     if (this.imageURL) {
       this.showOptionsMenu = false;
@@ -232,6 +215,7 @@ export class ChatComponent implements OnInit, OnDestroy {
         this.imageurl = response.data;
         this.sendMessagePayload.Message = this.newMessage;
         this.sendMessagePayload.ImageUrl = this.imageurl;
+        this.sendMessagePayload.Time = new Date().toISOString();
         this._websocketService.sendMessage(this.sendMessagePayload);
         this.newMessage = '';
         this.imageurl = '';
@@ -239,12 +223,9 @@ export class ChatComponent implements OnInit, OnDestroy {
       },
       (error: any) => {
         this.loading = false;
-        // console.log('Image upload failed:', error);
       }
     );
   }
-
-  ///////////// Send User Messge
 
   sendMessage(event: Event | null): void {
     if (
@@ -255,6 +236,7 @@ export class ChatComponent implements OnInit, OnDestroy {
         event.preventDefault();
       }
       const base64Value = this.getBase64();
+      this.sendMessagePayload.Time = new Date().toISOString();
       this.sendMessagePayload.message_id = Math.floor(
         100000000 + Math.random() * 900000000
       );
@@ -271,27 +253,21 @@ export class ChatComponent implements OnInit, OnDestroy {
           this.sendMessagePayload.IsSeen = true;
         }
         this.sendMessagePayload.ImageUrl = '';
-        // if (this.sendMessagePayload.Message != '') {
-        //   this.messages.push(this.sendMessagePayload);
-        // }
         this._websocketService.sendMessage(this.sendMessagePayload);
         this.newMessage = '';
         this.scrollToBottom();
       }
 
-      //? Reset the height of the textarea
       const textarea = document.querySelector(
         'textarea'
       ) as HTMLTextAreaElement;
       if (textarea) {
-        // console.log('Resetting textarea height');
         textarea.style.height = 'auto';
         textarea.style.height = '44px';
       }
       this._utilsService.triggerChatReadFunction();
       this.clearSelection();
     } else {
-      // this.loaderService.triggerFunction();
       this.toastr.info(
         'Error while sending message. Try refresh or re-login the app',
         'Message'
@@ -299,13 +275,13 @@ export class ChatComponent implements OnInit, OnDestroy {
     }
   }
 
-  // Add this method to handle the keydown event
   onTextareaKeydown(event: KeyboardEvent): void {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
       this.sendMessage(event);
     }
   }
+
   messageSeenPayload: any = {
     UserId: this.swapSendingId || 0,
     SenderId: this.getUserId(),
@@ -317,124 +293,72 @@ export class ChatComponent implements OnInit, OnDestroy {
     MessageFrom: 'Customer',
     MessageType: this.IsMessageType ? 'peer_to_peer' : 'Agent',
   };
+
   sendSeenMessage() {
-    // this.sendMessagePayload.IsSeen = true;
-    // this.messageSeenPayload.isSeen = true;
     this._websocketService.sendMessage(this.messageSeenPayload);
-    // this.newMessage = '';
   }
 
   getUserRole(): string | null {
     return localStorage.getItem('userType');
   }
+
   getUserId(): number | null {
     return Number(localStorage.getItem('userId'));
   }
+
   getUserName(): string | null {
     return localStorage.getItem('userName');
   }
+
   sendMessagePayload: any = {
     UserId: this.swapSendingId || 0,
     SenderId: this.getUserId(),
     SenderName: this.getUserName(),
     Message: '',
     MessageType: this.IsMessageType === true ? 'peer_to_peer' : 'Agent',
-
     IsEngaged: this.IsEngaged,
     MessageFrom: 'Customer',
-    // MessageFrom: this.getUserRole() == 'Admin' ? 'Agent' : 'customer',
     ImageUrl: '',
     AddedBy: localStorage.getItem('email'),
     Token: localStorage.getItem('token'),
     IsSeen: false,
-    message_id: 0, // Generate a random 9-digit integer
+    message_id: 0,
     Time: new Date().toISOString(),
   };
 
-  ///////////////// Receive Chat from Agent
-
   IsMessageType?: boolean = false;
   swapSendingId?: number;
-  // handleIncomingMsg() {
-  //   this._websocketService.invokeMessages.subscribe((message: any) => {
-  //     if (message.MessageFrom != 'Customer') {
-
-  //       if (message.Message) {
-  //         this.musicService.playBell();
-  //         this.toastr.info(message.Message, 'New Message');
-  //       }
-  //     }
-  //     if (message && message.Message != null) {
-  //       const existingMessageIndex = this.messages.findIndex(
-  //         (msg) => msg.message_id === message.message_id
-  //       );
-
-  //       if (existingMessageIndex !== -1) {
-
-  //         this.messages[existingMessageIndex].IsSeen = message.IsSeen;
-  //         this.messages[existingMessageIndex].IsDelivered = message.IsDelivered;
-  //       } else {
-
-  //         this.messages.push(message);
-  //       }
-
-  //       this.scrollToBottom();
-  //       if (message.ImageUrl) {
-  //         this.getMesggImage(message.ImageUrl);
-  //       }
-  //       if (
-  //         message.MessageFrom != 'Customer' &&
-  //         message.MessageType != 'UnEngaged'
-  //       ) {
-  //         if (message.AgentId && message.AgentId > 0) {
-  //           this.swapSendingId = message.AgentId;
-  //         } else {
-  //           this.swapSendingId = message.SenderId;
-  //         }
-  //         this.IsMessageType = 'peer_to_peer';
-  //         this.sendMessagePayload.UserId = this.swapSendingId;
-  //         this.sendMessagePayload.MessageType = this.IsMessageType;
-  //       } else if (message.MessageType == 'UnEngaged') {
-  //         this.swapSendingId = 0;
-  //         this.IsMessageType = 'Agent';
-  //         this.sendMessagePayload.UserId = this.swapSendingId;
-  //         this.sendMessagePayload.MessageType = this.IsMessageType;
-  //       }
-  //     } else if (
-  //       message &&
-  //       message.Message == null &&
-  //       message.IsSeen &&
-  //       message.IsDelivered
-  //     ) {
-  //       this.messages.forEach((data) => {
-  //         data.IsSeen = true;
-  //       });
-  //     }
-  //   });
-  // }
 
   handleIncomingMsg() {
     this._websocketService.invokeMessages.subscribe((message: any) => {
+      if (message) {
+        message.Time =
+          message.Time ??
+          message.time ??
+          message.Timestamp ??
+          message.timestamp ??
+          new Date().toISOString();
+      }
+
       if (message.MessageFrom != 'Customer') {
-        /// incoming message toaster
-        if (message.Message) {
+        if (message.Message && message.Message.toString() !== '7808') {
           this.musicService.playBell();
           this.toastr.info(message.Message, 'New Message');
-          // this._utilsService.triggerChatUnReadCountFunction();
         }
       }
-      if (message && message.Message != null) {
-        const existingMessageIndex = this.messages.findIndex(
-          (msg) => msg.message_id === message.message_id
-        );
 
-        if (existingMessageIndex !== -1) {
-          // If the message exists, update its IsSeen property
-          this.messages[existingMessageIndex].IsSeen = message.IsSeen;
-          this.messages[existingMessageIndex].IsDelivered = message.IsDelivered;
-        } else {
-          // If the message does not exist, add it to the array
-          this.messages.push(message);
+      if (message && message.Message != null) {
+        if (message.Message.toString() !== '7808') {
+          const existingMessageIndex = this.messages.findIndex(
+            (msg) => msg.message_id === message.message_id
+          );
+
+          if (existingMessageIndex !== -1) {
+            this.messages[existingMessageIndex].IsSeen = message.IsSeen;
+            this.messages[existingMessageIndex].IsDelivered = message.IsDelivered;
+          } else {
+            this.messages.push(message);
+          }
         }
 
         this.scrollToBottom();
@@ -465,6 +389,7 @@ export class ChatComponent implements OnInit, OnDestroy {
           data.IsSeen = true;
         });
       }
+
       if (
         message.MessageType == 'UnEngaged' ||
         message.MessageType == 'Agent_UnEngaged'
@@ -477,7 +402,6 @@ export class ChatComponent implements OnInit, OnDestroy {
     });
   }
 
-  //// Api call for Get Image
   Image64: any;
   getMesggImage(imageUrl: string) {
     const payload = 'messages/DownloadImage?filename=' + imageUrl;
@@ -485,7 +409,6 @@ export class ChatComponent implements OnInit, OnDestroy {
       if (response && response.responseCode === 200) {
         const imageBase64 = response.data.base64String;
         this.messages.forEach((message) => {
-          // Update only the message with the matching ImageUrl
           if (message.ImageUrl === imageUrl) {
             message.ImageUrl = imageBase64;
           }
@@ -495,6 +418,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       }
     });
   }
+
   onPaste(event: ClipboardEvent): void {
     const clipboardData = event.clipboardData;
 
@@ -509,9 +433,7 @@ export class ChatComponent implements OnInit, OnDestroy {
 
             reader.onload = (e: any) => {
               this.base64 = reader.result as string;
-              const base64Image = e.target.result; // Base64 image string
-              // this.imageurl = base64Image
-              // You can use this base64 string to show the image or upload it
+              const base64Image = e.target.result;
             };
 
             reader.readAsDataURL(file);
@@ -525,7 +447,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       }
     }
   }
-  ////////////////Api Call for get History messages
+
   pageNumber: number = 1;
 
   MessageHistoryPayload: any = {
@@ -547,7 +469,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       .subscribe(
         (response: any) => {
           this._utilsService.triggerChatReadFunction();
-
+          this.getCustomerEngagement();
           if (this.messages.length > 0) {
             if (response.data.length > 0) {
               this.messages = [...response.data.reverse(), ...this.messages];
@@ -581,17 +503,13 @@ export class ChatComponent implements OnInit, OnDestroy {
       });
   }
 
-  /////// function to scroll to top button
-
   isUserScrolledUp: boolean = false;
 
   onScroll(event: any): void {
     const chatListElement =
       this.elRef.nativeElement.querySelector('.chat-body');
-    // Check if chatListElement is not null
     if (chatListElement && chatListElement.scrollTop === 0) {
-      // Call onScrollUp when scrolled to the top
-      this.onScrollUp(this.messages[0].SenderId); // Changed to first message
+      this.onScrollUp(this.messages[0].SenderId);
     } else if (chatListElement) {
       const isAtBottom =
         chatListElement.scrollHeight - chatListElement.scrollTop ===
@@ -606,60 +524,52 @@ export class ChatComponent implements OnInit, OnDestroy {
   onScrollUp(customerId: number): void {
     this.MessageHistory();
   }
-  // function for scroll to bottom
+
   scrollToBottom(): void {
     try {
       setTimeout(() => {
         this.chatBody.nativeElement.scrollTop =
           this.chatBody?.nativeElement?.scrollHeight;
-        // this.webSocketService.sendMessage(this.isReadPayload);
       }, 100);
     } catch (err) {
       // console.error('Scroll to bottom failed:', err);
     }
   }
+
   @ViewChild('chatBody') chatBody!: ElementRef;
 
   showHideChat() {
-    // this._utilsService.showComponentSubject.next(false);
-    // this._utilsService.showComponentSubject.closed = false;
     this._utilsService.toggleComponentVisibility(false);
     this._utilsService.triggerChatReadFunction();
-    // this.gameService.triggerFunction();
   }
 
   adjustHeight(event: Event) {
     const textarea = event.target as HTMLTextAreaElement;
 
-    // Reset height to auto to get accurate scrollHeight
     textarea.style.height = 'auto';
 
-    const lineHeight = 24; // Approximate line height in pixels
-    const padding = 24; // Total vertical padding (12px top + 12px bottom)
-    const minHeight = 48; // Minimum height (1 line)
+    const lineHeight = 24;
+    const padding = 24;
+    const minHeight = 48;
 
-    // Calculate the number of lines based on scrollHeight
     const contentHeight = textarea.scrollHeight - padding;
     const lines = Math.ceil(contentHeight / lineHeight);
 
     if (lines <= 1) {
-      // 1 line: minimum height, no scroll
       textarea.style.height = `${minHeight}px`;
       textarea.style.overflowY = 'hidden';
     } else if (lines === 2) {
-      // 2 lines: grow to fit, no scroll
       textarea.style.height = `${minHeight + lineHeight}px`;
       textarea.style.overflowY = 'hidden';
     } else if (lines === 3) {
-      // 3 lines: grow to fit, no scroll
       textarea.style.height = `${minHeight + lineHeight * 2}px`;
       textarea.style.overflowY = 'hidden';
     } else {
-      // 4+ lines: fixed at 3-line height, show scroll
       textarea.style.height = `${minHeight + lineHeight * 2}px`;
       textarea.style.overflowY = 'auto';
     }
   }
+
   openImageModal(imageUrl: string): void {
     this.selectedImageUrl = imageUrl;
     this.imageModal.nativeElement.style.display = 'flex';
@@ -669,6 +579,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     this.selectedImageUrl = null;
     this.imageModal.nativeElement.style.display = 'none';
   }
+
   isInputFocused = false;
 
   onInputFocus() {
@@ -680,5 +591,45 @@ export class ChatComponent implements OnInit, OnDestroy {
 
   onInputBlur() {
     this.isInputFocused = false;
+  }
+
+  getCustomerEngagement(): void {
+    const customerId = localStorage.getItem('customerId');
+
+    if (!customerId) {
+      console.warn('Local storage mein customerId nahi mili.');
+      return;
+    }
+
+    const payload = `Customer/GetCustomerEngage?Customerid=${customerId}`;
+
+    this._apiCall.PostCallWithToken(null, payload).subscribe({
+      next: (response) => {
+        if (response && response.responseCode === 200) {
+          if (response.data) {
+            this.IsMessageType = true;
+            this.swapSendingId = response.data.UserId;
+
+            this.sendMessagePayload.UserId = this.swapSendingId;
+            this.sendMessagePayload.MessageType = 'peer_to_peer';
+          } else {
+            this.IsMessageType = false;
+            this.swapSendingId = 0;
+
+            this.sendMessagePayload.UserId = 0;
+            this.sendMessagePayload.MessageType = 'Agent';
+          }
+        } else if (response && response.responseCode === 400) {
+          console.log('Data fetch failed', response);
+        }
+      },
+      error: (error) => {
+        console.error('API call error:', error);
+      },
+    });
+  }
+
+  trackByMessageId(index: number, message: UserReceive): number {
+    return message.message_id;
   }
 }
