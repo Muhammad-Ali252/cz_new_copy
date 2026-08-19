@@ -63,6 +63,13 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   private slideInterval: any;
   currentSlide: number = 0;
+  isTransitionActive: boolean = true;
+
+  get displaySlides(): any[] {
+    return this.testimonialsImages.length > 0
+      ? [...this.testimonialsImages, this.testimonialsImages[0]]
+      : [];
+  }
 
   getDeviceOS(): 'iOS' | 'Android' | 'Desktop' {
     if (typeof window === 'undefined') return 'Desktop';
@@ -111,7 +118,19 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
 
   nextSlide() {
     if (this.testimonialsImages.length > 0) {
-      this.currentSlide = (this.currentSlide + 1) % this.testimonialsImages.length;
+      this.currentSlide++;
+    }
+  }
+
+  onSlideTrackTransitionEnd() {
+    if (this.currentSlide === this.testimonialsImages.length) {
+      this.isTransitionActive = false;
+      this.currentSlide = 0;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          this.isTransitionActive = true;
+        });
+      });
     }
   }
 
