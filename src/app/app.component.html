@@ -1,4 +1,4 @@
-<div class="page-container p-0 m-0">
+﻿<div class="page-container p-0 m-0">
   <!-- <div *ngIf="showSplashScreen" class="overflow-hidden overflow-y-hidden">
     <app-splash-screen></app-splash-screen>
   </div> -->
@@ -13,32 +13,32 @@
       <div class="bonus-scroll-container">
         <div class="bonus-scroll-content flex items-center space-x-12 font-bold">
           <div class="flex items-center gap-2 whitespace-nowrap">
-            <span class="text-[#f5bc3f]">
-              💰 {{ signupBonus > 0 ? signupBonus + "%" : "HUGE" }} SIGNUP BONUS
+            <span class="text-[#EA9F31]">
+              ðŸ’° {{ signupBonus > 0 ? signupBonus + "%" : "HUGE" }} SIGNUP BONUS
             </span>
             <span class="text-white">ON YOUR FIRST DEPOSIT!</span>
           </div>
           <div class="flex items-center gap-2 whitespace-nowrap">
-            <span class="text-[#f5bc3f]">🔥 SIGN UP NOW</span>
+            <span class="text-[#EA9F31]">ðŸ”¥ SIGN UP NOW</span>
             <span class="text-white">TO CLAIM YOUR EXCLUSIVE BONUS!</span>
           </div>
           <div class="flex items-center gap-2 whitespace-nowrap">
-            <span class="text-[#f5bc3f]">💎 LIMITED TIME OFFER</span>
+            <span class="text-[#EA9F31]">ðŸ’Ž LIMITED TIME OFFER</span>
             <span class="text-white">DON'T MISS OUT!</span>
           </div>
           
           <div class="flex items-center gap-2 whitespace-nowrap">
-            <span class="text-[#f5bc3f]">
-              💰 {{ signupBonus > 0 ? signupBonus + "%" : "HUGE" }} SIGNUP BONUS
+            <span class="text-[#EA9F31]">
+              ðŸ’° {{ signupBonus > 0 ? signupBonus + "%" : "HUGE" }} SIGNUP BONUS
             </span>
             <span class="text-white">ON YOUR FIRST DEPOSIT!</span>
           </div>
           <div class="flex items-center gap-2 whitespace-nowrap">
-            <span class="text-[#f5bc3f]">🔥 SIGN UP NOW</span>
+            <span class="text-[#EA9F31]">ðŸ”¥ SIGN UP NOW</span>
             <span class="text-white">TO CLAIM YOUR EXCLUSIVE BONUS!</span>
           </div>
           <div class="flex items-center gap-2 whitespace-nowrap">
-            <span class="text-[#f5bc3f]">💎 LIMITED TIME OFFER</span>
+            <span class="text-[#EA9F31]">ðŸ’Ž LIMITED TIME OFFER</span>
             <span class="text-white">DON'T MISS OUT!</span>
           </div>
         </div>
@@ -49,40 +49,33 @@
     </div>
     <router-outlet></router-outlet>
 
-   <div *ngIf="shouldShowChat()" class="fixed bottom-4 right-4 z-[999]">
-  <button
-    class="bg-gradient-to-r from-[#f5cf6b] to-[#e7b53f] 
-           rounded-full p-4 shadow-lg hidden md:block relative"
-    (click)="toggleChat()"
-  >
-    <!-- Black SVG chat bubble -->
-    <svg
-      width="22"
-      height="22"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke-width="2"
-    >
-      <path
-        stroke="#000"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
-      />
-    </svg>
-  </button>
+    <div *ngIf="shouldShowChat()" class="fixed bottom-4 right-4 z-[999]">
+      <button
+        class="bg-gradient-to-r from-[#EA9F31] to-[#EA9F31] rounded-full p-4 shadow-lg hidden md:block relative"
+        (click)="toggleChat()"
+      >
+        <!-- Black SVG chat bubble -->
+        <svg
+          width="22"
+          height="22"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="2"
+        >
+          <path
+            stroke="#000"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+          />
+        </svg>
+      </button>
 
-  <app-chat *ngIf="isChatOpen"></app-chat>
-</div>
-
-
-
+      <app-chat *ngIf="isChatOpen"></app-chat>
+    </div>
 
     <div *ngIf="isBonusButton()" class="fixed top-32 right-3 z-[999]">
-      <button
-        class="bonus-stacked"
-        (click)="redirectToSignup()"
-      >
+      <button class="bonus-stacked" (click)="redirectToSignup()">
         <!-- Back card (decorative) -->
         <div class="bonus-stacked__back"></div>
 
@@ -94,8 +87,18 @@
           <div class="bonus-stacked__content">
             <!-- Icon badge -->
             <div class="bonus-stacked__icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"
+                />
               </svg>
             </div>
 
@@ -109,8 +112,18 @@
 
             <!-- Arrow -->
             <div class="bonus-stacked__arrow">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
               </svg>
             </div>
           </div>
@@ -124,7 +137,7 @@
         showInstallFloating && shouldShowInstallButton() && shouldShowChat()
       " class="fixed top-[59%] left-4 z-[999] absuolute">
       
-      <span class="close-btn" (click)="showInstallFloating = false">✕</span>
+      <span class="close-btn" (click)="showInstallFloating = false">âœ•</span>
       <button class="bonus-floating-btn animate-bounce-slow" (click)="installFloating()">
         <div class="flex items-center gap-2 px-4 py-3">
           <div class="flex flex-col items-start">
@@ -136,61 +149,51 @@
         </div>
       </button>
     </div>  -->
-       <div
-  *ngIf="showInstallFloating && shouldShowInstallButton() && shouldShowChat()"
-  class="fixed bottom-4 left-4 right-4 max-w-[440px] mx-auto 
-         z-[19999901] bg-[rgb(12,18,31)] border border-[rgb(30,42,61)] 
-         rounded-[14px] px-4 py-3 
-         shadow-[0_8px_28px_rgba(0,0,0,0.55)] 
-         flex items-center gap-3 animate-slideUp font-jakarta"
->
-  <!-- Logo -->
-  <img src="icon-72x72.png" class="w-10 h-10 rounded" />
+    <div
+      *ngIf="
+        showInstallFloating && shouldShowInstallButton() && shouldShowChat()
+      "
+      class="fixed bottom-4 left-4 right-4 max-w-[440px] mx-auto z-[19999901] bg-[rgb(12,18,31)] border border-[rgb(30,42,61)] rounded-[14px] px-4 py-3 shadow-[0_8px_28px_rgba(0,0,0,0.55)] flex items-center gap-3 animate-slideUp font-jakarta"
+    >
+      <!-- Logo -->
+      <img src="icon-72x72.png" class="w-10 h-10 rounded" />
 
-  <!-- Text -->
-  <div class="flex-1 font-jakarta">
-  <div class="text-white font-bold text-[14px]">
-    Install Casinoze
-  </div>
-  <div class="text-sm text-slate-100">
-    Add to home screen for the best experience
-  </div>
-</div>
+      <!-- Text -->
+      <div class="flex-1 font-jakarta">
+        <div class="text-white font-bold text-[14px]">Install Casinoze</div>
+        <div class="text-sm text-slate-100">
+          Add to home screen for the best experience
+        </div>
+      </div>
 
+      <!-- Install Button -->
+      <button
+        class="bg-gradient-to-r from-[#EA9F31] to-[#EA9F31] text-[#0a0f1d] px-[18px] py-[9px] rounded-full text-[13px] font-bold cursor-pointer whitespace-nowrap border-none"
+        (click)="installFloating()"
+      >
+        Install
+      </button>
 
-  <!-- Install Button -->
-  <button
-    class="bg-gradient-to-r from-[#f5cf6b] to-[#e7b53f] 
-           text-[#0a0f1d] px-[18px] py-[9px] 
-           rounded-full text-[13px] font-bold 
-           cursor-pointer whitespace-nowrap border-none"
-    (click)="installFloating()"
-  >
-    Install
-  </button>
+      <!-- Close Button -->
+      <button
+        class="bg-none border-none text-gray-400 hover:text-white text-[22px] cursor-pointer px-[6px] py-[2px] leading-none"
+        (click)="showInstallFloating = false"
+      >
+        âœ•
+      </button>
+    </div>
 
-  <!-- Close Button -->
-  <button
-    class="bg-none border-none text-gray-400 hover:text-white 
-           text-[22px] cursor-pointer px-[6px] py-[2px] leading-none"
-    (click)="showInstallFloating = false"
-  >
-    ✕
-  </button>
-</div>
-
-
-
-  <app-footer
-    *ngIf="shouldshowheader()"
-    [chatUnreadCount]="unreadCounts"
-  ></app-footer>
-  <!-- Fixed Cartoon Character -->
-  <!-- <img *ngIf="showCharacterImage" src="https://cmax.pages.dev/assets/FixedCartoonCharacter.png" alt="Character"
+    <app-footer
+      *ngIf="shouldshowheader()"
+      [chatUnreadCount]="unreadCounts"
+    ></app-footer>
+    <!-- Fixed Cartoon Character -->
+    <!-- <img *ngIf="showCharacterImage" src="https://cmax.pages.dev/assets/FixedCartoonCharacter.png" alt="Character"
     class="fixed-character" /> -->
+  </div>
+
+  <!-- <app-coming-soon></app-coming-soon> -->
+
+  <app-user-manual></app-user-manual>
+  <app-common-modal></app-common-modal>
 </div>
-
-<!-- <app-coming-soon></app-coming-soon> -->
-
-<app-user-manual></app-user-manual>
-<app-common-modal></app-common-modal>

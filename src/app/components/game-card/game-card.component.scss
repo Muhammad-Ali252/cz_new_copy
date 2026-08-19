@@ -1,4 +1,4 @@
-.game-card {
+﻿.game-card {
   transition:
     transform 0.22s ease,
     box-shadow 0.22s ease,
@@ -13,7 +13,7 @@
 
 .game-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(245, 207, 107, 0.25);
+  border-color: rgba(240, 184, 78, 0.25);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -98,7 +98,7 @@
 .play-icon {
   width: 10px;
   height: 10px;
-  color: #f5cf6b;
+  color: #ea9f31;
 }
 
 @media (max-width: 768px) {

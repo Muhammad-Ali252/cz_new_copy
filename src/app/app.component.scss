@@ -1,4 +1,4 @@
-// .bg-gradient {
+﻿// .bg-gradient {
 //     background: var(--gradient);
 //     //background-color: #111;
 //   }
@@ -24,7 +24,7 @@
 }
 
 .btn {
-  background: linear-gradient(135deg, #F5BC3F 0%, #D49E27 100%);
+  background: linear-gradient(135deg, #ea9f31 0%, #d49e27 100%);
   border: none;
   border-radius: 50%;
   padding: 0;
@@ -34,12 +34,12 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(245, 188, 63, 0.3);
+  box-shadow: 0 4px 12px rgba(234, 159, 49, 0.3);
   transition: all 0.3s ease;
 
   &:hover {
     transform: scale(1.05);
-    box-shadow: 0 6px 16px rgba(245, 188, 63, 0.4);
+    box-shadow: 0 6px 16px rgba(234, 159, 49, 0.4);
   }
 
   svg {
@@ -86,8 +86,8 @@
 
 .close-btn {
   position: absolute;
-     top: -16px;
-    right: -15px;
+  top: -16px;
+  right: -15px;
   background-color: red;
   color: white;
   width: 20px;
@@ -199,7 +199,7 @@
   width: 100%;
   overflow: hidden;
   background-color: #0a0e1f;
-  border-bottom: 1px solid rgba(245, 188, 63, 0.2);
+  border-bottom: 1px solid rgba(234, 159, 49, 0.2);
   padding: 8px 0;
   z-index: 40;
 }
@@ -230,7 +230,7 @@
   animation-play-state: paused;
 }
 
-/* ─── Stacked Cards Bonus Dock ─── */
+/* â”€â”€â”€ Stacked Cards Bonus Dock â”€â”€â”€ */
 .bonus-stacked {
   position: relative;
   width: 14rem;
@@ -251,7 +251,7 @@
     .bonus-stacked__front {
       transform: translate(0, 0) rotate(0deg);
       box-shadow:
-        0 0 40px rgba(245, 188, 63, 0.12),
+        0 0 40px rgba(234, 159, 49, 0.12),
         0 14px 30px rgba(0, 0, 0, 0.5);
     }
 
@@ -261,12 +261,12 @@
 
     .bonus-stacked__icon {
       transform: scale(1.1);
-      box-shadow: 0 0 18px rgba(245, 188, 63, 0.25);
+      box-shadow: 0 0 18px rgba(234, 159, 49, 0.25);
     }
 
     .bonus-stacked__arrow {
       transform: translateX(3px);
-      color: #f9cf4b;
+      color: #ea9f31;
     }
   }
 
@@ -275,7 +275,7 @@
   }
 }
 
-/* Back card – decorative shadow layer */
+/* Back card â€“ decorative shadow layer */
 .bonus-stacked__back {
   position: absolute;
   inset: 0;
@@ -288,20 +288,20 @@
   pointer-events: none;
 }
 
-/* Front card – main surface */
+/* Front card â€“ main surface */
 .bonus-stacked__front {
   position: relative;
   width: 100%;
   height: 100%;
   background: linear-gradient(165deg, #0f1524 0%, #0a0f1a 50%, #0d111c 100%);
-  border: 1px solid rgba(245, 188, 63, 0.18);
+  border: 1px solid rgba(234, 159, 49, 0.18);
   border-radius: 0.65rem;
   overflow: hidden;
   transform: translate(0, 0) rotate(0deg);
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   box-shadow:
     0 8px 22px rgba(0, 0, 0, 0.4),
-    0 0 20px rgba(245, 188, 63, 0.05);
+    0 0 20px rgba(234, 159, 49, 0.05);
 }
 
 /* Gold accent edge at top */
@@ -311,7 +311,7 @@
   left: 15%;
   right: 15%;
   height: 1.5px;
-  background: linear-gradient(90deg, transparent, #f5bc3f, transparent);
+  background: linear-gradient(90deg, transparent, #ea9f31, transparent);
   opacity: 0.6;
   transition: opacity 0.3s ease;
 }
@@ -335,14 +335,18 @@
   align-items: center;
   justify-content: center;
   border-radius: 0.5rem;
-  background: linear-gradient(135deg, rgba(249, 207, 75, 0.15) 0%, rgba(213, 156, 29, 0.08) 100%);
-  border: 1px solid rgba(245, 188, 63, 0.15);
+  background: linear-gradient(
+    135deg,
+    rgba(240, 184, 78, 0.15) 0%,
+    rgba(213, 156, 29, 0.08) 100%
+  );
+  border: 1px solid rgba(234, 159, 49, 0.15);
   transition: all 0.3s ease;
 
   svg {
     width: 1.15rem;
     height: 1.15rem;
-    color: #f5bc3f;
+    color: #ea9f31;
   }
 }
 
@@ -357,20 +361,23 @@
 }
 
 .bonus-stacked__label {
-  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    sans-serif;
   font-size: 0.55rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: rgba(245, 188, 63, 0.55);
+  color: rgba(234, 159, 49, 0.55);
   line-height: 1;
 }
 
 .bonus-stacked__title {
-  font-family: 'Barlow Condensed', 'Impact', 'Arial Black', sans-serif;
+  font-family: "Barlow Condensed", "Impact", "Arial Black", sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #f5bc3f;
+  color: #ea9f31;
   white-space: nowrap;
   line-height: 1.25;
 }
@@ -380,6 +387,6 @@
   width: 1.1rem;
   height: 1.1rem;
   min-width: 1.1rem;
-  color: rgba(245, 188, 63, 0.35);
+  color: rgba(234, 159, 49, 0.35);
   transition: all 0.3s ease;
 }

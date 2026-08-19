@@ -62,21 +62,22 @@
     <nav class="footer-nav">
       <a
         class="footer-nav-item"
-        [class.active]="activeFooterSection === 'dashboard'"
-        (click)="scrollTo('games-section'); activeFooterSection = 'dashboard'"
+        [class.active]="activeFooterSection === 'home'"
+        (click)="scrollTo('games-section'); activeFooterSection = 'home'"
       >
-        Dashboard
+        Home
       </a>
-      <a
+      <!-- <a
         class="footer-nav-item"
         [class.active]="activeFooterSection === 'wallet'"
         (click)="scrollTo('wallet-section'); activeFooterSection = 'wallet'"
       >
         Wallet
-      </a>
+      </a> -->
       <a
         class="footer-nav-item"
         [class.active]="activeFooterSection === 'privacy'"
+        routerLink="/PrivacyPolicy"
         (click)="GoToPrivacyPolicy()"
       >
         Privacy
@@ -84,6 +85,7 @@
       <a
         class="footer-nav-item"
         [class.active]="activeFooterSection === 'terms'"
+        routerLink="/Terms&Conditions"
         (click)="GoToTermsAndConditions()"
       >
         Terms

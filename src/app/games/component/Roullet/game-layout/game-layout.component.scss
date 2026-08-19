@@ -1,4 +1,4 @@
-.game-layout {
+﻿.game-layout {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -8,7 +8,7 @@
     url("/assets/bg.png"),
     radial-gradient(
       circle at 20% 30%,
-      rgba(212, 175, 55, 0.08) 0%,
+      rgba(196, 135, 26, 0.08) 0%,
       transparent 40%
     ),
     radial-gradient(
@@ -20,8 +20,8 @@
       0deg,
       transparent,
       transparent 2px,
-      rgba(212, 175, 55, 0.03) 2px,
-      rgba(212, 175, 55, 0.03) 4px
+      rgba(196, 135, 26, 0.03) 2px,
+      rgba(196, 135, 26, 0.03) 4px
     ),
     linear-gradient(135deg, #0d1b0d 0%, #1a0f0a 50%, #0d1b0d 100%);
   background-repeat: no-repeat;
@@ -51,7 +51,7 @@
     background: linear-gradient(
       45deg,
       transparent 30%,
-      rgba(212, 175, 55, 0.03) 50%,
+      rgba(196, 135, 26, 0.03) 50%,
       transparent 70%
     );
     background-size: 200% 200%;
@@ -80,19 +80,19 @@
   background:
     linear-gradient(
       90deg,
-      rgba(212, 175, 55, 0.1) 0%,
+      rgba(196, 135, 26, 0.1) 0%,
       transparent 10%,
       transparent 90%,
-      rgba(212, 175, 55, 0.1) 100%
+      rgba(196, 135, 26, 0.1) 100%
     ),
     linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(26, 15, 10, 0.95) 100%);
   border-bottom: 4px solid #d4af37;
-  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  border-top: 1px solid rgba(196, 135, 26, 0.3);
   padding: 1rem 2rem;
   box-shadow:
     0 4px 20px rgba(0, 0, 0, 0.8),
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 0 40px rgba(212, 175, 55, 0.15);
+    0 0 40px rgba(196, 135, 26, 0.15);
   position: relative;
 
   &::after {
@@ -138,7 +138,7 @@
   background-size: 200% auto;
   animation: shine 3s linear infinite;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8))
-    drop-shadow(0 0 20px rgba(212, 175, 55, 0.6));
+    drop-shadow(0 0 20px rgba(196, 135, 26, 0.6));
   position: relative;
 
   &::before {
@@ -176,7 +176,7 @@
   padding: 0.5rem 1rem;
   background: rgba(255, 255, 255, 0.05);
   border-radius: 8px;
-  border: 2px solid rgba(212, 175, 55, 0.3);
+  border: 2px solid rgba(196, 135, 26, 0.3);
   min-width: 120px;
 
   &.money {
@@ -186,7 +186,7 @@
 
   &.current-bet {
     border-color: #d4af37;
-    background: rgba(212, 175, 55, 0.1);
+    background: rgba(196, 135, 26, 0.1);
   }
 }
 
@@ -241,7 +241,7 @@
   color: #ffd700;
   text-shadow:
     0 0 10px rgba(255, 215, 0, 0.5),
-    0 0 20px rgba(212, 175, 55, 0.3),
+    0 0 20px rgba(196, 135, 26, 0.3),
     0 2px 4px rgba(0, 0, 0, 0.8);
   font-family: "Georgia", serif;
 }
@@ -314,7 +314,7 @@
     0 6px 20px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-    0 0 30px rgba(212, 175, 55, 0.1);
+    0 0 30px rgba(196, 135, 26, 0.1);
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   overflow: hidden;
 
@@ -339,7 +339,7 @@
     box-shadow:
       0 8px 25px rgba(0, 0, 0, 0.6),
       inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      0 0 40px rgba(212, 175, 55, 0.3);
+      0 0 40px rgba(196, 135, 26, 0.3);
     border-color: #ffd700;
 
     &::before {

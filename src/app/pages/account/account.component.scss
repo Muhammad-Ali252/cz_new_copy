@@ -1,4 +1,4 @@
-.my-games-page {
+﻿.my-games-page {
   background: #0b0f1a;
   min-height: 100vh;
   padding: 28px 32px;
@@ -24,7 +24,7 @@
 }
 
 .title-accent {
-  color: #f5cf6b;
+  color: #ea9f31;
   font-weight: 900;
 }
 
@@ -61,7 +61,7 @@
 
 .search-input:focus {
   outline: none;
-  border-color: #f5cf6b;
+  border-color: #ea9f31;
 }
 
 .search-input::placeholder {
@@ -261,7 +261,7 @@
 
 .modal-card {
   background: #13192e;
-  border: 1px solid rgba(245, 207, 107, 0.15);
+  border: 1px solid rgba(240, 184, 78, 0.15);
   border-radius: 20px;
   padding: 24px;
   width: 100%;
@@ -299,7 +299,7 @@
     transition: color 0.2s;
 
     &:hover {
-      color: #f5cf6b;
+      color: #ea9f31;
     }
   }
 }
@@ -323,9 +323,9 @@
     transition: all 0.2s;
 
     &.active {
-      border-color: #f5cf6b;
-      background: rgba(245, 207, 107, 0.1);
-      color: #f5cf6b;
+      border-color: #ea9f31;
+      background: rgba(240, 184, 78, 0.1);
+      color: #ea9f31;
     }
   }
 }
@@ -346,13 +346,13 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #f5cf6b;
+    color: #ea9f31;
     font-weight: 800;
   }
 
   .refresh-icon {
     cursor: pointer;
-    color: #f5cf6b;
+    color: #ea9f31;
     font-size: 13px;
     transition: opacity 0.2s;
 
@@ -369,7 +369,7 @@
   span {
     width: 5px;
     height: 5px;
-    background: #f5cf6b;
+    background: #ea9f31;
     border-radius: 50%;
     animation: dotBounce 0.6s infinite alternate;
 
@@ -442,7 +442,7 @@
     }
 
     &:focus {
-      border-color: #f5cf6b;
+      border-color: #ea9f31;
     }
   }
 
@@ -454,7 +454,7 @@
     border: 1px solid rgba(51, 65, 85, 0.6);
     border-radius: 12px;
     padding: 14px;
-    color: #f5cf6b;
+    color: #ea9f31;
     font-size: 14px;
     font-weight: 800;
 
@@ -473,7 +473,7 @@
 
 .btn-gold-modal {
   width: 100%;
-  background: linear-gradient(180deg, #f5cf6b, #c8901a);
+  background: linear-gradient(180deg, #ea9f31, #a07824);
   color: #2e2206;
   border: none;
   border-radius: 12px;
@@ -487,7 +487,7 @@
   justify-content: center;
   gap: 10px;
   transition: all 0.2s;
-  box-shadow: 0 8px 24px rgba(245, 207, 107, 0.2);
+  box-shadow: 0 8px 24px rgba(240, 184, 78, 0.2);
 
   &:hover:not(:disabled) {
     filter: brightness(1.1);
@@ -507,7 +507,6 @@
 }
 
 @media (max-width: 640px) {
-
   .form-row.two-col,
   .wallet-toggle {
     grid-template-columns: 1fr;
@@ -543,14 +542,18 @@
 }
 
 .golden-banner {
-  background: linear-gradient(135deg,
-      #d4af37 0%,
-      #ffd700 25%,
-      #b8860b 50%,
-      #daa520 75%,
-      #cd853f 100%);
-  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.3), 0 8px 32px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(
+    135deg,
+    #d4af37 0%,
+    #ffd700 25%,
+    #b8860b 50%,
+    #daa520 75%,
+    #cd853f 100%
+  );
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+    0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
 .slot-symbol {

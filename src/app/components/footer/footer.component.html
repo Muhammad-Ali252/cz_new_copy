@@ -4,7 +4,9 @@
       class="footer-brand"
       [routerLink]="isDashboardRoute() ? '/dashboard/home' : '/'"
     >
-      <div class="w-[90px] sm:w-[129px] flex-shrink-0 flex items-center justify-center">
+      <div
+        class="w-[90px] sm:w-[129px] flex-shrink-0 flex items-center justify-center"
+      >
         <img
           src="Logo/logo-opt.webp"
           alt="Rush Plays Logo"
@@ -14,6 +16,14 @@
     </a>
 
     <nav class="footer-nav">
+      <a
+        class="footer-nav-item"
+        [class.active]="activeFooterSection === 'home'"
+        routerLink="/"
+        (click)="scrollTo('games-section'); activeFooterSection = 'home'"
+      >
+        Home
+      </a>
       <a
         class="footer-nav-item"
         [class.active]="activeFooterSection === 'privacy'"

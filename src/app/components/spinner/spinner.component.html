@@ -1,4 +1,4 @@
-<div class="spin-wrap">
+﻿<div class="spin-wrap">
   <div class="spin-aura"></div>
 
   @if (showHeaderSection) {
@@ -11,7 +11,7 @@
     <div class="spin-intro">
       <span class="welcome-badge">
         <span class="welcome-dot"></span>
-        Welcome bonus — your first spin is free
+        Welcome bonus â€” your first spin is free
       </span>
       <h1 class="spin-title">Spin <span class="amp">&amp;</span> Win</h1>
       <p class="spin-subtitle">
@@ -127,10 +127,16 @@
         </svg>
         <div class="pay-banner__copy">
           <span class="pay-banner__text">Out of free spins? Pay to spin</span>
-          @if (fresspinWindowIsOpen && !freeSpinAvailable && freeSpinRemainingTime > 0) {
+          @if (
+            fresspinWindowIsOpen &&
+            !freeSpinAvailable &&
+            freeSpinRemainingTime > 0
+          ) {
             <span class="pay-banner__timer">
               Next free spin in
-              <span class="pay-banner__timer-value">{{ freeSpinFormattedTime }}</span>
+              <span class="pay-banner__timer-value">{{
+                freeSpinFormattedTime
+              }}</span>
             </span>
           }
         </div>
@@ -204,8 +210,8 @@
         <div class="how-step">
           <span class="how-num">2</span>
           <p class="how-text">
-            You get <b class="how-accent">1 free spin every day</b> — come back
-            tomorrow for more.
+            You get <b class="how-accent">1 free spin every day</b> â€” come
+            back tomorrow for more.
           </p>
         </div>
         <div class="how-step">
@@ -244,7 +250,7 @@
     <hr class="border-gray-500 mb-4" />
     <div class="mb-4 w-full text-center">
       <p class="text-md text-gray-300">
-        Spin again for just <span class="text-[#f5cf6b]">$2</span> to win more!
+        Spin again for just <span class="text-[#EA9F31]">$2</span> to win more!
       </p>
     </div>
     <div class="flex justify-center">

@@ -1,4 +1,4 @@
-import {
+﻿import {
   ChangeDetectorRef,
   Component,
   EventEmitter,
@@ -182,7 +182,7 @@ export class SpinnerComponent {
     'seg-02': '#10B981', // emerald
     'seg-03': '#38BDF8', // sky
     'seg-04': '#8B5CF6', // violet
-    'seg-05': '#f5cf6b', // yellow
+    'seg-05': '#EA9F31', // yellow
     'seg-06': '#84CC16', // lime
     'seg-07': '#06B6D4', // cyan
     'seg-08': '#FB923C', // orange
@@ -206,9 +206,9 @@ export class SpinnerComponent {
     const normalized =
       clean.length === 3
         ? clean
-          .split('')
-          .map((c) => c + c)
-          .join('')
+            .split('')
+            .map((c) => c + c)
+            .join('')
         : clean;
     const bigint = parseInt(normalized, 16);
     let r = (bigint >> 16) & 255;
@@ -245,7 +245,7 @@ export class SpinnerComponent {
     private _httpError: ErrorhandlingService,
     private loaderService: LoaderService,
     private router: Router,
-    @Inject(PLATFORM_ID) private platformId: Object
+    @Inject(PLATFORM_ID) private platformId: Object,
   ) {
     const customerId = localStorage.getItem('customerId');
     this.customerid = customerId;
@@ -267,7 +267,7 @@ export class SpinnerComponent {
         const n = typeof saved === 'string' ? parseFloat(saved) : Number(saved);
         if (!Number.isNaN(n)) this.updateBalance = n;
       }
-    } catch { }
+    } catch {}
 
     this.updateSegmentValues();
 
@@ -324,7 +324,7 @@ export class SpinnerComponent {
       this.isBalanceSufficient = selectedAmount <= bal;
       this.isSpinAllowed = this.isBalanceSufficient;
     } else {
-      // Balance unknown (first load) — allow spin optimistically
+      // Balance unknown (first load) â€” allow spin optimistically
       this.isBalanceSufficient = true;
       this.isSpinAllowed = true;
     }
@@ -514,7 +514,7 @@ export class SpinnerComponent {
     const chosenIndex =
       typeof winningIndex === 'number'
         ? ((winningIndex % this.segments.length) + this.segments.length) %
-        this.segments.length
+          this.segments.length
         : Math.floor(Math.random() * this.segments.length);
 
     const currentPointerAngle = ((-this.rotation % 360) + 360) % 360;
@@ -570,7 +570,7 @@ export class SpinnerComponent {
           spinnerContainer,
           sliceStart,
           sliceEnd,
-          desiredCenterAngle
+          desiredCenterAngle,
         );
         return;
       }
@@ -582,12 +582,15 @@ export class SpinnerComponent {
 
     animationFrame = requestAnimationFrame(animate);
 
-    setTimeout(() => {
-      if (this.isSpinning) {
-        spinnerContainer?.classList.remove('spinning');
-        spinnerContainer?.classList.add('spin-ending');
-      }
-    }, FAST_PHASE_DURATION + SLOW_PHASE_DURATION * 0.7);
+    setTimeout(
+      () => {
+        if (this.isSpinning) {
+          spinnerContainer?.classList.remove('spinning');
+          spinnerContainer?.classList.add('spin-ending');
+        }
+      },
+      FAST_PHASE_DURATION + SLOW_PHASE_DURATION * 0.7,
+    );
   }
 
   private completeSpinAnimation(
@@ -595,7 +598,7 @@ export class SpinnerComponent {
     spinnerContainer: Element | null,
     sliceStart: number,
     sliceEnd: number,
-    desiredCenterAngle: number
+    desiredCenterAngle: number,
   ): void {
     const seg = this.segments[chosenIndex];
     this.lastWin = seg.prize;
@@ -778,12 +781,12 @@ export class SpinnerComponent {
         Date.UTC(
           serverDateTimeObj.getUTCFullYear(),
           serverDateTimeObj.getUTCMonth(),
-          serverDateTimeObj.getUTCDate() + 1
-        )
+          serverDateTimeObj.getUTCDate() + 1,
+        ),
       );
 
       const differenceInSeconds = Math.floor(
-        (nextDayStart.getTime() - serverDateTimeObj.getTime()) / 1000
+        (nextDayStart.getTime() - serverDateTimeObj.getTime()) / 1000,
       );
 
       this.remainingTimeInSeconds = Math.max(differenceInSeconds, 0);
@@ -1064,7 +1067,7 @@ export class SpinnerComponent {
 
   private getNextValidAmount(
     currentAmount: number,
-    increment: boolean
+    increment: boolean,
   ): number {
     const validAmounts = [5, 8, 10, 12, 15, 25, 50, 100];
     const currentIndex = validAmounts.indexOf(currentAmount);

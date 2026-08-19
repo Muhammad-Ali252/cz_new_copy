@@ -118,7 +118,10 @@ export class FooterComponent implements OnInit {
     this.router.navigate([path]);
     // this._utils.toggleComponentVisibility(false);
   }
-
+  // * Referral link
+  get referralLink(): boolean {
+    return this.router.url == '/dashboard/referallist';
+  }
   showChatComponent() {
     this._utils.toggleComponentVisibility(true);
   }

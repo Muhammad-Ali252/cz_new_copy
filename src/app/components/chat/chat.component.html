@@ -1,4 +1,4 @@
-<div
+﻿<div
   [class.chat-input-focused]="isInputFocused"
   class="chat-container pb-4 md:p-4 overflow-hidden"
 >
@@ -11,7 +11,7 @@
     [class.chat-input-focused]="isInputFocused"
     style="
       background: #06090d;
-      border: 1px solid rgba(231, 181, 63, 0.25);
+      border: 1px solid rgba(234, 159, 49, 0.25);
       min-height: 200px;
 
       max-height: calc(100vh - 140px);
@@ -35,8 +35,8 @@
         <div
           class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
           style="
-            background: rgba(231, 181, 63, 0.08);
-            border: 1px solid rgba(231, 181, 63, 0.2);
+            background: rgba(234, 159, 49, 0.08);
+            border: 1px solid rgba(234, 159, 49, 0.2);
           "
         >
           <img
@@ -62,7 +62,7 @@
             style="
               font-size: 0.58rem;
               font-weight: 700;
-              color: #e7b53f;
+              color: #ea9f31;
               text-transform: uppercase;
               letter-spacing: 0.12em;
               display: flex;
@@ -75,9 +75,9 @@
               style="
                 width: 5px;
                 height: 5px;
-                background: #e7b53f;
+                background: #ea9f31;
                 border-radius: 50%;
-                box-shadow: 0 0 5px #e7b53f;
+                box-shadow: 0 0 5px #ea9f31;
                 animation: chatPulse 2s ease-in-out infinite;
                 display: inline-block;
               "
@@ -179,7 +179,7 @@
         flex-direction: column;
         width: 100%;
         scrollbar-width: thin;
-        scrollbar-color: rgba(231, 181, 63, 0.2) transparent;
+        scrollbar-color: rgba(234, 159, 49, 0.2) transparent;
       "
     >
       <div
@@ -237,7 +237,7 @@
             class="customer-message-bubble text-white shadow-lg break-words max-w-full relative overflow-hidden"
             style="
               background: #080c10;
-              border: 1px solid rgba(231, 181, 63, 0.25);
+              border: 1px solid rgba(234, 159, 49, 0.25);
               border-radius: 14px 14px 2px 14px;
               padding: 0.6rem 0.75rem 1.1rem 0.75rem;
             "
@@ -250,7 +250,7 @@
                 [src]="message?.ImageUrl"
                 alt="Selected Image"
                 class="w-full max-w-sm h-auto rounded-lg cursor-pointer hover:opacity-85 transition-opacity"
-                style="border: 1px solid rgba(231, 181, 63, 0.15)"
+                style="border: 1px solid rgba(234, 159, 49, 0.15)"
                 (click)="openImageModal(message.ImageUrl)"
               />
             </div>
@@ -278,7 +278,7 @@
                 <fa-icon
                   *ngIf="message.IsDelivered && message.IsSeen"
                   [icon]="CheckDouble"
-                  style="font-size: 11px; color: #e7b53f"
+                  style="font-size: 11px; color: #ea9f31"
                   title="Seen"
                 ></fa-icon>
 
@@ -323,8 +323,8 @@
           <div
             class="support-message-bubble shadow-lg break-words max-w-full overflow-hidden"
             style="
-              background: rgba(231, 181, 63, 0.06);
-              border: 1px solid rgba(231, 181, 63, 0.25);
+              background: rgba(234, 159, 49, 0.06);
+              border: 1px solid rgba(234, 159, 49, 0.25);
               border-radius: 14px 14px 14px 2px;
               padding: 0.6rem 0.75rem;
             "
@@ -337,7 +337,7 @@
                 [src]="message?.ImageUrl"
                 alt="Selected Image"
                 class="w-full max-w-sm h-auto rounded-lg cursor-pointer hover:opacity-85 transition-opacity"
-                style="border: 1px solid rgba(231, 181, 63, 0.15)"
+                style="border: 1px solid rgba(234, 159, 49, 0.15)"
                 (click)="openImageModal(message.ImageUrl)"
               />
             </div>
@@ -463,7 +463,7 @@
       <div
         style="
           background: #080c10;
-          border: 1px solid rgba(231, 181, 63, 0.3);
+          border: 1px solid rgba(234, 159, 49, 0.3);
           border-radius: 10px;
           padding: 0.35rem;
           display: flex;
@@ -478,10 +478,10 @@
           style="
             width: 30px;
             height: 30px;
-            background: rgba(231, 181, 63, 0.06);
-            border: 1px solid rgba(231, 181, 63, 0.2);
+            background: rgba(234, 159, 49, 0.06);
+            border: 1px solid rgba(234, 159, 49, 0.2);
             border-radius: 7px;
-            color: #e7b53f;
+            color: #ea9f31;
             cursor: pointer;
           "
           onmouseover="this.style.background = 'rgba(231,181,63,.12)'"
@@ -515,7 +515,7 @@
           [(ngModel)]="newMessage"
           (keydown)="onTextareaKeydown($event)"
           (input)="adjustHeight($event)"
-          placeholder="Describe your issue…"
+          placeholder="Describe your issueâ€¦"
           rows="1"
           class="flex-1 custom-textarea"
           style="
@@ -547,15 +547,15 @@
           style="
             width: 30px;
             height: 30px;
-            background: #e7b53f;
+            background: #ea9f31;
             border: none;
             border-radius: 7px;
             color: #0a0f1d;
             cursor: pointer;
             transition: background 0.15s;
           "
-          onmouseover="this.style.background = '#f5cf6b'"
-          onmouseout="this.style.background = '#e7b53f'"
+          onmouseover="this.style.background = '#EA9F31'"
+          onmouseout="this.style.background = '#EA9F31'"
         >
           <fa-icon
             [icon]="PaperPlane"
@@ -577,7 +577,7 @@
       <div
         style="
           background: #080c10;
-          border: 1px solid rgba(231, 181, 63, 0.3);
+          border: 1px solid rgba(234, 159, 49, 0.3);
           border-radius: 16px;
         "
         class="p-4 w-full max-w-md overflow-hidden shadow-2xl"
@@ -608,7 +608,7 @@
               style="
                 width: 42px;
                 height: 42px;
-                background: #e7b53f;
+                background: #ea9f31;
                 border: none;
                 border-radius: 50%;
                 display: flex;
@@ -647,13 +647,13 @@
               style="
                 width: 42px;
                 height: 42px;
-                background: rgba(231, 181, 63, 0.1);
-                border: 1px solid #e7b53f;
+                background: rgba(234, 159, 49, 0.1);
+                border: 1px solid #ea9f31;
                 border-radius: 50%;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: #e7b53f;
+                color: #ea9f31;
                 cursor: pointer;
               "
               (click)="retakePhoto()"

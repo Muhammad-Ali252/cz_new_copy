@@ -1,4 +1,4 @@
-.bet-history {
+﻿.bet-history {
   background: rgba(0, 0, 0, 0.7);
   border-radius: 8px;
   border: 2px solid #d4af37;
@@ -16,7 +16,7 @@
   justify-content: space-between;
   align-items: center;
   padding-bottom: 0.75rem;
-  border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+  border-bottom: 2px solid rgba(196, 135, 26, 0.3);
 }
 
 .history-title {
@@ -89,7 +89,7 @@
 
   &:first-child {
     border: 2px solid #d4af37;
-    background: rgba(212, 175, 55, 0.1);
+    background: rgba(196, 135, 26, 0.1);
   }
 }
 
