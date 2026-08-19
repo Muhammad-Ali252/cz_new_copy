@@ -1,6 +1,6 @@
-.spin-wrap {
-  --gold: #e7b53f;
-  --gold-lt: #f5cf6b;
+﻿.spin-wrap {
+  --gold: #ea9f31;
+  --gold-lt: #ea9f31;
   --gold-dk: #b8881f;
   --d0: #0a0f1d;
   --d1: #0f1623;
@@ -23,7 +23,7 @@
   z-index: 0;
   background: radial-gradient(
     60% 60% at 50% 0%,
-    rgba(231, 181, 63, 0.16),
+    rgba(234, 159, 49, 0.16),
     transparent 70%
   );
   filter: blur(8px);
@@ -41,9 +41,9 @@
   align-items: center;
   padding: 0.45rem 1rem;
   border-radius: 999px;
-  background: rgba(245, 207, 107, 0.1);
-  border: 1px solid rgba(245, 207, 107, 0.35);
-  color: #f5cf6b;
+  background: rgba(240, 184, 78, 0.1);
+  border: 1px solid rgba(240, 184, 78, 0.35);
+  color: #ea9f31;
   font-weight: 700;
   font-size: 0.8rem;
   cursor: pointer;
@@ -51,7 +51,7 @@
 
   &:hover {
     border-color: var(--gold);
-    box-shadow: 0 0 12px rgba(245, 207, 107, 0.35);
+    box-shadow: 0 0 12px rgba(240, 184, 78, 0.35);
   }
 }
 
@@ -74,7 +74,7 @@
   font-weight: 900;
   text-transform: uppercase;
   color: var(--gold-lt);
-  background: rgba(231, 181, 63, 0.1);
+  background: rgba(234, 159, 49, 0.1);
   border: 0.8px solid var(--gold-lt);
   border-radius: 999px;
   padding: 4px 12px;
@@ -135,7 +135,7 @@
   background:
     radial-gradient(
       circle at 50% 50%,
-      rgba(231, 181, 63, 0.1),
+      rgba(234, 159, 49, 0.1),
       transparent 62%
     ),
     conic-gradient(
@@ -148,9 +148,9 @@
     );
   padding: clamp(8px, 2.4vw, 14px);
   box-shadow:
-    0 0 0 2px rgba(231, 181, 63, 0.25),
+    0 0 0 2px rgba(234, 159, 49, 0.25),
     0 18px 60px -12px rgba(0, 0, 0, 0.8),
-    0 0 70px -20px rgba(231, 181, 63, 0.5);
+    0 0 70px -20px rgba(234, 159, 49, 0.5);
 }
 
 .wheel-inner {
@@ -189,7 +189,7 @@
 
 // Golden divider lines between wedges (stroke on each segment path)
 .seg-group path {
-  stroke: rgba(231, 181, 63, 0.35);
+  stroke: rgba(234, 159, 49, 0.35);
   stroke-width: 0.8px;
 }
 
@@ -209,10 +209,10 @@
 @keyframes segWinPulse {
   0%,
   100% {
-    filter: drop-shadow(0 0 4px rgba(231, 181, 63, 0.6));
+    filter: drop-shadow(0 0 4px rgba(234, 159, 49, 0.6));
   }
   50% {
-    filter: drop-shadow(0 0 14px rgba(231, 181, 63, 0.95));
+    filter: drop-shadow(0 0 14px rgba(234, 159, 49, 0.95));
   }
 }
 
@@ -252,7 +252,7 @@
   border: 3px solid rgba(10, 15, 29, 0.85);
   box-shadow:
     0 8px 24px -6px rgba(0, 0, 0, 0.9),
-    0 0 28px -4px rgba(231, 181, 63, 0.7),
+    0 0 28px -4px rgba(234, 159, 49, 0.7),
     inset 0 2px 6px rgba(255, 255, 255, 0.45);
   transition:
     transform 0.12s,
@@ -287,7 +287,7 @@
   text-transform: uppercase;
 }
 
-// Pointer "nob" — CSS border-triangle pointing down into the wheel, with a
+// Pointer "nob" â€” CSS border-triangle pointing down into the wheel, with a
 // gold ball resting on top (exact replica of rushplays.com/spin).
 .wheel-pointer {
   position: absolute;
@@ -303,7 +303,7 @@
   z-index: 7;
   pointer-events: none;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55))
-    drop-shadow(0 0 8px rgba(231, 181, 63, 0.7));
+    drop-shadow(0 0 8px rgba(234, 159, 49, 0.7));
 
   &::after {
     content: "";
@@ -320,7 +320,7 @@
       var(--gold-dk)
     );
     box-shadow:
-      0 0 12px rgba(231, 181, 63, 0.9),
+      0 0 12px rgba(234, 159, 49, 0.9),
       inset 0 1px 2px rgba(255, 255, 255, 0.6);
     transform: translateX(-9px);
   }
@@ -381,7 +381,7 @@
   border-radius: 16px;
 }
 
-// Stat cards (FREE SPINS / MAIN / BONUS) — exact replica of rushplays.com/spin
+// Stat cards (FREE SPINS / MAIN / BONUS) â€” exact replica of rushplays.com/spin
 .stat-grid {
   width: 100%;
   display: grid;
@@ -501,7 +501,7 @@
   flex: 1 1 0;
   min-width: 0;
   height: 48px;
-  border: 1px solid rgba(231, 181, 63, 0.4);
+  border: 1px solid rgba(234, 159, 49, 0.4);
   border-radius: 12px;
   overflow: hidden;
   background: rgba(10, 15, 29, 0.7);
@@ -535,7 +535,7 @@
   transition: background-color 0.2s;
 
   &:hover:not(:disabled) {
-    background: rgba(231, 181, 63, 0.12);
+    background: rgba(234, 159, 49, 0.12);
   }
 
   &:disabled {
@@ -565,11 +565,11 @@
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 15px rgba(231, 181, 63, 0.35);
+  box-shadow: 0 4px 15px rgba(234, 159, 49, 0.35);
 
   &:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(231, 181, 63, 0.5);
+    box-shadow: 0 6px 20px rgba(234, 159, 49, 0.5);
   }
 
   &:active:not(:disabled) {
@@ -632,11 +632,11 @@
 }
 
 .modal {
-  border-top: 2px solid var(--gold, #e7b53f);
+  border-top: 2px solid var(--gold, #ea9f31);
 }
 
 .spin-btn {
-  background: linear-gradient(135deg, #f5cf6b, #e7b53f 60%, #b8881f);
+  background: linear-gradient(135deg, #ea9f31, #ea9f31 60%, #b8881f);
   color: #0a0f1d;
   font-weight: 800;
   padding: 0.65rem 1.5rem;

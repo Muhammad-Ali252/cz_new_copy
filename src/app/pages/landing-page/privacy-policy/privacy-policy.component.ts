@@ -14,7 +14,7 @@ import { LoaderService } from '../../../Services/loader-service.service';
 })
 export class PrivacyPolicyComponent {
   constructor(
-    private location: Location,
+    // private location: Location,
     private loaderService: LoaderService,
   ) {}
   ngAfterViewInit(): void {

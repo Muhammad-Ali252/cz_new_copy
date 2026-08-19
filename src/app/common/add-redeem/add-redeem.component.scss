@@ -1,14 +1,18 @@
-@keyframes marquee {
-  0%   { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
+﻿@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 .animate-marquee {
   display: inline-block;
   will-change: transform;
   animation: marquee linear infinite;
-  animation-duration: 10s;   /* slower */
-  animation-delay: -15s;     /* start mid-run so it shows immediately */
+  animation-duration: 10s; /* slower */
+  animation-delay: -15s; /* start mid-run so it shows immediately */
 }
 .form-group {
   margin-bottom: 1rem;
@@ -365,7 +369,7 @@
 
 .modal-card {
   background: #13192e;
-  border: 1px solid rgba(245, 207, 107, 0.15);
+  border: 1px solid rgba(240, 184, 78, 0.15);
   border-radius: 20px;
   padding: 24px;
   width: 100%;
@@ -411,7 +415,7 @@
     transition: color 0.2s;
 
     &:hover {
-      color: #f5cf6b;
+      color: #ea9f31;
     }
   }
 }
@@ -434,8 +438,8 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: rgba(245, 207, 107, 0.08);
-  border: 1px solid rgba(245, 207, 107, 0.2);
+  background: rgba(240, 184, 78, 0.08);
+  border: 1px solid rgba(240, 184, 78, 0.2);
   border-radius: 12px;
   padding: 14px;
   color: #94a3b8;
@@ -443,13 +447,13 @@
   margin-bottom: 16px;
 
   .font-mono {
-    color: #f5cf6b;
+    color: #ea9f31;
   }
 
   button {
     background: transparent;
     border: none;
-    color: #f5cf6b;
+    color: #ea9f31;
     cursor: pointer;
     padding: 4px;
     font-size: 14px;
@@ -478,7 +482,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #f5cf6b;
+    color: #ea9f31;
     font-weight: 800;
 
     .text-gray-500 {
@@ -489,7 +493,7 @@
 
   .refresh-icon {
     cursor: pointer;
-    color: #f5cf6b;
+    color: #ea9f31;
     font-size: 13px;
     transition: opacity 0.2s;
 
@@ -506,7 +510,7 @@
   span {
     width: 5px;
     height: 5px;
-    background: #f5cf6b;
+    background: #ea9f31;
     border-radius: 50%;
     animation: dotBounce 0.6s infinite alternate;
 
@@ -654,7 +658,7 @@
     }
 
     &:focus {
-      border-color: #f5cf6b;
+      border-color: #ea9f31;
     }
   }
 
@@ -677,7 +681,7 @@
   left: 0;
   right: 0;
   background: #0f1423;
-  border: 1px solid rgba(245, 207, 107, 0.25);
+  border: 1px solid rgba(240, 184, 78, 0.25);
   border-radius: 12px;
   max-height: 150px;
   overflow-y: auto;
@@ -696,7 +700,7 @@
     transition: background 0.15s;
 
     &:hover {
-      background: rgba(245, 207, 107, 0.1);
+      background: rgba(240, 184, 78, 0.1);
     }
   }
 }
@@ -710,7 +714,7 @@
 
 .btn-gold-modal {
   width: 100%;
-  background: linear-gradient(180deg, #f5cf6b, #c8901a);
+  background: linear-gradient(180deg, #ea9f31, #a07824);
   color: #2e2206;
   border: none;
   border-radius: 12px;
@@ -724,7 +728,7 @@
   justify-content: center;
   gap: 10px;
   transition: all 0.2s;
-  box-shadow: 0 8px 24px rgba(245, 207, 107, 0.2);
+  box-shadow: 0 8px 24px rgba(240, 184, 78, 0.2);
 
   &:hover {
     filter: brightness(1.1);

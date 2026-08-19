@@ -1,4 +1,4 @@
-/* KYC Popup - Matching Casinoze Gold Theme */
+﻿/* KYC Popup - Matching Casinoze Gold Theme */
 .kyc-popup-backdrop {
   position: fixed;
   inset: 0;
@@ -33,7 +33,7 @@
     left: 25%;
     right: 25%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #f5bc3f, transparent);
+    background: linear-gradient(90deg, transparent, #ea9f31, transparent);
   }
 }
 
@@ -79,13 +79,13 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(245, 188, 63, 0.12);
+  background: rgba(234, 159, 49, 0.12);
 }
 
 .kyc-popup-icon {
   width: 1.5rem;
   height: 1.5rem;
-  color: #f5bc3f;
+  color: #ea9f31;
 }
 
 /* Title */
@@ -118,7 +118,7 @@
   padding: 0.6rem;
   border: none;
   border-radius: 0.5rem;
-  background: linear-gradient(135deg, #f9cf4b 0%, #d59c1d 100%) !important;
+  background: linear-gradient(135deg, #ea9f31 0%, #c4871a 100%) !important;
   color: #050811 !important;
   font-family: "Impact", "Arial Black", sans-serif !important;
   font-weight: 900;
@@ -130,7 +130,7 @@
 
   &:hover {
     opacity: 0.95;
-    box-shadow: 0 0 20px rgba(249, 207, 75, 0.3);
+    box-shadow: 0 0 20px rgba(240, 184, 78, 0.3);
   }
 
   &:active {

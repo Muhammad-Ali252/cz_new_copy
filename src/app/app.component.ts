@@ -1,4 +1,4 @@
-import { isPlatformBrowser } from '@angular/common';
+﻿import { isPlatformBrowser } from '@angular/common';
 
 import { ChangePasswordComponent } from './pages/change-password/change-password/change-password.component';
 import {
@@ -135,29 +135,29 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
       .subscribe((event: NavigationEnd) => {
         this.handleRouteChange(event.urlAfterRedirects);
 
-        // // ✅ Meta Pixel PageView
+        // // âœ… Meta Pixel PageView
         // if (this.isBrowser && typeof fbq === 'function') {
         //   fbq('track', 'PageView');
         // }
         if (this.isBrowser) {
-          // ✅ Meta Pixel PageView (Existing)
+          // âœ… Meta Pixel PageView (Existing)
           if (typeof fbq === 'function') {
             fbq('track', 'PageView');
           }
 
-          // ✅ Google Analytics PageView (Add This)
+          // âœ… Google Analytics PageView (Add This)
           if (typeof gtag === 'function') {
             gtag('config', 'G-TZ82X0Q91D', {
               page_path: event.urlAfterRedirects,
             });
           }
 
-          // ✅ TikTok Pixel PageView (Add This)
+          // âœ… TikTok Pixel PageView (Add This)
           if (typeof (window as any).ttq !== 'undefined') {
             (window as any).ttq.page();
           }
 
-          // ✅ Snapchat Pixel PageView (Add This)
+          // âœ… Snapchat Pixel PageView (Add This)
           if (typeof (window as any).snaptr !== 'undefined') {
             (window as any).snaptr('track', 'PAGE_VIEW');
           }
@@ -323,7 +323,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
   //   // always work with the router URL, strip query params
   //   const path = (url ?? this.router.url).split('?')[0];
 
-  //   // ↓ skip every route that *starts with* /check
+  //   // â†“ skip every route that *starts with* /check
   //   //     (so /check, /checkpayment, /checked, /check/foo, etc.)
   //   if (path.startsWith('/check')) {
   //     return;           // do not redirect
@@ -349,8 +349,8 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
       //   }
       //   case 'denied': {
       //     console.log('denied');
-      //     // ❌ DO NOT retry permission here
-      //     // ✅ Instead show manual instruction UI
+      //     // âŒ DO NOT retry permission here
+      //     // âœ… Instead show manual instruction UI
       //     setTimeout(() => {
       //       this.showRetryPopup(false);
       //     }, 5000);
@@ -499,11 +499,11 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
 
     Swal.fire({
       title:
-        '<span style="color: #e7b53f; font-family: \'Plus Jakarta Sans\', sans-serif; font-weight: 700;">Enable Notifications</span>',
+        '<span style="color: #EA9F31; font-family: \'Plus Jakarta Sans\', sans-serif; font-weight: 700;">Enable Notifications</span>',
       html: `
       <div class="flex flex-col items-center justify-center pt-3 pb-2 text-center" style="font-family: 'Plus Jakarta Sans', sans-serif;">
         <div class="w-20 h-20 bg-gradient-to-tr from-[rgba(231,181,63,0.04)] to-[rgba(231,181,63,0.12)] border-2 border-[rgba(231,181,63,0.25)] rounded-full flex items-center justify-center mb-5 animate-bounce shadow-inner">
-          <span class="material-icons text-[#e7b53f] text-4xl">notifications_active</span>
+          <span class="material-icons text-[#EA9F31] text-4xl">notifications_active</span>
         </div>
 
         <p style="color: #94a3b8; font-size: 0.82rem; max-width: 280px; margin-bottom: 1.25rem; font-weight: 500; line-height: 1.5;">
@@ -511,7 +511,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
         </p>
 
         <div class="w-full text-left p-4 rounded-xl"
-             style="background: #080c10; border: 1px solid rgba(231, 181, 63, 0.15); color: #e2e8f0; font-size: 0.78rem; line-height: 1.4;">
+             style="background: #080c10; border: 1px solid rgba(234, 159, 49, 0.15); color: #e2e8f0; font-size: 0.78rem; line-height: 1.4;">
           ${this.modalText}
         </div>
       </div>
@@ -530,18 +530,18 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
         actions: 'flex flex-col w-full gap-1 mt-4',
       },
       didOpen: (popup) => {
-        popup.style.borderColor = 'rgba(231, 181, 63, 0.25)';
+        popup.style.borderColor = 'rgba(234, 159, 49, 0.25)';
         const confirmBtn = popup.querySelector('.swal2-confirm') as HTMLElement;
         const cancelBtn = popup.querySelector('.swal2-cancel') as HTMLElement;
 
         if (confirmBtn) {
-          confirmBtn.style.background = '#e7b53f';
+          confirmBtn.style.background = '#EA9F31';
           confirmBtn.style.border = 'none';
           confirmBtn.style.color = '#0a0f1d';
           confirmBtn.onmouseover = () =>
-            (confirmBtn.style.background = '#f5cf6b');
+            (confirmBtn.style.background = '#EA9F31');
           confirmBtn.onmouseout = () =>
-            (confirmBtn.style.background = '#e7b53f');
+            (confirmBtn.style.background = '#EA9F31');
         }
         if (cancelBtn) {
           cancelBtn.style.border = '1px solid rgba(148, 163, 184, 0.15)';
@@ -591,14 +591,14 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
 
   //     const permission = Notification.permission;
 
-  //     // CASE 1: Already allowed → directly init Firebase
+  //     // CASE 1: Already allowed â†’ directly init Firebase
   //     if (permission === 'granted') {
   //       const token = await this._firebaseService.init();
   //       this.sendfcmToken(token);
   //       return;
   //     }
 
-  //     // CASE 2: Not decided yet → request permission
+  //     // CASE 2: Not decided yet â†’ request permission
   //     if (permission === 'default') {
   //       const result = await Notification.requestPermission();
 
@@ -620,7 +620,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
   //       return;
   //     }
 
-  //     // CASE 3: Denied → no popup will ever show
+  //     // CASE 3: Denied â†’ no popup will ever show
   //     if (permission === 'denied') {
   //       console.log('Notifications blocked by user');
 
@@ -804,7 +804,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
   //     const result = await this.pwaInstall.promptInstall();
   //     if (result === 'unavailable') {
   //       this.toastr.info(
-  //         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
+  //         'To install: open your browser menu (â‹® or â€¦) â†’ "Install app" or "Add to Home Screen".',
   //         'Install Casinoze',
   //         { timeOut: 6000, positionClass: 'toast-top-center' },
   //       );
@@ -840,7 +840,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
               <p class="mb-4 text-gray-300">To Get App, follow these steps:</p>
               <div class="bg-black/20 p-4 rounded-xl text-left text-sm space-y-2 border border-white/10">
                 <ol class="list-decimal list-inside space-y-1 opacity-80">
-                  <li>open your browser menu (⋮) and tap share button(📤).</li>
+                  <li>open your browser menu (â‹®) and tap share button(ðŸ“¤).</li>
                   <li>Select "Add to Home Screen".</li>
                 </ol>
               </div>
@@ -864,7 +864,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
 
       if (result === 'unavailable') {
         // this.toastr.info(
-        //   'To install: open your browser menu (⋮) and tap "Install app".',
+        //   'To install: open your browser menu (â‹®) and tap "Install app".',
         //   'Install App',
         //   { timeOut: 6000, positionClass: 'toast-top-center' },
         // );
@@ -876,7 +876,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
               <p class="mb-4 text-gray-300">To install:</p>
               <div class="bg-black/20 p-4 rounded-xl text-left text-sm space-y-2 border border-white/10">
                 <ol class="list-decimal list-inside space-y-1 opacity-80">
-                  <li>open your browser menu (⋮)</li>
+                  <li>open your browser menu (â‹®)</li>
                   <li>Tap "Install app" or "Add to Home Screen".</li>
                 </ol>
               </div>
@@ -929,7 +929,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     // }, 60000);
   }
 
-  // 👇 Resize listener
+  // ðŸ‘‡ Resize listener
   @HostListener('window:resize')
   onResize() {
     if (this.isBrowser) {
@@ -1037,42 +1037,42 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     if (os === 'iOS') {
       this.modalText = `
       <div class="text-xs text-slate-300" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-        <p class="font-bold text-[#e7b53f] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
-          🍎 Apple iOS Settings
+        <p class="font-bold text-[#EA9F31] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
+          ðŸŽ Apple iOS Settings
         </p>
         <ol class="list-decimal list-inside space-y-2 pl-1 style-list" style="color: #94a3b8;">
           <li>Open iPhone <span style="color: #ffffff; font-weight: 600;">Settings</span></li>
           <li>Go to <span style="color: #ffffff; font-weight: 600;">Notifications</span></li>
-          <li>Select <span style="color: #e7b53f; font-weight: 600;">Casinoze</span> from the app list</li>
+          <li>Select <span style="color: #EA9F31; font-weight: 600;">Casinoze</span> from the app list</li>
           <li>Toggle <span class="font-bold text-emerald-400">Allow Notifications</span></li>
         </ol>
-        <p class="mt-4 pt-2.5 border-t text-[11px] text-slate-500 italic" style="border-top: 1px solid rgba(231, 181, 63, 0.15);">
-          Still blocked? Check: Settings → Safari → Notifications
+        <p class="mt-4 pt-2.5 border-t text-[11px] text-slate-500 italic" style="border-top: 1px solid rgba(234, 159, 49, 0.15);">
+          Still blocked? Check: Settings â†’ Safari â†’ Notifications
         </p>
       </div>
     `;
     } else if (os === 'Android') {
       this.modalText = `
       <div class="text-xs text-slate-300" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-        <p class="font-bold text-[#e7b53f] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
-          📱 Mobile (Android Chrome)
+        <p class="font-bold text-[#EA9F31] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
+          ðŸ“± Mobile (Android Chrome)
         </p>
         <ol class="list-decimal list-inside space-y-2 pl-1 style-list" style="color: #94a3b8;">
-          <li>Tap the <span style="color: #ffffff; font-weight: 600;">⋮</span> icon at top-right</li>
-          <li>Open <span style="color: #ffffff; font-weight: 600;">Settings / Info</span> (ⓘ)</li>
+          <li>Tap the <span style="color: #ffffff; font-weight: 600;">â‹®</span> icon at top-right</li>
+          <li>Open <span style="color: #ffffff; font-weight: 600;">Settings / Info</span> (â“˜)</li>
           <li>Navigate to <span style="color: #ffffff; font-weight: 600;">Permissions</span></li>
-          <li>Set <span class="font-bold text-emerald-400">Notifications → Allow</span></li>
+          <li>Set <span class="font-bold text-emerald-400">Notifications â†’ Allow</span></li>
         </ol>
       </div>
     `;
     } else {
       this.modalText = `
       <div class="text-xs text-slate-300" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-        <p class="font-bold text-[#e7b53f] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
-          💻 Desktop (Google Chrome)
+        <p class="font-bold text-[#EA9F31] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
+          ðŸ’» Desktop (Google Chrome)
         </p>
         <ol class="list-decimal list-inside space-y-2 pl-1 style-list" style="color: #94a3b8;">
-          <li>Click the <span style="color: #ffffff; font-weight: 600;">ⓘ / 🔒 Lock</span> on address bar</li>
+          <li>Click the <span style="color: #ffffff; font-weight: 600;">â“˜ / ðŸ”’ Lock</span> on address bar</li>
           <li>Open <span style="color: #ffffff; font-weight: 600;">Site Settings</span> list</li>
           <li>Locate <span style="color: #ffffff; font-weight: 600;">Notifications</span> menu</li>
           <li>Change dropdown selector to <span class="font-bold text-emerald-400">Allow</span></li>

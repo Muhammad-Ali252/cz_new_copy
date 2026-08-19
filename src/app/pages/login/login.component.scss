@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    GLOBAL VIEWPORT BACKDROP MODAL LAYOUT
    ========================================================================== */
 .login-page {
@@ -54,7 +54,7 @@
     left: 25%;
     right: 25%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #f5bc3f, transparent);
+    background: linear-gradient(90deg, transparent, #ea9f31, transparent);
   }
 }
 
@@ -195,7 +195,7 @@
   &:focus {
     border-color: rgba(255, 255, 255, 0.25);
     background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 0 0 3px rgba(245, 188, 63, 0.1);
+    box-shadow: 0 0 0 3px rgba(234, 159, 49, 0.1);
   }
 
   &::placeholder {
@@ -252,12 +252,12 @@ input:-webkit-autofill:active {
 .remember-checkbox {
   width: 0.95rem;
   height: 0.95rem;
-  accent-color: #f5bc3f;
+  accent-color: #ea9f31;
   cursor: pointer;
 }
 
 .forgot-link {
-  color: #f5bc3f;
+  color: #ea9f31;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
@@ -271,7 +271,7 @@ input:-webkit-autofill:active {
   border: none;
   background: transparent;
   padding: 0;
-  color: #f5bc3f;
+  color: #ea9f31;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -286,7 +286,7 @@ input:-webkit-autofill:active {
   border: none;
   background: transparent;
   padding: 0;
-  color: #f5bc3f;
+  color: #ea9f31;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -307,7 +307,7 @@ input:-webkit-autofill:active {
   padding: 0.5rem;
   border: none;
   border-radius: 0.5rem;
-  background: linear-gradient(135deg, #f9cf4b 0%, #d59c1d 100%) !important;
+  background: linear-gradient(135deg, #ea9f31 0%, #c4871a 100%) !important;
   color: #050811 !important;
 
   /* Applies exact match typography styling for the action button */
@@ -321,7 +321,7 @@ input:-webkit-autofill:active {
 
   &:hover:not(:disabled) {
     opacity: 0.95;
-    box-shadow: 0 0 20px rgba(249, 207, 75, 0.3);
+    box-shadow: 0 0 20px rgba(240, 184, 78, 0.3);
   }
 
   &:active:not(:disabled) {
@@ -399,7 +399,7 @@ input:-webkit-autofill:active {
 }
 
 .signup-text a {
-  color: #f5bc3f;
+  color: #ea9f31;
   text-decoration: none;
   font-weight: 600;
 

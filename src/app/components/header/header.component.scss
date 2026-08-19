@@ -1,4 +1,4 @@
-/* ===== Base Headers ===== */
+﻿/* ===== Base Headers ===== */
 .mobile-header,
 .desktop-header {
   background: #0b0f1a;
@@ -162,18 +162,18 @@
 }
 
 .bonus-pill-mobile {
-  border-color: #e7b53f;
+  border-color: #ea9f31;
 }
 
 .bonus-amount {
-  color: #e7b53f !important;
+  color: #ea9f31 !important;
 }
 
 .notification-badge-mobile {
   position: absolute;
   top: 2px;
   right: 2px;
-  background: #e7b53f;
+  background: #ea9f31;
   color: #000;
   font-size: 0.55rem;
   font-weight: 800;
@@ -187,7 +187,7 @@
 }
 
 .join-now-btn {
-  background: linear-gradient(to bottom right, #f5cf6b, #c8901a);
+  background: linear-gradient(to bottom right, #ea9f31, #a07824);
   color: #000000;
   font-size: 0.7rem;
   font-weight: 800;
@@ -231,11 +231,11 @@
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  background: #e7b53f;
+  background: #ea9f31;
   color: #0a0f1d;
   font-weight: 900;
   font-size: 12px !important;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   border: none;
   border-radius: 12px;
   padding: 0.45rem 0.9rem;
@@ -244,7 +244,7 @@
   letter-spacing: 0.1em;
 
   &:hover {
-    background: #f5cf6b;
+    background: #ea9f31;
   }
 }
 
@@ -261,7 +261,7 @@
   font-size: 0.8rem;
 
   &:hover {
-    border-color: #f5cf6b;
+    border-color: #ea9f31;
   }
 }
 
@@ -289,14 +289,14 @@
 }
 
 .dot-gold {
-  background: #e7b53f;
+  background: #ea9f31;
 }
 
 .bonus-wallet-pill {
-  border-color: #e7b53f;
+  border-color: #ea9f31;
 
   &:hover {
-    border-color: #f5cf6b;
+    border-color: #ea9f31;
   }
 }
 
@@ -315,7 +315,7 @@
   transition: color 0.2s;
 
   &:hover {
-    color: #f5cf6b;
+    color: #ea9f31;
   }
 }
 
@@ -323,7 +323,7 @@
   position: absolute;
   top: -2px;
   right: -2px;
-  background: #e7b53f;
+  background: #ea9f31;
   color: #fff;
   font-size: 0.55rem;
   font-weight: 700;
@@ -460,7 +460,7 @@
 }
 
 .modal-gradient-wrapper {
-  background: linear-gradient(135deg, #f5cf6b 0%, #854d0e 100%);
+  background: linear-gradient(135deg, #ea9f31 0%, #6b5110 100%);
   padding: 2px;
   border-radius: 18px;
   width: 90%;
@@ -556,7 +556,7 @@
 }
 
 .step-number {
-  background: #f5cf6b;
+  background: #ea9f31;
   color: #000;
   width: 24px;
   height: 24px;
@@ -572,7 +572,7 @@
   border-radius: 13px;
   cursor: pointer;
   transition: 0.3s ease;
-  background: linear-gradient(to bottom right, #f5cf6b 0%, #854d0e 30%);
+  background: linear-gradient(to bottom right, #ea9f31 0%, #6b5110 30%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -582,7 +582,7 @@
   width: 100%;
 
   &:hover {
-    background-color: #f5cf6b;
+    background-color: #ea9f31;
     box-shadow: 0 0 15px rgba(234, 179, 8, 0.3);
     outline: none;
   }
