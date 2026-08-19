@@ -297,7 +297,8 @@
 }
 
 .add-btn {
-  background: var(--gradient);
+  background: #ea9f31;
+  font-weight: 600;
 }
 .Add_Bal {
   z-index: 999;
@@ -714,13 +715,13 @@
 
 .btn-gold-modal {
   width: 100%;
-  background: linear-gradient(180deg, #ea9f31, #a07824);
+  background: #ea9f31;
   color: #2e2206;
   border: none;
   border-radius: 12px;
   padding: 16px;
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.06em;
   cursor: pointer;
   display: flex;

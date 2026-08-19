@@ -24,7 +24,7 @@
 }
 
 .btn {
-  background: linear-gradient(135deg, #ea9f31 0%, #d49e27 100%);
+  background: #ea9f31;
   border: none;
   border-radius: 50%;
   padding: 0;
@@ -52,7 +52,8 @@
 
 .download-btn {
   background: var(--gradient);
-  color: white;
+  color: #050811;
+  font-weight: 600;
   padding: 12px 24px;
   border-radius: 9999px;
   display: flex;

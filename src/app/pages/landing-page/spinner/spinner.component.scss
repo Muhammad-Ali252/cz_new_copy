@@ -429,16 +429,16 @@
   background: var(--main-color2);
   border: none;
   border-radius: 0.5rem;
-  color: black;
-  font-weight: 500;
+  color: #050811;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+  box-shadow: 0 0 10px rgba(234, 159, 49, 0.5);
   margin-top: 0.313rem;
 }
 
 .center-spin-button:hover {
-  background: #0891b2;
+  background: #c4871a;
   transform: translateY(-1px);
 }
 
@@ -594,13 +594,13 @@
 
 .decrement-btn,
 .increment-btn {
-  background: #4b0082;
+  background: #ea9f31;
   border: none;
   padding: 0.5rem 1rem;
   cursor: pointer;
   font-size: 1.2rem;
-  font-weight: bold;
-  color: #ffffff;
+  font-weight: 600;
+  color: #050811;
   transition: background-color 0.3s;
 }
 

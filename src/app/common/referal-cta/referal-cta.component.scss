@@ -56,10 +56,11 @@ $border-base: #004d53; // The darker teal border base
 }
 
 .button-active {
-  background: var(--button-back);
+  background: #ea9f31;
+  font-weight: 600;
 
   &:hover {
-    background: var(--gradient);
+    background: #c4871a;
   }
 }
 
@@ -199,8 +200,8 @@ $border-base: #004d53; // The darker teal border base
 
 /* Button */
 .claim-btn {
-  background: linear-gradient(135deg, #FFD54F, #E99F30);
-  color: black;
+  background: #ea9f31;
+  color: #050811;
   font-weight: 600;
   padding: 8px 14px;
   border-radius: 8px;
