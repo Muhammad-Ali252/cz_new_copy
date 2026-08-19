@@ -27,7 +27,7 @@
   >
     <div
       (click)="isMobile() ? OnPlayNow(game) : null"
-      class="group mt-3 relative w-[115px] h-[165px] sm:w-[140px] sm:h-[210px] md:w-[190px] md:h-[225px] rounded-[15px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02]"
+      class="group mt-3 relative w-full max-w-[115px] sm:max-w-[140px] md:max-w-[190px] aspect-[115/165] sm:aspect-[140/210] md:aspect-[190/225] mx-auto rounded-[15px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02]"
     >
       <!-- Card Border -->
       <div
