@@ -22,10 +22,13 @@
   justify-content: center;
   background-color: rgba(255, 255, 255, 0.299);
   width: 600px;
-  height: 550px;
+  max-width: 100%;
+  min-height: 550px;
+  height: auto;
   border-radius: 20px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   padding-bottom: 2rem;
+  box-sizing: border-box;
 }
 
 // Profile section
@@ -171,7 +174,25 @@
         .row {
           flex-direction: column;
           gap: 15px;
+
+          .col-md-6 {
+            width: 100%;
+          }
         }
+
+        .btn-gradient {
+          margin-left: 0;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .form-section {
+    form {
+      .btn-gradient {
+        margin-left: 0;
       }
     }
   }

@@ -41,7 +41,7 @@
         <span class="text-yellow-400">$</span> {{ cardData.ticketprice }}
       </div>
 
-      <div class="absolute inset-0 text-white p-8 sm:p-6 top-0 sm:top-12">
+      <div class="absolute inset-0 text-white p-4 sm:p-6 top-0 sm:top-12">
         <div class="flex flex-col-reverse lg:flex-row justify-between gap-0 sm:gap-1 align-middle items-center">
           <div class="flex flex-col items-center m-auto">
             <!-- Title -->
@@ -82,7 +82,7 @@
 
             <!-- Scratch Area -->
             <div #scratchArea
-              class="relative w-[270px] aspect-[5/1] h-16 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg border-4 border-[#086873] shadow-2xl shadow-cyan-500/50 flex items-center justify-center mb-3 sm:mb-8 overflow-hidden modern-scratch-area"
+              class="relative w-[220px] sm:w-[270px] max-w-full aspect-[5/1] h-16 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg border-4 border-[#086873] shadow-2xl shadow-cyan-500/50 flex items-center justify-center mb-3 sm:mb-8 overflow-hidden modern-scratch-area"
               [ngClass]="{'scratching-shake': isScratching}">
 
               <!-- Scratch Canvas (default visible) -->

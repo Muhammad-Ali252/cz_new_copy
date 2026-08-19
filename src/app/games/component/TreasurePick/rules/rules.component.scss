@@ -127,23 +127,29 @@
 }
 @media (max-width: 480px) {
   .para {
-    padding: 0rem 6.5rem;
-    font-size: 10px;
+    padding: 0 1.5rem;
+    font-size: 12px;
   }
 }
 @media (max-width: 385px) {
   .para {
-    padding: 0rem 6.5rem;
-    font-size: 10px;
+    padding: 0 1rem;
+    font-size: 11px;
   }
   .rules-content h2 {
     margin-bottom: 0;
     font-size: 1.5rem;
   }
 }
+@media (max-width: 360px) {
+  .para {
+    padding: 0 0.75rem;
+    font-size: 11px;
+  }
+}
 @media (max-width: 320px) {
   .para {
-    padding: 0rem 4.5rem;
+    padding: 0 0.5rem;
     font-size: 10px;
   }
   .rules-content h2 {

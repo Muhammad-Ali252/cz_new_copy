@@ -396,3 +396,26 @@
 //     font-size: 0.85rem;
 //   }
 // }
+@media (max-width: 480px) {
+  .step-visual {
+    width: 16rem;
+    height: 15rem;
+  }
+
+  .step-visual svg {
+    width: 18rem;
+    height: 11rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .step-visual {
+    width: 14rem;
+    height: 13.5rem;
+  }
+
+  .step-visual svg {
+    width: 16rem;
+    height: 10rem;
+  }
+}

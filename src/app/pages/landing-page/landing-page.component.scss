@@ -116,6 +116,18 @@
   display: block;
 }
 
+@media (max-width: 480px) {
+  .footer-inner .brand__logo-img {
+    width: 70px !important;
+    height: 100px !important;
+  }
+
+  .footer-inner > div:first-child {
+    width: 70px !important;
+    height: 50px !important;
+  }
+}
+
 .header-container {
   background: #13192E33;
   position: absolute;
@@ -379,6 +391,36 @@ header {
 
   &.active {
     color: #f5cf6b;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-inner {
+    gap: 8px;
+  }
+
+  .footer-nav {
+    gap: 0.6rem;
+  }
+
+  .footer-nav-item {
+    font-size: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  .footer-copyright {
+    font-size: 0.55rem;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-right {
+    display: none;
+  }
+
+  .footer-nav {
+    gap: 0.4rem;
   }
 }
 

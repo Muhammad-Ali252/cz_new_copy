@@ -424,8 +424,8 @@
   </div>
 </div>
 
-<div class="min-w-full mb-12" *ngIf="viewMode == 'table'">
-  <div class="grid grid-cols-10 text-gray-400 text-sm mb-4 max-w-[98%] ml-4">
+<div class="min-w-full mb-12 overflow-x-auto" *ngIf="viewMode == 'table'">
+  <div class="grid grid-cols-10 text-gray-400 text-sm mb-4 max-w-[98%] ml-4 min-w-[900px]">
     <div>Sr No.</div>
     <div>Req No:</div>
     <div>Game</div>
@@ -441,7 +441,7 @@
   <div
     (scroll)="onTableViewScroll()"
     #gamesTable
-    class="space-y-2 h-[45dvh] overflow-y-scroll max-w-[98%] mx-auto show-scrollbar"
+    class="space-y-2 h-[45dvh] overflow-y-scroll max-w-[98%] mx-auto show-scrollbar min-w-[900px]"
     *ngIf="filteredGames.length > 0; else noRecord"
   >
     <div

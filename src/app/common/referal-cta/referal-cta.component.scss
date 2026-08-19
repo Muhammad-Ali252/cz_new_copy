@@ -500,8 +500,14 @@ $accent-gold: #f4c23b;         // Selected luxury gold for metrics and top highl
   padding: 30px;
   color: $text-main;
   position: relative;
-  overflow: hidden; /* CRUCIAL: Clips the top gold reflection to the border-radius */
+  overflow-x: hidden; /* CRUCIAL: Clips the top gold reflection to the border-radius */
+  overflow-y: auto;
+  max-height: 90vh;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+
+  @media (max-width: 480px) {
+    padding: 18px;
+  }
 
   /* --- The Gold Top-Border Reflection Highlight --- */
   &::before {

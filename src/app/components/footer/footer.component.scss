@@ -273,6 +273,26 @@
   }
 }
 
+@media (max-width: 360px) {
+  .mobile-bottom-nav {
+    padding: 0 0.1rem 0.3rem;
+  }
+
+  .bottom-nav-item {
+    min-width: 46px;
+    padding: 0.2rem 0.25rem;
+  }
+
+  .bottom-nav-label {
+    font-size: 7px !important;
+  }
+
+  .deposit-fab {
+    width: 46px;
+    height: 46px;
+  }
+}
+
 /* ===== Landing Page Footer Bar (Centered Links) ===== */
 .landing-footer-bar {
   position: relative;
@@ -289,6 +309,10 @@
   @media (max-width: 768px) {
     left: 0;
     width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    padding: 0 0.75rem;
   }
 }
 
@@ -344,6 +368,10 @@
   /* Dashboard, Wallet ke darmiyan spacing */
   flex: 2;
   /* Center area ko weight dega taaki exact center me rahe */
+
+  @media (max-width: 480px) {
+    gap: 0.75rem;
+  }
 }
 
 .footer-nav-item {
@@ -417,5 +445,55 @@
     transform: scale(0.9);
     opacity: 0.4;
     box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+/* ===== Landing footer bar: narrow-screen fit ===== */
+@media (max-width: 480px) {
+  .landing-footer-bar {
+    padding: 0 0.75rem;
+  }
+
+  .footer-inner {
+    height: auto;
+    min-height: 50px;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.5rem 0;
+  }
+
+  .footer-brand {
+    flex: 0 0 auto;
+
+    .w-\[129px\] {
+      width: 96px !important;
+    }
+  }
+
+  .footer-nav {
+    flex: 1 1 auto;
+    gap: 0.9rem;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-right {
+    flex: 0 0 auto;
+  }
+
+  .footer-copyright {
+    font-size: 0.55rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-copyright span:not(.copyright-dot) {
+    font-size: 0.5rem;
+  }
+
+  .footer-nav-item {
+    font-size: 0.52rem;
   }
 }

@@ -360,6 +360,7 @@
   opacity: 1;
   z-index: 995;
   background: rgba(0, 0, 0, 0.8);
+  overflow-y: auto;
 }
 
 .modal-card {
@@ -369,7 +370,16 @@
   padding: 24px;
   width: 100%;
   max-width: 28rem;
+  max-height: 90vh;
+  overflow-y: auto;
   color: #f1f5f9;
+}
+
+@media (max-width: 480px) {
+  .modal-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
 }
 
 .modal-header {

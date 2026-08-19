@@ -101,6 +101,17 @@
 
   .balance-pill-mobile {
     padding: 0.35rem 0.4rem;
+    font-size: 0.62rem;
+  }
+
+  .mobile-right-actions {
+    gap: 0.25rem;
+  }
+
+  .mobile-menu-btn,
+  .icon-btn-mobile {
+    width: 30px;
+    height: 30px;
   }
 }
 
@@ -416,6 +427,12 @@
   padding: 30px;
   color: #fff;
   position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  @media (max-width: 480px) {
+    padding: 18px;
+  }
 }
 
 .close-btn {
@@ -435,6 +452,11 @@
   margin-bottom: 25px;
   letter-spacing: 1px;
   font-size: 30px;
+
+  @media (max-width: 480px) {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
 }
 
 .link-wrapper {

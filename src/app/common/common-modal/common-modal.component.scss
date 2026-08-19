@@ -11,6 +11,9 @@
   z-index: 2000;
   backdrop-filter: blur(12px);
   animation: modalFadeIn 0.4s ease-out forwards;
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow-y: auto;
 }
 
 .modal-container {
@@ -19,12 +22,14 @@
   border-radius: 2rem;
   width: 92%;
   max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 2rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
     0 0 20px rgba(125, 231, 229, 0.05),
     inset 0 1px 1px rgba(255, 255, 255, 0.05);
   position: relative;
-  overflow: hidden;
   animation: modalScaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 
   &::before {
