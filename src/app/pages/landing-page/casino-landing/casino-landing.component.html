@@ -1,95 +1,77 @@
-<div class="mx-auto my-4 px-4 sm:px-6">
-  <div class="relative overflow-hidden border-b border-[#EAB308]/30 bg-[#0b2b0b] px-4 sm:px-6 py-3
-              flex items-center justify-between">
+<!-- Referral Bonus Banner -->
+<div class="px-3 sm:px-6 my-3 w-full">
+  <div class="relative overflow-hidden border border-[#EAB308]/40 bg-[#0b2b0b] px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-3 rounded-2xl shadow-lg w-full">
 
     <!-- Background Pattern -->
     <div class="absolute inset-0 opacity-10 pointer-events-none">
-      <div
-        class="w-full h-full bg-[repeating-linear-gradient(-45deg,transparent_0px,transparent_18px,rgba(255,255,255,.12)_19px,transparent_20px)]">
-      </div>
+      <div class="w-full h-full bg-[repeating-linear-gradient(-45deg,transparent_0px,transparent_18px,rgba(255,255,255,.12)_19px,transparent_20px)]"></div>
     </div>
 
-    <!-- Left -->
-    <div class="relative flex items-center gap-3 sm:gap-4">
-
-      <!-- Icon -->
-      <div class=" hidden md:block w-10 h-10 sm:w-12 sm:h-12 rounded-xl border border-[#8b7d2b]
-                  bg-[#1d3a12] flex items-center justify-center shadow-[0_0_12px_rgba(255,190,0,.25)]">
-            <span class="flex items-center justify-center w-full h-full text-lg sm:text-xl leading-none">
-                   🎁
-            </span>
+    <!-- Left Content -->
+    <div class="relative flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1">
+      <div class="hidden md:flex shrink-0 w-10 h-10 rounded-xl border border-[#8b7d2b] bg-[#1d3a12] items-center justify-center shadow-[0_0_12px_rgba(255,190,0,.25)]">
+        <span class="text-lg sm:text-xl leading-none">🎁</span>
       </div>
 
-      <!-- Text -->
-      <div class="leading-tight">
-
-        <!-- Mobile font smaller, Desktop same -->
-        <h3 class="font-bold uppercase tracking-wide text-[#ffd54d] text-xs sm:text-sm">
-          Claim <br class="sm:hidden">
-          Referral Bonus
+      <div class="leading-tight min-w-0">
+        <h3 class="font-bold uppercase tracking-wide text-[#ffd54d] text-xs sm:text-sm truncate">
+          Claim Referral Bonus
         </h3>
-
-        <!-- Desktop Only -->
         <div class="hidden md:block">
-          <p class="text-[#d7d7d7] text-sm">
+          <p class="text-[#d7d7d7] text-xs sm:text-sm truncate">
             Invite friends and
-            <span class="text-[#ffe35a] font-semibold"> Earn a {{refPercentage}}% bonus </span>
+            <span class="text-[#ffe35a] font-semibold">Earn a {{refPercentage}}% bonus</span>
             on each of their
-            <span class="text-[#ffe35a] font-semibold"> first {{refCount}} deposits! </span>
+            <span class="text-[#ffe35a] font-semibold">first {{refCount}} deposits!</span>
           </p>
         </div>
-
       </div>
-
     </div>
 
     <!-- Button -->
-    <button #referalButton class="relative z-10 bg-gradient-to-b from-[#E99F30] to-[#EBA030]
-             hover:brightness-110 text-black font-bold uppercase text-[10px] sm:text-sm rounded-lg
-             px-2 sm:px-3 py-2 shadow-[0_0_18px_rgba(245,184,43,.45)]transition" 
-             (click)="triggerReferalModal()">
-
-            Claim Bonus <span class="font-bold">→</span>
+    <button #referalButton 
+            class="relative z-10 shrink-0 whitespace-nowrap bg-gradient-to-b from-[#E99F30] to-[#EBA030] hover:brightness-110 text-black font-extrabold uppercase text-[11px] sm:text-xs md:text-sm rounded-xl px-3 sm:px-5 py-2 shadow-[0_0_15px_rgba(245,184,43,.4)] transition" 
+            (click)="triggerReferalModal()">
+      Claim Bonus <span class="font-bold">→</span>
     </button>
-
   </div>
 </div>
 
+<!-- Horizontal Sliding Carousel -->
+<div class="px-3 sm:px-6 my-2 w-full">
+  <div *ngIf="testimonialsImages.length > 0" 
+       class="relative w-full h-[140px] sm:h-[185px] md:h-[220px] lg:h-[245px] rounded-2xl overflow-hidden bg-black border border-[#EAB308]/40 shadow-xl">
 
-<div class="bg-game-purple">
-  <div *ngIf="testimonialsImages.length > 0" class="mx-auto my-6 md:my-2 px-4 sm:px-6 ">
-    <owl-carousel-o [options]="customOptions">
-      <ng-template carouselSlide *ngFor="let testimonial of testimonialsImages; let i = index">
+    <!-- Sliding Track Container -->
+    <div class="flex w-full h-full transition-transform duration-700 ease-in-out"
+         [style.transform]="'translateX(-' + (currentSlide * 100) + '%)'">
 
-        <div
-          class="relative mx-1 my-2 rounded-[1.7rem] h-[26vh] sm:h-[34vh] md:h-[34vh] overflow-hidden bg-black border border-[#EAB308]/30 ">
+      <!-- Single Slides -->
+      <div *ngFor="let testimonial of testimonialsImages; let i = index" 
+           class="w-full h-full shrink-0 relative">
 
-          <img [src]="testimonial.ImageBase64" [alt]="testimonial.Name" class="adjust-image" />
+        <!-- Banner Image -->
+        <img 
+          [src]="testimonial.ImageBase64" 
+          [alt]="testimonial.Name || testimonial.lookup" 
+          class="adjust-image"
+        />
 
-          <div class="absolute inset-0 bg-black/20 md:bg-black/10 z-10"></div>
+        <!-- Play Now Action Button -->
+        <!-- <div class="absolute bottom-2.5 left-2.5 sm:bottom-4 sm:left-5 md:bottom-5 md:left-6 z-20">
+          <button 
+            *ngIf="testimonial.Route"
+            class="bg-[#7de7e5] hover:bg-[#5cd0ce] text-black font-extrabold py-1 px-3 sm:py-1.5 sm:px-5 text-xs sm:text-sm rounded-lg shadow-md hover:scale-105 transition-transform"
+            (click)="onPlayNow(testimonial)">
+            Play Now!
+          </button>
+        </div> -->
 
-          <div
-            class="absolute left-0 top-0 h-full flex flex-col justify-center px-4 sm:px-6 md:pl-10 z-20 w-full sm:w-[70%] md:w-[60%] lg:w-[45%]">
-            <h2
-              class="text-[1.5rem] sm:text-2xl md:text-3xl lg:text-[2.5rem] font-bold text-yellow-300 drop-shadow-lg mb-1 sm:mb-2 leading-tight">
-              <!-- {{ testimonial.Name }} -->
-            </h2>
-          </div>
+      </div>
 
+    </div>
 
-          <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 md:bottom-10 md:left-10 z-20">
-            <!-- <button *ngIf="testimonial.Route"
-              class="--button bg-[#7de7e5] text-black font-bold py-2 px-4 md:px-6 text-xs sm:text-sm md:text-base rounded-md shadow-lg w-fit hover:scale-105 transition-transform mt-2"
-              (click)="onPlayNow(testimonial)">
-              Play Now!
-            </button> -->
-          </div>
-
-
-        </div>
-
-      </ng-template>
-    </owl-carousel-o>
   </div>
+
   <app-referal-cta #referalCta></app-referal-cta>
 </div>
