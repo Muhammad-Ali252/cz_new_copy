@@ -32,19 +32,11 @@
   </div>
   <div
     [ngClass]="[
-      router.url === '/dashboard/Plinko' ||
-      router.url === '/dashboard/Avaitar' ||
-      router.url === '/dashboard/Baccaret' ||
-      router.url === '/dashboard/Roulette' ||
-      router.url === '/dashboard/Mines' ||
-      router.url === '/dashboard/Keno' ||
-      router.url === '/dashboard/StackBuilder'
-        ? 'w-[100%]'
-        : 'w-[100%]',
+      isHiddenSidebarRoute() ? 'w-[100%]' : 'md:w-[calc(100%-240px)] w-[100%]',
+      'min-w-0',
       isSpinnerModule() ? 'lg:mb-0' : '',
     ]"
   >
-    <!-- : 'md:w-[calc(100%-240px)] w-[100%]', -->
     <div>
       <router-outlet></router-outlet>
     </div>

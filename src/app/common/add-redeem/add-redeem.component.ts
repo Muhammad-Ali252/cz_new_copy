@@ -440,11 +440,13 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
 
     // 3.
     const playerID = selectedplayer ? selectedplayer.PlayerId : 0;
+    const panelId = selectedplayer ? selectedplayer.PanelId : 0;
     return {
       gameName: this.selectedGame || 0,
       gameId: gameId,
       customerID: this.getCustomerID()?.toString(),
       playerID: playerID,
+      panelId:panelId
     };
   }
   isScoreLoading: boolean = false;
@@ -459,7 +461,7 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
         (response) => {
           if (response && response.responseCode === 200) {
             // this.currentScore = response?.data;
-            this.currentScore = Math.floor(response?.data);
+             this.currentScore = response?.data?.score ? Math.floor(Number(response.data.score)) : 0;
             this.isScoreLoading = false;
           } else if (response && response.responseCode === 400) {
             // When opening the redeem modal a 400 is expected in some cases.

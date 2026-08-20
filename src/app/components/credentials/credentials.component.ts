@@ -78,6 +78,11 @@ export class CredentialsComponent implements OnInit, OnDestroy {
   historyFilter: '24h' | '7d' | '30d' | '12m' = '24h';
 
   selectedWallet: 'main' | 'bonus' = 'main';
+  isBonusWalletSelected = false;
+
+  onWalletChange(): void {
+    this.isBonusWalletSelected = this.selectedWallet === 'bonus';
+  }
   promoCode: string = '';
 
   get hasGameAccount(): boolean {
@@ -291,6 +296,8 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     this.showAddScoreModal = true;
     this.currentScore = '';
     this.requestId = '';
+    this.selectedWallet = 'main';
+    this.isBonusWalletSelected = false;
     this.getScoreforAddding();
     // if (!this.isAddScoreDisable) {
     //   this.showAddScoreModal = true;
@@ -491,6 +498,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
       totalScore: this.updatedGivenScore.toString(),
       bonus: '0',
       requestId: this.requestId?.toString(),
+      requestType: this.selectedWallet === 'bonus' ? '2' : '1',
     };
   }
   tCode: string = '';
@@ -826,7 +834,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
         (response) => {
           if (response && response.responseCode === 200) {
             this.showBalance = true;
-            this.scoreValue = response?.data;
+           this.scoreValue = Math.floor(Number(response?.data?.score ?? 0));
             this.isGetScoreLoading = false;
             this.isGetScoreFailed400 = false;
           } else if (response && response.responseCode === 400) {
@@ -847,22 +855,39 @@ export class CredentialsComponent implements OnInit, OnDestroy {
       );
   }
   showScorePayload() {
-    // 1.
-    const bisOfferData = localStorage.getItem('bis_offer');
-    const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
+    // // 1.
+    // const bisOfferData = localStorage.getItem('bis_offer');
+    // const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
+
+    // // 2.
+    // const selectedGame = offerList.find(
+    //   (game: any) => game.GameName === this.gameName,
+    // );
+
+    // // 3.
+    // const gameId = selectedGame ? selectedGame.GameId : 0;
+
+    // panel id logic
+
+    // 1
+    const bisPlayerData = localStorage.getItem('bis_data');
+    const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
 
     // 2.
-    const selectedGame = offerList.find(
-      (game: any) => game.GameName === this.gameName,
+    const selectedplayer = playerList.find(
+      (player: any) => player.GameName === this.gameName,
     );
 
     // 3.
-    const gameId = selectedGame ? selectedGame.GameId : 0;
+    const gameId = selectedplayer ? selectedplayer.systemgameid : 0;
+    const panelId = selectedplayer ? selectedplayer.PanelId : 0;
+
     return {
       gameName: this.gameName || 0,
       gameId: gameId,
       customerID: this.getCustomerID()?.toString(),
       playerID: this.selectedPlayerId || 0,
+      panelId: panelId
     };
   }
 
@@ -877,7 +902,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
       .subscribe(
         (response) => {
           if (response && response.responseCode === 200) {
-            this.currentScore = response?.data;
+           this.currentScore = Math.floor(Number(response?.data?.score ?? 0));
             this.isScoreLoading = false;
           } else {
             // this.ErroHandling.handleResponseError(response);

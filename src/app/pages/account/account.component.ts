@@ -737,22 +737,32 @@ export class AccountComponent {
     }
   }
   showScorePayload() {
-    // 1.
-    const bisOfferData = localStorage.getItem('bis_offer');
-    const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
-
+    // // 1.
+    // const bisOfferData = localStorage.getItem('bis_offer');
+    // const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
+    // // 2.
+    // const selectedGame = offerList.find(
+    //   (game: any) => game.GameName === this.gameName,
+    // );
+    // // 3.
+    // const gameId = selectedGame ? selectedGame.GameId : 0;
+    // panel id logic
+    // 1
+    const bisPlayerData = localStorage.getItem('bis_data');
+    const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
     // 2.
-    const selectedGame = offerList.find(
-      (game: any) => game.GameName === this.gameName,
+    const selectedplayer = playerList.find(
+      (player: any) => player.GameName === this.gameName,
     );
-
     // 3.
-    const gameId = selectedGame ? selectedGame.GameId : 0;
+    const gameId = selectedplayer ? selectedplayer.systemgameid : 0;
+    const panelId = selectedplayer ? selectedplayer.PanelId : 0;
     return {
       gameName: this.gameName || 0,
       gameId: gameId,
       customerID: this.getCustomerID()?.toString(),
       playerID: this.selectedPlayerId || 0,
+      panelId: panelId
     };
   }
   isScoreLoading: boolean = false;
@@ -766,7 +776,7 @@ export class AccountComponent {
       .subscribe(
         (response) => {
           if (response && response.responseCode === 200) {
-            this.currentScore = response?.data;
+           this.currentScore = Math.floor(Number(response?.data?.score ?? 0));
             this.isScoreLoading = false;
           } else {
             this.ErrorHandle.handleResponseError(response);
