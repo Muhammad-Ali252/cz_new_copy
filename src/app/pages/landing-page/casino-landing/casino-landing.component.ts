@@ -2,6 +2,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
   Component,
+  HostListener,
   Inject,
   OnDestroy,
   OnInit,
@@ -58,7 +59,19 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
     private _loaderService: LoaderService,
     private breakpointObserver: BreakpointObserver,
     private _utilsService: UtilsService,
+    private cdr: ChangeDetectorRef,
   ) {}
+
+  get isLoggedIn(): boolean {
+    return typeof window !== 'undefined' && !!localStorage.getItem('token');
+  }
+
+  @HostListener('window:storage', ['$event'])
+  onStorageChange(event: StorageEvent) {
+    if (event.key === 'token') {
+      this.cdr.markForCheck();
+    }
+  }
 
   private destroy$ = new Subject<void>();
   private slideInterval: any;
@@ -71,6 +84,26 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
       : [];
   }
 
+  signupBonus: number = 0;
+
+  getSignupBonus() {
+    try {
+      this._apiCall
+        .GetCallWithoutToken('TestImonials/GetSignupBonus')
+        .subscribe({
+          next: (response) => {
+            if (response.responseCode === 200) {
+              this.signupBonus = response?.data;
+            }
+          },
+          error: (error) => {
+            // this.apiCallService.handleError(error);
+          },
+        });
+    } catch (error: any) {
+      // this.apiCallService.handleError(error);
+    }
+  }
   getDeviceOS(): 'iOS' | 'Android' | 'Desktop' {
     if (typeof window === 'undefined') return 'Desktop';
     const ua = navigator.userAgent || navigator.vendor;
@@ -95,6 +128,7 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.checkAndRequest();
     this.startAutoSlide();
+    this.getSignupBonus();
   }
 
   ngOnDestroy() {
@@ -349,26 +383,24 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
   refCount: any;
 
   getReferalbonus() {
-    this._apiCall
-      .GetCallWithoutToken('User/Getreferralbonus')
-      .subscribe({
-        next: (response) => {
-          if (response.responseCode === 200 && response.data) {
-            const data = response.data;
-            const percentageObj = data.find(
-              (item: any) => item.PaymentName === 'referralpercentage',
-            );
-            const countObj = data.find(
-              (item: any) => item.PaymentName === 'referralcount',
-            );
-            this.refPercentage = percentageObj ? percentageObj.Bonus : '';
-            this.refCount = countObj ? countObj.Bonus : '';
-          }
-        },
-        error: (error) => {
-          this.ErroHandling.handleHttpError(error);
-        },
-      });
+    this._apiCall.GetCallWithoutToken('User/Getreferralbonus').subscribe({
+      next: (response) => {
+        if (response.responseCode === 200 && response.data) {
+          const data = response.data;
+          const percentageObj = data.find(
+            (item: any) => item.PaymentName === 'referralpercentage',
+          );
+          const countObj = data.find(
+            (item: any) => item.PaymentName === 'referralcount',
+          );
+          this.refPercentage = percentageObj ? percentageObj.Bonus : '';
+          this.refCount = countObj ? countObj.Bonus : '';
+        }
+      },
+      error: (error) => {
+        this.ErroHandling.handleHttpError(error);
+      },
+    });
   }
 
   isBannerVisible = true;

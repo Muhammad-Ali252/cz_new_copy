@@ -26,7 +26,7 @@
     class="game-card-wrapper"
   >
     <div
-      (click)="isMobile() ? OnPlayNow(game) : null"
+      (click)="OnPlayNow(game)"
       class="group mt-3 relative w-full max-w-[115px] sm:max-w-[140px] md:max-w-[190px] aspect-[115/165] sm:aspect-[140/210] md:aspect-[190/225] mx-auto rounded-[15px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02]"
     >
       <!-- Card Border -->
@@ -109,7 +109,10 @@
             </div>
 
             <!-- IMAGE -->
-            <div class="flex-1 flex items-center justify-center w-full">
+            <div
+              class="flex-1 flex items-center justify-center w-full"
+              style="height: 0px"
+            >
               <img
                 [src]="game.image"
                 [alt]="game.name"
