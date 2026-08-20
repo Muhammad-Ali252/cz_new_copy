@@ -1232,7 +1232,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
   }
 
   get moreGames(): any[] {
-    const all = [...this.Gameservice.getGames(), ...this.Gameservice.SystemGames];
+    const all = [...this.Gameservice.getGames()];
     return all.filter((g: any) => g.name !== this.gameName);
   }
 
