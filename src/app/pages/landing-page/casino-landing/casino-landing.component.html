@@ -1,7 +1,7 @@
 <!-- Referral Bonus Banner -->
 <div class="px-3 sm:px-6 my-3 w-full">
   <div
-    class="relative overflow-hidden border border-[#EAB308]/40 bg-[#0b2b0b] px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-3 rounded-2xl shadow-lg w-full"
+    class="referral-banner-3d relative overflow-hidden px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-3 rounded-2xl w-full"
   >
     <!-- Background Pattern -->
     <div class="absolute inset-0 opacity-10 pointer-events-none">
@@ -13,7 +13,7 @@
     <!-- Left Content -->
     <div class="relative flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1">
       <div
-        class="hidden md:flex shrink-0 w-10 h-10 rounded-xl border border-[#8b7d2b] bg-[#1d3a12] items-center justify-center shadow-[0_0_12px_rgba(255,190,0,.25)]"
+        class="referral-icon-3d hidden md:flex shrink-0 w-10 h-10 rounded-xl border border-[#8b7d2b]/50 items-center justify-center"
       >
         <span class="text-lg sm:text-xl leading-none">🎁</span>
       </div>
@@ -62,7 +62,7 @@
     <!-- Button -->
     <button
       #referalButton
-      class="relative z-10 shrink-0 whitespace-nowrap bg-gradient-to-b from-[#E99F30] to-[#EBA030] hover:brightness-110 text-black font-extrabold uppercase text-[11px] sm:text-xs md:text-sm rounded-xl px-3 sm:px-5 py-2 shadow-[0_0_15px_rgba(245,184,43,.4)] transition"
+      class="referral-btn-3d relative z-10 shrink-0 whitespace-nowrap text-black font-extrabold uppercase text-[11px] sm:text-xs md:text-sm rounded-xl px-3 sm:px-5 py-2"
       (click)="triggerReferalModal()"
     >
       Claim Bonus <span class="font-bold">→</span>

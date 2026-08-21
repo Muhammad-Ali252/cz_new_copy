@@ -3,6 +3,7 @@ import {
   ViewEncapsulation,
   ElementRef,
   ViewChild,
+  AfterViewInit,
 } from '@angular/core';
 import { CommonModule, NgFor } from '@angular/common';
 import {
@@ -74,7 +75,7 @@ import { LotteryListComponent } from '../../Lottery-Module/lottery-list/lottery-
   templateUrl: './games-landing.component.html',
   styleUrl: './games-landing.component.scss',
 })
-export class GamesLandingComponent {
+export class GamesLandingComponent implements AfterViewInit {
   scoreForm!: FormGroup;
   scoreCaptchaForm!: FormGroup;
   searchTerm: string = '';
@@ -532,6 +533,47 @@ export class GamesLandingComponent {
   visibleGamesCount = 8;
   isDashboardPage: boolean = false;
   @ViewChild('gamesContainer') gamesContainer!: ElementRef;
+  @ViewChild('miniSliderTrack') miniSliderTrack?: ElementRef<HTMLDivElement>;
+
+  private autoSlideRafId: any;
+  private autoSlideLastTs = 0;
+  private isAutoSlidePaused = false;
+  private readonly autoSlideSpeed = 130; // px per second
+
+  get sliderGames() {
+    return [...this.displayedGames, ...this.displayedGames];
+  }
+
+  ngAfterViewInit() {
+    this.autoSlideRafId = requestAnimationFrame(this.autoSlideStep);
+  }
+
+  private autoSlideStep = (timestamp: number) => {
+    if (!this.autoSlideLastTs) this.autoSlideLastTs = timestamp;
+    const deltaMs = timestamp - this.autoSlideLastTs;
+    this.autoSlideLastTs = timestamp;
+
+    const el = this.miniSliderTrack?.nativeElement;
+    if (el && !this.isAutoSlidePaused) {
+      const halfWidth = el.scrollWidth / 2;
+      if (halfWidth > el.clientWidth) {
+        el.scrollLeft += (this.autoSlideSpeed * deltaMs) / 1000;
+        if (el.scrollLeft >= halfWidth) {
+          el.scrollLeft -= halfWidth;
+        }
+      }
+    }
+
+    this.autoSlideRafId = requestAnimationFrame(this.autoSlideStep);
+  };
+
+  pauseAutoSlide() {
+    this.isAutoSlidePaused = true;
+  }
+
+  resumeAutoSlide() {
+    this.isAutoSlidePaused = false;
+  }
 
   showMoreGames() {
     const increment = 4;
@@ -568,6 +610,7 @@ export class GamesLandingComponent {
 
   ngOnDestroy() {
     if (this.routeSub) this.routeSub.unsubscribe();
+    if (this.autoSlideRafId) cancelAnimationFrame(this.autoSlideRafId);
   }
   getGameOffers() {
     this.apiCallService

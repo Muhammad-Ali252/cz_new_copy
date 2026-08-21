@@ -17,6 +17,104 @@
   </div>
 </div> -->
 
+<!-- MINI GAMES SLIDER -->
+<section
+  class="game-slider-section"
+  *ngIf="displayedGames.length"
+  (mouseenter)="pauseAutoSlide()"
+  (mouseleave)="resumeAutoSlide()"
+  (touchstart)="pauseAutoSlide()"
+  (touchend)="resumeAutoSlide()"
+>
+  <div class="relative game-slider-wrap px-1 sm:px-0">
+    <button
+      type="button"
+      class="game-slider-arrow game-slider-arrow-left"
+      (click)="miniSliderTrack.scrollBy({ left: -320, behavior: 'smooth' })"
+      aria-label="Scroll left"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+
+    <div class="game-slider-track" #miniSliderTrack>
+      <div
+        *ngFor="let game of sliderGames; let i = index"
+        class="game-slider-item"
+      >
+        <div
+          (click)="OnPlayNow(game)"
+          class="group relative w-full rounded-[14px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] game-card-tilt game-slider-card"
+        >
+          <div
+            class="absolute inset-0 rounded-[14px] p-[1.5px] game-card-frame"
+            [ngStyle]="{
+              background:
+                'linear-gradient(155deg, rgba(255,226,160,.6) 0%,' +
+                game.bgclr +
+                ' 20%, rgba(20,24,38,.9) 50%,' +
+                game.color3 +
+                ' 82%, rgba(255,226,160,.5) 100%)',
+            }"
+          >
+            <div
+              class="relative w-full h-full rounded-[12px] overflow-hidden bg-[#111827] game-card-inner"
+            >
+              <div
+                class="absolute inset-0"
+                [ngStyle]="{
+                  background:
+                    'linear-gradient(180deg,' +
+                    game.bgclr +
+                    ' 0%,' +
+                    game.color2 +
+                    ' 55%,' +
+                    game.color3 +
+                    ' 100%)',
+                }"
+              ></div>
+
+              <div class="absolute inset-0 game-card-glare"></div>
+              <div class="absolute inset-0 game-card-shine"></div>
+
+              <div
+                *ngIf="game.isHot"
+                class="absolute top-0 left-0 z-30 w-[42px] h-[42px] overflow-hidden"
+              >
+                <div
+                  class="absolute -left-[17px] top-[4px] w-[58px] text-center -rotate-45 bg-[#ED314E] text-white text-[7px] font-extrabold py-[1px] border-y border-white/30 tracking-wide"
+                >
+                  HOT
+                </div>
+              </div>
+
+              <div class="relative z-20 h-full flex items-center justify-center">
+                <img
+                  [src]="game.image"
+                  [alt]="game.name"
+                  class="max-w-[80%] max-h-[80%] object-contain transition-all duration-500 game-card-logo"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="game-slider-arrow game-slider-arrow-right"
+      (click)="miniSliderTrack.scrollBy({ left: 320, behavior: 'smooth' })"
+      aria-label="Scroll right"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+</section>
+
 <div
   id="games-scroll-id"
   class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4"

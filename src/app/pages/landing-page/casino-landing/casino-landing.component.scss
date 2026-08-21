@@ -138,6 +138,84 @@ $border-base: #004d53;
   border-right: 1px solid #2EE4E8;
 }
 
+.referral-banner-3d {
+  position: relative;
+  background: linear-gradient(180deg, #1a2338 0%, #0f1626 55%, #0a0f1c 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 -6px 14px rgba(0, 0, 0, 0.45) inset,
+    0 10px 24px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(234, 179, 8, 0.25);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(120deg, rgba(255, 213, 77, 0.55), rgba(234, 179, 8, 0.15) 40%, rgba(255, 213, 77, 0.45) 100%);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 6%;
+    right: 6%;
+    height: 45%;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+
+  &:hover {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.1) inset,
+      0 -6px 14px rgba(0, 0, 0, 0.45) inset,
+      0 14px 28px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(234, 179, 8, 0.4),
+      0 0 20px rgba(234, 179, 8, 0.15);
+  }
+}
+
+.referral-icon-3d {
+  background: linear-gradient(145deg, #26331a, #16210f);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.06) inset,
+    0 -3px 6px rgba(0, 0, 0, 0.5) inset,
+    0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.referral-btn-3d {
+  background: linear-gradient(180deg, #ffce54 0%, #ea9f31 55%, #c97e14 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 -3px 6px rgba(0, 0, 0, 0.25) inset,
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    0 0 16px rgba(234, 159, 49, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.35) inset,
+      0 -2px 4px rgba(0, 0, 0, 0.3) inset,
+      0 3px 6px rgba(0, 0, 0, 0.35);
+  }
+}
+
 .bonus-strip {
   position: relative;
   box-shadow:
