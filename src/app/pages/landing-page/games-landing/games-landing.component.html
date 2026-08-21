@@ -23,24 +23,26 @@
 >
   <div
     *ngFor="let game of displayedGames; let i = index"
-    class="game-card-wrapper"
+    class="game-card-wrapper game-card-3d"
   >
     <div
       (click)="OnPlayNow(game)"
-      class="group mt-3 relative w-full max-w-[115px] sm:max-w-[140px] md:max-w-[190px] aspect-[115/165] sm:aspect-[140/210] md:aspect-[190/225] mx-auto rounded-[15px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02]"
+      class="group mt-3 relative w-full max-w-[115px] sm:max-w-[140px] md:max-w-[190px] aspect-[115/165] sm:aspect-[140/210] md:aspect-[190/225] mx-auto rounded-[15px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] game-card-tilt"
     >
       <!-- Card Border -->
       <div
-        class="absolute inset-0 rounded-[15px] p-[1px]"
+        class="absolute inset-0 rounded-[15px] p-[2px] game-card-frame"
         [ngStyle]="{
           background:
-            'linear-gradient(180deg,' +
+            'linear-gradient(155deg, rgba(255,226,160,.6) 0%,' +
             game.bgclr +
-            ',rgba(255,255,255,.15),#1b2236)',
+            ' 20%, rgba(20,24,38,.9) 50%,' +
+            game.color3 +
+            ' 82%, rgba(255,226,160,.5) 100%)',
         }"
       >
         <div
-          class="relative w-full h-full rounded-[15px] overflow-hidden bg-[#111827]"
+          class="relative w-full h-full rounded-[13px] overflow-hidden bg-[#111827] game-card-inner"
         >
           <!-- TOP GRADIENT -->
           <div
@@ -56,6 +58,15 @@
                 ' 100%)',
             }"
           ></div>
+
+          <!-- Fade into footer -->
+          <div class="absolute inset-x-0 bottom-0 h-[30%] game-card-fade"></div>
+
+          <!-- Glare / emboss -->
+          <div class="absolute inset-0 game-card-glare"></div>
+
+          <!-- Shine sweep -->
+          <div class="absolute inset-0 game-card-shine"></div>
 
           <!-- Glow -->
           <div
@@ -116,73 +127,78 @@
               <img
                 [src]="game.image"
                 [alt]="game.name"
-                class="max-w-[85%] max-h-[150px] object-contain transition-all duration-1000 group-hover:scale-110"
+                class="max-w-[85%] max-h-[150px] object-contain transition-all duration-500 game-card-logo"
               />
               <!-- animate-flip-on-hover animate-continuous-flip -->
             </div>
 
             <!-- FOOTER -->
             <div
-              class="relative bg-[#111827] h-[40px] border-t border-white/10 px-3 flex flex-col justify-center"
+              class="relative h-[44px] px-3 flex flex-col justify-center game-card-footer"
+              [ngStyle]="{
+                background:
+                  'linear-gradient(180deg,' +
+                  game.bgclr +
+                  '33 0%, #10152488 40%, #05070d 100%)',
+              }"
             >
-              <!--
-              <h3 class="font-bold
-                     uppercase
-                     truncate
-                     text-white
-                     text-[15px]">
-                {{ game.name === 'Juwa2' ? 'Juwa2.0' : game.name }}
-              </h3> -->
+              <div
+                class="game-card-footer-divider"
+                [ngStyle]="{
+                  background:
+                    'linear-gradient(90deg, transparent,' +
+                    game.color3 +
+                    ',' +
+                    game.bgclr +
+                    ', transparent)',
+                }"
+              ></div>
 
-              <div class="mt-1">
-                <!-- Game Name (smaller) -->
-                <div class="flex items-start">
-                  <span
-                    class="font-semibold ml-1 uppercase truncate text-white text-[11px]"
-                  >
-                    {{ game.name === "Juwa2" ? "Juwa2.0" : game.name }}
-                  </span>
-                </div>
+              <button
+                *ngIf="game.buttonText != ''"
+                (click)="OnPlayNow(game)"
+                class="flex items-center gap-1.5 w-full transition-colors duration-300"
+                [ngClass]="
+                  game.buttonText === 'Play Now'
+                    ? 'text-emerald-400 hover:text-emerald-200'
+                    : 'text-[#5D6783] hover:text-[#F3C14A]'
+                "
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-3.5 h-3.5 text-current transition-colors duration-300 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M8 5v14l11-7z" />
+                </svg>
 
-                <!-- Button Row (second line) -->
-                <div class="flex items-start mt-0 md:mt-1">
-                  <!-- Play/Active Button -->
-                  <button
-                    *ngIf="game.buttonText != ''"
-                    (click)="OnPlayNow(game)"
-                    class="flex items-center text-[9px] font-bold transition-colors duration-300"
-                    [ngClass]="
-                      game.buttonText === 'Play Now'
-                        ? 'text-emerald-400 hover:text-emerald-200'
-                        : 'text-[#5D6783] hover:text-[#F3C14A]'
-                    "
-                  >
-                    <!-- Play Icon -->
-                    <svg
-                      *ngIf="game.buttonText !== 'Play Now'"
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="w-3 h-3 text-current transition-colors duration-300"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
+                <span
+                  class="font-bold uppercase truncate text-white text-[11px] tracking-wide"
+                >
+                  {{ game.name === "Juwa2" ? "Juwa2.0" : game.name }}
+                </span>
+              </button>
 
-                    <!-- Text -->
-                    <span *ngIf="game.buttonText !== 'Play Now'" class="ml-1">
-                      Play
-                    </span>
+              <span
+                *ngIf="game.buttonText == ''"
+                class="flex items-center gap-1.5 w-full"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-3.5 h-3.5 text-[#5D6783] shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M8 5v14l11-7z" />
+                </svg>
 
-                    <span
-                      *ngIf="game.buttonText === 'Play Now'"
-                      class="ml-1 inline-flex items-center gap-1 text-emerald-400"
-                    >
-                      <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                      Active
-                    </span>
-                  </button>
-                </div>
-              </div>
+                <span
+                  class="font-bold uppercase truncate text-white text-[11px] tracking-wide"
+                >
+                  {{ game.name === "Juwa2" ? "Juwa2.0" : game.name }}
+                </span>
+              </span>
             </div>
           </div>
         </div>

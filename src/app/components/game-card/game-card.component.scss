@@ -1,20 +1,63 @@
-﻿.game-card {
+.game-card {
+  --card-glow: var(--active, #ea9f31);
+
+  position: relative;
+  perspective: 900px;
   transition:
-    transform 0.22s ease,
-    box-shadow 0.22s ease,
-    border-color 0.22s ease;
-  border-radius: 16px;
-  overflow: hidden;
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.28s ease;
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  border: 1px solid rgba(35, 44, 64, 0.7);
 }
 
 .game-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(240, 184, 78, 0.25);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  transform: translateY(-6px) scale(1.015);
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
+}
+
+.game-card:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+// Beveled metallic frame that gives the card a poker-chip / cabinet edge
+.game-card-frame {
+  position: relative;
+  border-radius: 18px;
+  padding: 2px;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 226, 160, 0.55) 0%,
+    rgba(234, 159, 49, 0.35) 18%,
+    rgba(20, 24, 38, 0.9) 45%,
+    rgba(234, 159, 49, 0.25) 80%,
+    rgba(255, 226, 160, 0.45) 100%
+  );
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.45),
+    0 2px 0 rgba(255, 255, 255, 0.04) inset,
+    0 -2px 6px rgba(0, 0, 0, 0.5) inset;
+  transition:
+    box-shadow 0.28s ease,
+    background 0.28s ease;
+  transform-style: preserve-3d;
+}
+
+.game-card:hover .game-card-frame {
+  box-shadow:
+    0 20px 34px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(234, 159, 49, 0.45),
+    0 0 22px 2px rgba(234, 159, 49, 0.35),
+    0 -2px 6px rgba(0, 0, 0, 0.5) inset;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 234, 180, 0.85) 0%,
+    var(--card-glow) 18%,
+    rgba(20, 24, 38, 0.9) 45%,
+    var(--card-glow) 80%,
+    rgba(255, 234, 180, 0.75) 100%
+  );
 }
 
 .game-card-inner {
@@ -25,14 +68,70 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 20px 20px 0 0;
+  border-radius: 16px 16px 0 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.15) inset,
+    0 -18px 26px rgba(0, 0, 0, 0.35) inset;
+}
+
+.game-card:hover .game-card-inner {
+  transform: rotateX(4deg) rotateY(-4deg);
+}
+
+// Soft diagonal light sweep, animates across on hover
+.game-card-shine {
+  position: absolute;
+  inset: -40% -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0.22) 52%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.game-card:hover .game-card-shine {
+  transition: transform 0.75s ease;
+  transform: translateX(60%);
+}
+
+// Fixed glass highlight along the top for a lacquered look
+.game-card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+      120% 60% at 50% -10%,
+      rgba(255, 255, 255, 0.35) 0%,
+      rgba(255, 255, 255, 0) 55%
+    ),
+    radial-gradient(
+      80% 50% at 50% 115%,
+      rgba(0, 0, 0, 0.45) 0%,
+      rgba(0, 0, 0, 0) 60%
+    );
 }
 
 .game-logo {
+  position: relative;
+  z-index: 1;
   width: 58%;
   height: 58%;
   object-fit: contain;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.game-card:hover .game-logo {
+  transform: translateZ(20px) scale(1.05);
 }
 
 .game-logo.rotate {
@@ -50,12 +149,15 @@
 }
 
 .game-card-footer {
-  background: #111726;
+  position: relative;
+  background: linear-gradient(180deg, #141a2b 0%, #0b0f1a 100%);
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 0 0 16px 16px;
+  border-top: 1px solid rgba(234, 159, 49, 0.18);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
 }
 
 .game-name {
@@ -64,6 +166,7 @@
   font-weight: 800;
   line-height: 1.2;
   text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 
   overflow: hidden;
   display: -webkit-box;
@@ -93,21 +196,39 @@
   border-radius: 50%;
   background: #19d37d;
   box-shadow: 0 0 8px #19d37d;
+  animation: statusPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 4px #19d37d;
+    opacity: 0.85;
+  }
+  50% {
+    box-shadow: 0 0 10px 2px #19d37d;
+    opacity: 1;
+  }
 }
 
 .play-icon {
   width: 10px;
   height: 10px;
-  color: #ea9f31;
+  color: var(--active, #ea9f31);
+  filter: drop-shadow(0 0 3px rgba(234, 159, 49, 0.6));
 }
 
 @media (max-width: 768px) {
-  .game-card {
-    border-radius: 18px;
+  .game-card-frame {
+    border-radius: 20px;
   }
 
   .game-card-inner {
     border-radius: 18px 18px 0 0;
+  }
+
+  .game-card-footer {
+    border-radius: 0 0 18px 18px;
   }
 
   .game-name {
@@ -116,5 +237,15 @@
 
   .game-status {
     font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card,
+  .game-card-inner,
+  .game-logo,
+  .game-card-shine {
+    transition: none !important;
+    animation: none !important;
   }
 }

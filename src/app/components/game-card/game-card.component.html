@@ -1,18 +1,23 @@
 <div class="game-card" (click)="onClick()">
-  <div
-    class="game-card-inner"
-    [ngStyle]="{
-      background:
-        cardBackground ||
-        'linear-gradient(180deg,#ef3d67 0%,#7b5cff 45%,#1db8ff 100%)',
-    }"
-  >
-    <img
-      [src]="cardImage"
-      [alt]="displayName"
-      class="game-logo"
-      [class.rotate]="rotate"
-    />
+  <div class="game-card-frame">
+    <div
+      class="game-card-inner"
+      [ngStyle]="{
+        background:
+          cardBackground ||
+          'linear-gradient(180deg,#ef3d67 0%,#7b5cff 45%,#1db8ff 100%)',
+      }"
+    >
+      <span class="game-card-shine"></span>
+      <span class="game-card-glare"></span>
+
+      <img
+        [src]="cardImage"
+        [alt]="displayName"
+        class="game-logo"
+        [class.rotate]="rotate"
+      />
+    </div>
   </div>
 
   <div class="game-card-footer">
