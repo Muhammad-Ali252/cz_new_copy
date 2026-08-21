@@ -68,7 +68,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     private loaderService: LoaderService,
     private gameService: GameService,
     private musicService: MusicService,
-    private _utilsService: UtilsService
+    private _utilsService: UtilsService,
   ) {}
 
   Download = faDownload;
@@ -223,7 +223,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       },
       (error: any) => {
         this.loading = false;
-      }
+      },
     );
   }
 
@@ -238,7 +238,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       const base64Value = this.getBase64();
       this.sendMessagePayload.Time = new Date().toISOString();
       this.sendMessagePayload.message_id = Math.floor(
-        100000000 + Math.random() * 900000000
+        100000000 + Math.random() * 900000000,
       );
       if (base64Value) {
         this.UploadMessageImage();
@@ -259,7 +259,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       }
 
       const textarea = document.querySelector(
-        'textarea'
+        'textarea',
       ) as HTMLTextAreaElement;
       if (textarea) {
         textarea.style.height = 'auto';
@@ -270,7 +270,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     } else {
       this.toastr.info(
         'Error while sending message. Try refresh or re-login the app',
-        'Message'
+        'Message',
       );
     }
   }
@@ -327,7 +327,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   };
 
   IsMessageType?: boolean = false;
-  swapSendingId?: string;
+  swapSendingId?: string = '';
 
   handleIncomingMsg() {
     this._websocketService.invokeMessages.subscribe((message: any) => {
@@ -350,12 +350,13 @@ export class ChatComponent implements OnInit, OnDestroy {
       if (message && message.Message != null) {
         if (message.Message.toString() !== '7808') {
           const existingMessageIndex = this.messages.findIndex(
-            (msg) => msg.message_id === message.message_id
+            (msg) => msg.message_id === message.message_id,
           );
 
           if (existingMessageIndex !== -1) {
             this.messages[existingMessageIndex].IsSeen = message.IsSeen;
-            this.messages[existingMessageIndex].IsDelivered = message.IsDelivered;
+            this.messages[existingMessageIndex].IsDelivered =
+              message.IsDelivered;
           } else {
             this.messages.push(message);
           }
@@ -370,7 +371,7 @@ export class ChatComponent implements OnInit, OnDestroy {
           message.MessageFrom != 'Customer' &&
           message.MessageType != 'UnEngaged'
         ) {
-          if (message.AgentId) {
+          if (message.AgentId != '00000000-0000-0000-0000-000000000000') {
             this.swapSendingId = message.AgentId;
           } else {
             this.swapSendingId = message.SenderId;
@@ -496,7 +497,7 @@ export class ChatComponent implements OnInit, OnDestroy {
         },
         (error: any) => {
           // console.log(' failed:', error);
-        }
+        },
       )
       .add(() => {
         this.loading = false;
