@@ -318,6 +318,7 @@ export class SignupComponent implements OnInit, AfterViewInit {
     const dialogRef = this.dialog?.open(SignUpPopUpComponent, {
       width: '400px',
       disableClose: true,
+      panelClass: 'otp-verification-dialog',
       data: { email, isGoogleLogin },
     });
 

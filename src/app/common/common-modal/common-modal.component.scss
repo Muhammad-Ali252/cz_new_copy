@@ -8,7 +8,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 2000;
+  z-index: 100000;
   backdrop-filter: blur(12px);
   animation: modalFadeIn 0.4s ease-out forwards;
   padding: 1rem;
@@ -17,9 +17,9 @@
 }
 
 .modal-container {
-  background: linear-gradient(145deg, #13192e 0%, #0a0e1f 100%);
-  border: 1px solid rgba(125, 231, 229, 0.15);
-  border-radius: 2rem;
+  background: linear-gradient(180deg, #0a0f1a 0%, #0d111c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
   width: 92%;
   max-width: 480px;
   max-height: 90vh;
@@ -27,7 +27,7 @@
   overflow-x: hidden;
   padding: 2rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
-    0 0 20px rgba(125, 231, 229, 0.05),
+    0 0 20px rgba(234, 159, 49, 0.05),
     inset 0 1px 1px rgba(255, 255, 255, 0.05);
   position: relative;
   animation: modalScaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
@@ -35,16 +35,11 @@
   &::before {
     content: "";
     position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(
-      circle at center,
-      rgba(125, 231, 229, 0.03) 0%,
-      transparent 70%
-    );
-    pointer-events: none;
+    top: 0;
+    left: 25%;
+    right: 25%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ea9f31, transparent);
   }
 
   @media (max-width: 768px) {
@@ -61,28 +56,35 @@
   margin-bottom: 1.25rem;
 
   .modal-title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #7de7e5;
+    font-family: "Barlow Condensed", "Impact", "Arial Black", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #ffffff;
     margin: 0;
-    text-shadow: 0 0 10px rgba(125, 231, 229, 0.3);
   }
 
   .close-btn {
     background: transparent;
-    border: none;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.4rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.1rem;
     cursor: pointer;
-    transition: color 0.2s ease, transform 0.2s ease;
-    padding: 0.5rem;
+    transition: all 0.2s ease;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
 
     &:hover {
-      color: #7de7e5;
-      transform: rotate(90deg);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.03);
+      transform: none;
     }
   }
 }
@@ -205,7 +207,7 @@
   height: 300px;
   background: radial-gradient(
     circle,
-    rgba(25, 228, 224, 0.08) 0%,
+    rgba(234, 159, 49, 0.08) 0%,
     transparent 70%
   );
   border-radius: 50%;
