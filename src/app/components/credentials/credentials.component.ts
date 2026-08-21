@@ -485,6 +485,18 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     this.selectedGame = selectedGame;
     // 3.
     const gameId = selectedGame ? selectedGame.GameId : 0;
+
+        // 1
+    const bisPlayerData = localStorage.getItem('bis_data');
+    const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
+
+    // 2.
+    const selectedplayer = playerList.find(
+      (player: any) => player.GameName === this.gameName,
+    );
+
+    // 3.
+    const panelId = selectedplayer ? selectedplayer.PanelId : 0;
     return {
       gameName: this.gameName || 0,
       gameId: gameId, // <-- New Field Added
@@ -499,6 +511,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
       bonus: '0',
       requestId: this.requestId?.toString(),
       requestType: this.selectedWallet === 'bonus' ? '2' : '1',
+      panelId:panelId
     };
   }
   tCode: string = '';

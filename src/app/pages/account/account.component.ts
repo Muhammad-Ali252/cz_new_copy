@@ -310,6 +310,18 @@ export class AccountComponent {
 
     // 3.
     const gameId = selectedGame ? selectedGame.GameId : 0;
+
+           // 1
+    const bisPlayerData = localStorage.getItem('bis_data');
+    const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
+
+    // 2.
+    const selectedplayer = playerList.find(
+      (player: any) => player.GameName === this.gameName,
+    );
+
+    // 3.
+    const panelId = selectedplayer ? selectedplayer.PanelId : 0;
     return {
       gameName: this.gameName || 0,
       gameId: gameId, // <-- New Field Added
@@ -322,8 +334,11 @@ export class AccountComponent {
       source: `AddScore,${this.gameName}`,
       totalScore: this.updatedGivenScore.toString(),
       bonus: '0',
+          requestType: this.selectedWallet === 'bonus' ? '2' : '1',
+      panelId:panelId
     };
   }
+
   tCode: string = '';
   addedScore: any;
   PalyerSubmit() {
@@ -375,8 +390,8 @@ export class AccountComponent {
         },
       );
   }
-  getcustomerId(): string | null {
-    return localStorage.getItem('customerId');
+  getcustomerId(): number | null {
+    return Number(localStorage.getItem('customerId'));
   }
 
   isCaptchaGames(gameName: string): boolean {
