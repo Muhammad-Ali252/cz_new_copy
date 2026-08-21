@@ -20,8 +20,8 @@ export interface PaymentResponse {
   type: string;
 }
 export interface ComingMessage {
-  UserId: number;
-  SenderId: number;
+  UserId: string;
+  SenderId: string;
   Message: string;
   MessageType: string;
   IsEngaged: boolean;
@@ -32,9 +32,9 @@ export interface ComingMessage {
 }
 
 export interface UserReceive {
-  AgentId: number;
-  UserId: number;
-  SenderId: number;
+  AgentId: string;
+  UserId: string;
+  SenderId: string;
   Message: string;
   SenderName: string;
   MessageType: string;

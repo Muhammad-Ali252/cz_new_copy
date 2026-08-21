@@ -981,7 +981,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     const userId = localStorage.getItem('userId');
     const payload = {
       fcmToken: fcmToken,
-      userId: Number(userId),
+      userId: userId,
     };
     if (!userId) return;
     // generate random 3 alphabets and 3 digits and store in deviceUId

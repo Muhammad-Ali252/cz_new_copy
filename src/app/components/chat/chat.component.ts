@@ -283,7 +283,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   }
 
   messageSeenPayload: any = {
-    UserId: this.swapSendingId || 0,
+    UserId: this.swapSendingId || '',
     SenderId: this.getUserId(),
     SenderName: this.getUserName(),
     AddedBy: localStorage.getItem('email'),
@@ -302,8 +302,8 @@ export class ChatComponent implements OnInit, OnDestroy {
     return localStorage.getItem('userType');
   }
 
-  getUserId(): number | null {
-    return Number(localStorage.getItem('userId'));
+  getUserId(): string | null {
+    return localStorage.getItem('userId');
   }
 
   getUserName(): string | null {
@@ -311,7 +311,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   }
 
   sendMessagePayload: any = {
-    UserId: this.swapSendingId || 0,
+    UserId: this.swapSendingId || '',
     SenderId: this.getUserId(),
     SenderName: this.getUserName(),
     Message: '',
@@ -327,7 +327,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   };
 
   IsMessageType?: boolean = false;
-  swapSendingId?: number;
+  swapSendingId?: string;
 
   handleIncomingMsg() {
     this._websocketService.invokeMessages.subscribe((message: any) => {
@@ -343,7 +343,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       if (message.MessageFrom != 'Customer') {
         if (message.Message && message.Message.toString() !== '7808') {
           this.musicService.playBell();
-          this.toastr.info(message.Message, 'New Message');
+          // this.toastr.info(message.Message, 'New Message');
         }
       }
 
@@ -370,7 +370,7 @@ export class ChatComponent implements OnInit, OnDestroy {
           message.MessageFrom != 'Customer' &&
           message.MessageType != 'UnEngaged'
         ) {
-          if (message.AgentId && message.AgentId > 0) {
+          if (message.AgentId) {
             this.swapSendingId = message.AgentId;
           } else {
             this.swapSendingId = message.SenderId;
@@ -394,7 +394,7 @@ export class ChatComponent implements OnInit, OnDestroy {
         message.MessageType == 'UnEngaged' ||
         message.MessageType == 'Agent_UnEngaged'
       ) {
-        this.swapSendingId = 0;
+        this.swapSendingId = '';
         this.IsMessageType = false;
         this.sendMessagePayload.UserId = this.swapSendingId;
         this.sendMessagePayload.MessageType = 'Agent';
@@ -521,7 +521,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     }
   }
 
-  onScrollUp(customerId: number): void {
+  onScrollUp(customerId: string): void {
     this.MessageHistory();
   }
 
@@ -614,9 +614,9 @@ export class ChatComponent implements OnInit, OnDestroy {
             this.sendMessagePayload.MessageType = 'peer_to_peer';
           } else {
             this.IsMessageType = false;
-            this.swapSendingId = 0;
+            this.swapSendingId = '';
 
-            this.sendMessagePayload.UserId = 0;
+            this.sendMessagePayload.UserId = '';
             this.sendMessagePayload.MessageType = 'Agent';
           }
         } else if (response && response.responseCode === 400) {
