@@ -536,8 +536,8 @@ export class GameService {
   getTriggerShowChatObservable() {
     return this.triggerChatSubject.asObservable();
   }
-  getCustomerID(): number {
-    return Number(localStorage.getItem('customerId')?.length);
+  getCustomerID(): string {
+    return localStorage.getItem('customerId') || '';
   }
   setArrayInLocalStorage(data: any[]) {
     localStorage.setItem('bis_data', JSON.stringify(data));

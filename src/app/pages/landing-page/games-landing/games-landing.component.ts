@@ -622,8 +622,8 @@ export class GamesLandingComponent {
     return sortedGames.slice(0, count);
   }
 
-  getCustomerID(): number | null {
-    return Number(localStorage.getItem('customerId'));
+  getCustomerID(): string | null {
+    return localStorage.getItem('customerId');
   }
   getCustomerName(): string {
     return localStorage.getItem('userName') || '';

@@ -259,7 +259,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
   WalletPayload() {
     return {
-      customerId: Number(localStorage.getItem('customerId')),
+      customerId: localStorage.getItem('customerId'),
       pageNumber: this.currentPage,
       pageSize: 10,
       searchText: this.currentSearchTerm || '',
@@ -492,7 +492,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     //   cardSourceId: token,
     // };
     const payload = {
-      customerId: Number(localStorage.getItem('customerId')),
+      customerId: localStorage.getItem('customerId'),
       amount: Number(formValue.amount),
       source: 'square,card',
       accountId: this.SquareAvailableAccounts?.Id,
@@ -693,7 +693,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     // }
     this.loaderService.show();
     const payload = {
-      customerId: Number(localStorage.getItem('customerId')),
+      customerId: localStorage.getItem('customerId'),
       amount: this.squareForm.value.amount,
       accountId: this.SquareAvailableAccounts?.Id,
       source: 'square,cashapp',
@@ -738,8 +738,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.selectedAccountType = 'Card';
   }
 
-  getCustomerID(): number | null {
-    return Number(localStorage.getItem('customerId'));
+  getCustomerID(): string | null {
+    return localStorage.getItem('customerId');
   }
   getToken(): string | null {
     return localStorage.getItem('token');
@@ -1434,7 +1434,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
             resolve(response.opaqueData);
             // this.opaquePayload = { opaqueData: response.opaqueData };
             this.opaquePayload = {
-              customerId: Number(localStorage.getItem('customerId')),
+              customerId: localStorage.getItem('customerId'),
               amount: this.paymentForm.value.amount,
               source: 'AuthorizeNet',
               accountId: accountid,
@@ -1819,7 +1819,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     }
     this.loaderService.show();
     const payload = {
-      customerId: Number(localStorage.getItem('customerId')),
+      customerId: localStorage.getItem('customerId'),
       amount: this.squareForm.value.amount,
       source: 'stripe,card',
       accountId: 0,
@@ -2042,7 +2042,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   // }
   createTapTapPayload() {
     const localEmail = localStorage.getItem('email') || '';
-    const localCustomerId = parseInt(localStorage.getItem('customerId') || '0', 10);
+    const localCustomerId = localStorage.getItem('customerId') || '';
 
     // Logic for Source
     const source = this.selectedAccountType === 'CashApp2'

@@ -37,8 +37,8 @@ export class LoaderService {
     return this.triggerWalletSubject.asObservable();
   }
 
-  getCustomerID(): number {
-    return Number(localStorage.getItem('customerId')?.length);
+  getCustomerID(): string {
+    return localStorage.getItem('customerId') || '';
   }
   setArrayInLocalStorage(locale: string, data: any[]) {
     localStorage.setItem(locale, JSON.stringify(data));

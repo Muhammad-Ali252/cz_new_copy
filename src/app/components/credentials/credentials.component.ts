@@ -457,8 +457,8 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     }
   }
 
-  getCustomerID(): number | null {
-    return Number(localStorage.getItem('customerId'));
+  getCustomerID(): string | null {
+    return localStorage.getItem('customerId');
   }
 
   //////////////////////////////////For Non PlayerName Games Modal
@@ -588,8 +588,8 @@ export class CredentialsComponent implements OnInit, OnDestroy {
         },
       );
   }
-  getcustomerId(): number | null {
-    return Number(localStorage.getItem('customerId'));
+  getcustomerId(): string | null {
+    return localStorage.getItem('customerId');
   }
   ScoreHistory: any[] = [];
   isAddScoreDisable: boolean = false;

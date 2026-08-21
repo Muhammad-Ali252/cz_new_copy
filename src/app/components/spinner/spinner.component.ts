@@ -579,7 +579,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
 
     // Call the free spin API endpoint with isFreeSpin flag
     const payload = {
-      customerid: Number(localStorage.getItem('customerId')),
+      customerid: localStorage.getItem('customerId'),
       isFreeSpin: true,
     };
 
@@ -1076,7 +1076,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
 
   WalletPayload() {
     return {
-      customerId: Number(localStorage.getItem('customerId')),
+      customerId: localStorage.getItem('customerId'),
       pageNumber: 1,
       pageSize: 10,
       searchText: '',

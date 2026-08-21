@@ -282,8 +282,8 @@ export class AccountComponent {
     }
   }
 
-  getCustomerID(): number | null {
-    return Number(localStorage.getItem('customerId'));
+  getCustomerID(): string | null {
+    return localStorage.getItem('customerId');
   }
 
   //////////////////////////////////For Non PlayerName Games Modal
@@ -375,8 +375,8 @@ export class AccountComponent {
         },
       );
   }
-  getcustomerId(): number | null {
-    return Number(localStorage.getItem('customerId'));
+  getcustomerId(): string | null {
+    return localStorage.getItem('customerId');
   }
 
   isCaptchaGames(gameName: string): boolean {

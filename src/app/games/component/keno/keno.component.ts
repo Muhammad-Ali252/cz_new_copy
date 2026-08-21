@@ -43,7 +43,7 @@ export class KenoComponent {
   currentAutoRound = 0;
   autoPlayRounds = 0;
   autoPlayTotalPayout = 0;
-  customerId: number = 0;
+  customerId: string = '';
 
   constructor(private location: Location, private router: Router) {}
 
@@ -73,7 +73,7 @@ export class KenoComponent {
   get paytableEntries(): PaytableEntry[] { return this.kenoService.getPaytableEntries(this.paytableSpotCount); }
 
   ngOnInit(): void {
-    this.customerId = Number(localStorage.getItem('customerId')) || 0;
+    this.customerId = localStorage.getItem('customerId') || '';
     this.getWalletBalance();
     this.scrollToTopSmooth();
   }

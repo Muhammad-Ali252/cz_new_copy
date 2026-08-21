@@ -209,7 +209,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   }
   WalletPayload() {
     return {
-      customerId: Number(localStorage.getItem('customerId')),
+      customerId: localStorage.getItem('customerId'),
       pageNumber: this.currentPage,
       pageSize: 10,
       searchText: this.currentSearchTerm || '',
@@ -424,8 +424,8 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     this.amouttowithdraw = amount;
   }
 
-  getCustomerID(): number | null {
-    return Number(localStorage.getItem('customerId'));
+  getCustomerID(): string | null {
+    return localStorage.getItem('customerId');
   }
   getToken(): string | null {
     return localStorage.getItem('token');
@@ -1026,7 +1026,7 @@ private convertFileToBase64(file: File): Promise<string> {
     }
 
     const payload = {
-      customerId: Number(localStorage.getItem('customerId')),
+      customerId: localStorage.getItem('customerId'),
       balance: this.amouttowithdraw,
       source: this.selectedAccountType,
       accountTitle: this.accountInfo,
@@ -1113,7 +1113,7 @@ private convertFileToBase64(file: File): Promise<string> {
             resolve(response.opaqueData);
             // this.opaquePayload = { opaqueData: response.opaqueData };
             this.opaquePayload = {
-              customerId: Number(localStorage.getItem('customerId')),
+              customerId: localStorage.getItem('customerId'),
               amount: this.paymentForm.value.amount,
               source: 'Card',
               opaqueData: {
