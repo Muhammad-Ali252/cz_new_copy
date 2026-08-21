@@ -184,9 +184,9 @@ export class SignupComponent implements OnInit, AfterViewInit {
 
   this.signupForm = this.fb.group(
     {
-      firstName: ['', Validators.required],
-      lastName: ['', Validators.required],
-      username: ['', Validators.required],
+      firstName: ['', [Validators.required, Validators.pattern(/.*\S.*/)]],
+      lastName: ['', [Validators.required, Validators.pattern(/.*\S.*/)]],
+      username: ['', [Validators.required, Validators.pattern(/^\S+$/)]],
       referralCode: [storedReferral],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, passwordValidator()]],
@@ -276,7 +276,13 @@ export class SignupComponent implements OnInit, AfterViewInit {
       return;
     }
 
-    const userData: Partial<CreateUser> = this.signupForm.value;
+    const userData: Partial<CreateUser> = {
+      ...this.signupForm.value,
+      refferCode: this.signupForm.get('referralCode')?.value || '',
+      ad: isPlatformBrowser(this.platformId)
+        ? sessionStorage.getItem('adCode') || ''
+        : '',
+    };
     const payload = this.apiPayloadService.createCreateUserPayload(userData);
     this.loaderService.show();
 

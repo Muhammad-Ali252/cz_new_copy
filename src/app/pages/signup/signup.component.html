@@ -30,12 +30,18 @@
     <p class="subtitle">Create your free account and start playing.</p>
 
     <!-- FORM -->
-    <form class="form">
+    <form class="form" [formGroup]="signupForm" (ngSubmit)="createUser()" novalidate>
 
       <!-- NAME -->
       <div class="row">
-        <input type="text" placeholder="First Name" class="input" />
-        <input type="text" placeholder="Last Name" class="input" />
+        <div>
+          <input type="text" placeholder="First Name" class="input" formControlName="firstName" autocomplete="given-name" />
+          <small class="field-error" *ngIf="signupForm.get('firstName')?.touched && signupForm.get('firstName')?.invalid">First name is required.</small>
+        </div>
+        <div>
+          <input type="text" placeholder="Last Name" class="input" formControlName="lastName" autocomplete="family-name" />
+          <small class="field-error" *ngIf="signupForm.get('lastName')?.touched && signupForm.get('lastName')?.invalid">Last name is required.</small>
+        </div>
       </div>
 
       <!-- USERNAME -->
@@ -46,8 +52,9 @@
             <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6" stroke="currentColor" stroke-width="1.5" />
           </svg>
         </span>
-        <input type="text" placeholder="Username" class="input" />
+        <input type="text" placeholder="Username" class="input" formControlName="username" autocomplete="username" (input)="restrictWhiteSpaces()" />
       </div>
+      <small class="field-error" *ngIf="signupForm.get('username')?.touched && signupForm.get('username')?.invalid">Username is required.</small>
 
       <!-- REFERRAL -->
       <div class="input-group">
@@ -58,7 +65,7 @@
             <path d="M7 8a2 2 0 114 0M13 8a2 2 0 114 0" stroke="currentColor" stroke-width="1.5" />
           </svg>
         </span>
-        <input type="text" placeholder="Referral Code (Optional)" class="input" />
+        <input type="text" placeholder="Referral Code (Optional)" class="input" formControlName="referralCode" />
       </div>
 
       <!-- EMAIL -->
@@ -69,8 +76,9 @@
             <path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.5" />
           </svg>
         </span>
-        <input type="email" placeholder="Email Address" class="input" />
+        <input type="email" placeholder="Email Address" class="input" formControlName="email" autocomplete="email" />
       </div>
+      <small class="field-error" *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid">Enter a valid email address.</small>
 
       <!-- PASSWORD -->
       <div class="input-group">
@@ -80,13 +88,20 @@
             <path d="M8 11V7a4 4 0 118 0v4" stroke="currentColor" stroke-width="1.5" />
           </svg>
         </span>
-        <input type="password" placeholder="Password (8+ chars)" class="input" />
-        <span class="eye">
+        <input [type]="showpassword ? 'text' : 'password'" placeholder="Password (8+ chars)" class="input" formControlName="password" autocomplete="new-password" (input)="checkPasswordStrength()" (focus)="isPasswordFocused = true" />
+        <button type="button" class="eye" aria-label="Toggle password visibility" (click)="togglePassword()">
           <svg viewBox="0 0 24 24" fill="none">
             <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" stroke="currentColor" stroke-width="1.5" />
             <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
           </svg>
-        </span>
+        </button>
+      </div>
+      <div class="password-feedback" *ngIf="isPasswordFocused || showPasswordErrorsOnSubmit">
+        <small [class.requirement-met]="passwordChecks.length">8+ characters</small>
+        <small [class.requirement-met]="passwordChecks.numbers">2 numbers</small>
+        <small [class.requirement-met]="passwordChecks.uppercase">Uppercase letter</small>
+        <small [class.requirement-met]="passwordChecks.lowercase">Lowercase letter</small>
+        <small [class.requirement-met]="passwordChecks.special">Special character</small>
       </div>
 
       <!-- CONFIRM PASSWORD -->
@@ -96,17 +111,19 @@
             <path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z" stroke="currentColor" stroke-width="1.5" />
           </svg>
         </span>
-        <input type="password" placeholder="Confirm Password" class="input" />
-        <span class="eye">
+        <input [type]="Confirmshowpassword ? 'text' : 'password'" placeholder="Confirm Password" class="input" formControlName="confirmPassword" autocomplete="new-password" />
+        <button type="button" class="eye" aria-label="Toggle confirm password visibility" (click)="toggleConfirmPassword()">
           <svg viewBox="0 0 24 24" fill="none">
             <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" stroke="currentColor" stroke-width="1.5" />
             <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
           </svg>
-        </span>
+        </button>
       </div>
+      <small class="field-error" *ngIf="signupForm.get('confirmPassword')?.touched && signupForm.get('confirmPassword')?.hasError('required')">Confirm your password.</small>
+      <small class="field-error" *ngIf="signupForm.get('confirmPassword')?.touched && !signupForm.get('confirmPassword')?.hasError('required') && signupForm.hasError('passwordMismatch')">Passwords do not match.</small>
 
       <!-- BUTTON -->
-      <button class="primary-btn">
+      <button type="submit" class="primary-btn">
         CREATE ACCOUNT →
       </button>
 

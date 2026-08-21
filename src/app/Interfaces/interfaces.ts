@@ -82,7 +82,7 @@ export interface Transaction {
   type: 'credit' | 'debit';
 }
 export interface CreateUser {
-  userID: number;
+  userID: string;
   clientId: number;
   firstName: string;
   lastName: string;

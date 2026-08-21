@@ -12,7 +12,7 @@ import {
 export class ApiCallService {
   constructor(private http: HttpClient) {}
   // Staging Url
-  private baseRoute = 'https://154.38.161.3:44379/api/';
+  private baseRoute = 'https://154.38.161.3:44364/api/';
   //
   PostCallWithoutToken(Payload: any, apiroute: string): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
