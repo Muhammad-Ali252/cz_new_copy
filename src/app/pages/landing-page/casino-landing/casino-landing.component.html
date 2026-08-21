@@ -74,7 +74,7 @@
 <div class="px-3 sm:px-6 my-2 w-full">
   <div
     *ngIf="testimonialsImages.length > 0"
-    class="relative w-full h-[140px] sm:h-[185px] md:h-[220px] lg:h-[245px] rounded-2xl overflow-hidden bg-black border border-[#EAB308]/40 shadow-xl"
+    class="relative w-full h-[140px] sm:h-[185px] md:h-[220px] lg:h-[245px] rounded-2xl overflow-hidden bg-gradient-to-br from-[#0b1224] via-[#0f1b33] to-[#0b1224] border border-[#EAB308]/40 shadow-xl"
   >
     <!-- Sliding Track Container -->
     <div
@@ -94,6 +94,9 @@
           [src]="testimonial.ImageBase64"
           [alt]="testimonial.Name || testimonial.lookup"
           class="adjust-image"
+          [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+          [attr.fetchpriority]="i === 0 ? 'high' : 'auto'"
+          decoding="async"
         />
 
         <!-- Play Now Action Button -->
