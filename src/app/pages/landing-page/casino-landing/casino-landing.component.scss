@@ -6,138 +6,67 @@
   box-sizing: border-box;
 }
 
-// Banner Image 100% Exact Fit
+// Wrapper to ensure identical width between Referral Banner & Slider on all viewports
+.banner-layout-wrapper {
+  margin: 0;
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    margin: 0 auto;
+    padding: 0 48px;
+    box-sizing: border-box;
+  }
+}
+
+// Exact image stretch from your previous working code (Prevents cutting edges/logos)
 .adjust-image {
   width: 100%;
   height: 100%;
   object-fit: fill;
+  object-position: center;
   display: block;
-  pointer-events: none;
 }
 
-// Colors & Glow
-$neon-primary: #00e5ff;
-$border-base: #004d53;
-
-.neon-container {
-  border: 1.8px solid $border-base;
-  box-shadow:
-    inset 0 0 12px rgba($neon-primary, 0.15),
-    0 0 8px rgba($neon-primary, 0.4),
-    0 0 20px rgba($neon-primary, 0.2);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  cursor: pointer;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: -1.8px;
-    left: 20%;
-    right: 20%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, $neon-primary, transparent);
-    z-index: 30;
-    filter: blur(0.5px);
+// Owl stage reset to match exact bounds
+::ng-deep .custom-owl-slider {
+  .owl-carousel .owl-stage-outer {
+    border-radius: 0.75rem;
   }
 }
 
-.button-active {
-  background: var(--button-back);
+.common-action-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0.75rem;
+  background: var(--modal-gradient-btn, linear-gradient(180deg, #06b6d4 0%, #7c3aed 100%));
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgba(6, 182, 212, 0.35),
+    0 4px 14px rgba(124, 58, 237, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: all 0.2s ease;
+  overflow: hidden;
 
   &:hover {
-    background: var(--gradient);
+    filter: brightness(1.08);
+    transform: translateY(-1px) scale(1.02);
+    box-shadow:
+      0 0 0 1px rgba(6, 182, 212, 0.55),
+      0 6px 18px rgba(124, 58, 237, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  &:active {
+    transform: translateY(1px);
   }
 }
 
-// Mobile sidebar styles
-.mobile {
-  z-index: 998;
-  top: 0rem;
-  height: -webkit-fill-available;
-  width: 14rem;
-  overflow-y: scroll;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-
-  &.hidden {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-
-  &.visible {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-.hello {
-  cursor: pointer;
-}
-
-@-webkit-keyframes animatetop {
-  from {
-    transform: translateX(0);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes animatetop {
-  from {
-    transform: translateX(0);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@media (max-width: 800px) {
-  .mobile {
-    z-index: 999;
-    transition: transform 0.5s ease-in-out, opacity 0.3s ease;
-    -webkit-animation-name: animatetop;
-    -webkit-animation-duration: 0.4s;
-    animation-name: animatetop;
-    animation-duration: 0.4s;
-  }
-}
-
-.sidebar-item {
-  @apply flex items-center w-full h-12 px-3 gap-7 text-gray-400 relative transition-all duration-300;
-
-  img {
-    @apply w-8 h-8;
-  }
-
-  span {
-    @apply ml-2 text-base font-medium;
-  }
-
-  &.active {
-    @apply text-white font-semibold;
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 100%;
-      width: calc(100% - 0.5rem);
-      border: 3px solid #2EE4E8;
-      border-right: 20px solid transparent;
-      border-radius: 6px 0 0 6px;
-    }
-  }
-}
-
-.booderr {
-  border-right: 1px solid #2EE4E8;
-}
-
+// 3D Referral Banner
 .referral-banner-3d {
   position: relative;
   background: linear-gradient(180deg, #1a2338 0%, #0f1626 55%, #0a0f1c 100%);
@@ -216,24 +145,54 @@ $border-base: #004d53;
   }
 }
 
-.bonus-strip {
-  position: relative;
-  box-shadow:
-    inset 0 0 0 1px rgba(130, 255, 90, 0.2),
-    0 0 20px rgba(70, 255, 90, 0.12);
+// Side Navigation & Responsive Helpers
+.mobile {
+  z-index: 998;
+  top: 0rem;
+  height: -webkit-fill-available;
+  width: 14rem;
+  overflow-y: scroll;
+  transition: transform 0.3s ease, opacity 0.3s ease;
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 12px;
-    padding: 1px;
-    background: linear-gradient(90deg, rgba(255, 215, 0, 0.4), rgba(120, 255, 120, 0.5), rgba(255, 215, 0, 0.4));
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+  &.hidden {
+    transform: translateX(-100%);
+    opacity: 0;
   }
+
+  &.visible {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.sidebar-item {
+  @apply flex items-center w-full h-12 px-3 gap-7 text-gray-400 relative transition-all duration-300;
+
+  img {
+    @apply w-8 h-8;
+  }
+
+  span {
+    @apply ml-2 text-base font-medium;
+  }
+
+  &.active {
+    @apply text-white font-semibold;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: calc(100% - 0.5rem);
+      border: 3px solid #2ee4e8;
+      border-right: 20px solid transparent;
+      border-radius: 6px 0 0 6px;
+    }
+  }
+}
+
+.booderr {
+  border-right: 1px solid #2ee4e8;
 }
