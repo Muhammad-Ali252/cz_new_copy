@@ -3,7 +3,6 @@ import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
-import { GameCardComponent } from '../../components/game-card/game-card.component';
 import { GameService } from '../../Services/game.service';
 import { LoaderService } from '../../Services/loader-service.service';
 
@@ -14,15 +13,17 @@ interface QuickGameCard {
   redirectLink: string;
   bgclr: string;
   color2: string;
+  color3: string;
   isSystem: boolean;
   isHot: boolean;
+  bonus: number;
   provider: string;
 }
 
 @Component({
   selector: 'app-quick-games',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, GameCardComponent],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './quick-games.component.html',
   styleUrl: './quick-games.component.scss',
 })
@@ -67,8 +68,10 @@ export class QuickGamesComponent implements OnInit {
       redirectLink: game.downloadLink || '#',
       bgclr: game.bgclr || '#00dbde',
       color2: game.color2 || '#3333ff',
+      color3: game.color3 || '#00c853',
       isSystem,
       isHot: !!game.isHot,
+      bonus: game.bonus || 0,
       provider: game.provider || '',
     };
   }
