@@ -14,11 +14,7 @@ import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { ApiCallService } from '../../../Services/api-call-service.service';
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
-import {
-  FormBuilder,
-  FormsModule,
-  ReactiveFormsModule,
-} from '@angular/forms';
+import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ToastrService } from 'ngx-toastr';
 import { GameService } from '../../../Services/game.service';
@@ -28,6 +24,7 @@ import { UtilsService } from '../../../Services/utils.service';
 import { Subject, takeUntil } from 'rxjs';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { ReferalCtaComponent } from '../../../common/referal-cta/referal-cta.component';
+import { SignupComponent } from '../../signup/signup.component';
 
 @Component({
   selector: 'app-casino-landing',
@@ -41,6 +38,7 @@ import { ReferalCtaComponent } from '../../../common/referal-cta/referal-cta.com
     FormsModule,
     NgxSkeletonLoaderModule,
     ReferalCtaComponent,
+    SignupComponent,
   ],
   templateUrl: './casino-landing.component.html',
   styleUrl: './casino-landing.component.scss',
@@ -140,7 +138,9 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
   ];
 
   get isLoggedIn(): boolean {
-    return isPlatformBrowser(this.platformId) && !!localStorage.getItem('token');
+    return (
+      isPlatformBrowser(this.platformId) && !!localStorage.getItem('token')
+    );
   }
 
   @HostListener('window:storage', ['$event'])
@@ -244,7 +244,10 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
     const os = this.getDeviceOS();
     if (typeof Notification !== 'undefined') {
       const permission = Notification.permission;
-      if ((permission === 'denied' || permission === 'default') && os === 'iOS') {
+      if (
+        (permission === 'denied' || permission === 'default') &&
+        os === 'iOS'
+      ) {
         this._utilsService.triggerFirebaseFunction(true);
       }
     }
@@ -301,5 +304,21 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
 
   trackByLookup(index: number, testimonial: any): any {
     return testimonial.lookup || index;
+  }
+
+  RedirectToRegister(): void {
+    this.activeAuthModal = 'signup';
+  }
+  NavigateToHome() {
+    this.router.navigate(['/']);
+  }
+
+  activeAuthModal: 'login' | 'signup' | 'forgot' | null = null;
+  openAuthModal(type: 'login' | 'signup' | 'forgot'): void {
+    this.activeAuthModal = type;
+  }
+
+  closeAuthModal(): void {
+    this.activeAuthModal = null;
   }
 }

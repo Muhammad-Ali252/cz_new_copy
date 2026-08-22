@@ -49,7 +49,8 @@
               <p class="text-[#d7d7d7] text-xs sm:text-sm truncate">
                 Sign up now and get a
                 <span class="text-[#ffe35a] font-semibold"
-                  >{{ signupBonus > 0 ? signupBonus + "%" : "120%" }} welcome bonus</span
+                  >{{ signupBonus > 0 ? signupBonus + "%" : "120%" }} welcome
+                  bonus</span
                 >
                 on your
                 <span class="text-[#ffe35a] font-semibold">first deposit!</span>
@@ -60,23 +61,45 @@
       </div>
 
       <!-- Button -->
-      <button
-        #referalButton
-        class="referral-btn-3d relative z-10 shrink-0 whitespace-nowrap text-black font-extrabold uppercase text-[11px] sm:text-xs md:text-sm rounded-xl px-3 sm:px-5 py-2"
-        (click)="triggerReferalModal()"
-      >
-        Claim Bonus <span class="font-bold">→</span>
-      </button>
+      <ng-container *ngIf="isLoggedIn; else guestButton">
+        <button
+          #referalButton
+          class="referral-btn-3d relative z-10 shrink-0 whitespace-nowrap text-black font-extrabold uppercase text-[11px] sm:text-xs md:text-sm rounded-xl px-3 sm:px-5 py-2"
+          (click)="triggerReferalModal()"
+        >
+          Claim Bonus <span class="font-bold">→</span>
+        </button>
+      </ng-container>
+      <ng-template #guestButton>
+        <button
+          #referalButton
+          class="referral-btn-3d relative z-10 shrink-0 whitespace-nowrap text-black font-extrabold uppercase text-[11px] sm:text-xs md:text-sm rounded-xl px-3 sm:px-5 py-2"
+          (click)="openAuthModal('signup')"
+        >
+          Sign Up Now <span class="font-bold">→</span>
+        </button>
+      </ng-template>
     </div>
   </div>
 
+  <div *ngIf="activeAuthModal === 'signup'" class="fixed inset-0 z-[99999]">
+    <app-signup
+      [isPopup]="true"
+      (closed)="closeAuthModal()"
+      (switchToLogin)="openAuthModal('login')"
+    ></app-signup>
+  </div>
   <!-- Old Exact-Fit Slider Viewport Structure -->
   <div class="w-full my-2">
     <div *ngIf="testimonialsImages.length > 0">
       <owl-carousel-o [options]="customOptions" class="custom-owl-slider">
         <ng-template
           carouselSlide
-          *ngFor="let testimonial of testimonialsImages; let i = index; trackBy: trackByLookup"
+          *ngFor="
+            let testimonial of testimonialsImages;
+            let i = index;
+            trackBy: trackByLookup
+          "
         >
           <div
             class="relative mx-1 my-2 lg:my-0 h-[21vh] sm:h-[34vh] md:h-[40vh] overflow-hidden rounded-xl bg-black border border-[#EAB308]/40 shadow-xl"
