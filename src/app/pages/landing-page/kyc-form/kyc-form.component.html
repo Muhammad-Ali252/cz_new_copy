@@ -1,4 +1,104 @@
-<div class="kyc-container">
+<!-- ==================== KYC COMPLETED CELEBRATION ==================== -->
+<div class="kyc-container" *ngIf="kycCompleted">
+  <div class="kyc-card">
+    <div class="kyc-card__header">
+      <button (click)="CloseModal()" class="kyc-back-btn">
+        <svg class="kyc-back-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        <span>Back</span>
+      </button>
+      <button class="kyc-completed-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" class="kyc-completed-badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Verified</span>
+      </button>
+    </div>
+
+    <!-- Animated Shield -->
+    <div class="kyc-celebrate">
+      <div class="kyc-celebrate__glow"></div>
+      <div class="kyc-celebrate__shield">
+        <div class="kyc-shield-ring"></div>
+        <div class="kyc-shield-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" class="kyc-shield-check" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Confetti particles -->
+      <div class="kyc-confetti">
+        <span class="kyc-confetti__dot" style="--i:1; --clr:#ea9f31"></span>
+        <span class="kyc-confetti__dot" style="--i:2; --clr:#22c55e"></span>
+        <span class="kyc-confetti__dot" style="--i:3; --clr:#3b82f6"></span>
+        <span class="kyc-confetti__dot" style="--i:4; --clr:#f0b84e"></span>
+        <span class="kyc-confetti__dot" style="--i:5; --clr:#ea9f31"></span>
+        <span class="kyc-confetti__dot" style="--i:6; --clr:#22c55e"></span>
+        <span class="kyc-confetti__dot" style="--i:7; --clr:#f0b84e"></span>
+        <span class="kyc-confetti__dot" style="--i:8; --clr:#3b82f6"></span>
+      </div>
+    </div>
+
+    <!-- Heading -->
+    <div class="kyc-celebrate__text">
+      <h1 class="kyc-celebrate__title">KYC VERIFIED!</h1>
+      <p class="kyc-celebrate__subtitle">
+        Your identity has been confirmed. You're all set!
+      </p>
+    </div>
+
+    <!-- Benefits Grid -->
+    <div class="kyc-benefits">
+      <div class="kyc-benefit">
+        <div class="kyc-benefit__icon kyc-benefit__icon--gold">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <span class="kyc-benefit__label">Secure Account</span>
+      </div>
+      <div class="kyc-benefit">
+        <div class="kyc-benefit__icon kyc-benefit__icon--green">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+        </div>
+        <span class="kyc-benefit__label">Instant Withdrawals</span>
+      </div>
+      <div class="kyc-benefit">
+        <div class="kyc-benefit__icon kyc-benefit__icon--blue">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <span class="kyc-benefit__label">Faster Deposits</span>
+      </div>
+      <div class="kyc-benefit">
+        <div class="kyc-benefit__icon kyc-benefit__icon--purple">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+          </svg>
+        </div>
+        <span class="kyc-benefit__label">Exclusive Bonuses</span>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="kyc-celebrate__cta">
+      <button (click)="CloseModal()" class="kyc-btn-start">
+        START PLAYING
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" class="kyc-btn-arrow">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== KYC FORM (NOT COMPLETED) ==================== -->
+<div class="kyc-container" *ngIf="!kycCompleted">
   <div class="kyc-card">
     <div class="kyc-card__header">
       <button (click)="CloseModal()" class="kyc-back-btn">
