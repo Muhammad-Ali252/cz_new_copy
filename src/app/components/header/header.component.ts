@@ -734,9 +734,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   showRefralModal: boolean = false;
-  // referralLink = "https://highrollers.game/SignUp?refral= ";
   buttonText = 'COPY LINK';
-  private readonly baseUrl = 'https://highrollers.game/SignUp?refral=';
+  private readonly baseUrl = 'https://casinoze.com/SignUp?refral=';
   get referralLink(): string {
     const code = localStorage.getItem('code') || '';
     return `${this.baseUrl}${encodeURIComponent(code)}`;
