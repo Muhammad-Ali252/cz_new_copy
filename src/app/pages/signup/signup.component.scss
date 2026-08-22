@@ -29,7 +29,8 @@
   padding: 1.4rem 1.5rem;
   color: #ffffff;
   position: relative;
-  height: stretch;
+  // height: stretch;
+  max-height: 90vh;
   overflow-y: auto;
 }
 
@@ -187,7 +188,7 @@
 }
 
 .password-feedback small::before {
-  content: '•';
+  content: "•";
   margin-right: 0.25rem;
 }
 
