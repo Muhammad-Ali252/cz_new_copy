@@ -1,12 +1,23 @@
 ﻿/* ===== Base Headers ===== */
 .mobile-header,
 .desktop-header {
-  background: #0b0f1a;
-  border-bottom: 1px solid #1e293b;
+  background: linear-gradient(180deg, #131c33 0%, #0a0e1a 60%, #060911 100%);
+  border-bottom: 1px solid rgba(234, 159, 49, 0.22);
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
 }
 
 .header-bg {
-  background: #0b0f1a;
+  background: linear-gradient(180deg, #131c33 0%, #0a0e1a 60%, #060911 100%);
+}
+
+.landing-header-3d {
+  background: linear-gradient(180deg, #131c33 0%, #0a0e1a 60%, #060911 100%);
+  border-bottom: 1px solid rgba(234, 159, 49, 0.22);
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
 }
 
 .header-inner {
@@ -53,16 +64,35 @@
   width: 34px;
   height: 34px;
   flex-shrink: 0;
-  color: #ffffff;
-  background: transparent;
-  border: none;
+  color: #f1f4fa;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.07),
+    rgba(255, 255, 255, 0.01)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.06);
   cursor: pointer;
   padding: 0;
-  border-radius: 8px;
-  transition: background 0.2s;
+  border-radius: 9px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 -2px 4px rgba(0, 0, 0, 0.4) inset,
+    0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.05);
+    color: #ea9f31;
+    border-color: rgba(234, 159, 49, 0.35);
+    background: linear-gradient(
+      160deg,
+      rgba(255, 214, 107, 0.18),
+      rgba(255, 214, 107, 0.04)
+    );
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
   }
 }
 
@@ -78,9 +108,9 @@
   flex-direction: column;
   align-items: flex-start;
   line-height: 1.1;
-  background: #1a2235;
+  background: linear-gradient(155deg, #1c2740 0%, #131b2e 100%);
   border: 1px solid #334155;
-  border-radius: 8px;
+  border-radius: 9px;
   padding: 0.2rem 0.4rem;
   cursor: pointer;
   font-size: 0.7rem;
@@ -90,6 +120,14 @@
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: translateY(1px);
+  }
 }
 
 .balance-label-mobile {
@@ -186,21 +224,87 @@
   padding: 1px;
 }
 
-.join-now-btn {
-  background: #ea9f31;
-  color: #000000;
-  font-size: 0.7rem;
+.auth-btn-group-mobile {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sign-in-btn-mobile {
+  background: linear-gradient(155deg, #182136 0%, #0d1220 100%);
+  color: #ffffff;
+  border: 1px solid rgba(234, 159, 49, 0.35);
+  border-radius: 9px;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 0.4rem 0.8rem;
-  border: none;
-  border-radius: 10px;
+  letter-spacing: 0.4px;
+  padding: 0.4rem 0.65rem;
   cursor: pointer;
-  transition: filter 0.2s;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  transition: all 0.2s ease;
 
   &:hover {
-    filter: brightness(1.1);
+    border-color: #ea9f31;
+    color: #ea9f31;
+    background: rgba(255, 214, 107, 0.08);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.sign-up-btn-mobile {
+  background: linear-gradient(155deg, #ffd66b 0%, #ea9f31 55%, #c4871a 100%);
+  color: #1a1303;
+  border: 1px solid rgba(255, 226, 160, 0.5);
+  border-radius: 9px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow:
+    0 4px 12px rgba(234, 159, 49, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 -3px 6px rgba(0, 0, 0, 0.2) inset;
+  transition: all 0.2s ease;
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+      0 6px 16px rgba(234, 159, 49, 0.45),
+      0 1px 0 rgba(255, 255, 255, 0.45) inset,
+      0 -3px 6px rgba(0, 0, 0, 0.2) inset;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 400px) {
+  .sign-in-btn-mobile,
+  .sign-up-btn-mobile {
+    font-size: 0.6rem;
+    padding: 0.35rem 0.5rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .auth-btn-group-mobile {
+    gap: 0.3rem;
+  }
+
+  .sign-in-btn-mobile,
+  .sign-up-btn-mobile {
+    font-size: 0.55rem;
+    padding: 0.32rem 0.42rem;
   }
 }
 
@@ -231,20 +335,33 @@
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  background: #ea9f31;
-  color: #0a0f1d;
+  background: linear-gradient(155deg, #ffd66b 0%, #ea9f31 55%, #c4871a 100%);
+  color: #1a1303;
   font-weight: 900;
   font-size: 12px !important;
   font-family: "Plus Jakarta Sans", sans-serif;
-  border: none;
+  border: 1px solid rgba(255, 226, 160, 0.5);
   border-radius: 12px;
   padding: 0.45rem 0.9rem;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: all 0.2s ease;
   letter-spacing: 0.1em;
+  box-shadow:
+    0 4px 14px rgba(234, 159, 49, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 -3px 6px rgba(0, 0, 0, 0.2) inset;
 
   &:hover {
-    background: #ea9f31;
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+      0 6px 18px rgba(234, 159, 49, 0.45),
+      0 1px 0 rgba(255, 255, 255, 0.45) inset,
+      0 -3px 6px rgba(0, 0, 0, 0.2) inset;
+  }
+
+  &:active {
+    transform: translateY(0);
   }
 }
 
@@ -252,16 +369,24 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  background: #1a2235;
+  background: linear-gradient(155deg, #1c2740 0%, #131b2e 100%);
   border: 1px solid #334155;
   border-radius: 12px;
   padding: 0.45rem 0.9rem;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: all 0.2s ease;
   font-size: 0.8rem;
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
 
   &:hover {
     border-color: #ea9f31;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
   }
 }
 
@@ -302,8 +427,13 @@
 
 .icon-btn-desktop {
   position: relative;
-  background: none;
-  border: none;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.07),
+    rgba(255, 255, 255, 0.01)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9px;
   color: #94a3b8;
   font-size: 1.15rem;
   cursor: pointer;
@@ -312,10 +442,20 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  transition: color 0.2s;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 -2px 4px rgba(0, 0, 0, 0.4) inset,
+    0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
 
   &:hover {
     color: #ea9f31;
+    border-color: rgba(234, 159, 49, 0.35);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
   }
 }
 
@@ -339,13 +479,22 @@
 
 .avatar-btn-desktop {
   background: none;
-  border: 2px solid #334155;
+  border: 2px solid rgba(234, 159, 49, 0.4);
   border-radius: 30%;
   padding: 0;
   cursor: pointer;
   overflow: hidden;
   width: 40px;
   height: 40px;
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.4),
+    0 0 8px rgba(234, 159, 49, 0.2);
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #ea9f31;
+    transform: translateY(-1px);
+  }
 }
 
 .avatar-img-desktop {
@@ -360,10 +509,12 @@
   right: 1.5rem;
   top: 3.5rem;
   width: 220px;
-  background: #111827;
-  border: 1px solid #1e293b;
+  background: linear-gradient(165deg, #131c33 0%, #0a0e1a 60%, #060911 100%);
+  border: 1px solid rgba(234, 159, 49, 0.25);
   border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
   z-index: 1000;
   overflow: hidden;
 }
@@ -417,6 +568,74 @@
     &:hover {
       background: rgba(239, 68, 68, 0.1);
     }
+  }
+}
+
+.sign-in-btn-desktop {
+  background: linear-gradient(155deg, #182136 0%, #0d1220 100%);
+  color: #ffffff;
+  border: 1px solid rgba(234, 159, 49, 0.35);
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  transition: all 0.2s ease;
+
+  @media (min-width: 640px) {
+    font-size: 0.85rem;
+    padding: 0.6rem 1.1rem;
+  }
+
+  &:hover {
+    border-color: #ea9f31;
+    color: #ea9f31;
+    background: rgba(255, 214, 107, 0.08);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.sign-up-btn-desktop {
+  background: linear-gradient(155deg, #ffd66b 0%, #ea9f31 55%, #c4871a 100%);
+  color: #1a1303;
+  border: 1px solid rgba(255, 226, 160, 0.5);
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow:
+    0 4px 14px rgba(234, 159, 49, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 -3px 6px rgba(0, 0, 0, 0.2) inset;
+  transition: all 0.2s ease;
+
+  @media (min-width: 640px) {
+    font-size: 0.85rem;
+    padding: 0.65rem 1.3rem;
+  }
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+      0 6px 18px rgba(234, 159, 49, 0.45),
+      0 1px 0 rgba(255, 255, 255, 0.45) inset,
+      0 -3px 6px rgba(0, 0, 0, 0.2) inset;
+  }
+
+  &:active {
+    transform: translateY(0);
   }
 }
 

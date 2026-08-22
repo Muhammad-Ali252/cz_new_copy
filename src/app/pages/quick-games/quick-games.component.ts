@@ -2,7 +2,6 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { ApiCallService } from '../../Services/api-call-service.service';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
 import { GameCardComponent } from '../../components/game-card/game-card.component';
 import { GameService } from '../../Services/game.service';
@@ -34,7 +33,6 @@ export class QuickGamesComponent implements OnInit {
 
   constructor(
     private gameService: GameService,
-    private apiCallService: ApiCallService,
     private loaderService: LoaderService,
     private errorHandling: ErrorhandlingService,
     private router: Router,
@@ -61,25 +59,6 @@ export class QuickGamesComponent implements OnInit {
       .replace(/[^a-z0-9]/g, '');
   }
 
-  private resolveGameData(apiName: string): any {
-    const gameData = [
-      ...this.gameService.getGames(),
-      ...this.gameService.SystemGames,
-    ];
-    const apiNormalized = this.normalize(apiName);
-
-    return (
-      gameData.find((g: any) => this.normalize(g.name) === apiNormalized) ||
-      gameData.find((g: any) =>
-        this.normalize(g.name).includes(apiNormalized)
-      ) ||
-      gameData.find((g: any) =>
-        apiNormalized.includes(this.normalize(g.name))
-      ) ||
-      null
-    );
-  }
-
   private mapToCard(game: any, isSystem: boolean): QuickGameCard {
     return {
       id: game.id ?? 0,
@@ -98,45 +77,15 @@ export class QuickGamesComponent implements OnInit {
     this.loading = true;
     this.loaderService.show();
 
-    const systemGames = this.gameService.SystemGames.map((g: any) =>
-      this.mapToCard(g, true)
-    );
-
     const homeGames = this.gameService
       .getGames()
       .filter((g: any) => this.normalize(g.name) !== 'slots')
       .map((g: any) => this.mapToCard(g, false));
 
-    this.allGames = this.mergeUnique([...systemGames, ...homeGames]);
+    this.allGames = this.mergeUnique(homeGames);
 
-    this.apiCallService.GetCallWithoutToken('Public/GetGames').subscribe({
-      next: (response: any) => {
-        if (response?.responseCode === 200 && Array.isArray(response.data)) {
-          const cmaxGames = response.data
-            .filter((g: any) => this.normalize(g.name) !== 'slots')
-            .map((g: any) => {
-              const matched = this.resolveGameData(g.name);
-              const game = matched
-                ? { ...matched, name: g.name || matched.name }
-                : g;
-              return this.mapToCard(game, false);
-            });
-
-          this.allGames = this.mergeUnique([
-            ...systemGames,
-            ...homeGames,
-            ...cmaxGames,
-          ]);
-        }
-        this.loading = false;
-        this.loaderService.hide();
-      },
-      error: (error) => {
-        this.loading = false;
-        this.loaderService.hide();
-        console.error('Failed to load CMax games', error);
-      },
-    });
+    this.loading = false;
+    this.loaderService.hide();
   }
 
   private mergeUnique(games: QuickGameCard[]): QuickGameCard[] {
