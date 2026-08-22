@@ -82,31 +82,20 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <p class="rank-name font-barlow">
-              {{ rankName }}<span class="rank-level">· Level {{ level }}</span>
+              {{ rankName }}
             </p>
-            <p class="xp-line">{{ xp }} XP</p>
           </div>
           <button type="button" class="view-all" (click)="openLevelModal()">
             View All
           </button>
         </div>
 
-        <!-- Progress bar -->
-        <div class="xp-track mt-3">
-          <div class="xp-fill" [style.width.%]="xpPercent"></div>
-        </div>
-        <div class="flex items-center justify-between mt-1.5">
-          <span class="xp-pct">{{ xpPercent }}%</span>
-          <span class="xp-next"
-            >{{ xpToNext | number }} XP to {{ nextRank }}</span
-          >
-        </div>
 
         <!-- Perk chips -->
         <div class="lvl-perk-row mt-3">
           <div class="perk-chip">
             <p class="pk-l">Score Redeem Limit</p>
-            <p class="pk-v">${{ scoreRedeemLimit }}</p>
+            <p class="pk-v">{{ scoreRedeemLimit }} X</p>
           </div>
           <div class="perk-chip">
             <p class="pk-l">Withdraw Limit</p>

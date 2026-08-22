@@ -78,6 +78,39 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
     this.utilsService.profileImage$.subscribe((image) => {
       this.profileImage = image;
     });
+
+    this.getCustomerLevel();
+  }
+
+  //* Fetch the customer's current level + perks for the Level card
+  getCustomerLevel() {
+    const customerId = localStorage.getItem('customerId');
+    if (!customerId) return;
+
+    this.apiCallService
+      .GetCallWithToken(`Customer/GetCustomerLevel?CustomerId=${customerId}`)
+      .subscribe({
+        next: (response: any) => {
+          if (response && response.responseCode === 200 && response.data) {
+            const data = response.data;
+            this.rankName = data.playerLevel;
+
+            const currentLevel = (data.levels ?? []).find(
+              (l: any) =>
+                l.LevelName?.trim().toLowerCase() ===
+                data.playerLevel?.trim().toLowerCase()
+            );
+
+            if (currentLevel) {
+              this.withdrawLimit = currentLevel.WithdrawLimit;
+              this.scoreRedeemLimit = Number(currentLevel.maxredeemlimit);
+            }
+          }
+        },
+        error: (error: any) => {
+          this.handleerror.handleHttpError(error);
+        },
+      });
   }
   // * User Profile Data
   email: string = '';
@@ -105,8 +138,7 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
   showLevelModal: boolean = false;
 
   openLevelModal() {
-    this.showLevelModal = true;
-    this.renderer.addClass(document.body, 'lvlm-open');
+    this.router.navigate(['dashboard/player-lvl']);
   }
 
   closeLevelModal() {
