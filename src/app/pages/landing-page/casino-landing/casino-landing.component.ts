@@ -75,13 +75,21 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
   private slideInterval: any;
+  private safetyTimeout: any;
   currentSlide: number = 0;
   isTransitionActive: boolean = true;
+  cachedDisplaySlides: any[] = [];
+
+  buildDisplaySlides() {
+    if (this.testimonialsImages.length > 0) {
+      this.cachedDisplaySlides = [...this.testimonialsImages, this.testimonialsImages[0]];
+    } else {
+      this.cachedDisplaySlides = [];
+    }
+  }
 
   get displaySlides(): any[] {
-    return this.testimonialsImages.length > 0
-      ? [...this.testimonialsImages, this.testimonialsImages[0]]
-      : [];
+    return this.cachedDisplaySlides;
   }
 
   signupBonus: number = 0;
@@ -127,18 +135,23 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.checkAndRequest();
-    this.startAutoSlide();
     this.getSignupBonus();
+    this.buildDisplaySlides();
+    this.cdr.markForCheck();
+    this.startAutoSlide();
   }
 
   ngOnDestroy() {
     this.stopAutoSlide();
+    clearTimeout(this.safetyTimeout);
     this.destroy$.next();
     this.destroy$.complete();
   }
 
   // Pure CSS Slider Controls
   startAutoSlide() {
+    this.stopAutoSlide();
+    if (this.testimonialsImages.length <= 1) return;
     this.slideInterval = setInterval(() => {
       this.nextSlide();
     }, 4500);
@@ -147,22 +160,34 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
   stopAutoSlide() {
     if (this.slideInterval) {
       clearInterval(this.slideInterval);
+      this.slideInterval = null;
     }
+    clearTimeout(this.safetyTimeout);
   }
 
   nextSlide() {
     if (this.testimonialsImages.length > 0) {
+      this.isTransitionActive = true;
       this.currentSlide++;
+      this.cdr.markForCheck();
+
+      clearTimeout(this.safetyTimeout);
+      this.safetyTimeout = setTimeout(() => {
+        this.onSlideTrackTransitionEnd();
+      }, 1200);
     }
   }
 
   onSlideTrackTransitionEnd() {
+    clearTimeout(this.safetyTimeout);
     if (this.currentSlide === this.testimonialsImages.length) {
       this.isTransitionActive = false;
       this.currentSlide = 0;
+      this.cdr.markForCheck();
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           this.isTransitionActive = true;
+          this.cdr.markForCheck();
         });
       });
     }
@@ -170,15 +195,21 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
 
   prevSlide() {
     if (this.testimonialsImages.length > 0) {
+      this.stopAutoSlide();
+      this.isTransitionActive = true;
       this.currentSlide =
         (this.currentSlide - 1 + this.testimonialsImages.length) %
         this.testimonialsImages.length;
+      this.cdr.markForCheck();
+      this.startAutoSlide();
     }
   }
 
   goToSlide(index: number) {
-    this.currentSlide = index;
     this.stopAutoSlide();
+    this.isTransitionActive = true;
+    this.currentSlide = index;
+    this.cdr.markForCheck();
     this.startAutoSlide();
   }
 
@@ -292,6 +323,9 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
             this.testimonialsImages.forEach((testimonial) => {
               testimonial.isLoading = true;
             });
+            this.buildDisplaySlides();
+            this.cdr.markForCheck();
+            this.startAutoSlide();
           } else {
             this.ErroHandling.handleResponseError(response);
           }
