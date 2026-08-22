@@ -135,10 +135,39 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.checkAndRequest();
+    this.preloadSlideImages();
+    this.startAutoSlide();
     this.getSignupBonus();
     this.buildDisplaySlides();
     this.cdr.markForCheck();
     this.startAutoSlide();
+  }
+
+  // Warm the browser cache for every slide up front so switching slides
+  // never has to wait on a fresh network fetch (banner images can be
+  // multiple MB each, which is what caused the blank-box flash).
+  private preloadSlideImages(): void {
+    if (typeof window === 'undefined') return;
+    this.testimonialsImages.forEach((slide) => {
+      const img = new Image();
+      img.onload = () => {
+        slide.loaded = true;
+        this.cdr.markForCheck();
+      };
+      img.onerror = () => {
+        slide.failed = true;
+        this.cdr.markForCheck();
+      };
+      img.src = slide.ImageBase64;
+    });
+  }
+
+  onSlideImageLoad(slide: any): void {
+    slide.loaded = true;
+  }
+
+  onSlideImageError(slide: any): void {
+    slide.failed = true;
   }
 
   ngOnDestroy() {
