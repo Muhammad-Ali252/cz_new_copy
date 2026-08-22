@@ -339,8 +339,8 @@ export class LoginComponent implements OnInit {
     event.stopPropagation();
 
     const clientId =
-      '996395306309-6amafcbh3p6faflbmhgmfa4ish1vt3b6.apps.googleusercontent.com';
-    const redirectUri = 'https://highrollers.game/login';
+      '82005628910-okvh7gp35sgdt486ms0bljnq88kojssv.apps.googleusercontent.com';
+    const redirectUri = 'http://localhost:7878/login';
     const responseType = 'id_token';
     const scope = 'openid email profile';
     const nonce = this.generateNonce();
@@ -482,7 +482,7 @@ export class LoginComponent implements OnInit {
   // 57908406230-sdn537q1kjg6rh299egrdonqkmjggt57.apps.googleusercontent.com
 
   // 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
-  // 996395306309-6amafcbh3p6faflbmhgmfa4ish1vt3b6.apps.googleusercontent.com
+  // 82005628910-okvh7gp35sgdt486ms0bljnq88kojssv.apps.googleusercontent.com
 
   // Play Stop Music
 
