@@ -54,6 +54,7 @@ export class kycformComponent implements OnInit {
   showKycPopup = false;
   KycData: any;
   isPending: any = '';
+  kycCompleted: boolean = false;
 
   // form varibales
   id: any;
@@ -111,6 +112,10 @@ export class kycformComponent implements OnInit {
 
   ngOnInit(): void {
     const kyc = localStorage.getItem('KYC');
+    if (kyc === 'completed') {
+      this.kycCompleted = true;
+      return;
+    }
     if (kyc === 'Pending') {
       this.popupTitle = this.ptitlekyc;
       this.popupMessage = this.pmessagekyc;
@@ -118,16 +123,8 @@ export class kycformComponent implements OnInit {
       this.popupRedirect = null;
       this.showKycPopup = true;
     }
-    //  else if (kyc === 'Not Submitted') {
-    //   this.popupTitle = this.Ntitlekyc;
-    //   this.popupMessage = this.Nmessagekyc;
-    //   this.popupButtonText = this.Nbuttontextkyc;
-    //   this.popupRedirect = this.NredirecttoKYCform;
-    //   this.showKycPopup = true;
-    // }
     this.initializeForm();
     this.setDateRange();
-    //this.getKYCVerification();
   }
   closeKycPopup() {
     this.showKycPopup = false;

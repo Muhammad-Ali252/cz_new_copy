@@ -39,6 +39,7 @@ import { VerifyPaymentTaptapComponent } from './pages/verify-payment-taptap/veri
 import { PrivacyPolicyComponent } from './pages/landing-page/privacy-policy/privacy-policy.component';
 import { QuickGamesComponent } from './pages/quick-games/quick-games.component';
 import { PlayerlevelComponent } from './pages/playerlevel/playerlevel.component';
+import { AccountNewPasswordComponent } from './pages/account-new-password/account-new-password.component';
 export const routes: Routes = [
   // {
   //   path: '',
@@ -150,6 +151,10 @@ export const routes: Routes = [
   {
     path: 'login',
     component: LoginComponent,
+  },
+  {
+    path: 'account-new-password',
+    component: AccountNewPasswordComponent,
   },
 
   {

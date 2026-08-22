@@ -32,7 +32,7 @@ export class SignUpPopUpComponent implements OnInit {
     public loaderService: LoaderService,
     @Inject(PLATFORM_ID) private platformId: object,
     @Inject(MAT_DIALOG_DATA)
-    public data: { email: string; isGoogleLogin: boolean } // Inject dialog data
+    public data: { email: string; isGoogleLogin: boolean; isAccountVerified?: boolean }
   ) {
         this.isBrowser = isPlatformBrowser(this.platformId);
   }
@@ -154,11 +154,20 @@ export class SignUpPopUpComponent implements OnInit {
         (response) => {
           if (response?.responseCode === 200) {
             this.loaderService.hide();
-            this.fireLeadPixel(); 
+            this.fireLeadPixel();
             this.toaster.success(response?.responseMessage, 'Success');
             this.dialogRef.close();
-            this.showotpVerifyMessage();
-            // this.router.navigate(['/login']);
+            if (this.data?.isAccountVerified) {
+              this.modalService.showPopup({
+                title: 'Password Updated!',
+                message: 'Your account has been secured. Please log in with your new password.',
+                image: '/Images/welcome.png',
+                buttonText: 'Login Now',
+                path: '/login',
+              });
+            } else {
+              this.showotpVerifyMessage();
+            }
           } else {
             this.loaderService.hide();
             this.handleError.handleResponseError(response);
