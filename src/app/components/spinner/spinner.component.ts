@@ -224,7 +224,10 @@ export class SpinnerComponent implements OnInit, OnDestroy {
 
   segmentPath(i: number): string {
     const start = this.polar(this.WHEEL_R, this.startAngle(i));
-    const end = this.polar(this.WHEEL_R, this.startAngle(i) + this.segmentAngle);
+    const end = this.polar(
+      this.WHEEL_R,
+      this.startAngle(i) + this.segmentAngle,
+    );
     const largeArc = this.segmentAngle > 180 ? 1 : 0;
     return `M 100 100 L ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${this.WHEEL_R} ${this.WHEEL_R} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)} Z`;
   }
@@ -406,20 +409,20 @@ export class SpinnerComponent implements OnInit, OnDestroy {
     this.cdr.detectChanges();
   }
 
-    // Free Spin Properties
-    // readonly freeSpinValues = [0, 1, 3, 2, 5, 4, 7, 6, 9, 8];
-    private freeSpinValues: SpinnerSegment[] = [
-        { id: 'seg-01', prize: '$0', icon: 'heroTrophy' },
-        { id: 'seg-02', prize: '$2', icon: 'ionDiamond' },
-        { id: 'seg-03', prize: '$1', icon: 'heroTrophy' },
-        { id: 'seg-04', prize: '$3', icon: 'hugeMoneyBag02' },
-        { id: 'seg-05', prize: '$5', icon: 'heroCurrencyDollar' },
-        { id: 'seg-06', prize: '$4', icon: 'ionDiamond' },
-        { id: 'seg-07', prize: '$6', icon: 'heroCurrencyDollar' },
-        { id: 'seg-08', prize: '$9', icon: 'hugeMoneyBag02' },
-        { id: 'seg-09', prize: '$7', icon: 'heroGift' },
-        { id: 'seg-10', prize: '$8', icon: 'heroCurrencyDollar' },
-    ];
+  // Free Spin Properties
+  // readonly freeSpinValues = [0, 1, 3, 2, 5, 4, 7, 6, 9, 8];
+  private freeSpinValues: SpinnerSegment[] = [
+    { id: 'seg-01', prize: '$0', icon: 'heroTrophy' },
+    { id: 'seg-02', prize: '$2', icon: 'ionDiamond' },
+    { id: 'seg-03', prize: '$1', icon: 'heroTrophy' },
+    { id: 'seg-04', prize: '$3', icon: 'hugeMoneyBag02' },
+    { id: 'seg-05', prize: '$5', icon: 'heroCurrencyDollar' },
+    { id: 'seg-06', prize: '$4', icon: 'ionDiamond' },
+    { id: 'seg-07', prize: '$6', icon: 'heroCurrencyDollar' },
+    { id: 'seg-08', prize: '$9', icon: 'hugeMoneyBag02' },
+    { id: 'seg-09', prize: '$7', icon: 'heroGift' },
+    { id: 'seg-10', prize: '$8', icon: 'heroCurrencyDollar' },
+  ];
   private updateSegmentsForFreeSpin(): void {
     // Create segments from free spin values (0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5)
     const icons = [
@@ -429,7 +432,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
       'hugeMoneyBag02',
       'heroGift',
     ];
-      this.segments = this.freeSpinValues;
+    this.segments = this.freeSpinValues;
     // this.segments = this.freeSpinValues.map((value, index) => ({
     //   id: `free-seg-${index + 1}`,
     //   prize: `$${value}`,
@@ -791,7 +794,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
     const sliceEnd = sliceStart + segmentAngle;
     const desiredCenterAngle = sliceStart + segmentAngle / 2;
 
-    const settleOffset = 8 + Math.random() * 10;
+    const settleOffset = (Math.random() - 0.25) * (segmentAngle * 0.45);
 
     let delta = (desiredCenterAngle - currentPointerAngle + 360) % 360;
     const FULL_ROTATIONS = 8;
@@ -878,9 +881,9 @@ export class SpinnerComponent implements OnInit, OnDestroy {
       const actualWinningAmount = parseFloat(seg.prize.replace(/[^0-9.]/g, ''));
       this.lastWin = '$' + this.customerBetWinningAmount;
     }
-
-    this.highlightedIndex = chosenIndex;
-    this.spinEnd.emit(this.lastWin);
+    setTimeout(() => {
+      this.highlightedIndex = chosenIndex;
+    }, 1000);
 
     this.isSpinning = false;
     document.body.style.pointerEvents = 'auto';
@@ -1312,7 +1315,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
       const sliceEnd = sliceStart + segmentAngle;
       const desiredCenterAngle = sliceStart + segmentAngle / 2;
 
-      const settleOffset = 8 + Math.random() * 10;
+      const settleOffset = (Math.random() - 0.25) * (segmentAngle * 0.45);
 
       let delta = (desiredCenterAngle - currentPointerAngle + 360) % 360;
       const FULL_ROTATIONS = 6;
