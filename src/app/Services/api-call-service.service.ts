@@ -1,85 +1,92 @@
-import { Injectable } from '@angular/core';
+
+import { Injectable, inject } from '@angular/core';
+import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, shareReplay } from 'rxjs/operators';
-import {
-  HttpClient,
-  HttpHeaders,
-  HttpErrorResponse,
-} from '@angular/common/http';
+import { CryptooService } from './cryptoo.service';
+
 @Injectable({
   providedIn: 'root',
 })
 export class ApiCallService {
-  constructor(private http: HttpClient) {}
-  // Staging Url
+  private http = inject(HttpClient);
+  private crypto = inject(CryptooService);
+
   private baseRoute = 'https://154.38.161.3:44364/api/';
-  //
-  PostCallWithoutToken(Payload: any, apiroute: string): Observable<any> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    var finalroute = this.baseRoute + apiroute;
-    var response = this.http
-      .post<any>(finalroute, Payload, { headers })
-      .pipe(catchError(this.handleError));
-    // console.log(response);
-    return response;
-  }
-  PostCallWithToken(Payload: any, apiroute: string): Observable<any> {
-    const token = localStorage.getItem('token');
-    const headers = new HttpHeaders({
+  // private baseRoute = 'https://api.gilded.game/api/';
+
+  /**
+   * Reusable Helper to generate headers with Dynamic Crypto Security & Token
+   */
+  private getHeaders(payload: any, useToken: boolean): HttpHeaders {
+    // 1. Generate security headers matching key rotation logic
+    const cryptoHeaders = this.crypto.generateSecurityHeaders(payload);
+
+    let headerConfig: { [key: string]: string } = {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-    });
+      ...cryptoHeaders 
+    };
 
-    headers.set('Authorization', `Bearer ${token}`);
-    var finalroute = this.baseRoute + apiroute;
-    var response = this.http
-      .post<any>(finalroute, Payload, { headers })
-      .pipe(catchError(this.handleError));
-    // console.log(response);
-    return response;
-  }
-  GetCallWithoutToken(apiroute: string): Observable<any> {
-    var apiurl = this.baseRoute + apiroute;
-    var response = this.http
-      .get<any>(apiurl)
-      .pipe(catchError(this.handleError));
-    // console.log(response);
-    return response;
-  }
-  GetCallWithToken(apiroute: string): Observable<any> {
-    var apiurl = this.baseRoute + apiroute;
-    const token = localStorage.getItem('token');
+    // 2. Fetch auth token if route is protected
+    if (useToken) {
+      const token = localStorage.getItem('token');
+      if (token) {
+        headerConfig['Authorization'] = `Bearer ${token}`;
+      }
+    }
 
-    // Create headers and append the token
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
-    var response = this.http
-      .get<any>(apiurl, { headers })
-      .pipe(catchError(this.handleError));
-    // console.log(response);
-    return response;
+    return new HttpHeaders(headerConfig);
   }
-  // handleError(error: HttpErrorResponse) {
-  //   if (error.status === 400) {
-  //     // If status is 400, user already exists
-  //     return throwError('User already exists');
-  //   } else {
-  //     // For other errors, log the error and throw a generic message
-  //     // console.error('An error occurred:', error.error);
-  //     return throwError('Something went wrong. Please try again later.');
-  //   }
-  // }
-  handleError(error: HttpErrorResponse) {
+
+  /**
+   * Error Handler
+   */
+  public handleError(error: HttpErrorResponse) {
     return throwError(() => error);
   }
-  DeleteCallWithToken(apiroute: string): Observable<any> {
-    const apiurl = this.baseRoute + apiroute;
-    const token = localStorage.getItem('token');
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
-    var response = this.http
-      .delete<any>(apiurl, { headers })
+  /* ==========================================
+      POST CALLS
+     ========================================== */
+  PostCallWithoutToken(Payload: any, apiroute: string): Observable<any> {
+    const headers = this.getHeaders(Payload, false);
+    return this.http
+      .post<any>(`${this.baseRoute}${apiroute}`, Payload, { headers })
+      .pipe(catchError(this.handleError));
+  }
+
+  PostCallWithToken(Payload: any, apiroute: string): Observable<any> {
+    const headers = this.getHeaders(Payload, true);
+    return this.http
+      .post<any>(`${this.baseRoute}${apiroute}`, Payload, { headers })
+      .pipe(catchError(this.handleError));
+  }
+
+  /* ==========================================
+      GET CALLS
+     ========================================== */
+  GetCallWithoutToken(apiroute: string): Observable<any> {
+    // Pass null payload to reflect empty request body matching .NET's read stream
+    const headers = this.getHeaders(null, false);
+    return this.http
+      .get<any>(`${this.baseRoute}${apiroute}`, { headers })
+      .pipe(catchError(this.handleError));
+  }
+
+  GetCallWithToken(apiroute: string): Observable<any> {
+    const headers = this.getHeaders(null, true);
+    return this.http
+      .get<any>(`${this.baseRoute}${apiroute}`, { headers })
+      .pipe(catchError(this.handleError));
+  }
+
+  /* ==========================================
+      DELETE CALLS
+     ========================================== */
+  DeleteCallWithToken(apiroute: string): Observable<any> {
+    const headers = this.getHeaders(null, true);
+    return this.http
+      .delete<any>(`${this.baseRoute}${apiroute}`, { headers })
       .pipe(catchError(this.handleError), shareReplay());
-    console.log(response);
-    return response;
   }
 }
