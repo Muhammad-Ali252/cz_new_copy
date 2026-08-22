@@ -80,6 +80,41 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
     });
 
     this.getCustomerLevel();
+    this.getWalletBalance();
+  }
+
+  //* Fetch main + bonus wallet balances for the Balances card
+  getWalletBalance() {
+    const payload = {
+      customerId: localStorage.getItem('customerId'),
+      pageNumber: 1,
+      pageSize: 10,
+      searchText: '',
+      startDate: '',
+      endDate: '',
+    };
+
+    this.apiCallService
+      .PostCallWithToken(payload, 'Wallet/GetWalletBalance')
+      .subscribe({
+        next: (response: any) => {
+          if (response && response.responseCode === 200) {
+            this.mainWallet =
+              response.data.totalBalance === ''
+                ? this.mainWallet
+                : parseFloat(response.data.totalBalance) || 0;
+            this.bonusWallet =
+              response.data.totalBonusBalance === ''
+                ? this.bonusWallet
+                : parseFloat(response.data.totalBonusBalance) || 0;
+          } else {
+            this.handleerror.handleResponseError(response);
+          }
+        },
+        error: (error: any) => {
+          this.handleerror.handleHttpError(error);
+        },
+      });
   }
 
   //* Fetch the customer's current level + perks for the Level card
