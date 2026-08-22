@@ -250,6 +250,9 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   newBalance = 0;
   email = '';
 
+  cashAppDropdownOpen = false;
+  googleApplePayDropdownOpen = false;
+
   showicon = faEye;
   hideicon = faEyeSlash;
 
@@ -903,6 +906,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   @HostListener('document:click')
   closeDropdown() {
     this.accountDropdownOpen = false;
+    this.cashAppDropdownOpen = false;
+    this.googleApplePayDropdownOpen = false;
   }
 
   toggleManualEntry() {
@@ -1146,6 +1151,16 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       this.payPalDetails = null;
       this.qrCodeImage = accountDetail.ImageUrl;
     }
+  }
+
+  selectCashAppAmount(amt: number) {
+    this.newBalance = amt;
+    this.cashAppDropdownOpen = false;
+  }
+
+  selectGoogleApplePayAmount(amt: number) {
+    this.newBalance = amt;
+    this.googleApplePayDropdownOpen = false;
   }
 
   // uploadProfileImage: string = '';
@@ -1959,7 +1974,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     const payload = this.AddAppleGooglePayPayload();
     //  if (!payload.balance || payload.balance < 5 || payload.balance > 300) {
     //   this.toastr.info('Amount must be within 5 to 300', 'Invalid Amount');
-    //     return; 
+    //     return;
     // }
     // 1. Find the selected account details from the AccountType list
     const selectedAccountDetails = this.AccountType.find(
@@ -2122,8 +2137,6 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   ];
 
   googleApplePayAmounts: number[] = [
-    4.99, 5.99, 6.99, 7.99, 8.99, 9.99, 10.99, 11.99, 12.99, 13.99,
-    14.99, 15.99, 17.99, 19.99, 21.99, 24.99, 29.99, 30.99, 34.99,
-    39.99, 41.99, 49.99, 54.99, 59.99, 69.99, 79.99, 99.99
+    5, 10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
   ];
 }

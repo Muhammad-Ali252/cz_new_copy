@@ -93,7 +93,7 @@
         <div class="dropdown-wrap">
           <button
             class="dropdown-trigger"
-            (click)="dropdownOpen = !dropdownOpen"
+            (click)="dropdownOpen = !dropdownOpen; $event.stopPropagation()"
           >
             <span>{{ selectedFilter }}</span>
             <span class="caret">▼</span>
@@ -102,6 +102,18 @@
             <li (click)="selectFilter('All', $event)">All</li>
             <li (click)="selectFilter('Credited', $event)">Credited</li>
             <li (click)="selectFilter('Debited', $event)">Debited</li>
+          </ul>
+        </div>
+        <div class="dropdown-wrap">
+          <button
+            class="dropdown-trigger"
+            (click)="requestTypeDropdownOpen = !requestTypeDropdownOpen; $event.stopPropagation()"
+          >
+            <span>{{ selectedRequestType === 'All' ? 'Request Type' : selectedRequestType }}</span>
+            <span class="caret">▼</span>
+          </button>
+          <ul class="dropdown-list" *ngIf="requestTypeDropdownOpen">
+            <li *ngFor="let option of requestTypeOptions" (click)="selectRequestType(option, $event)">{{ option }}</li>
           </ul>
         </div>
         <div class="search-wrap">
@@ -144,10 +156,11 @@
       </div>
     </div>
 
-    <!-- ✅ UPDATED: 7-column header -->
+    <!-- ✅ UPDATED: 8-column header -->
     <div class="table-head">
       <div class="col col-sr">SR</div>
       <div class="col col-type">TYPE</div>
+      <div class="col col-request">REQUEST TYPE</div>
       <div class="col col-amount">AMOUNT</div>
       <div class="col col-bonus">BONUS</div>
       <div class="col col-status">STATUS</div>
@@ -179,6 +192,17 @@
           </span>
         </div>
 
+        <!-- Request Type -->
+        <div class="col col-request">
+          <span
+            class="req-tag"
+            [class.req-balance]="transaction.typesofRequest?.toLowerCase() === 'balance'"
+            [class.req-bonus]="transaction.typesofRequest?.toLowerCase() === 'bonus'"
+          >
+            {{ transaction.typesofRequest | uppercase }}
+          </span>
+        </div>
+
         <!-- Amount -->
         <div class="col col-amount">
           <span
@@ -205,8 +229,18 @@
 
         <!-- Bonus -->
         <div class="col col-bonus">
-          <span class="value">
-            {{ +transaction.bonus > 0 ? "$" + transaction.bonus : "//" }}
+          <span
+            class="value"
+            [class.amt-green]="transaction.type === 'credit'"
+            [class.amt-red]="transaction.type === 'debit'"
+          >
+            {{
+              transaction.type === "credit"
+                ? "+"
+                : transaction.type === "debit"
+                  ? "-"
+                  : ""
+            }}{{ transaction.bonus > 0 ? "$" + transaction.bonus : "0" }}
           </span>
         </div>
 
@@ -261,7 +295,9 @@
 
     <div class="pagination-bar">
       <span class="pagination-info"
-        >SHOWING {{ filteredTransactions.length }} - PAGE {{ currentPage }}</span>
+        >SHOWING {{ filteredTransactions.length }} - PAGE
+        {{ currentPage }}</span
+      >
       <!-- <button
         class="pagination-next"
         (click)="currentPage = currentPage + 1"
@@ -347,7 +383,6 @@
       </div>
     </div>
   </div> -->
-
 </div>
 
 <!-- ==================== MOBILE LAYOUT ==================== -->
@@ -480,7 +515,7 @@
         <div class="dropdown-wrap">
           <button
             class="dropdown-trigger"
-            (click)="dropdownOpen = !dropdownOpen"
+            (click)="dropdownOpen = !dropdownOpen; $event.stopPropagation()"
           >
             <span>{{ selectedFilter }}</span
             ><span class="caret">▼</span>
@@ -489,6 +524,18 @@
             <li (click)="selectFilter('All', $event)">All</li>
             <li (click)="selectFilter('Credited', $event)">Credited</li>
             <li (click)="selectFilter('Debited', $event)">Debited</li>
+          </ul>
+        </div>
+        <div class="dropdown-wrap">
+          <button
+            class="dropdown-trigger"
+            (click)="requestTypeDropdownOpen = !requestTypeDropdownOpen; $event.stopPropagation()"
+          >
+            <span>{{ selectedRequestType === 'All' ? 'Request Type' : selectedRequestType }}</span>
+            <span class="caret">▼</span>
+          </button>
+          <ul class="dropdown-list" *ngIf="requestTypeDropdownOpen">
+            <li *ngFor="let option of requestTypeOptions" (click)="selectRequestType(option, $event)">{{ option }}</li>
           </ul>
         </div>
       </div>
@@ -511,6 +558,12 @@
             <span class="mobile-tx-method">{{
               tx.type === "credit" ? "CRYPTOCURRENCY" : (tx.source | uppercase)
             }}</span>
+            <span class="mobile-tx-request" *ngIf="tx.typesofRequest">
+              <span class="req-tag req-tag--mobile"
+                [class.req-balance]="tx.typesofRequest?.toLowerCase() === 'balance'"
+                [class.req-bonus]="tx.typesofRequest?.toLowerCase() === 'bonus'"
+              >{{ tx.typesofRequest | uppercase }}</span>
+            </span>
             <span class="mobile-tx-time">{{ tx.time | localTime }}</span>
           </div>
         </div>
@@ -537,7 +590,9 @@
     </ng-template>
     <div class="pagination-bar">
       <span class="pagination-info"
-        >SHOWING {{ filteredTransactions.length }} - PAGE {{ currentPage }}</span>
+        >SHOWING {{ filteredTransactions.length }} - PAGE
+        {{ currentPage }}</span
+      >
       <!-- <button
         class="pagination-next"
         (click)="currentPage = currentPage + 1"

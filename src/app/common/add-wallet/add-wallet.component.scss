@@ -32,7 +32,7 @@
 }
 
 .bottum::-webkit-scrollbar-thumb {
-  background-color: #7e22ce;
+  background-color: #ea9f31;
   border-radius: 4px;
 }
 
@@ -99,8 +99,8 @@
 }
 
 .mbp_pagination .page-item.active .page-link {
-  background-color: #8a37d3;
-  color: #ffffff;
+  background-color: #ea9f31;
+  color: #050811;
   width: 39px;
   display: flex;
   justify-content: center;
@@ -318,9 +318,9 @@
   /* Tooltip upar dikhane ke liye */
   right: -100px;
   transform: translateX(-50%);
-  background-color: #7e3491;
+  background-color: #ea9f31;
   /* Tooltip ka background color */
-  color: #fff;
+  color: #050811;
   /* Text ka color */
   padding: 8px;
   border-radius: 4px;
@@ -643,6 +643,14 @@
   outline: none;
   transition: border-color 0.15s;
   margin-bottom: 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%239ca3af' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  cursor: pointer;
 
   &:focus {
     border-color: #E5B236;
@@ -650,6 +658,12 @@
 
   &::placeholder {
     color: #4b5563;
+  }
+
+  option {
+    background: #161920;
+    color: #ffffff;
+    padding: 8px;
   }
 }
 
@@ -828,6 +842,93 @@
 
   &:hover {
     border-color: #374151;
+  }
+}
+
+/* Custom dropdown container */
+.dw-custom-dropdown {
+  position: relative;
+  width: 100%;
+
+  .dw-dropdown-trigger {
+    width: 100%;
+  }
+}
+
+/* Dropdown arrow */
+.dw-dropdown-arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #ea9f31;
+  transition: transform 0.2s ease;
+
+  &--open {
+    transform: rotate(180deg);
+  }
+}
+
+/* Placeholder state */
+.dw-dropdown-placeholder {
+  color: #6b7280;
+}
+
+/* Options list */
+.dw-dropdown-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #161920;
+  border: 1px solid #ea9f31;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  z-index: 20;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #ea9f31 transparent;
+
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #ea9f31;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Individual option */
+.dw-dropdown-option {
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: rgba(234, 159, 49, 0.15);
+    color: #ea9f31;
+  }
+
+  &--active {
+    background: #ea9f31;
+    color: #050811;
+
+    &:hover {
+      background: #c4871a;
+      color: #050811;
+    }
   }
 }
 
