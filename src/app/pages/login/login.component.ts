@@ -195,6 +195,12 @@ export class LoginComponent implements OnInit {
                 this.toastr.warning('You must login with a customer role');
                 return;
               }
+              if (response.data.isTempPassword === true) {
+                localStorage.setItem('userName', response.data.userName);
+                this.loaderService.hide();
+                this.router.navigate(['/account-new-password']);
+                return;
+              }
               localStorage.setItem('token', response.data.token);
               localStorage.setItem('code', response.data.refferCode);
               localStorage.setItem('userType', response.data.userType);
@@ -253,6 +259,7 @@ export class LoginComponent implements OnInit {
               }
               this.loaderService.triggerFunction();
               this.loaderService.triggerWalletFunction();
+
               const redirectUrl =
                 this.activatedRoute.snapshot.queryParams['redirectUrl'];
               if (redirectUrl) {
