@@ -537,75 +537,116 @@
   }
 }
 
-.info-list {
-  background: rgba(11, 15, 26, 0.4);
-  border: 1px solid rgba(51, 65, 85, 0.4);
+/* ===== Redeem Rules (themed text section) ===== */
+.rules-card {
+  background: linear-gradient(180deg, rgba(234, 159, 49, 0.06) 0%, rgba(11, 15, 26, 0.4) 100%);
+  border: 1px solid rgba(234, 159, 49, 0.18);
   border-radius: 14px;
   padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
   margin-bottom: 16px;
 }
 
-.info-item {
+.rules-header {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 12px;
-  font-weight: 700;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ea9f31;
+  margin-bottom: 12px;
+
+  i {
+    font-size: 12px;
+  }
+}
+
+.rules-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.35);
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    &:first-child {
+      padding-top: 0;
+    }
+  }
+}
+
+.rule-icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  background: rgba(234, 159, 49, 0.1);
+  border: 1px solid rgba(234, 159, 49, 0.3);
+  color: #ea9f31;
+}
+
+.rule-text {
+  flex: 1;
+  min-width: 0;
 
   p {
     margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+    line-height: 1.4;
+
+    strong {
+      color: #ea9f31;
+      font-weight: 800;
+    }
   }
 
-  .info-sub {
+  .rule-sub {
     display: block;
-    font-size: 10px;
+    font-size: 10.5px;
     color: #64748b;
     font-weight: 500;
-    margin-top: 2px;
+    margin-top: 3px;
   }
+}
 
-  .info-bar {
-    width: 4px;
-    height: 16px;
-    border-radius: 999px;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
+.rule-highlight .rule-icon {
+  background: rgba(234, 159, 49, 0.16);
+  border-color: #ea9f31;
+  color: #ea9f31;
+}
 
-  &.purple {
-    color: #c4b5fd;
+.rule-success .rule-icon {
+  background: rgba(45, 212, 191, 0.1);
+  border-color: rgba(45, 212, 191, 0.35);
+  color: #5eead4;
+}
 
-    .info-bar {
-      background: #a78bfa;
-    }
-  }
+.rule-success .rule-text p strong {
+  color: #5eead4;
+}
 
-  &.amber {
-    color: #fcd34d;
-
-    .info-bar {
-      background: #fbbf24;
-    }
-  }
-
-  &.teal {
-    color: #7de7e5;
-
-    .info-bar {
-      background: #5eead4;
-    }
-  }
-
-  &.orange {
-    color: #fb923c;
-
-    .info-bar {
-      background: #f97316;
-    }
-  }
+.rule-warn .rule-icon {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
 }
 
 .modal-form {
