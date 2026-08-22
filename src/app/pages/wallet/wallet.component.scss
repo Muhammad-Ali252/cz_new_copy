@@ -529,6 +529,7 @@ $c-border2: #1e293b;
   display: grid;
   grid-template-columns: 0.5fr // SR
     1.5fr // TYPE
+    1.2fr // REQUEST TYPE
     1.3fr // AMOUNT
     1.1fr // BONUS
     1.3fr // STATUS
@@ -559,6 +560,7 @@ $c-border2: #1e293b;
   display: grid;
   grid-template-columns: 0.5fr // SR
     1.5fr // TYPE
+    1.2fr // REQUEST TYPE
     1.3fr // AMOUNT
     1.1fr // BONUS
     1.3fr // STATUS
@@ -618,6 +620,47 @@ $c-border2: #1e293b;
   background: $c-blue-bg;
   color: $c-blue;
   border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.col-request {
+  display: flex;
+  align-items: center;
+}
+
+.req-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  background: rgba($c-muted, 0.2);
+  color: $c-dim;
+  border: 1px solid rgba($c-muted, 0.35);
+  white-space: nowrap;
+}
+
+.req-balance {
+  background: rgba($c-blue, 0.12);
+  color: $c-blue;
+  border-color: rgba($c-blue, 0.25);
+}
+
+.req-bonus {
+  background: rgba($c-green, 0.12);
+  color: $c-green;
+  border-color: rgba($c-green, 0.25);
+}
+
+.req-tag--mobile {
+  font-size: 8px;
+  padding: 2px 7px;
+}
+
+.mobile-tx-request {
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
 }
 
 .col-status {
@@ -976,6 +1019,7 @@ $c-border2: #1e293b;
     display: grid;
     grid-template-columns: 0.5fr // SR
       1.5fr // TYPE
+      1.2fr // REQUEST TYPE
       1.3fr // AMOUNT
       1.1fr // BONUS
       1.3fr // STATUS

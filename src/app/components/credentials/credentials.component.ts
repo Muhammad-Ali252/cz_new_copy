@@ -79,6 +79,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
 
   selectedWallet: 'main' | 'bonus' = 'main';
   isBonusWalletSelected = false;
+  walletDropdownOpen = false;
 
   onWalletChange(): void {
     this.isBonusWalletSelected = this.selectedWallet === 'bonus';
@@ -150,7 +151,6 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     return `linear-gradient(180deg, ${bg} 0%,  #151b2b 60%, #0b0f1a 100%)`;
   }
 
-
   playerName?: any;
   playerPassword?: any;
   gameName?: any;
@@ -169,7 +169,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     private gameService: GameService,
     private errorHandling: ErrorhandlingService,
     private cdr: ChangeDetectorRef,
-    @Inject(PLATFORM_ID) private platformId: Object
+    @Inject(PLATFORM_ID) private platformId: Object,
   ) {
     // this.playerName = localStorage.getItem('PN');
     // this.playerPassword = localStorage.getItem('PP');
@@ -201,7 +201,9 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     // this.gameID = localStorage.getItem('GI');
     this.GameData = this.Gameservice.getGameData();
     const allGames = this.Gameservice.getGames();
-    this.selectedGameDetails = allGames?.find((data: any) => data.name === this.gameName);
+    this.selectedGameDetails = allGames?.find(
+      (data: any) => data.name === this.gameName,
+    );
   }
   integerValidator(control: AbstractControl): ValidationErrors | null {
     const value = control.value;
@@ -315,6 +317,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
 
   closeAddScoreModal(): void {
     this.showAddScoreModal = false;
+    this.walletDropdownOpen = false;
   }
   // updatedGivenScore: number = 0;
   // get roundedUpdatedGivenScore(): number {
@@ -486,7 +489,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     // 3.
     const gameId = selectedGame ? selectedGame.GameId : 0;
 
-        // 1
+    // 1
     const bisPlayerData = localStorage.getItem('bis_data');
     const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
 
@@ -511,7 +514,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
       bonus: '0',
       requestId: this.requestId?.toString(),
       requestType: this.selectedWallet === 'bonus' ? '2' : '1',
-      panelId:panelId
+      panelId: panelId,
     };
   }
   tCode: string = '';
@@ -806,12 +809,17 @@ export class CredentialsComponent implements OnInit, OnDestroy {
   isBalanceShown: boolean = false;
 
   showedBalance() {
-    this.showBalance = !this.showBalance;
-    this.isBalanceShown = false;
-    const balanceElement = document.getElementById('balance');
-    balanceElement!.textContent = this.showBalance
-      ? `$${this.gameBalance}`
-      : '•••••';
+    if (this.showBalance) {
+      this.showBalance = false;
+      this.isBalanceShown = false;
+    } else {
+      this.isBalanceShown = false;
+      // if (this.scoreValue != null) {
+      //   this.showBalance = true;
+      // } else {
+      this.showScore();
+      // }
+    }
   }
   isCaptchaGames(gameName: string): boolean {
     return ['GameVault', 'Juwa', 'Vegas', 'GameRoom'].includes(gameName);
@@ -847,7 +855,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
         (response) => {
           if (response && response.responseCode === 200) {
             this.showBalance = true;
-           this.scoreValue = Math.floor(Number(response?.data?.score ?? 0));
+            this.scoreValue = Math.floor(Number(response?.data?.score ?? 0));
             this.isGetScoreLoading = false;
             this.isGetScoreFailed400 = false;
           } else if (response && response.responseCode === 400) {
@@ -900,7 +908,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
       gameId: gameId,
       customerID: this.getCustomerID()?.toString(),
       playerID: this.selectedPlayerId || 0,
-      panelId: panelId
+      panelId: panelId,
     };
   }
 
@@ -915,7 +923,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
       .subscribe(
         (response) => {
           if (response && response.responseCode === 200) {
-           this.currentScore = Math.floor(Number(response?.data?.score ?? 0));
+            this.currentScore = Math.floor(Number(response?.data?.score ?? 0));
             this.isScoreLoading = false;
           } else {
             // this.ErroHandling.handleResponseError(response);
@@ -1132,10 +1140,10 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     // 99999    -> cd999
     if (/^\d/.test(cleanedName)) {
       const randomChar1 = String.fromCharCode(
-        97 + Math.floor(Math.random() * 26)
+        97 + Math.floor(Math.random() * 26),
       );
       const randomChar2 = String.fromCharCode(
-        97 + Math.floor(Math.random() * 26)
+        97 + Math.floor(Math.random() * 26),
       );
 
       if (cleanedName.length >= 2) {
@@ -1150,21 +1158,16 @@ export class CredentialsComponent implements OnInit, OnDestroy {
 
     // 4. Pad if shorter than 5
     while (prefix.length < 5) {
-      prefix += String.fromCharCode(
-        97 + Math.floor(Math.random() * 26)
-      );
+      prefix += String.fromCharCode(97 + Math.floor(Math.random() * 26));
     }
 
     // 5. Get game initials
-    const gameInitials: string =
-      this.utilsService.gameNameInitials(gameId);
+    const gameInitials: string = this.utilsService.gameNameInitials(gameId);
 
     // 6. Generate random part (2 digits + 1 letter)
     const digit1 = Math.floor(Math.random() * 10).toString();
     const digit2 = Math.floor(Math.random() * 10).toString();
-    const letter = String.fromCharCode(
-      97 + Math.floor(Math.random() * 26)
-    );
+    const letter = String.fromCharCode(97 + Math.floor(Math.random() * 26));
 
     const components = [digit1, digit2, letter];
 
@@ -1265,14 +1268,12 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     // }
 
     const offerData = this.Gameservice.getArrayInLocalStorage('bis_offer');
-    const matchedOffer = offerData.find(
-      (g: any) => g.GameName === game.name
-    );
+    const matchedOffer = offerData.find((g: any) => g.GameName === game.name);
 
     if (matchedOffer?.IsOnUpdate === 'True') {
       this.ErroHandling.showAlert(
         'warning',
-        'Game is under update!. Please try again later.'
+        'Game is under update!. Please try again later.',
       );
       return;
     }

@@ -178,13 +178,21 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   dropdownOpen = false;
   selectedFilter = 'All';
 
+  requestTypeDropdownOpen = false;
+  selectedRequestType = 'All';
+  requestTypeOptions = ['All', 'Balance', 'Bonus'];
+
   selectFilter(filter: string, event: Event) {
-    event.preventDefault(); // prevent page jump
+    event.preventDefault();
     this.selectedFilter = filter;
     this.dropdownOpen = false;
+  }
 
-    // Filter logic will be handled in the filteredTransactions getter
-    // console.log('Filter selected:', filter);
+  selectRequestType(type: string, event: Event) {
+    event.preventDefault();
+    this.selectedRequestType = type;
+    this.requestTypeDropdownOpen = false;
+    this.performSearch();
   }
 
   public totalBalance = 0;
@@ -207,12 +215,15 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   toggleData(bar: string) {
     this.selectedTab = bar;
   }
-  WalletPayload() {
+  WalletPayload(searchText: string) {
     return {
       customerId: localStorage.getItem('customerId'),
       pageNumber: this.currentPage,
       pageSize: 10,
-      searchText: this.currentSearchTerm || '',
+      searchText:
+        this.currentSearchTerm != ''
+          ? this.currentSearchTerm
+          : searchText || '',
       startDate: this.startDate || '',
       endDate: this.endDate || '',
     };
@@ -221,7 +232,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     this.loaderService.show();
     const CustomerID = localStorage.getItem('customerId');
     // let payload = `Wallet/GetWalletBalance?CustomerId=${CustomerID}&PageNumber=${pageNumber}&PageSize=${10}`;
-    let payload = this.WalletPayload();
+    let payload = this.WalletPayload(searchText);
 
     // if (searchText.trim()) {
     //   payload += `&SearchText=${encodeURIComponent(searchText.trim())}`;
@@ -250,6 +261,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
                 type: 'credit',
                 balance: transaction.creditBalance,
                 time: transaction.creditTime,
+                typesofRequest: transaction.typesofRequest || '',
               }),
             );
 
@@ -259,6 +271,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
                 type: 'debit',
                 balance: transaction.debitAmount,
                 time: transaction.debitDate,
+                typesofRequest: transaction.typesofRequest || '',
               }),
             );
 
@@ -322,7 +335,10 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // Search method to handle search button click
   performSearch() {
-    this.currentSearchTerm = this.searchControl;
+    this.currentSearchTerm =
+      this.selectedRequestType !== 'All'
+        ? this.selectedRequestType
+        : this.searchControl;
     this.currentPage = 1; // Reset to first page for new search
     this.getWalletBalance(1, this.currentSearchTerm);
   }
@@ -352,6 +368,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     this.startDate = null;
     this.endDate = null;
     this.selectedFilter = 'All';
+    this.selectedRequestType = 'All';
     this.currentPage = 1;
     this.getWalletBalance(1, '');
   }
@@ -703,6 +720,8 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   @HostListener('document:click')
   closeDropdown() {
     this.accountDropdownOpen = false;
+    this.dropdownOpen = false;
+    this.requestTypeDropdownOpen = false;
   }
 
   toggleManualEntry() {
@@ -876,76 +895,72 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
 
   uploadProfileImage: string = '';
 
-async onFileSelected(event: Event) {
-  const file = (event.target as HTMLInputElement)?.files?.[0];
+  async onFileSelected(event: Event) {
+    const file = (event.target as HTMLInputElement)?.files?.[0];
 
-  if (file) {
-    try {
-      this.loaderService.show();
+    if (file) {
+      try {
+        this.loaderService.show();
 
-      const base64Image = await this.convertFileToBase64(file);
+        const base64Image = await this.convertFileToBase64(file);
 
-      const payload: any = {
-        base64Image: base64Image,
-      };
+        const payload: any = {
+          base64Image: base64Image,
+        };
 
-      this.uploadProfileImage = base64Image;
-      this.withdrawImage = base64Image;
+        this.uploadProfileImage = base64Image;
+        this.withdrawImage = base64Image;
 
-      this.loaderService.hide();
-    } catch (error) {
-      this.loaderService.hide();
-      console.error(error);
+        this.loaderService.hide();
+      } catch (error) {
+        this.loaderService.hide();
+        console.error(error);
+      }
     }
   }
-}
 
-private convertFileToBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
+  private convertFileToBase64(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
 
-    reader.onload = (e: any) => {
-      const img = new Image();
+      reader.onload = (e: any) => {
+        const img = new Image();
 
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
 
-        // Keep original dimensions
-        canvas.width = img.width;
-        canvas.height = img.height;
+          // Keep original dimensions
+          canvas.width = img.width;
+          canvas.height = img.height;
 
-        ctx?.drawImage(img, 0, 0);
+          ctx?.drawImage(img, 0, 0);
 
-        // Compress quality (0.1 - 1)
-        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.6);
+          // Compress quality (0.1 - 1)
+          const compressedBase64 = canvas.toDataURL('image/jpeg', 0.6);
 
-        // Logs
-        console.log(
-          'Original Size:',
-          (file.size / 1024).toFixed(2),
-          'KB'
-        );
+          // Logs
+          console.log('Original Size:', (file.size / 1024).toFixed(2), 'KB');
 
-        const byteString = atob(compressedBase64.split(',')[1]);
+          const byteString = atob(compressedBase64.split(',')[1]);
 
-        console.log(
-          'Compressed Size:',
-          (byteString.length / 1024).toFixed(2),
-          'KB'
-        );
+          console.log(
+            'Compressed Size:',
+            (byteString.length / 1024).toFixed(2),
+            'KB',
+          );
 
-        resolve(compressedBase64);
+          resolve(compressedBase64);
+        };
+
+        img.onerror = reject;
+        img.src = e.target.result;
       };
 
-      img.onerror = reject;
-      img.src = e.target.result;
-    };
-
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
   clearSelection() {
     this.uploadProfileImage = '';
     this.withdrawImage = '';
@@ -1267,23 +1282,28 @@ private convertFileToBase64(file: File): Promise<string> {
             //     }
             //   }
             // });
-              // Pehle saare local methods ko false kar dete hain taake sirf API wale active hon
-          this.withdrawPaymentMethods.forEach((method: any) => method.isActive = false);
+            // Pehle saare local methods ko false kar dete hain taake sirf API wale active hon
+            this.withdrawPaymentMethods.forEach(
+              (method: any) => (method.isActive = false),
+            );
 
-          res.data.forEach((accType: any) => {
-            // Check karein ke API ki 'Value' mein humare kisi local method ka naam aata hai
-            this.withdrawPaymentMethods.forEach((method: any) => {
-              
-              // Case-insensitive check lagate hain aur comma-separated check bhi handle ho jayega
-              if (accType.Value && accType.Value.toLowerCase().includes(method.name.toLowerCase())) {
-                
-                // Agar API mein 'IsWithdrawActive' true hai, toh hi isko true karein
-                if (accType.IsWithdrawActive) {
-                  method.isActive = true;
+            res.data.forEach((accType: any) => {
+              // Check karein ke API ki 'Value' mein humare kisi local method ka naam aata hai
+              this.withdrawPaymentMethods.forEach((method: any) => {
+                // Case-insensitive check lagate hain aur comma-separated check bhi handle ho jayega
+                if (
+                  accType.Value &&
+                  accType.Value.toLowerCase().includes(
+                    method.name.toLowerCase(),
+                  )
+                ) {
+                  // Agar API mein 'IsWithdrawActive' true hai, toh hi isko true karein
+                  if (accType.IsWithdrawActive) {
+                    method.isActive = true;
+                  }
                 }
-              }
+              });
             });
-          });
           } else {
             this.loaderService.hide();
             this.withdrawPaymentMethods = [];
@@ -1372,11 +1392,12 @@ private convertFileToBase64(file: File): Promise<string> {
     this.getAccountsDropdown();
     const methodName = transaction.accountType || transaction.source || '';
     this.selectedAccountType = methodName;
-    this.selectedWithdrawMethod =
-      this.withdrawPaymentMethods.find((m: any) => m.name === methodName) || {
-        name: methodName,
-        bg_image: '',
-      };
+    this.selectedWithdrawMethod = this.withdrawPaymentMethods.find(
+      (m: any) => m.name === methodName,
+    ) || {
+      name: methodName,
+      bg_image: '',
+    };
     this.withdrawStep = 'form';
     this.accountInfo = transaction.accountTitle || '';
     this.Customertag = transaction.accountInfo || '';

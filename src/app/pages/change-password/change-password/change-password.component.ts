@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { Component } from '@angular/core';
 import {
   FormBuilder,
@@ -17,12 +17,13 @@ import { ApiCallService } from '../../../Services/api-call-service.service';
 import { subscribe } from 'diagnostics_channel';
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-change-password',
   templateUrl: './change-password.component.html',
   styleUrls: ['./change-password.component.scss'],
-  imports: [ReactiveFormsModule, CommonModule, FontAwesomeModule],
+  imports: [ReactiveFormsModule, CommonModule, FontAwesomeModule, RouterLink],
 })
 export class ChangePasswordComponent {
   eye = faEye;
@@ -57,7 +58,8 @@ export class ChangePasswordComponent {
     private fb: FormBuilder,
     private toastr: ToastrService,
     private apicall: ApiCallService,
-    private ErrorHandle: ErrorhandlingService
+    private ErrorHandle: ErrorhandlingService,
+    private location: Location,
   ) {
     this.changePasswordForm = this.fb.group({
       oldPassword: ['', Validators.required],
@@ -74,7 +76,9 @@ export class ChangePasswordComponent {
       confirmPassword: ['', Validators.required],
     });
   }
-
+  goBack(): void {
+    this.location.back();
+  }
   toggleVisibility(field: string): void {
     this.passwordVisibility[field] = !this.passwordVisibility[field];
   }
@@ -100,7 +104,7 @@ export class ChangePasswordComponent {
   }
 
   checkPasswordStrength(): void {
-    const password = this.changePasswordForm.get('password')?.value || '';
+    const password = this.changePasswordForm.get('newPassword')?.value || '';
 
     this.passwordChecks.length = password.length >= 8;
     this.passwordChecks.numbers = (password.match(/[0-9]/g) || []).length >= 2;
@@ -112,19 +116,19 @@ export class ChangePasswordComponent {
       const lengthScore = Math.min((password.length - 8) * 5, 30);
       const numbersScore = Math.min(
         (password.match(/[0-9]/g) || []).length * 10,
-        20
+        20,
       );
       const specialScore = Math.min(
         (password.match(/[!@#$%^&*(),.?":{}|<>]/g) || []).length * 10,
-        20
+        20,
       );
       const uppercaseScore = Math.min(
         (password.match(/[A-Z]/g) || []).length * 10,
-        15
+        15,
       );
       const lowercaseScore = Math.min(
         (password.match(/[a-z]/g) || []).length * 10,
-        15
+        15,
       );
 
       this.passwordStrength = Math.min(
@@ -133,7 +137,7 @@ export class ChangePasswordComponent {
           specialScore +
           uppercaseScore +
           lowercaseScore,
-        100
+        100,
       );
     } else {
       this.passwordStrength = 0;
@@ -172,7 +176,7 @@ export class ChangePasswordComponent {
     if (this.changePasswordForm.invalid) {
       this.toastr.error(
         'Please fill out the form correctly before submitting.',
-        'Error'
+        'Error',
       );
       return;
     }
@@ -210,7 +214,7 @@ export class ChangePasswordComponent {
       },
       (error) => {
         this.ErrorHandle.handleHttpError(error);
-      }
+      },
     );
   }
 }

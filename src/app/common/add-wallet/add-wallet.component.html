@@ -203,7 +203,7 @@
     }
 
     @if (selectedAccountType) {
-    <div class="dw-detail">
+    <div class="dw-detail" [class.h-[50vh]]="googleApplePayDropdownOpen || cashAppDropdownOpen">
       <!-- Info Alert for Google Pay -->
       @if (selectedAccountType === 'GooglePay') {
       <div class="flex items-center gap-3 bg-[#161920] border border-gray-700 rounded-lg p-4 mb-6">
@@ -572,18 +572,18 @@
               <span class="font-semibold">{{
                 selectedAccounttitle || "Choose Account Title"
                 }}</span>
-              <svg class="h-4 w-4 ml-2 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="h-4 w-4 ml-2" style="color: #ea9f31" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </div>
             <i *ngIf="selectedAccounttitle" (click)="CopyToClipBoard(selectedAccounttitle)"
-              class="fa-regular fa-copy absolute right-8 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-teal-300"></i>
+              class="fa-regular fa-copy absolute right-8 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-[#F0B84E]"></i>
 
             <!-- Options list -->
             <ul *ngIf="accountTitleDropdownOpen"
-              class="absolute mt-1 w-full max-h-48 overflow-y-auto bg-gray-800 border border-cyan-400 shadow-lg rounded-md z-10">
+              class="absolute mt-1 w-full max-h-48 overflow-y-auto bg-gray-800 border border-[#ea9f31] shadow-lg rounded-md z-10">
               <li *ngFor="let accounts of accountsTitle"
-                class="px-4 py-2 font-semibold border-b border-cyan-600 cursor-pointer hover:bg-cyan-600 hover:text-gray-800 transition-colors duration-200"
+                class="px-4 py-2 font-semibold border-b border-[#2a2f38] cursor-pointer hover:bg-[#ea9f31] hover:text-[#050811] transition-colors duration-200"
                 [class.opacity-50]="accounts.accountDetail === 'No data found'" [class.cursor-not-allowed]="
                   accounts.accountDetail === 'No data found'
                 " (click)="
@@ -604,7 +604,7 @@
 
             <!-- Copy icon inside input (right aligned) -->
             <i *ngIf="CustomerTag != ''" (click)="CopyToClipBoard(CustomerTag)"
-              class="fa-regular fa-copy absolute right-3 top-1/2 -translate-y-1/2 text-white cursor-pointer hover:text-teal-300 mt-2">
+              class="fa-regular fa-copy absolute right-3 top-1/2 -translate-y-1/2 text-white cursor-pointer hover:text-[#F0B84E] mt-2">
             </i>
           </div>
           }
@@ -617,7 +617,7 @@
             <input id="amount" type="text" readonly class="dw-input" placeholder="Email"
               [value]="payPalDetails.Email" />
             <i *ngIf="payPalDetails.Email != ''" (click)="CopyToClipBoard(payPalDetails.Email)"
-              class="fa-regular fa-copy absolute right-3 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-teal-300"></i>
+              class="fa-regular fa-copy absolute right-3 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-[#F0B84E]"></i>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-1 gap-4 mb-4">
@@ -625,7 +625,7 @@
             <label for="amount" class="dw-label">Redirect Link</label>
             <input id="amount" type="text" readonly class="dw-input" placeholder="Email" [value]="payPalDetails.Link" />
             <i (click)="RedirectToLink(payPalDetails.Link)"
-              class="fa-solid fa-arrow-up-right-from-square absolute right-3 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-teal-300"></i>
+              class="fa-solid fa-arrow-up-right-from-square absolute right-3 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-[#F0B84E]"></i>
           </div>
         </div>
         }
@@ -639,10 +639,10 @@
 
             <div class="absolute right-3 top-[65%] -translate-y-1/2 flex items-center gap-3 text-white">
               <i (click)="CopyToClipBoard('https://taptapup.com/cashme/bill-mate-card/')"
-                class="fa-regular fa-copy cursor-pointer hover:text-teal-300" title="Copy to clipboard"></i>
+                class="fa-regular fa-copy cursor-pointer hover:text-[#F0B84E]" title="Copy to clipboard"></i>
 
               <i (click)="RedirectToLink('https://taptapup.com/cashme/bill-mate-card/')"
-                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-teal-300" title="Open link"></i>
+                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-[#F0B84E]" title="Open link"></i>
             </div>
           </div>
         </div>
@@ -658,10 +658,10 @@
 
             <div class="absolute right-3 top-[65%] -translate-y-1/2 flex items-center gap-3 text-white">
               <i (click)="CopyToClipBoard('https://cashtap.cash/pay/gamingzone')"
-                class="fa-regular fa-copy cursor-pointer hover:text-teal-300" title="Copy to clipboard"></i>
+                class="fa-regular fa-copy cursor-pointer hover:text-[#F0B84E]" title="Copy to clipboard"></i>
 
               <i (click)="RedirectToLink('https://cashtap.cash/pay/gamingzone')"
-                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-teal-300" title="Open link"></i>
+                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-[#F0B84E]" title="Open link"></i>
             </div>
           </div>
         </div>
@@ -679,10 +679,10 @@
 
             <div class="absolute right-3 top-[65%] -translate-y-1/2 flex items-center gap-3 text-white">
               <i (click)="CopyToClipBoard(getPaymentLink())"
-                class="fa-regular fa-copy cursor-pointer hover:text-teal-300" title="Copy to clipboard"></i>
+                class="fa-regular fa-copy cursor-pointer hover:text-[#F0B84E]" title="Copy to clipboard"></i>
 
               <i (click)="RedirectToLink(getPaymentLink())"
-                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-teal-300" title="Open link"></i>
+                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-[#F0B84E]" title="Open link"></i>
             </div>
           </div>
           } @else {
@@ -807,28 +807,44 @@
               class="dw-input"
               placeholder="Add amount"
             /> -->
-                  <!-- Dropdown for CashApp2 -->
+                  <!-- Custom dropdown for CashApp2 -->
                   @if (selectedAccountType === "CashApp2") {
-                  <select id="amount" [(ngModel)]="newBalance" class="dw-input">
-                    <option value="" disabled selected>Choose Cash App Amount</option>
-                    @for (amt of cashAppAmounts; track amt) {
-                    <option [value]="amt">{{ amt }}</option>
+                  <div class="dw-custom-dropdown">
+                    <div class="dw-dropdown-trigger" (click)="$event.stopPropagation(); cashAppDropdownOpen = !cashAppDropdownOpen">
+                      <span [class.dw-dropdown-placeholder]="!newBalance">{{ newBalance ? ('$' + newBalance) : 'Choose Cash App Amount' }}</span>
+                      <svg class="dw-dropdown-arrow" [class.dw-dropdown-arrow--open]="cashAppDropdownOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                    @if (cashAppDropdownOpen) {
+                    <ul class="dw-dropdown-options">
+                      @for (amt of cashAppAmounts; track amt) {
+                      <li class="dw-dropdown-option" [class.dw-dropdown-option--active]="newBalance === amt" (click)="selectCashAppAmount(amt)">
+                        ${{ amt }}
+                      </li>
+                      }
+                    </ul>
                     }
-                  </select>
+                  </div>
                   }
 
-                  <!-- Dropdown for GooglePay or ApplePay -->
+                  <!-- Custom dropdown for GooglePay or ApplePay -->
                   @if (selectedAccountType === "GooglePay" || selectedAccountType === "ApplePay") {
-                  <label class="block text-[10px] text-gray-400 font-bold mb-2 uppercase tracking-wider">Select Amount
-                    (USD)</label>
-                  <div class="grid grid-cols-4 gap-3">
-                    @for (amt of [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 25, 30, 31, 35, 40, 42, 50, 55,
-                    60, 70, 80, 100]; track amt) {
-                    <button (click)="newBalance = amt"
-                      class="py-2 rounded-lg border text-center font-bold text-sm transition-colors"
-                      [ngClass]="newBalance === amt ? 'bg-blue-600 border-blue-500 text-white' : 'bg-[#161920] border-gray-700 text-gray-300 hover:border-gray-500 hover:bg-[#1A1D24]'">
-                      ${{ amt }}
-                    </button>
+                  <div class="dw-custom-dropdown">
+                    <div class="dw-dropdown-trigger" (click)="$event.stopPropagation(); googleApplePayDropdownOpen = !googleApplePayDropdownOpen">
+                      <span [class.dw-dropdown-placeholder]="!newBalance">{{ newBalance ? ('$' + newBalance) : ('Choose ' + (selectedAccountType === 'GooglePay' ? 'Google Pay' : 'Apple Pay') + ' Amount') }}</span>
+                      <svg class="dw-dropdown-arrow" [class.dw-dropdown-arrow--open]="googleApplePayDropdownOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                    @if (googleApplePayDropdownOpen) {
+                    <ul class="dw-dropdown-options">
+                      @for (amt of googleApplePayAmounts; track amt) {
+                      <li class="dw-dropdown-option" [class.dw-dropdown-option--active]="newBalance === amt" (click)="selectGoogleApplePayAmount(amt)">
+                        ${{ amt }}
+                      </li>
+                      }
+                    </ul>
                     }
                   </div>
                   @if (selectedAccountType === 'GooglePay') {

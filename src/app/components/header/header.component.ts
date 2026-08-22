@@ -718,6 +718,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
         (response) => {
           if (response && response.responseCode == 200) {
             this.KycValues = response.data;
+            // localStorage.setItem(
+            //   'KYC',
+            //   this.KycValues.kycStatus || this.KycValues.status,
+            // );
             this.utilService.setData(this.KycValues, true);
           } else {
             //this._errorHandleService.handleResponseError(response);

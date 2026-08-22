@@ -2,16 +2,36 @@
   <div class="kyc-card">
     <div class="kyc-card__header">
       <button (click)="CloseModal()" class="kyc-back-btn">
-        <svg class="kyc-back-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+        <svg
+          class="kyc-back-icon"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15 19l-7-7 7-7"
+          ></path>
         </svg>
         <span>Back</span>
       </button>
 
-      <button *ngIf="isPending === 'Pending'" class="kyc-status-btn">
-        <svg xmlns="http://www.w3.org/2000/svg" class="kyc-status-icon" fill="none" viewBox="0 0 24 24"
-          stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 3a9 9 0 110 18 9 9 0 010-18z" />
+      <button *ngIf="isPending == 'Pending'" class="kyc-status-btn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="kyc-status-icon"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 9v2m0 4h.01M12 3a9 9 0 110 18 9 9 0 010-18z"
+          />
         </svg>
         <span>Verification in Progress</span>
       </button>
@@ -19,7 +39,9 @@
 
     <div class="kyc-title-section">
       <h1 class="kyc-main-title">KYC VERIFICATION</h1>
-      <p class="kyc-subtitle">Complete your identity verification to unlock full access</p>
+      <p class="kyc-subtitle">
+        Complete your identity verification to unlock full access
+      </p>
     </div>
 
     <form [formGroup]="kycForm" (ngSubmit)="onSubmit()">
@@ -35,31 +57,56 @@
             <label class="kyc-label">
               First Name <span class="kyc-required">*</span>
             </label>
-            <input type="text" formControlName="firstName" placeholder="Enter first name"
-              [class.kyc-input-error]="isFormSubmitted && f['firstName'].hasError('required')"
-              class="kyc-input" />
-            <span *ngIf="isFormSubmitted && f['firstName'].hasError('required')" class="kyc-error">
+            <input
+              type="text"
+              formControlName="firstName"
+              placeholder="Enter first name"
+              [class.kyc-input-error]="
+                isFormSubmitted && f['firstName'].hasError('required')
+              "
+              class="kyc-input"
+            />
+            <span
+              *ngIf="isFormSubmitted && f['firstName'].hasError('required')"
+              class="kyc-error"
+            >
               First name is required
             </span>
-            <span *ngIf="isFormSubmitted && f['firstName'].hasError('minlength')" class="kyc-error">
+            <span
+              *ngIf="isFormSubmitted && f['firstName'].hasError('minlength')"
+              class="kyc-error"
+            >
               Minimum 2 characters required
             </span>
           </div>
 
           <div class="kyc-field">
             <label class="kyc-label">Middle Name</label>
-            <input type="text" formControlName="middleName" placeholder="Enter middle name (optional)"
-              class="kyc-input" />
+            <input
+              type="text"
+              formControlName="middleName"
+              placeholder="Enter middle name (optional)"
+              class="kyc-input"
+            />
           </div>
 
           <div class="kyc-field">
             <label class="kyc-label">
               Last Name <span class="kyc-required">*</span>
             </label>
-            <input type="text" formControlName="lastName" placeholder="Enter last name"
-              [class.kyc-input-error]="isFormSubmitted && f['lastName'].hasError('required')"
-              class="kyc-input" />
-            <span *ngIf="isFormSubmitted && f['lastName'].hasError('required')" class="kyc-error">
+            <input
+              type="text"
+              formControlName="lastName"
+              placeholder="Enter last name"
+              [class.kyc-input-error]="
+                isFormSubmitted && f['lastName'].hasError('required')
+              "
+              class="kyc-input"
+            />
+            <span
+              *ngIf="isFormSubmitted && f['lastName'].hasError('required')"
+              class="kyc-error"
+            >
               Last name is required
             </span>
           </div>
@@ -68,13 +115,26 @@
             <label class="kyc-label">
               Date of Birth <span class="kyc-required">*</span>
             </label>
-            <input type="date" formControlName="dateOfBirth" [min]="minDate" [max]="maxDate"
-              [class.kyc-input-error]="isFormSubmitted && f['dateOfBirth'].invalid"
-              class="kyc-input" />
-            <span *ngIf="isFormSubmitted && f['dateOfBirth'].hasError('required')" class="kyc-error">
+            <input
+              type="date"
+              formControlName="dateOfBirth"
+              [min]="minDate"
+              [max]="maxDate"
+              [class.kyc-input-error]="
+                isFormSubmitted && f['dateOfBirth'].invalid
+              "
+              class="kyc-input"
+            />
+            <span
+              *ngIf="isFormSubmitted && f['dateOfBirth'].hasError('required')"
+              class="kyc-error"
+            >
               Date of birth is required
             </span>
-            <span *ngIf="isFormSubmitted && f['dateOfBirth'].hasError('underage')" class="kyc-error">
+            <span
+              *ngIf="isFormSubmitted && f['dateOfBirth'].hasError('underage')"
+              class="kyc-error"
+            >
               You must be at least 18 years old
             </span>
           </div>
@@ -83,10 +143,19 @@
             <label class="kyc-label">
               Nationality <span class="kyc-required">*</span>
             </label>
-            <input type="text" formControlName="nationality" placeholder="Enter nationality"
-              [class.kyc-input-error]="isFormSubmitted && f['nationality'].hasError('required')"
-              class="kyc-input" />
-            <span *ngIf="isFormSubmitted && f['nationality'].hasError('required')" class="kyc-error">
+            <input
+              type="text"
+              formControlName="nationality"
+              placeholder="Enter nationality"
+              [class.kyc-input-error]="
+                isFormSubmitted && f['nationality'].hasError('required')
+              "
+              class="kyc-input"
+            />
+            <span
+              *ngIf="isFormSubmitted && f['nationality'].hasError('required')"
+              class="kyc-error"
+            >
               Nationality is required
             </span>
           </div>
@@ -105,10 +174,19 @@
             <label class="kyc-label">
               Country <span class="kyc-required">*</span>
             </label>
-            <input type="text" formControlName="country" placeholder="Enter country"
-              [class.kyc-input-error]="isFormSubmitted && f['country'].hasError('required')"
-              class="kyc-input" />
-            <span *ngIf="isFormSubmitted && f['country'].hasError('required')" class="kyc-error">
+            <input
+              type="text"
+              formControlName="country"
+              placeholder="Enter country"
+              [class.kyc-input-error]="
+                isFormSubmitted && f['country'].hasError('required')
+              "
+              class="kyc-input"
+            />
+            <span
+              *ngIf="isFormSubmitted && f['country'].hasError('required')"
+              class="kyc-error"
+            >
               Country is required
             </span>
           </div>
@@ -117,10 +195,19 @@
             <label class="kyc-label">
               State/Province <span class="kyc-required">*</span>
             </label>
-            <input type="text" formControlName="state" placeholder="Enter state"
-              [class.kyc-input-error]="isFormSubmitted && f['state'].hasError('required')"
-              class="kyc-input" />
-            <span *ngIf="isFormSubmitted && f['state'].hasError('required')" class="kyc-error">
+            <input
+              type="text"
+              formControlName="state"
+              placeholder="Enter state"
+              [class.kyc-input-error]="
+                isFormSubmitted && f['state'].hasError('required')
+              "
+              class="kyc-input"
+            />
+            <span
+              *ngIf="isFormSubmitted && f['state'].hasError('required')"
+              class="kyc-error"
+            >
               State is required
             </span>
           </div>
@@ -129,10 +216,19 @@
             <label class="kyc-label">
               City <span class="kyc-required">*</span>
             </label>
-            <input type="text" formControlName="city" placeholder="Enter city"
-              [class.kyc-input-error]="isFormSubmitted && f['city'].hasError('required')"
-              class="kyc-input" />
-            <span *ngIf="isFormSubmitted && f['city'].hasError('required')" class="kyc-error">
+            <input
+              type="text"
+              formControlName="city"
+              placeholder="Enter city"
+              [class.kyc-input-error]="
+                isFormSubmitted && f['city'].hasError('required')
+              "
+              class="kyc-input"
+            />
+            <span
+              *ngIf="isFormSubmitted && f['city'].hasError('required')"
+              class="kyc-error"
+            >
               City is required
             </span>
           </div>
@@ -141,13 +237,23 @@
             <label class="kyc-label">
               ZIP Code <span class="kyc-required">*</span>
             </label>
-            <input type="text" formControlName="zipcode" placeholder="Enter ZIP code"
+            <input
+              type="text"
+              formControlName="zipcode"
+              placeholder="Enter ZIP code"
               [class.kyc-input-error]="isFormSubmitted && f['zipcode'].invalid"
-              class="kyc-input" />
-            <span *ngIf="isFormSubmitted && f['zipcode'].hasError('required')" class="kyc-error">
+              class="kyc-input"
+            />
+            <span
+              *ngIf="isFormSubmitted && f['zipcode'].hasError('required')"
+              class="kyc-error"
+            >
               ZIP code is required
             </span>
-            <span *ngIf="isFormSubmitted && f['zipcode'].hasError('pattern')" class="kyc-error">
+            <span
+              *ngIf="isFormSubmitted && f['zipcode'].hasError('pattern')"
+              class="kyc-error"
+            >
               ZIP code must be 4-10 digits
             </span>
           </div>
@@ -156,10 +262,19 @@
             <label class="kyc-label">
               Address <span class="kyc-required">*</span>
             </label>
-            <textarea formControlName="address" placeholder="Enter street address" rows="2"
-              [class.kyc-input-error]="isFormSubmitted && f['address'].hasError('required')"
-              class="kyc-input kyc-textarea"></textarea>
-            <span *ngIf="isFormSubmitted && f['address'].hasError('required')" class="kyc-error">
+            <textarea
+              formControlName="address"
+              placeholder="Enter street address"
+              rows="2"
+              [class.kyc-input-error]="
+                isFormSubmitted && f['address'].hasError('required')
+              "
+              class="kyc-input kyc-textarea"
+            ></textarea>
+            <span
+              *ngIf="isFormSubmitted && f['address'].hasError('required')"
+              class="kyc-error"
+            >
               Address is required
             </span>
           </div>
@@ -178,13 +293,23 @@
             <label class="kyc-label">
               SSIN <span class="kyc-required">*</span>
             </label>
-            <input type="text" formControlName="ssin" placeholder="Enter SSIN"
+            <input
+              type="text"
+              formControlName="ssin"
+              placeholder="Enter SSIN"
               [class.kyc-input-error]="isFormSubmitted && f['ssin'].invalid"
-              class="kyc-input" />
-            <span *ngIf="isFormSubmitted && f['ssin'].hasError('required')" class="kyc-error">
+              class="kyc-input"
+            />
+            <span
+              *ngIf="isFormSubmitted && f['ssin'].hasError('required')"
+              class="kyc-error"
+            >
               SSIN is required
             </span>
-            <span *ngIf="isFormSubmitted && f['ssin'].hasError('pattern')" class="kyc-error">
+            <span
+              *ngIf="isFormSubmitted && f['ssin'].hasError('pattern')"
+              class="kyc-error"
+            >
               SSIN must be 9-15 digits
             </span>
           </div>
@@ -193,13 +318,22 @@
             <label class="kyc-label">
               Document Type <span class="kyc-required">*</span>
             </label>
-            <select formControlName="documentType"
-              [class.kyc-input-error]="isFormSubmitted && f['documentType'].hasError('required')"
-              class="kyc-input kyc-select">
+            <select
+              formControlName="documentType"
+              [class.kyc-input-error]="
+                isFormSubmitted && f['documentType'].hasError('required')
+              "
+              class="kyc-input kyc-select"
+            >
               <option value="" disabled>Select document type</option>
-              <option *ngFor="let type of documentTypes" [value]="type.value">{{ type.label }}</option>
+              <option *ngFor="let type of documentTypes" [value]="type.value">
+                {{ type.label }}
+              </option>
             </select>
-            <span *ngIf="isFormSubmitted && f['documentType'].hasError('required')" class="kyc-error">
+            <span
+              *ngIf="isFormSubmitted && f['documentType'].hasError('required')"
+              class="kyc-error"
+            >
               Document type is required
             </span>
           </div>
@@ -208,13 +342,28 @@
             <label class="kyc-label">
               Document Expiry Date <span class="kyc-required">*</span>
             </label>
-            <input type="date" formControlName="documentExpiryDate"
-              [class.kyc-input-error]="isFormSubmitted && f['documentExpiryDate'].invalid"
-              class="kyc-input" />
-            <span *ngIf="isFormSubmitted && f['documentExpiryDate'].hasError('required')" class="kyc-error">
+            <input
+              type="date"
+              formControlName="documentExpiryDate"
+              [class.kyc-input-error]="
+                isFormSubmitted && f['documentExpiryDate'].invalid
+              "
+              class="kyc-input"
+            />
+            <span
+              *ngIf="
+                isFormSubmitted && f['documentExpiryDate'].hasError('required')
+              "
+              class="kyc-error"
+            >
               Expiry date is required
             </span>
-            <span *ngIf="isFormSubmitted && f['documentExpiryDate'].hasError('expired')" class="kyc-error">
+            <span
+              *ngIf="
+                isFormSubmitted && f['documentExpiryDate'].hasError('expired')
+              "
+              class="kyc-error"
+            >
               Document is expired
             </span>
           </div>
@@ -234,25 +383,64 @@
               Document Front <span class="kyc-required">*</span>
             </label>
             <div class="kyc-upload-group">
-              <input type="file" #documentFrontInput accept="image/*" (change)="onDocumentFrontImageSelected($event)"
-                hidden />
-              <button type="button" (click)="documentFrontInput.click()" class="kyc-upload-btn">
-                <svg class="kyc-upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 4v16m8-8H4"></path>
+              <input
+                type="file"
+                #documentFrontInput
+                accept="image/*"
+                (change)="onDocumentFrontImageSelected($event)"
+                hidden
+              />
+              <button
+                type="button"
+                (click)="documentFrontInput.click()"
+                class="kyc-upload-btn"
+              >
+                <svg
+                  class="kyc-upload-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4v16m8-8H4"
+                  ></path>
                 </svg>
                 Upload Front Image
               </button>
               <div *ngIf="documentFrontImagePreview" class="kyc-preview">
-                <img [src]="documentFrontImagePreview" alt="Document Front Preview" class="kyc-preview-img" />
-                <button type="button" (click)="removeDocumentFrontImage()" class="kyc-remove-btn">
-                  <svg class="kyc-remove-icon" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"
-                    stroke-linecap="round" stroke-linejoin="round">
+                <img
+                  [src]="documentFrontImagePreview"
+                  alt="Document Front Preview"
+                  class="kyc-preview-img"
+                />
+                <button
+                  type="button"
+                  (click)="removeDocumentFrontImage()"
+                  class="kyc-remove-btn"
+                >
+                  <svg
+                    class="kyc-remove-icon"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <path d="M6 18L18 6M6 6l12 12"></path>
                   </svg>
                 </button>
               </div>
-              <span *ngIf="isFormSubmitted && f['documentFrontImage'].hasError('required')" class="kyc-error">
+              <span
+                *ngIf="
+                  isFormSubmitted &&
+                  f['documentFrontImage'].hasError('required')
+                "
+                class="kyc-error"
+              >
                 Document front image is required
               </span>
             </div>
@@ -263,25 +451,63 @@
               Document Back <span class="kyc-required">*</span>
             </label>
             <div class="kyc-upload-group">
-              <input type="file" #documentBackInput accept="image/*" (change)="onDocumentBackImageSelected($event)"
-                hidden />
-              <button type="button" (click)="documentBackInput.click()" class="kyc-upload-btn">
-                <svg class="kyc-upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 4v16m8-8H4"></path>
+              <input
+                type="file"
+                #documentBackInput
+                accept="image/*"
+                (change)="onDocumentBackImageSelected($event)"
+                hidden
+              />
+              <button
+                type="button"
+                (click)="documentBackInput.click()"
+                class="kyc-upload-btn"
+              >
+                <svg
+                  class="kyc-upload-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4v16m8-8H4"
+                  ></path>
                 </svg>
                 Upload Back Image
               </button>
               <div *ngIf="documentBackImagePreview" class="kyc-preview">
-                <img [src]="documentBackImagePreview" alt="Document Back Preview" class="kyc-preview-img" />
-                <button type="button" (click)="removeDocumentBackImage()" class="kyc-remove-btn">
-                  <svg class="kyc-remove-icon" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"
-                    stroke-linecap="round" stroke-linejoin="round">
+                <img
+                  [src]="documentBackImagePreview"
+                  alt="Document Back Preview"
+                  class="kyc-preview-img"
+                />
+                <button
+                  type="button"
+                  (click)="removeDocumentBackImage()"
+                  class="kyc-remove-btn"
+                >
+                  <svg
+                    class="kyc-remove-icon"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <path d="M6 18L18 6M6 6l12 12"></path>
                   </svg>
                 </button>
               </div>
-              <span *ngIf="isFormSubmitted && f['documentBackImage'].hasError('required')" class="kyc-error">
+              <span
+                *ngIf="
+                  isFormSubmitted && f['documentBackImage'].hasError('required')
+                "
+                class="kyc-error"
+              >
                 Document back image is required
               </span>
             </div>
@@ -292,24 +518,61 @@
               Selfie <span class="kyc-required">*</span>
             </label>
             <div class="kyc-upload-group">
-              <input type="file" #selfieInput accept="image/*" (change)="onSelfieImageSelected($event)" hidden />
-              <button type="button" (click)="selfieInput.click()" class="kyc-upload-btn">
-                <svg class="kyc-upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 4v16m8-8H4"></path>
+              <input
+                type="file"
+                #selfieInput
+                accept="image/*"
+                (change)="onSelfieImageSelected($event)"
+                hidden
+              />
+              <button
+                type="button"
+                (click)="selfieInput.click()"
+                class="kyc-upload-btn"
+              >
+                <svg
+                  class="kyc-upload-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4v16m8-8H4"
+                  ></path>
                 </svg>
                 Upload Selfie
               </button>
               <div *ngIf="selfieImagePreview" class="kyc-preview">
-                <img [src]="selfieImagePreview" alt="Selfie Preview" class="kyc-preview-img" />
-                <button type="button" (click)="removeSelfieImage()" class="kyc-remove-btn">
-                  <svg class="kyc-remove-icon" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"
-                    stroke-linecap="round" stroke-linejoin="round">
+                <img
+                  [src]="selfieImagePreview"
+                  alt="Selfie Preview"
+                  class="kyc-preview-img"
+                />
+                <button
+                  type="button"
+                  (click)="removeSelfieImage()"
+                  class="kyc-remove-btn"
+                >
+                  <svg
+                    class="kyc-remove-icon"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <path d="M6 18L18 6M6 6l12 12"></path>
                   </svg>
                 </button>
               </div>
-              <span *ngIf="isFormSubmitted && f['selfieImage'].hasError('required')" class="kyc-error">
+              <span
+                *ngIf="isFormSubmitted && f['selfieImage'].hasError('required')"
+                class="kyc-error"
+              >
                 Selfie is required
               </span>
             </div>
@@ -322,7 +585,11 @@
         <button type="button" (click)="CloseModal()" class="kyc-btn-cancel">
           Cancel
         </button>
-        <button type="submit" [disabled]="isPending === 'Pending'" class="kyc-btn-submit">
+        <button
+          type="submit"
+          [disabled]="isPending === 'Pending'"
+          class="kyc-btn-submit"
+        >
           Submit
         </button>
       </div>
@@ -330,6 +597,12 @@
   </div>
 </div>
 
-<app-kyc-popup *ngIf="showKycPopup" [title]="popupTitle" [message]="popupMessage" [buttonText]="popupButtonText"
-  [redirectRoute]="popupRedirect" (close)="closeKycPopup()">
+<app-kyc-popup
+  *ngIf="showKycPopup"
+  [title]="popupTitle"
+  [message]="popupMessage"
+  [buttonText]="popupButtonText"
+  [redirectRoute]="popupRedirect"
+  (close)="closeKycPopup()"
+>
 </app-kyc-popup>
