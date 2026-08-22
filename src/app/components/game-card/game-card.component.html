@@ -1,43 +1,85 @@
-<div class="game-card" (click)="onClick()">
-  <div class="game-card-frame">
-    <div
-      class="game-card-inner"
-      [ngStyle]="{
-        background:
-          cardBackground ||
-          'linear-gradient(180deg,#ef3d67 0%,#7b5cff 45%,#1db8ff 100%)',
-      }"
-    >
-      <span class="game-card-shine"></span>
-      <span class="game-card-glare"></span>
+<div
+  (click)="onClick()"
+  class="group relative w-full aspect-[190/225] mx-auto rounded-[15px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] game-card-tilt game-card-3d"
+>
+  <!-- Card Border -->
+  <div class="absolute inset-0 rounded-[15px] p-[2px] game-card-frame" [ngStyle]="{ background: frameBackground }">
+    <div class="relative w-full h-full rounded-[13px] overflow-hidden bg-[#111827] game-card-inner">
+      <!-- TOP GRADIENT -->
+      <div class="absolute inset-x-0 top-0 h-[84%]" [ngStyle]="{ background: cardBackground }"></div>
 
-      <img
-        [src]="cardImage"
-        [alt]="displayName"
-        class="game-logo"
-        [class.rotate]="rotate"
-      />
+      <!-- Fade into footer -->
+      <div class="absolute inset-x-0 bottom-0 h-[30%] game-card-fade"></div>
+
+      <!-- Glare / emboss -->
+      <div class="absolute inset-0 game-card-glare"></div>
+
+      <!-- Shine sweep -->
+      <div class="absolute inset-0 game-card-shine"></div>
+
+      <!-- Glow -->
+      <div
+        class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500"
+        [ngStyle]="{ background: glowBackground }"
+      ></div>
+
+      <!-- CONTENT -->
+      <div class="relative z-20 h-full flex flex-col">
+        <!-- TOP BADGES -->
+        <div class="relative px-3 pt-3">
+          <!-- HOT Ribbon -->
+          <div *ngIf="game?.isHot" class="absolute top-0 left-0 z-30 w-[58px] h-[58px] overflow-hidden">
+            <div
+              class="absolute -left-[24px] top-[5px] w-[78px] text-center -rotate-45 bg-[#ED314E] text-white text-[10px] font-extrabold py-[2px] shadow-[0_2px_6px_rgba(0,0,0,.5)] border-y border-white/30 tracking-wide"
+            >
+              HOT
+            </div>
+          </div>
+
+          <!-- Bonus Badge -->
+          <div *ngIf="game?.bonus" class="absolute -top-0.5 -right-0.5 z-30">
+            <div
+              class="relative min-w-[42px] h-[22px] rounded-bl-[10px] bg-[#ED314E] border border-white/30 shadow-[0_3px_8px_rgba(0,0,0,.45)] flex items-center justify-center px-2"
+            >
+              <span class="text-white text-[11px] font-extrabold leading-none">{{ game.bonus }}%</span>
+              <div class="absolute top-[2px] left-[4px] right-[4px] h-[5px] rounded-full bg-white/30"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IMAGE -->
+        <div class="flex-1 flex items-center justify-center w-full" style="height: 0px">
+          <img
+            [src]="cardImage"
+            [alt]="displayName"
+            class="max-w-[85%] max-h-[150px] object-contain transition-all duration-500 game-card-logo"
+            [class.rotate]="rotate"
+          />
+        </div>
+
+        <!-- FOOTER -->
+        <div class="relative h-[44px] px-3 flex flex-col justify-center game-card-footer" [ngStyle]="{ background: footerBackground }">
+          <div class="game-card-footer-divider" [ngStyle]="{ background: dividerBackground }"></div>
+
+          <button
+            type="button"
+            (click)="$event.stopPropagation(); onClick()"
+            class="flex items-center gap-1.5 w-full transition-colors duration-300"
+            [ngClass]="statusActive ? 'text-emerald-400 hover:text-emerald-200' : 'text-[#5D6783] hover:text-[#F3C14A]'"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-3.5 h-3.5 text-current transition-colors duration-300 shrink-0"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M8 5v14l11-7z" />
+            </svg>
+
+            <span class="font-bold uppercase truncate text-white text-[11px] tracking-wide">{{ displayName }}</span>
+          </button>
+        </div>
+      </div>
     </div>
-  </div>
-
-  <div class="game-card-footer">
-    <span class="game-name">
-      {{ displayName }}
-    </span>
-
-    <span class="game-status" [class.active]="statusActive">
-      <span class="status-dot" *ngIf="statusActive"></span>
-
-      <svg
-        *ngIf="!statusActive"
-        class="play-icon"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-      >
-        <path d="M8 5v14l11-7z" />
-      </svg>
-
-      {{ statusLabel }}
-    </span>
   </div>
 </div>

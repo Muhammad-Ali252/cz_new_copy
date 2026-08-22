@@ -38,6 +38,7 @@ import { ViewReferalComponent } from './pages/view-referal/view-referal.componen
 import { VerifyPaymentTaptapComponent } from './pages/verify-payment-taptap/verify-payment-taptap.component';
 import { PrivacyPolicyComponent } from './pages/landing-page/privacy-policy/privacy-policy.component';
 import { QuickGamesComponent } from './pages/quick-games/quick-games.component';
+import { PlayerlevelComponent } from './pages/playerlevel/playerlevel.component';
 export const routes: Routes = [
   // {
   //   path: '',
@@ -99,6 +100,7 @@ export const routes: Routes = [
     children: [
       { path: 'home', component: HomeComponent },
       { path: 'spinner', component: SpinnerComponent },
+      { path: 'player-lvl', component: PlayerlevelComponent },
       // { path: 'spinner', component: SpinnerNewComponent },
       // { path: 'spinner', component: SpinnerNewDesignComponent },
       { path: 'account', component: AccountComponent },
