@@ -164,7 +164,6 @@
       @if (hasSpecificAccount(['Chime', 'Zelle'])) {
 
       <div class="pm-section">
-        <span class="pm-section-label">Approved Within Minutes</span>
         @for (account of AccountType; track account.id) {
         @if (account.name === 'Chime' || account.name === 'Zelle') {
         <div class="pm-row" [class.pm-row-active]="selectedAccountType === account.name"
@@ -183,9 +182,9 @@
             <div class="pm-bonus">+{{ account.Bonus }}%</div>
             }
             <div class="flex items-center gap-2.5">
-              <div class="pm-status pm-status-gold">
-                <div class="pm-dot bg-[#FFB800]"></div>
-                MANUAL
+              <div class="pm-status pm-status-green">
+                <div class="pm-dot bg-[#2EBA72]"></div>
+                INSTANT
               </div>
               <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
