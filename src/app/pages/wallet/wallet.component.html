@@ -123,10 +123,11 @@
             class="search-input"
             placeholder="Search transactions..."
             [(ngModel)]="searchControl"
+            (input)="onSearchInputChange($event)"
             (keyup.enter)="performSearch()"
           />
         </div>
-        <div class="date-filters">
+        <!-- <div class="date-filters">
           <div class="date-field">
             <span class="date-label">From</span>
             <input
@@ -145,7 +146,7 @@
               (change)="performSearch()"
             />
           </div>
-        </div>
+        </div> -->
         <button
           class="btn-reset"
           (click)="resetFilters()"
@@ -476,11 +477,12 @@
             class="search-input"
             placeholder="Search..."
             [(ngModel)]="searchControl"
+            (input)="onSearchInputChange($event)"
             (keyup.enter)="performSearch()"
           />
         </div>
         <div class="flex flex-row">
-          <div class="date-filters">
+          <!-- <div class="date-filters">
             <div class="date-field">
               <span class="date-label">From</span>
               <input
@@ -499,7 +501,7 @@
                 (change)="performSearch()"
               />
             </div>
-          </div>
+          </div> -->
           <button
             class="btn-reset"
             (click)="resetFilters()"
@@ -540,7 +542,7 @@
         </div>
       </div>
       <div class="filter-right">
-        <button class="btn-limit">LIMIT</button>
+        <!-- <button class="btn-limit">LIMIT</button> -->
       </div>
     </div>
     <div
@@ -838,9 +840,9 @@
               <span
                 >BALANCE: <strong>${{ integerBalance }}</strong></span
               >
-              <span class="withdraw-limit"
+              <!-- <span class="withdraw-limit"
                 >LIMIT: <strong>${{ withdrawLimit }}</strong></span
-              >
+              > -->
             </div>
           </div>
         </div>
@@ -879,7 +881,7 @@
           </span>
           <div>
             <div class="withdraw-info-title">
-              Manual Review • Min ${{ minWithdraw }}
+              Review
             </div>
             <div class="withdraw-info-text">
               All withdrawals are reviewed and processed within 2 hours
@@ -914,7 +916,7 @@
           }
         </div>
 
-        <div class="withdraw-foot-box">
+        <!-- <div class="withdraw-foot-box">
           <div class="withdraw-foot-row">
             Minimum withdrawal: <strong>${{ minWithdraw }}.00</strong>
           </div>
@@ -922,7 +924,7 @@
           <div class="withdraw-foot-row withdraw-foot-bullet">
             Withdrawals are final once processed
           </div>
-        </div>
+        </div> -->
       </div>
     </div>
 
@@ -953,9 +955,9 @@
               <span
                 >BALANCE: <strong>${{ integerBalance }}</strong></span
               >
-              <span class="withdraw-limit"
+              <!-- <span class="withdraw-limit"
                 >LIMIT: <strong>${{ withdrawLimit }}</strong></span
-              >
+              > -->
             </div>
           </div>
         </div>
@@ -989,7 +991,7 @@
               placeholder="0"
             />
           </div>
-          <div class="withdraw-max">Max allowed: ${{ withdrawLimit }}</div>
+          <!-- <div class="withdraw-max">Max allowed: ${{ withdrawLimit }}</div> -->
         </div>
 
         <div class="withdraw-quick-amounts">
