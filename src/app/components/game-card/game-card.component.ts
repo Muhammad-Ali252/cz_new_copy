@@ -37,7 +37,7 @@ export class GameCardComponent {
   }
 
   get frameBackground(): string {
-    return `linear-gradient(155deg, rgba(255,226,160,.6) 0%, ${this.bgclr} 20%, rgba(20,24,38,.9) 50%, ${this.color3} 82%, rgba(255,226,160,.5) 100%)`;
+    return `linear-gradient(155deg, rgba(144,224,239,.6) 0%, ${this.bgclr} 20%, rgba(10,31,51,.9) 50%, ${this.color3} 82%, rgba(144,224,239,.5) 100%)`;
   }
 
   get cardBackground(): string {
