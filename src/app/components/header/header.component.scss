@@ -109,13 +109,13 @@
   align-items: flex-start;
   line-height: 1.1;
   background: linear-gradient(155deg, #123049 0%, #0a1a2c 100%);
-  border: 1px solid #334155;
+  border: 1px solid rgba(242, 169, 58, 0.4);
   border-radius: 9px;
   padding: 0.2rem 0.4rem;
   cursor: pointer;
   font-size: 0.7rem;
   font-weight: 700;
-  color: #22c55e;
+  color: #f2a93a;
   white-space: nowrap;
   min-width: 0;
   max-width: 100%;
@@ -124,6 +124,10 @@
     0 2px 6px rgba(0, 0, 0, 0.35),
     0 1px 0 rgba(255, 255, 255, 0.04) inset;
   transition: all 0.2s ease;
+
+  .balance-amount {
+    color: #f2a93a;
+  }
 
   &:active {
     transform: translateY(1px);
@@ -335,19 +339,19 @@
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  background: linear-gradient(155deg, #90e0ef 0%, #00b5d8 55%, #023e8a 100%);
-  color: #0A1F33;
+  background: linear-gradient(155deg, #ffd98a 0%, #f2a93a 55%, #b8720f 100%);
+  color: #241503;
   font-weight: 900;
   font-size: 12px !important;
   font-family: "Plus Jakarta Sans", sans-serif;
-  border: 1px solid rgba(224, 247, 250, 0.5);
+  border: 1px solid rgba(255, 235, 190, 0.5);
   border-radius: 12px;
   padding: 0.45rem 0.9rem;
   cursor: pointer;
   transition: all 0.2s ease;
   letter-spacing: 0.1em;
   box-shadow:
-    0 4px 14px rgba(0, 181, 216, 0.35),
+    0 4px 14px rgba(242, 169, 58, 0.35),
     0 1px 0 rgba(255, 255, 255, 0.45) inset,
     0 -3px 6px rgba(0, 0, 0, 0.2) inset;
 
@@ -355,7 +359,7 @@
     filter: brightness(1.08);
     transform: translateY(-1px);
     box-shadow:
-      0 6px 18px rgba(0, 181, 216, 0.45),
+      0 6px 18px rgba(242, 169, 58, 0.45),
       0 1px 0 rgba(255, 255, 255, 0.45) inset,
       0 -3px 6px rgba(0, 0, 0, 0.2) inset;
   }
@@ -415,6 +419,22 @@
 
 .dot-gold {
   background: #00b5d8;
+}
+
+.wallet-pill {
+  border-color: rgba(242, 169, 58, 0.4);
+
+  .balance-amount {
+    color: #f2a93a;
+  }
+
+  .dot-green {
+    background: #f2a93a;
+  }
+
+  &:hover {
+    border-color: #f2a93a;
+  }
 }
 
 .bonus-wallet-pill {

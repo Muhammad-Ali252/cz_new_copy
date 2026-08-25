@@ -38,7 +38,7 @@ export class GameService {
       bgclr: "#00B5D8",
       color2: "#023E8A",
       color3: "#0A1F33",
-      description: 'Dive into a classic collection of highly immersive arcade mechanics and slot simulation games. Engineered with top-tier physics engines, it delivers smooth reel transitions and rewarding bonus rounds perfect for both casual enthusiasts and high rollers looking for long play sessions.'
+      description: 'Classic arcade and slot games with smooth reels and rewarding bonus rounds.'
     },
     {
       id: 2,
@@ -53,7 +53,7 @@ export class GameService {
       bgclr: "#10B981",
       color2: "#065F46",
       color3: "#0A1F33",
-      description: 'Unlock a secure digital vault featuring a premium, curated selection of high-stakes slot thrills and sweepstakes layouts. Experience real-time multiplayer updates, enhanced cybersecurity for profile tracking, and ultra-crisp audio tracking that heightens the tension with every spin.'
+      description: 'A premium vault of high-stakes slots and sweepstakes with real-time multiplayer action.'
     },
     {
       id: 3,
@@ -68,7 +68,7 @@ export class GameService {
       bgclr: "#2563EB",
       color2: "#1E3A8A",
       color3: "#0A1F33",
-      description: 'Embark on an epic ancient quest to uncover lost fortunes, legendary artifacts, and hidden golden multipliers buried deep within mysterious chambers. Features an intricate progressive jackpot tier system that rewards patience and tactical line adjustments.'
+      description: 'Uncover lost treasures and golden multipliers with a growing progressive jackpot.'
     },
     {
       id: 4,
@@ -83,7 +83,7 @@ export class GameService {
       bgclr: "#7C3AED",
       color2: "#4C1D95",
       color3: "#0A1F33",
-      description: 'Experience a fast-paced, action-packed social fish hunting sweepstakes arena that challenges your reflexes and strategy. Lock onto multi-point deep-sea creatures, customize your cannon power modifiers, and compete with active global players in real-time lobbies.'
+      description: 'Fast-paced fish hunting sweepstakes with upgradeable cannons and live global lobbies.'
     },
     {
       id: 5,
@@ -98,7 +98,7 @@ export class GameService {
       bgclr: "#00E5FF",
       color2: "#00838F",
       color3: "#0A1F33",
-      description: 'Join forces with the ultimate panda guardian in an environment designed for ultra-rewarding reels and community jackpot drops. Packed with expanding sticky wilds, multi-lane combo bonuses, and an aesthetic that blends eastern mythology with arcade style.'
+      description: 'Panda-themed reels loaded with sticky wilds, combo bonuses, and community jackpots.'
     },
     {
       id: 6,
@@ -113,7 +113,7 @@ export class GameService {
       bgclr: '#00B5D8',
       color2: '#023E8A',
       color3: '#0A1F33',
-      description: 'Connect instantly to high-octane multiplayer card rooms and classic casino tables optimized for low latency. This seamless hub blends standard sweepstakes mechanics with high-fidelity streaming elements, ensuring you never miss a beat during quick betting intervals.'
+      description: 'Low-latency multiplayer card rooms and classic casino tables, ready in seconds.'
     },
     {
       id: 7,
@@ -128,7 +128,7 @@ export class GameService {
       bgclr: "#10B981",
       color2: "#065F46",
       color3: "#0A1F33",
-      description: 'Bring the dazzling neon lights, roaring crowd sounds, and high-roller adrenaline of the classic Las Vegas strip straight to your screen. Features multi-game quick switching, optimized scaling for mobile formats, and generous introductory reward systems.'
+      description: 'Classic Las Vegas strip energy with quick game switching and generous welcome rewards.'
     },
     {
       id: 8,
@@ -143,7 +143,7 @@ export class GameService {
       bgclr: '#2563EB',
       color2: '#1E3A8A',
       color3: '#0A1F33',
-      description: 'Your premium digital hub for multi-choice arcade classics, fish target ranges, and physics-based skill challenges. GameRoom offers localized leaderboards, customizable UI skins, and highly responsive pointer controls tailored for perfect targeting accuracy.'
+      description: 'A hub of arcade classics and fish games with leaderboards and precise controls.'
     },
     {
       id: 9,
@@ -158,7 +158,7 @@ export class GameService {
       bgclr: '#7C3AED',
       color2: '#4C1D95',
       color3: '#0A1F33',
-      description: 'Blast off on a cosmic journey across an expansive galaxy of deep-space rewards, shifting nebulas, and unconventional reel structures. Includes zero-gravity multiplier cascades and daily cosmic debris drops that grant sudden mystery spins to users.'
+      description: 'A cosmic slot journey with multiplier cascades and daily mystery spin drops.'
     },
     {
       id: 10,
@@ -173,7 +173,7 @@ export class GameService {
       bgclr: '#00E5FF',
       color2: '#00838F',
       color3: '#0A1F33',
-      description: 'Unleash absolute explosive firepower in the undisputed gold standard of online fish hunting games. Track the legendary Kirin dragon, load high-yield laser nets, and enjoy optimized particle animations that turn every successful capture into an arcade spectacle.'
+      description: 'The gold standard in fish hunting — hunt the legendary Kirin dragon for big payouts.'
     },
     {
       id: 11,
@@ -188,7 +188,7 @@ export class GameService {
       bgclr: '#00B5D8',
       color2: '#023E8A',
       color3: '#0A1F33',
-      description: 'A stellar network of sweepstakes platforms featuring highly advanced multi-line mechanics, rapid bonus re-triggers, and sleek modern rendering. OrionStar specializes in keeping the action continuous with minimal loading breaks between major prize drops.'
+      description: 'A sleek sweepstakes platform with fast bonus re-triggers and near-instant loading.'
     },
     {
       id: 12,
@@ -203,7 +203,7 @@ export class GameService {
       bgclr: '#10B981',
       color2: '#065F46',
       color3: '#0A1F33',
-      description: 'Take bold risks, play outside your comfort zone, and embrace the thrill in a neon lounge built specifically for high-energy sessions. It features double-or-nothing modifiers, surprise sudden-death tournaments, and an interactive chat wheel functionality.'
+      description: 'High-energy neon slots with double-or-nothing modifiers and surprise tournaments.'
     },
     {
       id: 13,
@@ -218,7 +218,7 @@ export class GameService {
       bgclr: '#2563EB',
       color2: '#1E3A8A',
       color3: '#0A1F33',
-      description: 'Pull the vintage mechanical levers on a distinct mathematical matching system that translates directly into cash payouts. No complicated plots—just raw numbers, direct alignments, and clear red-hot jackpot milestones that update instantly across the system.'
+      description: 'Simple, straight-to-the-point matching slots with instant cash payouts.'
     },
     {
       id: 14,
@@ -233,7 +233,7 @@ export class GameService {
       bgclr: '#7C3AED',
       color2: '#4C1D95',
       color3: '#0A1F33',
-      description: 'Conquer the deep waters and tame the mythical blue dragon in an ecosystem rich with underwater caverns, massive treasure boxes, and legendary boss fights. Harness special freeze power-ups to stall high-value targets before they escape the board.'
+      description: 'Hunt the mythical blue dragon with freeze power-ups and epic boss fights.'
     },
     {
       id: 16,
@@ -248,7 +248,7 @@ export class GameService {
       bgclr: "#00E5FF",
       color2: "#00838F",
       color3: "#0A1F33",
-      description: 'Crack complex safe combinations and decipher high-security numeric matrices to unlock progressive multiplier rooms. CashVault blends classic safe-cracker logic with quick-win sweepstakes loops designed for maximum feedback loops.'
+      description: 'Crack the vault code to unlock progressive multipliers in this quick-win sweepstakes game.'
     },
     {
       id: 17,
@@ -263,7 +263,7 @@ export class GameService {
       bgclr: '#00B5D8',
       color2: '#023E8A',
       color3: '#0A1F33',
-      description: 'An expansive all-in-one suite packing your absolute favorite slots, lottery-style keno grids, and specialty pull-tab scratchers under a singular dashboard. Ideal for players who enjoy switching playstyles on the fly without changing platforms.'
+      description: 'All your favorite slots, keno, and scratchers in one convenient dashboard.'
     },
     {
       id: 18,
@@ -278,7 +278,7 @@ export class GameService {
       bgclr: '#10B981',
       color2: '#065F46',
       color3: '#0A1F33',
-      description: 'Ride an unstoppable wave of rapid free-spin cycles, hourly token distribution systems, and global community achievement milestones. This high-volatility setting keeps your engagement peaked with bright animations and constant mini-game alerts.'
+      description: 'Rapid free-spin cycles, hourly bonus tokens, and non-stop mini-game action.'
     },
     {
       id: 19,
@@ -293,7 +293,7 @@ export class GameService {
       bgclr: '#2563EB',
       color2: '#1E3A8A',
       color3: '#0A1F33',
-      description: 'Climb the dangerous underground ranks in a gritty, high-stakes underworld turf battle format. Establish your cartel domain by unlocking customized high-yield slots themed around iconic mob heists, bank vaults, and high-speed getaway runs.'
+      description: 'Mob-themed slots with high-yield heist and getaway bonus rounds.'
     },
     {
       id: 20,
@@ -308,7 +308,7 @@ export class GameService {
       bgclr: '#7C3AED',
       color2: '#4C1D95',
       color3: '#0A1F33',
-      description: 'Test your raw fortunes within a neon-soaked, wheel-based layout precision-tuned for massive clover and horseshoe multiplier triggers. Offers a streamlined interface that executes smoothly even on limited hardware constraints.'
+      description: 'A lucky wheel-based slot with clover and horseshoe multipliers, built to run smoothly anywhere.'
     },
     {
       id: 22,
@@ -323,7 +323,7 @@ export class GameService {
       bgclr: '#00E5FF',
       color2: '#00838F',
       color3: '#0A1F33',
-      description: 'Align bright star constellations and celestial objects across dynamic paylines to kick off stunning widescreen cinematic bonuses. Watch out for randomly occurring solar flares that transform base icons into wild sticky multipliers.'
+      description: 'Align star constellations for cinematic bonuses and solar-flare wild multipliers.'
     },
     {
       id: 23,
@@ -338,7 +338,7 @@ export class GameService {
       bgclr: '#00B5D8',
       color2: '#023E8A',
       color3: '#0A1F33',
-      description: 'An elite virtual lounge crafted meticulously for gaming purists seeking high-limit blackjack models, single-deck configurations, and premium poker rooms. Features clean table layouts that omit clutter for zero distractions.'
+      description: 'An elite lounge with high-limit blackjack and premium poker rooms, distraction-free.'
     },
     {
       id: 24,
@@ -353,7 +353,7 @@ export class GameService {
       bgclr: '#10B981',
       color2: '#065F46',
       color3: '#0A1F33',
-      description: 'Map out your winning coordinates by aligning celestial icons. LuckyStar introduces unique multi-directional cluster payouts where matching symbols vertically, horizontally, or diagonally sparks sudden chain reactions.'
+      description: 'Match celestial icons in any direction for cluster payouts and chain reactions.'
     },
     {
       id: 10014,
@@ -368,7 +368,7 @@ export class GameService {
       bgclr: '#2563EB',
       color2: '#1E3A8A',
       color3: '#0A1F33',
-      description: 'The highly anticipated, powerhouse sequel updating classic fish targeting structures with ultra-crisp high-definition assets, intelligent creature behavior AI, and massive multi-stage kraken and leviathan global boss events.'
+      description: 'The HD sequel to classic fish hunting, with smarter creatures and epic kraken boss events.'
     }
   ];
   constructor(

@@ -158,16 +158,42 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
     }
   }
 
+  showcaseGames: any[] = [];
+  marqueeGames: any[] = [];
+
+  taglines: { top: string; bottom: string }[] = [
+    { top: 'Craving', bottom: 'Action?' },
+    { top: 'Feeling', bottom: 'Lucky?' },
+    { top: 'Ready To', bottom: 'Win Big?' },
+    { top: 'Non-Stop', bottom: 'Thrills!' },
+  ];
+  currentTaglineIndex = 0;
+  private taglineTimer: any;
+
   ngOnInit(): void {
     this.checkAndRequest();
     this.getSignupBonus();
     this.getReferalbonus();
+    this.buildShowcaseGames();
+    this.startTaglineRotation();
     // this.getTestimonials();
   }
 
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
+    if (this.taglineTimer) {
+      clearInterval(this.taglineTimer);
+    }
+  }
+
+  private startTaglineRotation(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    this.taglineTimer = setInterval(() => {
+      this.currentTaglineIndex =
+        (this.currentTaglineIndex + 1) % this.taglines.length;
+      this.cdr.markForCheck();
+    }, 2800);
   }
 
   getSignupBonus() {
@@ -265,6 +291,48 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
     if (this.referalCta) {
       this.referalCta.openrefral();
     }
+  }
+
+  private buildShowcaseGames(): void {
+    this.showcaseGames = this.gameService.getGames();
+    // Duplicated once for a seamless, continuously looping marquee.
+    this.marqueeGames = [...this.showcaseGames, ...this.showcaseGames];
+  }
+
+  trackByIndex(index: number): number {
+    return index;
+  }
+
+  onGameCardClick(game: any): void {
+    if (!this.isLoggedIn) {
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    localStorage.setItem('GN', game.name);
+
+    const offerData = JSON.parse(localStorage.getItem('bis_offer') || '[]');
+    const matchedOffer = offerData.find(
+      (g: any) => g.GameName === game.name,
+    );
+
+    if (matchedOffer?.IsOnUpdate === 'True') {
+      this.toastr.warning(
+        'warning',
+        'Game is under update!. Please try again later.',
+      );
+      return;
+    }
+
+    this.gameService.setGameData({
+      GameName: game.name,
+      GameId: game.id,
+      IsOnUpdate: matchedOffer?.IsOnUpdate || 'False',
+    });
+
+    this.navigateAndScroll('/dashboard/credentials');
   }
 
   onPlayNow(name: any) {
