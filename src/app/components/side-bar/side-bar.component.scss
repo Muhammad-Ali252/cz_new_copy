@@ -5,7 +5,7 @@
   left: 0;
   height: calc(100dvh - 70px);
   width: 240px;
-  background: linear-gradient(165deg, #131c33 0%, #0a0e1a 45%, #060911 100%);
+  background: linear-gradient(165deg, #14314f 0%, #0a1f33 45%, #051020 100%);
   border-right: 1px solid rgba(0, 181, 216, 0.25);
   box-shadow:
     10px 0 32px rgba(0, 0, 0, 0.5),
@@ -26,13 +26,13 @@
   overflow-x: hidden;
   font-family: "Plus Jakarta Sans", sans-serif;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 214, 107, 0.2) transparent;
+  scrollbar-color: rgba(144, 224, 239, 0.2) transparent;
 
   &::-webkit-scrollbar {
     width: 4px;
   }
   &::-webkit-scrollbar-thumb {
-    background: rgba(255, 214, 107, 0.2);
+    background: rgba(144, 224, 239, 0.2);
     border-radius: 10px;
   }
 }
@@ -133,8 +133,8 @@
     .icon-box {
       background: linear-gradient(
         160deg,
-        rgba(255, 214, 107, 0.22),
-        rgba(255, 214, 107, 0.06)
+        rgba(144, 224, 239, 0.22),
+        rgba(144, 224, 239, 0.06)
       );
       color: #00b5d8;
     }
@@ -180,7 +180,7 @@
 
   &.active {
     color: #00b5d8;
-    background: rgba(255, 214, 107, 0.05);
+    background: rgba(144, 224, 239, 0.05);
     border-color: transparent;
   }
 }
@@ -239,7 +239,7 @@
 
   .btn-sign-in {
     width: 100%;
-    background: linear-gradient(155deg, #182136 0%, #0d1220 100%);
+    background: linear-gradient(155deg, #123049 0%, #0a1a2c 100%);
     color: #ffffff;
     border: 1px solid rgba(0, 181, 216, 0.35);
     border-radius: 9px;
@@ -255,7 +255,7 @@
     &:hover {
       border-color: #00b5d8;
       color: #00b5d8;
-      background: rgba(255, 214, 107, 0.08);
+      background: rgba(144, 224, 239, 0.08);
     }
   }
 }
@@ -341,7 +341,7 @@
   left: 0;
   width: 290px;
   height: 100dvh;
-  background: linear-gradient(165deg, #10182b 0%, #0a0e1a 45%, #060911 100%);
+  background: linear-gradient(165deg, #12283f 0%, #0a1f33 45%, #051020 100%);
   border-right: 1px solid rgba(0, 181, 216, 0.12);
   box-shadow: 6px 0 24px rgba(0, 0, 0, 0.45);
   transform: translateX(-100%);

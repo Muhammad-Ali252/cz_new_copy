@@ -1,7 +1,7 @@
 ﻿/* ===== Base Headers ===== */
 .mobile-header,
 .desktop-header {
-  background: linear-gradient(180deg, #131c33 0%, #0a0e1a 60%, #060911 100%);
+  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
   border-bottom: 1px solid rgba(0, 181, 216, 0.22);
   box-shadow:
     0 4px 18px rgba(0, 0, 0, 0.45),
@@ -9,11 +9,11 @@
 }
 
 .header-bg {
-  background: linear-gradient(180deg, #131c33 0%, #0a0e1a 60%, #060911 100%);
+  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
 }
 
 .landing-header-3d {
-  background: linear-gradient(180deg, #131c33 0%, #0a0e1a 60%, #060911 100%);
+  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
   border-bottom: 1px solid rgba(0, 181, 216, 0.22);
   box-shadow:
     0 4px 18px rgba(0, 0, 0, 0.45),
@@ -85,8 +85,8 @@
     border-color: rgba(0, 181, 216, 0.35);
     background: linear-gradient(
       160deg,
-      rgba(255, 214, 107, 0.18),
-      rgba(255, 214, 107, 0.04)
+      rgba(144, 224, 239, 0.18),
+      rgba(144, 224, 239, 0.04)
     );
     transform: translateY(-1px);
   }
@@ -108,7 +108,7 @@
   flex-direction: column;
   align-items: flex-start;
   line-height: 1.1;
-  background: linear-gradient(155deg, #1c2740 0%, #131b2e 100%);
+  background: linear-gradient(155deg, #123049 0%, #0a1a2c 100%);
   border: 1px solid #334155;
   border-radius: 9px;
   padding: 0.2rem 0.4rem;
@@ -231,7 +231,7 @@
 }
 
 .sign-in-btn-mobile {
-  background: linear-gradient(155deg, #182136 0%, #0d1220 100%);
+  background: linear-gradient(155deg, #123049 0%, #0a1a2c 100%);
   color: #ffffff;
   border: 1px solid rgba(0, 181, 216, 0.35);
   border-radius: 9px;
@@ -248,7 +248,7 @@
   &:hover {
     border-color: #00b5d8;
     color: #00b5d8;
-    background: rgba(255, 214, 107, 0.08);
+    background: rgba(144, 224, 239, 0.08);
   }
 
   &:active {
@@ -369,7 +369,7 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  background: linear-gradient(155deg, #1c2740 0%, #131b2e 100%);
+  background: linear-gradient(155deg, #123049 0%, #0a1a2c 100%);
   border: 1px solid #334155;
   border-radius: 12px;
   padding: 0.45rem 0.9rem;
@@ -509,7 +509,7 @@
   right: 1.5rem;
   top: 3.5rem;
   width: 220px;
-  background: linear-gradient(165deg, #131c33 0%, #0a0e1a 60%, #060911 100%);
+  background: linear-gradient(165deg, #14314f 0%, #0a1f33 55%, #051020 100%);
   border: 1px solid rgba(0, 181, 216, 0.25);
   border-radius: 12px;
   box-shadow:
@@ -572,7 +572,7 @@
 }
 
 .sign-in-btn-desktop {
-  background: linear-gradient(155deg, #182136 0%, #0d1220 100%);
+  background: linear-gradient(155deg, #123049 0%, #0a1a2c 100%);
   color: #ffffff;
   border: 1px solid rgba(0, 181, 216, 0.35);
   border-radius: 10px;
@@ -594,7 +594,7 @@
   &:hover {
     border-color: #00b5d8;
     color: #00b5d8;
-    background: rgba(255, 214, 107, 0.08);
+    background: rgba(144, 224, 239, 0.08);
   }
 
   &:active {

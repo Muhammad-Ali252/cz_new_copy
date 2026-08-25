@@ -1,7 +1,7 @@
 ﻿/* ===== Desktop Footer ===== */
 .app-footer {
-  background: #0a1f33;
-  border-top: 1px solid #1e293b;
+  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
+  border-top: 1px solid rgba(0, 181, 216, 0.22);
   padding: 0.75rem 0;
 }
 
@@ -77,8 +77,8 @@
   left: 0;
   right: 0;
   height: 56px;
-  background: #0a1f33;
-  border-top: 1px solid #1e293b;
+  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
+  border-top: 1px solid rgba(0, 181, 216, 0.22);
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -147,8 +147,8 @@
   left: 0;
   right: 0;
   height: 64px;
-  background: #0a1f33;
-  border-top: 1px solid #1e293b;
+  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
+  border-top: 1px solid rgba(0, 181, 216, 0.22);
   display: flex;
   align-items: flex-end;
   justify-content: space-around;
@@ -219,7 +219,7 @@
   background: #00b5d8;
   color: #0A1F33;
   font-weight: 600;
-  box-shadow: 0 6px 24px rgba(240, 184, 78, 0.35);
+  box-shadow: 0 6px 24px rgba(0, 181, 216, 0.35);
   transition:
     transform 0.2s,
     box-shadow 0.2s;
@@ -227,7 +227,7 @@
 
 .deposit-fab:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(240, 184, 78, 0.45);
+  box-shadow: 0 8px 28px rgba(0, 181, 216, 0.45);
 }
 
 .deposit-label {
@@ -300,8 +300,8 @@
   left: 240px;
   /* Sidebar offset */
   width: calc(100% - 240px);
-  background: #070a13;
-  border-top: 1px solid #141c2e;
+  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
+  border-top: 1px solid rgba(0, 181, 216, 0.22);
   padding: 0 1.5rem;
   box-sizing: border-box;
   z-index: 39;
