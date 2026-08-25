@@ -347,7 +347,7 @@ export class LoginComponent implements OnInit {
 
     const clientId =
       '82005628910-okvh7gp35sgdt486ms0bljnq88kojssv.apps.googleusercontent.com';
-    const redirectUri = 'https://czcustomer.pages.dev/login';
+    const redirectUri = 'https://casinoze.com/login';
     const responseType = 'id_token';
     const scope = 'openid email profile';
     const nonce = this.generateNonce();
