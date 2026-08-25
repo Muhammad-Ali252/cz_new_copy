@@ -291,7 +291,7 @@
   position: relative;
   height: 100%;
   min-width: 0;
-  background: linear-gradient(90deg, #b8881f, #00b5d8 55%, #00b5d8);
+  background: linear-gradient(90deg, #023e8a, #00b5d8 55%, #00b5d8);
   border-radius: 999px;
   box-shadow: 0 0 12px rgba(0, 181, 216, 0.6);
   transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
@@ -724,7 +724,7 @@
 }
 .lvlm-unlocked .lvlm-rail::before,
 .lvlm-current .lvlm-rail::before {
-  background: linear-gradient(#00b5d8, #b8881f);
+  background: linear-gradient(#00b5d8, #023e8a);
 }
 
 .lvlm-node {
@@ -749,7 +749,7 @@
   color: #0a1f33;
 }
 .lvlm-current .lvlm-node {
-  background: radial-gradient(circle at 40% 35%, #fff, #00b5d8 60%, #b8881f);
+  background: radial-gradient(circle at 40% 35%, #fff, #00b5d8 60%, #023e8a);
   box-shadow:
     0 0 0 4px rgba(0, 181, 216, 0.2),
     0 0 14px rgba(0, 181, 216, 0.8);

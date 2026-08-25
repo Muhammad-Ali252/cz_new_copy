@@ -109,7 +109,7 @@
   position: relative;
   height: 100%;
   min-width: 0;
-  background: linear-gradient(90deg, #b8881f, #00b5d8 55%, #00b5d8);
+  background: linear-gradient(90deg, #023e8a, #00b5d8 55%, #00b5d8);
   border-radius: 999px;
   box-shadow: 0 0 12px rgba(0, 181, 216, 0.6);
   transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
@@ -198,7 +198,7 @@
   --rx: 0deg;
   --ry: 0deg;
   --tier-a: #00b5d8;
-  --tier-b: #b8881f;
+  --tier-b: #023e8a;
 
   position: relative;
   padding: 22px;
@@ -216,7 +216,7 @@
   overflow: hidden;
 
   &:hover {
-    border-color: rgba(var(--tier-glow, 234, 159, 49), 0.5);
+    border-color: rgba(var(--tier-glow, 0, 181, 216), 0.5);
     box-shadow:
       0 26px 55px -14px rgba(0, 0, 0, 0.75),
       0 0 32px -6px rgba(0, 181, 216, 0.35),

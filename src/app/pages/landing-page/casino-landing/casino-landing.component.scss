@@ -74,7 +74,7 @@
     0 1px 0 rgba(255, 255, 255, 0.08) inset,
     0 -6px 14px rgba(0, 0, 0, 0.45) inset,
     0 10px 24px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(234, 179, 8, 0.25);
+    0 0 0 1px rgba(0, 181, 216, 0.25);
   transition: box-shadow 0.3s ease, transform 0.3s ease;
 
   &::before {
@@ -83,7 +83,7 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(120deg, rgba(255, 213, 77, 0.55), rgba(234, 179, 8, 0.15) 40%, rgba(255, 213, 77, 0.45) 100%);
+    background: linear-gradient(120deg, rgba(144, 224, 239, 0.55), rgba(0, 181, 216, 0.15) 40%, rgba(144, 224, 239, 0.45) 100%);
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
@@ -109,13 +109,13 @@
       0 1px 0 rgba(255, 255, 255, 0.1) inset,
       0 -6px 14px rgba(0, 0, 0, 0.45) inset,
       0 14px 28px rgba(0, 0, 0, 0.55),
-      0 0 0 1px rgba(234, 179, 8, 0.4),
-      0 0 20px rgba(234, 179, 8, 0.15);
+      0 0 0 1px rgba(0, 181, 216, 0.4),
+      0 0 20px rgba(0, 181, 216, 0.15);
   }
 }
 
 .referral-icon-3d {
-  background: linear-gradient(145deg, #26331a, #16210f);
+  background: linear-gradient(145deg, #0e2b4d, #0a1f33);
   box-shadow:
     0 2px 0 rgba(255, 255, 255, 0.06) inset,
     0 -3px 6px rgba(0, 0, 0, 0.5) inset,
@@ -123,7 +123,7 @@
 }
 
 .referral-btn-3d {
-  background: linear-gradient(180deg, #ffce54 0%, #00b5d8 55%, #c97e14 100%);
+  background: linear-gradient(180deg, #90e0ef 0%, #00b5d8 55%, #023e8a 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.5) inset,
     0 -3px 6px rgba(0, 0, 0, 0.25) inset,

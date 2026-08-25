@@ -86,7 +86,7 @@
     width: 4px;
     height: 0px;
     border-radius: 0 4px 4px 0;
-    background: linear-gradient(180deg, #ffd66b, #00b5d8);
+    background: linear-gradient(180deg, #90e0ef, #00b5d8);
     box-shadow: 0 0 8px rgba(0, 181, 216, 0.6);
     transition: height 0.2s ease;
   }
@@ -142,7 +142,7 @@
 
   &.active {
     color: #1a1303;
-    background: linear-gradient(155deg, #ffd66b 0%, #00b5d8 55%, #023e8a 100%);
+    background: linear-gradient(155deg, #90e0ef 0%, #00b5d8 55%, #023e8a 100%);
     border: 1px solid rgba(255, 226, 160, 0.5);
     font-weight: 700;
     box-shadow:
@@ -211,7 +211,7 @@
     border-radius: 9px;
     padding: 0.75rem;
     text-transform: uppercase;
-    background: linear-gradient(155deg, #ffd66b 0%, #00b5d8 55%, #023e8a 100%);
+    background: linear-gradient(155deg, #90e0ef 0%, #00b5d8 55%, #023e8a 100%);
     color: #1a1303;
     font-size: 0.78rem;
     font-weight: 700;

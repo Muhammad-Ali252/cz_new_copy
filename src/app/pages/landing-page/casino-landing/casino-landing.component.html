@@ -14,7 +14,7 @@
       <!-- Left Content -->
       <div class="relative flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1">
         <div
-          class="referral-icon-3d hidden md:flex shrink-0 w-10 h-10 rounded-xl border border-[#8b7d2b]/50 items-center justify-center"
+          class="referral-icon-3d hidden md:flex shrink-0 w-10 h-10 rounded-xl border border-[#023e8a]/50 items-center justify-center"
         >
           <span class="text-lg sm:text-xl leading-none">🎁</span>
         </div>
@@ -22,18 +22,18 @@
         <div class="leading-tight min-w-0">
           <ng-container *ngIf="isLoggedIn; else guestBanner">
             <h3
-              class="font-bold uppercase tracking-wide text-[#ffd54d] text-xs sm:text-sm truncate"
+              class="font-bold uppercase tracking-wide text-[#90e0ef] text-xs sm:text-sm truncate"
             >
               Claim Referral Bonus
             </h3>
             <div class="hidden md:block">
               <p class="text-[#d7d7d7] text-xs sm:text-sm truncate">
                 Invite friends and
-                <span class="text-[#ffe35a] font-semibold"
+                <span class="text-[#00e5ff] font-semibold"
                   >Earn a {{ refPercentage }}% bonus</span
                 >
                 on each of their
-                <span class="text-[#ffe35a] font-semibold"
+                <span class="text-[#00e5ff] font-semibold"
                   >first {{ refCount }} deposits!</span
                 >
               </p>
@@ -41,19 +41,19 @@
           </ng-container>
           <ng-template #guestBanner>
             <h3
-              class="font-bold uppercase tracking-wide text-[#ffd54d] text-xs sm:text-sm truncate"
+              class="font-bold uppercase tracking-wide text-[#90e0ef] text-xs sm:text-sm truncate"
             >
               Limited Offer
             </h3>
             <div class="block">
               <p class="text-[#d7d7d7] text-xs sm:text-sm truncate">
                 Sign up now and get a
-                <span class="text-[#ffe35a] font-semibold"
+                <span class="text-[#00e5ff] font-semibold"
                   >{{ signupBonus > 0 ? signupBonus + "%" : "120%" }} welcome
                   bonus</span
                 >
                 on your
-                <span class="text-[#ffe35a] font-semibold">first deposit!</span>
+                <span class="text-[#00e5ff] font-semibold">first deposit!</span>
               </p>
             </div>
           </ng-template>
