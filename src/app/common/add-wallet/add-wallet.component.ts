@@ -2133,7 +2133,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
 
   cashAppAmounts: number[] = [
-    5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
+   5, 10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
   ];
 
   googleApplePayAmounts: number[] = [
