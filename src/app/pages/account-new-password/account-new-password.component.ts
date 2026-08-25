@@ -55,9 +55,9 @@ export class AccountNewPasswordComponent implements OnInit {
     this.username = localStorage.getItem('userName') || '';
 
     this.passwordForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
+      email: [this.email, [Validators.required, Validators.email]],
       username: [this.username, [Validators.required]],
-      password: ['', [Validators.required]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
     });
   }
 

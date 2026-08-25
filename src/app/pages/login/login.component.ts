@@ -197,6 +197,7 @@ export class LoginComponent implements OnInit {
               }
               if (response.data.isTempPassword === true) {
                 localStorage.setItem('userName', response.data.userName);
+                localStorage.setItem('email', response.data.email);
                 this.loaderService.hide();
                 this.router.navigate(['/account-new-password']);
                 return;
