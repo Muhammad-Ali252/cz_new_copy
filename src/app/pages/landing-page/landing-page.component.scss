@@ -306,6 +306,7 @@ header {
 
   @media (max-width: 768px) {
     margin-left: 0;
+    padding-bottom: 110px;
   }
 }
 
@@ -316,8 +317,8 @@ header {
   left: 240px;
   /* Sidebar offset */
   width: calc(100% - 240px);
-  background: #070a13;
-  border-top: 1px solid #141c2e;
+  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
+  border-top: 1px solid rgba(0, 181, 216, 0.22);
   padding: 0 1.5rem;
   box-sizing: border-box;
   z-index: 39;
