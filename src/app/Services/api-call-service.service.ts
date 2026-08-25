@@ -12,8 +12,8 @@ export class ApiCallService {
   private http = inject(HttpClient);
   private crypto = inject(CryptooService);
 
-  private baseRoute = 'https://154.38.161.3:44364/api/';
-    // private baseRoute = 'https://cz.lessonplay.win/api/';
+  // private baseRoute = 'https://154.38.161.3:44364/api/';
+    private baseRoute = 'https://cz.lessonplay.win/api/';
 
   /**
    * Reusable Helper to generate headers with Dynamic Crypto Security & Token
