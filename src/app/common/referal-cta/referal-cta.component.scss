@@ -454,17 +454,17 @@ $text-gray: #ccc;
 /* ==========================================================================
    Premium Dark Theme Variables (Matching "Add Funds")
    ========================================================================== */
-$theme-bg-main: #0f141c;       // Deep dark navy/slate canvas background
-$theme-bg-field: #151d2a;      // Lighter slate for nested cards, containers, and inputs
-$theme-border: #233247;        // Thin, crisp theme line border
-$theme-border-light: #2e3f56;  // Focus highlight color for borders
+$theme-bg-main: #0e2b4d;       // Deep dark navy canvas background (matches Add Funds modal)
+$theme-bg-field: #0b0f1a;      // Darker slate for nested cards, containers, and inputs
+$theme-border: rgba(0, 181, 216, 0.18); // Thin, crisp theme line border
+$theme-border-light: #00b5d8;  // Focus highlight color for borders
 $text-main: #ffffff;           // Pure white text for headings and prominence
-$text-muted: #8a99ad;          // Soft muted slate gray for secondary labels and steps
-$accent-gold: #f4c23b;         // Selected luxury gold for metrics and top highlight reflection
+$text-muted: #94a3b8;          // Soft muted slate gray for secondary labels and steps
+$accent-color: #00b5d8;        // Site accent cyan for metrics and top highlight reflection
 
 /* Universal Accent Color Class Helper */
 .text-accent-color {
-  color: $accent-gold !important;
+  color: $accent-color !important;
 }
 
 /* ==========================================================================
@@ -510,7 +510,7 @@ $accent-gold: #f4c23b;         // Selected luxury gold for metrics and top highl
     padding: 18px;
   }
 
-  /* --- The Gold Top-Border Reflection Highlight --- */
+  /* --- The Cyan Top-Border Reflection Highlight --- */
   &::before {
     content: "";
     position: absolute;
@@ -519,11 +519,11 @@ $accent-gold: #f4c23b;         // Selected luxury gold for metrics and top highl
     width: 100%;
     height: 1.5px; /* Ultra thin, realistic metallic stroke */
     background: linear-gradient(
-      90deg, 
-      transparent 10%, 
-      rgba($accent-gold, 0.3) 30%, 
-      $accent-gold 50%, 
-      rgba($accent-gold, 0.3) 70%, 
+      90deg,
+      transparent 10%,
+      rgba($accent-color, 0.3) 30%,
+      $accent-color 50%,
+      rgba($accent-color, 0.3) 70%,
       transparent 90%
     );
     z-index: 10;
@@ -628,9 +628,9 @@ $accent-gold: #f4c23b;         // Selected luxury gold for metrics and top highl
     }
 
     .step-number {
-      background: rgba(255, 255, 255, 0.06);
-      color: $text-main;
-      border: 1px solid $theme-border;
+      background: rgba(0, 181, 216, 0.12);
+      color: $accent-color;
+      border: 1px solid rgba(0, 181, 216, 0.35);
       width: 24px;
       height: 24px;
       border-radius: 6px;
@@ -651,18 +651,18 @@ $accent-gold: #f4c23b;         // Selected luxury gold for metrics and top highl
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
-  background: $theme-bg-field;
-  border: 1px solid $theme-border;
+  background: $accent-color;
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1px;
   width: 100%;
+  box-shadow: 0 8px 24px rgba(0, 181, 216, 0.2);
 
   &:hover {
-    background: #1c2637;
-    border-color: $theme-border-light;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    filter: brightness(1.1);
+    box-shadow: 0 4px 16px rgba(0, 181, 216, 0.35);
   }
 }
 
@@ -673,9 +673,10 @@ $accent-gold: #f4c23b;         // Selected luxury gold for metrics and top highl
   display: flex;
   align-items: center;
   justify-content: center;
-  color: $text-main;
-  font-weight: 600;
+  color: #023e8a;
+  font-weight: 700;
   font-size: 0.9rem;
+  letter-spacing: 0.02em;
   padding: 12px 20px;
 }
 
