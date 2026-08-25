@@ -141,9 +141,9 @@
   }
 
   &.active {
-    color: #1a1303;
+    color: #0A1F33;
     background: linear-gradient(155deg, #90e0ef 0%, #00b5d8 55%, #023e8a 100%);
-    border: 1px solid rgba(255, 226, 160, 0.5);
+    border: 1px solid rgba(224, 247, 250, 0.5);
     font-weight: 700;
     box-shadow:
       0 6px 20px rgba(0, 181, 216, 0.45),
@@ -153,13 +153,13 @@
 
     &::before {
       height: 24px;
-      background: #1a1303;
+      background: #0A1F33;
       box-shadow: none;
     }
 
     .icon-box {
       background: rgba(26, 19, 3, 0.18);
-      color: #1a1303;
+      color: #0A1F33;
       box-shadow:
         0 1px 0 rgba(255, 255, 255, 0.3) inset,
         0 -2px 4px rgba(0, 0, 0, 0.25) inset;
@@ -207,12 +207,12 @@
 
   .btn-create-account {
     width: 100%;
-    border: 1px solid rgba(255, 226, 160, 0.5);
+    border: 1px solid rgba(224, 247, 250, 0.5);
     border-radius: 9px;
     padding: 0.75rem;
     text-transform: uppercase;
     background: linear-gradient(155deg, #90e0ef 0%, #00b5d8 55%, #023e8a 100%);
-    color: #1a1303;
+    color: #0A1F33;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.06em;

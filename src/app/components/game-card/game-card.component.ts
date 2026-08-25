@@ -24,28 +24,27 @@ export class GameCardComponent {
     return this.game?.image || this.game?.coverImage || '/Images/placeholder.png';
   }
 
+  /* Each game gets its own jewel-tone accent (set in game.service.ts), spotlighting
+     down into the site's Deep Ocean navy so every card still reads as "part of
+     the site" while staying visually distinct from its neighbours. */
   private get bgclr(): string {
-    return this.game?.bgclr || '#ef3d67';
+    return this.game?.bgclr || '#00B5D8';
   }
 
   private get color2(): string {
-    return this.game?.color2 || '#7b5cff';
-  }
-
-  private get color3(): string {
-    return this.game?.color3 || '#1db8ff';
+    return this.game?.color2 || '#023E8A';
   }
 
   get frameBackground(): string {
-    return `linear-gradient(155deg, rgba(144,224,239,.6) 0%, ${this.bgclr} 20%, rgba(10,31,51,.9) 50%, ${this.color3} 82%, rgba(144,224,239,.5) 100%)`;
+    return `linear-gradient(155deg, rgba(255,255,255,.55) 0%, ${this.bgclr} 16%, rgba(10,31,51,.92) 55%, ${this.color2} 86%, rgba(255,255,255,.2) 100%)`;
   }
 
   get cardBackground(): string {
-    return `linear-gradient(180deg, ${this.bgclr} 0%, ${this.color2} 55%, ${this.color3} 100%)`;
+    return `linear-gradient(160deg, ${this.bgclr} 0%, ${this.color2} 42%, #0A1F33 88%)`;
   }
 
   get glowBackground(): string {
-    return `radial-gradient(circle at center, ${this.color2}55, transparent 70%)`;
+    return `radial-gradient(circle at center, ${this.bgclr}66, transparent 70%)`;
   }
 
   get footerBackground(): string {
@@ -53,7 +52,7 @@ export class GameCardComponent {
   }
 
   get dividerBackground(): string {
-    return `linear-gradient(90deg, transparent, ${this.color3}, ${this.bgclr}, transparent)`;
+    return `linear-gradient(90deg, transparent, ${this.color2}, ${this.bgclr}, transparent)`;
   }
 
   onClick(): void {
