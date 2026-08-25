@@ -109,6 +109,10 @@ export const routes: Routes = [
       { path: 'redeem', component: RedeemComponent },
       { path: 'credentials', component: CredentialsComponent },
       { path: 'changePass', component: ChangePasswordComponent },
+        {
+    path: 'ForgotPassword',
+    component: ForgotPasswordComponent,
+  },
       { path: 'Terms&Conditions', component: TermsAndConditionsComponent },
       { path: 'PrivacyPolicy', component: PrivacyPolicyComponent },
       { path: 'GuideLines', component: Guidelines },

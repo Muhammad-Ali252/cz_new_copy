@@ -165,6 +165,8 @@ onSubmit() {
 goBack() {
       if (this.isPopup) {
         this.backToLogin.emit();
+      } else if (this.router.url.includes('/dashboard/ForgotPassword')) {
+        this.router.navigate(['/dashboard/profile']);
       } else {
         this.router.navigate(['/login']);
       }
