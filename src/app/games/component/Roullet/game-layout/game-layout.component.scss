@@ -8,7 +8,7 @@
     url("/assets/bg.png"),
     radial-gradient(
       circle at 20% 30%,
-      rgba(196, 135, 26, 0.08) 0%,
+      rgba(2, 62, 138, 0.08) 0%,
       transparent 40%
     ),
     radial-gradient(
@@ -20,8 +20,8 @@
       0deg,
       transparent,
       transparent 2px,
-      rgba(196, 135, 26, 0.03) 2px,
-      rgba(196, 135, 26, 0.03) 4px
+      rgba(2, 62, 138, 0.03) 2px,
+      rgba(2, 62, 138, 0.03) 4px
     ),
     linear-gradient(135deg, #0d1b0d 0%, #1a0f0a 50%, #0d1b0d 100%);
   background-repeat: no-repeat;
@@ -51,7 +51,7 @@
     background: linear-gradient(
       45deg,
       transparent 30%,
-      rgba(196, 135, 26, 0.03) 50%,
+      rgba(2, 62, 138, 0.03) 50%,
       transparent 70%
     );
     background-size: 200% 200%;
@@ -80,19 +80,19 @@
   background:
     linear-gradient(
       90deg,
-      rgba(196, 135, 26, 0.1) 0%,
+      rgba(2, 62, 138, 0.1) 0%,
       transparent 10%,
       transparent 90%,
-      rgba(196, 135, 26, 0.1) 100%
+      rgba(2, 62, 138, 0.1) 100%
     ),
     linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(26, 15, 10, 0.95) 100%);
-  border-bottom: 4px solid #d4af37;
-  border-top: 1px solid rgba(196, 135, 26, 0.3);
+  border-bottom: 4px solid #00b5d8;
+  border-top: 1px solid rgba(2, 62, 138, 0.3);
   padding: 1rem 2rem;
   box-shadow:
     0 4px 20px rgba(0, 0, 0, 0.8),
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 0 40px rgba(196, 135, 26, 0.15);
+    0 0 40px rgba(2, 62, 138, 0.15);
   position: relative;
 
   &::after {
@@ -103,7 +103,7 @@
     transform: translateX(-50%);
     width: 60%;
     height: 4px;
-    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+    background: linear-gradient(90deg, transparent, #00e5ff, transparent);
     filter: blur(4px);
   }
 }
@@ -126,11 +126,11 @@
   font-family: "Georgia", serif;
   background: linear-gradient(
     135deg,
-    #d4af37 0%,
-    #ffd700 25%,
+    #00b5d8 0%,
+    #00e5ff 25%,
     #ffed4e 50%,
-    #ffd700 75%,
-    #d4af37 100%
+    #00e5ff 75%,
+    #00b5d8 100%
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -138,7 +138,7 @@
   background-size: 200% auto;
   animation: shine 3s linear infinite;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8))
-    drop-shadow(0 0 20px rgba(196, 135, 26, 0.6));
+    drop-shadow(0 0 20px rgba(2, 62, 138, 0.6));
   position: relative;
 
   &::before {
@@ -176,7 +176,7 @@
   padding: 0.5rem 1rem;
   background: rgba(255, 255, 255, 0.05);
   border-radius: 8px;
-  border: 2px solid rgba(196, 135, 26, 0.3);
+  border: 2px solid rgba(2, 62, 138, 0.3);
   min-width: 120px;
 
   &.money {
@@ -185,8 +185,8 @@
   }
 
   &.current-bet {
-    border-color: #d4af37;
-    background: rgba(196, 135, 26, 0.1);
+    border-color: #00b5d8;
+    background: rgba(2, 62, 138, 0.1);
   }
 }
 
@@ -238,10 +238,10 @@
 .stat-value {
   font-size: 1.25rem;
   font-weight: bold;
-  color: #ffd700;
+  color: #00e5ff;
   text-shadow:
     0 0 10px rgba(255, 215, 0, 0.5),
-    0 0 20px rgba(196, 135, 26, 0.3),
+    0 0 20px rgba(2, 62, 138, 0.3),
     0 2px 4px rgba(0, 0, 0, 0.8);
   font-family: "Georgia", serif;
 }
@@ -299,7 +299,7 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 1rem;
-  border: 3px solid #d4af37;
+  border: 3px solid #00b5d8;
   border-radius: 12px;
   font-weight: bold;
   font-size: 1rem;
@@ -314,7 +314,7 @@
     0 6px 20px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-    0 0 30px rgba(196, 135, 26, 0.1);
+    0 0 30px rgba(2, 62, 138, 0.1);
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   overflow: hidden;
 
@@ -339,8 +339,8 @@
     box-shadow:
       0 8px 25px rgba(0, 0, 0, 0.6),
       inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      0 0 40px rgba(196, 135, 26, 0.3);
-    border-color: #ffd700;
+      0 0 40px rgba(2, 62, 138, 0.3);
+    border-color: #00e5ff;
 
     &::before {
       left: 100%;
@@ -362,21 +362,21 @@
 }
 
 .btn-spin {
-  background: #ea9f31;
+  background: #00b5d8;
   box-shadow:
-    0 6px 20px rgba(234, 159, 49, 0.5),
+    0 6px 20px rgba(0, 181, 216, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-    0 0 30px rgba(234, 159, 49, 0.3);
-  border-color: #ea9f31;
+    0 0 30px rgba(0, 181, 216, 0.3);
+  border-color: #00b5d8;
 
   &:hover:not(:disabled) {
-    background: #c4871a;
+    background: #023e8a;
     box-shadow:
-      0 8px 25px rgba(234, 159, 49, 0.6),
+      0 8px 25px rgba(0, 181, 216, 0.6),
       inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      0 0 40px rgba(234, 159, 49, 0.5);
-    border-color: #c4871a;
+      0 0 40px rgba(0, 181, 216, 0.5);
+    border-color: #023e8a;
   }
 }
 
@@ -414,7 +414,7 @@
 .wheel-section {
   background: rgba(0, 0, 0, 0.4);
   border-radius: 12px;
-  border: 2px solid #d4af37;
+  border: 2px solid #00b5d8;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
   animation: fadeIn 0.3s ease-in;
 }

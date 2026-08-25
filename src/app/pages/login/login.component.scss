@@ -38,7 +38,7 @@
    THE SIGN-IN CARD CONTAINER
    ========================================================================== */
 .login-card {
-  background: linear-gradient(180deg, #0a0f1a 0%, #0d111c 100%);
+  background: linear-gradient(180deg, #0a1f33 0%, #0e2b4d 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
@@ -54,7 +54,7 @@
     left: 25%;
     right: 25%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #ea9f31, transparent);
+    background: linear-gradient(90deg, transparent, #00b5d8, transparent);
   }
 }
 
@@ -206,7 +206,7 @@
   &:focus {
     border-color: rgba(255, 255, 255, 0.25);
     background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 0 0 3px rgba(234, 159, 49, 0.1);
+    box-shadow: 0 0 0 3px rgba(0, 181, 216, 0.1);
   }
 
   &::placeholder {
@@ -236,7 +236,7 @@ input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
   -webkit-text-fill-color: #ffffff !important;
   transition: background-color 5000s ease-in-out 0s;
-  box-shadow: inset 0 0 0 30px #0d111c !important;
+  box-shadow: inset 0 0 0 30px #0e2b4d !important;
 }
 
 /* ==========================================================================
@@ -263,12 +263,12 @@ input:-webkit-autofill:active {
 .remember-checkbox {
   width: 0.95rem;
   height: 0.95rem;
-  accent-color: #ea9f31;
+  accent-color: #00b5d8;
   cursor: pointer;
 }
 
 .forgot-link {
-  color: #ea9f31;
+  color: #00b5d8;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
@@ -282,7 +282,7 @@ input:-webkit-autofill:active {
   border: none;
   background: transparent;
   padding: 0;
-  color: #ea9f31;
+  color: #00b5d8;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -297,7 +297,7 @@ input:-webkit-autofill:active {
   border: none;
   background: transparent;
   padding: 0;
-  color: #ea9f31;
+  color: #00b5d8;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -318,8 +318,8 @@ input:-webkit-autofill:active {
   padding: 0.5rem;
   border: none;
   border-radius: 0.5rem;
-  background: #ea9f31 !important;
-  color: #050811 !important;
+  background: #00b5d8 !important;
+  color: #0A1F33 !important;
 
   /* Applies exact match typography styling for the action button */
   font-family: "Impact", "Arial Black", sans-serif !important;
@@ -410,7 +410,7 @@ input:-webkit-autofill:active {
 }
 
 .signup-text a {
-  color: #ea9f31;
+  color: #00b5d8;
   text-decoration: none;
   font-weight: 600;
 

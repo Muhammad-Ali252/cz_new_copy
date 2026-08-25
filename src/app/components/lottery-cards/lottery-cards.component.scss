@@ -197,18 +197,18 @@
 // @keyframes hot-text-flicker {
 //   0% {
 //     color: #fff;
-//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #ff6600,
-//       0 0 82px #ff6600, 0 0 92px #ff6600, 0 0 102px #ff6600, 0 0 151px #ff6600;
+//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #00e5ff,
+//       0 0 82px #00e5ff, 0 0 92px #00e5ff, 0 0 102px #00e5ff, 0 0 151px #00e5ff;
 //   }
 //   50% {
 //     color: #ffddba;
-//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #ff6600,
-//       0 0 82px #ff6600, 0 0 92px #ff6600, 0 0 102px #ff6600, 0 0 151px #ff6600;
+//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #00e5ff,
+//       0 0 82px #00e5ff, 0 0 92px #00e5ff, 0 0 102px #00e5ff, 0 0 151px #00e5ff;
 //   }
 //   100% {
 //     color: #fff;
-//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #ff6600,
-//       0 0 82px #ff6600, 0 0 92px #ff6600, 0 0 102px #ff6600, 0 0 151px #ff6600;
+//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #00e5ff,
+//       0 0 82px #00e5ff, 0 0 92px #00e5ff, 0 0 102px #00e5ff, 0 0 151px #00e5ff;
 //   }
 
 // }
@@ -311,11 +311,11 @@
 
 @media screen and (min-width: 768px) {
   .button-active {
-    background: #ea9f31;
+    background: #00b5d8;
     font-weight: 600;
 
     &:hover {
-      background: #c4871a;
+      background: #023e8a;
     }
 
     // &:hover {
@@ -421,7 +421,7 @@ button {
 }
 
 .chat {
-  background: #ea9f31;
+  background: #00b5d8;
   position: fixed;
   right: 25px;
   bottom: 25px;
@@ -637,12 +637,12 @@ button {
 }
 
 .btn-header {
-  background: #ea9f31;
+  background: #00b5d8;
   font-weight: 600;
 }
 
 .game-btn {
-  background: #ea9f31;
+  background: #00b5d8;
   font-weight: 600;
 }
 

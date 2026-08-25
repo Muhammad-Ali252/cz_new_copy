@@ -499,11 +499,11 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
 
     Swal.fire({
       title:
-        '<span style="color: #EA9F31; font-family: \'Plus Jakarta Sans\', sans-serif; font-weight: 700;">Enable Notifications</span>',
+        '<span style="color: #00B5D8; font-family: \'Plus Jakarta Sans\', sans-serif; font-weight: 700;">Enable Notifications</span>',
       html: `
       <div class="flex flex-col items-center justify-center pt-3 pb-2 text-center" style="font-family: 'Plus Jakarta Sans', sans-serif;">
         <div class="w-20 h-20 bg-gradient-to-tr from-[rgba(231,181,63,0.04)] to-[rgba(231,181,63,0.12)] border-2 border-[rgba(231,181,63,0.25)] rounded-full flex items-center justify-center mb-5 animate-bounce shadow-inner">
-          <span class="material-icons text-[#EA9F31] text-4xl">notifications_active</span>
+          <span class="material-icons text-[#00B5D8] text-4xl">notifications_active</span>
         </div>
 
         <p style="color: #94a3b8; font-size: 0.82rem; max-width: 280px; margin-bottom: 1.25rem; font-weight: 500; line-height: 1.5;">
@@ -511,7 +511,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
         </p>
 
         <div class="w-full text-left p-4 rounded-xl"
-             style="background: #080c10; border: 1px solid rgba(234, 159, 49, 0.15); color: #e2e8f0; font-size: 0.78rem; line-height: 1.4;">
+             style="background: #080c10; border: 1px solid rgba(0, 181, 216, 0.15); color: #e2e8f0; font-size: 0.78rem; line-height: 1.4;">
           ${this.modalText}
         </div>
       </div>
@@ -530,18 +530,18 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
         actions: 'flex flex-col w-full gap-1 mt-4',
       },
       didOpen: (popup) => {
-        popup.style.borderColor = 'rgba(234, 159, 49, 0.25)';
+        popup.style.borderColor = 'rgba(0, 181, 216, 0.25)';
         const confirmBtn = popup.querySelector('.swal2-confirm') as HTMLElement;
         const cancelBtn = popup.querySelector('.swal2-cancel') as HTMLElement;
 
         if (confirmBtn) {
-          confirmBtn.style.background = '#EA9F31';
+          confirmBtn.style.background = '#00B5D8';
           confirmBtn.style.border = 'none';
           confirmBtn.style.color = '#0a0f1d';
           confirmBtn.onmouseover = () =>
-            (confirmBtn.style.background = '#EA9F31');
+            (confirmBtn.style.background = '#00B5D8');
           confirmBtn.onmouseout = () =>
-            (confirmBtn.style.background = '#EA9F31');
+            (confirmBtn.style.background = '#00B5D8');
         }
         if (cancelBtn) {
           cancelBtn.style.border = '1px solid rgba(148, 163, 184, 0.15)';
@@ -849,7 +849,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
           icon: 'info',
           iconColor: '#7de7e5',
           confirmButtonText: 'Got it',
-          background: '#0a0e1f',
+          background: '#0a1f33',
           color: '#ffffff',
           customClass: {
             popup: 'swal-compact',
@@ -886,7 +886,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
           iconColor: '#7de7e5',
           timer: 3000,
           showConfirmButton: false,
-          background: '#0a0e1f',
+          background: '#0a1f33',
           color: '#ffffff',
           customClass: {
             popup: 'swal-compact',
@@ -903,7 +903,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
           iconColor: '#7de7e5',
           timer: 3000,
           showConfirmButton: false,
-          background: '#0a0e1f',
+          background: '#0a1f33',
           color: '#ffffff',
           customClass: {
             popup: 'swal-compact',
@@ -1037,16 +1037,16 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     if (os === 'iOS') {
       this.modalText = `
       <div class="text-xs text-slate-300" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-        <p class="font-bold text-[#EA9F31] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
+        <p class="font-bold text-[#00B5D8] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
           ðŸŽ Apple iOS Settings
         </p>
         <ol class="list-decimal list-inside space-y-2 pl-1 style-list" style="color: #94a3b8;">
           <li>Open iPhone <span style="color: #ffffff; font-weight: 600;">Settings</span></li>
           <li>Go to <span style="color: #ffffff; font-weight: 600;">Notifications</span></li>
-          <li>Select <span style="color: #EA9F31; font-weight: 600;">Casinoze</span> from the app list</li>
+          <li>Select <span style="color: #00B5D8; font-weight: 600;">Casinoze</span> from the app list</li>
           <li>Toggle <span class="font-bold text-emerald-400">Allow Notifications</span></li>
         </ol>
-        <p class="mt-4 pt-2.5 border-t text-[11px] text-slate-500 italic" style="border-top: 1px solid rgba(234, 159, 49, 0.15);">
+        <p class="mt-4 pt-2.5 border-t text-[11px] text-slate-500 italic" style="border-top: 1px solid rgba(0, 181, 216, 0.15);">
           Still blocked? Check: Settings â†’ Safari â†’ Notifications
         </p>
       </div>
@@ -1054,7 +1054,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     } else if (os === 'Android') {
       this.modalText = `
       <div class="text-xs text-slate-300" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-        <p class="font-bold text-[#EA9F31] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
+        <p class="font-bold text-[#00B5D8] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
           ðŸ“± Mobile (Android Chrome)
         </p>
         <ol class="list-decimal list-inside space-y-2 pl-1 style-list" style="color: #94a3b8;">
@@ -1068,7 +1068,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     } else {
       this.modalText = `
       <div class="text-xs text-slate-300" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-        <p class="font-bold text-[#EA9F31] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
+        <p class="font-bold text-[#00B5D8] mb-3 uppercase tracking-wider flex items-center gap-1.5 text-[0.78rem]">
           ðŸ’» Desktop (Google Chrome)
         </p>
         <ol class="list-decimal list-inside space-y-2 pl-1 style-list" style="color: #94a3b8;">

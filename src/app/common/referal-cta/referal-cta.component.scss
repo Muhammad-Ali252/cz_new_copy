@@ -56,11 +56,11 @@ $border-base: #004d53; // The darker teal border base
 }
 
 .button-active {
-  background: #ea9f31;
+  background: #00b5d8;
   font-weight: 600;
 
   &:hover {
-    background: #c4871a;
+    background: #023e8a;
   }
 }
 
@@ -161,14 +161,14 @@ $border-base: #004d53; // The darker teal border base
   height: 100%;
   /* full height */
   width: calc(100% - 0.5rem);
-  border: 3px solid #FFD54F;
+  border: 3px solid #90E0EF;
   border-right: 20px solid transparent;
   border-radius: 6px 0 0 6px;
   /* thoda aur smooth */
 }
 
 .booderr {
-  border-right: 1px solid #FFD54F;
+  border-right: 1px solid #90E0EF;
 }
 
 
@@ -200,8 +200,8 @@ $border-base: #004d53; // The darker teal border base
 
 /* Button */
 .claim-btn {
-  background: #ea9f31;
-  color: #050811;
+  background: #00b5d8;
+  color: #0A1F33;
   font-weight: 600;
   padding: 8px 14px;
   border-radius: 8px;
@@ -257,7 +257,7 @@ $text-gray: #ccc;
   transition: 0.3s ease;
   background:
     linear-gradient(to bottom right,
-      #FFD54F 0%,
+      #90E0EF 0%,
       #E99F30 30%);
   background-color: rgba(255, 213, 79, 0.2);
   display: flex;
@@ -322,7 +322,7 @@ $text-gray: #ccc;
 // }
 
 // .modal-gradient-wrapper {
-//   background: linear-gradient(135deg, #FFD54F 0%, #E99F30 100%);
+//   background: linear-gradient(135deg, #90E0EF 0%, #E99F30 100%);
 //   padding: 2px;
 //   /* This creates the thickness of your border */
 //   border-radius: 18px;
@@ -366,7 +366,7 @@ $text-gray: #ccc;
 //     input {
 //       flex: 1;
 //       background: #000;
-//       border: 1px solid #FFD54F;
+//       border: 1px solid #90E0EF;
 //       color: $text-gray;
 //       padding: 12px;
 //       border-radius: 11px;
@@ -377,7 +377,7 @@ $text-gray: #ccc;
 //     background: rgba(255, 255, 255, 0.03);
 //     padding: 20px;
 //     border-radius: 10px;
-//     border: 1px solid #FFD54F;
+//     border: 1px solid #90E0EF;
 
 //     h3 {
 //       margin: 0;
@@ -408,7 +408,7 @@ $text-gray: #ccc;
 //     }
 
 //     .step-number {
-//       background: #FFD54F;
+//       background: #90E0EF;
 //       color: #000;
 //       width: 24px;
 //       height: 24px;

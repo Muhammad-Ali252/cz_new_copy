@@ -1,6 +1,6 @@
 <!-- Card List Content -->
 
-<div class="" [ngClass]="[!token || isLandingPage ? 'bg-[#0A0E1F]' : '']">
+<div class="" [ngClass]="[!token || isLandingPage ? 'bg-[#0A1F33]' : '']">
 
 
 
@@ -161,7 +161,7 @@
 
       <div class="flex flex-col w-full mt-2">
         <!-- Table header -->
-        <div class="grid text-gray-400 text-sm mb-2 bg-[#13192e] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
+        <div class="grid text-gray-400 text-sm mb-2 bg-[#0e2b4d] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
         </div>
       </div>
     </div>
@@ -180,8 +180,8 @@
       <div class="absolute inset-0 text-white">
         <!-- Price Tag -->
         <div
-          class="absolute mt-2 left-1/2 -translate-x-1/2 border border-yellow-400  rounded-full px-10 py-1 text-white text-md text-[16px] font-semibold shadow-lg z-10">
-          <span class="text-yellow-400">$</span> {{ card.ticketprice }}
+          class="absolute mt-2 left-1/2 -translate-x-1/2 border border-cyan-400  rounded-full px-10 py-1 text-white text-md text-[16px] font-semibold shadow-lg z-10">
+          <span class="text-cyan-400">$</span> {{ card.ticketprice }}
         </div>
 
         <div class="px-5 pt-3 lg:pt-8">
@@ -193,7 +193,7 @@
                 <!-- Gold Gradient -->
                 <linearGradient id="goldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stop-color="#FFFACD" />
-                  <stop offset="40%" stop-color="#FFD700" />
+                  <stop offset="40%" stop-color="#00E5FF" />
                   <stop offset="70%" stop-color="#E6B800" />
                   <stop offset="100%" stop-color="#A67C00" />
                 </linearGradient>
@@ -259,7 +259,7 @@
                   Win upto!
                 </p>
                 <p
-                  class="text-3xl font-extrabold tracking-wide bg-gradient-to-b from-[#FFF9C4] via-[#FFD700] to-[#B8860B] bg-clip-text text-transparent
+                  class="text-3xl font-extrabold tracking-wide bg-gradient-to-b from-[#FFF9C4] via-[#00E5FF] to-[#B8860B] bg-clip-text text-transparent
                      [text-shadow: 0_1px_0_#fff,0_2px_0_#f7d94c,0_3px_0_#e6c200,0_4px_0_#c9a400,0_5px_0_#a17c00,0_6px_4px_rgba(0,0,0,0.6),0_10px_10px_rgba(0,0,0,0.5) ]">
                   {{ card.winning }}
                 </p>

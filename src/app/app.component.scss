@@ -15,7 +15,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: #0a0e1f !important;
+  background-color: #0a1f33 !important;
 }
 
 .content-wrap {
@@ -24,7 +24,7 @@
 }
 
 .btn {
-  background: #ea9f31;
+  background: #00b5d8;
   border: none;
   border-radius: 50%;
   padding: 0;
@@ -34,12 +34,12 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(234, 159, 49, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 181, 216, 0.3);
   transition: all 0.3s ease;
 
   &:hover {
     transform: scale(1.05);
-    box-shadow: 0 6px 16px rgba(234, 159, 49, 0.4);
+    box-shadow: 0 6px 16px rgba(0, 181, 216, 0.4);
   }
 
   svg {
@@ -52,7 +52,7 @@
 
 .download-btn {
   background: var(--gradient);
-  color: #050811;
+  color: #0A1F33;
   font-weight: 600;
   padding: 12px 24px;
   border-radius: 9999px;
@@ -199,8 +199,8 @@
 .bonus-banner-container {
   width: 100%;
   overflow: hidden;
-  background-color: #0a0e1f;
-  border-bottom: 1px solid rgba(234, 159, 49, 0.2);
+  background-color: #0a1f33;
+  border-bottom: 1px solid rgba(0, 181, 216, 0.2);
   padding: 8px 0;
   z-index: 40;
 }
@@ -252,7 +252,7 @@
     .bonus-stacked__front {
       transform: translate(0, 0) rotate(0deg);
       box-shadow:
-        0 0 40px rgba(234, 159, 49, 0.12),
+        0 0 40px rgba(0, 181, 216, 0.12),
         0 14px 30px rgba(0, 0, 0, 0.5);
     }
 
@@ -262,12 +262,12 @@
 
     .bonus-stacked__icon {
       transform: scale(1.1);
-      box-shadow: 0 0 18px rgba(234, 159, 49, 0.25);
+      box-shadow: 0 0 18px rgba(0, 181, 216, 0.25);
     }
 
     .bonus-stacked__arrow {
       transform: translateX(3px);
-      color: #ea9f31;
+      color: #00b5d8;
     }
   }
 
@@ -294,15 +294,15 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(165deg, #0f1524 0%, #0a0f1a 50%, #0d111c 100%);
-  border: 1px solid rgba(234, 159, 49, 0.18);
+  background: linear-gradient(165deg, #0f1524 0%, #0a1f33 50%, #0e2b4d 100%);
+  border: 1px solid rgba(0, 181, 216, 0.18);
   border-radius: 0.65rem;
   overflow: hidden;
   transform: translate(0, 0) rotate(0deg);
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   box-shadow:
     0 8px 22px rgba(0, 0, 0, 0.4),
-    0 0 20px rgba(234, 159, 49, 0.05);
+    0 0 20px rgba(0, 181, 216, 0.05);
 }
 
 /* Gold accent edge at top */
@@ -312,7 +312,7 @@
   left: 15%;
   right: 15%;
   height: 1.5px;
-  background: linear-gradient(90deg, transparent, #ea9f31, transparent);
+  background: linear-gradient(90deg, transparent, #00b5d8, transparent);
   opacity: 0.6;
   transition: opacity 0.3s ease;
 }
@@ -341,13 +341,13 @@
     rgba(240, 184, 78, 0.15) 0%,
     rgba(213, 156, 29, 0.08) 100%
   );
-  border: 1px solid rgba(234, 159, 49, 0.15);
+  border: 1px solid rgba(0, 181, 216, 0.15);
   transition: all 0.3s ease;
 
   svg {
     width: 1.15rem;
     height: 1.15rem;
-    color: #ea9f31;
+    color: #00b5d8;
   }
 }
 
@@ -370,7 +370,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: rgba(234, 159, 49, 0.55);
+  color: rgba(0, 181, 216, 0.55);
   line-height: 1;
 }
 
@@ -378,7 +378,7 @@
   font-family: "Barlow Condensed", "Impact", "Arial Black", sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #ea9f31;
+  color: #00b5d8;
   white-space: nowrap;
   line-height: 1.25;
 }
@@ -388,6 +388,6 @@
   width: 1.1rem;
   height: 1.1rem;
   min-width: 1.1rem;
-  color: rgba(234, 159, 49, 0.35);
+  color: rgba(0, 181, 216, 0.35);
   transition: all 0.3s ease;
 }

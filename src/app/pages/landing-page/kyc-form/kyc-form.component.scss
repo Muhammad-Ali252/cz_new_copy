@@ -4,7 +4,7 @@
 .kyc-container {
   min-height: 100vh;
   padding: 2rem 1rem;
-  background: linear-gradient(180deg, #0a0f1a 0%, #0d111c 100%);
+  background: linear-gradient(180deg, #0a1f33 0%, #0e2b4d 100%);
   font-family:
     "Plus Jakarta Sans",
     -apple-system,
@@ -16,7 +16,7 @@
 .kyc-card {
   max-width: 800px;
   margin: 0 auto;
-  background: linear-gradient(180deg, #0a0f1a 0%, #0d111c 100%);
+  background: linear-gradient(180deg, #0a1f33 0%, #0e2b4d 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
@@ -30,7 +30,7 @@
     left: 25%;
     right: 25%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #ea9f31, transparent);
+    background: linear-gradient(90deg, transparent, #00b5d8, transparent);
   }
 }
 
@@ -60,7 +60,7 @@
   transition: color 0.2s ease;
 
   &:hover {
-    color: #ea9f31;
+    color: #00b5d8;
   }
 }
 
@@ -73,11 +73,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: rgba(234, 159, 49, 0.1);
-  border: 1px solid rgba(234, 159, 49, 0.3);
+  background: rgba(0, 181, 216, 0.1);
+  border: 1px solid rgba(0, 181, 216, 0.3);
   border-radius: 0.5rem;
   padding: 0.4rem 0.75rem;
-  color: #ea9f31;
+  color: #00b5d8;
   font-family:
     "Plus Jakarta Sans",
     -apple-system,
@@ -132,7 +132,7 @@
     "Barlow Condensed", "Impact", "Arial Black", sans-serif !important;
   font-size: 1.1rem;
   font-weight: 800;
-  color: #ea9f31;
+  color: #00b5d8;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin: 0 0 1rem;
@@ -144,7 +144,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(234, 159, 49, 0.15);
+  background: rgba(0, 181, 216, 0.15);
   border-radius: 50%;
   font-family:
     "Plus Jakarta Sans",
@@ -152,7 +152,7 @@
     sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #ea9f31;
+  color: #00b5d8;
   flex-shrink: 0;
 }
 
@@ -214,7 +214,7 @@
   &:focus {
     border-color: rgba(255, 255, 255, 0.25);
     background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 0 0 3px rgba(234, 159, 49, 0.1);
+    box-shadow: 0 0 0 3px rgba(0, 181, 216, 0.1);
   }
 
   &::placeholder {
@@ -241,7 +241,7 @@
   padding-right: 2.5rem;
 
   option {
-    background: #0d111c;
+    background: #0e2b4d;
     color: #ffffff;
   }
 }
@@ -253,7 +253,7 @@ input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
   -webkit-text-fill-color: #ffffff !important;
   transition: background-color 5000s ease-in-out 0s;
-  box-shadow: inset 0 0 0 30px #0d111c !important;
+  box-shadow: inset 0 0 0 30px #0e2b4d !important;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
@@ -277,10 +277,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem;
-  border: 2px dashed rgba(234, 159, 49, 0.4);
+  border: 2px dashed rgba(0, 181, 216, 0.4);
   border-radius: 0.5rem;
-  background: rgba(234, 159, 49, 0.05);
-  color: #ea9f31;
+  background: rgba(0, 181, 216, 0.05);
+  color: #00b5d8;
   font-family:
     "Plus Jakarta Sans",
     -apple-system,
@@ -291,8 +291,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   transition: all 0.2s ease;
 
   &:hover {
-    background: rgba(234, 159, 49, 0.12);
-    border-color: rgba(234, 159, 49, 0.6);
+    background: rgba(0, 181, 216, 0.12);
+    border-color: rgba(0, 181, 216, 0.6);
   }
 }
 
@@ -382,8 +382,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   padding: 0.6rem 2rem;
   border: none;
   border-radius: 0.5rem;
-  background: #ea9f31 !important;
-  color: #050811 !important;
+  background: #00b5d8 !important;
+  color: #0A1F33 !important;
   font-family: "Impact", "Arial Black", sans-serif !important;
   font-weight: 700;
   font-size: 0.78rem;
@@ -466,7 +466,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: 180px;
   height: 180px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(234, 159, 49, 0.2) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 181, 216, 0.2) 0%, transparent 70%);
   animation: kyc-pulse-glow 2.5s ease-in-out infinite;
 }
 
@@ -476,7 +476,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: 110px;
   height: 110px;
   border-radius: 50%;
-  border: 2px solid rgba(234, 159, 49, 0.25);
+  border: 2px solid rgba(0, 181, 216, 0.25);
   animation: kyc-ring-spin 8s linear infinite;
 }
 
@@ -488,9 +488,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ea9f31;
+  background: #00b5d8;
   transform: translateX(-50%);
-  box-shadow: 0 0 8px rgba(234, 159, 49, 0.6);
+  box-shadow: 0 0 8px rgba(0, 181, 216, 0.6);
 }
 
 /* Shield Inner */
@@ -499,21 +499,21 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ea9f31 0%, #c97e14 100%);
+  background: linear-gradient(135deg, #00b5d8 0%, #c97e14 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow:
-    0 0 0 4px rgba(234, 159, 49, 0.15),
-    0 8px 24px rgba(234, 159, 49, 0.35),
-    0 0 40px rgba(234, 159, 49, 0.15);
+    0 0 0 4px rgba(0, 181, 216, 0.15),
+    0 8px 24px rgba(0, 181, 216, 0.35),
+    0 0 40px rgba(0, 181, 216, 0.15);
   animation: kyc-shield-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .kyc-shield-check {
   width: 36px;
   height: 36px;
-  color: #050811;
+  color: #0A1F33;
   stroke-width: 3;
 }
 
@@ -549,7 +549,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  color: #ea9f31;
+  color: #00b5d8;
   margin: 0 0 0.3rem;
   animation: kyc-text-slide-up 0.5s ease-out 0.3s both;
 }
@@ -590,7 +590,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
   &:hover {
     background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(234, 159, 49, 0.2);
+    border-color: rgba(0, 181, 216, 0.2);
     transform: translateY(-1px);
   }
 }
@@ -612,9 +612,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .kyc-benefit__icon--gold {
-  background: rgba(234, 159, 49, 0.12);
-  color: #ea9f31;
-  border-color: rgba(234, 159, 49, 0.25);
+  background: rgba(0, 181, 216, 0.12);
+  color: #00b5d8;
+  border-color: rgba(0, 181, 216, 0.25);
 }
 
 .kyc-benefit__icon--green {
@@ -655,8 +655,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   padding: 0.75rem 2rem;
   border: none;
   border-radius: 0.6rem;
-  background: linear-gradient(180deg, #ffce54 0%, #ea9f31 55%, #c97e14 100%);
-  color: #050811;
+  background: linear-gradient(180deg, #ffce54 0%, #00b5d8 55%, #c97e14 100%);
+  color: #0A1F33;
   font-family: "Impact", "Arial Black", sans-serif !important;
   font-weight: 700;
   font-size: 0.85rem;
@@ -668,7 +668,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     0 1px 0 rgba(255, 255, 255, 0.5) inset,
     0 -3px 6px rgba(0, 0, 0, 0.25) inset,
     0 6px 14px rgba(0, 0, 0, 0.35),
-    0 0 16px rgba(234, 159, 49, 0.3);
+    0 0 16px rgba(0, 181, 216, 0.3);
 
   &:hover {
     filter: brightness(1.08);
@@ -677,7 +677,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
       0 1px 0 rgba(255, 255, 255, 0.5) inset,
       0 -3px 6px rgba(0, 0, 0, 0.25) inset,
       0 8px 18px rgba(0, 0, 0, 0.4),
-      0 0 24px rgba(234, 159, 49, 0.4);
+      0 0 24px rgba(0, 181, 216, 0.4);
   }
 
   &:active {

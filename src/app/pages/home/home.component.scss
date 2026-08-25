@@ -60,11 +60,11 @@
 
 @media screen and (min-width: 768px) {
   .button-active {
-    background: #ea9f31;
+    background: #00b5d8;
     font-weight: 600;
 
     &:hover {
-      background: #c4871a;
+      background: #023e8a;
     }
   }
 }
@@ -163,7 +163,7 @@ button {
 }
 
 .chat {
-  background: #ea9f31;
+  background: #00b5d8;
   position: fixed;
   right: 25px;
   bottom: 25px;
@@ -173,7 +173,7 @@ button {
 
 @media (max-width: 576px) {
   .group {
-    background: #ea9f31;
+    background: #00b5d8;
   }
 
   .showOnLargeScreen {
@@ -234,8 +234,8 @@ button {
 }
 
 .download-btn {
-  background: #ea9f31;
-  color: #050811;
+  background: #00b5d8;
+  color: #0A1F33;
   font-weight: 600;
   padding: 12px 24px;
   border-radius: 9999px;
@@ -374,12 +374,12 @@ button {
 }
 
 .btn-header {
-  background: #ea9f31;
+  background: #00b5d8;
   font-weight: 600;
 }
 
 .game-btn {
-  background: #ea9f31;
+  background: #00b5d8;
   font-weight: 600;
 }
 
@@ -389,7 +389,7 @@ button {
 
 .loader {
   border: 4px solid rgba(255, 255, 255, 0.3);
-  border-top: 4px solid #ea9f31;
+  border-top: 4px solid #00b5d8;
   border-radius: 50%;
   width: 40px;
   height: 40px;

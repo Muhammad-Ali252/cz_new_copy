@@ -1,6 +1,6 @@
 ﻿/* ===== Desktop Footer ===== */
 .app-footer {
-  background: #0b0f1a;
+  background: #0a1f33;
   border-top: 1px solid #1e293b;
   padding: 0.75rem 0;
 }
@@ -23,7 +23,7 @@
 }
 
 .footer-brand-icon {
-  color: #ea9f31;
+  color: #00b5d8;
   font-size: 1.1rem;
 }
 
@@ -50,7 +50,7 @@
 }
 
 .footer-link:hover {
-  color: #ea9f31;
+  color: #00b5d8;
 }
 
 .footer-copyright {
@@ -77,7 +77,7 @@
   left: 0;
   right: 0;
   height: 56px;
-  background: #0b0f1a;
+  background: #0a1f33;
   border-top: 1px solid #1e293b;
   display: flex;
   align-items: center;
@@ -102,11 +102,11 @@
 
 .nav-item:hover,
 .nav-item.active-tab {
-  color: #ea9f31;
+  color: #00b5d8;
 }
 
 .nav-item.active-tab .nav-icon {
-  stroke: #ea9f31;
+  stroke: #00b5d8;
 }
 
 .nav-icon {
@@ -127,7 +127,7 @@
   position: absolute;
   top: -2px;
   right: -4px;
-  background: #ea9f31;
+  background: #00b5d8;
   color: #000;
   font-size: 0.5rem;
   font-weight: 700;
@@ -147,7 +147,7 @@
   left: 0;
   right: 0;
   height: 64px;
-  background: #0b0f1a;
+  background: #0a1f33;
   border-top: 1px solid #1e293b;
   display: flex;
   align-items: flex-end;
@@ -187,11 +187,11 @@
 
 .bottom-nav-item.active,
 .bottom-nav-item:hover {
-  color: #ea9f31;
+  color: #00b5d8;
 
   .bottom-nav-icon-wrap {
-    background: rgba(234, 159, 49, 0.12);
-    box-shadow: 0 0 12px rgba(234, 159, 49, 0.18);
+    background: rgba(0, 181, 216, 0.12);
+    box-shadow: 0 0 12px rgba(0, 181, 216, 0.18);
   }
 }
 
@@ -216,8 +216,8 @@
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  background: #ea9f31;
-  color: #050811;
+  background: #00b5d8;
+  color: #0A1F33;
   font-weight: 600;
   box-shadow: 0 6px 24px rgba(240, 184, 78, 0.35);
   transition:
@@ -231,7 +231,7 @@
 }
 
 .deposit-label {
-  color: #ea9f31;
+  color: #00b5d8;
   font-size: 0.55rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -257,7 +257,7 @@
   height: 8px;
   border-radius: 50%;
   background: #f59e0b;
-  border: 1.5px solid #0b0f1a;
+  border: 1.5px solid #0a1f33;
 }
 
 /* ===== Responsive ===== */
@@ -335,8 +335,8 @@
   /* Left side ko space occupy karne dega */
 
   .logo-hexagon {
-    border: 1.5px solid #ea9f31;
-    color: #ea9f31;
+    border: 1.5px solid #00b5d8;
+    color: #00b5d8;
     font-weight: 800;
     font-size: 0.65rem;
     width: 16px;
@@ -354,7 +354,7 @@
     letter-spacing: 0.5px;
 
     .brand-highlight {
-      color: #ea9f31;
+      color: #00b5d8;
     }
   }
 }
@@ -390,7 +390,7 @@
   }
 
   &.active {
-    color: #ea9f31;
+    color: #00b5d8;
   }
 }
 

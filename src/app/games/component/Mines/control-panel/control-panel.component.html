@@ -127,8 +127,8 @@
         <button *ngIf="gameState.isPlaying && !gameState.gameOver" (click)="onCashOut()"
           [disabled]="gameState.revealedTiles === 0"
           class="cta-btn cta-btn--cash w-full rounded-xl py-3 transition-all active:scale-[0.98] disabled:opacity-50">
-          <div class="text-[10px] font-black uppercase tracking-tighter text-amber-950/70 leading-none">Cash Out</div>
-            <div class="text-lg font-black text-amber-950">${{(gameState.potentialPayout | number:'1.0-0')}}</div>
+          <div class="text-[10px] font-black uppercase tracking-tighter text-blue-950/70 leading-none">Cash Out</div>
+            <div class="text-lg font-black text-blue-950">${{(gameState.potentialPayout | number:'1.0-0')}}</div>
         </button>
       </div>
     </div>

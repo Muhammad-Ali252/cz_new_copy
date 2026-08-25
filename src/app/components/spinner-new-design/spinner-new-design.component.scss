@@ -105,15 +105,15 @@
 
 .spin-button {
   padding: 12px 30px;
-  background: #ea9f31;
-  color: #050811;
+  background: #00b5d8;
+  color: #0A1F33;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .spin-button:hover:not(:disabled) {
-  background: #c4871a;
+  background: #023e8a;
   transform: translateY(-2px);
 }
 
@@ -156,8 +156,8 @@
 .modal-content button {
   margin-top: 1rem;
   padding: 0.5rem 1.5rem;
-  background: #ea9f31;
-  color: #050811;
+  background: #00b5d8;
+  color: #0A1F33;
   font-weight: 600;
   border: none;
   border-radius: 0.5rem;
@@ -166,7 +166,7 @@
 }
 
 .modal-content button:hover {
-  background: #c4871a;
+  background: #023e8a;
 }
 
 @media (max-width: 900px) {
@@ -261,7 +261,7 @@
   justify-content: center;
   padding: 4px;
   border-radius: 50%;
-  background: linear-gradient(140deg, #f0d48a 0%, #ea9f31 45%, #c4871a 70%, #f0d48a 100%);
+  background: linear-gradient(140deg, #f0d48a 0%, #00b5d8 45%, #023e8a 70%, #f0d48a 100%);
 }
 
 .wheel-shell {
@@ -269,9 +269,9 @@
   display: inline-flex;
   padding: 4px;
   border-radius: 50%;
-  background: linear-gradient(90deg, #ea9f31 0%, #c4871a 100%);
+  background: linear-gradient(90deg, #00b5d8 0%, #023e8a 100%);
   box-shadow:
-    0 0 0 2px rgba(234, 159, 49, 0.6),
+    0 0 0 2px rgba(0, 181, 216, 0.6),
     0 4px 10px rgba(0, 0, 0, 0.45);
 }
 
@@ -547,7 +547,7 @@
   border-radius: 50%;
   // background: linear-gradient(140deg,
   //     #f8e38a 0%,
-  //     #d4af37 45%,
+  //     #00b5d8 45%,
   //     #b8860b 70%,
   //     #ffe9a3 100%);
   // box-shadow: 0 0 0 1px #A07824, 0 4px 12px rgba(0, 0, 0, 0.55);
@@ -593,9 +593,9 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: linear-gradient(90deg, #ea9f31 0%, #c4871a 100%);
+  background: linear-gradient(90deg, #00b5d8 0%, #023e8a 100%);
   box-shadow:
-    0 0 0 2px rgba(234, 159, 49, 0.6),
+    0 0 0 2px rgba(0, 181, 216, 0.6),
     0 4px 10px rgba(0, 0, 0, 0.45);
 }
 
@@ -604,7 +604,7 @@
   width: calc(100% - var(--ring-width) * 2);
   height: calc(100% - var(--ring-width) * 2);
   border-radius: 50%;
-  background: linear-gradient(90deg, #c4871a 0%, #a07824 100%);
+  background: linear-gradient(90deg, #023e8a 0%, #a07824 100%);
 }
 
 .central-hub__label {
@@ -872,7 +872,7 @@
 
 .hero-description {
   font-size: 1.1rem;
-  // color: #d4af37;
+  // color: #00b5d8;
   color: #d8ac41b2;
   max-width: 60vw;
   line-height: 1.6;
@@ -913,7 +913,7 @@
   padding: 0.9rem 1.5rem 0.9rem 1rem;
   font-size: 1rem;
   background: rgba(255, 255, 255, 0.1);
-  border: 2px solid rgba(196, 135, 26, 0.3);
+  border: 2px solid rgba(2, 62, 138, 0.3);
   border-radius: 12px;
   color: #ffffff;
   backdrop-filter: blur(10px);
@@ -924,8 +924,8 @@
 }
 
 .amount-dropdown:focus {
-  border-color: #d4af37;
-  box-shadow: 0 0 20px rgba(196, 135, 26, 0.3);
+  border-color: #00b5d8;
+  box-shadow: 0 0 20px rgba(2, 62, 138, 0.3);
   background: rgba(255, 255, 255, 0.15);
 }
 
@@ -946,14 +946,14 @@
   transform: translateY(-50%);
   font-size: 1rem;
   pointer-events: none;
-   background: #ea9f31;
+   background: #00b5d8;
    -webkit-background-clip: text;
    -webkit-text-fill-color: transparent;
    background-clip: text;
 }
 
 .fa-chevron-down {
-  background: #ea9f31 !important;
+  background: #00b5d8 !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   background-clip: text !important;
@@ -963,7 +963,7 @@
   width: 100%;
   padding: 1.5rem;
   background: rgba(255, 255, 255, 0.05);
-  border: 2px solid rgba(196, 135, 26, 0.2);
+  border: 2px solid rgba(2, 62, 138, 0.2);
   border-radius: 12px;
   backdrop-filter: blur(10px);
 }
@@ -992,7 +992,7 @@
 .timer-value {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #d4af37;
+  color: #00b5d8;
   margin: 0;
   font-family: "Courier New", monospace;
 }
@@ -1096,13 +1096,13 @@
   padding: 0 1.5rem;
   font-size: 1rem;
   font-weight: 600;
-  color: #050811;
-  background: #ea9f31;
+  color: #0A1F33;
+  background: #00b5d8;
   border: none;
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(234, 159, 49, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 181, 216, 0.4);
   position: relative;
   overflow: hidden;
   white-space: nowrap;

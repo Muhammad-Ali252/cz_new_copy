@@ -10,14 +10,14 @@
       <div class="flex items-center gap-3">
         @if (selectedAccountType) {
         <button (click)="selectedAccountType = ''; showcard = false; showcashApp = false; showChimeZelle = false"
-          class="w-9 h-9 flex items-center justify-center rounded-xl border border-gray-700 bg-[#161920] text-gray-400 hover:text-white hover:border-gray-500 transition-colors shrink-0">
+          class="w-9 h-9 flex items-center justify-center rounded-xl border border-gray-700 bg-[#0A1F33] text-gray-400 hover:text-white hover:border-gray-500 transition-colors shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
           </svg>
         </button>
         }
         <div class="hex-logo shrink-0">
-          <span class="text-[#E5B236] font-black text-lg">R</span>
+          <span class="text-[#00B5D8] font-black text-lg">R</span>
         </div>
         <div class="flex flex-col">
           <h2 class="text-lg text-white font-bold leading-tight">
@@ -28,7 +28,7 @@
         </div>
       </div>
       <button (click)="hideWalletModal()"
-        class="w-9 h-9 flex items-center justify-center rounded-xl border border-gray-700 bg-[#161920] text-gray-400 hover:text-white hover:border-gray-500 transition-colors shrink-0">
+        class="w-9 h-9 flex items-center justify-center rounded-xl border border-gray-700 bg-[#0A1F33] text-gray-400 hover:text-white hover:border-gray-500 transition-colors shrink-0">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18" />
@@ -205,7 +205,7 @@
     <div class="dw-detail" [class.h-[50vh]]="googleApplePayDropdownOpen || cashAppDropdownOpen">
       <!-- Info Alert for Google Pay -->
       @if (selectedAccountType === 'GooglePay') {
-      <div class="flex items-center gap-3 bg-[#161920] border border-gray-700 rounded-lg p-4 mb-6">
+      <div class="flex items-center gap-3 bg-[#0A1F33] border border-gray-700 rounded-lg p-4 mb-6">
         <svg class="w-5 h-5 text-blue-500 shrink-0" viewBox="0 0 24 24">
           <path fill="currentColor"
             d="M11.99 22.54c-5.83 0-10.54-4.71-10.54-10.54S6.16 1.46 11.99 1.46s10.54 4.71 10.54 10.54-4.71 10.54-10.54 10.54z"
@@ -571,18 +571,18 @@
               <span class="font-semibold">{{
                 selectedAccounttitle || "Choose Account Title"
                 }}</span>
-              <svg class="h-4 w-4 ml-2" style="color: #ea9f31" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="h-4 w-4 ml-2" style="color: #00b5d8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </div>
             <i *ngIf="selectedAccounttitle" (click)="CopyToClipBoard(selectedAccounttitle)"
-              class="fa-regular fa-copy absolute right-8 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-[#F0B84E]"></i>
+              class="fa-regular fa-copy absolute right-8 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-[#00B5D8]"></i>
 
             <!-- Options list -->
             <ul *ngIf="accountTitleDropdownOpen"
-              class="absolute mt-1 w-full max-h-48 overflow-y-auto bg-gray-800 border border-[#ea9f31] shadow-lg rounded-md z-10">
+              class="absolute mt-1 w-full max-h-48 overflow-y-auto bg-gray-800 border border-[#00b5d8] shadow-lg rounded-md z-10">
               <li *ngFor="let accounts of accountsTitle"
-                class="px-4 py-2 font-semibold border-b border-[#2a2f38] cursor-pointer hover:bg-[#ea9f31] hover:text-[#050811] transition-colors duration-200"
+                class="px-4 py-2 font-semibold border-b border-[#2a2f38] cursor-pointer hover:bg-[#00b5d8] hover:text-[#0A1F33] transition-colors duration-200"
                 [class.opacity-50]="accounts.accountDetail === 'No data found'" [class.cursor-not-allowed]="
                   accounts.accountDetail === 'No data found'
                 " (click)="
@@ -603,7 +603,7 @@
 
             <!-- Copy icon inside input (right aligned) -->
             <i *ngIf="CustomerTag != ''" (click)="CopyToClipBoard(CustomerTag)"
-              class="fa-regular fa-copy absolute right-3 top-1/2 -translate-y-1/2 text-white cursor-pointer hover:text-[#F0B84E] mt-2">
+              class="fa-regular fa-copy absolute right-3 top-1/2 -translate-y-1/2 text-white cursor-pointer hover:text-[#00B5D8] mt-2">
             </i>
           </div>
           }
@@ -616,7 +616,7 @@
             <input id="amount" type="text" readonly class="dw-input" placeholder="Email"
               [value]="payPalDetails.Email" />
             <i *ngIf="payPalDetails.Email != ''" (click)="CopyToClipBoard(payPalDetails.Email)"
-              class="fa-regular fa-copy absolute right-3 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-[#F0B84E]"></i>
+              class="fa-regular fa-copy absolute right-3 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-[#00B5D8]"></i>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-1 gap-4 mb-4">
@@ -624,7 +624,7 @@
             <label for="amount" class="dw-label">Redirect Link</label>
             <input id="amount" type="text" readonly class="dw-input" placeholder="Email" [value]="payPalDetails.Link" />
             <i (click)="RedirectToLink(payPalDetails.Link)"
-              class="fa-solid fa-arrow-up-right-from-square absolute right-3 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-[#F0B84E]"></i>
+              class="fa-solid fa-arrow-up-right-from-square absolute right-3 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-[#00B5D8]"></i>
           </div>
         </div>
         }
@@ -638,10 +638,10 @@
 
             <div class="absolute right-3 top-[65%] -translate-y-1/2 flex items-center gap-3 text-white">
               <i (click)="CopyToClipBoard('https://taptapup.com/cashme/bill-mate-card/')"
-                class="fa-regular fa-copy cursor-pointer hover:text-[#F0B84E]" title="Copy to clipboard"></i>
+                class="fa-regular fa-copy cursor-pointer hover:text-[#00B5D8]" title="Copy to clipboard"></i>
 
               <i (click)="RedirectToLink('https://taptapup.com/cashme/bill-mate-card/')"
-                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-[#F0B84E]" title="Open link"></i>
+                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-[#00B5D8]" title="Open link"></i>
             </div>
           </div>
         </div>
@@ -657,10 +657,10 @@
 
             <div class="absolute right-3 top-[65%] -translate-y-1/2 flex items-center gap-3 text-white">
               <i (click)="CopyToClipBoard('https://cashtap.cash/pay/gamingzone')"
-                class="fa-regular fa-copy cursor-pointer hover:text-[#F0B84E]" title="Copy to clipboard"></i>
+                class="fa-regular fa-copy cursor-pointer hover:text-[#00B5D8]" title="Copy to clipboard"></i>
 
               <i (click)="RedirectToLink('https://cashtap.cash/pay/gamingzone')"
-                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-[#F0B84E]" title="Open link"></i>
+                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-[#00B5D8]" title="Open link"></i>
             </div>
           </div>
         </div>
@@ -678,10 +678,10 @@
 
             <div class="absolute right-3 top-[65%] -translate-y-1/2 flex items-center gap-3 text-white">
               <i (click)="CopyToClipBoard(getPaymentLink())"
-                class="fa-regular fa-copy cursor-pointer hover:text-[#F0B84E]" title="Copy to clipboard"></i>
+                class="fa-regular fa-copy cursor-pointer hover:text-[#00B5D8]" title="Copy to clipboard"></i>
 
               <i (click)="RedirectToLink(getPaymentLink())"
-                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-[#F0B84E]" title="Open link"></i>
+                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-[#00B5D8]" title="Open link"></i>
             </div>
           </div>
           } @else {
@@ -847,7 +847,7 @@
                     }
                   </div>
                   @if (selectedAccountType === 'GooglePay') {
-                  <div class="mt-4 p-4 rounded-lg border border-gray-700 bg-[#161920]">
+                  <div class="mt-4 p-4 rounded-lg border border-gray-700 bg-[#0A1F33]">
                     <p class="text-sm text-gray-400">Google Pay will appear on the checkout page if your device supports
                       it.</p>
                   </div>
@@ -861,7 +861,7 @@
             <div class="flex justify-between gap-2 w-full mt-2">
               @if (selectedAccountType === "GooglePay" || selectedAccountType === "ApplePay") {
               <button (click)="AddTapTapCashApp()"
-                class="w-full bg-[#E5B236] hover:bg-[#D4A325] text-black font-bold py-3 rounded-lg flex justify-center items-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                class="w-full bg-[#00B5D8] hover:bg-[#D4A325] text-black font-bold py-3 rounded-lg flex justify-center items-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3">
                   </path>

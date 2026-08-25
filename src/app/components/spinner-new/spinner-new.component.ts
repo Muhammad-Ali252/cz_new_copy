@@ -153,7 +153,7 @@ export class SpinnerNewComponent {
 
   segmentColors: Record<string, string> = {
     'seg-01': '#06b6d4',
-    'seg-02': '#0a0e1f',
+    'seg-02': '#0a1f33',
     'seg-03': '#0d9488',
     'seg-04': '#181d2e',
     'seg-05': '#22d3ee',
@@ -166,7 +166,7 @@ export class SpinnerNewComponent {
 
   readonly positionColors: string[] = [
     '#06b6d4',
-    '#0a0e1f',
+    '#0a1f33',
     '#0d9488',
     '#181d2e',
     '#22d3ee',

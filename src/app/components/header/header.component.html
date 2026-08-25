@@ -222,7 +222,7 @@
       <div class="desktop-actions">
         <button
           (click)="toggleMusic()"
-          class="text-[#94a3b8] hover:text-[#EA9F31] transition duration-200 focus:outline-none flex items-center justify-center"
+          class="text-[#94a3b8] hover:text-[#00B5D8] transition duration-200 focus:outline-none flex items-center justify-center"
           aria-label="Toggle Music"
         >
           <svg
@@ -400,7 +400,7 @@
     <div class="flex items-center gap-2 sm:gap-4 md:gap-6">
       <button
         (click)="toggleMusic()"
-        class="text-[#94a3b8] hover:text-[#EA9F31] transition duration-200 focus:outline-none flex items-center justify-center"
+        class="text-[#94a3b8] hover:text-[#00B5D8] transition duration-200 focus:outline-none flex items-center justify-center"
         aria-label="Toggle Music"
       >
         <svg
@@ -493,7 +493,7 @@
   <div class="modal-gradient-wrapper">
     <div class="modal-card" (click)="$event.stopPropagation()">
       <button class="close-btn" (click)="closeReferal()">âœ•</button>
-      <h2 class="title"><span class="text-yellow-400">Referral</span> Bonus</h2>
+      <h2 class="title"><span class="text-cyan-400">Referral</span> Bonus</h2>
       <div class="link-wrapper">
         <input type="text" [value]="referralLink" readonly />
         <button class="btn-new copy-btn-wrapper" (click)="copyToClipboard()">
@@ -501,10 +501,10 @@
         </button>
       </div>
       <div class="rules-box">
-        <h3><span class="text-yellow-400">Referral</span> Bonus Rules:</h3>
+        <h3><span class="text-cyan-400">Referral</span> Bonus Rules:</h3>
         <p class="subtitle">
           Earn on Their First
-          <span class="text-yellow-400">{{ refCount }} Deposits!</span>
+          <span class="text-cyan-400">{{ refCount }} Deposits!</span>
         </p>
         <div class="steps-container">
           <div class="step">
@@ -515,9 +515,9 @@
             <span class="step-number">2</span>
             <p>
               Get
-              <span class="text-yellow-400">{{ refPercentage }}% Bonus</span> of
+              <span class="text-cyan-400">{{ refPercentage }}% Bonus</span> of
               First
-              <span class="text-yellow-400">{{ refCount }} Deposit</span> of
+              <span class="text-cyan-400">{{ refCount }} Deposit</span> of
               your Friend.
             </p>
           </div>

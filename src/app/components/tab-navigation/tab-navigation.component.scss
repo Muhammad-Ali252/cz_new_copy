@@ -11,7 +11,7 @@
     bottom: -1px;
     left: 0;
     right: 0;
-    background: #13192e;
+    background: #0e2b4d;
     opacity: 0.8;
     height: 11px;
     border: 1px solid #7de7e5;
@@ -40,7 +40,7 @@
   justify-content: flex-start;
   width: 100%;
   border-radius: 8px;
-  background: #0a0e1f;
+  background: #0a1f33;
   overflow-x: auto;
   /* horizontal scroll */
   overflow-y: hidden;
@@ -60,7 +60,7 @@
   flex: 0 0 auto;
   /* keep natural width, don’t shrink */
   padding: 8px 35px;
-  background: #0a0e1f;
+  background: #0a1f33;
   border: none;
   font-size: 17px;
   font-weight: 700;
@@ -87,7 +87,7 @@
 
   &.active {
     color: #7de7e5;
-    background: #0a0e1f url("https://cmax-2.pages.dev/assets/shapes/active-tab.png") no-repeat;
+    background: #0a1f33 url("https://cmax-2.pages.dev/assets/shapes/active-tab.png") no-repeat;
     background-size: 100% 100%;
     background-position: 0 0;
     border: none;
@@ -121,7 +121,7 @@
   }
 
   &.active.first-index {
-    background: #0a0e1f url("https://cmax-2.pages.dev/assets/shapes/active-tab-first-index.png") no-repeat;
+    background: #0a1f33 url("https://cmax-2.pages.dev/assets/shapes/active-tab-first-index.png") no-repeat;
     background-size: 100% 100%;
     background-position: 0 0;
   }

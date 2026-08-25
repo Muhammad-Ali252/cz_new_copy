@@ -212,7 +212,7 @@
   transform: translate(-50%, -50%);
   background: radial-gradient(circle,
       #fffbe7 0%,
-      #ffd700 60%,
+      #00e5ff 60%,
       transparent 100%);
   opacity: 0.8;
   z-index: 10;
@@ -461,27 +461,27 @@
 }
 
 .choose-button {
-  background: #ea9f31;
-  color: #050811;
+  background: #00b5d8;
+  color: #0A1F33;
   font-weight: 600;
   animation: buttonPulse 2s ease-in-out infinite;
   border: 2px solid rgba(255, 255, 255, 0.2);
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(234, 159, 49, 0.4);
+    box-shadow: 0 6px 16px rgba(0, 181, 216, 0.4);
   }
 }
 
 .play-again-button {
-  background: #ea9f31;
-  color: #050811;
+  background: #00b5d8;
+  color: #0A1F33;
   font-weight: 600;
-  border: 2px solid #c4871a;
+  border: 2px solid #023e8a;
 
   &:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(234, 159, 49, 0.4);
+    box-shadow: 0 6px 16px rgba(0, 181, 216, 0.4);
   }
 
   &:disabled {
@@ -1356,7 +1356,7 @@
 
 .info-btn {
   background: rgba(44, 32, 0, 0.7);
-  border: 2px solid #ffd700;
+  border: 2px solid #00e5ff;
   border-radius: 50%;
   padding: 8px;
   cursor: pointer;
@@ -1368,7 +1368,7 @@
 
   &:hover {
     transform: scale(1.08) rotate(-6deg);
-    box-shadow: 0 4px 16px #ffd70055;
+    box-shadow: 0 4px 16px #00e5ff55;
     background: rgba(44, 32, 0, 0.92);
   }
 

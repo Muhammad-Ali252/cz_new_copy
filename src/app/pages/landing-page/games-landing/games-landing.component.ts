@@ -286,7 +286,7 @@ export class GamesLandingComponent implements AfterViewInit {
       lookup: 'Treasure',
       image: 'Images/treasure-vault.png',
       redirectLink: '/dashboard/TreasurePick',
-      bgclr: '#FFD54F',
+      bgclr: '#90E0EF',
       color2: '#F59E0B',
       color3: '#B45309',
       bonus: 0,

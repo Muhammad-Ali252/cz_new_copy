@@ -1,12 +1,12 @@
-$main: #3a468e;
+$main: #023e8a;
 $main-dark: #060a21;
 $main-light: #7f8fd0;
 $main-bg: #0b1232;
-$accent: #304567;
-$accent-gold: #3a468e;
+$accent: #0E2B4D;
+$accent-gold: #023e8a;
 $text: #e4ebff;
-$gradient-main: linear-gradient(135deg, #304567 0%, #3a468e 100%);
-$gradient-btn: linear-gradient(135deg, #304567 0%, #3a468e 100%);
+$gradient-main: linear-gradient(135deg, #0E2B4D 0%, #023e8a 100%);
+$gradient-btn: linear-gradient(135deg, #0E2B4D 0%, #023e8a 100%);
 $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69, 103, 0.22) 45%, rgba(8, 12, 36, 0.95) 100%);
 
 // Import Google Fonts
@@ -361,7 +361,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
   }
   
   &.text-yellow-400 { 
-    background: linear-gradient(135deg, #3a468e 0%, #304567 100%);
+    background: linear-gradient(135deg, #023e8a 0%, #0E2B4D 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -369,7 +369,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
   }
   
   &.text-green-400 { 
-    background: linear-gradient(135deg, #5f6fbe 0%, #3a468e 100%);
+    background: linear-gradient(135deg, #5f6fbe 0%, #023e8a 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -518,10 +518,10 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
   animation: statusPulse 2s ease-in-out infinite;
 
   &.status-waiting { 
-    background: linear-gradient(135deg, #3a468e 0%, #304567 100%);
+    background: linear-gradient(135deg, #023e8a 0%, #0E2B4D 100%);
   }
   &.status-flying { 
-    background: linear-gradient(135deg, #5f6fbe 0%, #3a468e 100%);
+    background: linear-gradient(135deg, #5f6fbe 0%, #023e8a 100%);
   }
   &.status-crashed { 
     background: linear-gradient(135deg, #ff2d55 0%, #ff6b9d 100%);
@@ -697,7 +697,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
   &.increase { 
     color: #aab8ef;
     &:hover:not(:disabled) {
-      background: linear-gradient(135deg, #3a468e 0%, #304567 100%);
+      background: linear-gradient(135deg, #023e8a 0%, #0E2B4D 100%);
       color: white;
     }
   }
@@ -1113,7 +1113,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
   width: 14px; 
   height: 14px; 
   border-radius: 50%; 
-  background: linear-gradient(135deg, #3a468e 0%, #304567 100%);
+  background: linear-gradient(135deg, #023e8a 0%, #0E2B4D 100%);
   display: inline-block;
   animation: statusPulse 2s ease-in-out infinite;
 }
@@ -1532,7 +1532,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
 
 // SPECIAL ANIMATIONS FOR HIGH MULTIPLIERS
 .text-rainbow {
-  background: linear-gradient(45deg, #304567, #3a468e, #7f8fd0, #3a468e, #304567);
+  background: linear-gradient(45deg, #0E2B4D, #023e8a, #7f8fd0, #023e8a, #0E2B4D);
   background-size: 600% 600%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1547,7 +1547,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
 }
 
 .text-gold {
-  background: linear-gradient(45deg, #304567, #3a468e, #304567);
+  background: linear-gradient(45deg, #0E2B4D, #023e8a, #0E2B4D);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1643,7 +1643,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  background: linear-gradient(135deg, #0a0e1f 0%, #3a468e 100%);
+  background: linear-gradient(135deg, #0a1f33 0%, #023e8a 100%);
   color: #eafcff;
   border: none;
   border-radius: 10px;
@@ -1656,7 +1656,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
   font-family: 'Orbitron', sans-serif;
 
   &:hover {
-    background: linear-gradient(135deg, #3a468e 0%, #304567 100%);
+    background: linear-gradient(135deg, #023e8a 0%, #0E2B4D 100%);
     color: #dbe4ff;
     box-shadow: 0 4px 20px rgba(58, 70, 142, 0.38);
     transform: translateY(-2px);
@@ -1665,7 +1665,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
 
 .back-icon {
   font-size: 1.2rem;
-  filter: drop-shadow(0 0 8px #3a468e);
+  filter: drop-shadow(0 0 8px #023e8a);
 }
 
 .back-text {
@@ -1778,7 +1778,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
 
 .playerlist-dot,
 .status-dot.status-waiting {
-  background: radial-gradient(circle at 30% 30%, #9aa9e8 0%, #3a468e 62%, #304567 100%) !important;
+  background: radial-gradient(circle at 30% 30%, #9aa9e8 0%, #023e8a 62%, #0E2B4D 100%) !important;
   box-shadow: 0 0 14px rgba(58, 70, 142, 0.62);
 }
 
@@ -1801,7 +1801,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
 
 .adjust-btn,
 .quick-bet-btn {
-  background: linear-gradient(180deg, #4b5ba3 0%, #304567 100%) !important;
+  background: linear-gradient(180deg, #4b5ba3 0%, #0E2B4D 100%) !important;
   color: #e7eeff !important;
   border: 1px solid #6f80c4 !important;
   box-shadow: 0 5px 0 #1f2d45, 0 9px 16px rgba(0, 0, 0, 0.34) !important;
@@ -1821,7 +1821,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
 }
 
 .bet-btn-green {
-  background: linear-gradient(180deg, #5567b1 0%, #304567 100%) !important;
+  background: linear-gradient(180deg, #5567b1 0%, #0E2B4D 100%) !important;
   color: #e7eeff !important;
   border: 1px solid #7b8fd9 !important;
   box-shadow: 0 8px 0 #23324f, 0 14px 30px rgba(0, 0, 0, 0.4) !important;
@@ -1838,7 +1838,7 @@ $gradient-card: linear-gradient(135deg, rgba(58, 70, 142, 0.24) 0%, rgba(48, 69,
 }
 
 .cashout-btn-black {
-  background: linear-gradient(180deg, #5c6fbd 0%, #304567 100%) !important;
+  background: linear-gradient(180deg, #5c6fbd 0%, #0E2B4D 100%) !important;
   color: #eff3ff !important;
   border: 1px solid #7f93de !important;
   box-shadow: 0 8px 0 #22304a, 0 14px 30px rgba(0, 0, 0, 0.4) !important;

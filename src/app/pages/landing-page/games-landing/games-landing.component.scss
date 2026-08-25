@@ -86,18 +86,18 @@
 // @keyframes hot-text-flicker {
 //   0% {
 //     color: #fff;
-//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #ff6600,
-//       0 0 82px #ff6600, 0 0 92px #ff6600, 0 0 102px #ff6600, 0 0 151px #ff6600;
+//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #00e5ff,
+//       0 0 82px #00e5ff, 0 0 92px #00e5ff, 0 0 102px #00e5ff, 0 0 151px #00e5ff;
 //   }
 //   50% {
 //     color: #ffddba;
-//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #ff6600,
-//       0 0 82px #ff6600, 0 0 92px #ff6600, 0 0 102px #ff6600, 0 0 151px #ff6600;
+//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #00e5ff,
+//       0 0 82px #00e5ff, 0 0 92px #00e5ff, 0 0 102px #00e5ff, 0 0 151px #00e5ff;
 //   }
 //   100% {
 //     color: #fff;
-//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #ff6600,
-//       0 0 82px #ff6600, 0 0 92px #ff6600, 0 0 102px #ff6600, 0 0 151px #ff6600;
+//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #00e5ff,
+//       0 0 82px #00e5ff, 0 0 92px #00e5ff, 0 0 102px #00e5ff, 0 0 151px #00e5ff;
 //   }
 
 // }
@@ -802,9 +802,9 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(155deg, #1a2138 0%, #0b0f1a 100%);
-  border: 1px solid rgba(234, 159, 49, 0.35);
-  color: #ea9f31;
+  background: linear-gradient(155deg, #1a2138 0%, #0a1f33 100%);
+  border: 1px solid rgba(0, 181, 216, 0.35);
+  color: #00b5d8;
   cursor: pointer;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
   transition: all 0.2s ease;
@@ -815,8 +815,8 @@ button {
   }
 
   &:hover {
-    background: rgba(234, 159, 49, 0.15);
-    box-shadow: 0 0 10px rgba(234, 159, 49, 0.4);
+    background: rgba(0, 181, 216, 0.15);
+    box-shadow: 0 0 10px rgba(0, 181, 216, 0.4);
   }
 }
 
@@ -843,8 +843,8 @@ button {
   transform: translateY(-8px) scale(1.03) rotateX(4deg) rotateY(-4deg);
   box-shadow:
     0 22px 36px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(234, 159, 49, 0.5),
-    0 0 24px 2px rgba(234, 159, 49, 0.4);
+    0 0 0 1px rgba(0, 181, 216, 0.5),
+    0 0 24px 2px rgba(0, 181, 216, 0.4);
 }
 
 .game-card-frame {
@@ -901,7 +901,7 @@ button {
 
 .game-card-fade {
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 0%, #0b0f1a 100%);
+  background: linear-gradient(180deg, transparent 0%, #0a1f33 100%);
 }
 
 .game-card-footer {

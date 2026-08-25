@@ -750,7 +750,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   getCrashColor(crashPoint: number): string {
     if (crashPoint < 2) return 'text-red-400';
-    if (crashPoint < 5) return 'text-yellow-400';
+    if (crashPoint < 5) return 'text-cyan-400';
     return 'text-green-400';
   }
 
@@ -872,9 +872,9 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
   private drawPlane(ctx: CanvasRenderingContext2D) {
     ctx.save();
     ctx.beginPath();
-    ctx.strokeStyle = this.gameState === 'crashed' ? '#ff2d55' : '#3A468E';
+    ctx.strokeStyle = this.gameState === 'crashed' ? '#ff2d55' : '#023E8A';
     ctx.lineWidth = 4;
-    ctx.shadowColor = this.gameState === 'crashed' ? '#ff2d55' : '#3A468E';
+    ctx.shadowColor = this.gameState === 'crashed' ? '#ff2d55' : '#023E8A';
     ctx.shadowBlur = 20;
     ctx.moveTo(this.offset, this.CanH - this.offset);
     const cp1X = this.planeX / 4;
@@ -908,7 +908,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
 
     ctx.save();
     ctx.fillStyle = this.gameState === 'crashed' ? '#ff2d55' : '#ffffff';
-    ctx.shadowColor = this.gameState === 'crashed' ? '#ff2d55' : '#3A468E';
+    ctx.shadowColor = this.gameState === 'crashed' ? '#ff2d55' : '#023E8A';
     ctx.shadowBlur = 15;
     ctx.translate(this.planeX - 15, this.planeY - 48);
     ctx.scale(1, 1);

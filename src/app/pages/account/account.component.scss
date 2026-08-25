@@ -1,5 +1,5 @@
 ﻿.my-games-page {
-  background: #0b0f1a;
+  background: #0a1f33;
   min-height: 100vh;
   padding: 28px 32px;
   box-sizing: border-box;
@@ -24,7 +24,7 @@
 }
 
 .title-accent {
-  color: #ea9f31;
+  color: #00b5d8;
   font-weight: 900;
 }
 
@@ -61,7 +61,7 @@
 
 .search-input:focus {
   outline: none;
-  border-color: #ea9f31;
+  border-color: #00b5d8;
 }
 
 .search-input::placeholder {
@@ -260,7 +260,7 @@
 }
 
 .modal-card {
-  background: #13192e;
+  background: #0e2b4d;
   border: 1px solid rgba(240, 184, 78, 0.15);
   border-radius: 20px;
   padding: 24px;
@@ -299,7 +299,7 @@
     transition: color 0.2s;
 
     &:hover {
-      color: #ea9f31;
+      color: #00b5d8;
     }
   }
 }
@@ -323,9 +323,9 @@
     transition: all 0.2s;
 
     &.active {
-      border-color: #ea9f31;
+      border-color: #00b5d8;
       background: rgba(240, 184, 78, 0.1);
-      color: #ea9f31;
+      color: #00b5d8;
     }
   }
 }
@@ -346,13 +346,13 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #ea9f31;
+    color: #00b5d8;
     font-weight: 800;
   }
 
   .refresh-icon {
     cursor: pointer;
-    color: #ea9f31;
+    color: #00b5d8;
     font-size: 13px;
     transition: opacity 0.2s;
 
@@ -369,7 +369,7 @@
   span {
     width: 5px;
     height: 5px;
-    background: #ea9f31;
+    background: #00b5d8;
     border-radius: 50%;
     animation: dotBounce 0.6s infinite alternate;
 
@@ -442,7 +442,7 @@
     }
 
     &:focus {
-      border-color: #ea9f31;
+      border-color: #00b5d8;
     }
   }
 
@@ -454,7 +454,7 @@
     border: 1px solid rgba(51, 65, 85, 0.6);
     border-radius: 12px;
     padding: 14px;
-    color: #ea9f31;
+    color: #00b5d8;
     font-size: 14px;
     font-weight: 800;
 
@@ -473,8 +473,8 @@
 
 .btn-gold-modal {
   width: 100%;
-  background: #ea9f31;
-  color: #2e2206;
+  background: #00b5d8;
+  color: #023e8a;
   border: none;
   border-radius: 12px;
   padding: 16px;
@@ -538,15 +538,15 @@
 }
 
 .game-btn {
-  background: #ea9f31;
+  background: #00b5d8;
   font-weight: 600;
 }
 
 .golden-banner {
   background: linear-gradient(
     135deg,
-    #d4af37 0%,
-    #ffd700 25%,
+    #00b5d8 0%,
+    #00e5ff 25%,
     #b8860b 50%,
     #daa520 75%,
     #cd853f 100%

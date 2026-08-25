@@ -1,5 +1,5 @@
 ﻿.quick-games-page {
-  background: #0b0f1a;
+  background: #0a1f33;
   min-height: 100vh;
   padding: 28px 32px;
   box-sizing: border-box;
@@ -25,7 +25,7 @@
 }
 
 .title-accent {
-  color: #ea9f31;
+  color: #00b5d8;
   font-weight: 900;
 }
 
@@ -62,7 +62,7 @@
 
 .search-input:focus {
   outline: none;
-  border-color: #ea9f31;
+  border-color: #00b5d8;
 }
 
 .search-input::placeholder {
@@ -132,8 +132,8 @@
   transform: translateY(-8px) scale(1.03) rotateX(4deg) rotateY(-4deg);
   box-shadow:
     0 22px 36px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(234, 159, 49, 0.5),
-    0 0 24px 2px rgba(234, 159, 49, 0.4);
+    0 0 0 1px rgba(0, 181, 216, 0.5),
+    0 0 24px 2px rgba(0, 181, 216, 0.4);
 }
 
 .game-card-frame {
@@ -190,7 +190,7 @@
 
 .game-card-fade {
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 0%, #0b0f1a 100%);
+  background: linear-gradient(180deg, transparent 0%, #0a1f33 100%);
 }
 
 .game-card-footer {

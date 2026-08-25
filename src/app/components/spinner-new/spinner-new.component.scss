@@ -271,19 +271,19 @@
 .center-spin-button {
   width: max-content;
   padding: 0.5rem;
-  background: #ea9f31;
+  background: #00b5d8;
   border: none;
   border-radius: 0.5rem;
-  color: #050811;
+  color: #0A1F33;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 0 10px rgba(234, 159, 49, 0.5);
+  box-shadow: 0 0 10px rgba(0, 181, 216, 0.5);
   margin-top: 0.313rem;
 }
 
 .center-spin-button:hover {
-  background: #c4871a;
+  background: #023e8a;
   transform: translateY(-1px);
 }
 

@@ -297,7 +297,7 @@
 }
 
 .add-btn {
-  background: #ea9f31;
+  background: #00b5d8;
   font-weight: 600;
 }
 .Add_Bal {
@@ -369,7 +369,7 @@
 }
 
 .modal-card {
-  background: #13192e;
+  background: #0e2b4d;
   border: 1px solid rgba(240, 184, 78, 0.15);
   border-radius: 20px;
   padding: 24px;
@@ -416,7 +416,7 @@
     transition: color 0.2s;
 
     &:hover {
-      color: #ea9f31;
+      color: #00b5d8;
     }
   }
 }
@@ -448,13 +448,13 @@
   margin-bottom: 16px;
 
   .font-mono {
-    color: #ea9f31;
+    color: #00b5d8;
   }
 
   button {
     background: transparent;
     border: none;
-    color: #ea9f31;
+    color: #00b5d8;
     cursor: pointer;
     padding: 4px;
     font-size: 14px;
@@ -483,7 +483,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #ea9f31;
+    color: #00b5d8;
     font-weight: 800;
 
     .text-gray-500 {
@@ -494,7 +494,7 @@
 
   .refresh-icon {
     cursor: pointer;
-    color: #ea9f31;
+    color: #00b5d8;
     font-size: 13px;
     transition: opacity 0.2s;
 
@@ -511,7 +511,7 @@
   span {
     width: 5px;
     height: 5px;
-    background: #ea9f31;
+    background: #00b5d8;
     border-radius: 50%;
     animation: dotBounce 0.6s infinite alternate;
 
@@ -539,8 +539,8 @@
 
 /* ===== Redeem Rules (themed text section) ===== */
 .rules-card {
-  background: linear-gradient(180deg, rgba(234, 159, 49, 0.06) 0%, rgba(11, 15, 26, 0.4) 100%);
-  border: 1px solid rgba(234, 159, 49, 0.18);
+  background: linear-gradient(180deg, rgba(0, 181, 216, 0.06) 0%, rgba(11, 15, 26, 0.4) 100%);
+  border: 1px solid rgba(0, 181, 216, 0.18);
   border-radius: 14px;
   padding: 14px;
   margin-bottom: 16px;
@@ -554,7 +554,7 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ea9f31;
+  color: #00b5d8;
   margin-bottom: 12px;
 
   i {
@@ -596,9 +596,9 @@
   align-items: center;
   justify-content: center;
   font-size: 10px;
-  background: rgba(234, 159, 49, 0.1);
-  border: 1px solid rgba(234, 159, 49, 0.3);
-  color: #ea9f31;
+  background: rgba(0, 181, 216, 0.1);
+  border: 1px solid rgba(0, 181, 216, 0.3);
+  color: #00b5d8;
 }
 
 .rule-text {
@@ -613,7 +613,7 @@
     line-height: 1.4;
 
     strong {
-      color: #ea9f31;
+      color: #00b5d8;
       font-weight: 800;
     }
   }
@@ -628,9 +628,9 @@
 }
 
 .rule-highlight .rule-icon {
-  background: rgba(234, 159, 49, 0.16);
-  border-color: #ea9f31;
-  color: #ea9f31;
+  background: rgba(0, 181, 216, 0.16);
+  border-color: #00b5d8;
+  color: #00b5d8;
 }
 
 .rule-success .rule-icon {
@@ -700,7 +700,7 @@
     }
 
     &:focus {
-      border-color: #ea9f31;
+      border-color: #00b5d8;
     }
   }
 
@@ -756,8 +756,8 @@
 
 .btn-gold-modal {
   width: 100%;
-  background: #ea9f31;
-  color: #2e2206;
+  background: #00b5d8;
+  color: #023e8a;
   border: none;
   border-radius: 12px;
   padding: 16px;

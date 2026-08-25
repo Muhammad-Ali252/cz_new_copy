@@ -2,7 +2,7 @@
 .mobile-header,
 .desktop-header {
   background: linear-gradient(180deg, #131c33 0%, #0a0e1a 60%, #060911 100%);
-  border-bottom: 1px solid rgba(234, 159, 49, 0.22);
+  border-bottom: 1px solid rgba(0, 181, 216, 0.22);
   box-shadow:
     0 4px 18px rgba(0, 0, 0, 0.45),
     0 1px 0 rgba(255, 255, 255, 0.04) inset;
@@ -14,7 +14,7 @@
 
 .landing-header-3d {
   background: linear-gradient(180deg, #131c33 0%, #0a0e1a 60%, #060911 100%);
-  border-bottom: 1px solid rgba(234, 159, 49, 0.22);
+  border-bottom: 1px solid rgba(0, 181, 216, 0.22);
   box-shadow:
     0 4px 18px rgba(0, 0, 0, 0.45),
     0 1px 0 rgba(255, 255, 255, 0.04) inset;
@@ -81,8 +81,8 @@
   transition: all 0.2s ease;
 
   &:hover {
-    color: #ea9f31;
-    border-color: rgba(234, 159, 49, 0.35);
+    color: #00b5d8;
+    border-color: rgba(0, 181, 216, 0.35);
     background: linear-gradient(
       160deg,
       rgba(255, 214, 107, 0.18),
@@ -200,18 +200,18 @@
 }
 
 .bonus-pill-mobile {
-  border-color: #ea9f31;
+  border-color: #00b5d8;
 }
 
 .bonus-amount {
-  color: #ea9f31 !important;
+  color: #00b5d8 !important;
 }
 
 .notification-badge-mobile {
   position: absolute;
   top: 2px;
   right: 2px;
-  background: #ea9f31;
+  background: #00b5d8;
   color: #000;
   font-size: 0.55rem;
   font-weight: 800;
@@ -233,7 +233,7 @@
 .sign-in-btn-mobile {
   background: linear-gradient(155deg, #182136 0%, #0d1220 100%);
   color: #ffffff;
-  border: 1px solid rgba(234, 159, 49, 0.35);
+  border: 1px solid rgba(0, 181, 216, 0.35);
   border-radius: 9px;
   font-size: 0.68rem;
   font-weight: 700;
@@ -246,8 +246,8 @@
   transition: all 0.2s ease;
 
   &:hover {
-    border-color: #ea9f31;
-    color: #ea9f31;
+    border-color: #00b5d8;
+    color: #00b5d8;
     background: rgba(255, 214, 107, 0.08);
   }
 
@@ -257,7 +257,7 @@
 }
 
 .sign-up-btn-mobile {
-  background: linear-gradient(155deg, #ffd66b 0%, #ea9f31 55%, #c4871a 100%);
+  background: linear-gradient(155deg, #ffd66b 0%, #00b5d8 55%, #023e8a 100%);
   color: #1a1303;
   border: 1px solid rgba(255, 226, 160, 0.5);
   border-radius: 9px;
@@ -269,7 +269,7 @@
   cursor: pointer;
   white-space: nowrap;
   box-shadow:
-    0 4px 12px rgba(234, 159, 49, 0.35),
+    0 4px 12px rgba(0, 181, 216, 0.35),
     0 1px 0 rgba(255, 255, 255, 0.45) inset,
     0 -3px 6px rgba(0, 0, 0, 0.2) inset;
   transition: all 0.2s ease;
@@ -278,7 +278,7 @@
     filter: brightness(1.08);
     transform: translateY(-1px);
     box-shadow:
-      0 6px 16px rgba(234, 159, 49, 0.45),
+      0 6px 16px rgba(0, 181, 216, 0.45),
       0 1px 0 rgba(255, 255, 255, 0.45) inset,
       0 -3px 6px rgba(0, 0, 0, 0.2) inset;
   }
@@ -335,7 +335,7 @@
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  background: linear-gradient(155deg, #ffd66b 0%, #ea9f31 55%, #c4871a 100%);
+  background: linear-gradient(155deg, #ffd66b 0%, #00b5d8 55%, #023e8a 100%);
   color: #1a1303;
   font-weight: 900;
   font-size: 12px !important;
@@ -347,7 +347,7 @@
   transition: all 0.2s ease;
   letter-spacing: 0.1em;
   box-shadow:
-    0 4px 14px rgba(234, 159, 49, 0.35),
+    0 4px 14px rgba(0, 181, 216, 0.35),
     0 1px 0 rgba(255, 255, 255, 0.45) inset,
     0 -3px 6px rgba(0, 0, 0, 0.2) inset;
 
@@ -355,7 +355,7 @@
     filter: brightness(1.08);
     transform: translateY(-1px);
     box-shadow:
-      0 6px 18px rgba(234, 159, 49, 0.45),
+      0 6px 18px rgba(0, 181, 216, 0.45),
       0 1px 0 rgba(255, 255, 255, 0.45) inset,
       0 -3px 6px rgba(0, 0, 0, 0.2) inset;
   }
@@ -381,7 +381,7 @@
     0 1px 0 rgba(255, 255, 255, 0.04) inset;
 
   &:hover {
-    border-color: #ea9f31;
+    border-color: #00b5d8;
     transform: translateY(-1px);
   }
 
@@ -414,14 +414,14 @@
 }
 
 .dot-gold {
-  background: #ea9f31;
+  background: #00b5d8;
 }
 
 .bonus-wallet-pill {
-  border-color: #ea9f31;
+  border-color: #00b5d8;
 
   &:hover {
-    border-color: #ea9f31;
+    border-color: #00b5d8;
   }
 }
 
@@ -449,8 +449,8 @@
   transition: all 0.2s ease;
 
   &:hover {
-    color: #ea9f31;
-    border-color: rgba(234, 159, 49, 0.35);
+    color: #00b5d8;
+    border-color: rgba(0, 181, 216, 0.35);
     transform: translateY(-1px);
   }
 
@@ -463,7 +463,7 @@
   position: absolute;
   top: -2px;
   right: -2px;
-  background: #ea9f31;
+  background: #00b5d8;
   color: #fff;
   font-size: 0.55rem;
   font-weight: 700;
@@ -479,7 +479,7 @@
 
 .avatar-btn-desktop {
   background: none;
-  border: 2px solid rgba(234, 159, 49, 0.4);
+  border: 2px solid rgba(0, 181, 216, 0.4);
   border-radius: 30%;
   padding: 0;
   cursor: pointer;
@@ -488,11 +488,11 @@
   height: 40px;
   box-shadow:
     0 3px 10px rgba(0, 0, 0, 0.4),
-    0 0 8px rgba(234, 159, 49, 0.2);
+    0 0 8px rgba(0, 181, 216, 0.2);
   transition: all 0.2s ease;
 
   &:hover {
-    border-color: #ea9f31;
+    border-color: #00b5d8;
     transform: translateY(-1px);
   }
 }
@@ -510,7 +510,7 @@
   top: 3.5rem;
   width: 220px;
   background: linear-gradient(165deg, #131c33 0%, #0a0e1a 60%, #060911 100%);
-  border: 1px solid rgba(234, 159, 49, 0.25);
+  border: 1px solid rgba(0, 181, 216, 0.25);
   border-radius: 12px;
   box-shadow:
     0 12px 36px rgba(0, 0, 0, 0.55),
@@ -574,7 +574,7 @@
 .sign-in-btn-desktop {
   background: linear-gradient(155deg, #182136 0%, #0d1220 100%);
   color: #ffffff;
-  border: 1px solid rgba(234, 159, 49, 0.35);
+  border: 1px solid rgba(0, 181, 216, 0.35);
   border-radius: 10px;
   font-size: 0.7rem;
   font-weight: 700;
@@ -592,8 +592,8 @@
   }
 
   &:hover {
-    border-color: #ea9f31;
-    color: #ea9f31;
+    border-color: #00b5d8;
+    color: #00b5d8;
     background: rgba(255, 214, 107, 0.08);
   }
 
@@ -603,7 +603,7 @@
 }
 
 .sign-up-btn-desktop {
-  background: linear-gradient(155deg, #ffd66b 0%, #ea9f31 55%, #c4871a 100%);
+  background: linear-gradient(155deg, #ffd66b 0%, #00b5d8 55%, #023e8a 100%);
   color: #1a1303;
   border: 1px solid rgba(255, 226, 160, 0.5);
   border-radius: 12px;
@@ -615,7 +615,7 @@
   cursor: pointer;
   white-space: nowrap;
   box-shadow:
-    0 4px 14px rgba(234, 159, 49, 0.35),
+    0 4px 14px rgba(0, 181, 216, 0.35),
     0 1px 0 rgba(255, 255, 255, 0.45) inset,
     0 -3px 6px rgba(0, 0, 0, 0.2) inset;
   transition: all 0.2s ease;
@@ -629,7 +629,7 @@
     filter: brightness(1.08);
     transform: translateY(-1px);
     box-shadow:
-      0 6px 18px rgba(234, 159, 49, 0.45),
+      0 6px 18px rgba(0, 181, 216, 0.45),
       0 1px 0 rgba(255, 255, 255, 0.45) inset,
       0 -3px 6px rgba(0, 0, 0, 0.2) inset;
   }
@@ -645,7 +645,7 @@
   overflow: hidden;
   white-space: nowrap;
   position: relative;
-  background: #0b0f1a;
+  background: #0a1f33;
   color: white;
 }
 
@@ -679,7 +679,7 @@
 }
 
 .modal-gradient-wrapper {
-  background: linear-gradient(135deg, #ea9f31 0%, #6b5110 100%);
+  background: linear-gradient(135deg, #00b5d8 0%, #6b5110 100%);
   padding: 2px;
   border-radius: 18px;
   width: 90%;
@@ -775,7 +775,7 @@
 }
 
 .step-number {
-  background: #ea9f31;
+  background: #00b5d8;
   color: #000;
   width: 24px;
   height: 24px;
@@ -791,18 +791,18 @@
   border-radius: 13px;
   cursor: pointer;
   transition: 0.3s ease;
-  background: #ea9f31;
+  background: #00b5d8;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #050811;
+  color: #0A1F33;
   font-weight: 600;
   border: none;
   padding: 2px;
   width: 100%;
 
   &:hover {
-    background-color: #ea9f31;
+    background-color: #00b5d8;
     box-shadow: 0 0 15px rgba(234, 179, 8, 0.3);
     outline: none;
   }

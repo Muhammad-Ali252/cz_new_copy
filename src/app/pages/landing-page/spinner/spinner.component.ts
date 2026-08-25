@@ -182,7 +182,7 @@ export class SpinnerComponent {
     'seg-02': '#10B981', // emerald
     'seg-03': '#38BDF8', // sky
     'seg-04': '#8B5CF6', // violet
-    'seg-05': '#EA9F31', // yellow
+    'seg-05': '#00B5D8', // yellow
     'seg-06': '#84CC16', // lime
     'seg-07': '#06B6D4', // cyan
     'seg-08': '#FB923C', // orange

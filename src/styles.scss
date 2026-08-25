@@ -41,7 +41,7 @@
 }
 
 .swal2-popup {
-  background: #06090d !important;
+  background: #0a1f33 !important;
   /* Same as app modal */
   color: var(--text) !important;
   border-radius: 1.5rem !important;
@@ -49,7 +49,7 @@
   padding: 1.5rem !important;
   /* p-6 */
   box-shadow:
-    0 0 0 1px #a07824,
+    0 0 0 1px #00b5d8,
     0 4px 12px rgba(0, 0, 0, 0.55) !important;
   max-width: 29rem !important;
   /* w-[32rem] */
@@ -77,8 +77,8 @@
   height: 6px !important;
   border-bottom-left-radius: 1.5rem !important;
   border-bottom-right-radius: 1.5rem !important;
-  background: #ea9f31 !important;
-  box-shadow: 0 6px 18px rgba(234, 159, 49, 0.18) !important;
+  background: #00b5d8 !important;
+  box-shadow: 0 6px 18px rgba(0, 181, 216, 0.18) !important;
   z-index: 2100 !important;
   will-change: width !important;
   transition: width 0.1s linear !important;
@@ -90,7 +90,7 @@
   top: 0;
   bottom: 0;
   width: 100%;
-  background: #ea9f31;
+  background: #00b5d8;
   border-bottom-left-radius: inherit;
   border-bottom-right-radius: inherit;
   box-shadow: inherit;
@@ -111,7 +111,7 @@
   right: 0;
   top: -4px;
   height: 4px;
-  background: rgba(234, 159, 49, 0.15);
+  background: rgba(0, 181, 216, 0.15);
   border-radius: inherit;
   pointer-events: none;
 }
@@ -133,14 +133,14 @@
   transition: 0.3s ease;
   background: linear-gradient(
     to bottom right,
-    #ea9f31 0%,
-    #c4871a 30%
+    #00b5d8 0%,
+    #023e8a 30%
   ) !important;
-  background-color: rgba(234, 159, 49, 0.2);
+  background-color: rgba(0, 181, 216, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #050811;
+  color: #0A1F33;
   /* smaller button */
   border-radius: 0.5rem !important;
   /* rounded-md */
@@ -195,7 +195,7 @@
 .swal2-styled.swal2-cancel {
   background: transparent !important;
   color: #fff !important;
-  border: 1px solid rgba(234, 159, 49, 0.3) !important;
+  border: 1px solid rgba(0, 181, 216, 0.3) !important;
   border-radius: 0.75rem !important;
   padding: 0.6rem 1.1rem !important;
 }
@@ -206,30 +206,30 @@
 
 :root {
   --font-family: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
-  --nav-Background: #0b0f1a;
+  --nav-Background: #0a1f33;
   --text: #ffffff;
   --text-black: #1d1c1c;
   --text-light: #c3b8c8;
-  --background: #0a0e1f;
-  --gradient: #ea9f31;
-  --active: #ea9f31;
-  --active-hover: #c4871a;
-  --button-back: #ea9f31;
-  --spinner-back: rgba(10, 14, 31, 0.89);
-  --darkGradient: linear-gradient(180deg, #1a1200 0%, #0d111c 100%);
-  --card-back: rgba(13, 17, 28, 0.85);
-  --landing-back: #0a0f1a;
-  --landing-card: #0d111c;
-  --main-color2: #ea9f31;
-  --card-back2: #c4871a;
+  --background: #0a1f33;
+  --gradient: #00b5d8;
+  --active: #00b5d8;
+  --active-hover: #023e8a;
+  --button-back: #00b5d8;
+  --spinner-back: rgba(10, 31, 51, 0.89);
+  --darkGradient: linear-gradient(180deg, #0a1f33 0%, #0e2b4d 100%);
+  --card-back: rgba(14, 43, 77, 0.85);
+  --landing-back: #0a1f33;
+  --landing-card: #0e2b4d;
+  --main-color2: #00b5d8;
+  --card-back2: #023e8a;
 
   .btn-primary {
     @apply --button font-semibold py-2 px-14 rounded-md shadow-md transition;
-    background: #ea9f31;
+    background: #00b5d8;
   }
 
   .btn-outline {
-    @apply relative text-[#EA9F31] py-2 px-14 rounded-md transition overflow-hidden;
+    @apply relative text-[#00B5D8] py-2 px-14 rounded-md transition overflow-hidden;
 
     background: transparent;
     z-index: 1;
@@ -241,7 +241,7 @@
     inset: 0;
     padding: 2px;
     border-radius: 0.375rem;
-    background: #ea9f31;
+    background: #00b5d8;
 
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
@@ -256,18 +256,18 @@
   border-radius: 13px;
   cursor: pointer;
   transition: 0.3s ease;
-  background: #ea9f31;
+  background: #00b5d8;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #050811;
+  color: #0A1F33;
   font-weight: 600;
 }
 
 .--button:hover,
 .--button:focus {
-  background: #c4871a;
-  box-shadow: 0 0 10px rgba(234, 159, 49, 0.3);
+  background: #023e8a;
+  box-shadow: 0 0 10px rgba(0, 181, 216, 0.3);
   outline: none;
 }
 
@@ -285,7 +285,7 @@
 }
 
 .--gradient-icon {
-  background: linear-gradient(to bottom right, #ea9f31 20%, #6b5110 50%);
+  background: linear-gradient(to bottom right, #00b5d8 20%, #023e8a 50%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -298,7 +298,7 @@
 }
 
 body {
-  background-color: #080F2D;
+  background-color: #0A1F33;
   //background-color: #111;
   color: var(--text);
   font-family: var(--font-family);
@@ -317,7 +317,7 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #c4871a;
+  background-color: #023e8a;
   border-radius: 4px;
 }
 
@@ -474,8 +474,8 @@ body {
   // -webkit-animation-duration: 0.4s !important;
   // animation-name: animatetop !important;
   // animation-duration: 0.4s !important;
-  // background-color: #13192e !important;
-  background: linear-gradient(180deg, #0a0f1a 0%, #0d111c 100%);
+  // background-color: #0e2b4d !important;
+  background: linear-gradient(180deg, #0a1f33 0%, #0e2b4d 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
@@ -491,7 +491,7 @@ body {
   left: 25%;
   right: 25%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #ea9f31, transparent);
+  background: linear-gradient(90deg, transparent, #00b5d8, transparent);
 }
 
 @media (max-width: 800px) {
@@ -511,7 +511,7 @@ body {
     bottom: 10vh;
     // top: 0vh;
     min-height: 20dvh;
-    background-color: #13192e !important;
+    background-color: #0e2b4d !important;
     transform: translateY(100%);
     opacity: 0;
     transition:

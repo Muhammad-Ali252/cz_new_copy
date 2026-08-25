@@ -81,7 +81,7 @@ export class LotteryMainComponent implements OnInit {
     return status === 'Open'
       ? 'bg-green-600 text-white hover:bg-green-700'
       : status === 'Close'
-        ? 'bg-yellow-500 text-black hover:bg-yellow-600'
+        ? 'bg-cyan-500 text-black hover:bg-sky-600'
         : 'bg-blue-600 text-white hover:bg-blue-700';
   }
 
