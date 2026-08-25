@@ -430,14 +430,28 @@
 }
 
 .hex-logo {
-  width: 38px;
-  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #2a2318 0%, #1a1814 100%);
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  border: 1.5px solid rgba(229, 178, 54, 0.45);
+
+  .hex-logo-img {
+    height: 30px;
+    width: auto;
+    max-width: 110px;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.header-divider {
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+// ApplePay icon in payment method list is a black glyph by default; force it white
+.pm-icon-box img.apple-pay-icon {
+  filter: brightness(0) invert(1);
 }
 
 // Payment method list
