@@ -555,12 +555,7 @@
   font-size: 0.95rem;
   font-weight: 800;
   color: var(--d0);
-  background: linear-gradient(
-    135deg,
-    var(--gold-lt),
-    var(--gold) 60%,
-    var(--gold-dk)
-  );
+  background: linear-gradient(135deg, #00c2e0, var(--gold) 55%, #17a2a8);
   border: none;
   border-radius: 12px;
   cursor: pointer;
