@@ -557,9 +557,7 @@
         <div class="mobile-tx-left">
           <span class="type-index">{{ i + 1 }}</span>
           <div class="mobile-tx-info">
-            <span class="mobile-tx-method">{{
-              tx.type === "credit" ? "CRYPTOCURRENCY" : (tx.source | uppercase)
-            }}</span>
+            <span class="mobile-tx-method">{{ tx.type | titlecase }} by {{ tx.source }}</span>
             <span class="mobile-tx-request" *ngIf="tx.typesofRequest">
               <span class="req-tag req-tag--mobile"
                 [class.req-balance]="tx.typesofRequest?.toLowerCase() === 'balance'"
