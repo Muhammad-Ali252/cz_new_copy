@@ -14,8 +14,8 @@ export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
   //    console.log('HTTP Error Status:', error.status);
  
       if (error.status === 401) {
-        errorService.showAlert('warning', 'Session expired. Please login again.');
-        router.navigate(['/login']);   // optional redirect
+        // errorService.showAlert('warning', 'Session expired. Please login again.');
+        // router.navigate(['/login']);   // optional redirect
       }
 
       if (error.status === 404) {
