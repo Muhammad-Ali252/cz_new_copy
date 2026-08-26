@@ -50,6 +50,7 @@ import { firstValueFrom } from 'rxjs';
 })
 export class SpinnerComponent implements OnInit, OnDestroy {
   @Input() showHeaderSection: boolean = true;
+  @Input() requireLogin: boolean = false;
   @Output() spinEnd = new EventEmitter<string>();
 
   isAmountCredited: boolean = true;
@@ -327,6 +328,18 @@ export class SpinnerComponent implements OnInit, OnDestroy {
   private readonly BALANCE_TTL_MS = 15000;
 
   async ngOnInit(): Promise<void> {
+    if (this.requireLogin) {
+      // Guest preview: show a static, fully-populated wheel without hitting
+      // any authenticated APIs. Spinning is redirected to login instead.
+      this.isBalanceSufficient = true;
+      this.isSpinAllowed = true;
+      this.freeSpinAvailable = false;
+      this.fresspinWindowIsOpen = true;
+      this.segments = this.baseSegments.map((s) => ({ ...s }));
+      this.cdr.detectChanges();
+      return;
+    }
+
     try {
       const saved = this.GameService.getTotalBalance?.();
       if (saved !== undefined && saved !== null) {
@@ -376,6 +389,19 @@ export class SpinnerComponent implements OnInit, OnDestroy {
   }
 
   private async updateSegmentValues(): Promise<void> {
+    if (this.requireLogin) {
+      const selectedRaw = parseFloat(this.spinAmount) || 5;
+      const allowed = [1, 2, 3, 4, 5, 10, 15, 20];
+      const selectedAmount = allowed.includes(selectedRaw) ? selectedRaw : 5;
+      const mapped =
+        this.amountSegmentMap[selectedAmount] || this.amountSegmentMap[5];
+      this.segments = mapped.map((s) => ({ ...s }));
+      this.isBalanceSufficient = true;
+      this.isSpinAllowed = true;
+      this.cdr.detectChanges();
+      return;
+    }
+
     // If free spin is available, show free spin values
     if (this.freeSpinAvailable) {
       this.updateSegmentsForFreeSpin();
@@ -666,6 +692,11 @@ export class SpinnerComponent implements OnInit, OnDestroy {
   isBalanceSufficient: boolean = false;
 
   async freeSpin() {
+    if (this.requireLogin) {
+      this.router.navigate(['/login']);
+      return;
+    }
+
     // If free spin is available, execute free spin instead of paid spin
     if (this.freeSpinAvailable) {
       this.executeFreeSpin();
@@ -1204,6 +1235,11 @@ export class SpinnerComponent implements OnInit, OnDestroy {
   onCentralHubClick(event: Event): void {
     event?.preventDefault?.();
     event?.stopPropagation?.();
+
+    if (this.requireLogin) {
+      this.router.navigate(['/login']);
+      return;
+    }
 
     if (this.isSpinning || !this.spinAmount || !this.isSpinAllowed) {
       return;
