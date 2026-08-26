@@ -19,11 +19,11 @@ export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
       }
 
       if (error.status === 404) {
-        errorService.showAlert('warning', 'Resource not found.');
+        // errorService.showAlert('warning', 'Resource not found.');
       }
 
       if (error.status === 500) {
-        errorService.showAlert('error', 'Server error occurred.');
+        // errorService.showAlert('error', 'Server error occurred.');
       }
 
       return throwError(() => error);
