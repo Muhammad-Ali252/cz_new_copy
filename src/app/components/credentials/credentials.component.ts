@@ -234,6 +234,11 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     this.Gameservice.getTriggerUpdatedGamesObservable().subscribe(() => {
       this.getSelectedGameData();
     });
+
+    if (localStorage.getItem('autoOpenChangePassword') === 'true') {
+      localStorage.removeItem('autoOpenChangePassword');
+      this.openPasswordAccountModal();
+    }
   }
   ngOnDestroy() {
     this.destroy$.next();

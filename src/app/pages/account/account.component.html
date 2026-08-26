@@ -17,14 +17,81 @@
   <div *ngIf="viewMode == 'grid'">
     <div #accountGrid (scroll)="onGridViewScroll()" class="games-grid"
       *ngIf="filteredAccounts().length > 0; else noRecord">
-      <app-game-card
+      <div
+        class="acct-card"
         *ngFor="let account of filteredAccounts()"
-        [game]="resolveGame(account.GameName)"
-        statusLabel="ACTIVE"
-        [statusActive]="true"
-        [rotate]="true"
-        (cardClick)="redirectionToCredentials(account)"
-      ></app-game-card>
+        [ngStyle]="{
+          '--acct-clr1': resolveGame(account.GameName)?.bgclr || '#00B5D8',
+          '--acct-clr2': resolveGame(account.GameName)?.color2 || '#023E8A'
+        }"
+      >
+        <div class="acct-card-header">
+          <img
+            [src]="resolveGame(account.GameName)?.image || getGameImage(account.GameName)"
+            [alt]="account.GameName"
+            class="acct-card-logo"
+          />
+          <span class="acct-card-title">{{ account.GameName }}</span>
+        </div>
+
+        <div class="acct-card-row">
+          <span class="acct-card-row-label">USER NAME:</span>
+          <span class="acct-card-row-value">{{ account.PlayerName }}</span>
+          <fa-icon
+            [icon]="copy"
+            class="acct-card-icon-btn"
+            (click)="CopyToClipBoard(account.PlayerName)"
+          ></fa-icon>
+        </div>
+
+        <div class="acct-card-row">
+          <span class="acct-card-row-label">PASSWORD:</span>
+          <span class="acct-card-row-value">{{
+            account.isPasswordVisible ? account.PlayerPassword : '••••••••'
+          }}</span>
+          <fa-icon
+            [icon]="account.isPasswordVisible ? eyeSlash : eye"
+            class="acct-card-icon-btn"
+            (click)="togglePasswordVisibility(account)"
+          ></fa-icon>
+          <fa-icon
+            [icon]="copy"
+            class="acct-card-icon-btn"
+            (click)="CopyToClipBoard(account.PlayerPassword)"
+          ></fa-icon>
+        </div>
+
+        <div class="acct-card-actions">
+          <button
+            type="button"
+            class="acct-btn acct-btn-dark"
+            (click)="changePasswordForAccount(account)"
+          >
+            <i class="fas fa-key"></i> Change Password
+          </button>
+          <button
+            type="button"
+            class="acct-btn acct-btn-primary"
+            (click)="redirectionToCredentials(account)"
+          >
+            <i class="fas fa-play"></i> Play Game
+          </button>
+          <button
+            type="button"
+            class="acct-btn acct-btn-dark"
+            (click)="RedirectToRedeem(account.GameName)"
+          >
+            <i class="fas fa-minus"></i> Redeem
+          </button>
+          <button
+            type="button"
+            class="acct-btn acct-btn-dark"
+            (click)="openAddScoreModal(account.GameName)"
+          >
+            <i class="fas fa-plus"></i> Add Score
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 

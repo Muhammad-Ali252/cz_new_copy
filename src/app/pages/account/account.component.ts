@@ -39,7 +39,6 @@ import { ToastrService } from 'ngx-toastr';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
 import { GameService } from '../../Services/game.service';
 import { AddRedeemComponent } from '../../common/add-redeem/add-redeem.component';
-import { GameCardComponent } from '../../components/game-card/game-card.component';
 import { Router } from '@angular/router';
 
 @Component({
@@ -52,7 +51,6 @@ import { Router } from '@angular/router';
     LoaderComponent,
     ReactiveFormsModule,
     AddRedeemComponent,
-    GameCardComponent,
   ],
   templateUrl: './account.component.html',
   styleUrl: './account.component.scss',
@@ -453,6 +451,11 @@ export class AccountComponent {
       this._gameService.setGameData(matchedGameDetails);
       this.RedirectToUrl('/dashboard/credentials');
     }
+  }
+
+  changePasswordForAccount(details: any) {
+    localStorage.setItem('autoOpenChangePassword', 'true');
+    this.redirectionToCredentials(details);
   }
 
   selectedPlayerId: number = 0;
