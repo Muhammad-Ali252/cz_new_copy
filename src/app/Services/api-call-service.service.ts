@@ -1,33 +1,38 @@
 
-import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';
+
+
+
+import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, shareReplay } from 'rxjs/operators';
-import { CryptooService } from './cryptoo.service';
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { CryptooService } from './cryptoo.service'; // Ensure this path matches your file structure
 
 @Injectable({
   providedIn: 'root',
 })
 export class ApiCallService {
-  private http = inject(HttpClient);
-  private crypto = inject(CryptooService);
-
-  // private baseRoute = 'https://154.38.161.3:44364/api/';
-    private baseRoute = 'https://cz.lessonplay.win/api/';
+    
+    private baseRoute = 'https://154.38.161.3:44364/api/';
+    // private baseRoute = 'https://cz.lessonplay.win/api/';
+  constructor(
+    private http: HttpClient,
+    private crypto: CryptooService // Injecting the time-based crypto engine
+  ) {}
 
   /**
-   * Reusable Helper to generate headers with Dynamic Crypto Security & Token
+   * Helper to construct headers with dynamic time-based HMAC validation signatures
    */
   private getHeaders(payload: any, useToken: boolean): HttpHeaders {
-    // 1. Generate security headers matching key rotation logic
+    // 1. Generate rolling dynamic signatures
     const cryptoHeaders = this.crypto.generateSecurityHeaders(payload);
 
     let headerConfig: { [key: string]: string } = {
       'Content-Type': 'application/json',
-      ...cryptoHeaders 
+      ...cryptoHeaders
     };
 
-    // 2. Fetch auth token if route is protected
+    // 2. Safely grab and append Bearer token if required
     if (useToken) {
       const token = localStorage.getItem('token');
       if (token) {
@@ -38,55 +43,90 @@ export class ApiCallService {
     return new HttpHeaders(headerConfig);
   }
 
-  /**
-   * Error Handler
-   */
-  public handleError(error: HttpErrorResponse) {
-    return throwError(() => error);
-  }
-
   /* ==========================================
       POST CALLS
      ========================================== */
-  PostCallWithoutToken(Payload: any, apiroute: string): Observable<any> {
+  PostCallWithoutToken<T = any>(Payload: any, apiroute: string): Observable<T> {
     const headers = this.getHeaders(Payload, false);
+    const finalroute = this.baseRoute + apiroute;
     return this.http
-      .post<any>(`${this.baseRoute}${apiroute}`, Payload, { headers })
-      .pipe(catchError(this.handleError));
+      .post<T>(finalroute, Payload, { headers })
+      .pipe(catchError(this.handleError), shareReplay());
   }
 
-  PostCallWithToken(Payload: any, apiroute: string): Observable<any> {
+  PostCallWithToken<T = any>(Payload: any, apiroute: string): Observable<T> {
     const headers = this.getHeaders(Payload, true);
+    const finalroute = this.baseRoute + apiroute;
     return this.http
-      .post<any>(`${this.baseRoute}${apiroute}`, Payload, { headers })
-      .pipe(catchError(this.handleError));
+      .post<T>(finalroute, Payload, { headers })
+      .pipe(catchError(this.handleError), shareReplay());
   }
 
   /* ==========================================
       GET CALLS
      ========================================== */
-  GetCallWithoutToken(apiroute: string): Observable<any> {
-    // Pass null payload to reflect empty request body matching .NET's read stream
+  GetCallWithoutToken<T = any>(apiroute: string): Observable<T> {
     const headers = this.getHeaders(null, false);
+    const apiurl = this.baseRoute + apiroute;
     return this.http
-      .get<any>(`${this.baseRoute}${apiroute}`, { headers })
-      .pipe(catchError(this.handleError));
+      .get<T>(apiurl, { headers })
+      .pipe(catchError(this.handleError), shareReplay());
   }
 
-  GetCallWithToken(apiroute: string): Observable<any> {
+  GetCallWithToken<T = any>(apiroute: string): Observable<T> {
     const headers = this.getHeaders(null, true);
+    const apiurl = this.baseRoute + apiroute;
     return this.http
-      .get<any>(`${this.baseRoute}${apiroute}`, { headers })
-      .pipe(catchError(this.handleError));
+      .get<T>(apiurl, { headers })
+      .pipe(catchError(this.handleError), shareReplay());
   }
 
   /* ==========================================
       DELETE CALLS
      ========================================== */
-  DeleteCallWithToken(apiroute: string): Observable<any> {
-    const headers = this.getHeaders(null, true);
+  DeleteCallWithoutToken<T = any>(apiroute: string): Observable<T> {
+    const headers = this.getHeaders(null, false);
+    const apiurl = this.baseRoute + apiroute;
     return this.http
-      .delete<any>(`${this.baseRoute}${apiroute}`, { headers })
+      .delete<T>(apiurl, { headers })
       .pipe(catchError(this.handleError), shareReplay());
+  }
+
+  DeleteCallWithToken<T = any>(apiroute: string): Observable<T> {
+    const headers = this.getHeaders(null, true);
+    const apiurl = this.baseRoute + apiroute;
+    return this.http
+      .delete<T>(apiurl, { headers })
+      .pipe(catchError(this.handleError), shareReplay());
+  }
+
+  /* ==========================================
+      PUT CALLS
+     ========================================== */
+  PutCallWithoutToken<T = any>(Payload: any, apiroute: string): Observable<T> {
+    const headers = this.getHeaders(Payload, false);
+    const finalroute = this.baseRoute + apiroute;
+    return this.http
+      .put<T>(finalroute, Payload, { headers })
+      .pipe(catchError(this.handleError), shareReplay());
+  }
+
+  PutCallWithToken<T = any>(Payload: any, apiroute: string): Observable<T> {
+    const headers = this.getHeaders(Payload, true);
+    const finalroute = this.baseRoute + apiroute;
+    return this.http
+      .put<T>(finalroute, Payload, { headers })
+      .pipe(catchError(this.handleError), shareReplay());
+  }
+
+  /* ==========================================
+      ERROR HANDLING
+     ========================================== */
+  /**
+   * Changed from "private" to "public" to prevent TS2341 compilation errors 
+   * when components access this helper directly.
+   */
+  public handleError(error: HttpErrorResponse) {
+    return throwError(() => error);
   }
 }
