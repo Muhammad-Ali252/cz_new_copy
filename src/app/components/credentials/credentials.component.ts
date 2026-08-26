@@ -99,6 +99,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
   showCaptchaModal = false;
   showDeleteAccountModal = false;
   showDeleteConfirmModal = false;
+  showPasswordAccountModal = false;
   showicon = faEye;
   hideicon = faEyeSlash;
   totalBalance: string = '100';
@@ -978,6 +979,49 @@ export class CredentialsComponent implements OnInit, OnDestroy {
 
   closeDeleteConfirmModal() {
     this.showDeleteConfirmModal = false;
+  }
+
+  openPasswordAccountModal() {
+    this.showPasswordAccountModal = !this.showPasswordAccountModal;
+  }
+
+  cpPayload() {
+    return {
+      gameName: this.gameName,
+      customerID: this.getCustomerID(),
+      playerUserName: this.playerName,
+      playerPassword: '',
+      rechargeBalance: 0,
+      gameId: this.selectedGameData?.systemgameid ?? this.selectedGameData?.GameId,
+      panelId: this.selectedGameData?.PanelId,
+    };
+  }
+
+  changePassword() {
+    this.loaderService.show();
+    const payload = this.cpPayload();
+    if (payload.playerPassword == '') {
+      payload.playerPassword = this.generateGameIdentifier(payload.gameName);
+    }
+
+    this.apicallservice
+      .PostCallWithToken(payload, 'AddGameScore/ChangePlayerPasswordFromPanel')
+      .subscribe({
+        next: (response) => {
+          this.loaderService.hide();
+          if (response && response.responseCode === 200) {
+            this.getSelectedGameData();
+            this.getGameAccount();
+            this.showPasswordAccountModal = false;
+          } else {
+            this.ErroHandling.handleResponseError(response);
+          }
+        },
+        error: (error) => {
+          this.loaderService.hide();
+          this.ErroHandling.handleHttpError(error);
+        },
+      });
   }
 
   deleteAccount() {
