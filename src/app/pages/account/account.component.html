@@ -72,21 +72,21 @@
           <button
             type="button"
             class="acct-btn acct-btn-primary"
-            (click)="redirectionToCredentials(account)"
+           (click)="playGame(account.GameName || '')"
           >
             <i class="fas fa-play"></i> Play Game
           </button>
           <button
             type="button"
             class="acct-btn acct-btn-dark"
-            (click)="RedirectToRedeem(account.GameName)"
+             (click)="redirectionToCredentials(account)"
           >
             <i class="fas fa-minus"></i> Redeem
           </button>
           <button
             type="button"
             class="acct-btn acct-btn-dark"
-            (click)="openAddScoreModal(account.GameName)"
+            (click)="redirectionToCredentials(account)"
           >
             <i class="fas fa-plus"></i> Add Score
           </button>
