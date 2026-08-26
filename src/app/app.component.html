@@ -6,6 +6,7 @@
   <div *ngIf="!showSplashScreen" class="content-wrap">
     <app-header
       *ngIf="shouldshowheader()"
+      [mode]="headerMode()"
       (openChatFromHeader)="openChatHandler()"
     ></app-header>
 

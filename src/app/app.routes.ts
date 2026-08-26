@@ -40,6 +40,7 @@ import { PrivacyPolicyComponent } from './pages/landing-page/privacy-policy/priv
 import { QuickGamesComponent } from './pages/quick-games/quick-games.component';
 import { PlayerlevelComponent } from './pages/playerlevel/playerlevel.component';
 import { AccountNewPasswordComponent } from './pages/account-new-password/account-new-password.component';
+import { UnsubmailComponent } from './pages/unsubmail/unsubmail.component';
 export const routes: Routes = [
   // {
   //   path: '',
@@ -159,6 +160,10 @@ export const routes: Routes = [
   {
     path: 'account-new-password',
     component: AccountNewPasswordComponent,
+  },
+  {
+    path: 'checkunsub',
+    component: UnsubmailComponent,
   },
 
   {

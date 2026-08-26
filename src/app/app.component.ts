@@ -679,6 +679,16 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
       this.showSplashScreen
     );
   }
+
+  isCheckRoute(): boolean {
+    const currentUrl = this.router.url.split('?')[0];
+    const path = currentUrl.startsWith('/') ? currentUrl.slice(1) : currentUrl;
+    return path.startsWith('check');
+  }
+
+  headerMode(): 'dashboard' | 'landing' {
+    return this.isCheckRoute() ? 'landing' : 'dashboard';
+  }
   get token(): string | null {
     // if (this.isBrowser) {
     const token = localStorage.getItem('token');
