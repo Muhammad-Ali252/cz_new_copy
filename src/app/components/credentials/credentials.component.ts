@@ -483,19 +483,30 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     this.AddScorePayload().capatchaCode = '';
   }
   AddScorePayload() {
-    // 1.
-    const bisOfferData = localStorage.getItem('bis_offer');
-    const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
+    // // 1.
+    // const bisOfferData = localStorage.getItem('bis_offer');
+    // const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
 
-    // 2.
-    const selectedGame = offerList.find(
-      (game: any) => game.GameName === this.gameName,
-    );
-    this.selectedGame = selectedGame;
-    // 3.
-    const gameId = selectedGame ? selectedGame.GameId : 0;
+    // // 2.
+    // const selectedGame = offerList.find(
+    //   (game: any) => game.GameName === this.gameName,
+    // );
+    // this.selectedGame = selectedGame;
+    // // 3.
+    // const gameId = selectedGame ? selectedGame.GameId : 0;
 
-    // 1
+    // // 1
+    // const bisPlayerData = localStorage.getItem('bis_data');
+    // const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
+
+    // // 2.
+    // const selectedplayer = playerList.find(
+    //   (player: any) => player.GameName === this.gameName,
+    // );
+
+    // // 3.
+    // const panelId = selectedplayer ? selectedplayer.PanelId : 0;
+        // 1
     const bisPlayerData = localStorage.getItem('bis_data');
     const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
 
@@ -505,6 +516,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     );
 
     // 3.
+    const gameId = selectedplayer ? selectedplayer.systemgameid : 0;
     const panelId = selectedplayer ? selectedplayer.PanelId : 0;
     return {
       gameName: this.gameName || 0,
@@ -568,7 +580,8 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     // payload.addScore = this.updatedGivenScore;
     // payload.capatchaCode = this.captchaForm?.value?.captcha?.toString() || '';
     this.closePaymentModal();
-    if (this.selectedGame.IsOnUpdate == 'True') {
+    if (this.IsOnUpdate || this.selectedGame?.IsOnUpdate == 'True') {
+      this.loaderService.hide();
       this.ErroHandling.showAlert(
         'warning',
         'Game is under update!. Please try again later.',
