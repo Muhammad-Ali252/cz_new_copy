@@ -262,37 +262,29 @@ export class SpinnerComponent implements OnInit, OnDestroy {
     return `${this.midAngle(i) + 90}deg`;
   }
 
-  // --- Prize artwork rendered on each wedge (reference uses per-segment images) ---
-  private readonly IMAGE_SIZE = 19;
+  // --- Prize icon rendered on each wedge ---
+  // Static prize-art images had dollar amounts baked into the picture, which
+  // drifted out of sync with the wedge's actual (dynamic) prize text. Themed
+  // glyphs carry no amount of their own, so they can never mismatch the text.
+  private readonly ICON_GLYPHS: Record<string, string> = {
+    heroTrophy: '🏆',
+    ionDiamond: '💎',
+    hugeMoneyBag02: '💰',
+    heroCurrencyDollar: '💵',
+    heroGift: '🎁',
+  };
 
-  // Downloaded prize artwork (public/Images/Spinner). Reused across the 10 wedges
-  // for now — swap these out per-segment later without touching the geometry.
-  private readonly SPINNER_IMG_BASE = '/Images/Spinner/';
-  wheelImages: string[] = [
-    'prize_57750614-ae7d-43be-a151-5865b58abba9_df67e3509cef4dc69dc401c2d52b51e7.webp', // $1
-    'prize_38b5d6eb-f2de-4905-88e5-217004a13af3_19db33966e744581afc7f63a3ddef9e2.webp', // $2
-    'prize_e9cfd4df-61b0-4ca8-a4b5-edda3e9c4623_6aefbb6593df4d1da22414c331e7d635.webp', // $3
-    'prize_9753e2d8-9915-4741-8979-9666323be2a6_c957eb4140264c11a6c692cf78662d5c.webp', // $4
-    'prize_1d73b9f7-e9c1-4d9f-abb8-63498a1d8e61_acf51b231ff04578adf0b815268bdd39.webp', // $10
-    'prize_3981d4d5-9b69-4679-b12d-697f03b6c23c_c89f3503a5ec4b9ab989f283e1a14d70.webp', // $100
-    'prize_58803e3b-71af-4e7c-bf06-1cb714e15c0e_cc9340f3b49a47f49661f3200f54944f.webp', // Better Luck
-    'prize_57750614-ae7d-43be-a151-5865b58abba9_df67e3509cef4dc69dc401c2d52b51e7.webp', // $1 (reuse)
-    'prize_38b5d6eb-f2de-4905-88e5-217004a13af3_19db33966e744581afc7f63a3ddef9e2.webp', // $2 (reuse)
-    'prize_e9cfd4df-61b0-4ca8-a4b5-edda3e9c4623_6aefbb6593df4d1da22414c331e7d635.webp', // $3 (reuse)
-  ];
-
-  segImage(i: number): string {
+  segIcon(i: number): string {
     const seg = this.segments[i];
-    const file = seg?.image ?? this.wheelImages[i % this.wheelImages.length];
-    return this.SPINNER_IMG_BASE + file;
+    return this.ICON_GLYPHS[seg?.icon ?? ''] ?? '💰';
   }
 
-  imageX(i: number): number {
-    return this.polar(this.ICON_R, this.midAngle(i)).x - this.IMAGE_SIZE / 2;
+  iconX(i: number): number {
+    return this.polar(this.ICON_R, this.midAngle(i)).x;
   }
 
-  imageY(i: number): number {
-    return this.polar(this.ICON_R, this.midAngle(i)).y - this.IMAGE_SIZE / 2;
+  iconY(i: number): number {
+    return this.polar(this.ICON_R, this.midAngle(i)).y;
   }
 
   imageTransform(i: number): string {
@@ -736,6 +728,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
     document.body.style.pointerEvents = 'none';
     this.highlightedIndex = null;
     if (this.highlightTimeout) clearTimeout(this.highlightTimeout);
+    this.cancelWinModal();
 
     const spinnerContainer = document.querySelector('.spinner-container');
     spinnerContainer?.classList.add('spinning');
@@ -777,6 +770,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
     document.body.style.pointerEvents = 'none';
     this.highlightedIndex = null;
     if (this.highlightTimeout) clearTimeout(this.highlightTimeout);
+    this.cancelWinModal();
 
     const spinnerContainer = document.querySelector('.spinner-container');
     spinnerContainer?.classList.add('spinning');
@@ -914,6 +908,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
     }
     setTimeout(() => {
       this.highlightedIndex = chosenIndex;
+      this.cdr.markForCheck();
     }, 1000);
 
     this.isSpinning = false;
@@ -930,6 +925,9 @@ export class SpinnerComponent implements OnInit, OnDestroy {
     this.customerBetWinningAmount = 0;
 
     this.scheduleHighlightClear();
+    // Let the wheel settle and the winning wedge shine for a beat before the
+    // congrats popup appears, instead of popping up the instant it stops.
+    this.scheduleWinModal();
     this.cdr.markForCheck();
     this.addPointerSettleEffect();
 
@@ -1088,6 +1086,12 @@ export class SpinnerComponent implements OnInit, OnDestroy {
     if (this.freeSpinCountdownInterval) {
       clearInterval(this.freeSpinCountdownInterval);
     }
+    if (this.winModalTimeout) {
+      clearTimeout(this.winModalTimeout);
+    }
+    if (this.winModalShowTimeout) {
+      clearTimeout(this.winModalShowTimeout);
+    }
   }
 
   updateFormattedTime() {
@@ -1157,6 +1161,39 @@ export class SpinnerComponent implements OnInit, OnDestroy {
           },
         );
     });
+  }
+
+  showWinModal: boolean = false;
+  private winModalTimeout: any;
+  private winModalShowTimeout: any;
+  private readonly WIN_MODAL_DELAY_MS = 1500;
+
+  private scheduleWinModal(): void {
+    if (this.winModalShowTimeout) clearTimeout(this.winModalShowTimeout);
+    this.winModalShowTimeout = setTimeout(() => {
+      this.openWinModal();
+    }, this.WIN_MODAL_DELAY_MS);
+  }
+
+  private openWinModal(): void {
+    this.showWinModal = true;
+    if (this.winModalTimeout) clearTimeout(this.winModalTimeout);
+    this.winModalTimeout = setTimeout(() => {
+      this.showWinModal = false;
+      this.cdr.markForCheck();
+    }, 4000);
+    this.cdr.markForCheck();
+  }
+
+  closeWinModal(): void {
+    this.showWinModal = false;
+    if (this.winModalTimeout) clearTimeout(this.winModalTimeout);
+  }
+
+  private cancelWinModal(): void {
+    if (this.winModalShowTimeout) clearTimeout(this.winModalShowTimeout);
+    if (this.winModalTimeout) clearTimeout(this.winModalTimeout);
+    this.showWinModal = false;
   }
 
   SpinAgainModal = false;
@@ -1502,7 +1539,9 @@ export class SpinnerComponent implements OnInit, OnDestroy {
     this.addPointerSettleEffect();
 
     this.highlightedIndex = chosenIndex;
+    this.lastWin = this.segments[chosenIndex]?.prize ?? this.lastWin;
     this.scheduleHighlightClear();
+    this.scheduleWinModal();
 
     this.cdr.detectChanges();
     if (onComplete) onComplete();

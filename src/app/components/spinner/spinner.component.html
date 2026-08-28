@@ -39,16 +39,14 @@
               [class.win]="i === highlightedIndex"
             >
               <path [attr.d]="segmentPath(i)" [attr.fill]="segmentFill(i)" />
-              <image
-                class="seg-image"
-                [attr.href]="segImage(i)"
-                [attr.x]="imageX(i)"
-                [attr.y]="imageY(i)"
-                [attr.width]="19"
-                [attr.height]="19"
+              <text
+                class="seg-icon"
+                [attr.x]="iconX(i)"
+                [attr.y]="iconY(i)"
                 [attr.transform]="imageTransform(i)"
-                preserveAspectRatio="xMidYMid meet"
-              />
+                text-anchor="middle"
+                dominant-baseline="central"
+              >{{ segIcon(i) }}</text>
               <text
                 class="seg-label"
                 [attr.x]="textX(i)"
@@ -258,5 +256,28 @@
         Spin Now
       </button>
     </div>
+  </div>
+</div>
+
+<div
+  *ngIf="showWinModal"
+  class="fixed win-modal-backdrop inset-0 bg-black/80 flex items-center justify-center"
+  (click)="closeWinModal()"
+>
+  <div
+    class="win-modal modal slide-up"
+    (click)="$event.stopPropagation()"
+  >
+    <button
+      (click)="closeWinModal()"
+      class="win-modal-close"
+      aria-label="Close"
+    >
+      <fa-icon [icon]="crossicon"></fa-icon>
+    </button>
+    <p class="win-modal-emoji">🎉</p>
+    <p class="win-modal-title">Congratulations!</p>
+    <p class="win-modal-sub">You've won</p>
+    <p class="win-modal-amount">{{ lastWin }}</p>
   </div>
 </div>
