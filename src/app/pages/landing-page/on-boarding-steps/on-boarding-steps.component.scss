@@ -3,7 +3,7 @@
 //   flex-direction: column;
 //   align-items: center;
 //   padding: 6rem;
-//   background: linear-gradient(90deg, #03090F 0%, #03090F 100%);
+//   background: linear-gradient(90deg, #0A1F33 0%, #0A1F33 100%);
 // }
 
 // .easy-steps-header {
@@ -211,7 +211,7 @@
 //   flex-direction: column;
 //   align-items: center;
 //   padding: 2rem 6rem;
-//   background: linear-gradient(90deg, #03090f 0%, #03090f 100%);
+//   background: linear-gradient(90deg, #0a1f33 0%, #0a1f33 100%);
 // }
 
 // .easy-steps-header {
@@ -396,3 +396,26 @@
 //     font-size: 0.85rem;
 //   }
 // }
+@media (max-width: 480px) {
+  .step-visual {
+    width: 16rem;
+    height: 15rem;
+  }
+
+  .step-visual svg {
+    width: 18rem;
+    height: 11rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .step-visual {
+    width: 14rem;
+    height: 13.5rem;
+  }
+
+  .step-visual svg {
+    width: 16rem;
+    height: 10rem;
+  }
+}

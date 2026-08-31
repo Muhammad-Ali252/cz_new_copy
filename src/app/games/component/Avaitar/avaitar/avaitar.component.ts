@@ -431,7 +431,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
     const previousBalance = this.balance;
     this.balance -= this.betAmount;
 
-    const customerId = Number(localStorage.getItem('customerId')) || 0;
+    const customerId = localStorage.getItem('customerId') || '';
     this.isBetRequestInFlight = true;
     try {
       const response = await this.placeBetRequest(customerId, this.betAmount);
@@ -490,7 +490,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
     // Trigger celebration animation
     this.triggerCashoutCelebration();
 
-    const customerId = Number(localStorage.getItem('customerId')) || 0;
+    const customerId = localStorage.getItem('customerId') || '';
     try {
       const response = await this.cashOutRequest(customerId, this.multiplier);
       if (response && response.responseCode === 200) {
@@ -519,7 +519,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
-  private placeBetRequest(customerId: number, amount: number): Promise<any> {
+  private placeBetRequest(customerId: string, amount: number): Promise<any> {
     if (this.USE_DUMMY_API) {
       return this.simulateCreateBet(customerId, amount);
     }
@@ -533,7 +533,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
     });
   }
 
-  private cashOutRequest(customerId: number, multiplier: number): Promise<any> {
+  private cashOutRequest(customerId: string, multiplier: number): Promise<any> {
     if (this.USE_DUMMY_API) {
       return this.simulateCashOut(customerId, multiplier);
     }
@@ -548,7 +548,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
     });
   }
 
-  private simulateCreateBet(_customerId: number, _amount: number): Promise<any> {
+  private simulateCreateBet(_customerId: string, _amount: number): Promise<any> {
     return new Promise((resolve) => {
       const simulatedCrashPoint = this.getDefaultFrontendCrashPoint();
       setTimeout(() => {
@@ -563,7 +563,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
     });
   }
 
-  private simulateCashOut(_customerId: number, _multiplier: number): Promise<any> {
+  private simulateCashOut(_customerId: string, _multiplier: number): Promise<any> {
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve({ responseCode: 200 });
@@ -750,7 +750,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   getCrashColor(crashPoint: number): string {
     if (crashPoint < 2) return 'text-red-400';
-    if (crashPoint < 5) return 'text-yellow-400';
+    if (crashPoint < 5) return 'text-cyan-400';
     return 'text-green-400';
   }
 
@@ -872,9 +872,9 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
   private drawPlane(ctx: CanvasRenderingContext2D) {
     ctx.save();
     ctx.beginPath();
-    ctx.strokeStyle = this.gameState === 'crashed' ? '#ff2d55' : '#3A468E';
+    ctx.strokeStyle = this.gameState === 'crashed' ? '#ff2d55' : '#023E8A';
     ctx.lineWidth = 4;
-    ctx.shadowColor = this.gameState === 'crashed' ? '#ff2d55' : '#3A468E';
+    ctx.shadowColor = this.gameState === 'crashed' ? '#ff2d55' : '#023E8A';
     ctx.shadowBlur = 20;
     ctx.moveTo(this.offset, this.CanH - this.offset);
     const cp1X = this.planeX / 4;
@@ -908,7 +908,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
 
     ctx.save();
     ctx.fillStyle = this.gameState === 'crashed' ? '#ff2d55' : '#ffffff';
-    ctx.shadowColor = this.gameState === 'crashed' ? '#ff2d55' : '#3A468E';
+    ctx.shadowColor = this.gameState === 'crashed' ? '#ff2d55' : '#023E8A';
     ctx.shadowBlur = 15;
     ctx.translate(this.planeX - 15, this.planeY - 48);
     ctx.scale(1, 1);
@@ -999,7 +999,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   WalletPayload() {
     return {
-      customerId: Number(localStorage.getItem('customerId')),
+      customerId: localStorage.getItem('customerId'),
       pageNumber: 1,
       pageSize: 10,
       searchText: '',

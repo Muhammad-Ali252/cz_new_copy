@@ -1,8 +1,11 @@
 import {
+  ChangeDetectorRef,
   Component,
   ElementRef,
+  Inject,
   OnDestroy,
   OnInit,
+  PLATFORM_ID,
   signal,
   ViewChild,
 } from '@angular/core';
@@ -14,7 +17,8 @@ import {
   AbstractControl,
   ValidationErrors,
 } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { GameService } from '../../Services/game.service';
 import { GameCard } from '../../Interfaces/interfaces';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -41,16 +45,19 @@ import { UtilsService } from '../../Services/utils.service';
 import { Subject, takeUntil } from 'rxjs';
 import { Router, RouterModule } from '@angular/router';
 import { AddRedeemComponent } from '../../common/add-redeem/add-redeem.component';
+import { GameCardComponent } from '../game-card/game-card.component';
 
 @Component({
   selector: 'app-credentials',
   imports: [
     ReactiveFormsModule,
+    FormsModule,
     CommonModule,
     FontAwesomeModule,
     LoaderComponent,
     LocalTimePipe,
     AddRedeemComponent,
+    GameCardComponent,
   ],
   templateUrl: './credentials.component.html',
   styleUrl: './credentials.component.scss',
@@ -60,12 +67,39 @@ export class CredentialsComponent implements OnInit, OnDestroy {
   scoreForm: FormGroup;
   paymentForm: FormGroup;
   captchaForm: FormGroup;
-color: string= '#00DADD';
+  color: string = '#00DADD';
+
+  historyTabs: { label: string; value: '24h' | '7d' | '30d' | '12m' }[] = [
+    { label: '24H', value: '24h' },
+    { label: '7 DAYS', value: '7d' },
+    { label: '30 DAYS', value: '30d' },
+    { label: '12 MO', value: '12m' },
+  ];
+  historyFilter: '24h' | '7d' | '30d' | '12m' = '24h';
+
+  selectedWallet: 'main' | 'bonus' = 'main';
+  isBonusWalletSelected = false;
+  walletDropdownOpen = false;
+
+  onWalletChange(): void {
+    this.isBonusWalletSelected = this.selectedWallet === 'bonus';
+  }
+  promoCode: string = '';
+
+  get hasGameAccount(): boolean {
+    return !!this.playerName;
+  }
+
+  createGameAccount(): void {
+    this.addNewPlayer();
+  }
+
   showAddScoreModal = false;
   showPaymentModal = false;
   showCaptchaModal = false;
   showDeleteAccountModal = false;
   showDeleteConfirmModal = false;
+  showPasswordAccountModal = false;
   showicon = faEye;
   hideicon = faEyeSlash;
   totalBalance: string = '100';
@@ -112,6 +146,11 @@ color: string= '#00DADD';
         return 'e.g 1.1';
     }
   }
+  get cardBackground(): string {
+    const bg = this.selectedGameDetails?.bgclr || '#00B5D8';
+    const c2 = this.selectedGameDetails?.color2 || '#023E8A';
+    return `linear-gradient(180deg, ${bg} 0%,  #0e2b4d 60%, #0a1f33 100%)`;
+  }
 
   playerName?: any;
   playerPassword?: any;
@@ -128,13 +167,14 @@ color: string= '#00DADD';
     private utilsService: UtilsService,
     private loaderService: LoaderService,
     private router: Router,
+    private gameService: GameService,
+    private errorHandling: ErrorhandlingService,
+    private cdr: ChangeDetectorRef,
+    @Inject(PLATFORM_ID) private platformId: Object,
   ) {
     // this.playerName = localStorage.getItem('PN');
     // this.playerPassword = localStorage.getItem('PP');
-    this.gameName = localStorage.getItem('GN');
-    // this.gameID = localStorage.getItem('GI');
-    this.GameData = this.Gameservice.getGameData();
-
+    this.constructorFunctions();
     this.scoreForm = this.fb.group({
       score: [
         '',
@@ -156,6 +196,15 @@ color: string= '#00DADD';
     this.captchaForm = this.fb.group({
       captcha: ['', Validators.required],
     });
+  }
+  constructorFunctions() {
+    this.gameName = localStorage.getItem('GN');
+    // this.gameID = localStorage.getItem('GI');
+    this.GameData = this.Gameservice.getGameData();
+    const allGames = this.Gameservice.getGames();
+    this.selectedGameDetails = allGames?.find(
+      (data: any) => data.name === this.gameName,
+    );
   }
   integerValidator(control: AbstractControl): ValidationErrors | null {
     const value = control.value;
@@ -185,6 +234,11 @@ color: string= '#00DADD';
     this.Gameservice.getTriggerUpdatedGamesObservable().subscribe(() => {
       this.getSelectedGameData();
     });
+
+    if (localStorage.getItem('autoOpenChangePassword') === 'true') {
+      localStorage.removeItem('autoOpenChangePassword');
+      this.openPasswordAccountModal();
+    }
   }
   ngOnDestroy() {
     this.destroy$.next();
@@ -192,6 +246,7 @@ color: string= '#00DADD';
   }
   selectedPlayerId: number = 0;
   captchaCode: any;
+  selectedGameDetails: any;
   getSelectedGameData() {
     const gameData = this.Gameservice.getArrayInLocalStorage('bis_data');
     if (this.GameData) {
@@ -223,13 +278,15 @@ color: string= '#00DADD';
       }
     }
 
-    this.playerName = selectedGameData.PlayerName;
-    this.playerPassword = selectedGameData.PlayerPassword;
-    this.gameID = selectedGameData.GameID;
-    this.selectedPlayerId = selectedGameData.PlayerName;
-    this.downloadLink = selectedGameData.downloadLink;
-    this.IsOnUpdate = selectedGameOfferData.IsOnUpdate == 'True';
-    selectedGameData.GameId = selectedGameOfferData?.GameId;
+    this.playerName = selectedGameData?.PlayerName || '';
+    this.playerPassword = selectedGameData?.PlayerPassword || '';
+    this.gameID = selectedGameData?.GameID || 0;
+    this.selectedPlayerId = selectedGameData?.PlayerName || 0;
+    this.downloadLink = selectedGameData?.downloadLink || '';
+    this.IsOnUpdate = selectedGameOfferData?.IsOnUpdate == 'True';
+    if (selectedGameData && selectedGameOfferData) {
+      selectedGameData.GameId = selectedGameOfferData?.GameId;
+    }
     this.selectedGameData = selectedGameData ?? selectedGameOfferData;
   }
   IsOnUpdate: boolean = false;
@@ -247,6 +304,8 @@ color: string= '#00DADD';
     this.showAddScoreModal = true;
     this.currentScore = '';
     this.requestId = '';
+    this.selectedWallet = 'main';
+    this.isBonusWalletSelected = false;
     this.getScoreforAddding();
     // if (!this.isAddScoreDisable) {
     //   this.showAddScoreModal = true;
@@ -264,6 +323,7 @@ color: string= '#00DADD';
 
   closeAddScoreModal(): void {
     this.showAddScoreModal = false;
+    this.walletDropdownOpen = false;
   }
   // updatedGivenScore: number = 0;
   // get roundedUpdatedGivenScore(): number {
@@ -406,8 +466,8 @@ color: string= '#00DADD';
     }
   }
 
-  getCustomerID(): number | null {
-    return Number(localStorage.getItem('customerId'));
+  getCustomerID(): string | null {
+    return localStorage.getItem('customerId');
   }
 
   //////////////////////////////////For Non PlayerName Games Modal
@@ -423,17 +483,41 @@ color: string= '#00DADD';
     this.AddScorePayload().capatchaCode = '';
   }
   AddScorePayload() {
-    // 1.
-    const bisOfferData = localStorage.getItem('bis_offer');
-    const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
+    // // 1.
+    // const bisOfferData = localStorage.getItem('bis_offer');
+    // const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
+
+    // // 2.
+    // const selectedGame = offerList.find(
+    //   (game: any) => game.GameName === this.gameName,
+    // );
+    // this.selectedGame = selectedGame;
+    // // 3.
+    // const gameId = selectedGame ? selectedGame.GameId : 0;
+
+    // // 1
+    // const bisPlayerData = localStorage.getItem('bis_data');
+    // const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
+
+    // // 2.
+    // const selectedplayer = playerList.find(
+    //   (player: any) => player.GameName === this.gameName,
+    // );
+
+    // // 3.
+    // const panelId = selectedplayer ? selectedplayer.PanelId : 0;
+        // 1
+    const bisPlayerData = localStorage.getItem('bis_data');
+    const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
 
     // 2.
-    const selectedGame = offerList.find(
-      (game: any) => game.GameName === this.gameName,
+    const selectedplayer = playerList.find(
+      (player: any) => player.GameName === this.gameName,
     );
-    this.selectedGame = selectedGame;
+
     // 3.
-    const gameId = selectedGame ? selectedGame.GameId : 0;
+    const gameId = selectedplayer ? selectedplayer.systemgameid : 0;
+    const panelId = selectedplayer ? selectedplayer.PanelId : 0;
     return {
       gameName: this.gameName || 0,
       gameId: gameId, // <-- New Field Added
@@ -447,6 +531,8 @@ color: string= '#00DADD';
       totalScore: this.updatedGivenScore.toString(),
       bonus: '0',
       requestId: this.requestId?.toString(),
+      requestType: this.selectedWallet === 'bonus' ? '2' : '1',
+      panelId: panelId,
     };
   }
   tCode: string = '';
@@ -494,7 +580,8 @@ color: string= '#00DADD';
     // payload.addScore = this.updatedGivenScore;
     // payload.capatchaCode = this.captchaForm?.value?.captcha?.toString() || '';
     this.closePaymentModal();
-    if (this.selectedGame.IsOnUpdate == 'True') {
+    if (this.IsOnUpdate || this.selectedGame?.IsOnUpdate == 'True') {
+      this.loaderService.hide();
       this.ErroHandling.showAlert(
         'warning',
         'Game is under update!. Please try again later.',
@@ -536,8 +623,8 @@ color: string= '#00DADD';
         },
       );
   }
-  getcustomerId(): number | null {
-    return Number(localStorage.getItem('customerId'));
+  getcustomerId(): string | null {
+    return localStorage.getItem('customerId');
   }
   ScoreHistory: any[] = [];
   isAddScoreDisable: boolean = false;
@@ -741,12 +828,17 @@ color: string= '#00DADD';
   isBalanceShown: boolean = false;
 
   showedBalance() {
-    this.showBalance = !this.showBalance;
-    this.isBalanceShown = false;
-    const balanceElement = document.getElementById('balance');
-    balanceElement!.textContent = this.showBalance
-      ? `$${this.gameBalance}`
-      : '•••••';
+    if (this.showBalance) {
+      this.showBalance = false;
+      this.isBalanceShown = false;
+    } else {
+      this.isBalanceShown = false;
+      // if (this.scoreValue != null) {
+      //   this.showBalance = true;
+      // } else {
+      this.showScore();
+      // }
+    }
   }
   isCaptchaGames(gameName: string): boolean {
     return ['GameVault', 'Juwa', 'Vegas', 'GameRoom'].includes(gameName);
@@ -782,7 +874,7 @@ color: string= '#00DADD';
         (response) => {
           if (response && response.responseCode === 200) {
             this.showBalance = true;
-            this.scoreValue = response?.data;
+            this.scoreValue = Math.floor(Number(response?.data?.score ?? 0));
             this.isGetScoreLoading = false;
             this.isGetScoreFailed400 = false;
           } else if (response && response.responseCode === 400) {
@@ -803,22 +895,39 @@ color: string= '#00DADD';
       );
   }
   showScorePayload() {
-    // 1.
-    const bisOfferData = localStorage.getItem('bis_offer');
-    const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
+    // // 1.
+    // const bisOfferData = localStorage.getItem('bis_offer');
+    // const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
+
+    // // 2.
+    // const selectedGame = offerList.find(
+    //   (game: any) => game.GameName === this.gameName,
+    // );
+
+    // // 3.
+    // const gameId = selectedGame ? selectedGame.GameId : 0;
+
+    // panel id logic
+
+    // 1
+    const bisPlayerData = localStorage.getItem('bis_data');
+    const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
 
     // 2.
-    const selectedGame = offerList.find(
-      (game: any) => game.GameName === this.gameName,
+    const selectedplayer = playerList.find(
+      (player: any) => player.GameName === this.gameName,
     );
 
     // 3.
-    const gameId = selectedGame ? selectedGame.GameId : 0;
+    const gameId = selectedplayer ? selectedplayer.systemgameid : 0;
+    const panelId = selectedplayer ? selectedplayer.PanelId : 0;
+
     return {
       gameName: this.gameName || 0,
       gameId: gameId,
       customerID: this.getCustomerID()?.toString(),
       playerID: this.selectedPlayerId || 0,
+      panelId: panelId,
     };
   }
 
@@ -833,7 +942,7 @@ color: string= '#00DADD';
       .subscribe(
         (response) => {
           if (response && response.responseCode === 200) {
-            this.currentScore = response?.data;
+            this.currentScore = Math.floor(Number(response?.data?.score ?? 0));
             this.isScoreLoading = false;
           } else {
             // this.ErroHandling.handleResponseError(response);
@@ -888,6 +997,49 @@ color: string= '#00DADD';
 
   closeDeleteConfirmModal() {
     this.showDeleteConfirmModal = false;
+  }
+
+  openPasswordAccountModal() {
+    this.showPasswordAccountModal = !this.showPasswordAccountModal;
+  }
+
+  cpPayload() {
+    return {
+      gameName: this.gameName,
+      customerID: this.getCustomerID(),
+      playerUserName: this.playerName,
+      playerPassword: '',
+      rechargeBalance: 0,
+      gameId: this.selectedGameData?.systemgameid ?? this.selectedGameData?.GameId,
+      panelId: this.selectedGameData?.PanelId,
+    };
+  }
+
+  changePassword() {
+    this.loaderService.show();
+    const payload = this.cpPayload();
+    if (payload.playerPassword == '') {
+      payload.playerPassword = this.generateGameIdentifier(payload.gameName);
+    }
+
+    this.apicallservice
+      .PostCallWithToken(payload, 'AddGameScore/ChangePlayerPasswordFromPanel')
+      .subscribe({
+        next: (response) => {
+          this.loaderService.hide();
+          if (response && response.responseCode === 200) {
+            this.getSelectedGameData();
+            this.getGameAccount();
+            this.showPasswordAccountModal = false;
+          } else {
+            this.ErroHandling.handleResponseError(response);
+          }
+        },
+        error: (error) => {
+          this.loaderService.hide();
+          this.ErroHandling.handleHttpError(error);
+        },
+      });
   }
 
   deleteAccount() {
@@ -989,113 +1141,108 @@ color: string= '#00DADD';
     }
   }
 
-//     generateGameAccountIdentifier(CustomerName: string, gameId: any): string {
-//     // 1. Clean the name: Remove anything that isn't a letter or number
-//     let cleanedName = CustomerName.replace(/[^a-zA-Z0-9]/g, () => {
-//       return String.fromCharCode(97 + Math.floor(Math.random() * 26));
-//     });
+  //     generateGameAccountIdentifier(CustomerName: string, gameId: any): string {
+  //     // 1. Clean the name: Remove anything that isn't a letter or number
+  //     let cleanedName = CustomerName.replace(/[^a-zA-Z0-9]/g, () => {
+  //       return String.fromCharCode(97 + Math.floor(Math.random() * 26));
+  //     });
 
-//     // --- NEW FIX START ---
-//     // if only numbers
-//     if (/^\d+$/.test(cleanedName)) {
-//       // replce first 2 with alpahbet
-//       const randomChar1 = String.fromCharCode(97 + Math.floor(Math.random() * 26));
-//       const randomChar2 = String.fromCharCode(97 + Math.floor(Math.random() * 26));
+  //     // --- NEW FIX START ---
+  //     // if only numbers
+  //     if (/^\d+$/.test(cleanedName)) {
+  //       // replce first 2 with alpahbet
+  //       const randomChar1 = String.fromCharCode(97 + Math.floor(Math.random() * 26));
+  //       const randomChar2 = String.fromCharCode(97 + Math.floor(Math.random() * 26));
 
-//       cleanedName = randomChar1 + randomChar2 + cleanedName.slice(2);
-//     }
-//     // --- NEW FIX END ---
+  //       cleanedName = randomChar1 + randomChar2 + cleanedName.slice(2);
+  //     }
+  //     // --- NEW FIX END ---
 
-//     // Then take the first 5 chars
-//     let prefix: string = cleanedName.slice(0, 5).toLowerCase();
+  //     // Then take the first 5 chars
+  //     let prefix: string = cleanedName.slice(0, 5).toLowerCase();
 
-//     // 2. Pad if shorter than 5
-//     if (prefix.length < 5) {
-//       const charsNeeded = 5 - prefix.length;
-//       for (let i = 0; i < charsNeeded; i++) {
-//         prefix += String.fromCharCode(97 + Math.floor(Math.random() * 26));
-//       }
-//     }
+  //     // 2. Pad if shorter than 5
+  //     if (prefix.length < 5) {
+  //       const charsNeeded = 5 - prefix.length;
+  //       for (let i = 0; i < charsNeeded; i++) {
+  //         prefix += String.fromCharCode(97 + Math.floor(Math.random() * 26));
+  //       }
+  //     }
 
-//     // 3. Get game initials
-//     let gameInitials: string = this.utilsService.gameNameInitials(gameId);
+  //     // 3. Get game initials
+  //     let gameInitials: string = this.utilsService.gameNameInitials(gameId);
 
-//     // 4. Generate the 3 random components (2 digits, 1 letter)
-//     const digit1 = Math.floor(Math.random() * 10).toString();
-//     const digit2 = Math.floor(Math.random() * 10).toString();
-//     const letter = String.fromCharCode(97 + Math.floor(Math.random() * 26));
+  //     // 4. Generate the 3 random components (2 digits, 1 letter)
+  //     const digit1 = Math.floor(Math.random() * 10).toString();
+  //     const digit2 = Math.floor(Math.random() * 10).toString();
+  //     const letter = String.fromCharCode(97 + Math.floor(Math.random() * 26));
 
-//     // 5. Place them in an array and shuffle
-//     let components = [digit1, digit2, letter];
-//     for (let i = components.length - 1; i > 0; i--) {
-//       const j = Math.floor(Math.random() * (i + 1));
-//       [components[i], components[j]] = [components[j], components[i]];
-//     }
+  //     // 5. Place them in an array and shuffle
+  //     let components = [digit1, digit2, letter];
+  //     for (let i = components.length - 1; i > 0; i--) {
+  //       const j = Math.floor(Math.random() * (i + 1));
+  //       [components[i], components[j]] = [components[j], components[i]];
+  //     }
 
-//     // 6. Join the shuffled components and return
-//     const randomPart = components.join('');
-//     return `${prefix}${randomPart}${gameInitials}`;
-// }
+  //     // 6. Join the shuffled components and return
+  //     const randomPart = components.join('');
+  //     return `${prefix}${randomPart}${gameInitials}`;
+  // }
 
-generateGameAccountIdentifier(CustomerName: string, gameId: any): string {
-  // 1. Clean the name: Replace special characters with random letters
-  let cleanedName = CustomerName.replace(/[^a-zA-Z0-9]/g, () => {
-    return String.fromCharCode(97 + Math.floor(Math.random() * 26));
-  });
+  generateGameAccountIdentifier(CustomerName: string, gameId: any): string {
+    // 1. Clean the name: Replace special characters with random letters
+    let cleanedName = CustomerName.replace(/[^a-zA-Z0-9]/g, () => {
+      return String.fromCharCode(97 + Math.floor(Math.random() * 26));
+    });
 
-  // 2. If username starts with numbers, replace the first 2 characters with random letters
-  // Examples:
-  // 1234abcd -> xy34abcd
-  // 12test   -> abtest
-  // 99999    -> cd999
-  if (/^\d/.test(cleanedName)) {
-    const randomChar1 = String.fromCharCode(
-      97 + Math.floor(Math.random() * 26)
-    );
-    const randomChar2 = String.fromCharCode(
-      97 + Math.floor(Math.random() * 26)
-    );
+    // 2. If username starts with numbers, replace the first 2 characters with random letters
+    // Examples:
+    // 1234abcd -> xy34abcd
+    // 12test   -> abtest
+    // 99999    -> cd999
+    if (/^\d/.test(cleanedName)) {
+      const randomChar1 = String.fromCharCode(
+        97 + Math.floor(Math.random() * 26),
+      );
+      const randomChar2 = String.fromCharCode(
+        97 + Math.floor(Math.random() * 26),
+      );
 
-    if (cleanedName.length >= 2) {
-      cleanedName = randomChar1 + randomChar2 + cleanedName.slice(2);
-    } else {
-      cleanedName = randomChar1 + randomChar2;
+      if (cleanedName.length >= 2) {
+        cleanedName = randomChar1 + randomChar2 + cleanedName.slice(2);
+      } else {
+        cleanedName = randomChar1 + randomChar2;
+      }
     }
+
+    // 3. Take first 5 chars
+    let prefix: string = cleanedName.slice(0, 5).toLowerCase();
+
+    // 4. Pad if shorter than 5
+    while (prefix.length < 5) {
+      prefix += String.fromCharCode(97 + Math.floor(Math.random() * 26));
+    }
+
+    // 5. Get game initials
+    const gameInitials: string = this.utilsService.gameNameInitials(gameId);
+
+    // 6. Generate random part (2 digits + 1 letter)
+    const digit1 = Math.floor(Math.random() * 10).toString();
+    const digit2 = Math.floor(Math.random() * 10).toString();
+    const letter = String.fromCharCode(97 + Math.floor(Math.random() * 26));
+
+    const components = [digit1, digit2, letter];
+
+    // Shuffle
+    for (let i = components.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [components[i], components[j]] = [components[j], components[i]];
+    }
+
+    const randomPart = components.join('');
+
+    return `${prefix}${randomPart}${gameInitials}`;
   }
-
-  // 3. Take first 5 chars
-  let prefix: string = cleanedName.slice(0, 5).toLowerCase();
-
-  // 4. Pad if shorter than 5
-  while (prefix.length < 5) {
-    prefix += String.fromCharCode(
-      97 + Math.floor(Math.random() * 26)
-    );
-  }
-
-  // 5. Get game initials
-  const gameInitials: string =
-    this.utilsService.gameNameInitials(gameId);
-
-  // 6. Generate random part (2 digits + 1 letter)
-  const digit1 = Math.floor(Math.random() * 10).toString();
-  const digit2 = Math.floor(Math.random() * 10).toString();
-  const letter = String.fromCharCode(
-    97 + Math.floor(Math.random() * 26)
-  );
-
-  const components = [digit1, digit2, letter];
-
-  // Shuffle
-  for (let i = components.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [components[i], components[j]] = [components[j], components[i]];
-  }
-
-  const randomPart = components.join('');
-
-  return `${prefix}${randomPart}${gameInitials}`;
-}
   generateGameIdentifier(gameId: any): string {
     let prefix: string = this.utilsService.gameNameInitials(gameId);
     const randomDigits = Math.floor(1000 + Math.random() * 9000); // Generates a random 4-digit number
@@ -1133,5 +1280,107 @@ generateGameAccountIdentifier(CustomerName: string, gameId: any): string {
         this.ErroHandling.handleHttpError(error);
       },
     );
+  }
+
+  get filteredScoreHistory(): any[] {
+    const now = new Date().getTime();
+    let ms = 0;
+    switch (this.historyFilter) {
+      case '24h':
+        ms = 24 * 60 * 60 * 1000;
+        break;
+      case '7d':
+        ms = 7 * 24 * 60 * 60 * 1000;
+        break;
+      case '30d':
+        ms = 30 * 24 * 60 * 60 * 1000;
+        break;
+      case '12m':
+        ms = 365 * 24 * 60 * 60 * 1000;
+        break;
+      default:
+        ms = 0;
+        break;
+    }
+    if (!ms) return this.ScoreHistory;
+    return this.ScoreHistory.filter((entry: any) => {
+      const t = new Date(entry.AddedDate).getTime();
+      return now - t <= ms;
+    });
+  }
+
+  get moreGames(): any[] {
+    const all = [...this.Gameservice.getGames()];
+    return all;
+  }
+
+  getStatus(game: any): { label: string; active: boolean } {
+    const link = game?.downloadLink || '';
+    if (link.startsWith('/') || game?.isHot) {
+      return { label: 'ACTIVE', active: true };
+    }
+    return { label: 'PLAY', active: false };
+  }
+
+  playMoreGame(game: any): void {
+    if (!game?.name) return;
+
+    // if (isPlatformBrowser(this.platformId)) {
+    localStorage.setItem('GN', game.name);
+    // }
+
+    const offerData = this.Gameservice.getArrayInLocalStorage('bis_offer');
+    const matchedOffer = offerData.find((g: any) => g.GameName === game.name);
+
+    if (matchedOffer?.IsOnUpdate === 'True') {
+      this.ErroHandling.showAlert(
+        'warning',
+        'Game is under update!. Please try again later.',
+      );
+      return;
+    }
+
+    this.Gameservice.setGameData({
+      GameName: game?.name,
+      GameId: game?.id,
+      IsOnUpdate: matchedOffer?.IsOnUpdate || 'False',
+    });
+
+    // Reset everything to initial state, same as freshly entering credentials
+    this.playerName = '';
+    this.playerPassword = '';
+    this.gameID = 0;
+    this.selectedPlayerId = 0;
+    this.downloadLink = '';
+    this.selectedGameData = null;
+    this.scoreValue = 0;
+    this.currentScore = '';
+    this.requestId = '';
+    this.addedScore = null;
+    this.updatedGivenScore = 0;
+    this.ScoreHistory = [];
+    this.showBalance = false;
+    this.offerOnGame = 0;
+    this.upToScore = 0;
+    this.historyFilter = '24h';
+
+    this.constructorFunctions();
+    this.scrollToTopSmooth();
+    this.getSelectedGameData();
+    this.getScoreHistory();
+  }
+
+  scrollToHistory(): void {
+    const el = document.getElementById('gameHistorySection');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  scrollMoreGames(direction: number): void {
+    const track = document.getElementById('moreGamesTrack');
+    if (track) {
+      track.scrollBy({ left: direction * 320, behavior: 'smooth' });
+    }
   }
 }

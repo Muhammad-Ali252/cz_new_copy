@@ -67,7 +67,12 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   surpriseIcon = faSurprise;
   sackDollarIcon = faSackDollar;
   faCheck = faCheck;
-
+  hasSpecificAccount(accounts: string[]): boolean {
+    return this.AccountType?.some((a: any) => accounts.includes(a.name)) ?? false;
+  }
+  hasExcludedAccounts(excludedAccounts: string[]): boolean {
+    return this.AccountType?.some((a: any) => !excludedAccounts.includes(a.name)) ?? false;
+  }
   showDateFilter: boolean = false;
   startDate: string | null = null;
   endDate: string | null = null;
@@ -94,53 +99,53 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     private router: Router
   ) {
 
-this.paymentForm = this.fb.group({
-  cardNumber: [
-    '',
-    [
-      Validators.required,
-      Validators.pattern(/^\d{13,16}$/), // Basic pattern for 13-16 digits
-    ],
-  ],
-  month: [
-    '',
-    [
-      Validators.required,
-      Validators.min(1),
-      Validators.max(12),
-      Validators.pattern(/^\d{1,2}$/),
-    ],
-  ],
-  year: [
-    '',
-    [
-      Validators.required,
-      Validators.min(new Date().getFullYear()), // Min year is current year
-      Validators.max(2099),
-      Validators.pattern(/^\d{4}$/), // Enforce 4-digit year
-    ],
-  ],
-  cvv: ['', [Validators.required, Validators.pattern(/^\d{3,4}$/)]],
-  amount: [
-    '',
-    [
-      Validators.required,
-      Validators.min(1),
-    ],
-  ],
-  // Naye Billing Fields yahan add ho gaye hain
-  firstName: ['', [Validators.required]],
-  lastName: ['', [Validators.required]],
-  address: ['', [Validators.required]],
-  city: ['', [Validators.required]],
-  state: ['', [Validators.required]],
-  country: ['US', [Validators.required]], // Default 'US' rakha hai
-  zipCode: ['', [Validators.required, Validators.pattern(/^\d+$/)]],
-  phoneNumber: ['', [Validators.required]],
-  email: ['', [Validators.required, Validators.email]]
-});
+    this.paymentForm = this.fb.group({
+      cardNumber: [
+        '',
+        [
+          Validators.required,
+          Validators.pattern(/^\d{13,16}$/), // Basic pattern for 13-16 digits
+        ],
+      ],
+      month: [
+        '',
+        [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(12),
+          Validators.pattern(/^\d{1,2}$/),
+        ],
+      ],
+      year: [
+        '',
+        [
+          Validators.required,
+          Validators.min(new Date().getFullYear()), // Min year is current year
+          Validators.max(2099),
+          Validators.pattern(/^\d{4}$/), // Enforce 4-digit year
+        ],
+      ],
+      cvv: ['', [Validators.required, Validators.pattern(/^\d{3,4}$/)]],
+      amount: [
+        '',
+        [
+          Validators.required,
+          Validators.min(1),
+        ],
+      ],
+      // Naye Billing Fields yahan add ho gaye hain
+      firstName: ['', [Validators.required]],
+      lastName: ['', [Validators.required]],
+      address: ['', [Validators.required]],
+      city: ['', [Validators.required]],
+      state: ['', [Validators.required]],
+      country: ['US', [Validators.required]], // Default 'US' rakha hai
+      zipCode: ['', [Validators.required, Validators.pattern(/^\d+$/)]],
+      phoneNumber: ['', [Validators.required]],
+      email: ['', [Validators.required, Validators.email]]
+    });
 
-this.paymentFormSquare = this.fb.group({
+    this.paymentFormSquare = this.fb.group({
       amount: ['', [Validators.required, Validators.min(1)]],
       fullName: ['', Validators.required],
       streetAddress: ['', Validators.required],
@@ -216,9 +221,9 @@ this.paymentFormSquare = this.fb.group({
     }
   }
 
-  onScrollTop(): void {}
+  onScrollTop(): void { }
 
-  onScrollBottom(): void {}
+  onScrollBottom(): void { }
 
   dropdownOpen = false;
   selectedFilter = 'All Redeem';
@@ -228,7 +233,7 @@ this.paymentFormSquare = this.fb.group({
     this.selectedFilter = filter;
     this.dropdownOpen = false;
 
-  //  console.log('Filter selected:', filter);
+    //  console.log('Filter selected:', filter);
   }
 
   public totalBalance = 0;
@@ -245,6 +250,9 @@ this.paymentFormSquare = this.fb.group({
   newBalance = 0;
   email = '';
 
+  cashAppDropdownOpen = false;
+  googleApplePayDropdownOpen = false;
+
   showicon = faEye;
   hideicon = faEyeSlash;
 
@@ -254,7 +262,7 @@ this.paymentFormSquare = this.fb.group({
 
   WalletPayload() {
     return {
-      customerId: Number(localStorage.getItem('customerId')),
+      customerId: localStorage.getItem('customerId'),
       pageNumber: this.currentPage,
       pageSize: 10,
       searchText: this.currentSearchTerm || '',
@@ -388,34 +396,34 @@ this.paymentFormSquare = this.fb.group({
     // this.card = await payments.card();
     // await this.card.attach('#card-container');
   }
-// Square integration Start
-async initializeSquareCard() {
-  const payments = Square.payments(this.SquareApiToken, this.SquareProductId);
+  // Square integration Start
+  async initializeSquareCard() {
+    const payments = Square.payments(this.SquareApiToken, this.SquareProductId);
 
-  this.card = await payments.card({
-    style: {
-      input: {
-        color: '#000000',
-        fontSize: '16px'
-      },
-      'input::placeholder': {
-        color: '#9aa0b4'
-      },
-      '.input-container': {
-        borderColor: '#3a3f5a',
-        borderRadius: '8px'
-      },
-      '.input-container.is-focus': {
-        borderColor: '#7de7e5'
-      },
-      '.message-text': {
-        color: '#ff4d4f'
+    this.card = await payments.card({
+      style: {
+        input: {
+          color: '#000000',
+          fontSize: '16px'
+        },
+        'input::placeholder': {
+          color: '#9aa0b4'
+        },
+        '.input-container': {
+          borderColor: '#3a3f5a',
+          borderRadius: '8px'
+        },
+        '.input-container.is-focus': {
+          borderColor: '#7de7e5'
+        },
+        '.message-text': {
+          color: '#ff4d4f'
+        }
       }
-    }
-  });
+    });
 
-  await this.card.attach('#card-container');
-}
+    await this.card.attach('#card-container');
+  }
   // async initializeSquareCard() {
   //   if (!this.SquareApiToken || !this.SquareProductId) {
   //     console.error('Square keys missing');
@@ -427,39 +435,39 @@ async initializeSquareCard() {
   //   this.card = await payments.card();
   //   await this.card.attach('#card-container');
   // }
-// whopPayment('whop,card')
+  // whopPayment('whop,card')
   async handlePaymentSquare() {
     // 1. Extract the amount from the form
-  const amount = this.paymentFormSquare.get('amount')?.value;
-  // 2. Basic check: Ensure the form is valid and amount is provided
-  if (this.paymentFormSquare.invalid) {
-    this.toastr.error('Please Fill All Fields', 'Form Error');
-    return;
-  }
+    const amount = this.paymentFormSquare.get('amount')?.value;
+    // 2. Basic check: Ensure the form is valid and amount is provided
+    if (this.paymentFormSquare.invalid) {
+      this.toastr.error('Please Fill All Fields', 'Form Error');
+      return;
+    }
 
-  // 1. Locate the CashApp record from your data array
-  const cardInfo = this.AccountType.find((account:any) => account.name === 'Card');
-  if (cardInfo) {
-    const min = cardInfo.MinDepositLimit;
-    const max = cardInfo.MaxDepositLimit;
-    // 2. Validate Minimum Limit
-    if (amount < min) {
-      this.loaderService.hide();
-      this.toastr.warning(`Error: Min Deposit for Card is ${min}`, 'Invalid Amount');
-      return 
+    // 1. Locate the CashApp record from your data array
+    const cardInfo = this.AccountType.find((account: any) => account.name === 'Card');
+    if (cardInfo) {
+      const min = cardInfo.MinDepositLimit;
+      const max = cardInfo.MaxDepositLimit;
+      // 2. Validate Minimum Limit
+      if (amount < min) {
+        this.loaderService.hide();
+        this.toastr.warning(`Error: Min Deposit for Card is ${min}`, 'Invalid Amount');
+        return
+      }
+      // 3. Validate Maximum Limit (only if MaxDepositLimit is greater than 0)
+      if (max > 0 && amount > max) {
+        this.loaderService.hide();
+        this.toastr.warning(`Error: Max Deposit for Card is ${max}`, 'Invalid Amount');
+        return
+      }
     }
-    // 3. Validate Maximum Limit (only if MaxDepositLimit is greater than 0)
-    if (max > 0 && amount > max) {
-      this.loaderService.hide();
-      this.toastr.warning(`Error: Max Deposit for Card is ${max}`, 'Invalid Amount');
-      return 
-    }
-  }
 
     this.loaderService.show();
     const result = await this.card.tokenize();
     if (result.status === 'OK') {
-    //  console.log('Token created:', result.token);
+      //  console.log('Token created:', result.token);
       // this.cardSourceId = result.token;
       // Send result.token to your .NET Backend
       // this.sendTokenToBackend(result.token);
@@ -467,10 +475,11 @@ async initializeSquareCard() {
       this.PostSquarePayment(result.token);
     }
     else {
-        this.loaderService.hide()
-        ;}
+      this.loaderService.hide()
+        ;
+    }
   }
-    PostSquarePayment(token: string) {
+  PostSquarePayment(token: string) {
     // this.squareForm.markAllAsTouched();
     // if (this.squareForm.invalid) {
     //   this.loaderService.hide();
@@ -486,17 +495,17 @@ async initializeSquareCard() {
     //   cardSourceId: token,
     // };
     const payload = {
-  customerId: Number(localStorage.getItem('customerId')),
-  amount: Number(formValue.amount),
-  source: 'square,card',
-  accountId: this.SquareAvailableAccounts?.Id,
-  cardSourceId: token,
-  email: localStorage.getItem('email') || '',
-  addressLine1: formValue.streetAddress,
-  city: formValue.city,
-  zip: formValue.zip,
-  state: formValue.state
-  };
+      customerId: localStorage.getItem('customerId'),
+      amount: Number(formValue.amount),
+      source: 'square,card',
+      accountId: this.SquareAvailableAccounts?.Id,
+      cardSourceId: token,
+      email: localStorage.getItem('email') || '',
+      addressLine1: formValue.streetAddress,
+      city: formValue.city,
+      zip: formValue.zip,
+      state: formValue.state
+    };
 
     this.apiCallService
       .PostCallWithToken(payload, 'SquarePayment/CreateSquarePayment')
@@ -522,7 +531,7 @@ async initializeSquareCard() {
   }
 
 
-    // Get Square account
+  // Get Square account
 
   SquareAvailableAccounts: any;
   SquareApiToken: any = '';
@@ -541,7 +550,7 @@ async initializeSquareCard() {
             this.SquareApiToken = this.SquareAvailableAccounts?.ApiToken;
             this.SquareProductId = this.SquareAvailableAccounts?.ProductId;
 
-          //  console.log('Square Accounts:', response.data);
+            //  console.log('Square Accounts:', response.data);
 
             await this.initializeSquareCard();
           }
@@ -551,29 +560,29 @@ async initializeSquareCard() {
         },
       });
   }
-// whopPayment('whop,cashapp')
-    // Add this near the top of the class
+  // whopPayment('whop,cashapp')
+  // Add this near the top of the class
   cashAppPayInitialized = false;
   // ...existing code...
   async initializeCashAppPay(amount: number) {
     // 1. Locate the CashApp record from your data array
-  const cashAppInfo = this.AccountType.find((account:any) => account.name === 'CashApp1');
-  if (cashAppInfo) {
-    const min = cashAppInfo.MinDepositLimit;
-    const max = cashAppInfo.MaxDepositLimit;
-    // 2. Validate Minimum Limit
-    if (amount < min) {
-      this.loaderService.hide();
-      this.toastr.warning(`Error: Min Deposit for CashApp is ${min}`, 'Invalid Amount');
-      return 
+    const cashAppInfo = this.AccountType.find((account: any) => account.name === 'CashApp1');
+    if (cashAppInfo) {
+      const min = cashAppInfo.MinDepositLimit;
+      const max = cashAppInfo.MaxDepositLimit;
+      // 2. Validate Minimum Limit
+      if (amount < min) {
+        this.loaderService.hide();
+        this.toastr.warning(`Error: Min Deposit for CashApp is ${min}`, 'Invalid Amount');
+        return
+      }
+      // 3. Validate Maximum Limit (only if MaxDepositLimit is greater than 0)
+      if (max > 0 && amount > max) {
+        this.loaderService.hide();
+        this.toastr.warning(`Error: Max Deposit for CashApp is ${max}`, 'Invalid Amount');
+        return
+      }
     }
-    // 3. Validate Maximum Limit (only if MaxDepositLimit is greater than 0)
-    if (max > 0 && amount > max) {
-      this.loaderService.hide();
-      this.toastr.warning(`Error: Max Deposit for CashApp is ${max}`, 'Invalid Amount');
-      return 
-    }
-  }
 
     this.loaderService.show();
     if (!this.SquareAvailableAccounts) {
@@ -687,7 +696,7 @@ async initializeSquareCard() {
     // }
     this.loaderService.show();
     const payload = {
-      customerId: Number(localStorage.getItem('customerId')),
+      customerId: localStorage.getItem('customerId'),
       amount: this.squareForm.value.amount,
       accountId: this.SquareAvailableAccounts?.Id,
       source: 'square,cashapp',
@@ -697,7 +706,7 @@ async initializeSquareCard() {
       .PostCallWithToken(payload, 'SquarePayment/CreateSquarePayment')
       .subscribe({
         next: (response) => {
-           ;
+          ;
           if (response && response.responseCode === 200) {
             this.toastr.success(response.responseMessage, 'Success');
             this.squareForm.reset();
@@ -716,7 +725,7 @@ async initializeSquareCard() {
         },
       });
   }
-// Square integration end
+  // Square integration end
   openAddBalanceModal() {
     this.showModal = true;
     this.showcard = true;
@@ -726,14 +735,14 @@ async initializeSquareCard() {
     this.cashappForm.reset();
     this.getAccountsDropdown();
     this.newBalance = 0;
-    this.email=''
+    this.email = ''
     this.selectedAccount = 'Manual';
     this.selectedAccounttitle = '';
     this.selectedAccountType = 'Card';
   }
 
-  getCustomerID(): number | null {
-    return Number(localStorage.getItem('customerId'));
+  getCustomerID(): string | null {
+    return localStorage.getItem('customerId');
   }
   getToken(): string | null {
     return localStorage.getItem('token');
@@ -745,13 +754,12 @@ async initializeSquareCard() {
     if (this.newBalance > 0 && this.newBalance >= 5 && this.newBalance <= 300) {
       if (this.isShowManualEntry) {
         this.addWalletRequest();
-      } 
+      }
       else {
         this.loaderService.show();
 
-        const apiurl = `Wallet/CreateCoralPayment?Payment=${
-          this.newBalance
-        }&Username=${this.getUsername()}`;
+        const apiurl = `Wallet/CreateCoralPayment?Payment=${this.newBalance
+          }&Username=${this.getUsername()}`;
 
         // Open a new blank tab immediately to prevent browser pop-up blockers
         const newTab = window.open('', '_blank');
@@ -800,37 +808,37 @@ async initializeSquareCard() {
     };
   }
   addWalletRequest() {
-          this.loaderService.show();
+    this.loaderService.show();
     // 1. Find the selected account details from the AccountType list
-  const selectedAccountDetails = this.AccountType.find(
-    (account:any) => account.name === this.selectedAccount
-  );
+    const selectedAccountDetails = this.AccountType.find(
+      (account: any) => account.name === this.selectedAccount
+    );
 
-  if (selectedAccountDetails) {
-    const amount = this.newBalance || 0;
-    const min = selectedAccountDetails.MinDepositLimit;
-    const max = selectedAccountDetails.MaxDepositLimit;
+    if (selectedAccountDetails) {
+      const amount = this.newBalance || 0;
+      const min = selectedAccountDetails.MinDepositLimit;
+      const max = selectedAccountDetails.MaxDepositLimit;
 
-    // 2. Perform the limit checks
-    if (amount < min) {
+      // 2. Perform the limit checks
+      if (amount < min) {
         this.toastr.warning(`Error: Min Deposit for ${this.selectedAccount} is ${min}`, 'Invalid Amount');
         this.loaderService.hide();
-      return 
-    }
+        return
+      }
 
-    if (max > 0 && amount > max) {
-      this.toastr.warning(`Error: Max Deposit for ${this.selectedAccount} is ${max}`, 'Invalid Amount');
-       this.loaderService.hide();
-      return 
+      if (max > 0 && amount > max) {
+        this.toastr.warning(`Error: Max Deposit for ${this.selectedAccount} is ${max}`, 'Invalid Amount');
+        this.loaderService.hide();
+        return
+      }
     }
-  }
 
     const payload = this.addWalletRequestPayload();
     if (
       payload.imageUrl != '' &&
       payload.source != '' &&
       payload.accountTitle != '' &&
-      payload.email  != ''
+      payload.email != ''
     ) {
       // this.loaderService.show();
       this.apiCallService
@@ -898,6 +906,8 @@ async initializeSquareCard() {
   @HostListener('document:click')
   closeDropdown() {
     this.accountDropdownOpen = false;
+    this.cashAppDropdownOpen = false;
+    this.googleApplePayDropdownOpen = false;
   }
 
   toggleManualEntry() {
@@ -964,8 +974,8 @@ async initializeSquareCard() {
       });
   }
 
-  AccountType: any = [  ];
-// real
+  AccountType: any = [];
+  // real
   // getActivePaymentMethods() {
   //   this.loaderService.show();
   //   this.apiCallService
@@ -1001,92 +1011,92 @@ async initializeSquareCard() {
   // }
 
   // Sorting
-//   getActivePaymentMethods() {
-//   this.loaderService.show();
-//   this.apiCallService
-//     .GetCallWithToken('PaymentMethod/GetAllActivePaymentMethods')
-//     .subscribe(
-//       (res) => {
-//         if (res && res.responseCode == 200) {
-//           // 1. Map the data as you were doing
-//           const mappedData = res.data.map((accType: any) => {
-//             const matchedType = this.getAccount(accType);
-//             return {
-//               id: accType.Id,
-//               name: matchedType?.name || accType.Value,
-//               isActive: accType.IsActive,
-//               Bonus: accType.Bonus,
-//               bg_image: matchedType?.bg_image,
-//               kycStatus: accType.kycStatus,
-//               MinDepositLimit: accType.MinDepositLimit,
-//               MaxDepositLimit: accType.MaxDepositLimit
-//             };
-//           });
+  //   getActivePaymentMethods() {
+  //   this.loaderService.show();
+  //   this.apiCallService
+  //     .GetCallWithToken('PaymentMethod/GetAllActivePaymentMethods')
+  //     .subscribe(
+  //       (res) => {
+  //         if (res && res.responseCode == 200) {
+  //           // 1. Map the data as you were doing
+  //           const mappedData = res.data.map((accType: any) => {
+  //             const matchedType = this.getAccount(accType);
+  //             return {
+  //               id: accType.Id,
+  //               name: matchedType?.name || accType.Value,
+  //               isActive: accType.IsActive,
+  //               Bonus: accType.Bonus,
+  //               bg_image: matchedType?.bg_image,
+  //               kycStatus: accType.kycStatus,
+  //               MinDepositLimit: accType.MinDepositLimit,
+  //               MaxDepositLimit: accType.MaxDepositLimit
+  //             };
+  //           });
 
-//           // 2. Sort the array so CashApp is always at the end
-//           this.AccountType = mappedData.sort((a: any, b: any) => {
-//             const isACashApp = a.name.toLowerCase().includes('cashapp');
-//             const isBCashApp = b.name.toLowerCase().includes('cashapp');
+  //           // 2. Sort the array so CashApp is always at the end
+  //           this.AccountType = mappedData.sort((a: any, b: any) => {
+  //             const isACashApp = a.name.toLowerCase().includes('cashapp');
+  //             const isBCashApp = b.name.toLowerCase().includes('cashapp');
 
-//             if (isACashApp && !isBCashApp) return 1;  // Move 'a' (CashApp) to the end
-//             if (!isACashApp && isBCashApp) return -1; // Keep 'b' (CashApp) at the end
-//             return 0; // Maintain original order for everything else
-//           });
+  //             if (isACashApp && !isBCashApp) return 1;  // Move 'a' (CashApp) to the end
+  //             if (!isACashApp && isBCashApp) return -1; // Keep 'b' (CashApp) at the end
+  //             return 0; // Maintain original order for everything else
+  //           });
 
-//           this.loadFirstPaymentMethod();
-//           console.log('Sorted Payment Methods:', this.AccountType);
-//         } else {
-//           this.AccountType = [];
-//           this.handleError.handleResponseError(res);
-//         }
-//         this.loaderService.hide();
-//       },
-//       (error) => {
-//         this.handleError.handleHttpError(error);
-//         this.loaderService.hide();
-//       }
-//     );
-// }
+  //           this.loadFirstPaymentMethod();
+  //           console.log('Sorted Payment Methods:', this.AccountType);
+  //         } else {
+  //           this.AccountType = [];
+  //           this.handleError.handleResponseError(res);
+  //         }
+  //         this.loaderService.hide();
+  //       },
+  //       (error) => {
+  //         this.handleError.handleHttpError(error);
+  //         this.loaderService.hide();
+  //       }
+  //     );
+  // }
 
-getActivePaymentMethods() {
-  this.loaderService.show();
-  this.apiCallService
-    .GetCallWithToken('PaymentMethod/GetAllActivePaymentMethods')
-    .subscribe(
-      (res) => {
-        if (res && res.responseCode == 200) {
-          // 1. Map the data and then Filter immediately
-          this.AccountType = res.data
-            .map((accType: any) => {
-              const matchedType = this.getAccount(accType);
-              return {
-                id: accType.Id,
-                name: matchedType?.name || accType.Value,
-                isActive: accType.IsActive,
-                Bonus: accType.Bonus,
-                bg_image: matchedType?.bg_image,
-                kycStatus: accType.kycStatus,
-                 MinDepositLimit: accType.MinDepositLimit,
-                MaxDepositLimit: accType.MaxDepositLimit
-              };
-            })
-            // 2. Only keep items where isActive is true
-            .filter((acc: any) => acc.isActive === true || acc.isActive === 1);
+  getActivePaymentMethods() {
+    this.loaderService.show();
+    this.apiCallService
+      .GetCallWithToken('PaymentMethod/GetAllActivePaymentMethods')
+      .subscribe(
+        (res) => {
+          if (res && res.responseCode == 200) {
+            // 1. Map the data and then Filter immediately
+            this.AccountType = res.data
+              .map((accType: any) => {
+                const matchedType = this.getAccount(accType);
+                return {
+                  id: accType.Id,
+                  name: matchedType?.name || accType.Value,
+                  isActive: accType.IsActive,
+                  Bonus: accType.Bonus,
+                  bg_image: matchedType?.bg_image,
+                  kycStatus: accType.kycStatus,
+                  MinDepositLimit: accType.MinDepositLimit,
+                  MaxDepositLimit: accType.MaxDepositLimit
+                };
+              })
+              // 2. Only keep items where isActive is true
+              .filter((acc: any) => acc.isActive === true || acc.isActive === 1);
 
-          this.loadFirstPaymentMethod();
-          console.log('Filtered Active Payment Methods:', this.AccountType);
-        } else {
-          this.AccountType = [];
-          this.handleError.handleResponseError(res);
+            this.loadFirstPaymentMethod();
+            console.log('Filtered Active Payment Methods:', this.AccountType);
+          } else {
+            this.AccountType = [];
+            this.handleError.handleResponseError(res);
+          }
+          this.loaderService.hide();
+        },
+        (error) => {
+          this.handleError.handleHttpError(error);
+          this.loaderService.hide();
         }
-        this.loaderService.hide();
-      },
-      (error) => {
-        this.handleError.handleHttpError(error);
-        this.loaderService.hide();
-      }
-    );
-}
+      );
+  }
 
   getAccount(acc: any) {
     const types = paymentTypes;
@@ -1098,12 +1108,12 @@ getActivePaymentMethods() {
 
   loadFirstPaymentMethod() {
     const FirstMethod = this.AccountType[0];
-    this.selectedAccountType = FirstMethod.name;
-    this.togglePayment(
-      FirstMethod.name,
-      FirstMethod.isActive,
-      FirstMethod.kycStatus
-    );
+    // this.selectedAccountType = FirstMethod.name;
+    // this.togglePayment(
+    //   FirstMethod.name,
+    //   FirstMethod.isActive,
+    //   FirstMethod.kycStatus
+    // );
   }
   accountsTitle: any;
   accountTitleDropdownOpen = false;
@@ -1117,7 +1127,7 @@ getActivePaymentMethods() {
     this.accountTitleDropdownOpen = false;
 
     if (this.selectedAccountType == 'Paypal') {
-       
+
       this.showPayPalFields = true;
       this.payPalDetails = accountDetail;
       this.qrCodeImage = accountDetail.ImageUrl;
@@ -1141,6 +1151,16 @@ getActivePaymentMethods() {
       this.payPalDetails = null;
       this.qrCodeImage = accountDetail.ImageUrl;
     }
+  }
+
+  selectCashAppAmount(amt: number) {
+    this.newBalance = amt;
+    this.cashAppDropdownOpen = false;
+  }
+
+  selectGoogleApplePayAmount(amt: number) {
+    this.newBalance = amt;
+    this.googleApplePayDropdownOpen = false;
   }
 
   // uploadProfileImage: string = '';
@@ -1173,74 +1193,74 @@ getActivePaymentMethods() {
   //   });
   // }
 
-  
+
   uploadProfileImage: string = '';
-async onFileSelected(event: Event) {
-  const file = (event.target as HTMLInputElement)?.files?.[0];
+  async onFileSelected(event: Event) {
+    const file = (event.target as HTMLInputElement)?.files?.[0];
 
-  if (file) {
-    try {
-      this.loaderService.show();
+    if (file) {
+      try {
+        this.loaderService.show();
 
-      const base64Image = await this.convertFileToBase64(file);
+        const base64Image = await this.convertFileToBase64(file);
 
-      const payload: any = {
-        base64Image: base64Image,
-      };
+        const payload: any = {
+          base64Image: base64Image,
+        };
 
-      this.uploadProfileImage = base64Image;
+        this.uploadProfileImage = base64Image;
 
-      this.loaderService.hide();
-    } catch (error) {
-      this.loaderService.hide();
-      console.error(error);
+        this.loaderService.hide();
+      } catch (error) {
+        this.loaderService.hide();
+        console.error(error);
+      }
     }
   }
-}
 
 
-private convertFileToBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
+  private convertFileToBase64(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
 
-    reader.onload = (e: any) => {
-      const img = new Image();
+      reader.onload = (e: any) => {
+        const img = new Image();
 
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
 
-        canvas.width = img.width;
-        canvas.height = img.height;
+          canvas.width = img.width;
+          canvas.height = img.height;
 
-        ctx?.drawImage(img, 0, 0);
+          ctx?.drawImage(img, 0, 0);
 
-        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.6);
+          const compressedBase64 = canvas.toDataURL('image/jpeg', 0.6);
 
-        // LOGS HERE
-        console.log(
-          'Original Size:',
-          (file.size / 1024).toFixed(2),
-          'KB'
-        );
+          // LOGS HERE
+          console.log(
+            'Original Size:',
+            (file.size / 1024).toFixed(2),
+            'KB'
+          );
 
-        console.log(
-          'Compressed Size:',
-          ((compressedBase64.length * 3) / 4 / 1024).toFixed(2),
-          'KB'
-        );
+          console.log(
+            'Compressed Size:',
+            ((compressedBase64.length * 3) / 4 / 1024).toFixed(2),
+            'KB'
+          );
 
-        resolve(compressedBase64);
+          resolve(compressedBase64);
+        };
+
+        img.onerror = reject;
+        img.src = e.target.result;
       };
 
-      img.onerror = reject;
-      img.src = e.target.result;
-    };
-
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
   clearSelection() {
     this.uploadProfileImage = '';
   }
@@ -1300,29 +1320,29 @@ private convertFileToBase64(file: File): Promise<string> {
     }
 
     // 1. Card account ki details nikalen
-  const cardDetails = this.AccountType.find((account: any) => account.name === 'Card');
-  const amount = Number(this.paymentForm.value.amount) || 0;
+    const cardDetails = this.AccountType.find((account: any) => account.name === 'Card');
+    const amount = Number(this.paymentForm.value.amount) || 0;
 
-  if (cardDetails) {
-    const min = cardDetails.MinDepositLimit;
-    const max = cardDetails.MaxDepositLimit;
+    if (cardDetails) {
+      const min = cardDetails.MinDepositLimit;
+      const max = cardDetails.MaxDepositLimit;
 
-    // 2. Min limit check
-    if (amount < min) {
-      this.toastr.warning(`Error: Min Deposit for Card is ${min}`, 'Invalid Amount');
-      this.loaderService.hide();
-      return;
+      // 2. Min limit check
+      if (amount < min) {
+        this.toastr.warning(`Error: Min Deposit for Card is ${min}`, 'Invalid Amount');
+        this.loaderService.hide();
+        return;
+      }
+
+      // 3. Max limit check
+      if (max > 0 && amount > max) {
+        this.toastr.warning(`Error: Max Deposit for Card is ${max}`, 'Invalid Amount');
+        this.loaderService.hide();
+        return;
+      }
     }
 
-    // 3. Max limit check
-    if (max > 0 && amount > max) {
-      this.toastr.warning(`Error: Max Deposit for Card is ${max}`, 'Invalid Amount');
-      this.loaderService.hide();
-      return;
-    }
-  }
 
-  
     const apiurl = `CashAppPayment/GetAuthorizeAccountInfo?Amount=${this.paymentForm.value.amount}&Source=AuthorizeNet`;
     this.apiCallService.GetCallWithToken(apiurl).subscribe({
       next: (response) => {
@@ -1366,17 +1386,17 @@ private convertFileToBase64(file: File): Promise<string> {
       //   apiLoginID: '2aUJ4fF7U'
       // };
       // Form se naye fields extract karein
-    const billingData = {
-      firstName: formValue.firstName || '',
-      lastName: formValue.lastName || '',
-      address: formValue.address || '',
-      city: formValue.city || '',
-      state: formValue.state || '',
-      country: formValue.country || 'US',
-      phoneNumber: formValue.phoneNumber || '',
-      email: formValue.email || '',
-      zipCode: formValue.zipCode?.toString() || ''
-    };
+      const billingData = {
+        firstName: formValue.firstName || '',
+        lastName: formValue.lastName || '',
+        address: formValue.address || '',
+        city: formValue.city || '',
+        state: formValue.state || '',
+        country: formValue.country || 'US',
+        phoneNumber: formValue.phoneNumber || '',
+        email: formValue.email || '',
+        zipCode: formValue.zipCode?.toString() || ''
+      };
 
       const authData = {
         clientKey: clientKey,
@@ -1397,7 +1417,7 @@ private convertFileToBase64(file: File): Promise<string> {
   }
 
   opaquePayload: any;
-  getPaymentNonce(cardData: any, authData: any, accountid: any,billingData:any): Promise<any> {
+  getPaymentNonce(cardData: any, authData: any, accountid: any, billingData: any): Promise<any> {
     return new Promise((resolve, reject) => {
       if (!(window as any).Accept) {
         console.error('Authorize.Net Accept.js library not loaded.');
@@ -1405,15 +1425,15 @@ private convertFileToBase64(file: File): Promise<string> {
         return;
       }
       // Accept.js ke standard format me billingData pass kiya
-    const acceptBillingData = {
-      firstName: billingData.firstName,
-      lastName: billingData.lastName,
-      address: billingData.address,
-      city: billingData.city,
-      state: billingData.state,
-      zip: billingData.zipCode, // Accept.js expects 'zip' keyword internally
-      country: billingData.country
-    };
+      const acceptBillingData = {
+        firstName: billingData.firstName,
+        lastName: billingData.lastName,
+        address: billingData.address,
+        city: billingData.city,
+        state: billingData.state,
+        zip: billingData.zipCode, // Accept.js expects 'zip' keyword internally
+        country: billingData.country
+      };
 
       (window as any).Accept.dispatchData(
         {
@@ -1429,7 +1449,7 @@ private convertFileToBase64(file: File): Promise<string> {
             resolve(response.opaqueData);
             // this.opaquePayload = { opaqueData: response.opaqueData };
             this.opaquePayload = {
-              customerId: Number(localStorage.getItem('customerId')),
+              customerId: localStorage.getItem('customerId'),
               amount: this.paymentForm.value.amount,
               source: 'AuthorizeNet',
               accountId: accountid,
@@ -1437,17 +1457,17 @@ private convertFileToBase64(file: File): Promise<string> {
                 dataDescriptor: response.opaqueData.dataDescriptor,
                 dataValue: response.opaqueData.dataValue,
               },
-            billingDetails: { 
-              firstName: billingData.firstName,
-              lastName: billingData.lastName,
-              address: billingData.address,
-              city: billingData.city,
-              state: billingData.state,
-              country: billingData.country,
-              phoneNumber: billingData.phoneNumber,
-              email: billingData.email,
-              zipCode: billingData.zipCode
-            }
+              billingDetails: {
+                firstName: billingData.firstName,
+                lastName: billingData.lastName,
+                address: billingData.address,
+                city: billingData.city,
+                state: billingData.state,
+                country: billingData.country,
+                phoneNumber: billingData.phoneNumber,
+                email: billingData.email,
+                zipCode: billingData.zipCode
+              }
             };
 
             // console.log('Payment nonce (opaqueData):', this.opaquePayload);
@@ -1526,7 +1546,7 @@ private convertFileToBase64(file: File): Promise<string> {
       },
     });
   }
-// Stripe cash app integration end
+  // Stripe cash app integration end
 
   // KYC for NotSubmited Popup Texts
 
@@ -1584,7 +1604,7 @@ private convertFileToBase64(file: File): Promise<string> {
       if (name == 'Card') {
         this.showcardForm();
       }
-     else if (name == 'CashApp1') {
+      else if (name == 'CashApp1') {
         this.showcashAppForm();
         this.cashAppPayInitialized = false;
         try {
@@ -1593,69 +1613,69 @@ private convertFileToBase64(file: File): Promise<string> {
         } catch (e) {
           /* ignore */
         }
-      } 
+      }
       else if (name == 'Chime') {
         this.showChimeZelleForm();
         this.selectedAccount = 'Chime';
         // this.accountsTitle = this.ChimeAccounts;
         this.loadDropDownValues();
       }
-       else if (name == 'Zelle') {
+      else if (name == 'Zelle') {
         this.showChimeZelleForm();
         this.selectedAccount = 'Zelle';
         // this.accountsTitle = this.ZelleAccounts;
         this.loadDropDownValues();
       }
-       else if (name == 'Paypal') {
+      else if (name == 'Paypal') {
         this.showChimeZelleForm();
         this.selectedAccount = 'Paypal';
         this.loadDropDownValues();
-      } 
+      }
       else if (name == 'Venmo') {
         this.showChimeZelleForm();
         this.selectedAccount = 'Venmo';
         this.loadDropDownValues();
-      } 
-       else if (name == 'GooglePay') {
+      }
+      else if (name == 'GooglePay') {
         // this.showChimeZelleForm();
         this.newBalance = 0;
-        this.email=''
-        this.showChimeZelle=false;
-        this.showcashApp=false;
-        this.showcard=false
+        this.email = ''
+        this.showChimeZelle = false;
+        this.showcashApp = false;
+        this.showcard = false
         this.selectedAccount = 'GooglePay';
         this.loadDropDownValues();
-      } 
+      }
       else if (name == 'ApplePay') {
-          // this.showChimeZelleForm();
+        // this.showChimeZelleForm();
         this.newBalance = 0;
-        this.email=''
-        this.showChimeZelle=false;
-        this.showcashApp=false;
-        this.showcard=false;
+        this.email = ''
+        this.showChimeZelle = false;
+        this.showcashApp = false;
+        this.showcard = false;
         this.selectedAccount = 'ApplePay';
         this.loadDropDownValues();
-      } 
+      }
       else if (name == 'Card2') {
         this.showChimeZelleForm();
-         this.newBalance = 0;
-          this.email=''
+        this.newBalance = 0;
+        this.email = ''
         // this.showChimeZelle=false;
         // this.showcashApp=false;
         // this.showcard=false
         this.selectedAccount = 'Card2';
         this.loadDropDownValues();
-      } 
+      }
       else if (name == 'CashApp2') {
         // this.showChimeZelleForm();
-         this.newBalance = 0;
-        this.email=''
-        this.showChimeZelle=false;
-        this.showcashApp=false;
-        this.showcard=false
+        this.newBalance = 0;
+        this.email = ''
+        this.showChimeZelle = false;
+        this.showcashApp = false;
+        this.showcard = false
         this.selectedAccount = 'CashApp2';
         this.loadDropDownValues();
-      } 
+      }
       else {
         return;
       }
@@ -1668,7 +1688,7 @@ private convertFileToBase64(file: File): Promise<string> {
     this.showcard = true;
     this.showcashApp = false;
     this.showChimeZelle = false;
-    this.stripeCardUi=false;
+    this.stripeCardUi = false;
     this.StripeCardAccountID = '';
     this.StripeCardPublishKey = '';
     this.StripeCardSecret = '';
@@ -1682,7 +1702,7 @@ private convertFileToBase64(file: File): Promise<string> {
   showChimeZelle: boolean = false;
   showChimeZelleForm() {
     this.newBalance = 0;
-     this.email=''
+    this.email = ''
     this.selectedAccounttitle = '';
     this.showChimeZelle = true;
     this.showcashApp = false;
@@ -1700,7 +1720,7 @@ private convertFileToBase64(file: File): Promise<string> {
       .subscribe(
         (res) => {
           if (res && res.responseCode == 200) {
-             this.loaderService.hide();
+            this.loaderService.hide();
             if (this.selectedAccountType == 'Paypal') {
               this.accountsTitle = res.data.map((acc: any) => ({
                 id: acc.id,
@@ -1753,7 +1773,7 @@ private convertFileToBase64(file: File): Promise<string> {
   //   "cardSourceId": "string"
   // }
 
-// Whop payment integration start
+  // Whop payment integration start
 
   whopPayment(token: string) {
     this.squareForm.markAllAsTouched();
@@ -1798,29 +1818,29 @@ private convertFileToBase64(file: File): Promise<string> {
   // whop payment integration end
 
 
-// Stripe Card Payment Integration Start
-stripeCardUi: boolean = false;
-StripeCardAccountID: any 
-StripeCardPublishKey: any
-StripeCardSecret: any
-StripeCardPaymentIntentId: any
+  // Stripe Card Payment Integration Start
+  stripeCardUi: boolean = false;
+  StripeCardAccountID: any
+  StripeCardPublishKey: any
+  StripeCardSecret: any
+  StripeCardPaymentIntentId: any
 
-  createStripeCardPayment(){
+  createStripeCardPayment() {
 
-        this.squareForm.markAllAsTouched();
+    this.squareForm.markAllAsTouched();
     if (this.squareForm.invalid) {
       this.loaderService.hide();
       return;
     }
     this.loaderService.show();
     const payload = {
-  customerId: Number(localStorage.getItem('customerId')),
-  amount: this.squareForm.value.amount,
-  source: 'stripe,card',
-  accountId: 0,
-  cardSourceId: ''
+      customerId: localStorage.getItem('customerId'),
+      amount: this.squareForm.value.amount,
+      source: 'stripe,card',
+      accountId: 0,
+      cardSourceId: ''
     }
-        this.apiCallService
+    this.apiCallService
       .PostCallWithToken(
         payload,
         'PaymentIntent/CreateStripeCardPayment'
@@ -1849,46 +1869,46 @@ StripeCardPaymentIntentId: any
       });
   }
 
-async loadCardUiStripe(){
-this.stripe = await loadStripe(this.StripeCardPublishKey);
-  // Check if stripe initialized successfully
-  if (this.stripe) {
-    this.elements = this.stripe.elements();
-    // Create and mount the card
-    this.card = this.elements.create('card');
-    this.card.mount('#card-element');
-    this.loaderService.hide();
-  } else {
-    console.error('Stripe failed to load');
-    this.loaderService.hide();
-  }
-  }
-
-
-async stripeCardAuthenticate() {
-this.loaderService.show();
-  const clientSecret = this.StripeCardSecret.toString();
-
-  const result = await this.stripe!.confirmCardPayment(clientSecret, {
-    payment_method: {
-      card: this.card
+  async loadCardUiStripe() {
+    this.stripe = await loadStripe(this.StripeCardPublishKey);
+    // Check if stripe initialized successfully
+    if (this.stripe) {
+      this.elements = this.stripe.elements();
+      // Create and mount the card
+      this.card = this.elements.create('card');
+      this.card.mount('#card-element');
+      this.loaderService.hide();
+    } else {
+      console.error('Stripe failed to load');
+      this.loaderService.hide();
     }
-  });
-
-  if (result.error) {
-            this.toastr.warning(result.error.message, 'Warning');
-    this.loaderService.hide();
-  } else if (result.paymentIntent && result.paymentIntent.status === 'succeeded') {
-    // alert("Payment Successful!");
-    this.verifyStripeCardPayment();
-     this.loaderService.hide();
   }
-}
 
-verifyStripeCardPayment() {
-  this.loaderService.show();
-  this.apiCallService 
-    .PostCallWithToken(null,`PaymentIntent/VerifyStripeCardPayment?accountid=${this.StripeCardAccountID}&intentid=${this.StripeCardPaymentIntentId}`).subscribe({
+
+  async stripeCardAuthenticate() {
+    this.loaderService.show();
+    const clientSecret = this.StripeCardSecret.toString();
+
+    const result = await this.stripe!.confirmCardPayment(clientSecret, {
+      payment_method: {
+        card: this.card
+      }
+    });
+
+    if (result.error) {
+      this.toastr.warning(result.error.message, 'Warning');
+      this.loaderService.hide();
+    } else if (result.paymentIntent && result.paymentIntent.status === 'succeeded') {
+      // alert("Payment Successful!");
+      this.verifyStripeCardPayment();
+      this.loaderService.hide();
+    }
+  }
+
+  verifyStripeCardPayment() {
+    this.loaderService.show();
+    this.apiCallService
+      .PostCallWithToken(null, `PaymentIntent/VerifyStripeCardPayment?accountid=${this.StripeCardAccountID}&intentid=${this.StripeCardPaymentIntentId}`).subscribe({
         next: (response) => {
           if (response && response.responseCode === 200) {
             this.toastr.success(response.responseMessage, 'Success');
@@ -1904,13 +1924,13 @@ verifyStripeCardPayment() {
           this.handleError.handleHttpError(error);
           this.loaderService.hide();
         },
-      });   
-  
+      });
+
   }
 
   // Stripe Card Payment Integration End
 
-    showQrPopup = false;
+  showQrPopup = false;
 
   openQrPopup(): void {
     this.showQrPopup = true;
@@ -1923,16 +1943,16 @@ verifyStripeCardPayment() {
 
   // Google and Apple pay and casapp link pay
   getPaymentLink(): string {
-  if (this.newBalance >= 10) {
-    return 'https://taptapup.com/cashme/bill-mate-ultra/';
-  } else if (this.newBalance >= 5 && this.newBalance <= 9) {
-    return 'https://taptapup.com/cashme/bill-mate-777';
+    if (this.newBalance >= 10) {
+      return 'https://taptapup.com/cashme/bill-mate-ultra/';
+    } else if (this.newBalance >= 5 && this.newBalance <= 9) {
+      return 'https://taptapup.com/cashme/bill-mate-777';
+    }
+    return '';
   }
-  return '';
-}
 
-  amountOptions: number[] = [9.99,14.99,17.99,19.99, 24.99, 29.99, 30.99, 39.99, 49.99, 59.99, 99.99]
-    // .map(amt => Math.floor(amt));
+  amountOptions: number[] = [9.99, 14.99, 17.99, 19.99, 24.99, 29.99, 30.99, 39.99, 49.99, 59.99, 99.99]
+  // .map(amt => Math.floor(amt));
 
   AddAppleGooglePayPayload() {
     return {
@@ -1950,35 +1970,35 @@ verifyStripeCardPayment() {
 
 
 
-AddAppleGoogleCashApp2Pay() {
+  AddAppleGoogleCashApp2Pay() {
     const payload = this.AddAppleGooglePayPayload();
-//  if (!payload.balance || payload.balance < 5 || payload.balance > 300) {
-//   this.toastr.info('Amount must be within 5 to 300', 'Invalid Amount');
-//     return; 
-// }
+    //  if (!payload.balance || payload.balance < 5 || payload.balance > 300) {
+    //   this.toastr.info('Amount must be within 5 to 300', 'Invalid Amount');
+    //     return;
+    // }
     // 1. Find the selected account details from the AccountType list
-  const selectedAccountDetails = this.AccountType.find(
-    (account:any) => account.name === this.selectedAccount
-  );
+    const selectedAccountDetails = this.AccountType.find(
+      (account: any) => account.name === this.selectedAccount
+    );
 
-  if (selectedAccountDetails) {
-    const amount = this.newBalance || 0;
-    const min = selectedAccountDetails.MinDepositLimit;
-    const max = selectedAccountDetails.MaxDepositLimit;
+    if (selectedAccountDetails) {
+      const amount = this.newBalance || 0;
+      const min = selectedAccountDetails.MinDepositLimit;
+      const max = selectedAccountDetails.MaxDepositLimit;
 
-    // 2. Perform the limit checks
-    if (amount < min) {
+      // 2. Perform the limit checks
+      if (amount < min) {
         this.toastr.warning(`Error: Min Deposit for ${this.selectedAccount} is ${min}`, 'Invalid Amount');
         this.loaderService.hide();
-      return 
-    }
+        return
+      }
 
-    if (max > 0 && amount > max) {
-      this.toastr.warning(`Error: Max Deposit for ${this.selectedAccount} is ${max}`, 'Invalid Amount');
-       this.loaderService.hide();
-      return 
+      if (max > 0 && amount > max) {
+        this.toastr.warning(`Error: Max Deposit for ${this.selectedAccount} is ${max}`, 'Invalid Amount');
+        this.loaderService.hide();
+        return
+      }
     }
-  }
 
     if (payload.source === 'CashApp2') {
       payload.source = 'TapTap,CashApp';
@@ -2036,89 +2056,87 @@ AddAppleGoogleCashApp2Pay() {
   // };
   // }
   createTapTapPayload() {
-  const localEmail = localStorage.getItem('email') || '';
-  const localCustomerId = parseInt(localStorage.getItem('customerId') || '0', 10);
-  
-  // Logic for Source
-  const source = this.selectedAccountType === 'CashApp2' 
-    ? 'TapTap,CashApp' 
-    : this.selectedAccountType;
+    const localEmail = localStorage.getItem('email') || '';
+    const localCustomerId = localStorage.getItem('customerId') || '';
 
-  // Logic for Payment Provider
-  let paymentProvider = "";
-  const typeLower = this.selectedAccountType?.toLowerCase();
-  
-  if (typeLower === 'googlepay' || typeLower === 'applepay') {
-    paymentProvider = typeLower;
+    // Logic for Source
+    const source = this.selectedAccountType === 'CashApp2'
+      ? 'TapTap,CashApp'
+      : this.selectedAccountType;
+
+    // Logic for Payment Provider
+    let paymentProvider = "";
+    const typeLower = this.selectedAccountType?.toLowerCase();
+
+    if (typeLower === 'googlepay' || typeLower === 'applepay') {
+      paymentProvider = typeLower;
+    }
+
+    return {
+      amount: this.newBalance,
+      source: source,
+      paymentProvider: paymentProvider,
+      email: localEmail,
+      customerId: localCustomerId
+    };
   }
 
-  return {
-    amount: this.newBalance,
-    source: source,
-    paymentProvider: paymentProvider,
-    email: localEmail,
-    customerId: localCustomerId
-  };
-}
+  AddTapTapCashApp() {
+    this.loaderService.show();
+    const selectedAccountDetails = this.AccountType.find(
+      (account: any) => account.name === this.selectedAccount
+    );
 
-  AddTapTapCashApp(){
-          this.loaderService.show();
-            const selectedAccountDetails = this.AccountType.find(
-    (account:any) => account.name === this.selectedAccount
-  );
+    if (selectedAccountDetails) {
+      const amount = this.newBalance || 0;
+      const min = selectedAccountDetails.MinDepositLimit;
+      const max = selectedAccountDetails.MaxDepositLimit;
 
-  if (selectedAccountDetails) {
-    const amount = this.newBalance || 0;
-    const min = selectedAccountDetails.MinDepositLimit;
-    const max = selectedAccountDetails.MaxDepositLimit;
-
-    // 2. Perform the limit checks
-    if (amount < min) {
+      // 2. Perform the limit checks
+      if (amount < min) {
         this.toastr.warning(`Error: Min Deposit for ${this.selectedAccount} is ${min}`, 'Invalid Amount');
         this.loaderService.hide();
-      return 
+        return
+      }
+
+      if (max > 0 && amount > max) {
+        this.toastr.warning(`Error: Max Deposit for ${this.selectedAccount} is ${max}`, 'Invalid Amount');
+        this.loaderService.hide();
+        return
+      }
     }
-
-    if (max > 0 && amount > max) {
-      this.toastr.warning(`Error: Max Deposit for ${this.selectedAccount} is ${max}`, 'Invalid Amount');
-       this.loaderService.hide();
-      return 
-    }
-  }
-          const payload = this.createTapTapPayload();
-        // Open a new blank tab immediately to prevent browser pop-up blockers
-        const newTab = window.open('', '_blank');
-        this.apiCallService.PostCallWithToken(payload,'TapTapup/CreateTapTapPayment').subscribe({
-          next: (response) => {
-            if (response && response.responseCode === 200) {
-              this.toastr.success(response.responseMessage, 'Success');
-              if (newTab) {
-                newTab.location.href = response.data.redirect_url; // Redirect the blank tab
-              } else {
-                window.open(response.data.redirect_url, '_blank'); // Fallback in case tab is blocked
-              }
-            } else {
-              this.handleError.handleResponseError(response);
-              if (newTab) newTab.close(); // Close the tab if API fails
-            }
-            this.loaderService.hide();
-          },
-          error: (error) => {
-            this.handleError.handleHttpError(error);
-            if (newTab) newTab.close(); // Close the tab on error
-            this.loaderService.hide();
-          },
-        });
+    const payload = this.createTapTapPayload();
+    // Open a new blank tab immediately to prevent browser pop-up blockers
+    const newTab = window.open('', '_blank');
+    this.apiCallService.PostCallWithToken(payload, 'TapTapup/CreateTapTapPayment').subscribe({
+      next: (response) => {
+        if (response && response.responseCode === 200) {
+          this.toastr.success(response.responseMessage, 'Success');
+          if (newTab) {
+            newTab.location.href = response.data.redirect_url; // Redirect the blank tab
+          } else {
+            window.open(response.data.redirect_url, '_blank'); // Fallback in case tab is blocked
+          }
+        } else {
+          this.handleError.handleResponseError(response);
+          if (newTab) newTab.close(); // Close the tab if API fails
+        }
+        this.loaderService.hide();
+      },
+      error: (error) => {
+        this.handleError.handleHttpError(error);
+        if (newTab) newTab.close(); // Close the tab on error
+        this.loaderService.hide();
+      },
+    });
   }
 
 
-cashAppAmounts: number[] = [
-  5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
-];
+  cashAppAmounts: number[] = [
+   10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
+  ];
 
-googleApplePayAmounts: number[] = [
-  4.99, 5.99, 6.99, 7.99, 8.99, 9.99, 10.99, 11.99, 12.99, 13.99, 
-  14.99, 15.99, 17.99, 19.99, 21.99, 24.99, 29.99, 30.99, 34.99, 
-  39.99, 41.99, 49.99, 54.99, 59.99, 69.99, 79.99, 99.99
-];
+  googleApplePayAmounts: number[] = [
+    10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
+  ];
 }

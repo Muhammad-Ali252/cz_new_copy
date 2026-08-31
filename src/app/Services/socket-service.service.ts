@@ -128,7 +128,7 @@ export class SocketService {
     return this.messageBoxSubject.value;
   }
 
-  removeMessage(senderId: number): void {
+  removeMessage(senderId: string): void {
     const currentMessages = this.messageBoxSubject.getValue();
     const updatedMessages = currentMessages.filter(
       (message) => message.senderId !== senderId
@@ -191,7 +191,7 @@ export class SocketService {
   }
 
   // removeMiniChat messages
-  removeMiniChatData = (senderId: number): void => {
+  removeMiniChatData = (senderId: string): void => {
     const currentMiniChatBox = this.miniChatBoxSubject.getValue();
     const updatedMiniChatBox = currentMiniChatBox.filter(
       (messages) => messages.length > 0 && messages[0].senderId !== senderId
@@ -245,7 +245,7 @@ export class SocketService {
   }
 
   // Method to remove a specific array from miniChatMsg based on SenderId
-  removeMsgBoxBySenderId(senderId: number): void {
+  removeMsgBoxBySenderId(senderId: string): void {
     const currentMsgBox = this.miniChatBoxSubject.getValue();
     const updatedMsgBox = currentMsgBox.filter(
       (messages) => messages.length > 0 && messages[0].senderId !== senderId

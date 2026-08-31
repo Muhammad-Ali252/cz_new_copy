@@ -1,34 +1,37 @@
 <app-loader></app-loader>
 
 <!-- Add Balance Modal -->
-<div
-  *ngIf="showModal"
-  class="fixed inset-0 bg-black/80 flex items-center justify-center modal-overlay Add_Bal z-[999]"
-  (click)="hideWalletModal()"
->
-  <div
-    class="bg-[var(--background)] rounded-xl w-full max-w-2xl shadow-lg modal slide-up"
-    (click)="$event.stopPropagation()"
-  >
+<div *ngIf="showModal" class="fixed inset-0 bg-black/85 flex items-center justify-center modal-overlay Add_Bal z-[999]"
+  (click)="hideWalletModal()">
+  <div class="bg-[#0E1015] rounded-2xl w-full max-w-lg max-h-[90vh] shadow-2xl border border-gray-800 modal slide-up overflow-y-auto overflow-x-hidden"
+    (click)="$event.stopPropagation()">
     <!-- Header -->
-    <div
-      class="flex items-center justify-between px-6 py-2 border-b border-gray-400"
-    >
-      <h2 class="text-lg text-white">Add Balance</h2>
-      <button
-        (click)="hideWalletModal()"
-        class="text-gray-400 hover:text-white"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-5 w-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
+    <div class="flex items-center justify-between px-5 py-4 bg-[#12141D]">
+      <div class="flex items-center gap-3">
+        @if (selectedAccountType) {
+        <button (click)="selectedAccountType = ''; showcard = false; showcashApp = false; showChimeZelle = false"
+          class="w-9 h-9 flex items-center justify-center rounded-xl border border-gray-700 bg-[#0A1F33] text-gray-400 hover:text-white hover:border-gray-500 transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        }
+        <div class="hex-logo shrink-0">
+          <img src="Logo/logo-opt.webp" alt="Casinoze Logo" class="hex-logo-img" />
+        </div>
+        <div class="header-divider shrink-0"></div>
+        <div class="flex flex-col">
+          <h2 class="text-lg text-white font-bold leading-tight">
+            {{ selectedAccountType ? (selectedAccountType === 'Card2' ? 'CashTap' :
+            (selectedAccountType.includes('CashApp') ? 'CashApp' : selectedAccountType)) : 'Add Balance' }}
+          </h2>
+          <!-- <p class="text-xs text-gray-400">Balance: <span class="text-white font-semibold">$0.00</span></p> -->
+        </div>
+      </div>
+      <button (click)="hideWalletModal()"
+        class="w-9 h-9 flex items-center justify-center rounded-xl border border-gray-700 bg-[#0A1F33] text-gray-400 hover:text-white hover:border-gray-500 transition-colors shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
@@ -67,191 +70,307 @@
       </div> -->
     </div>
 
-<div class="payment-methods-grid">
-  @for (account of AccountType; track account.id) { 
-    @if (account.name !== "redeemmultiplier" && account.name !== "square,card") {
-      <div
-        class="payment-tile"
-        [ngClass]="{'is-active': selectedAccountType === account.name}"
-        (click)="togglePayment(account.name, account.isActive, account.kycStatus, $event)"
-      >
-        @if (selectedAccountType === account.name) {
-          <div class="active-badge">
-            <fa-icon [icon]="faCheck"></fa-icon>
-          </div>
-        }
-
-        <div class="tile-content">
-          <div class="method-icon-container">
-             <img [src]="account.bg_image" [alt]="account.name" />
-          </div>
-          
-          <div class="method-label">
-            <span class="title">
-              {{ account.name === 'Card2' ? 'CashTap' : (account.name.includes('CashApp') ? 'CashApp' : account.name) }}
-            </span>
-          </div>
-
-          @if (account.isActive && account.Bonus > 0) {
-            <div class="bonus-tag">
-              +{{ account.Bonus }}%
+    @if (!selectedAccountType) {
+    <div class="pm-list">
+      <!-- INSTANT -->
+      @if (hasExcludedAccounts(['redeemmultiplier', 'square,card', 'Crypto', 'Chime', 'Zelle'])) {
+      <div class="pm-section">
+        <span class="pm-section-label">Instant</span>
+        @for (account of AccountType; track account.id) {
+        @if (account.name !== "redeemmultiplier" && account.name !== "square,card" && account.name !== 'Crypto' &&
+        account.name !== 'Chime' && account.name !== 'Zelle') {
+        <div class="pm-row" [class.pm-row-active]="selectedAccountType === account.name"
+          (click)="togglePayment(account.name, account.isActive, account.kycStatus, $event)">
+          <div class="flex items-center gap-3.5">
+            <div class="pm-icon-box">
+              <img [src]="account.bg_image" [alt]="account.name"
+                [class.apple-pay-icon]="account.name === 'ApplePay'"
+                class="max-w-full max-h-full object-contain" />
             </div>
-          }
+            <div class="flex flex-col">
+              <span class="pm-title">
+                {{ account.name === 'Card2' ? 'CashTap' : (account.name.includes('CashApp') ? 'CashApp' : account.name)
+                }}
+              </span>
+              <span class="pm-subtitle">
+                @if (account.name === 'Card') { Visa · Mastercard }
+                @else if (account.name.includes('CashApp')) { Pay via CashApp link }
+                @else if (account.name === 'GooglePay') { Pay with Google Pay }
+                @else if (account.name === 'ApplePay') { Pay with Apple Pay }
+                @else if (account.name === 'Paypal') { Pay instantly with PayPal }
+                @else if (account.name === 'Card2') { Pay by card via CashTap }
+                @else if (account.name === 'Crypto') { BTC · ETH · USDT via NowPayments }
+                @else if (account.name === 'Chime') { Send to our Chime tag }
+                @else { Pay with {{ account.name }} }
+              </span>
+            </div>
+          </div>
+
+          <div class="pm-meta">
+            @if (account.isActive && account.Bonus > 0) {
+            <div class="pm-bonus">+{{ account.Bonus }}%</div>
+            }
+            <div class="flex items-center gap-2.5">
+              <div class="pm-status pm-status-green">
+                <div class="pm-dot bg-[#2EBA72]"></div>
+                INSTANT
+              </div>
+              <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </div>
         </div>
+        }
+        }
       </div>
+      }
+
+      <!-- CRYPTO -->
+      @if (hasSpecificAccount(['Crypto'])) {
+      <div class="pm-section">
+        <span class="pm-section-label">Crypto</span>
+        @for (account of AccountType; track account.id) {
+        @if (account.name === 'Crypto') {
+        <div class="pm-row" [class.pm-row-active]="selectedAccountType === account.name"
+          (click)="togglePayment(account.name, account.isActive, account.kycStatus, $event)">
+          <div class="flex items-center gap-3.5">
+            <div class="pm-icon-box">
+              <img [src]="account.bg_image" [alt]="account.name" class="max-w-full max-h-full object-contain" />
+            </div>
+            <div class="flex flex-col">
+              <span class="pm-title">{{ account.name }}</span>
+              <span class="pm-subtitle">BTC · ETH · USDT via NowPayments</span>
+            </div>
+          </div>
+          <div class="pm-meta">
+            @if (account.isActive && account.Bonus > 0) {
+            <div class="pm-bonus">+{{ account.Bonus }}%</div>
+            }
+            <div class="flex items-center gap-2.5">
+              <div class="pm-status pm-status-gold">
+                <div class="pm-dot bg-[#FFB800]"></div>
+                AUTO
+              </div>
+              <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        }
+        }
+      </div>
+      }
+
+      <!-- APPROVED WITHIN MINUTES -->
+      @if (hasSpecificAccount(['Chime', 'Zelle'])) {
+
+      <div class="pm-section">
+        @for (account of AccountType; track account.id) {
+        @if (account.name === 'Chime' || account.name === 'Zelle') {
+        <div class="pm-row" [class.pm-row-active]="selectedAccountType === account.name"
+          (click)="togglePayment(account.name, account.isActive, account.kycStatus, $event)">
+          <div class="flex items-center gap-3.5">
+            <div class="pm-icon-box">
+              <img [src]="account.bg_image" [alt]="account.name" class="max-w-full max-h-full object-contain" />
+            </div>
+            <div class="flex flex-col">
+              <span class="pm-title">{{ account.name }}</span>
+              <span class="pm-subtitle">Send to our {{ account.name }} tag</span>
+            </div>
+          </div>
+          <div class="pm-meta">
+            @if (account.isActive && account.Bonus > 0) {
+            <div class="pm-bonus">+{{ account.Bonus }}%</div>
+            }
+            <div class="flex items-center gap-2.5">
+              <div class="pm-status pm-status-green">
+                <div class="pm-dot bg-[#2EBA72]"></div>
+                INSTANT
+              </div>
+              <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        }
+        }
+      </div>
+      }
+
+      <!-- <p class="pm-footer">Min deposit $5.00</p> -->
+    </div>
     }
-  }
-</div>
 
-    <div class="p-6 bg-[var(--nav-Background)]">
+    @if (selectedAccountType) {
+    <div class="dw-detail" [class.h-[50vh]]="googleApplePayDropdownOpen || cashAppDropdownOpen">
+      <!-- Info Alert for Google Pay -->
+      @if (selectedAccountType === 'GooglePay') {
+      <div class="flex items-center gap-3 bg-[#0A1F33] border border-gray-700 rounded-lg p-4 mb-6">
+        <svg class="w-5 h-5 text-blue-500 shrink-0" viewBox="0 0 24 24">
+          <path fill="currentColor"
+            d="M11.99 22.54c-5.83 0-10.54-4.71-10.54-10.54S6.16 1.46 11.99 1.46s10.54 4.71 10.54 10.54-4.71 10.54-10.54 10.54z"
+            opacity=".2" />
+          <path fill="currentColor"
+            d="M12.02 21.03c-4.96 0-8.99-4.03-8.99-8.99s4.03-8.99 8.99-8.99 8.99 4.03 8.99 8.99-4.03 8.99-8.99 8.99zm0-16.48c-4.13 0-7.49 3.36-7.49 7.49s3.36 7.49 7.49 7.49 7.49-3.36 7.49-7.49-3.36-7.49-7.49-7.49z" />
+          <path fill="currentColor" d="M12.39 15.02h-1.6V8.98h1.6v6.04zm-1.74-7.22V6.36h1.89v1.44h-1.89z" />
+        </svg>
+        <span class="text-blue-500 font-semibold text-sm">You'll be redirected to a secure Google Pay checkout</span>
+      </div>
+      }
       <!-- Card -->
-<form [formGroup]="paymentForm" (ngSubmit)="payCard()" *ngIf="showcard" class="md:h-[250px] md:overflow-y-auto">
-  <div class="p-4 shadow rounded text-white">
-    
-    <!-- 1. AMOUNT FIELD (TOP PAR SHIFT KAR DI HAI) -->
-    <label class="block text-white text-xs font-semibold mb-1 uppercase tracking-wider">Transaction Amount</label>
-    <input type="number" formControlName="amount" placeholder="Amount" (input)="removeLeadingZero($event)"
-      class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2 font-bold text-lg" />
-    <div *ngIf="paymentForm.get('amount')?.invalid && paymentForm.get('amount')?.touched" class="text-red-500 text-sm mb-3">
-      Amount is required (min $1).
-    </div>
+      <form [formGroup]="paymentForm" (ngSubmit)="payCard()" *ngIf="showcard" class="md:h-[250px] md:overflow-y-auto">
+        <div class="p-4 shadow rounded text-white">
 
-    <div class="border-t border-gray-700 my-3 pt-2 text-white text-sm font-semibold">Card Details</div>
+          <!-- 1. AMOUNT FIELD -->
+          <label class="dw-label">Amount (USD)</label>
+          <div class="dw-amount-input">
+            <span class="dw-prefix">$</span>
+            <input type="number" formControlName="amount" placeholder="0" (input)="removeLeadingZero($event)" />
+          </div>
+          <div *ngIf="paymentForm.get('amount')?.invalid && paymentForm.get('amount')?.touched"
+            class="text-red-500 text-sm mb-3">
+            Amount is required (min $1).
+          </div>
 
-    <!-- 2. CARD NUMBER -->
-    <input type="number" formControlName="cardNumber" placeholder="Card Number"
-      class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-    <div *ngIf="paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched" class="text-red-500 text-sm mb-2">
-      Card number is required (13-16 digits).
-    </div>
+          <div class="border-t border-gray-700 my-3 pt-2 text-white text-sm font-semibold">Card Details</div>
 
-    <!-- EXPIRY MONTH, YEAR & CVV -->
-    <div class="flex gap-2">
-      <div class="w-1/3">
-        <input type="number" formControlName="month" placeholder="MM"
-          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-        <div *ngIf="paymentForm.get('month')?.invalid && paymentForm.get('month')?.touched" class="text-red-500 text-sm mb-2">
-          Required (01-12).
+          <!-- 2. CARD NUMBER -->
+          <input type="number" formControlName="cardNumber" placeholder="Card Number" class="dw-input" />
+          <div *ngIf="paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched"
+            class="text-red-500 text-sm mb-2">
+            Card number is required (13-16 digits).
+          </div>
+
+          <!-- EXPIRY MONTH, YEAR & CVV -->
+          <div class="flex gap-2">
+            <div class="w-1/3">
+              <input type="number" formControlName="month" placeholder="MM" class="dw-input" />
+              <div *ngIf="paymentForm.get('month')?.invalid && paymentForm.get('month')?.touched"
+                class="text-red-500 text-sm mb-2">
+                Required (01-12).
+              </div>
+            </div>
+
+            <div class="w-1/3">
+              <input type="number" formControlName="year" placeholder="YYYY" class="dw-input" />
+              <div *ngIf="paymentForm.get('year')?.invalid && paymentForm.get('year')?.touched"
+                class="text-red-500 text-sm mb-2">
+                Required (4-digits).
+              </div>
+            </div>
+
+            <div class="w-1/3">
+              <input type="number" formControlName="cvv" placeholder="CVV" class="dw-input" />
+              <div *ngIf="paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched"
+                class="text-red-500 text-sm mb-2">
+                Required (3-4 digits).
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-gray-700 my-3 pt-2 text-white text-sm font-semibold">Billing Information</div>
+
+          <!-- FIRST NAME & LAST NAME -->
+          <div class="flex gap-2">
+            <div class="w-1/2">
+              <input type="text" formControlName="firstName" placeholder="First Name" class="dw-input" />
+              <div *ngIf="paymentForm.get('firstName')?.invalid && paymentForm.get('firstName')?.touched"
+                class="text-red-500 text-sm mb-2">
+                Required.
+              </div>
+            </div>
+            <div class="w-1/2">
+              <input type="text" formControlName="lastName" placeholder="Last Name" class="dw-input" />
+              <div *ngIf="paymentForm.get('lastName')?.invalid && paymentForm.get('lastName')?.touched"
+                class="text-red-500 text-sm mb-2">
+                Required.
+              </div>
+            </div>
+          </div>
+
+          <!-- STREET ADDRESS -->
+          <input type="text" formControlName="address" placeholder="Street Address" class="dw-input" />
+          <div *ngIf="paymentForm.get('address')?.invalid && paymentForm.get('address')?.touched"
+            class="text-red-500 text-sm mb-2">
+            Address is required.
+          </div>
+
+          <!-- CITY & STATE & ZIP CODE -->
+          <div class="flex gap-2">
+            <div class="w-1/3">
+              <input type="text" formControlName="city" placeholder="City" class="dw-input" />
+              <div *ngIf="paymentForm.get('city')?.invalid && paymentForm.get('city')?.touched"
+                class="text-red-500 text-sm mb-2">
+                Required.
+              </div>
+            </div>
+            <div class="w-1/3">
+              <input type="text" formControlName="state" placeholder="State" class="dw-input" />
+              <div *ngIf="paymentForm.get('state')?.invalid && paymentForm.get('state')?.touched"
+                class="text-red-500 text-sm mb-2">
+                Required.
+              </div>
+            </div>
+            <div class="w-1/3">
+              <input type="text" formControlName="zipCode" placeholder="Zip Code" class="dw-input" />
+              <div *ngIf="paymentForm.get('zipCode')?.invalid && paymentForm.get('zipCode')?.touched"
+                class="text-red-500 text-sm mb-2">
+                Required.
+              </div>
+            </div>
+          </div>
+
+          <!-- COUNTRY -->
+          <input type="text" formControlName="country" placeholder="Country (e.g. US)" class="dw-input" />
+          <div *ngIf="paymentForm.get('country')?.invalid && paymentForm.get('country')?.touched"
+            class="text-red-500 text-sm mb-2">
+            Country is required.
+          </div>
+
+          <!-- EMAIL & PHONE NUMBER -->
+          <div class="flex gap-2">
+            <div class="w-1/2">
+              <input type="email" formControlName="email" placeholder="Email Address" class="dw-input" />
+              <div *ngIf="paymentForm.get('email')?.invalid && paymentForm.get('email')?.touched"
+                class="text-red-500 text-sm mb-2">
+                Valid email required.
+              </div>
+            </div>
+            <div class="w-1/2">
+              <input type="text" formControlName="phoneNumber" placeholder="Phone Number" class="dw-input" />
+              <div *ngIf="paymentForm.get('phoneNumber')?.invalid && paymentForm.get('phoneNumber')?.touched"
+                class="text-red-500 text-sm mb-2">
+                Phone is required.
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="flex justify-between gap-2 w-full mt-3">
+            <button type="button" (click)="hideWalletModal()"
+              class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center">
+              Close
+            </button>
+
+            <button type="submit" class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center">
+              <span>Pay ${{ paymentForm.get("amount")?.value || "..." }} Now</span>
+            </button>
+          </div>
+
         </div>
-      </div>
-
-      <div class="w-1/3">
-        <input type="number" formControlName="year" placeholder="YYYY"
-          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-        <div *ngIf="paymentForm.get('year')?.invalid && paymentForm.get('year')?.touched" class="text-red-500 text-sm mb-2">
-          Required (4-digits).
-        </div>
-      </div>
-
-      <div class="w-1/3">
-        <input type="number" formControlName="cvv" placeholder="CVV"
-          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-        <div *ngIf="paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched" class="text-red-500 text-sm mb-2">
-          Required (3-4 digits).
-        </div>
-      </div>
-    </div>
-
-    <div class="border-t border-gray-700 my-3 pt-2 text-white text-sm font-semibold">Billing Information</div>
-
-    <!-- FIRST NAME & LAST NAME -->
-    <div class="flex gap-2">
-      <div class="w-1/2">
-        <input type="text" formControlName="firstName" placeholder="First Name"
-          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-        <div *ngIf="paymentForm.get('firstName')?.invalid && paymentForm.get('firstName')?.touched" class="text-red-500 text-sm mb-2">
-          Required.
-        </div>
-      </div>
-      <div class="w-1/2">
-        <input type="text" formControlName="lastName" placeholder="Last Name"
-          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-        <div *ngIf="paymentForm.get('lastName')?.invalid && paymentForm.get('lastName')?.touched" class="text-red-500 text-sm mb-2">
-          Required.
-        </div>
-      </div>
-    </div>
-
-    <!-- STREET ADDRESS -->
-    <input type="text" formControlName="address" placeholder="Street Address"
-      class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-    <div *ngIf="paymentForm.get('address')?.invalid && paymentForm.get('address')?.touched" class="text-red-500 text-sm mb-2">
-      Address is required.
-    </div>
-
-    <!-- CITY & STATE & ZIP CODE -->
-    <div class="flex gap-2">
-      <div class="w-1/3">
-        <input type="text" formControlName="city" placeholder="City"
-          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-        <div *ngIf="paymentForm.get('city')?.invalid && paymentForm.get('city')?.touched" class="text-red-500 text-sm mb-2">
-          Required.
-        </div>
-      </div>
-      <div class="w-1/3">
-        <input type="text" formControlName="state" placeholder="State"
-          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-        <div *ngIf="paymentForm.get('state')?.invalid && paymentForm.get('state')?.touched" class="text-red-500 text-sm mb-2">
-          Required.
-        </div>
-      </div>
-      <div class="w-1/3">
-        <input type="text" formControlName="zipCode" placeholder="Zip Code"
-          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-        <div *ngIf="paymentForm.get('zipCode')?.invalid && paymentForm.get('zipCode')?.touched" class="text-red-500 text-sm mb-2">
-          Required.
-        </div>
-      </div>
-    </div>
-
-    <!-- COUNTRY -->
-    <input type="text" formControlName="country" placeholder="Country (e.g. US)"
-      class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-    <div *ngIf="paymentForm.get('country')?.invalid && paymentForm.get('country')?.touched" class="text-red-500 text-sm mb-2">
-      Country is required.
-    </div>
-
-    <!-- EMAIL & PHONE NUMBER -->
-    <div class="flex gap-2">
-      <div class="w-1/2">
-        <input type="email" formControlName="email" placeholder="Email Address"
-          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-        <div *ngIf="paymentForm.get('email')?.invalid && paymentForm.get('email')?.touched" class="text-red-500 text-sm mb-2">
-          Valid email required.
-        </div>
-      </div>
-      <div class="w-1/2">
-        <input type="text" formControlName="phoneNumber" placeholder="Phone Number"
-          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
-        <div *ngIf="paymentForm.get('phoneNumber')?.invalid && paymentForm.get('phoneNumber')?.touched" class="text-red-500 text-sm mb-2">
-          Phone is required.
-        </div>
-      </div>
-    </div>
-
-    <!-- ACTION BUTTONS -->
-    <div class="flex justify-between gap-2 w-full mt-3">
-      <button type="button" (click)="hideWalletModal()"
-        class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center">
-        Close
-      </button>
-
-      <button type="submit" class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center">
-        <span>Pay ${{ paymentForm.get("amount")?.value || "..." }} Now</span>
-      </button>
-    </div>
-
-  </div>
-</form>
+      </form>
 
 
       <!-- <div [hidden]="!showcard"> -->
-        <!-- Square card sdk -->
-        <!-- <div id="card-container"></div> -->
+      <!-- Square card sdk -->
+      <!-- <div id="card-container"></div> -->
 
-        <!-- Stipe card -->
+      <!-- Stipe card -->
 
-        <!-- <div
+      <!-- <div
           style="
             background: white;
             height: 35px;
@@ -264,17 +383,17 @@
           <div id="card-element"></div>
         </div> -->
 
-        <!-- <button (click)="handlePayment()">Pay Now</button> -->
+      <!-- <button (click)="handlePayment()">Pay Now</button> -->
 
-        <!-- Sqaure form  -->
-<!-- <form [formGroup]="paymentFormSquare">
+      <!-- Sqaure form  -->
+      <!-- <form [formGroup]="paymentFormSquare">
     <div class="mb-4">
-      <label class="block text-xs text-gray-300 mb-1">Add Amount</label>
+      <label class="dw-label">Add Amount</label>
       <input
         type="number"
         formControlName="amount"
         (input)="removeLeadingZero($event)"
-        class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
+        class="dw-input"
         placeholder="Add amount"
       />
     </div>
@@ -294,10 +413,10 @@
       </div>
     </div>
   </form> -->
-        <!-- <form [formGroup]="squareForm" *ngIf="!stripeCardUi">
+      <!-- <form [formGroup]="squareForm" *ngIf="!stripeCardUi">
           <div class="grid grid-cols-1 sm:grid-cols-1 gap-4 mb-4">
             <div>
-              <label for="amount" class="block text-xs text-gray-300 mb-1"
+              <label for="amount" class="dw-label"
                 >Add Amount</label
               >
               <input
@@ -305,7 +424,7 @@
                 type="number"
                 formControlName="amount"
                 (input)="removeLeadingZero($event)"
-                class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
+                class="dw-input"
                 placeholder="Add amount"
               />
             </div>
@@ -320,8 +439,8 @@
             </div>
           </div>
         </form> -->
-        
-        <!-- <div class="flex justify-between gap-2 w-full" *ngIf="!stripeCardUi">
+
+      <!-- <div class="flex justify-between gap-2 w-full" *ngIf="!stripeCardUi">
           <button
             (click)="hideWalletModal()"
             class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center"
@@ -335,7 +454,7 @@
           </button>
         </div> -->
 
-        <!-- <div class="flex justify-between gap-2 w-full" *ngIf="stripeCardUi">
+      <!-- <div class="flex justify-between gap-2 w-full" *ngIf="stripeCardUi">
           <button
             (click)="hideWalletModal()"
             class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center"
@@ -356,7 +475,7 @@
       <!-- <form [formGroup]="cashappForm" (ngSubmit)="paycashApp()" *ngIf="showcashApp">
         <div class="max-w-md mx-auto p-4 shadow rounded">
           <input type="number" formControlName="amount" placeholder="Amount" (input)="removeLeadingZero($event)"
-            class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400 mb-2" />
+            class="dw-input" />
           <div *ngIf="
               cashappForm.get('amount')?.invalid &&
               cashappForm.get('amount')?.touched
@@ -387,26 +506,13 @@
             <form [formGroup]="squareForm" class="mb-4">
               <div class="grid grid-cols-1 sm:grid-cols-1 gap-4">
                 <div>
-                  <label
-                    for="cashapp-amount"
-                    class="block text-xs text-gray-300 mb-1"
-                    >Add Amount</label
-                  >
-                  <input
-                    id="cashapp-amount"
-                    type="number"
-                    formControlName="amount"
-                    (input)="removeLeadingZero($event)"
-                    class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
-                    placeholder="Enter amount"
-                  />
-                  <div
-                    *ngIf="
+                  <label for="cashapp-amount" class="dw-label">Add Amount</label>
+                  <input id="cashapp-amount" type="number" formControlName="amount" (input)="removeLeadingZero($event)"
+                    class="dw-input" placeholder="Enter amount" />
+                  <div *ngIf="
                       squareForm.get('amount')?.invalid &&
                       squareForm.get('amount')?.touched
-                    "
-                    class="text-red-500 text-sm mt-1"
-                  >
+                    " class="text-red-500 text-sm mt-1">
                     Amount is required.
                   </div>
                 </div>
@@ -414,18 +520,13 @@
             </form>
 
             <div class="flex justify-between gap-2 w-full">
-              <button
-                (click)="hideWalletModal()"
-                class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center"
-              >
+              <button (click)="hideWalletModal()"
+                class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center">
                 Cancel
               </button>
 
-              <button
-               (click)="initializeCashAppPay(squareForm.value.amount)"
-                [disabled]="squareForm.invalid"
-                class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center disabled:opacity-50 disabled:cursor-not-allowed"
-              >
+              <button (click)="initializeCashAppPay(squareForm.value.amount)" [disabled]="squareForm.invalid"
+                class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center disabled:opacity-50 disabled:cursor-not-allowed">
                 Pay
               </button>
             </div>
@@ -438,28 +539,20 @@
       <div *ngIf="showChimeZelle">
         <div class="grid grid-cols-1 sm:grid-cols-1 gap-4 mb-4">
           <div>
-            <label for="amount" class="block text-xs text-gray-300 mb-1"
-              >Add Amount</label
-            >
-            <input
-              id="amount"
-              type="number"
-              [(ngModel)]="newBalance"
-              (input)="removeLeadingZero($event)"
-              class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
-              placeholder="Add amount"
-            />
+            <label for="amount" class="dw-label">Add Amount</label>
+            <input id="amount" type="number" [(ngModel)]="newBalance" (input)="removeLeadingZero($event)"
+              class="dw-input" placeholder="Add amount" />
           </div>
         </div>
 
-<!-- Google and apple pay drop down -->
-<!-- <div class="grid grid-cols-1 gap-4 mb-4" *ngIf="selectedAccountType === 'GooglePay' || selectedAccountType === 'ApplePay'">
+        <!-- Google and apple pay drop down -->
+        <!-- <div class="grid grid-cols-1 gap-4 mb-4" *ngIf="selectedAccountType === 'GooglePay' || selectedAccountType === 'ApplePay'">
   <div>
-    <label for="amountDropdown" class="block text-xs text-gray-300 mb-1">Select Amount</label>
+    <label for="amountDropdown" class="dw-label">Select Amount</label>
     <select
       id="amountDropdown"
       [(ngModel)]="newBalance"
-      class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
+      class="dw-input"
     >
       <option [ngValue]="null" disabled>Select an amount</option>
       <option *ngFor="let amt of amountOptions" [ngValue]="amt">
@@ -468,85 +561,52 @@
     </select>
   </div>
 </div> -->
-<!-- End pay new -->
+        <!-- End pay new -->
 
         <!-- Combined Account title dropdown + Customer Tag (single-row, non-wrapping) -->
-        <div class="mb-4 flex flex-col gap-4 items-center" *ngIf="selectedAccountType !== 'GooglePay' && selectedAccountType !== 'ApplePay' &&  selectedAccountType !== 'CashApp2' &&  selectedAccountType !== 'Card2'">
+        <div class="mb-4 flex flex-col gap-4 items-center"
+          *ngIf="selectedAccountType !== 'GooglePay' && selectedAccountType !== 'ApplePay' &&  selectedAccountType !== 'CashApp2' &&  selectedAccountType !== 'Card2'">
           <div class="relative w-full">
-            <label for="accountsTitle" class="block text-xs text-gray-300 mb-1"
-              >Account Title</label
-            >
+            <label for="accountsTitle" class="dw-label">Account Title</label>
 
             <!-- Clickable input -->
-            <div
-              class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 flex justify-between items-center cursor-pointer"
-              (click)="accountTitleDropdownOpen = !accountTitleDropdownOpen"
-            >
+            <div class="dw-dropdown-trigger" (click)="accountTitleDropdownOpen = !accountTitleDropdownOpen">
               <span class="font-semibold">{{
                 selectedAccounttitle || "Choose Account Title"
-              }}</span>
-              <svg
-                class="h-4 w-4 ml-2 text-cyan-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M19 9l-7 7-7-7"
-                />
+                }}</span>
+              <svg class="h-4 w-4 ml-2" style="color: #00b5d8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </div>
-            <i
-              *ngIf="selectedAccounttitle"
-              (click)="CopyToClipBoard(selectedAccounttitle)"
-              class="fa-regular fa-copy absolute right-8 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-teal-300"
-            ></i>
+            <i *ngIf="selectedAccounttitle" (click)="CopyToClipBoard(selectedAccounttitle)"
+              class="fa-regular fa-copy absolute right-8 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-[#00B5D8]"></i>
 
             <!-- Options list -->
-            <ul
-              *ngIf="accountTitleDropdownOpen"
-              class="absolute mt-1 w-full max-h-48 overflow-y-auto bg-gray-800 border border-cyan-400 shadow-lg rounded-md z-10"
-            >
-              <li
-                *ngFor="let accounts of accountsTitle"
-                class="px-4 py-2 font-semibold border-b border-cyan-600 cursor-pointer hover:bg-cyan-600 hover:text-gray-800 transition-colors duration-200"
-                [class.opacity-50]="accounts.accountDetail === 'No data found'"
-                [class.cursor-not-allowed]="
+            <ul *ngIf="accountTitleDropdownOpen"
+              class="absolute mt-1 w-full max-h-48 overflow-y-auto bg-gray-800 border border-[#00b5d8] shadow-lg rounded-md z-10">
+              <li *ngFor="let accounts of accountsTitle"
+                class="px-4 py-2 font-semibold border-b border-[#2a2f38] cursor-pointer hover:bg-[#00b5d8] hover:text-[#0A1F33] transition-colors duration-200"
+                [class.opacity-50]="accounts.accountDetail === 'No data found'" [class.cursor-not-allowed]="
                   accounts.accountDetail === 'No data found'
-                "
-                (click)="
+                " (click)="
                   accounts.accountDetail !== 'No data found'
                     ? selectAccountTitle(accounts)
                     : null
-                "
-              >
+                ">
                 {{ accounts.AccountTitle }}
               </li>
             </ul>
           </div>
           @if (selectedAccountType !== "Paypal") {
           <div class="flex flex-col w-full relative">
-            <label class="block text-xs text-gray-300 mb-1"
-              >Account Number / Tag</label
-            >
+            <label class="dw-label">Account Number / Tag</label>
 
-            <input
-              type="text"
-              placeholder="Choose Account Title"
-              [value]="CustomerTag"
-              [disabled]="true"
-              class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 pr-10 focus:outline-none focus:ring focus:ring-teal-400"
-            />
+            <input type="text" placeholder="Choose Account Title" [value]="CustomerTag" [disabled]="true"
+              class="dw-input pr-10" />
 
             <!-- Copy icon inside input (right aligned) -->
-            <i
-              *ngIf="CustomerTag != ''"
-              (click)="CopyToClipBoard(CustomerTag)"
-              class="fa-regular fa-copy absolute right-3 top-1/2 -translate-y-1/2 text-white cursor-pointer hover:text-teal-300 mt-2"
-            >
+            <i *ngIf="CustomerTag != ''" (click)="CopyToClipBoard(CustomerTag)"
+              class="fa-regular fa-copy absolute right-3 top-1/2 -translate-y-1/2 text-white cursor-pointer hover:text-[#00B5D8] mt-2">
             </i>
           </div>
           }
@@ -555,156 +615,93 @@
         @if (selectedAccountType == "Paypal" && showPayPalFields) {
         <div class="grid grid-cols-1 sm:grid-cols-1 gap-4 mb-4">
           <div class="relative w-full">
-            <label for="amount" class="block text-xs text-gray-300 mb-1"
-              >Email</label
-            >
-            <input
-              id="amount"
-              type="text"
-              readonly
-              class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
-              placeholder="Email"
-              [value]="payPalDetails.Email"
-            />
-            <i
-              *ngIf="payPalDetails.Email != ''"
-              (click)="CopyToClipBoard(payPalDetails.Email)"
-              class="fa-regular fa-copy absolute right-3 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-teal-300"
-            ></i>
+            <label for="amount" class="dw-label">Email</label>
+            <input id="amount" type="text" readonly class="dw-input" placeholder="Email"
+              [value]="payPalDetails.Email" />
+            <i *ngIf="payPalDetails.Email != ''" (click)="CopyToClipBoard(payPalDetails.Email)"
+              class="fa-regular fa-copy absolute right-3 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-[#00B5D8]"></i>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-1 gap-4 mb-4">
           <div class="relative w-full">
-            <label for="amount" class="block text-xs text-gray-300 mb-1"
-              >Redirect Link</label
-            >
-            <input
-              id="amount"
-              type="text"
-              readonly
-              class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
-              placeholder="Email"
-              [value]="payPalDetails.Link"
-            />
-            <i
-              (click)="RedirectToLink(payPalDetails.Link)"
-              class="fa-solid fa-arrow-up-right-from-square absolute right-3 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-teal-300"
-            ></i>
+            <label for="amount" class="dw-label">Redirect Link</label>
+            <input id="amount" type="text" readonly class="dw-input" placeholder="Email" [value]="payPalDetails.Link" />
+            <i (click)="RedirectToLink(payPalDetails.Link)"
+              class="fa-solid fa-arrow-up-right-from-square absolute right-3 top-[65%] -translate-y-1/2 text-white cursor-pointer hover:text-[#00B5D8]"></i>
           </div>
         </div>
         }
-<!-- Google Pay and apple pay -->
- @if (selectedAccountType === 'GooglePay' || selectedAccountType === 'ApplePay') {
-  <div class="grid grid-cols-1 gap-4 mb-4">
-    <div class="relative w-full">
-      <label class="block text-xs text-gray-300 mb-1">Payment Link</label>
-      
-      <input
-        type="text"
-        readonly
-        class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 pr-20 focus:outline-none focus:ring focus:ring-teal-400"
-        value="https://taptapup.com/cashme/bill-mate-card/"
-      />
-      
-      <div class="absolute right-3 top-[65%] -translate-y-1/2 flex items-center gap-3 text-white">
-        <i
-          (click)="CopyToClipBoard('https://taptapup.com/cashme/bill-mate-card/')"
-          class="fa-regular fa-copy cursor-pointer hover:text-teal-300"
-          title="Copy to clipboard"
-        ></i>
-        
-        <i
-          (click)="RedirectToLink('https://taptapup.com/cashme/bill-mate-card/')"
-          class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-teal-300"
-          title="Open link"
-        ></i>
-      </div>
-    </div>
-  </div>
-}
-<!-- End pay new -->
-<!-- TAPTAP card link  -->
- @if (selectedAccountType === 'Card2') {
-  <div class="grid grid-cols-1 gap-4 mb-4">
-    <div class="relative w-full">
-      <label class="block text-xs text-gray-300 mb-1">Payment Link</label>
-      
-      <input
-        type="text"
-        readonly
-        class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 pr-20 focus:outline-none focus:ring focus:ring-teal-400"
-        value="https://cashtap.cash/pay/gamingzone"
-      />
-      
-      <div class="absolute right-3 top-[65%] -translate-y-1/2 flex items-center gap-3 text-white">
-        <i
-          (click)="CopyToClipBoard('https://cashtap.cash/pay/gamingzone')"
-          class="fa-regular fa-copy cursor-pointer hover:text-teal-300"
-          title="Copy to clipboard"
-        ></i>
-        
-        <i
-          (click)="RedirectToLink('https://cashtap.cash/pay/gamingzone')"
-          class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-teal-300"
-          title="Open link"
-        ></i>
-      </div>
-    </div>
-  </div>
-}
-<!-- End pay new -->
-<!-- Cash app link  -->
- @if (selectedAccountType === 'CashApp2') {
-  <div class="grid grid-cols-1 gap-4 mb-4">
-    
-    @if (newBalance >= 5) {
-      <div class="relative w-full">
-        <label class="block text-xs text-gray-300 mb-1">Payment Link</label>
-        
-        <input
-          type="text"
-          readonly
-          class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 pr-20 focus:outline-none focus:ring focus:ring-teal-400"
-          [value]="getPaymentLink()"
-        />
-        
-        <div class="absolute right-3 top-[65%] -translate-y-1/2 flex items-center gap-3 text-white">
-          <i
-            (click)="CopyToClipBoard(getPaymentLink())"
-            class="fa-regular fa-copy cursor-pointer hover:text-teal-300"
-            title="Copy to clipboard"
-          ></i>
-          
-          <i
-            (click)="RedirectToLink(getPaymentLink())"
-            class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-teal-300"
-            title="Open link"
-          ></i>
+        <!-- Google Pay and apple pay -->
+        @if (selectedAccountType === 'GooglePay' || selectedAccountType === 'ApplePay') {
+        <div class="grid grid-cols-1 gap-4 mb-4">
+          <div class="relative w-full">
+            <label class="dw-label">Payment Link</label>
+
+            <input type="text" readonly class="dw-input pr-20" value="https://taptapup.com/cashme/bill-mate-card/" />
+
+            <div class="absolute right-3 top-[65%] -translate-y-1/2 flex items-center gap-3 text-white">
+              <i (click)="CopyToClipBoard('https://taptapup.com/cashme/bill-mate-card/')"
+                class="fa-regular fa-copy cursor-pointer hover:text-[#00B5D8]" title="Copy to clipboard"></i>
+
+              <i (click)="RedirectToLink('https://taptapup.com/cashme/bill-mate-card/')"
+                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-[#00B5D8]" title="Open link"></i>
+            </div>
+          </div>
         </div>
-      </div>
-    } @else {
-      <div class="w-full p-3 bg-green-500/20 border border-green-500 rounded-md text-center">
-        <p class="text-white text-sm">Please enter an amount more than 5 to get payment link</p>
-      </div>
-    }
+        }
+        <!-- End pay new -->
+        <!-- TAPTAP card link  -->
+        @if (selectedAccountType === 'Card2') {
+        <div class="grid grid-cols-1 gap-4 mb-4">
+          <div class="relative w-full">
+            <label class="dw-label">Payment Link</label>
 
-  </div>
-}
- <!-- Cash app link end -->
+            <input type="text" readonly class="dw-input pr-20" value="https://cashtap.cash/pay/gamingzone" />
 
- <!-- Add Mail -->
-          <div class="grid grid-cols-1 sm:grid-cols-1 gap-4 mb-4">
+            <div class="absolute right-3 top-[65%] -translate-y-1/2 flex items-center gap-3 text-white">
+              <i (click)="CopyToClipBoard('https://cashtap.cash/pay/gamingzone')"
+                class="fa-regular fa-copy cursor-pointer hover:text-[#00B5D8]" title="Copy to clipboard"></i>
+
+              <i (click)="RedirectToLink('https://cashtap.cash/pay/gamingzone')"
+                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-[#00B5D8]" title="Open link"></i>
+            </div>
+          </div>
+        </div>
+        }
+        <!-- End pay new -->
+        <!-- Cash app link  -->
+        @if (selectedAccountType === 'CashApp2') {
+        <div class="grid grid-cols-1 gap-4 mb-4">
+
+          @if (newBalance >= 5) {
+          <div class="relative w-full">
+            <label class="dw-label">Payment Link</label>
+
+            <input type="text" readonly class="dw-input pr-20" [value]="getPaymentLink()" />
+
+            <div class="absolute right-3 top-[65%] -translate-y-1/2 flex items-center gap-3 text-white">
+              <i (click)="CopyToClipBoard(getPaymentLink())"
+                class="fa-regular fa-copy cursor-pointer hover:text-[#00B5D8]" title="Copy to clipboard"></i>
+
+              <i (click)="RedirectToLink(getPaymentLink())"
+                class="fa-solid fa-arrow-up-right-from-square cursor-pointer hover:text-[#00B5D8]" title="Open link"></i>
+            </div>
+          </div>
+          } @else {
+          <div class="w-full p-3 bg-green-500/20 border border-green-500 rounded-md text-center">
+            <p class="text-white text-sm">Please enter an amount more than 5 to get payment link</p>
+          </div>
+          }
+
+        </div>
+        }
+        <!-- Cash app link end -->
+
+        <!-- Add Mail -->
+        <div class="grid grid-cols-1 sm:grid-cols-1 gap-4 mb-4">
           <div>
-            <label for="email" class="block text-xs text-gray-300 mb-1"
-              >Add Email</label
-            >
-            <input
-              id="email"
-              type="text"
-              [(ngModel)]="email"
-              class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
-              placeholder="Add Email"
-            />
+            <label for="email" class="dw-label">Add Email</label>
+            <input id="email" type="text" [(ngModel)]="email" class="dw-input" placeholder="Add Email" />
           </div>
         </div>
 
@@ -712,241 +709,199 @@
         <!-- Upload Receipt -->
         <div class="flex justify-between">
           <div class="mb-6">
-            <label class="block text-xs text-gray-300 mb-1">Upload Image</label>
+            <label class="dw-label">Upload Image</label>
             <div class="flex items-start">
-              <input
-                id="receipt"
-                type="file"
-                (change)="onFileSelected($event)"
-                class="hidden"
-                accept="image/*"
-              />
-              <label
-                for="receipt"
-                class="cursor-pointer flex items-center bg-gray-400/70 text-white rounded-md px-3 py-2 hover:bg-gray-600 transition"
-              >
-                <svg
-                  class="w-5 h-5 mr-2"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M12 4v16m8-8H4"
-                  ></path>
+              <input id="receipt" type="file" (change)="onFileSelected($event)" class="hidden" accept="image/*" />
+              <label for="receipt" class="dw-file-label">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                 </svg>
                 Upload Image
               </label>
 
               <div *ngIf="uploadProfileImage" class="relative w-32 ml-3">
-                <img
-                  [src]="uploadProfileImage"
-                  alt="Selected Image"
-                  class="w-full max-h-28 rounded-md border border-gray-500 object-cover"
-                />
-                <button
-                  (click)="clearSelection()"
-                  class="absolute top-0 right-0 bg-gray-800 text-white rounded-full p-1 hover:bg-red-500 transition transform translate-x-1/2 -translate-y-1/2"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M18 6L6 18M6 6l12 12"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
+                <img [src]="uploadProfileImage" alt="Selected Image"
+                  class="w-full max-h-28 rounded-md border border-gray-500 object-cover" />
+                <button (click)="clearSelection()"
+                  class="absolute top-0 right-0 bg-gray-800 text-white rounded-full p-1 hover:bg-red-500 transition transform translate-x-1/2 -translate-y-1/2">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" />
                   </svg>
                 </button>
               </div>
             </div>
           </div>
           <div class="mb-6" *ngIf="qrCodeImage && qrCodeImage != ''">
-            <label class="block text-xs text-gray-300 mb-1"
-              >QR Code (Click to Expand)</label
-            >
-            <img
-              [src]="qrCodeImage"
-              alt="QR Code"
-              class="w-32 max-h-28 rounded-md border border-gray-500 object-contain"
-              (click)="openQrPopup()"
-            />
+            <label class="dw-label">QR Code (Click to Expand)</label>
+            <img [src]="qrCodeImage" alt="QR Code"
+              class="w-32 max-h-28 rounded-md border border-gray-500 object-contain" (click)="openQrPopup()" />
           </div>
 
           <!-- QR code popup -->
-          <div
-            *ngIf="showQrPopup"
-            class="fixed inset-0 bg-black/80 flex items-center justify-center z-[1000]"
-            (click)="closeQrPopup()"
-          >
-            <div
-              class="relative max-w-full max-h-full p-4"
-              (click)="$event.stopPropagation()"
-            >
-              <button
-                (click)="closeQrPopup()"
-                class="absolute top-2 right-2 text-white bg-gray-800/60 rounded-full p-2 hover:bg-gray-700 transition focus:outline-none"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-6 w-6"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+          <div *ngIf="showQrPopup" class="fixed inset-0 bg-black/80 flex items-center justify-center z-[1000]"
+            (click)="closeQrPopup()">
+            <div class="relative max-w-full max-h-full p-4" (click)="$event.stopPropagation()">
+              <button (click)="closeQrPopup()"
+                class="absolute top-2 right-2 text-white bg-gray-800/60 rounded-full p-2 hover:bg-gray-700 transition focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
               </button>
-              <img
-                [src]="qrCodeImage"
-                alt="QR Code"
-                class="max-w-full max-h-[90vh] object-contain rounded-md shadow-lg"
-              />
+              <img [src]="qrCodeImage" alt="QR Code"
+                class="max-w-full max-h-[90vh] object-contain rounded-md shadow-lg" />
             </div>
           </div>
         </div>
 
         <!-- Buttons -->
-        <div class="flex justify-between gap-2 w-full" *ngIf="selectedAccountType !== 'GooglePay' && selectedAccountType !== 'ApplePay' &&  selectedAccountType !== 'CashApp2' &&  selectedAccountType !== 'Card2'">
-          <button
-            (click)="hideWalletModal()"
-            class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center"
-          >
+        <div class="flex justify-between gap-2 w-full"
+          *ngIf="selectedAccountType !== 'GooglePay' && selectedAccountType !== 'ApplePay' &&  selectedAccountType !== 'CashApp2' &&  selectedAccountType !== 'Card2'">
+          <button (click)="hideWalletModal()"
+            class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center">
             Cancel
           </button>
 
-          <button
-            (click)="addWalletRequest()"
-            class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center"
-          >
+          <button (click)="addWalletRequest()"
+            class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center">
             Add Balance
           </button>
         </div>
         <!-- Button End -->
 
-                <!-- Buttons Google and Apple Pay -->
-        <div class="flex justify-between gap-2 w-full" *ngIf="selectedAccountType === 'GooglePay' || selectedAccountType === 'ApplePay' || selectedAccountType === 'CashApp2' ||  selectedAccountType === 'Card2'">
-          <button
-            (click)="hideWalletModal()"
-            class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center"
-          >
+        <!-- Buttons Google and Apple Pay -->
+        <div class="flex justify-between gap-2 w-full"
+          *ngIf="selectedAccountType === 'GooglePay' || selectedAccountType === 'ApplePay' || selectedAccountType === 'CashApp2' ||  selectedAccountType === 'Card2'">
+          <button (click)="hideWalletModal()"
+            class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center">
             Cancel
           </button>
 
-          <button
-            (click)="AddAppleGoogleCashApp2Pay()"
-            class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center"
-          >
-           Add Balance
+          <button (click)="AddAppleGoogleCashApp2Pay()"
+            class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center">
+            Add Balance
           </button>
         </div>
         <!-- Buttons Google and Apple Pay -->
 
       </div>
-                <!-- Manual end -->
+      <!-- Manual end -->
 
-                <!-- Cash app taptap start -->
-@if (selectedAccountType === 'CashApp2' || selectedAccountType === 'GooglePay' || selectedAccountType === 'ApplePay') {
+      <!-- Cash app taptap start -->
+      @if (selectedAccountType === 'CashApp2' || selectedAccountType === 'GooglePay' || selectedAccountType ===
+      'ApplePay') {
       <div>
         <div class="payment-wrapper">
           <div>
             <div class="mb-4">
 
-        <div class="grid grid-cols-1 sm:grid-cols-1 gap-4 mb-4">
-          <div>
-            <label for="amount" class="block text-xs text-gray-300 mb-1"
-              >Add Amount</label
-            >
-            <!-- <input
+              <div class="grid grid-cols-1 sm:grid-cols-1 gap-4 mb-4">
+                <div>
+                  <label for="amount" class="dw-label">Add Amount</label>
+                  <!-- <input
               id="amount"
               type="number"
               [(ngModel)]="newBalance"
               (input)="removeLeadingZero($event)"
-              class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-teal-400"
+              class="dw-input"
               placeholder="Add amount"
             /> -->
-                  <!-- Dropdown for CashApp2 -->
-              @if (selectedAccountType === "CashApp2") {
-                <select
-                  id="amount"
-                  [(ngModel)]="newBalance"
-                  class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-[#1c5f72]"
-                >
-                  <option value="" disabled selected>Choose Cash App Amount</option>
-                  @for (amt of cashAppAmounts; track amt) {
-                    <option [value]="amt">{{ amt }}</option>
+                  <!-- Custom dropdown for CashApp2 -->
+                  @if (selectedAccountType === "CashApp2") {
+                  <div class="dw-custom-dropdown">
+                    <div class="dw-dropdown-trigger" (click)="$event.stopPropagation(); cashAppDropdownOpen = !cashAppDropdownOpen">
+                      <span [class.dw-dropdown-placeholder]="!newBalance">{{ newBalance ? ('$' + newBalance) : 'Choose Cash App Amount' }}</span>
+                      <svg class="dw-dropdown-arrow" [class.dw-dropdown-arrow--open]="cashAppDropdownOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                    @if (cashAppDropdownOpen) {
+                    <ul class="dw-dropdown-options">
+                      @for (amt of cashAppAmounts; track amt) {
+                      <li class="dw-dropdown-option" [class.dw-dropdown-option--active]="newBalance === amt" (click)="selectCashAppAmount(amt)">
+                        ${{ amt }}
+                      </li>
+                      }
+                    </ul>
+                    }
+                  </div>
                   }
-                </select>
-              }
 
-              <!-- Dropdown for GooglePay or ApplePay -->
+                  <!-- Custom dropdown for GooglePay or ApplePay -->
+                  @if (selectedAccountType === "GooglePay" || selectedAccountType === "ApplePay") {
+                  <div class="dw-custom-dropdown">
+                    <div class="dw-dropdown-trigger" (click)="$event.stopPropagation(); googleApplePayDropdownOpen = !googleApplePayDropdownOpen">
+                      <span [class.dw-dropdown-placeholder]="!newBalance">{{ newBalance ? ('$' + newBalance) : ('Choose ' + (selectedAccountType === 'GooglePay' ? 'Google Pay' : 'Apple Pay') + ' Amount') }}</span>
+                      <svg class="dw-dropdown-arrow" [class.dw-dropdown-arrow--open]="googleApplePayDropdownOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                    @if (googleApplePayDropdownOpen) {
+                    <ul class="dw-dropdown-options">
+                      @for (amt of googleApplePayAmounts; track amt) {
+                      <li class="dw-dropdown-option" [class.dw-dropdown-option--active]="newBalance === amt" (click)="selectGoogleApplePayAmount(amt)">
+                        ${{ amt }}
+                      </li>
+                      }
+                    </ul>
+                    }
+                  </div>
+                  @if (selectedAccountType === 'GooglePay') {
+                  <div class="mt-4 p-4 rounded-lg border border-gray-700 bg-[#0A1F33]">
+                    <p class="text-sm text-gray-400">Google Pay will appear on the checkout page if your device supports
+                      it.</p>
+                  </div>
+                  }
+                  }
+                </div>
+              </div>
+              <!-- End pay new -->
+            </div>
+
+            <div class="flex justify-between gap-2 w-full mt-2">
               @if (selectedAccountType === "GooglePay" || selectedAccountType === "ApplePay") {
-                 <input
-                      id="amount"
-                      type="number"
-                      [(ngModel)]="newBalance"
-                      (input)="removeLeadingZero($event)"
-                      class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-[#1c5f72]"
-                      placeholder="Add amount"
-                    />
-              }
-          </div>
-        </div>
-<!-- End pay new -->
-</div>
-
-            <div class="flex justify-between gap-2 w-full">
-              <button
-                (click)="hideWalletModal()"
-                class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center"
-              >
+              <button (click)="AddTapTapCashApp()"
+                class="w-full bg-[#00B5D8] hover:bg-[#D4A325] text-black font-bold py-3 rounded-lg flex justify-center items-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3">
+                  </path>
+                </svg>
+                CONTINUE TO {{ selectedAccountType === 'GooglePay' ? 'GOOGLE PAY' : 'APPLE PAY' }}
+              </button>
+              } @else {
+              <button (click)="hideWalletModal()"
+                class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center">
                 Cancel
               </button>
 
-              <button
-               (click)="AddTapTapCashApp()"
-                class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center disabled:opacity-50 disabled:cursor-not-allowed"
-              >
+              <button (click)="AddTapTapCashApp()"
+                class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center disabled:opacity-50 disabled:cursor-not-allowed">
                 Pay
               </button>
+              }
             </div>
           </div>
         </div>
       </div>
-}
-                 <!-- Cash app taptap end -->
+      }
+      <!-- Cash app taptap end -->
     </div>
+    }
   </div>
 </div>
 
 @if (isCopied()) {
 <div
-  class="fixed bottom-[15%] left-1/2 transform -translate-x-1/2 bg-[#2C2C2C] text-white px-5 py-3 rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.2)] transition-opacity duration-300 z-[999] flex items-center gap-3 border border-[#3A3A3A]"
->
+  class="fixed bottom-[15%] left-1/2 transform -translate-x-1/2 bg-[#2C2C2C] text-white px-5 py-3 rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.2)] transition-opacity duration-300 z-[999] flex items-center gap-3 border border-[#3A3A3A]">
   <fa-icon [icon]="faCheck" class="text-[#4CAF50] text-lg"></fa-icon>
   <span class="text-sm font-medium">Copied to clipboard</span>
 </div>
 }
 
 <!-- KYC Popup -->
-<app-kyc-popup
-  *ngIf="showKycPopup"
-  [title]="popupTitle"
-  [message]="popupMessage"
-  [buttonText]="popupButtonText"
-  [redirectRoute]="popupRedirect"
-  (close)="closeKycPopup()"
->
+<app-kyc-popup *ngIf="showKycPopup" [title]="popupTitle" [message]="popupMessage" [buttonText]="popupButtonText"
+  [redirectRoute]="popupRedirect" (close)="closeKycPopup()">
 </app-kyc-popup>

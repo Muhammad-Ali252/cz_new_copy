@@ -50,6 +50,7 @@ import { firstValueFrom } from 'rxjs';
 })
 export class SpinnerComponent implements OnInit, OnDestroy {
   @Input() showHeaderSection: boolean = true;
+  @Input() requireLogin: boolean = false;
   @Output() spinEnd = new EventEmitter<string>();
 
   isAmountCredited: boolean = true;
@@ -200,99 +201,102 @@ export class SpinnerComponent implements OnInit, OnDestroy {
   formattedTime: string = '';
   private countdownInterval: any;
 
-segmentColors: Record<string, string> = {
-  'seg-01': '#0F172A', // Deep navy (card base)
-  'seg-02': 'linear-gradient(135deg, #00E5D4, #00F0FF)', // Neon teal
-  'seg-03': '#111827', // Dark slate
-  'seg-04': '#00CFC0', // Slightly muted teal
-  'seg-05': '#0B1220', // Darker navy
-  'seg-06': '#00F0FF', // Bright cyan highlight
-  'seg-07': '#0E1A2B', // Blue-black
-  'seg-08': '#14D9C4', // Soft aqua
-  'seg-09': '#0A0F1C', // Almost black
-  'seg-10': '#1EE6D6', // Neon mint
-};
-readonly positionColors: string[] = [
-  '#0F172A',
-  'linear-gradient(135deg, #00E5D4, #00F0FF)',
-  '#111827',
-  '#00CFC0',
-  '#0B1220',
-  '#00F0FF',
-  '#0E1A2B',
-  '#14D9C4',
-  '#0A0F1C',
-  '#1EE6D6',
-];
-iconColors: Record<string, string> = {
-  'seg-01': '#FFD166', // Gold (bonus badge style)
-  'seg-02': '#FF9F43', // Orange (HOT badge glow)
-  'seg-03': '#00F5D4', // Neon aqua
-  'seg-04': '#A78BFA', // Soft purple (logo accents)
-  'seg-05': '#FFE66D', // Bright yellow
-  'seg-06': '#00E0FF', // Cyan glow
-  'seg-07': '#2AF598', // Green-teal neon
-  'seg-08': '#FFB86B', // Warm orange
-  'seg-09': '#00FFD1', // Mint neon
-  'seg-10': '#C4B5FD', // Light violet
-};
+  // --- Wheel geometry (SVG viewBox is 0 0 200 200, center 100,100) ---
+  private readonly WHEEL_VIEWBOX = 200;
+  private readonly WHEEL_R = 100;
+  private readonly TEXT_R = 50;
+  private readonly ICON_R = 72;
 
-  wheelGradient = this.buildWheelGradient();
-
-  getIconColor(segmentOrIndex: string | number): string {
-    if (typeof segmentOrIndex === 'number') {
-      const idx = segmentOrIndex;
-      const segId = this.segments[idx]?.id;
-      if (segId && this.iconColors[segId]) return this.iconColors[segId];
-
-      const base = this.positionColors[idx] || '#ffffff';
-     const finalColor = this.lightenColor(base, 35);
-      return finalColor;
-    }
-
-    const explicit = this.iconColors[segmentOrIndex];
-    if (explicit) return explicit;
-    const base = this.segmentColors[segmentOrIndex] || '#ffffff';
-    return this.lightenColor(base, 35);
+  private polar(radius: number, angleDeg: number): { x: number; y: number } {
+    const rad = (angleDeg * Math.PI) / 180;
+    return {
+      x: 100 + radius * Math.cos(rad),
+      y: 100 + radius * Math.sin(rad),
+    };
   }
 
-  private lightenColor(hex: string, amount: number): string {
-    const clean = hex.replace('#', '');
-    const normalized =
-      clean.length === 3
-        ? clean
-            .split('')
-            .map((c) => c + c)
-            .join('')
-        : clean;
-    const bigint = parseInt(normalized, 16);
-    let r = (bigint >> 16) & 255;
-    let g = (bigint >> 8) & 255;
-    let b = bigint & 255;
-
-    const pct = Math.max(0, Math.min(100, amount)) / 100;
-    r = Math.floor(r + (255 - r) * pct);
-    g = Math.floor(g + (255 - g) * pct);
-    b = Math.floor(b + (255 - b) * pct);
-
-    const toHex = (v: number) => v.toString(16).padStart(2, '0');
-    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+  private startAngle(i: number): number {
+    return -90 + i * this.segmentAngle;
   }
 
-  private buildWheelGradient(): string {
-    const slice = this.segmentAngle;
-  const borderWidth = 1; // 👈 thickness in degrees
-  const borderColor = '#0FF'; // 👈 neon border (match your theme)
-    const parts: string[] = [];
-    this.segments.forEach((s, i) => {
-      const start = i * slice;
-      const end = (i + 1) * slice + 0.25;
-      const color =
-        this.positionColors[i] || this.segmentColors[s.id] || '#444';
-    parts.push(`${borderColor} ${end - borderWidth}deg ${end}deg`);
-      parts.push(`${color} ${start}deg ${end}deg`);
-    });
-    return `conic-gradient(from -90deg, ${parts.join(',')})`;
+  private midAngle(i: number): number {
+    return this.startAngle(i) + this.segmentAngle / 2;
+  }
+
+  segmentPath(i: number): string {
+    const start = this.polar(this.WHEEL_R, this.startAngle(i));
+    const end = this.polar(
+      this.WHEEL_R,
+      this.startAngle(i) + this.segmentAngle,
+    );
+    const largeArc = this.segmentAngle > 180 ? 1 : 0;
+    return `M 100 100 L ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${this.WHEEL_R} ${this.WHEEL_R} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)} Z`;
+  }
+
+  segmentFill(i: number): string {
+    return i % 2 === 0 ? '#15203a' : '#1f2d4d';
+  }
+
+  textTransform(i: number): string {
+    const p = this.polar(this.TEXT_R, this.midAngle(i));
+    return `rotate(${this.midAngle(i) + 90} ${p.x.toFixed(2)} ${p.y.toFixed(2)})`;
+  }
+
+  textX(i: number): number {
+    return this.polar(this.TEXT_R, this.midAngle(i)).x;
+  }
+
+  textY(i: number): number {
+    return this.polar(this.TEXT_R, this.midAngle(i)).y;
+  }
+
+  iconLeft(i: number): string {
+    return `${(this.polar(this.ICON_R, this.midAngle(i)).x / this.WHEEL_VIEWBOX) * 100}%`;
+  }
+
+  iconTop(i: number): string {
+    return `${(this.polar(this.ICON_R, this.midAngle(i)).y / this.WHEEL_VIEWBOX) * 100}%`;
+  }
+
+  iconRotate(i: number): string {
+    return `${this.midAngle(i) + 90}deg`;
+  }
+
+  // --- Prize icon rendered on each wedge ---
+  // Static prize-art images had dollar amounts baked into the picture, which
+  // drifted out of sync with the wedge's actual (dynamic) prize text. Themed
+  // glyphs carry no amount of their own, so they can never mismatch the text.
+  private readonly ICON_GLYPHS: Record<string, string> = {
+    heroTrophy: '🏆',
+    ionDiamond: '💎',
+    hugeMoneyBag02: '💰',
+    heroCurrencyDollar: '💵',
+    heroGift: '🎁',
+  };
+
+  segIcon(i: number): string {
+    const seg = this.segments[i];
+    return this.ICON_GLYPHS[seg?.icon ?? ''] ?? '💰';
+  }
+
+  iconX(i: number): number {
+    return this.polar(this.ICON_R, this.midAngle(i)).x;
+  }
+
+  iconY(i: number): number {
+    return this.polar(this.ICON_R, this.midAngle(i)).y;
+  }
+
+  imageTransform(i: number): string {
+    const c = this.polar(this.ICON_R, this.midAngle(i));
+    return `rotate(${this.midAngle(i) + 90} ${c.x.toFixed(2)} ${c.y.toFixed(2)})`;
+  }
+
+  get hubSubText(): string {
+    if (this.isSpinning) return 'wait';
+    if (this.freeSpinAvailable) return 'free';
+    if (!this.isBalanceSufficient || !this.isSpinAllowed) return 'wait';
+    return '$' + this.spinAmount;
   }
 
   constructor(
@@ -316,6 +320,18 @@ iconColors: Record<string, string> = {
   private readonly BALANCE_TTL_MS = 15000;
 
   async ngOnInit(): Promise<void> {
+    if (this.requireLogin) {
+      // Guest preview: show a static, fully-populated wheel without hitting
+      // any authenticated APIs. Spinning is redirected to login instead.
+      this.isBalanceSufficient = true;
+      this.isSpinAllowed = true;
+      this.freeSpinAvailable = false;
+      this.fresspinWindowIsOpen = true;
+      this.segments = this.baseSegments.map((s) => ({ ...s }));
+      this.cdr.detectChanges();
+      return;
+    }
+
     try {
       const saved = this.GameService.getTotalBalance?.();
       if (saved !== undefined && saved !== null) {
@@ -365,6 +381,19 @@ iconColors: Record<string, string> = {
   }
 
   private async updateSegmentValues(): Promise<void> {
+    if (this.requireLogin) {
+      const selectedRaw = parseFloat(this.spinAmount) || 5;
+      const allowed = [1, 2, 3, 4, 5, 10, 15, 20];
+      const selectedAmount = allowed.includes(selectedRaw) ? selectedRaw : 5;
+      const mapped =
+        this.amountSegmentMap[selectedAmount] || this.amountSegmentMap[5];
+      this.segments = mapped.map((s) => ({ ...s }));
+      this.isBalanceSufficient = true;
+      this.isSpinAllowed = true;
+      this.cdr.detectChanges();
+      return;
+    }
+
     // If free spin is available, show free spin values
     if (this.freeSpinAvailable) {
       this.updateSegmentsForFreeSpin();
@@ -395,25 +424,23 @@ iconColors: Record<string, string> = {
 
     this.segments = mapped.map((s) => ({ ...s }));
 
-    this.wheelGradient = this.buildWheelGradient();
-
     this.cdr.detectChanges();
   }
 
-    // Free Spin Properties
-    // readonly freeSpinValues = [0, 1, 3, 2, 5, 4, 7, 6, 9, 8];
-    private freeSpinValues: SpinnerSegment[] = [
-        { id: 'seg-01', prize: '$0', icon: 'heroTrophy' },
-        { id: 'seg-02', prize: '$2', icon: 'ionDiamond' },
-        { id: 'seg-03', prize: '$1', icon: 'heroTrophy' },
-        { id: 'seg-04', prize: '$3', icon: 'hugeMoneyBag02' },
-        { id: 'seg-05', prize: '$5', icon: 'heroCurrencyDollar' },
-        { id: 'seg-06', prize: '$4', icon: 'ionDiamond' },
-        { id: 'seg-07', prize: '$6', icon: 'heroCurrencyDollar' },
-        { id: 'seg-08', prize: '$9', icon: 'hugeMoneyBag02' },
-        { id: 'seg-09', prize: '$7', icon: 'heroGift' },
-        { id: 'seg-10', prize: '$8', icon: 'heroCurrencyDollar' },
-    ];
+  // Free Spin Properties
+  // readonly freeSpinValues = [0, 1, 3, 2, 5, 4, 7, 6, 9, 8];
+  private freeSpinValues: SpinnerSegment[] = [
+    { id: 'seg-01', prize: '$0', icon: 'heroTrophy' },
+    { id: 'seg-02', prize: '$2', icon: 'ionDiamond' },
+    { id: 'seg-03', prize: '$1', icon: 'heroTrophy' },
+    { id: 'seg-04', prize: '$3', icon: 'hugeMoneyBag02' },
+    { id: 'seg-05', prize: '$5', icon: 'heroCurrencyDollar' },
+    { id: 'seg-06', prize: '$4', icon: 'ionDiamond' },
+    { id: 'seg-07', prize: '$6', icon: 'heroCurrencyDollar' },
+    { id: 'seg-08', prize: '$9', icon: 'hugeMoneyBag02' },
+    { id: 'seg-09', prize: '$7', icon: 'heroGift' },
+    { id: 'seg-10', prize: '$8', icon: 'heroCurrencyDollar' },
+  ];
   private updateSegmentsForFreeSpin(): void {
     // Create segments from free spin values (0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5)
     const icons = [
@@ -423,14 +450,13 @@ iconColors: Record<string, string> = {
       'hugeMoneyBag02',
       'heroGift',
     ];
-      this.segments = this.freeSpinValues;
+    this.segments = this.freeSpinValues;
     // this.segments = this.freeSpinValues.map((value, index) => ({
     //   id: `free-seg-${index + 1}`,
     //   prize: `$${value}`,
     //   icon: icons[index % icons.length],
     // }));
 
-    this.wheelGradient = this.buildWheelGradient();
     this.isBalanceSufficient = true;
     this.isSpinAllowed = true;
     this.cdr.detectChanges();
@@ -574,7 +600,7 @@ iconColors: Record<string, string> = {
 
     // Call the free spin API endpoint with isFreeSpin flag
     const payload = {
-      customerid: Number(localStorage.getItem('customerId')),
+      customerid: localStorage.getItem('customerId'),
       isFreeSpin: true,
     };
 
@@ -658,6 +684,11 @@ iconColors: Record<string, string> = {
   isBalanceSufficient: boolean = false;
 
   async freeSpin() {
+    if (this.requireLogin) {
+      this.router.navigate(['/login']);
+      return;
+    }
+
     // If free spin is available, execute free spin instead of paid spin
     if (this.freeSpinAvailable) {
       this.executeFreeSpin();
@@ -697,6 +728,7 @@ iconColors: Record<string, string> = {
     document.body.style.pointerEvents = 'none';
     this.highlightedIndex = null;
     if (this.highlightTimeout) clearTimeout(this.highlightTimeout);
+    this.cancelWinModal();
 
     const spinnerContainer = document.querySelector('.spinner-container');
     spinnerContainer?.classList.add('spinning');
@@ -738,6 +770,7 @@ iconColors: Record<string, string> = {
     document.body.style.pointerEvents = 'none';
     this.highlightedIndex = null;
     if (this.highlightTimeout) clearTimeout(this.highlightTimeout);
+    this.cancelWinModal();
 
     const spinnerContainer = document.querySelector('.spinner-container');
     spinnerContainer?.classList.add('spinning');
@@ -786,7 +819,7 @@ iconColors: Record<string, string> = {
     const sliceEnd = sliceStart + segmentAngle;
     const desiredCenterAngle = sliceStart + segmentAngle / 2;
 
-    const settleOffset = 8 + Math.random() * 10;
+    const settleOffset = (Math.random() - 0.25) * (segmentAngle * 0.45);
 
     let delta = (desiredCenterAngle - currentPointerAngle + 360) % 360;
     const FULL_ROTATIONS = 8;
@@ -873,9 +906,10 @@ iconColors: Record<string, string> = {
       const actualWinningAmount = parseFloat(seg.prize.replace(/[^0-9.]/g, ''));
       this.lastWin = '$' + this.customerBetWinningAmount;
     }
-
-    this.highlightedIndex = chosenIndex;
-    this.spinEnd.emit(this.lastWin);
+    setTimeout(() => {
+      this.highlightedIndex = chosenIndex;
+      this.cdr.markForCheck();
+    }, 1000);
 
     this.isSpinning = false;
     document.body.style.pointerEvents = 'auto';
@@ -891,6 +925,9 @@ iconColors: Record<string, string> = {
     this.customerBetWinningAmount = 0;
 
     this.scheduleHighlightClear();
+    // Let the wheel settle and the winning wedge shine for a beat before the
+    // congrats popup appears, instead of popping up the instant it stops.
+    this.scheduleWinModal();
     this.cdr.markForCheck();
     this.addPointerSettleEffect();
 
@@ -1049,6 +1086,12 @@ iconColors: Record<string, string> = {
     if (this.freeSpinCountdownInterval) {
       clearInterval(this.freeSpinCountdownInterval);
     }
+    if (this.winModalTimeout) {
+      clearTimeout(this.winModalTimeout);
+    }
+    if (this.winModalShowTimeout) {
+      clearTimeout(this.winModalShowTimeout);
+    }
   }
 
   updateFormattedTime() {
@@ -1071,7 +1114,7 @@ iconColors: Record<string, string> = {
 
   WalletPayload() {
     return {
-      customerId: Number(localStorage.getItem('customerId')),
+      customerId: localStorage.getItem('customerId'),
       pageNumber: 1,
       pageSize: 10,
       searchText: '',
@@ -1118,6 +1161,39 @@ iconColors: Record<string, string> = {
           },
         );
     });
+  }
+
+  showWinModal: boolean = false;
+  private winModalTimeout: any;
+  private winModalShowTimeout: any;
+  private readonly WIN_MODAL_DELAY_MS = 1500;
+
+  private scheduleWinModal(): void {
+    if (this.winModalShowTimeout) clearTimeout(this.winModalShowTimeout);
+    this.winModalShowTimeout = setTimeout(() => {
+      this.openWinModal();
+    }, this.WIN_MODAL_DELAY_MS);
+  }
+
+  private openWinModal(): void {
+    this.showWinModal = true;
+    if (this.winModalTimeout) clearTimeout(this.winModalTimeout);
+    this.winModalTimeout = setTimeout(() => {
+      this.showWinModal = false;
+      this.cdr.markForCheck();
+    }, 4000);
+    this.cdr.markForCheck();
+  }
+
+  closeWinModal(): void {
+    this.showWinModal = false;
+    if (this.winModalTimeout) clearTimeout(this.winModalTimeout);
+  }
+
+  private cancelWinModal(): void {
+    if (this.winModalShowTimeout) clearTimeout(this.winModalShowTimeout);
+    if (this.winModalTimeout) clearTimeout(this.winModalTimeout);
+    this.showWinModal = false;
   }
 
   SpinAgainModal = false;
@@ -1196,6 +1272,11 @@ iconColors: Record<string, string> = {
   onCentralHubClick(event: Event): void {
     event?.preventDefault?.();
     event?.stopPropagation?.();
+
+    if (this.requireLogin) {
+      this.router.navigate(['/login']);
+      return;
+    }
 
     if (this.isSpinning || !this.spinAmount || !this.isSpinAllowed) {
       return;
@@ -1307,7 +1388,7 @@ iconColors: Record<string, string> = {
       const sliceEnd = sliceStart + segmentAngle;
       const desiredCenterAngle = sliceStart + segmentAngle / 2;
 
-      const settleOffset = 8 + Math.random() * 10;
+      const settleOffset = (Math.random() - 0.25) * (segmentAngle * 0.45);
 
       let delta = (desiredCenterAngle - currentPointerAngle + 360) % 360;
       const FULL_ROTATIONS = 6;
@@ -1458,7 +1539,9 @@ iconColors: Record<string, string> = {
     this.addPointerSettleEffect();
 
     this.highlightedIndex = chosenIndex;
+    this.lastWin = this.segments[chosenIndex]?.prize ?? this.lastWin;
     this.scheduleHighlightClear();
+    this.scheduleWinModal();
 
     this.cdr.detectChanges();
     if (onComplete) onComplete();

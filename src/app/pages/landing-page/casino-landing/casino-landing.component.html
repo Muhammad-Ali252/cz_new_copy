@@ -1,40 +1,186 @@
-<div class="bg-game-purple">
-  <div *ngIf="testimonialsImages.length > 0" class="mx-auto my-6 md:my-8 px-4 sm:px-6">
-    <owl-carousel-o [options]="customOptions">
-      <ng-template carouselSlide *ngFor="let testimonial of testimonialsImages; let i = index">
-        
-        <div class="relative mx-1 my-2 rounded-[1.7rem] h-[21vh] sm:h-[34vh] md:h-[40vh] overflow-hidden bg-black">
-          
-          <img
-            [src]="testimonial.ImageBase64"
-            [alt]="testimonial.Name"
-            class="adjust-image"
-          />
+<div class="banner-layout-wrapper">
+  <!-- Referral Bonus Banner -->
+  <div class="px-2 sm:px-4 lg:px-0 my-3 w-full">
+    <div
+      class="referral-banner-3d relative overflow-hidden px-3 sm:px-5 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 rounded-2xl w-full"
+    >
+      <!-- Background Pattern -->
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+        <div
+          class="w-full h-full bg-[repeating-linear-gradient(-45deg,transparent_0px,transparent_18px,rgba(255,255,255,.12)_19px,transparent_20px)]"
+        ></div>
+      </div>
 
-          <div class="absolute inset-0 bg-black/20 md:bg-black/10 z-10"></div>
-
-          <div class="absolute left-0 top-0 h-full flex flex-col justify-center px-4 sm:px-6 md:pl-10 z-20 w-full sm:w-[70%] md:w-[60%] lg:w-[45%]">
-            <h2 class="text-[1.5rem] sm:text-2xl md:text-3xl lg:text-[2.5rem] font-bold text-yellow-300 drop-shadow-lg mb-1 sm:mb-2 leading-tight">
-              {{ testimonial.Name }}
-            </h2>
-          </div>
-
-
-          <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 md:bottom-10 md:left-10 z-20">
-              <button
-              *ngIf="testimonial.Route"
-              class="--button bg-[#7de7e5] text-black font-bold py-2 px-4 md:px-6 text-xs sm:text-sm md:text-base rounded-md shadow-lg w-fit hover:scale-105 transition-transform mt-2"
-              (click)="onPlayNow(testimonial)"
-            >
-              Play Now!
-            </button>
-          </div>
-
-          
+      <!-- Left Content -->
+      <div class="relative flex items-center gap-2.5 sm:gap-4 min-w-0 w-full sm:flex-1">
+        <div
+          class="referral-icon-3d flex shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-xl border border-[#023e8a]/50 items-center justify-center"
+        >
+          <span class="text-base sm:text-xl leading-none">🎁</span>
         </div>
-        
+
+        <div class="leading-tight min-w-0">
+          <ng-container *ngIf="isLoggedIn; else guestBanner">
+            <h3
+              class="font-bold uppercase tracking-wide text-[#90e0ef] text-xs sm:text-sm"
+            >
+              Claim Referral Bonus
+            </h3>
+            <div class="block">
+              <p class="text-[#d7d7d7] text-[11px] sm:text-sm leading-snug">
+                Invite friends and
+                <span class="text-[#00e5ff] font-semibold"
+                  >Earn a {{ refPercentage }}% bonus</span
+                >
+                on each of their
+                <span class="text-[#00e5ff] font-semibold"
+                  >first {{ refCount }} deposits!</span
+                >
+              </p>
+            </div>
+          </ng-container>
+          <ng-template #guestBanner>
+            <h3
+              class="font-bold uppercase tracking-wide text-[#90e0ef] text-xs sm:text-sm"
+            >
+              Limited Offer
+            </h3>
+            <div class="block">
+              <p class="text-[#d7d7d7] text-[11px] sm:text-sm leading-snug">
+                Sign up now and get a
+                <span class="text-[#00e5ff] font-semibold"
+                  >{{ signupBonus > 0 ? signupBonus + "%" : "120%" }} welcome
+                  bonus</span
+                >
+                on your
+                <span class="text-[#00e5ff] font-semibold">first deposit!</span>
+              </p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+
+      <!-- Button -->
+      <ng-container *ngIf="isLoggedIn; else guestButton">
+        <button
+          #referalButton
+          class="referral-btn-3d relative z-10 shrink-0 self-center flex items-center justify-center gap-1 whitespace-nowrap text-black font-extrabold uppercase text-[11px] sm:text-xs md:text-sm rounded-xl px-4 sm:px-5 py-1.5 sm:py-2"
+          (click)="triggerReferalModal()"
+        >
+          Claim Bonus <span class="font-bold">→</span>
+        </button>
+      </ng-container>
+      <ng-template #guestButton>
+        <button
+          #referalButton
+          class="referral-btn-3d relative z-10 shrink-0 self-center flex items-center justify-center gap-1 whitespace-nowrap text-black font-extrabold uppercase text-[11px] sm:text-xs md:text-sm rounded-xl px-4 sm:px-5 py-1.5 sm:py-2"
+          (click)="openAuthModal('signup')"
+        >
+          Sign Up Now <span class="font-bold">→</span>
+        </button>
       </ng-template>
-    </owl-carousel-o>
+    </div>
   </div>
-  <app-referal-cta></app-referal-cta>
+
+  <div *ngIf="activeAuthModal === 'signup'" class="fixed inset-0 z-[99999]">
+    <app-signup
+      [isPopup]="true"
+      (closed)="closeAuthModal()"
+      (switchToLogin)="openAuthModal('login')"
+    ></app-signup>
+  </div>
+  <!-- Games Showcase Hero -->
+  <div class="w-full my-2">
+    <div class="games-hero-3d relative overflow-hidden rounded-2xl w-full">
+      <!-- Ambient glow blobs -->
+      <div class="hero-glow hero-glow--cyan"></div>
+      <div class="hero-glow hero-glow--purple"></div>
+
+      <div class="relative z-10 px-4 sm:px-6 lg:px-8 pt-3.5 sm:pt-4 pb-2">
+        <!-- Hero copy -->
+        <div class="text-center">
+          <span
+            class="hero-fade-in inline-block text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#90e0ef] mb-1"
+            style="animation-delay: 0.05s"
+          >
+            Casinoze Games
+          </span>
+          <div class="tagline-stage mb-1.5" [ngSwitch]="currentTaglineIndex">
+            <ng-container *ngFor="let tagline of taglines; let i = index">
+              <h2
+                *ngSwitchCase="i"
+                class="tagline-anim text-xl sm:text-2xl lg:text-3xl font-extrabold uppercase leading-tight"
+              >
+                <span
+                  class="text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]"
+                  >{{ tagline.top }}
+                </span>
+                <span class="hero-gradient-text bg-clip-text text-transparent"
+                  >{{ tagline.bottom }}</span
+                >
+              </h2>
+            </ng-container>
+          </div>
+
+          <!-- Trust badges -->
+          <div
+            class="hero-fade-in flex flex-nowrap items-center justify-center gap-1.5 sm:gap-3"
+            style="animation-delay: 0.3s"
+          >
+            <div class="trust-badge-3d">
+              <span class="text-sm">🛡️</span>
+              <span>Safe &amp; Secure</span>
+            </div>
+            <div class="trust-badge-3d">
+              <span class="text-sm">🏆</span>
+              <span>Big Wins</span>
+            </div>
+            <div class="trust-badge-3d">
+              <span class="text-sm">⚡</span>
+              <span>Fast &amp; Fair</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-scrolling games marquee -->
+      <div
+        class="games-marquee-viewport"
+        aria-label="Casinoze games showcase"
+      >
+        <div class="games-marquee-track">
+          <button
+            *ngFor="let game of marqueeGames; trackBy: trackByIndex"
+            type="button"
+            class="game-tile-3d"
+            [style.--tile-c1]="game.bgclr || '#00b5d8'"
+            [style.--tile-c2]="game.color2 || '#023e8a'"
+            [attr.title]="game.name"
+            (click)="onGameCardClick(game)"
+          >
+            <span class="game-tile-icon-wrap">
+              <img
+                loading="lazy"
+                [src]="game.image || game.coverImage"
+                [alt]="game.name"
+                class="game-tile-icon"
+              />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom ticker strip -->
+      <div class="games-hero-ticker">
+        <span
+          >Endless Games. Non-Stop Thrills. Real Rewards.
+          <span class="mx-2 text-[#00e5ff]">♦</span>
+          <span class="mx-2 text-[#00e5ff]">♥</span>
+          <span class="mx-2 text-[#00e5ff]">♣</span>
+          <span class="mx-2 text-[#00e5ff]">♠</span>
+        </span>
+      </div>
+    </div>
+    <app-referal-cta #referalCta></app-referal-cta>
+  </div>
 </div>

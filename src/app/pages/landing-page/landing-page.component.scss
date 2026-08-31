@@ -1,9 +1,11 @@
-:root{
-  background-color: #0A0E1F;
+﻿:root {
+  background-color: #0a1f33;
 }
+
 .download-btn {
-  background: var(--gradient);
-  color: white;
+  background: #00b5d8;
+  color: #0A1F33;
+  font-weight: 600;
   padding: 6px 13px;
   border-radius: 9999px;
   display: flex;
@@ -24,15 +26,24 @@
   inset: 0;
   border-radius: 25px;
   padding: 2.5px;
-  background: linear-gradient(to right, transparent, rgb(0,219,222), transparent),
-              linear-gradient(to bottom, rgba(0,219,222,0.25), rgba(0,219,222,0.06), rgba(0,219,222,0.25));
-  
+  background:
+    linear-gradient(to right, transparent, rgb(0, 219, 222), transparent),
+    linear-gradient(
+      to bottom,
+      rgba(0, 219, 222, 0.25),
+      rgba(0, 219, 222, 0.06),
+      rgba(0, 219, 222, 0.25)
+    );
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
+  mask-composite: exclude;
   -webkit-mask-composite: xor;
 
-  mask-composite: exclude;
   pointer-events: none;
 }
 
@@ -95,9 +106,8 @@
   }
 }
 
-
 .banner-img {
-  background-image: url('https://cmax.pages.dev/assets/landing-page/bannerbg.png');
+  background-image: url("https://cmax.pages.dev/assets/landing-page/bannerbg.png");
 }
 
 .logo-image {
@@ -105,8 +115,27 @@
   width: 53px;
 }
 
+.brand__logo-img {
+  width: 129px;
+  height: 184px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .footer-inner .brand__logo-img {
+    width: 70px !important;
+    height: 100px !important;
+  }
+
+  .footer-inner > div:first-child {
+    width: 70px !important;
+    height: 50px !important;
+  }
+}
+
 .header-container {
-  background: #13192E33;
+  background: #0e2b4d33;
   position: absolute;
   top: 0;
   left: 0;
@@ -114,10 +143,43 @@
   z-index: 50;
 }
 
+.landing-header-shell {
+  backdrop-filter: blur(18px);
+}
+
+.landing-nav-link {
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.landing-nav-link:hover {
+  color: #7de7e5;
+  transform: translateY(-1px);
+}
+
+.header-icon-btn {
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+}
+
+.header-icon-btn:hover {
+  color: #7de7e5;
+  border-color: rgba(125, 231, 229, 0.45);
+  background: rgba(125, 231, 229, 0.12);
+}
+
+.mobile-menu-panel {
+  background: rgba(10, 14, 31, 0.98);
+  backdrop-filter: blur(20px);
+}
+
 .login-button {
   height: 40px;
   width: 120px;
-  background: #7DE7E5;
+  background: #7de7e5;
   color: black;
   border-radius: 8px;
   font-size: 14px;
@@ -130,7 +192,8 @@
   width: 842px;
   border-radius: 32px;
 }
-.play-button{
+
+.play-button {
   height: 40px;
   width: 251px;
   border-radius: 8px;
@@ -140,19 +203,31 @@
   // color: black;
 }
 
-.sticky-shadow{
-   box-shadow: 0 0 20px #19E4E0 !important;
+header {
+  background-color: #0a1f33 !important;
+  opacity: 1 !important;
+  border-bottom-color: color-mix(in oklab, #00b5d8 15%, transparent) !important;
+  border-bottom-color: #a07824 !important;
+  /* fallback */
 }
-.bottom-rounded-circle{
-   box-shadow: 0 0 40px #19E4E0 !important;
+
+.sticky-shadow {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
 }
-.main-banner-container{
+
+.bottom-rounded-circle {
+  box-shadow: 0 0 40px #00b5d8 !important;
+}
+
+.main-banner-container {
   margin-bottom: 200px;
-}.gamepromo-container {
+}
+
+.gamepromo-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #0a0e1f;
+  background: #0a1f33;
   // padding: 48px 15px;
   opacity: 1;
   overflow: hidden;
@@ -172,7 +247,8 @@
   height: auto;
   position: relative;
   overflow: hidden;
-  padding: 40px 0; /* Increased vertical padding to prevent clipping and allow scale space */
+  padding: 40px 0;
+  /* Increased vertical padding to prevent clipping and allow scale space */
 }
 
 .slider-track {
@@ -193,10 +269,11 @@
 }
 
 .animate-scroll {
-  animation: scroll 40s linear infinite; /* Slightly slower for better readability and smoothness */
+  animation: scroll 40s linear infinite;
+  /* Slightly slower for better readability and smoothness */
   display: flex;
   width: max-content;
-  
+
   &:hover {
     animation-play-state: paused;
   }
@@ -205,19 +282,207 @@
 .game-promo-card {
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   perspective: 1000px;
-  
+
   .card-inner {
     transform-style: preserve-3d;
     backface-visibility: hidden;
-    background: #0A0E1F;
+    background: #0a1f33;
     border: 2px solid rgba(125, 231, 229, 0.2);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
   }
 
   &:hover {
     .card-inner {
-      border-color: #7DE7E5;
+      border-color: #7de7e5;
       box-shadow: 0 0 25px rgba(125, 231, 229, 0.4);
     }
+  }
+}
+
+.landing-main {
+  margin-left: 240px;
+  min-height: calc(100vh - 70px);
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    margin-left: 0;
+    padding-bottom: 110px;
+  }
+}
+
+/* ===== Landing Page Footer Bar (Centered Links) ===== */
+.landing-footer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 240px;
+  /* Sidebar offset */
+  width: calc(100% - 240px);
+  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
+  border-top: 1px solid rgba(0, 181, 216, 0.22);
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+  z-index: 39;
+
+  @media (max-width: 768px) {
+    left: 0;
+    width: 100%;
+  }
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Brand, Nav, aur Right section me gap barabar rakhega */
+  height: 50px;
+  width: 100%;
+  position: relative;
+}
+
+/* 1. Left Section: Logo */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  /* Left side ko space occupy karne dega */
+
+  .logo-hexagon {
+    border: 1.5px solid #00b5d8;
+    color: #00b5d8;
+    font-weight: 800;
+    font-size: 0.65rem;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+
+  .brand-text {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+
+    .brand-highlight {
+      color: #00b5d8;
+    }
+  }
+}
+
+/* 2. Center Section: Nav Links (Perfect Center Alignment) */
+.footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  /* Dashboard, Wallet ke darmiyan spacing */
+  flex: 2;
+  /* Center area ko weight dega taaki exact center me rahe */
+}
+
+.footer-nav-item {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: color 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    color: #ffffff;
+  }
+
+  &.active {
+    color: #00b5d8;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-inner {
+    gap: 8px;
+  }
+
+  .footer-nav {
+    gap: 0.6rem;
+  }
+
+  .footer-nav-item {
+    font-size: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  .footer-copyright {
+    font-size: 0.55rem;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-right {
+    display: none;
+  }
+
+  .footer-nav {
+    gap: 0.4rem;
+  }
+}
+
+/* 3. Right Section: Copyright */
+.footer-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  /* Right side balance maintain karne ke liye */
+}
+
+/* Copyright Text Area aur Blinking Dot */
+.footer-copyright {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  .copyright-dot {
+    width: 5px;
+    height: 5px;
+    background-color: #10b981;
+    /* Neon green color */
+    border-radius: 50%;
+
+    /* Animation apply ki hai yahan */
+    animation: dotPulse 2s infinite ease-in-out;
+  }
+}
+
+/* Smooth Blinking (Pulse + Glow) Effect Keyframes */
+@keyframes dotPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.4;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+    /* Soft glowing effect jab poora visible ho */
+    box-shadow: 0 0 8px 2px rgba(16, 185, 129, 0.8);
+  }
+
+  100% {
+    transform: scale(0.9);
+    opacity: 0.4;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
   }
 }

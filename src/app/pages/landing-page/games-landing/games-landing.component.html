@@ -1,401 +1,493 @@
-<!-- Tab Navigation Component -->
-<app-tab-navigation
-  *ngIf="isToken && isDashboardPage"
-  [activeTab]="selectedMainTab"
-  [tabs]="displayMainTabs"
-  (tabChange)="onTabChange($event)"
->
-</app-tab-navigation>
+﻿<!-- Tab Navigation Component -->
+<!-- <app-tab-navigation *ngIf="isToken && isDashboardPage" [activeTab]="selectedMainTab" [tabs]="displayMainTabs"
+  (tabChange)="onTabChange($event)">
+</app-tab-navigation> -->
 
-<div
-  *ngIf="isToken && isDashboardPage"
-  class="flex justify-end w-full pt-4 pr-4"
->
+<!-- <div *ngIf="isToken && isDashboardPage" class="flex justify-end w-full pt-4 pr-4">
   <div class="flex w-full max-w-xs">
-    <!-- Adjust width as needed -->
     <div class="relative flex-1">
-      <input
-        type="text"
-        placeholder="Search..."
-        [(ngModel)]="searchTerm"
-        (input)="onSearch()"
-        class="w-full bg-transparent text-white border border-[#2ee4e8] rounded-lg py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400"
-      />
-      <svg
-        class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-        />
+      <input type="text" placeholder="Search..." [(ngModel)]="searchTerm" (input)="onSearch()"
+        class="w-full bg-transparent text-white border border-[#2ee4e8] rounded-lg py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+      <svg class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none"
+        stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
     </div>
   </div>
-</div>
+</div> -->
 
-<div
-  id="games-scroll-id"
-  *ngIf="isToken && isDashboardPage"
-  class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 2xl:grid-cols-8 3xl:grid-cols-10 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-4 py-2 sm:pb-4"
-  [ngClass]="!isToken ? 'mx-0 2xl:mx-28' : ''"
+<!-- MINI GAMES SLIDER -->
+<!-- <section
+  class="game-slider-section"
+  *ngIf="displayedGames.length"
+  (mouseenter)="pauseAutoSlide()"
+  (mouseleave)="resumeAutoSlide()"
+  (touchstart)="pauseAutoSlide()"
+  (touchend)="resumeAutoSlide()"
 >
-  <ng-container *ngFor="let game of displayedGames">
-    <div
-      (click)="isMobile() ? OnPlayNow(game) : null"
-      class="group mt-2 relative w-30 h-36 sm:w-40 sm:h-52 cursor-pointer rounded-[25px] overflow-hidden transition-all duration-500 hover:scale-[1.02]"
+  <div class="relative game-slider-wrap px-1 sm:px-0">
+    <button
+      type="button"
+      class="game-slider-arrow game-slider-arrow-left"
+      (click)="miniSliderTrack.scrollBy({ left: -320, behavior: 'smooth' })"
+      aria-label="Scroll left"
     >
-      <!-- Overlay for backdrop -->
-      <div class="absolute inset-0 bg-[#0f1423]/90 backdrop-blur-2xl z-0"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
 
-      <!-- Dynamic border -->
+    <div class="game-slider-track" #miniSliderTrack>
       <div
-        class="absolute inset-0 rounded-[25px] border-[2.5px] z-10 pointer-events-none"
-        [ngStyle]="{
-          background:
-            'linear-gradient(rgba(15,20,35,1), rgba(15,20,35,1)) padding-box, ' +
-            'linear-gradient(to right, transparent, ' +
-            game.bgclr +
-            ' 50%, transparent) border-box, ' +
-            'linear-gradient(to bottom, ' +
-            game.bgclr +
-            '40, ' +
-            game.bgclr +
-            '10 50%, ' +
-            game.bgclr +
-            '40) border-box',
-        }"
-        style="border-color: transparent"
-      ></div>
-
-      <!-- Inner content with dynamic gradient -->
-      <div
-        class="relative z-20 h-full w-full p-3 flex flex-col items-center"
-        [ngStyle]="{
-          background:
-            'linear-gradient(to bottom, ' +
-            game.bgclr +
-            '08, ' +
-            game.bgclr +
-            '25, ' +
-            game.bgclr +
-            '08)',
-        }"
+        *ngFor="let game of sliderGames; let i = index"
+        class="game-slider-item"
       >
-        <div class="flex justify-between items-start w-full mb-1 gap-1">
-          <!-- BONUS TAG -->
-          <span
-            *ngIf="game?.bonus"
-            class="flex flex-col items-center justify-center bg-gradient-to-b from-[#f3c87a] to-[#ba8b42] rounded-full px-2 py-0.5 text-black font-bold text-center shadow-lg"
-          >
-            <span class="text-[10px] font-bold leading-[1]"
-              >{{ game?.bonus }}%</span
-            >
-            <span class="text-[6px] leading-[1]">BONUS</span>
-          </span>
-
-          <!-- HOT TAG -->
-          <span
-            *ngIf="game.isHot"
-            class="flex items-center gap-1 px-2 py-1 rounded-full bg-white/10 backdrop-blur-md text-[7px] sm:text-[8px] md:text-[9px] font-bold text-white shadow-[0_2px_6px_rgba(255,255,255,0.2)]"
-          >
-            <span
-              class="w-3 h-3 rounded-full bg-gradient-to-r from-orange-500 to-red-600 flex-shrink-0"
-            ></span>
-            <span class="text-[#F2C749]">HOT</span>
-          </span>
-        </div>
-
-        <!-- Image -->
         <div
-          class="flex-grow w-full flex items-center justify-center min-h-0 overflow-hidden relative px-2"
+          (click)="OnPlayNow(game)"
+          class="group relative w-full rounded-[14px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] game-card-tilt game-slider-card"
         >
           <div
-            class="relative w-full h-full flex items-center justify-center overflow-hidden"
+            class="absolute inset-0 rounded-[14px] p-[1.5px] game-card-frame"
+            [ngStyle]="{
+              background:
+                'linear-gradient(155deg, rgba(255,255,255,.55) 0%,' +
+                game.bgclr +
+                ' 16%, rgba(10,31,51,.92) 55%,' +
+                game.color3 +
+                ' 86%, rgba(255,255,255,.2) 100%)',
+            }"
           >
-            <img
-              [src]="game.image"
-              [alt]="game.name"
-              class="min-w-[100%] h-full object-cover transition-all duration-700 ease-in-out scale-100 origin-center"
-            />
-          </div>
-        </div>
-
-        <!-- Title & button -->
-        <div class="w-full text-center mt-auto">
-          <h3
-            class="font-black text-[14px] mb-2 truncate px-1 tracking-tight bg-gradient-to-b from-[#E0B367] via-[#FFD700] to-[#E0B367] bg-clip-text text-transparent"
-          >
-            <!-- {{ game.name }} -->
-              {{ game.name === 'Juwa2' ? 'Juwa2.0' : game.name }}
-            <!-- <a [href]="game.downloadLink" target="_blank" (click)="$event.stopPropagation()"
-              class="hover:text-white transition-colors duration-200">
-              <i class="fas fa-download"></i>
-            </a> -->
-          </h3>
-
-          <div *ngIf="!isMobile() && game.buttonText != ''">
-            <button
-              class="relative w-full flex items-center justify-center gap-1.5 py-2 rounded-full bg-white/3 border border-white/10 backdrop-blur-md text-white font-medium text-[14px] transition-all hover:bg-white/10 hover:border-white/40 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_3px_8px_rgba(0,0,0,0.4)]"
-              (click)="OnPlayNow(game)"
+            <div
+              class="relative w-full h-full rounded-[12px] overflow-hidden bg-[#111827] game-card-inner"
             >
-              <!-- Soft white overlay from top -->
-              <span
-                class="absolute inset-0 rounded-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none"
-              ></span>
+              <div
+                class="absolute inset-0"
+                [ngStyle]="{
+                  background:
+                    'linear-gradient(160deg,' +
+                    game.bgclr +
+                    ' 0%,' +
+                    game.color2 +
+                    ' 42%,' +
+                    game.color3 +
+                    ' 88%)',
+                }"
+              ></div>
 
-              <!-- Button content -->
-              <span class="relative flex items-center gap-1.5">
-                <span>▶</span>
-                <span>{{ isToken ? game.buttonText : "Play Game" }}</span>
-              </span>
-            </button>
+              <div class="absolute inset-0 game-card-glare"></div>
+              <div class="absolute inset-0 game-card-shine"></div>
+
+              <div
+                *ngIf="game.isHot"
+                class="absolute top-0 left-0 z-30 w-[42px] h-[42px] overflow-hidden"
+              >
+                <div
+                  class="absolute -left-[17px] top-[4px] w-[58px] text-center -rotate-45 bg-[#ED314E] text-white text-[7px] font-extrabold py-[1px] border-y border-white/30 tracking-wide"
+                >
+                  HOT
+                </div>
+              </div>
+
+              <div class="relative z-20 h-full flex items-center justify-center">
+                <img
+                  [src]="game.image"
+                  [alt]="game.name"
+                  class="max-w-[80%] max-h-[80%] object-contain transition-all duration-500 game-card-logo"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </ng-container>
-</div>
 
-<!-- Load more button -->
-
-<div
-  *ngIf="hasMoreGames && isToken && isDashboardPage"
-  class="col-span-full flex justify-center mt-4"
->
-  <button
-    class="mt-3 --button text-gray-800 font-semibold text-sm sm:text-base py-2 px-4 sm:px-5 rounded-md hover:bg-white transition"
-    (click)="toggleShowAll()"
-  >
-    {{ showAllGames ? "Show less" : "Show more" }}
-  </button>
-</div>
-
-<!-- Add Player Modal -->
+    <button
+      type="button"
+      class="game-slider-arrow game-slider-arrow-right"
+      (click)="miniSliderTrack.scrollBy({ left: 320, behavior: 'smooth' })"
+      aria-label="Scroll right"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+</section> -->
 
 <div
-  *ngIf="AddPlayerModal"
-  class="fixed inset-0 bg-black/80 flex items-center justify-center modal-overlay Add_Bal z-[999]"
-  (click)="CloseAddPlayer()"
+  id="games-scroll-id"
+  class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4"
 >
   <div
-    class="p-6 rounded-2xl w-full max-w-md modal slide-up"
-    (click)="$event.stopPropagation()"
+    *ngFor="let game of displayedGames; let i = index"
+    class="game-card-wrapper game-card-3d"
   >
-    <div class="flex justify-between items-center mb-10">
-      <h2 class="text-xl font-bold">Add Player</h2>
-      <button (click)="CloseAddPlayer()" class="text-gray-400">
-        <i class="bi bi-x"></i>
-        <fa-icon [icon]="croswsIcon" class=""></fa-icon>
-      </button>
-    </div>
-    <p class="text-center text-gray-300 mb-6 text-lg font-medium">
-      Ready to join the action? Be the next player in
-      <span class="text-[#7de7e5] font-bold">{{ gamename }} </span>!
-    </p>
-    <form
-      [formGroup]="scoreForm"
-      class="flex flex-col gap-4 justify-center items-center"
+    <div
+      (click)="OnPlayNow(game)"
+      class="group mt-3 relative w-full max-w-[115px] sm:max-w-[140px] md:max-w-[190px] aspect-[115/165] sm:aspect-[140/210] md:aspect-[190/225] mx-auto rounded-[15px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] game-card-tilt"
     >
-      <button
-        type="submit"
-        class="p-2.5 rounded-lg --button"
-        (click)="onPlayerSubmit()"
+      <!-- Card Border -->
+      <div
+        class="absolute inset-0 rounded-[15px] p-[2px] game-card-frame"
+        [ngStyle]="{
+          background:
+            'linear-gradient(155deg, rgba(255,255,255,.55) 0%,' +
+            game.bgclr +
+            ' 16%, rgba(10,31,51,.92) 55%,' +
+            game.color3 +
+            ' 86%, rgba(255,255,255,.2) 100%)',
+        }"
       >
-        Add Player
-      </button>
-    </form>
+        <div
+          class="relative w-full h-full rounded-[13px] overflow-hidden bg-[#111827] game-card-inner"
+        >
+          <!-- TOP GRADIENT -->
+          <div
+            class="absolute inset-x-0 top-0 h-[84%]"
+            [ngStyle]="{
+              background:
+                'linear-gradient(160deg,' +
+                game.bgclr +
+                ' 0%,' +
+                game.color2 +
+                ' 42%,' +
+                game.color3 +
+                ' 88%)',
+            }"
+          ></div>
+
+          <!-- Fade into footer -->
+          <div class="absolute inset-x-0 bottom-0 h-[30%] game-card-fade"></div>
+
+          <!-- Glare / emboss -->
+          <div class="absolute inset-0 game-card-glare"></div>
+
+          <!-- Shine sweep -->
+          <div class="absolute inset-0 game-card-shine"></div>
+
+          <!-- Glow -->
+          <div
+            class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500"
+            [ngStyle]="{
+              background:
+                'radial-gradient(circle at center,' +
+                game.color2 +
+                '55,transparent 70%)',
+            }"
+          ></div>
+
+          <!-- CONTENT -->
+          <div class="relative z-20 h-full flex flex-col">
+            <!-- TOP BADGES -->
+            <div class="relative px-3 pt-3">
+              <!-- HOT Ribbon FIXED -->
+              <!-- HOT Ribbon -->
+              <div
+                *ngIf="game.isHot"
+                class="absolute top-0 left-0 z-30 w-[58px] h-[58px] overflow-hidden"
+              >
+                <div
+                  class="absolute -left-[24px] top-[5px] w-[78px] text-center -rotate-45 bg-[#ED314E] text-white text-[10px] font-extrabold py-[2px] shadow-[0_2px_6px_rgba(0,0,0,.5)] border-y border-white/30 tracking-wide"
+                >
+                  HOT
+                </div>
+              </div>
+
+              <!-- BONUS (unchanged but stable) -->
+              <!-- BONUS Badge -->
+              <div
+                *ngIf="game?.bonus"
+                class="absolute -top-0.5 -right-0.5 z-30"
+              >
+                <div
+                  class="relative min-w-[42px] h-[22px] rounded-bl-[10px] bg-[#ED314E] border border-white/30 shadow-[0_3px_8px_rgba(0,0,0,.45)] flex items-center justify-center px-2"
+                >
+                  <span
+                    class="text-white text-[11px] font-extrabold leading-none"
+                  >
+                    {{ game.bonus }}%
+                  </span>
+
+                  <!-- Shine -->
+                  <div
+                    class="absolute top-[2px] left-[4px] right-[4px] h-[5px] rounded-full bg-white/30"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- IMAGE -->
+            <div
+              class="flex-1 flex items-center justify-center w-full"
+              style="height: 0px"
+            >
+              <img
+                [src]="game.image"
+                [alt]="game.name"
+                class="max-w-[85%] max-h-[150px] object-contain transition-all duration-500 game-card-logo"
+              />
+              <!-- animate-flip-on-hover animate-continuous-flip -->
+            </div>
+
+            <!-- FOOTER -->
+            <div
+              class="relative h-[44px] px-3 flex flex-col justify-center game-card-footer"
+              [ngStyle]="{
+                background:
+                  'linear-gradient(180deg,' +
+                  game.bgclr +
+                  '33 0%, #10152488 40%, #05070d 100%)',
+              }"
+            >
+              <div
+                class="game-card-footer-divider"
+                [ngStyle]="{
+                  background:
+                    'linear-gradient(90deg, transparent,' +
+                    game.color3 +
+                    ',' +
+                    game.bgclr +
+                    ', transparent)',
+                }"
+              ></div>
+
+              <button
+                *ngIf="game.buttonText != ''"
+                (click)="OnPlayNow(game)"
+                class="flex items-center gap-1.5 w-full transition-colors duration-300"
+                [ngClass]="
+                  game.buttonText === 'Play Now'
+                    ? 'text-emerald-400 hover:text-emerald-200'
+                    : 'text-[#5D6783] hover:text-[#00E5FF]'
+                "
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-3.5 h-3.5 text-current transition-colors duration-300 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+
+                <span
+                  class="font-bold uppercase truncate text-white text-[11px] tracking-wide"
+                >
+                  {{ game.name === "Juwa2" ? "Juwa2.0" : game.name }}
+                </span>
+              </button>
+
+              <span
+                *ngIf="game.buttonText == ''"
+                class="flex items-center gap-1.5 w-full"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-3.5 h-3.5 text-[#5D6783] shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+
+                <span
+                  class="font-bold uppercase truncate text-white text-[11px] tracking-wide"
+                >
+                  {{ game.name === "Juwa2" ? "Juwa2.0" : game.name }}
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+</div>
+
+<div class="mt-6" id="spin-scrolling-id">
+  <app-spinner [requireLogin]="!isToken"></app-spinner>
 </div>
 
 <!-- instant games cards  -->
 
-<div class="mb-10" id="quick-scrolling-id">
-  <app-tab-navigation
-    *ngIf="isToken && isDashboardPage"
-    [activeTab]="QuickgameTab[0].value"
-    [tabs]="QuickgameTab"
-    (tabChange)="onTabChange($event)"
-  >
-  </app-tab-navigation>
+<!-- <div class="mb-2 " id="quick-scrolling-id">
+  <h2 class="text-[20px] mt-6 pl-4 font-extrabold italic uppercase leading-none">
+    <span class="text-white drop-shadow-[1px_1px_0px_rgba(0,0,0,0.5)]">
+      QUICK
+    </span>
+    <span class="bg-gradient-to-b from-[#00B5D8] via-[#FFD970] to-[#00B5D8]
+           bg-clip-text text-transparent
+           drop-shadow-[1px_1px_0px_rgba(0,0,0,0.4)]">
+      GAMES
+    </span>
+  </h2>
   <div
-    *ngIf="isToken && isDashboardPage"
-    class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 2xl:grid-cols-8 3xl:grid-cols-10 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-4 mt-4 py-2 sm:pb-4"
-    [ngClass]="!isToken ? 'mx-0 2xl:mx-28' : ''"
-  >
-    <ng-container *ngFor="let game of quickGames">
-      <div
-        (click)="redirectTo(game)"
-        class="group mt-2 relative w-30 h-36 sm:w-40 sm:h-52 cursor-pointer rounded-[25px] overflow-hidden transition-all duration-500 hover:scale-[1.02]"
-      >
-        <!-- Overlay for backdrop -->
-        <div
-          class="absolute inset-0 bg-[#0f1423]/90 backdrop-blur-2xl z-0"
-        ></div>
+    class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4">
+    <div *ngFor="let game of quickGames; let i = index" class="quick-game-card-wrapper">
+      <div (click)="isMobile() ? redirectTo(game) : null" class="group mt-3 relative
+          w-[115px] h-[165px]
+           sm:w-[140px] sm:h-[210px]
+           md:w-[190px] md:h-[225px]
+           rounded-[15px]
+           overflow-hidden
+           cursor-pointer
+           transition-all
+           duration-300
+           hover:-translate-y-2
+           hover:scale-[1.02]">
 
-        <!-- Dynamic border -->
-        <div
-          class="absolute inset-0 rounded-[25px] border-[2px] z-10 pointer-events-none"
-          [ngStyle]="{
-            background:
-              'linear-gradient(rgba(15,20,35,1), rgba(15,20,35,1)) padding-box, ' +
-              'linear-gradient(to right, transparent, ' +
-              game.color +
-              ' 50%, transparent) border-box, ' +
-              'linear-gradient(to bottom, ' +
-              game.color +
-              '40, ' +
-              game.color +
-              '10 50%, ' +
-              game.color +
-              '40) border-box',
-          }"
-          style="border-color: transparent"
-        ></div>
+        <div class="absolute inset-0 rounded-[15px] p-[1px]" [ngStyle]="{
+  background:
+    'linear-gradient(180deg,' +
+    game.bgclr +
+    ',rgba(255,255,255,.15),#1b2236)'
+}">
 
-        <!-- Inner content with dynamic gradient -->
-        <div
-          class="relative z-20 h-full w-full p-3 flex flex-col items-center"
-          [ngStyle]="{
-            background:
-              'linear-gradient(to bottom, ' +
-              game.color +
-              '08, ' +
-              game.color +
-              '25, ' +
-              game.color +
-              '08)',
-          }"
-        >
-          <!-- <div class="flex justify-between items-start w-full mb-1 gap-1">
-            <span class="flex flex-col items-center justify-center
-                   bg-gradient-to-b from-[#f3c87a] to-[#ba8b42]
-                   rounded-full px-2 py-0.5 text-black font-bold text-center shadow-lg">
-              <span class="text-[10px] font-bold leading-[1]">30%</span>
-              <span class="text-[6px] leading-[1]">BONUS</span>
-            </span>
+          <div class="relative w-full h-full rounded-[15px] overflow-hidden bg-[#111827]">
 
-            <span class="flex items-center gap-1 px-2 py-1 rounded-full
-                   bg-white/10 backdrop-blur-md
-                   text-[7px] sm:text-[8px] md:text-[9px] font-bold text-white
-                   shadow-[0_2px_6px_rgba(255,255,255,0.2)]">
-              <span class="w-3 h-3 rounded-full bg-gradient-to-r from-orange-500 to-red-600 flex-shrink-0"></span>
-              <span class="text-[#F2C749]">HOT</span>
-            </span>
-          </div> -->
+            <div class="absolute inset-x-0 top-0 h-[84%]" [ngStyle]="{
+  background:
+    'linear-gradient(180deg,' +
+    game.bgclr +
+    ' 0%,' +
+    game.color2 +
+    ' 55%,' +
+    game.color3 +
+    ' 100%)'
+}"></div>
 
-          <!-- Image -->
-          <div
-            class="flex-grow w-full flex items-center justify-center min-h-0 overflow-hidden"
-          >
-            <img
-              [src]="game.image"
-              class="max-w-[85%] max-h-full object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)] transform group-hover:scale-110 transition-transform duration-500"
-            />
-          </div>
+            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500" [ngStyle]="{
+  background:
+    'radial-gradient(circle at center,' +
+    game.color2 +
+    '55,transparent 70%)'
+}"></div>
 
-          <!-- Title & button -->
-          <div class="w-full text-center mt-auto">
-            <h3
-              class="font-black text-[14px] mb-2 truncate px-1 tracking-tight bg-gradient-to-b from-[#E0B367] via-[#FFD700] to-[#E0B367] bg-clip-text text-transparent"
-            >
-              {{ game.name }}
-            </h3>
+            <div class="relative z-20 h-full flex flex-col">
 
-            <button
-              class="relative w-full flex items-center justify-center gap-1.5 py-2 rounded-full bg-white/3 border border-white/10 backdrop-blur-md text-white font-medium text-[14px] transition-all hover:bg-white/10 hover:border-white/40 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_3px_8px_rgba(0,0,0,0.4)]"
-              *ngIf="!isMobile() && game.buttonText != ''"
-            >
-              <!-- Soft white overlay from top -->
-              <span
-                class="absolute inset-0 rounded-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none"
-              ></span>
+              <div class="relative px-3 pt-3">
 
-              <!-- Button content -->
-              <span class="relative flex items-center gap-1.5">
-                <span>▶</span>
-                <span>Play Game</span>
-              </span>
-            </button>
+                <div *ngIf="game.isHot" class="absolute top-0 left-0 z-30 w-[58px] h-[58px] overflow-hidden">
+                  <div class="absolute -left-[24px] top-[5px]
+             w-[78px] text-center
+             -rotate-45
+             bg-[#ED314E]
+             text-white text-[10px] font-extrabold
+             py-[2px]
+             shadow-[0_2px_6px_rgba(0,0,0,.5)]
+             border-y border-white/30 tracking-wide">
+                    HOT
+                  </div>
+                </div>
+
+                <div *ngIf="game?.bonus" class="absolute -top-0.5 -right-0.5 z-30">
+                  <div class="relative
+               min-w-[42px] h-[22px]
+               rounded-bl-[10px]
+               bg-[#ED314E]
+               border border-white/30
+               shadow-[0_3px_8px_rgba(0,0,0,.45)]
+               flex items-center justify-center
+               px-2">
+                    <span class="text-white text-[11px] font-extrabold leading-none">
+                      {{ game.bonus }}%
+                    </span>
+                    <div class="absolute top-[2px] left-[4px] right-[4px]
+                   h-[5px] rounded-full
+                   bg-white/30">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex-1 flex items-center justify-center w-full">
+                <img [src]="game.image" [alt]="game.name" class="max-w-[80%]
+                       max-h-[120px]
+                       object-contain
+                       transition-all
+                       duration-500
+                       group-hover:scale-110
+                       animate-flip-on-hover
+                       animate-continuous-flip" />
+              </div>
+
+              <div class="relative
+                     bg-[#111827]
+                     h-[40px]
+                     border-t
+                     border-white/10
+                     px-3
+                     flex
+                     flex-col
+                     justify-center">
+                <div class="mt-1">
+                  <div class="flex items-start">
+                    <span class="font-semibold ml-1 uppercase truncate text-white text-[11px]">
+                      {{ game.name }}
+                    </span>
+                  </div>
+
+                  <div class="flex items-start mt-1">
+                    <button *ngIf="!isMobile() && game.buttonText != ''" (click)="redirectTo(game)"
+                      class="flex items-start text-[9px] font-bold text-[#5D6783] transition-colors duration-300 hover:text-[#00E5FF]">
+                      <svg xmlns="http://www.w3.org/2000/svg"
+                        class="w-3 h-3 text-[#5D6783] transition-colors duration-300 group-hover:text-[#00E5FF]"
+                        viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                      {{ game.buttonText }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </ng-container>
+    </div>
   </div>
-</div>
+</div> -->
 
-<div class="mb-10">
-  <app-tab-navigation
-    *ngIf="isToken && isDashboardPage"
-    [activeTab]="lotteryTab[0].value"
-    [tabs]="lotteryTab"
-    (tabChange)="onTabChange($event)"
-  >
+<!-- <div class="mb-10">
+  <app-tab-navigation *ngIf="isToken && isDashboardPage" [activeTab]="lotteryTab[0].value" [tabs]="lotteryTab"
+    (tabChange)="onTabChange($event)">
   </app-tab-navigation>
 </div>
 
 <div>
-  <app-cmax-games
-    *ngIf="!isDashboardPage"
-    id="gameScrollSection"
-  ></app-cmax-games>
+  <app-cmax-games *ngIf="!isDashboardPage" id="gameScrollSection"></app-cmax-games>
   <app-on-boarding-steps *ngIf="!isDashboardPage"></app-on-boarding-steps>
   <app-spin *ngIf="!isDashboardPage" id="spinnerScrollSection"></app-spin>
   <app-about-us *ngIf="!isDashboardPage" id="aboutScrollSection"></app-about-us>
   <app-lottery-cards id="lottriesScrollSection"></app-lottery-cards>
-  <!-- <app-lottery-winners *ngIf="!isDashboardPage"></app-lottery-winners> -->
   <app-lottery-landing *ngIf="!isDashboardPage"></app-lottery-landing>
 </div>
 
 <div class="mb-10">
-  <app-tab-navigation
-    *ngIf="isDashboardPage"
-    [activeTab]="ScratchTab[0].value"
-    [tabs]="ScratchTab"
-    (tabChange)="onTabChange($event)"
-  >
+  <app-tab-navigation *ngIf="isDashboardPage" [activeTab]="ScratchTab[0].value" [tabs]="ScratchTab"
+    (tabChange)="onTabChange($event)">
   </app-tab-navigation>
 </div>
 
 <div>
   <app-join-community *ngIf="!isDashboardPage"></app-join-community>
 
-  <app-sectrech-card-list
-    id="scratchScrollSection"
-    [isHomePage]="router.url == '/' ? true : false"
-  >
+  <app-sectrech-card-list id="scratchScrollSection" [isHomePage]="router.url == '/' ? true : false">
   </app-sectrech-card-list>
 
-  <!-- Button container -->
-  <div
-    *ngIf="isDashboardPage"
-    class="flex justify-center mt-8 mb-6 w-full col-span-full"
-  >
-    <button
-      (click)="toggleShowAllScratch()"
-      class="px-6 py-2 --button text-black font-semibold rounded-lg shadow-md hover:opacity-90 transition"
-    >
+  <div *ngIf="isDashboardPage" class="flex justify-center mt-8 mb-6 w-full col-span-full">
+    <button (click)="toggleShowAllScratch()"
+      class="px-6 py-2 --button text-black font-semibold rounded-lg shadow-md hover:opacity-90 transition">
       Show All
     </button>
   </div>
 </div>
 
 <div class="mt-10">
-  <app-tab-navigation
-    *ngIf="isDashboardPage"
-    [activeTab]="SpinnerTab[0].value"
-    [tabs]="SpinnerTab"
-    (tabChange)="onTabChange($event)"
-  >
+  <app-tab-navigation *ngIf="isDashboardPage" [activeTab]="SpinnerTab[0].value" [tabs]="SpinnerTab"
+    (tabChange)="onTabChange($event)">
   </app-tab-navigation>
-  <!-- <app-spin id="spin-scrolling-id" *ngIf="isDashboardPage" [isHeadingShown]="false"></app-spin> -->
-  <app-spinner
-    id="spin-scrolling-id"
-    *ngIf="!isLandingPage"
-    [showHeaderSection]="false"
-  ></app-spinner>
-</div>
+  <app-spinner id="spin-scrolling-id" *ngIf="!isLandingPage" [showHeaderSection]="false"></app-spinner>
+</div> -->
+<!-- <app-spin *ngIf="!isDashboardPage" ></app-spin> -->

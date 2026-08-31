@@ -6,7 +6,7 @@
       {{reservedTickets || 0}}
     </span>
     <span class="bg-[#453e53e6]/90 border-gray-600/30 p-4 mb-0 mr-4 rounded-lg">
-      <i class="fa-solid fa-ticket text-2xl text-[#FFCC24] hover:text-yellow-500"></i>
+      <i class="fa-solid fa-ticket text-2xl text-[#FFCC24] hover:text-cyan-500"></i>
     </span>
   </button>
 </div>
@@ -55,14 +55,14 @@
   <div *ngFor="let ticket of filteredTickets" [class.opacity-50]="!ticket.isAvailable"
     [class.cursor-not-allowed]="!ticket.isAvailable" [class.cursor-pointer]="ticket.isAvailable"
     class="ticket-card bg-[#2A1E43] rounded-lg p-3 md:p-4 hover:bg-[#372952] transition-all" [ngClass]="{
-      'bg-yellow-600': !ticket.isAvailable,
-      'hover:bg-yellow-700': !ticket.isAvailable
+      'bg-sky-600': !ticket.isAvailable,
+      'hover:bg-sky-700': !ticket.isAvailable
     }">
     <div class="flex items-center gap-2 md:gap-3" (click)="reserveTicket(ticket)">
       <!-- Game Icon -->
       <div class="relative w-12 h-12 flex-shrink-0">
         <div class="absolute inset-0 bg-red-600 rounded-lg transform rotate-45"></div>
-        <div class="absolute inset-0 flex items-center justify-center text-yellow-400 font-bold text-xs">
+        <div class="absolute inset-0 flex items-center justify-center text-cyan-400 font-bold text-xs">
           {{ ticketPrefix }}
         </div>
       </div>
@@ -152,7 +152,7 @@
           </ng-container>
           <span *ngIf="ticket.Status !== 'Pending'" [ngClass]="{
               'text-[#00A389]': ticket.Status === 'Complete',
-              'text-yellow-500': ticket.Status === 'Winner',
+              'text-cyan-500': ticket.Status === 'Winner',
               'text-gray-400': ticket.Status === 'Expired'
             }" class="font-medium">
             {{ticket.Status === 'Complete' ? 'Purchased' : ticket.Status}}

@@ -8,38 +8,38 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 2000;
+  z-index: 100000;
   backdrop-filter: blur(12px);
   animation: modalFadeIn 0.4s ease-out forwards;
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow-y: auto;
 }
 
 .modal-container {
-  background: linear-gradient(145deg, #13192e 0%, #0a0e1f 100%);
-  border: 1px solid rgba(125, 231, 229, 0.15);
-  border-radius: 2rem;
+  background: linear-gradient(180deg, #0a1f33 0%, #0e2b4d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
   width: 92%;
   max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 2rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
-    0 0 20px rgba(125, 231, 229, 0.05),
+    0 0 20px rgba(0, 181, 216, 0.05),
     inset 0 1px 1px rgba(255, 255, 255, 0.05);
   position: relative;
-  overflow: hidden;
   animation: modalScaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 
   &::before {
     content: "";
     position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(
-      circle at center,
-      rgba(125, 231, 229, 0.03) 0%,
-      transparent 70%
-    );
-    pointer-events: none;
+    top: 0;
+    left: 25%;
+    right: 25%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00b5d8, transparent);
   }
 
   @media (max-width: 768px) {
@@ -56,28 +56,35 @@
   margin-bottom: 1.25rem;
 
   .modal-title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #7de7e5;
+    font-family: "Barlow Condensed", "Impact", "Arial Black", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #ffffff;
     margin: 0;
-    text-shadow: 0 0 10px rgba(125, 231, 229, 0.3);
   }
 
   .close-btn {
     background: transparent;
-    border: none;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.4rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.1rem;
     cursor: pointer;
-    transition: color 0.2s ease, transform 0.2s ease;
-    padding: 0.5rem;
+    transition: all 0.2s ease;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
 
     &:hover {
-      color: #7de7e5;
-      transform: rotate(90deg);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.03);
+      transform: none;
     }
   }
 }
@@ -150,37 +157,39 @@
   letter-spacing: 0.5px;
 
   &.primary {
-    background: linear-gradient(135deg, #19e4e0 0%, #0e7e7c 100%);
-    color: #0a0e1f;
-    box-shadow: 0 8px 20px rgba(25, 228, 224, 0.2);
+    background: #00b5d8;
+    color: #0a1f33;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0, 181, 216, 0.2);
 
     &:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 25px rgba(25, 228, 224, 0.3);
+      box-shadow: 0 12px 25px rgba(0, 181, 216, 0.3);
       filter: brightness(1.1);
     }
   }
 
   &.outline {
-    background: rgba(25, 228, 224, 0.05);
-    border: 1.5px solid rgba(25, 228, 224, 0.3);
-    color: #19e4e0;
+    background: rgba(0, 181, 216, 0.05);
+    border: 1.5px solid rgba(0, 181, 216, 0.3);
+    color: #00b5d8;
 
     &:hover {
-      background: rgba(25, 228, 224, 0.1);
-      border-color: #19e4e0;
+      background: rgba(0, 181, 216, 0.1);
+      border-color: #00b5d8;
       transform: translateY(-3px);
     }
   }
 
   &.danger {
-    background: linear-gradient(135deg, #ff4b2b 0%, #ff416c 100%);
+    background: #dc2626;
     color: white;
-    box-shadow: 0 8px 20px rgba(255, 75, 43, 0.2);
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
 
     &:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 25px rgba(255, 75, 43, 0.3);
+      box-shadow: 0 12px 25px rgba(220, 38, 38, 0.3);
       filter: brightness(1.1);
     }
   }
@@ -198,7 +207,7 @@
   height: 300px;
   background: radial-gradient(
     circle,
-    rgba(25, 228, 224, 0.08) 0%,
+    rgba(0, 181, 216, 0.08) 0%,
     transparent 70%
   );
   border-radius: 50%;

@@ -1,11 +1,23 @@
-import { Component, OnInit, HostListener, AfterViewInit } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  HostListener,
+  AfterViewInit,
+  Input,
+  Output,
+  EventEmitter,
+  Inject,
+  PLATFORM_ID,
+} from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { SidebarService } from '../../Services/sidebar-service.service';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { LogoutmodelComponent } from '../header/logoutmodel/logoutmodel.component';
 import { UtilsService } from '../../Services/utils.service';
 import { faHouse } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-side-bar',
@@ -18,101 +30,224 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
   templateUrl: './side-bar.component.html',
   styleUrl: './side-bar.component.scss',
 })
-export class SideBarComponent implements OnInit, AfterViewInit {
+export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
+  @Input() mode: 'dashboard' | 'landing' = 'dashboard';
+  @Output() createAccount = new EventEmitter<void>();
+  @Output() signIn = new EventEmitter<void>();
+
   isSidebarOpen = false;
   isMobile = false;
   faHouse = faHouse;
-  // profileImage = 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
   profileImage: string = '';
   userName: any;
   email: any;
+  isLogoutModalOpen: boolean = false;
+
+  private sidebarSub?: Subscription;
+  private profileIntervalId?: any;
+
   constructor(
     private sidebarService: SidebarService,
     private router: Router,
-    private utilsService: UtilsService
+    private utilsService: UtilsService,
+    @Inject(PLATFORM_ID) private platformId: Object,
   ) {}
 
   ngOnInit() {
-    this.sidebarService.sidebarOpen$.subscribe((isOpen) => {
+    this.checkScreenSize();
+
+    this.sidebarSub = this.sidebarService.sidebarOpen$.subscribe((isOpen) => {
       this.isSidebarOpen = isOpen;
     });
-    this.checkScreenSize();
   }
+
   ngAfterViewInit(): void {
-    setInterval(() => {
-      this.profileImage =
-        localStorage.getItem('profileImage') ?? 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
-      this.userName = localStorage.getItem('userName') ?? '';
-      this.email = localStorage.getItem('email') ?? '';
-    }, 2000);
+    if (isPlatformBrowser(this.platformId)) {
+      this.updateUserProfile();
+      this.profileIntervalId = setInterval(() => {
+        this.updateUserProfile();
+      }, 2000);
+    }
   }
+
+  ngOnDestroy(): void {
+    if (this.sidebarSub) {
+      this.sidebarSub.unsubscribe();
+    }
+    if (this.profileIntervalId) {
+      clearInterval(this.profileIntervalId);
+    }
+  }
+
+  private updateUserProfile() {
+    this.profileImage =
+      localStorage.getItem('profileImage') ??
+      'https://cmax-2.pages.dev/assets/icons/profileimage.png';
+    this.userName = localStorage.getItem('userName') ?? '';
+    this.email = localStorage.getItem('email') ?? '';
+  }
+
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
     this.checkScreenSize();
   }
 
   checkScreenSize() {
-    this.isMobile = window.innerWidth < 800; // Adjust the width as needed
+    if (isPlatformBrowser(this.platformId)) {
+      const wasMobile = this.isMobile;
+      this.isMobile = window.innerWidth <= 768;
+
+      if (this.isMobile && !wasMobile) {
+        this.isSidebarOpen = false;
+        if (typeof this.sidebarService.setSidebarState === 'function') {
+          this.sidebarService.setSidebarState(false);
+        }
+      } else if (!this.isMobile && wasMobile) {
+        this.isSidebarOpen = true;
+        if (typeof this.sidebarService.setSidebarState === 'function') {
+          this.sidebarService.setSidebarState(true);
+        }
+      } else if (this.isMobile) {
+        this.isSidebarOpen = false;
+      } else {
+        this.isSidebarOpen = true;
+      }
+    }
   }
 
-  RedirectToGuidelines() {
-    this.router.navigate(['/dashboard/GuideLines']);
-  }
-  RedirectToSetting() {
-    this.router.navigate(['/dashboard/edit-profile']);
+  closeSidebar() {
+    if (this.isMobile) {
+      this.closeSidebarMobile();
+    }
   }
 
   closeSidebarMobile() {
-    if (this.isMobile) {
-      // this.isSidebarOpen = false;
-      this.sidebarService.toggleSidebar();
+    this.isSidebarOpen = false;
+    if (typeof this.sidebarService.setSidebarState === 'function') {
+      this.sidebarService.setSidebarState(false);
     }
   }
-  isLogoutModalOpen: boolean = false;
+
   closeLogoutModal() {
     this.isLogoutModalOpen = false;
   }
+
   logout() {
     this.utilsService.triggerLogoutFunction();
   }
+
   showLogoutModal() {
     this.isLogoutModalOpen = true;
-    this.isSidebarOpen = false;
-  }
-
-  @HostListener('document:click', ['$event'])
-  onClick(event: MouseEvent) {
-    const target = event.target as HTMLElement;
-    const sidebar = document.querySelector('.mobile'); // Use the actual class name
-
-    // Check if sidebar is not null before calling contains
-    if (sidebar && this.isSidebarOpen && !sidebar.contains(target)) {
-      this.isSidebarOpen = false; // Close the sidebar if clicked outside
+    if (this.isMobile) {
+      this.closeSidebarMobile();
     }
   }
 
-  // * Router navigation function
   redirectTo(path: string) {
     this.router.navigate([path]);
     this.utilsService.toggleComponentVisibility(false);
+    this.closeSidebarMobile();
   }
 
   isActive(path: string): boolean {
     return this.router.url === path;
   }
+
+  RedirectToWallet() {
+    this.router.navigate(['/dashboard/wallet']);
+    this.closeSidebarMobile();
+  }
+
   RedirectToScratchCard() {
-    // this.router.navigate(['/dashboard/SectrechCards']);
     this.utilsService.toggleComponentVisibility(false);
     this.closeSidebarMobile();
   }
-redirectToGame(path: string) {
-  this.router.navigate([path]);
-  this.utilsService.toggleComponentVisibility(false);
-  this.closeSidebarMobile();
-}
-    isTreasurePickRoute(): boolean {
-      const current = this.router.url;
-      return current === '/dashboard/TreasurePick' || current === '/dashboard/StackBuilder' || current === '/dashboard/Avatar' || current === '/dashboard/Baccaret'  ||current === '/dashboard/Keno' || current === '/dashboard/Roulette' || current === '/dashboard/Mines' || current === '/dashboard/Plinko';
-    }
 
+  redirectToGame(path: string) {
+    this.router.navigate([path]);
+    this.utilsService.toggleComponentVisibility(false);
+    this.closeSidebarMobile();
+  }
+
+  isTreasurePickRoute(): boolean {
+    const current = this.router.url;
+    return (
+      current === '/dashboard/TreasurePick' ||
+      current === '/dashboard/StackBuilder' ||
+      current === '/dashboard/Avatar' ||
+      current === '/dashboard/Baccaret' ||
+      current === '/dashboard/Keno' ||
+      current === '/dashboard/Roulette' ||
+      current === '/dashboard/Mines' ||
+      current === '/dashboard/Plinko'
+    );
+  }
+
+  isLandingSectionActive(
+    section: 'dashboard' | 'trending' | 'privacy' | 'terms',
+  ): boolean {
+    const url = this.router.url;
+    switch (section) {
+      case 'dashboard':
+        return url === '/' || url === '';
+      case 'trending':
+        return url === '/dashboard/quick-games';
+      case 'privacy':
+        return url === '/PrivacyPolicy';
+      case 'terms':
+        return url === '/Terms&Conditions' || url === '/Terms&Condition';
+      default:
+        return false;
+    }
+  }
+
+  goToLandingDashboard() {
+    this.router.navigate(['/']);
+    this.closeSidebarMobile();
+  }
+
+  goToTrendingGames() {
+    if (this.router.url === '/' && isPlatformBrowser(this.platformId)) {
+      const el = document.getElementById('gameScrollSection');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      this.router.navigate(['/']);
+    }
+    this.closeSidebarMobile();
+  }
+
+  goToPrivacyPolicy() {
+    this.router.navigate(['/PrivacyPolicy']);
+    this.closeSidebarMobile();
+  }
+
+  goToTermsAndConditions() {
+    this.router.navigate(['/Terms&Conditions']);
+    this.closeSidebarMobile();
+  }
+
+  onCreateAccount() {
+    this.closeSidebarMobile();
+    if (this.createAccount.observed) {
+      this.createAccount.emit();
+    } else {
+      this.router.navigate(['/SignUp']);
+    }
+  }
+
+  onSignIn() {
+    this.closeSidebarMobile();
+    if (this.signIn.observed) {
+      this.signIn.emit();
+    } else {
+      this.router.navigate(['/login']);
+    }
+  }
+
+  isLandingMode(): boolean {
+    const currentUrl = this.router.url.split('?')[0];
+    return this.mode === 'landing' || currentUrl === '/' || currentUrl === '';
+  }
 }

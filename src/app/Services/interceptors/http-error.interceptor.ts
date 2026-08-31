@@ -14,16 +14,16 @@ export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
   //    console.log('HTTP Error Status:', error.status);
  
       if (error.status === 401) {
-        errorService.showAlert('warning', 'Session expired. Please login again.');
-        router.navigate(['/login']);   // optional redirect
+        // errorService.showAlert('warning', 'Session expired. Please login again.');
+        // router.navigate(['/login']);   // optional redirect
       }
 
       if (error.status === 404) {
-        errorService.showAlert('warning', 'Resource not found.');
+        // errorService.showAlert('warning', 'Resource not found.');
       }
 
       if (error.status === 500) {
-        errorService.showAlert('error', 'Server error occurred.');
+        // errorService.showAlert('error', 'Server error occurred.');
       }
 
       return throwError(() => error);

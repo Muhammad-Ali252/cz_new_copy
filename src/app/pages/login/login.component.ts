@@ -7,6 +7,9 @@ import {
   Inject,
   inject,
   ChangeDetectorRef,
+  Input,
+  Output,
+  EventEmitter,
 } from '@angular/core';
 import {
   FormBuilder,
@@ -62,6 +65,10 @@ export class LoginComponent implements OnInit {
   showpassword: boolean = false;
   showicon = faEye;
   hideicon = faEyeSlash;
+  @Input() isPopup = false;
+  @Output() closed = new EventEmitter<void>();
+  @Output() forgotPasswordRequested = new EventEmitter<void>();
+  @Output() signUpRequested = new EventEmitter<void>();
   private readonly _route: ActivatedRoute = inject(ActivatedRoute);
 
   constructor(
@@ -157,7 +164,7 @@ export class LoginComponent implements OnInit {
       const os = this.getDeviceOS();
       var fcmToken;
       if (os !== 'iOS') {
-        fcmToken = await this._firebaseService.init();
+        // fcmToken = await this._firebaseService.init();
       }
       // generate random 3 alphabets and 3 digits and store in deviceUId
       const letters = Array.from({ length: 3 }, () =>
@@ -186,6 +193,13 @@ export class LoginComponent implements OnInit {
               if (response.data.userType !== 'customer') {
                 this.loaderService.hide();
                 this.toastr.warning('You must login with a customer role');
+                return;
+              }
+              if (response.data.isTempPassword === true) {
+                localStorage.setItem('userName', response.data.userName);
+                localStorage.setItem('email', response.data.email);
+                this.loaderService.hide();
+                this.router.navigate(['/account-new-password']);
                 return;
               }
               localStorage.setItem('token', response.data.token);
@@ -246,6 +260,7 @@ export class LoginComponent implements OnInit {
               }
               this.loaderService.triggerFunction();
               this.loaderService.triggerWalletFunction();
+
               const redirectUrl =
                 this.activatedRoute.snapshot.queryParams['redirectUrl'];
               if (redirectUrl) {
@@ -302,7 +317,7 @@ export class LoginComponent implements OnInit {
       uniqueId: 'slide-1',
       src: '/Images/landing_1.png',
       heading: 'Welcome Back!',
-      content: 'Log in to continue your journey with High Rollers.',
+      content: 'Log in to continue your journey with Casinoze.',
     },
     {
       id: 2,
@@ -332,8 +347,8 @@ export class LoginComponent implements OnInit {
     event.stopPropagation();
 
     const clientId =
-      '996395306309-6amafcbh3p6faflbmhgmfa4ish1vt3b6.apps.googleusercontent.com';
-    const redirectUri = 'https://highrollers.game/login';
+      '82005628910-okvh7gp35sgdt486ms0bljnq88kojssv.apps.googleusercontent.com';
+    const redirectUri = 'https://casinoze.com/login';
     const responseType = 'id_token';
     const scope = 'openid email profile';
     const nonce = this.generateNonce();
@@ -381,10 +396,10 @@ export class LoginComponent implements OnInit {
       apiUrl += `&RefferCode=${referralCode}`;
     }
     if (adCode) {
-  apiUrl += `&ad=${adCode}`; 
-   }
+      apiUrl += `&ad=${adCode}`;
+    }
 
-console.log('Final API URL:', apiUrl);
+    console.log('Final API URL:', apiUrl);
     this.apiCallService.PostCallWithoutToken(null, apiUrl).subscribe(
       (response) => {
         // handle 400 response early
@@ -475,7 +490,7 @@ console.log('Final API URL:', apiUrl);
   // 57908406230-sdn537q1kjg6rh299egrdonqkmjggt57.apps.googleusercontent.com
 
   // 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
-  // 996395306309-6amafcbh3p6faflbmhgmfa4ish1vt3b6.apps.googleusercontent.com
+  // 82005628910-okvh7gp35sgdt486ms0bljnq88kojssv.apps.googleusercontent.com
 
   // Play Stop Music
 
@@ -502,6 +517,32 @@ console.log('Final API URL:', apiUrl);
     this.musicService.muteUnmute();
   }
 
+  closeLogin() {
+    if (this.isPopup) {
+      this.closed.emit();
+    } else {
+      this.router.navigate(['/']);
+    }
+  }
+
+  requestForgotPassword(event: Event) {
+    event.preventDefault();
+    if (this.isPopup) {
+      this.forgotPasswordRequested.emit();
+    } else {
+      this.router.navigate(['/ForgotPassword']);
+    }
+  }
+
+  requestSignUp(event: Event) {
+    event.preventDefault();
+    if (this.isPopup) {
+      this.signUpRequested.emit();
+    } else {
+      this.router.navigate(['/SignUp']);
+    }
+  }
+
   get isMusicMuted(): boolean {
     return this.musicService.isMusicMuted();
   }
@@ -513,6 +554,7 @@ console.log('Final API URL:', apiUrl);
     const dialogRef = this.dialog?.open(SignUpPopUpComponent, {
       width: '400px',
       disableClose: true,
+      panelClass: 'otp-verification-dialog',
       data: { email, isGoogleLogin },
     });
 

@@ -269,22 +269,21 @@
 }
 
 .center-spin-button {
-  // width: 60%;
   width: max-content;
   padding: 0.5rem;
-  background: var(--main-color2);
+  background: #00b5d8;
   border: none;
   border-radius: 0.5rem;
-  color: black;
-  font-weight: 500;
+  color: #0A1F33;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+  box-shadow: 0 0 10px rgba(0, 181, 216, 0.5);
   margin-top: 0.313rem;
 }
 
 .center-spin-button:hover {
-  background: #0891b2;
+  background: #023e8a;
   transform: translateY(-1px);
 }
 
@@ -482,8 +481,8 @@
   }
 
   .spinner-wheel-container {
-    width: 500px;
-    height: 500px;
+    width: min(500px, 92vw);
+    height: min(500px, 92vw);
   }
 
   .center-controls {
@@ -497,8 +496,8 @@
   }
 
   .spinner-wheel-container {
-    width: 320px;
-    height: 320px;
+    width: min(320px, 90vw);
+    height: min(320px, 90vw);
   }
 
   .center-controls {

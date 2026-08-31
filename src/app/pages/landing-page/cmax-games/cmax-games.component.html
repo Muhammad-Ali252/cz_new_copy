@@ -1,5 +1,5 @@
 <div
-  class="bg-[#0A0E1F] text-white min-h-screen flex flex-col items-center space-y-3 py-10"
+  class="bg-[#0A1F33] text-white min-h-screen flex flex-col items-center space-y-3 py-10"
 >
 <h2 class="text-xl lg:text-[22px] font-semibold text-white">
   <span class="text-[#19E4E0] border-b-2 border-[#19E4E0]">Epic Arcade</span>
@@ -12,7 +12,7 @@
 </p>
 
   <div
-    class="flex flex-wrap gap-4 lg:mt-4 px-0 lg:px-4 py-2 bg-transparent lg:bg-[#1B223B] justify-center sm:justify-start"
+    class="flex flex-wrap gap-4 lg:mt-4 px-0 lg:px-4 py-2 bg-transparent lg:bg-[#0E2B4D] justify-center sm:justify-start"
   >
     <button
       *ngFor="let tab of tabs"
@@ -41,12 +41,12 @@
         >
           <path
             d="M18.5 22.5L36.0411 7.60659C41.8248 2.69589 49.1653 0 56.7525 0H271.13C280.27 0 288.974 3.90873 295.047 10.7404L305.5 22.5L313.944 31.1851C319.751 37.1583 323 45.1607 323 53.4916V296.976C323 304.728 320.187 312.215 315.082 318.049L305.5 329L294.958 340.069C288.918 346.411 280.543 350 271.786 350H56.1421C48.9265 350 41.9226 347.561 36.2675 343.08L20.4377 330.536C19.1478 329.513 17.9387 328.393 16.8211 327.185L8.50882 318.199C3.0385 312.285 0 304.525 0 296.469V54.0123C0 45.3734 3.4929 37.1015 9.68464 31.0771L18.5 22.5Z"
-            fill="#1B223B"
+            fill="#0E2B4D"
           />
           <g filter="url(#filter0_i)">
             <path
               d="M18.5 22.5L36.0411 7.60659C41.8248 2.69589 49.1653 0 56.7525 0H271.13C280.27 0 288.974 3.90873 295.047 10.7404L305.5 22.5L313.944 31.1851C319.751 37.1583 323 45.1607 323 53.4916V296.976C323 304.728 320.187 312.215 315.082 318.049L305.5 329L294.958 340.069C288.918 346.411 280.543 350 271.786 350H56.1421C48.9265 350 41.9226 347.561 36.2675 343.08L20.4377 330.536C19.1478 329.513 17.9387 328.393 16.8211 327.185L8.50882 318.199C3.0385 312.285 0 304.525 0 296.469V54.0123C0 45.3734 3.4929 37.1015 9.68464 31.0771L18.5 22.5Z"
-              fill="#1B223B"
+              fill="#0E2B4D"
             />
           </g>
           <defs>
@@ -83,7 +83,7 @@
         <div class="relative z-10 flex flex-col items-center p-4 text-white">
           <!-- <div class="w-full flex justify-end px-3 absolute right-3 z-40">
             
-            <span *ngIf="game?.isHot" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0A0E1F]/80 backdrop-blur-md border border-[#7DE7E5]/30 shadow-[0_0_10px_rgba(125,231,229,0.2)]">
+            <span *ngIf="game?.isHot" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0A1F33]/80 backdrop-blur-md border border-[#7DE7E5]/30 shadow-[0_0_10px_rgba(125,231,229,0.2)]">
               <span class="w-2 h-2 rounded-full bg-gradient-to-r from-[#FF4D4D] to-[#FF8C00] animate-pulse"></span>
               <span class="text-[12px] font-bold text-white tracking-widest uppercase">Hot</span>
             </span>
@@ -106,16 +106,16 @@
               class="flex items-center gap-1 px-2 py-1 rounded-full bg-white/10 backdrop-blur-md text-[9px] sm:text-[10px] md:text-[12px] font-bold text-white shadow-[0_2px_6px_rgba(255,255,255,0.2)]"
             >
               <span
-                class="w-5 h-5 rounded-full bg-gradient-to-r from-orange-500 to-red-600 flex-shrink-0"
+                class="w-5 h-5 rounded-full bg-gradient-to-r from-cyan-500 to-red-600 flex-shrink-0"
               ></span>
               <span class="text-[#F2C749]">HOT</span>
             </span> -->
             <span
               *ngIf="game?.isHot"
-              class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0A0E1F]/80 backdrop-blur-md border border-[#7DE7E5]/30 shadow-[0_0_10px_rgba(125,231,229,0.2)]"
+              class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0A1F33]/80 backdrop-blur-md border border-[#7DE7E5]/30 shadow-[0_0_10px_rgba(125,231,229,0.2)]"
             >
               <span
-                class="w-2 h-2 rounded-full bg-gradient-to-r from-orange-500 to-red-600 animate-pulse"
+                class="w-2 h-2 rounded-full bg-gradient-to-r from-cyan-500 to-red-600 animate-pulse"
               ></span>
               <span
                 class="text-[12px] font-bold text-white tracking-widest uppercase"
@@ -126,11 +126,11 @@
           <img
             [src]="getGameImage(game.name)?.coverImage"
             [alt]="game.name"
-            class="h-[110px] mb-0 w-[289px] rounded-tl-[40px] rounded-tr-[40px] object-cover z-0 md:h-[213px] md:mb-4 md:mt-0"
+            class="h-[110px] mb-0 w-full max-w-[289px] rounded-tl-[40px] rounded-tr-[40px] object-cover z-0 md:h-[213px] md:mb-4 md:mt-0"
           />
 
           <div
-            class="bg-[#1B223B] rounded-full w-[97px] h-[97px] flex items-center justify-center -mt-[70px] z-10"
+            class="bg-[#0E2B4D] rounded-full w-[97px] h-[97px] flex items-center justify-center -mt-[70px] z-10"
           >
             <img
               [src]="getGameImage(game.name)?.image"

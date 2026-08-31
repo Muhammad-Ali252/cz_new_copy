@@ -349,7 +349,7 @@
   }
 
   20% {
-    color: #ffd700;
+    color: #00e5ff;
   }
 
   40% {
@@ -643,7 +643,7 @@
 }
 
 .sparkle-group-2 {
-  background: radial-gradient(circle at 40% 50%, #ffd700 0%, transparent 10%),
+  background: radial-gradient(circle at 40% 50%, #00e5ff 0%, transparent 10%),
     radial-gradient(circle at 60% 40%, #ff69b4 0%, transparent 10%),
     radial-gradient(circle at 50% 60%, #00ffff 0%, transparent 10%);
   animation: sparkle 2.5s ease-in-out infinite 0.3s,
@@ -821,7 +821,7 @@
 }
 
 .ribbon-2 {
-  background: linear-gradient(45deg, #ffd700, #ffa500);
+  background: linear-gradient(45deg, #00e5ff, #ffa500);
   animation-delay: 1s;
 }
 
@@ -872,7 +872,7 @@
 
 .glitter-1 {
   background: radial-gradient(circle at 30% 40%, #fff 0%, transparent 5%),
-    radial-gradient(circle at 70% 60%, #ffd700 0%, transparent 5%),
+    radial-gradient(circle at 70% 60%, #00e5ff 0%, transparent 5%),
     radial-gradient(circle at 50% 50%, #ff69b4 0%, transparent 5%);
   animation-delay: 0s;
 }
@@ -880,7 +880,7 @@
 .glitter-2 {
   background: radial-gradient(circle at 40% 50%, #00ffff 0%, transparent 5%),
     radial-gradient(circle at 60% 40%, #ff1493 0%, transparent 5%),
-    radial-gradient(circle at 50% 60%, #ffd700 0%, transparent 5%);
+    radial-gradient(circle at 50% 60%, #00e5ff 0%, transparent 5%);
   animation-delay: 0.3s;
 }
 
@@ -920,7 +920,7 @@
 .sparkle-group-4 {
   animation: sparkle 2.2s ease-in-out infinite 0.9s,
     sparkle-rotate 9s linear infinite;
-  background: radial-gradient(circle at 35% 45%, #ffd700 0%, transparent 8%),
+  background: radial-gradient(circle at 35% 45%, #00e5ff 0%, transparent 8%),
     radial-gradient(circle at 65% 55%, #ff69b4 0%, transparent 8%);
 }
 
@@ -1127,7 +1127,7 @@ $left: random(100);
 /* coins */
 @for $i from 1 through $coinNum {
   $coinColors: (
-    #ffd700,
+    #00e5ff,
     #daa520,
     #c0c0c0,
     #dcdcdc

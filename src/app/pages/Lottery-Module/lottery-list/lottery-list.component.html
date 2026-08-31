@@ -40,11 +40,11 @@
 <div class="mb-8 lg:mt-[50px] px-6 flex flex-col">
   <div class="flex flex-col-reverse lg:flex-row justify-between items-start lg:items-center gap-2 w-full">
     <!-- Tabs Section -->
-    <div class="flex items-center justify-center mt-4 lg:mt-0">
-      <div class="inline-flex rounded-lg border border-[#2ee4e8] overflow-hidden text-[12px] ml-[-28px] sm:ml-[0]">
+    <div class="flex items-center justify-center mt-4 lg:mt-0 w-full lg:w-auto overflow-x-auto">
+      <div class="inline-flex rounded-lg border border-[#2ee4e8] overflow-hidden text-[12px] ml-0 whitespace-nowrap">
 
         <!-- Today Tab (gradient active) -->
-        <button (click)="changeTab('Today')" class="px-6 py-2 font-semibold rounded-md focus:outline-none transition"
+        <button (click)="changeTab('Today')" class="px-3 sm:px-6 py-2 font-semibold rounded-md focus:outline-none transition"
           [ngStyle]="selectedTab === 'Today'
                       ? {'background': 'linear-gradient(to bottom right, #9efcff 10%, #164d61 30%)', 'color': 'white'}
                       : {'color': '#2ee4e8'}">
@@ -52,7 +52,7 @@
         </button>
 
         <!-- Claim Reward Tab -->
-        <button (click)="changeTab('claim')" class="block px-6 py-2 font-semibold focus:outline-none transition"
+        <button (click)="changeTab('claim')" class="block px-3 sm:px-6 py-2 font-semibold focus:outline-none transition"
           [ngStyle]="selectedTab === 'claim'
                       ? {'background': 'linear-gradient(to bottom right, #9efcff 10%, #164d61 30%)', 'color': 'white'}
                       : {'color': '#2ee4e8'}">
@@ -61,7 +61,7 @@
 
         <!-- My Lotteries Tab -->
         <button (click)="changeTab('myLottery')"
-          class="px-6 py-2 font-semibold focus:outline-none border-l border-cyan-400 transition" [ngStyle]="selectedTab === 'myLottery'
+          class="px-3 sm:px-6 py-2 font-semibold focus:outline-none border-l border-cyan-400 transition" [ngStyle]="selectedTab === 'myLottery'
                       ? {'background': 'linear-gradient(to bottom right, #9efcff 10%, #164d61 30%)', 'color': 'white'}
                       : {'color': '#2ee4e8'}">
           My Lotteries
@@ -69,7 +69,7 @@
 
         <!-- Winners Tab -->
         <button (click)="changeTab('winners')"
-          class="px-6 py-2 font-semibold focus:outline-none border-l border-cyan-400 transition" [ngStyle]="selectedTab === 'winners'
+          class="px-3 sm:px-6 py-2 font-semibold focus:outline-none border-l border-cyan-400 transition" [ngStyle]="selectedTab === 'winners'
                       ? {'background': 'linear-gradient(to bottom right, #9efcff 10%, #164d61 30%)', 'color': 'white'}
                       : {'color': '#2ee4e8'}">
           Winners
@@ -113,7 +113,7 @@
 
   <div class="flex flex-col w-full mt-2">
     <!-- Table header -->
-    <div class="grid text-gray-400 text-sm mb-2 bg-[#13192e] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
+    <div class="grid text-gray-400 text-sm mb-2 bg-[#0e2b4d] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
       <!-- content -->
     </div>
   </div>
@@ -149,14 +149,14 @@
           </p>
 
           <div
-            class="my-1 inline-block px-3 py-[2px] rounded-full bg-gradient-to-r from-yellow-500/20 via-yellow-300/30 to-yellow-500/20 border border-yellow-400/40 backdrop-blur-sm">
-            <span class="text-[18px] sm:text-[22px] font-bold tracking-widest text-yellow-300">
+            class="my-1 inline-block px-3 py-[2px] rounded-full bg-gradient-to-r from-cyan-500/20 via-cyan-300/30 to-cyan-500/20 border border-cyan-400/40 backdrop-blur-sm">
+            <span class="text-[18px] sm:text-[22px] font-bold tracking-widest text-cyan-300">
               UPTO
             </span>
           </div>
 
           <h2 class="text-[32px] sm:text-[60px] font-black tracking-tight leading-none text-transparent bg-clip-text
-     bg-gradient-to-b from-yellow-400 via-yellow-300 to-yellow-600
+     bg-gradient-to-b from-cyan-400 via-cyan-300 to-sky-600
      drop-shadow-[2px_2px_2px_rgba(0,0,0,0.4)]">
             ${{ card.WinnersAmount }}
           </h2>
@@ -195,14 +195,14 @@
             <span class="absolute w-1 h-1 bg-red-400 rounded-full top-10 left-5"></span>
             <span class="absolute w-1.5 h-1.5 bg-green-400 rounded-full top-16 left-20"></span>
             <span class="absolute w-1 h-1 bg-blue-400 rounded-full top-5 right-10"></span>
-            <span class="absolute w-2 h-2 bg-yellow-400 rounded-full top-20 right-5"></span>
+            <span class="absolute w-2 h-2 bg-cyan-400 rounded-full top-20 right-5"></span>
             <span class="absolute w-1 h-1 bg-purple-400 rounded-full top-3 left-32"></span>
 
             <!-- Additional dots -->
             <span class="absolute w-1.5 h-1.5 bg-pink-400 rounded-full top-12 left-28"></span>
             <span class="absolute w-1 h-1 bg-indigo-400 rounded-full top-8 right-20"></span>
             <span class="absolute w-2 h-2 bg-teal-400 rounded-full top-18 left-40"></span>
-            <span class="absolute w-1 h-1 bg-orange-400 rounded-full top-6 right-32"></span>
+            <span class="absolute w-1 h-1 bg-cyan-400 rounded-full top-6 right-32"></span>
             <span class="absolute w-1.5 h-1.5 bg-cyan-400 rounded-full top-22 left-10"></span>
             <span class="absolute w-1 h-1 bg-lime-400 rounded-full top-4 right-5"></span>
           </div>
@@ -211,7 +211,7 @@
         <div class="relative text-center py-4">
           <!-- Text -->
           <h2
-            class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-500 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+            class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-cyan-400 via-cyan-400 to-cyan-500 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
             {{ card.LotteryName | uppercase }}
           </h2>
           <p *ngIf="card.Status === 'Open'"

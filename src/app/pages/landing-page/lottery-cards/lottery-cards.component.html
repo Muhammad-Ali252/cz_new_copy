@@ -1,4 +1,4 @@
-<div class="bg-[#03090f]">
+<div class="bg-[#0a1f33]">
   <div class="easy-steps-header max-w-3xl mx-auto text-center px-4">
     <span class="text-purple-500 text-sm font-semibold tracking-widest uppercase block pt-10">All Lotteries</span>
 
@@ -38,7 +38,7 @@
             <p class="text-[8px] sm:text-[10px] uppercase text-white font-bold tracking-widest mt-1">Jackpot Prize</p>
 
             <h2 class="text-lg sm:text-[65px] font-black tracking-tight leading-none text-transparent bg-clip-text
-         bg-gradient-to-b from-yellow-400 via-yellow-300 to-yellow-600
+         bg-gradient-to-b from-cyan-400 via-cyan-300 to-sky-600
          drop-shadow-[2px_2px_2px_rgba(0,0,0,0.4)]">
               ${{ card.WinnersAmount }}
             </h2>
@@ -77,14 +77,14 @@
               <span class="absolute w-1 h-1 bg-red-400 rounded-full top-10 left-5"></span>
               <span class="absolute w-1.5 h-1.5 bg-green-400 rounded-full top-16 left-20"></span>
               <span class="absolute w-1 h-1 bg-blue-400 rounded-full top-5 right-10"></span>
-              <span class="absolute w-2 h-2 bg-yellow-400 rounded-full top-20 right-5"></span>
+              <span class="absolute w-2 h-2 bg-cyan-400 rounded-full top-20 right-5"></span>
               <span class="absolute w-1 h-1 bg-purple-400 rounded-full top-3 left-32"></span>
 
               <!-- Additional dots -->
               <span class="absolute w-1.5 h-1.5 bg-pink-400 rounded-full top-12 left-28"></span>
               <span class="absolute w-1 h-1 bg-indigo-400 rounded-full top-8 right-20"></span>
               <span class="absolute w-2 h-2 bg-teal-400 rounded-full top-18 left-40"></span>
-              <span class="absolute w-1 h-1 bg-orange-400 rounded-full top-6 right-32"></span>
+              <span class="absolute w-1 h-1 bg-cyan-400 rounded-full top-6 right-32"></span>
               <span class="absolute w-1.5 h-1.5 bg-cyan-400 rounded-full top-22 left-10"></span>
               <span class="absolute w-1 h-1 bg-lime-400 rounded-full top-4 right-5"></span>
             </div>
@@ -93,7 +93,7 @@
           <div class="relative text-center py-4">
             <!-- Text -->
             <h2
-              class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-500 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+              class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-cyan-400 via-cyan-400 to-cyan-500 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
               {{ card.LotteryName | uppercase }}
             </h2>
             <p *ngIf="card.Status === 'Open'"

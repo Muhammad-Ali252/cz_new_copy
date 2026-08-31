@@ -1,4 +1,4 @@
-.wheel-container {
+﻿.wheel-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -37,10 +37,10 @@
   bottom: -6px;
   left: -6px;
   border-radius: 50%;
-  border: 6px solid #d4af37;
+  border: 6px solid #00b5d8;
   box-shadow: 
-    inset 0 0 0 2px darken(#d4af37, 15%),
-    0 0 0 2px lighten(#d4af37, 25%),
+    inset 0 0 0 2px darken(#00b5d8, 15%),
+    0 0 0 2px lighten(#00b5d8, 25%),
     0 10px 40px rgba(0, 0, 0, 0.8);
   
   &::before {
@@ -134,13 +134,13 @@
   background: 
     radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.5), transparent 50%),
     radial-gradient(ellipse at bottom right, rgba(0, 0, 0, 0.3), transparent 50%),
-    linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #d4af37 100%);
+    linear-gradient(135deg, #00b5d8 0%, #00e5ff 50%, #00b5d8 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 
-    0 0 30px rgba(212, 175, 55, 0.9),
+    0 0 30px rgba(2, 62, 138, 0.9),
     inset 0 2px 4px rgba(255, 255, 255, 0.5),
     inset 0 -2px 4px rgba(0, 0, 0, 0.5),
     0 4px 12px rgba(0, 0, 0, 0.6);
@@ -245,14 +245,14 @@
   color: #fff;
   font-size: 18px;
   font-weight: bold;
-  border: 2px solid #d4af37;
+  border: 2px solid #00b5d8;
 }
 
 .result-reveal {
   background-color: #059669;
   color: white;
   transform: rotateY(180deg);
-  border: 2px solid #d4af37;
+  border: 2px solid #00b5d8;
   
   &.red {
     background-color: #dc2626;

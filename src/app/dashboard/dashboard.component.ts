@@ -32,4 +32,12 @@ export class DashboardComponent {
     return current === '/dashboard/TreasurePick' || current === '/dashboard/Avaitar' || current === '/dashboard/Baccaret'  || current === '/dashboard/Keno' || current === '/dashboard/Roulette' || current === '/dashboard/Mines' || current === '/dashboard/Plinko' || current === '/dashboard/StackBuilder';
   }
 
+  isHiddenSidebarRoute(): boolean {
+    const current = this.router.url;
+    return (
+      current === '/dashboard/Terms&Conditions' ||
+      current === '/dashboard/PrivacyPolicy' ||
+      current === '/dashboard/help-support'
+    );
+  }
 }

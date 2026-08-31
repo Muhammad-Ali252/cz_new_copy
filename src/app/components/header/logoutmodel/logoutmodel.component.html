@@ -1,29 +1,87 @@
-<div
+﻿<div
   *ngIf="isOpen"
-  class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 ring-opacity-95"
+  class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4"
 >
-  <div class="bg-[#2A2A2A] rounded-3xl w-[400px] p-8 text-center">
-    <div class="flex justify-center mb-6">
+  <!-- Main Modal Container with dark slate borders -->
+  <div
+    class="relative overflow-hidden rounded-3xl w-full max-w-[calc(100%-2rem)] sm:max-w-sm p-6 text-center shadow-2xl transition-all duration-300"
+    style="background: #080c10; border: 1px solid #233247"
+  >
+    <!-- Premium Gold Top Reflection Line -->
+    <div
+      class="absolute top-0 left-0 w-full h-[1.5px]"
+      style="
+        background: linear-gradient(
+          90deg,
+          transparent 15%,
+          rgba(244, 194, 59, 0.3) 35%,
+          #f4c23b 50%,
+          rgba(244, 194, 59, 0.3) 65%,
+          transparent 85%
+        );
+        z-index: 10;
+      "
+    ></div>
+
+    <div class="flex justify-center mb-5">
+      <!-- Profile Image with matching dark slate-blue border instead of gold -->
       <img
         [src]="profileImage"
         alt="Profile"
-        class="w-24 h-24 rounded-full object-cover"
+        class="w-20 h-20 rounded-[20px] object-cover shadow-lg"
+        style="border: 2px solid #233247"
       />
     </div>
-    <h2 class="text-white text-xl mb-8">
-      <!-- Are you sure you to Logout High Rollers account? -->
+
+    <h2
+      class="text-xl mb-6 font-semibold tracking-wide"
+      style="
+        color: #e2e8f0;
+        font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+      "
+    >
       Are you sure you want to Logout?
     </h2>
-    <div class="flex gap-4 justify-center">
+
+    <div class="flex gap-3 justify-center items-center">
       <button
         (click)="onCancel.emit()"
-        class="px-8 py-2 rounded-lg border border-gray-600 text-white hover:bg-gray-700/50 transition-colors"
+        class="px-6 py-2 rounded-xl transition-all font-medium text-xs tracking-wider uppercase flex-1"
+        style="
+          background: rgba(255, 255, 255, 0.03);
+          border: 1px solid rgba(148, 163, 184, 0.3);
+          color: #94a3b8;
+          cursor: pointer;
+        "
+        onmouseover="
+          this.style.background = 'rgba(255,255,255,0.08)';
+          this.style.color = '#e2e8f0';
+        "
+        onmouseout="
+          this.style.background = 'rgba(255,255,255,0.03)';
+          this.style.color = '#94a3b8';
+        "
       >
         Cancel
       </button>
+
       <button
         (click)="onConfirm.emit()"
-        class="px-8 py-2 rounded-lg logout-btn text-white hover:bg-purple-600 transition-colors"
+        class="logout-btn px-6 py-2 rounded-xl transition-all font-bold text-xs tracking-wider uppercase flex-1"
+        style="
+          background: #00b5d8;
+          border: none;
+          color: #0a0f1d;
+          cursor: pointer;
+        "
+        onmouseover="
+          this.style.background = '#00B5D8';
+          this.style.transform = 'scale(1.02)';
+        "
+        onmouseout="
+          this.style.background = '#00B5D8';
+          this.style.transform = 'scale(1)';
+        "
       >
         Logout
       </button>

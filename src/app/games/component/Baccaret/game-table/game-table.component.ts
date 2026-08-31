@@ -119,7 +119,7 @@ trackByCardId(index: number, card: Card): string {
     if (this.betAmounts.banker > 0) bets.push({ betType: 'Banker', betAmount: this.betAmounts.banker });
     if (this.betAmounts.tie > 0) bets.push({ betType: 'Tie', betAmount: this.betAmounts.tie });
 
-    const customerID = Number(this.utilsService.getItem('customerId'));
+    const customerID = this.utilsService.getItem('customerId');
     const payload = { customerID, bets };
 
     this.apiCallService.PostCallWithToken(payload, 'BACCHRAT/PlayBACCHRATBets').subscribe({
@@ -226,7 +226,7 @@ mapNumberToCard(num: number): Card {
   // --- WALLET ---
   getWalletBalance(): void {
     const payload = {
-      customerId: Number(this.utilsService.getItem('customerId')),
+      customerId: this.utilsService.getItem('customerId'),
       pageNumber: 1,
       pageSize: 10,
       searchText: '',

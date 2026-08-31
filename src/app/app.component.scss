@@ -1,4 +1,4 @@
-// .bg-gradient {
+﻿// .bg-gradient {
 //     background: var(--gradient);
 //     //background-color: #111;
 //   }
@@ -15,7 +15,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: #0a0e1f !important;
+  background-color: #0a1f33 !important;
 }
 
 .content-wrap {
@@ -24,14 +24,36 @@
 }
 
 .btn {
-  border: 3px solid #7de7e5;
-  border-radius: 8px;
-  padding: 7px;
+  background: #00b5d8;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 181, 216, 0.3);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 181, 216, 0.4);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke: white;
+    stroke-width: 2;
+  }
 }
 
 .download-btn {
   background: var(--gradient);
-  color: white;
+  color: #0A1F33;
+  font-weight: 600;
   padding: 12px 24px;
   border-radius: 9999px;
   display: flex;
@@ -65,8 +87,8 @@
 
 .close-btn {
   position: absolute;
-     top: -16px;
-    right: -15px;
+  top: -16px;
+  right: -15px;
   background-color: red;
   color: white;
   width: 20px;
@@ -177,8 +199,8 @@
 .bonus-banner-container {
   width: 100%;
   overflow: hidden;
-  background-color: #0a0e1f;
-  border-bottom: 1px solid rgba(125, 231, 229, 0.2);
+  background-color: #0a1f33;
+  border-bottom: 1px solid rgba(0, 181, 216, 0.2);
   padding: 8px 0;
   z-index: 40;
 }
@@ -209,59 +231,163 @@
   animation-play-state: paused;
 }
 
-.bonus-floating-btn {
-  background: var(--gradient);
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 1rem;
-  box-shadow: 0 10px 25px -5px rgba(125, 231, 229, 0.4),
-    0 8px 10px -6px rgba(125, 231, 229, 0.4);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: hidden;
+/* â”€â”€â”€ Stacked Cards Bonus Dock â”€â”€â”€ */
+.bonus-stacked {
   position: relative;
+  width: 14rem;
+  height: 4.2rem;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  outline: none;
 
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.2),
-      transparent
-    );
-    transition: 0.5s;
-  }
-
+  /* Cards lift on hover */
   &:hover {
-    transform: scale(1.05) translateY(-5px);
-    box-shadow: 0 20px 25px -5px rgba(125, 231, 229, 0.5),
-      0 10px 10px -5px rgba(125, 231, 229, 0.5);
+    .bonus-stacked__back {
+      transform: translate(-4px, -2px) rotate(-1.5deg);
+      opacity: 0.85;
+    }
 
-    &::before {
-      left: 100%;
+    .bonus-stacked__front {
+      transform: translate(0, 0) rotate(0deg);
+      box-shadow:
+        0 0 40px rgba(0, 181, 216, 0.12),
+        0 14px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .bonus-stacked__edge {
+      opacity: 1;
+    }
+
+    .bonus-stacked__icon {
+      transform: scale(1.1);
+      box-shadow: 0 0 18px rgba(0, 181, 216, 0.25);
+    }
+
+    .bonus-stacked__arrow {
+      transform: translateX(3px);
+      color: #00b5d8;
     }
   }
 
-  &:active {
-    transform: scale(0.95);
+  &:active .bonus-stacked__front {
+    transform: translate(1px, 1px) rotate(0deg);
   }
 }
 
-.animate-bounce-slow {
-  animation: bounce-slow 1.5s infinite;
+/* Back card â€“ decorative shadow layer */
+.bonus-stacked__back {
+  position: absolute;
+  inset: 0;
+  background: rgba(213, 156, 29, 0.12);
+  border: 1px solid rgba(213, 156, 29, 0.15);
+  border-radius: 0.65rem;
+  transform: translate(-6px, -3px) rotate(-2deg);
+  opacity: 0.6;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  pointer-events: none;
 }
 
-@keyframes bounce-slow {
-  0%,
-  100% {
-    transform: translateY(-15%);
-    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+/* Front card â€“ main surface */
+.bonus-stacked__front {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(165deg, #0f1524 0%, #0a1f33 50%, #0e2b4d 100%);
+  border: 1px solid rgba(0, 181, 216, 0.18);
+  border-radius: 0.65rem;
+  overflow: hidden;
+  transform: translate(0, 0) rotate(0deg);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(0, 181, 216, 0.05);
+}
+
+/* Gold accent edge at top */
+.bonus-stacked__edge {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #00b5d8, transparent);
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+/* Inner content layout */
+.bonus-stacked__content {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Gift icon badge */
+.bonus-stacked__icon {
+  width: 2.3rem;
+  height: 2.3rem;
+  min-width: 2.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: linear-gradient(
+    135deg,
+    rgba(240, 184, 78, 0.15) 0%,
+    rgba(213, 156, 29, 0.08) 100%
+  );
+  border: 1px solid rgba(0, 181, 216, 0.15);
+  transition: all 0.3s ease;
+
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: #00b5d8;
   }
-  50% {
-    transform: translateY(0);
-    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
-  }
+}
+
+/* Text block */
+.bonus-stacked__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.bonus-stacked__label {
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(0, 181, 216, 0.55);
+  line-height: 1;
+}
+
+.bonus-stacked__title {
+  font-family: "Barlow Condensed", "Impact", "Arial Black", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #00b5d8;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
+/* Arrow */
+.bonus-stacked__arrow {
+  width: 1.1rem;
+  height: 1.1rem;
+  min-width: 1.1rem;
+  color: rgba(0, 181, 216, 0.35);
+  transition: all 0.3s ease;
 }

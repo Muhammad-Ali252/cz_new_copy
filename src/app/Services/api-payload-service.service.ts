@@ -9,7 +9,7 @@ export class ApiPayloadService {
 
   createCreateUserPayload(data: Partial<CreateUser>): CreateUser {
     return {
-      userID: data.userID || 0,
+      userID: String(data.userID ?? 0),
       clientId: data.clientId || 12,
       firstName: data.firstName || '',
       lastName: data.lastName || '',

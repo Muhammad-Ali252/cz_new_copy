@@ -1,11 +1,11 @@
 // Enhanced Game Loader Styles
 $main: #7DE7E5;
-$main-dark: #0A0E1F;
-$main-bg: #0A0E1F;
+$main-dark: #0A1F33;
+$main-bg: #0A1F33;
 $accent: #7DE7E5;
 $text: #eafcff;
-$gradient-main: linear-gradient(135deg, #0A0E1F 0%, #7DE7E5 100%);
-$gradient-accent: linear-gradient(90deg, #0A0E1F 0%, #7DE7E5 100%);
+$gradient-main: linear-gradient(135deg, #0A1F33 0%, #7DE7E5 100%);
+$gradient-accent: linear-gradient(90deg, #0A1F33 0%, #7DE7E5 100%);
 
 .loading-bg {
   position: fixed;
@@ -13,7 +13,7 @@ $gradient-accent: linear-gradient(90deg, #0A0E1F 0%, #7DE7E5 100%);
   width: 100vw;
   height: 100vh;
   min-height: 100vh;
-  background: radial-gradient(ellipse at center, #0A0E1F 0%, #0A0E1F 100%);
+  background: radial-gradient(ellipse at center, #0A1F33 0%, #0A1F33 100%);
   display: flex;
   align-items: center;
   justify-content: center;

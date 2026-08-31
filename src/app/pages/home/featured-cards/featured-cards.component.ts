@@ -44,7 +44,7 @@ export class FeaturedCardsComponent implements OnInit {
       imageSrc: 'Images/treasure-vault.png',
       route: 'TreasurePick',
       hot: '',
-      gradient: 'from-amber-600 via-orange-500 to-yellow-400'
+      gradient: 'from-sky-600 via-cyan-500 to-cyan-400'
     },
     {
       title: 'Mines',

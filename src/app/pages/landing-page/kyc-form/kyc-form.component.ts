@@ -1,14 +1,29 @@
-import { Component, OnInit, PLATFORM_ID, Inject } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  PLATFORM_ID,
+  Inject,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Location } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { UtilsService } from '../../../Services/utils.service';
-import { DocumentTypes, KycFormModel, KycApiResponse } from '../../../Interfaces/kyc.interface';
+import {
+  DocumentTypes,
+  KycFormModel,
+  KycApiResponse,
+} from '../../../Interfaces/kyc.interface';
 import { ApiCallService } from '../../../Services/api-call-service.service';
 import { LoaderService } from '../../../Services/loader-service.service';
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
 import { ToastrService } from 'ngx-toastr';
-import { KycPopupComponent } from "../../../common/kyc-popup/kyc-popup.component";
+import { KycPopupComponent } from '../../../common/kyc-popup/kyc-popup.component';
 import { debug } from 'console';
 
 @Component({
@@ -17,7 +32,7 @@ import { debug } from 'console';
   imports: [CommonModule, ReactiveFormsModule, KycPopupComponent],
   templateUrl: './kyc-form.component.html',
   styleUrls: ['./kyc-form.component.scss'],
-  providers: []
+  providers: [],
 })
 export class kycformComponent implements OnInit {
   kycForm!: FormGroup;
@@ -39,7 +54,7 @@ export class kycformComponent implements OnInit {
   showKycPopup = false;
   KycData: any;
   isPending: any = '';
-
+  kycCompleted: boolean = false;
 
   // form varibales
   id: any;
@@ -71,16 +86,15 @@ export class kycformComponent implements OnInit {
   popupButtonText = '';
   popupRedirect: string | null = null;
 
-
   Ntitlekyc: string = 'KYC Required';
   Nmessagekyc: string = 'Please complete KYC Form for Payments.';
   Nbuttontextkyc: string = 'KYC Form';
   NredirecttoKYCform: string = '/dashboard/KYCform';
   // KYC for pending Popup Texts
   ptitlekyc: string = 'KYC Verification';
-  pmessagekyc: string = 'Your verification is currently in process. Please wait while we complete the review.';
+  pmessagekyc: string =
+    'Your verification is currently in process. Please wait while we complete the review.';
   pbuttontextkyc: string = 'Got it';
-
 
   constructor(
     private location: Location,
@@ -90,13 +104,18 @@ export class kycformComponent implements OnInit {
     private errorHandler: ErrorhandlingService,
     private utilsService: UtilsService,
     private toaster: ToastrService,
-    @Inject(PLATFORM_ID) private platformId: Object
+    private cdr: ChangeDetectorRef,
+    @Inject(PLATFORM_ID) private platformId: Object,
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
   ngOnInit(): void {
     const kyc = localStorage.getItem('KYC');
+    if (kyc === 'completed') {
+      this.kycCompleted = true;
+      return;
+    }
     if (kyc === 'Pending') {
       this.popupTitle = this.ptitlekyc;
       this.popupMessage = this.pmessagekyc;
@@ -104,17 +123,8 @@ export class kycformComponent implements OnInit {
       this.popupRedirect = null;
       this.showKycPopup = true;
     }
-    //  else if (kyc === 'Not Submitted') {
-    //   this.popupTitle = this.Ntitlekyc;
-    //   this.popupMessage = this.Nmessagekyc;
-    //   this.popupButtonText = this.Nbuttontextkyc;
-    //   this.popupRedirect = this.NredirecttoKYCform;
-    //   this.showKycPopup = true;
-    // }
     this.initializeForm();
     this.setDateRange();
-    //this.getKYCVerification();
-
   }
   closeKycPopup() {
     this.showKycPopup = false;
@@ -123,8 +133,10 @@ export class kycformComponent implements OnInit {
   ngAfterViewInit(): void {
     this.isPending = localStorage.getItem('KYC');
     const KycValues = this.utilsService.getData();
+    this.cdr.detectChanges();
 
-    if (KycValues.isUpdated && this.isPending === 'Pending') {  // check isUpdated
+    if (KycValues.isUpdated && this.isPending === 'Pending') {
+      // check isUpdated
       this.KycData = KycValues.data;
       this.patchKycForm();
     }
@@ -133,21 +145,59 @@ export class kycformComponent implements OnInit {
   private initializeForm(): void {
     this.kycForm = this.formBuilder.group({
       customerId: [{ value: '', disabled: true }, [Validators.required]],
-      firstName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
+      firstName: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(2),
+          Validators.maxLength(50),
+        ],
+      ],
       middleName: ['', [Validators.maxLength(50)]],
-      lastName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
+      lastName: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(2),
+          Validators.maxLength(50),
+        ],
+      ],
       dateOfBirth: ['', [Validators.required, this.validateDOB.bind(this)]],
       nationality: ['', [Validators.required]],
       country: ['', [Validators.required]],
-      city: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
-      state: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
+      city: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(2),
+          Validators.maxLength(50),
+        ],
+      ],
+      state: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(2),
+          Validators.maxLength(50),
+        ],
+      ],
       zipcode: ['', [Validators.required, Validators.pattern(/^\d{4,10}$/)]],
-      address: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(200)]],
+      address: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(5),
+          Validators.maxLength(200),
+        ],
+      ],
       // residentialAddress: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(200)]],
       ssin: ['', [Validators.required, Validators.pattern(/^\d{9,15}$/)]],
       documentType: ['', [Validators.required]],
       // documentNumber: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(30)]],
-      documentExpiryDate: ['', [Validators.required, this.validateExpiryDate.bind(this)]],
+      documentExpiryDate: [
+        '',
+        [Validators.required, this.validateExpiryDate.bind(this)],
+      ],
       documentFrontImage: ['', [Validators.required]],
       documentBackImage: ['', [Validators.required]],
       selfieImage: ['', [Validators.required]],
@@ -165,8 +215,16 @@ export class kycformComponent implements OnInit {
 
   private setDateRange(): void {
     const today = new Date();
-    const maxDOB = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
-    const minDOB = new Date(today.getFullYear() - 120, today.getMonth(), today.getDate());
+    const maxDOB = new Date(
+      today.getFullYear() - 18,
+      today.getMonth(),
+      today.getDate(),
+    );
+    const minDOB = new Date(
+      today.getFullYear() - 120,
+      today.getMonth(),
+      today.getDate(),
+    );
 
     this.maxDate = this.formatDateForInput(maxDOB);
     this.minDate = this.formatDateForInput(minDOB);
@@ -238,14 +296,18 @@ export class kycformComponent implements OnInit {
     }
   }
 
-  private validateAndPreviewImage(file: File, type: 'front' | 'back' | 'selfie'): void {
+  private validateAndPreviewImage(
+    file: File,
+    type: 'front' | 'back' | 'selfie',
+  ): void {
     const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
     const maxSize = 5 * 1024 * 1024; // 5MB
 
     if (!validTypes.includes(file.type)) {
       this.errorHandler.handleResponseError({
         responseCode: 400,
-        responseMessage: 'Invalid file type. Only JPEG, PNG, and WebP are allowed.'
+        responseMessage:
+          'Invalid file type. Only JPEG, PNG, and WebP are allowed.',
       });
       return;
     }
@@ -253,7 +315,7 @@ export class kycformComponent implements OnInit {
     if (file.size > maxSize) {
       this.errorHandler.handleResponseError({
         responseCode: 400,
-        responseMessage: 'File size exceeds 5MB limit.'
+        responseMessage: 'File size exceeds 5MB limit.',
       });
       return;
     }
@@ -261,7 +323,10 @@ export class kycformComponent implements OnInit {
     this.convertImageToBase64(file, type);
   }
 
-  private convertImageToBase64(file: File, type: 'front' | 'back' | 'selfie'): void {
+  private convertImageToBase64(
+    file: File,
+    type: 'front' | 'back' | 'selfie',
+  ): void {
     const reader = new FileReader();
     reader.onload = (e) => {
       const base64String = e.target?.result as string;
@@ -298,10 +363,16 @@ export class kycformComponent implements OnInit {
   onSubmit(): void {
     this.isFormSubmitted = true;
 
-    if (this.kycForm.invalid || !this.documentFrontFile || !this.documentBackFile || !this.selfieFile) {
+    if (
+      this.kycForm.invalid ||
+      !this.documentFrontFile ||
+      !this.documentBackFile ||
+      !this.selfieFile
+    ) {
       this.errorHandler.handleResponseError({
         responseCode: 400,
-        responseMessage: 'Please fill all required fields and upload all required images.'
+        responseMessage:
+          'Please fill all required fields and upload all required images.',
       });
       return;
     }
@@ -331,26 +402,30 @@ export class kycformComponent implements OnInit {
       // reason: this.kycForm.get('reason')?.value,
       documentFrontImagePath: this.documentFrontImagePreview,
       documentBackImagePath: this.documentBackImagePreview,
-      selfieImagePath: this.selfieImagePreview
+      selfieImagePath: this.selfieImagePreview,
     };
 
-    this.apiCallService.PostCallWithToken(formPayload, 'KYC/CreateOrUpdateCustomerKYC').subscribe({
-      next: (response: KycApiResponse) => {
-        this.loaderService.hide();
-        if (response.responseCode === 200) {
-          this.toaster.success('KYC form submitted successfully!', 'Success');
-          setTimeout(() => {
-            this.CloseModal();
-          }, 1500);
-        } else {
-          this.errorHandler.handleResponseError(response);
-        }
-      },
-      error: (error) => {
-        this.loaderService.hide();
-        this.apiCallService.handleError(error);
-      }
-    });
+    this.apiCallService
+      .PostCallWithToken(formPayload, 'KYC/CreateOrUpdateCustomerKYC')
+      .subscribe({
+        next: (response: KycApiResponse) => {
+          this.loaderService.hide();
+          if (response.responseCode === 200) {
+            this.toaster.success('KYC form submitted successfully!', 'Success');
+            setTimeout(() => {
+              this.CloseModal();
+            }, 1500);
+            this.utilsService.triggerKYCHeaders();
+            localStorage.setItem('KYC', 'Pending');
+          } else {
+            this.errorHandler.handleResponseError(response);
+          }
+        },
+        error: (error) => {
+          this.loaderService.hide();
+          this.apiCallService.handleError(error);
+        },
+      });
   }
 
   CloseModal(): void {
@@ -360,7 +435,6 @@ export class kycformComponent implements OnInit {
   get f() {
     return this.kycForm.controls;
   }
-
 
   ///////////Api Call For KYC Form Header Value/////////
 
@@ -396,10 +470,9 @@ export class kycformComponent implements OnInit {
       //  dummy values just to satisfy validators
       documentFrontImage: 'uploaded',
       documentBackImage: 'uploaded',
-      selfieImage: 'uploaded'
+      selfieImage: 'uploaded',
     });
   }
-
 
   // patchKycForm(): void {
   //   if (!this.KycData) return;
@@ -426,12 +499,8 @@ export class kycformComponent implements OnInit {
   //   });
   // }
 
-
   private formatDate(date: any): string {
     if (!date) return '';
     return new Date(date).toISOString().split('T')[0];
   }
-
-
-
 }

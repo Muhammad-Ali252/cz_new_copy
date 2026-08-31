@@ -1,0 +1,82 @@
+<div class="h-[75vh] flex items-center justify-center p-4">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="text-center">
+    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-700 mx-auto mb-4"></div>
+    <p class="text-white">Processing your request...</p>
+  </div>
+
+  <!-- Success State -->
+  <div *ngIf="loading == false && status === 'success'"
+       class="bg-[var(--card-back)] rounded-2xl shadow-lg p-8 w-full max-w-md text-center">
+    <!-- Success Icon -->
+    <div class="mb-6">
+      <img [src]="'https://cmax-2.pages.dev/assets/icons/checked.png'"
+           alt="Success"
+           class="w-32 h-32 mx-auto">
+    </div>
+
+    <!-- Success Message -->
+    <h1 class="text-2xl font-semibold mb-2">
+      Unsubscribed!
+    </h1>
+    <p class="text-white mb-6">
+      {{ message || 'You have been successfully removed from our mailing list.' }}
+    </p>
+
+    <button (click)="onClose()"
+            class="w-full bg-emerald-700 text-white py-3 rounded-md font-semibold
+                   hover:bg-emerald-800 transition-colors duration-200">
+      CLOSE WINDOW
+    </button>
+  </div>
+
+  <!-- Already Unsubscribed State -->
+  <div *ngIf="loading == false && status === 'already'"
+       class="bg-[var(--card-back)] rounded-2xl shadow-lg p-8 w-full max-w-md text-center">
+    <!-- Info Icon -->
+    <div class="mb-6">
+      <img [src]="'https://cmax-2.pages.dev/assets/icons/checked.png'"
+           alt="Already Unsubscribed"
+           class="w-32 h-32 mx-auto">
+    </div>
+
+    <!-- Message -->
+    <h1 class="text-2xl font-semibold mb-2">
+      Already Unsubscribed!
+    </h1>
+    <p class="text-white mb-6">
+      {{ message || 'This email is already unsubscribed from our list.' }}
+    </p>
+
+    <button (click)="onClose()"
+            class="w-full bg-emerald-700 text-white py-3 rounded-md font-semibold
+                   hover:bg-emerald-800 transition-colors duration-200">
+      CLOSE WINDOW
+    </button>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="loading == false && status === 'error'"
+       class="bg-[var(--card-back)] rounded-2xl shadow-lg p-8 w-full max-w-md text-center">
+    <!-- Error Icon -->
+    <div class="mb-6">
+      <img [src]="'https://cmax-2.pages.dev/assets/icons/close.png'"
+           alt="Error"
+           class="w-32 h-32 mx-auto">
+    </div>
+
+    <!-- Error Message -->
+    <h1 class="text-2xl font-semibold mb-2">
+      Unsubscribe Failed!
+    </h1>
+    <p class="text-white mb-6">
+      {{ message || "The tracking link might be invalid or expired." }}
+    </p>
+
+    <button (click)="onClose()"
+            class="w-full bg-emerald-700 text-white py-3 rounded-md font-semibold
+                   hover:bg-emerald-800 transition-colors duration-200">
+      CLOSE
+    </button>
+  </div>
+</div>

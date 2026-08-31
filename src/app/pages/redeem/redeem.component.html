@@ -319,7 +319,7 @@
   <div class="flex flex-col w-full mt-2">
     <!-- Table header -->
     <div
-      class="grid text-gray-400 text-sm mb-2 bg-[#13192e] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]"
+      class="grid text-gray-400 text-sm mb-2 bg-[#0e2b4d] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]"
     ></div>
   </div>
 </div>
@@ -335,7 +335,7 @@
     <!-- Card -->
     <div
       *ngFor="let game of filteredGames"
-      class="relative bg-[#13192e] text-white rounded-2xl shadow-lg w-[90%] mx-auto"
+      class="relative bg-[#0e2b4d] text-white rounded-2xl shadow-lg w-[90%] mx-auto"
     >
       <!-- Image + Name + Payment Method -->
       <div class="flex items-center absolute -top-11 left-6">
@@ -359,7 +359,7 @@
         class="absolute top-4 right-4 font-bold text-lg"
         [ngClass]="{
           'text-green-400': game.StatusDescription === 'Approved',
-          'text-yellow-400': game.StatusDescription === 'Pending',
+          'text-cyan-400': game.StatusDescription === 'Pending',
           'text-red-400': game.StatusDescription === 'Declined'
         }"
       >
@@ -388,7 +388,7 @@
           class="w-full h-12 font-semibold rounded-b-2xl relative flex items-center justify-center"
           [ngClass]="{
             'bg-green-600': game.StatusDescription === 'Approved',
-            'bg-yellow-600': game.StatusDescription === 'Pending',
+            'bg-sky-600': game.StatusDescription === 'Pending',
             'bg-red-600': game.StatusDescription === 'Declined'
           }"
         >
@@ -424,8 +424,8 @@
   </div>
 </div>
 
-<div class="min-w-full mb-12" *ngIf="viewMode == 'table'">
-  <div class="grid grid-cols-10 text-gray-400 text-sm mb-4 max-w-[98%] ml-4">
+<div class="min-w-full mb-12 overflow-x-auto" *ngIf="viewMode == 'table'">
+  <div class="grid grid-cols-10 text-gray-400 text-sm mb-4 max-w-[98%] ml-4 min-w-[900px]">
     <div>Sr No.</div>
     <div>Req No:</div>
     <div>Game</div>
@@ -441,7 +441,7 @@
   <div
     (scroll)="onTableViewScroll()"
     #gamesTable
-    class="space-y-2 h-[45dvh] overflow-y-scroll max-w-[98%] mx-auto show-scrollbar"
+    class="space-y-2 h-[45dvh] overflow-y-scroll max-w-[98%] mx-auto show-scrollbar min-w-[900px]"
     *ngIf="filteredGames.length > 0; else noRecord"
   >
     <div

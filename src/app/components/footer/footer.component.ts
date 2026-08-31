@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faFacebook, faTwitter } from '@fortawesome/free-brands-svg-icons';
@@ -6,20 +6,30 @@ import { UtilsService } from '../../Services/utils.service';
 import { NgIf } from '@angular/common';
 import { faWallet } from '@fortawesome/free-solid-svg-icons';
 import { ApiCallService } from '../../Services/api-call-service.service';
+import { NotificationService } from '../../Services/notification.service';
+import { ErrorhandlingService } from '../../Services/error-handling.service';
+import { NotificationsComponent } from '../notifications/notifications.component';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-footer',
-  imports: [FontAwesomeModule, NgIf, RouterModule],
+  imports: [FontAwesomeModule, NgIf, RouterModule, NotificationsComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })
-export class FooterComponent {
+export class FooterComponent implements OnInit {
+  currentYear = new Date().getFullYear();
   isChatVisible: boolean = false;
+  showNotifications = false;
+  notifications: any[] = [];
+  notificationCount = 0;
+
   constructor(
     private router: Router,
     private _utils: UtilsService,
-    private apiCallService: ApiCallService
+    private apiCallService: ApiCallService,
+    private notificationService: NotificationService,
+    private errorHandlingService: ErrorhandlingService,
   ) {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -31,7 +41,7 @@ export class FooterComponent {
     });
     this._utils.showComponent$.subscribe((visible: boolean) => {
       this.isChatVisible = visible;
-     // console.log('this.isChatVisible', this.isChatVisible);
+      // console.log('this.isChatVisible', this.isChatVisible);
       // if (!visible && this.token) {
       //   this.getChatCount();
       // }
@@ -48,19 +58,20 @@ export class FooterComponent {
     // }
     // return '';
   }
+  activeFooterSection: string = 'dashboard';
   ngOnInit() {
-    // if (this.token) {
-    //   this.getChatCount();
-    // }
-    // const token = this._utils.getItem('token');
-    // if (token && token !== '') {
-    //   this.getChatCount();
-    // }
     this._utils
       .getTriggerChatUnReadCountObservable()
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => {
         this.getChatCount();
+      });
+
+    this.notificationService.notifications$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((notifs) => {
+        this.notifications = notifs || [];
+        this.notificationCount = this.notifications.length;
       });
   }
   unreadCounts: number = 0;
@@ -107,20 +118,81 @@ export class FooterComponent {
     this.router.navigate([path]);
     // this._utils.toggleComponentVisibility(false);
   }
-
+  // * Referral link
+  get referralLink(): boolean {
+    return this.router.url == '/dashboard/referallist';
+  }
   showChatComponent() {
     this._utils.toggleComponentVisibility(true);
   }
   isDashboardRoute(): boolean {
     // if (localStorage.getItem('token')) {
-    return this.router.url.includes('dashboard');
+    const isDashboardRoute =
+      (this.token &&
+        (this.router.url.includes('dashboard') ||
+          this.router.url.includes('Terms&Conditions') ||
+          this.router.url.includes('PrivacyPolicy'))) ||
+      false;
+    return isDashboardRoute;
+    // }
+    // return false;
+
     // }
   }
   isScreenWidthLessThan800(): boolean {
     return window.innerWidth < 800;
   }
-    isTreasurePickRoute(): boolean {
-      const current = this.router.url;
-      return current === '/dashboard/TreasurePick' || current === '/dashboard/Avaitar' || current === '/dashboard/StackBuilder' || current === '/dashboard/Baccaret' || current === '/dashboard/Roulette' || current === '/dashboard/Mines' || current === '/dashboard/Plinko' || current === '/dashboard/Keno';   
+  isTreasurePickRoute(): boolean {
+    const current = this.router.url;
+    return (
+      current === '/dashboard/TreasurePick' ||
+      current === '/dashboard/Avaitar' ||
+      current === '/dashboard/StackBuilder' ||
+      current === '/dashboard/Baccaret' ||
+      current === '/dashboard/Roulette' ||
+      current === '/dashboard/Mines' ||
+      current === '/dashboard/Plinko' ||
+      current === '/dashboard/Keno'
+    );
+  }
+
+  GoToTermsAndConditions() {
+    this.activeFooterSection = 'terms';
+    this.activeSection = 'terms';
+    this.router.navigate(['/Terms&Conditions']);
+  }
+
+  GoToPrivacyPolicy() {
+    this.activeFooterSection = 'privacy';
+    this.activeSection = 'privacy';
+    this.router.navigate(['/PrivacyPolicy']);
+  }
+
+  activeSection: string = 'dashboard';
+
+  scrollTo(id: string) {
+    const element = document.getElementById(id);
+    if (element) {
+      const yOffset = -20;
+      const y =
+        element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
     }
+  }
+
+  toggleNotifications() {
+    this.showNotifications = !this.showNotifications;
+    if (this.showNotifications && this.notifications.length === 0) {
+      this.notificationService.loadNotifications(true);
+    }
+  }
+
+  openDepositModal() {
+    this.errorHandlingService.showModalSubject.next(true);
+  }
+
+  onNotificationOpenChat() {
+    this.showNotifications = false;
+    this._utils.toggleComponentVisibility(true);
+  }
 }

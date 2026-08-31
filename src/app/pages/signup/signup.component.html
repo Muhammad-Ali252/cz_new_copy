@@ -1,367 +1,161 @@
-<app-loader></app-loader>
-<div class="main-bg relative w-full h-screen min-h-[100vh] bg-cover bg-center overflow-y-auto lg:overflow-hidden">
-  <!-- Main Container with Left and Right Divs -->
-  <div class="flex-1 flex flex-col lg:flex-row lg:absolute lg:inset-0">
-    <!-- LeftDiv: Logo, Welcome Text, Person Image -->
-    <div class="lg:flex flex-1 flex-col justify-between ml-1">
-      <!-- 1. Logo -->
-      <div class="hidden md:hidden lg:flex justify-start lg:mb-0 pt-4 lg:p-[2.5rem]">
-        <img src="https://cmax-banners.pages.dev/assets/hr-logo.png" alt="Logo" class="w-[170px] h-[116px]" />
-      </div>
-      <!-- Welcome Text -->
-      <div
-        class="mobile-welcome-text flex flex-col items-start text-left text-white max-w-xl md:mb:0 sm:mb:0 mx-auto lg:mx-0 pl-[3rem] lg:flex">
-        <h1
-          class="text-[24px] sm:text-[30px] md:text-[36px] lg:text-[42px] xl:text-[42px] 2xl:text-[42px] font-bold mb-4 leading-tight">
-          Join the <br />
-          <span class="text-[#7de7e5]">Fun Today!</span>
-        </h1>
-        <p
-          class="text-gray-300 text-[12px] sm:text-[14px] md:text-[15px] lg:text-[16px] xl:text-[16px] 2xl:text-[16px] leading-relaxed">
-          Join the community and discover entertainment designed just for you..
-          Your entertainment journey starts here.
-        </p>
-      </div>
-      <!-- 3. Person Image -->
-      <div class="hidden lg:flex justify-center items-end pt-10 ">
-        <!-- <img src="https://cmax.pages.dev/assets/Person.png" alt="Person" class="
-        image-image
-  w-auto
-  h-[180px]
-  sm:h-[300px]
-  md:h-[350px]
-  lg:h-[400px]
-  xl:h-[470px]
-" /> -->
-<div class="
-        image-image
-  w-auto
-  h-[180px]
-  sm:h-[300px]
-  md:h-[350px]
-  lg:h-[400px]
-  xl:h-[470px]
-"></div>
+<div class="signup-page">
+  <div class="signup-card">
 
+    <!-- HEADER -->
+    <div class="signup-header">
+      <img src="Logo/logo-opt.webp" class="logo" />
+
+      <div class="signup-header__actions">
+        <button
+          type="button"
+          class="signup-icon-btn"
+          (click)="toggleMusic()"
+          [attr.aria-label]="isMusicMuted ? 'Unmute sound' : 'Mute sound'"
+        >
+          <svg *ngIf="!isMusicMuted" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z" />
+          </svg>
+          <svg *ngIf="isMusicMuted" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+
+        <button class="close-btn" type="button" (click)="closeSignup()">×</button>
       </div>
     </div>
-    <!-- RightDiv: Form Section -->
-    <div class="flex-1 flex items-start lg:items-center justify-center p-4 lg:p-8 lg:pr-16 pb-20 lg:pb-8">
-      <div
-        class="bg-white bg-opacity-20 lg:backdrop-blur-[1px] md:backdrop-blur-md rounded-[1.5rem] p-4 sm:p-5 md:p-6 lg:p-8 2xl:p-[3rem w-full max-w-sm sm:max-w-sm md:max-w-md 2xl:max-w-[30rem] mx-auto lg:mx-0 shadow-2xl lg:max-h-[90vh] lg:overflow-y-auto"
-        id="formContainer">
-        <!-- Header -->
-        <div class="mb-6 lg:mb-4">
-          <div class="relative w-full mb-3 lg:mb-2">
-            <!-- Header Row -->
-            <div class="flex items-center">
 
-              <!-- Left Text -->
-              <div class="flex items-center gap-2">
-                <span class="text-[#7DE7E5] text-lg lg:text-[24px] font-semibold">
-                  Login
-                </span>
+    <!-- TITLE -->
+    <h2 class="title">JOIN CASINOZE</h2>
+    <p class="subtitle">Create your free account and start playing.</p>
 
-                <span class="text-white text-lg lg:text-[24px]">/</span>
+    <!-- FORM -->
+    <form class="form" [formGroup]="signupForm" (ngSubmit)="createUser()" novalidate>
 
-                <a routerLink="/SignUp" class="text-white text-lg lg:text-[24px] whitespace-nowrap">
-                  Create Account
-                </a>
-              </div>
-
-              <!-- Music Icon (Always Right) -->
-              <span class="absolute right-0 top-1/2 -translate-y-1/2
-             p-2 rounded-full transition" (click)="toggleMusic()">
-                <!-- Play Icon -->
-                <svg *ngIf="!isMusicMuted" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none"
-                  viewBox="0 0 24 24" stroke="#7DE7E5" stroke-width="2">
-                  <path d="M9 18V6l12-2v12" />
-                  <circle cx="6" cy="18" r="2" />
-                  <circle cx="18" cy="16" r="2" />
-                </svg>
-
-                <!-- Muted Icon -->
-                <svg *ngIf="isMusicMuted" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none"
-                  viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path d="M9 18V6l12-2v12" />
-                  <circle cx="6" cy="18" r="2" />
-                  <circle cx="18" cy="16" r="2" />
-                  <line x1="3" y1="21" x2="21" y2="3" />
-                </svg>
-              </span>
-            </div>
-          </div>
-          <p class="text-white text-sm lg:text-[1.2rem] mb-2 lg:mb-10 xl:mb-[1.5rem]">
-            Enter your details to create an account
-          </p>
+      <!-- NAME -->
+      <div class="row">
+        <div>
+          <input type="text" placeholder="First Name" class="input" formControlName="firstName" autocomplete="given-name" />
+          <small class="field-error" *ngIf="signupForm.get('firstName')?.touched && signupForm.get('firstName')?.invalid">First name is required.</small>
         </div>
-        <!-- Form -->
-        <form [formGroup]="signupForm" autocomplete="off">
-          <!-- First & Last Name -->
-          <div class="flex flex-col lg:flex-row gap-3 mb-4">
-            <div class="w-full lg:w-1/2">
-              <div class="relative">
-                <input id="firstName" type="text" formControlName="firstName" placeholder="First name"
-                  class="w-full text-white placeholder-white border-b border-white py-3 focus:border-b-2 focus:border-[#7DE7E5] transition-colors focus:outline-none peer bg-inherit text-sm" />
-                <span class="absolute right-10 top-1/2 text-white transform -translate-y-1/2">|</span>
-                <span>
-                  <i class="fas fa-user text-white absolute right-3 top-1/2 transform -translate-y-1/2"></i>
-                </span>
-              </div>
-              <div *ngIf="
-                  signupForm.get('firstName')?.invalid &&
-                  signupForm.get('firstName')?.touched
-                " class="text-red-400 text-xs mt-1">
-                First name is required.
-              </div>
-            </div>
-            <div class="w-full lg:w-1/2">
-              <div class="relative">
-                <input id="lastName" type="text" formControlName="lastName" placeholder="Last name"
-                  class="w-full text-white placeholder-white border-b border-white py-3 focus:border-b-2 focus:border-[#7DE7E5] transition-colors focus:outline-none peer bg-inherit text-sm" />
-                <span class="absolute right-10 top-1/2 text-white transform -translate-y-1/2">|</span>
-                <span>
-                  <i class="fas fa-user text-white absolute right-3 top-1/2 transform -translate-y-1/2"></i>
-                </span>
-              </div>
-              <div *ngIf="
-                  signupForm.get('lastName')?.invalid &&
-                  signupForm.get('lastName')?.touched
-                " class="text-red-400 text-xs mt-1">
-                Last name is required.
-              </div>
-            </div>
-          </div>
-          <!-- Username -->
-          <div class="mb-5">
-            <div class="relative">
-              <input id="username" type="text" formControlName="username" placeholder="UserName"
-                class="w-full text-white placeholder-white border-b border-white py-3 focus:border-b-2 focus:border-[#7DE7E5] transition-colors focus:outline-none peer bg-inherit text-sm"
-                (input)="restrictWhiteSpaces()" />
-              <span class="absolute right-10 top-1/2 text-white transform -translate-y-1/2">|</span>
-              <span>
-                <i class="fas fa-user text-white absolute right-3 top-1/2 transform -translate-y-1/2"></i>
-              </span>
-            </div>
-            <div *ngIf="
-                signupForm.get('username')?.invalid &&
-                signupForm.get('username')?.touched
-              " class="text-red-400 text-xs mt-1">
-              Username is required.
-            </div>
-          </div>
-          <!-- Email -->
-          <div class="mb-5">
-            <div class="relative">
-              <input id="email" type="email" formControlName="email" placeholder="Email address"
-                class="w-full text-white placeholder-white border-b border-white py-3 focus:border-b-2 focus:border-[#7DE7E5] transition-colors focus:outline-none peer bg-inherit text-sm" />
-              <span class="absolute right-10 top-1/2 text-white transform -translate-y-1/2">|</span>
-              <span>
-                <i class="fas fa-envelope text-white absolute right-3 top-1/2 transform -translate-y-1/2"></i>
-              </span>
-            </div>
-            <div *ngIf="
-                signupForm.get('email')?.invalid &&
-                signupForm.get('email')?.touched
-              " class="text-red-400 text-xs mt-1">
-              <div *ngIf="signupForm.get('email')?.errors?.['required']">
-                Email is required.
-              </div>
-              <div *ngIf="signupForm.get('email')?.errors?.['email']">
-                Invalid email format.
-              </div>
-            </div>
-          </div>
-          <!-- Password -->
-          <div class="mb-5">
-            <div class="relative">
-              <input id="password" [type]="showpassword ? 'text' : 'password'" formControlName="password"
-                placeholder="Password"
-                class="w-full text-white placeholder-white border-b border-white py-3 focus:border-b-2 focus:border-[#7DE7E5] transition-colors focus:outline-none peer bg-inherit text-sm"
-                (input)="checkPasswordStrength()" (focus)="isPasswordFocused = true"
-                (blur)="isPasswordFocused = false" />
-              <div class="absolute right-11 top-1/2 transform -translate-y-1/2">
-                <fa-icon class="cursor-pointer text-white hover:text-[#7DE7E5] transition-colors text-xs"
-                  (click)="togglePassword()" [icon]="showpassword ? hideicon : showicon"></fa-icon>
-              </div>
-              <span class="absolute right-9 top-1/2 text-white transform -translate-y-1/2">|</span>
-              <span>
-                <i class="fas fa-lock text-white absolute right-3 top-1/2 transform -translate-y-1/2"></i>
-              </span>
-            </div>
-              <div class="mb-5 p-2  bg-opacity-20 rounded pass-validations"
-                *ngIf="(signupForm.get('password')?.dirty && isPasswordFocused && !allRequirementsMet()) || (showPasswordErrorsOnSubmit && !allRequirementsMet())">
-              <ul class="space-y-1 text-xs">
-                <li class="flex items-center gap-2" [class.text-green-500]="passwordChecks.length"
-                  [class.text-red-500]="!passwordChecks.length">
-                  <fa-icon [icon]="passwordChecks.length ? checkIcon : timesIcon"></fa-icon>
-                  Must be at least 8 characters
-                </li>
-                <li class="flex items-center gap-2" [class.text-green-500]="passwordChecks.numbers"
-                  [class.text-red-500]="!passwordChecks.numbers">
-                  <fa-icon [icon]="passwordChecks.numbers ? checkIcon : timesIcon"></fa-icon>
-                  Must contain at least 2 numbers
-                </li>
-                <li class="flex items-center gap-2" [class.text-green-500]="passwordChecks.uppercase"
-                  [class.text-red-500]="!passwordChecks.uppercase">
-                  <fa-icon [icon]="passwordChecks.uppercase ? checkIcon : timesIcon"></fa-icon>
-                  Must contain at least 1 in Capital Case
-                </li>
-                <li class="flex items-center gap-2" [class.text-green-500]="passwordChecks.lowercase"
-                  [class.text-red-500]="!passwordChecks.lowercase">
-                  <fa-icon [icon]="passwordChecks.lowercase ? checkIcon : timesIcon"></fa-icon>
-                  Must contain at least 1 Letter in Small Case
-                </li>
-                <li class="flex items-center gap-2" [class.text-green-500]="passwordChecks.special"
-                  [class.text-red-500]="!passwordChecks.special">
-                  <fa-icon [icon]="passwordChecks.special ? checkIcon : timesIcon"></fa-icon>
-                  Must contain at least 1 Special Character
-                </li>
-              </ul>
-            </div>
-          </div>
-          <!-- Password Requirements -->
-
-          <!-- Password Strength Bar -->
-          <div class="mb-2" *ngIf="signupForm.get('password')?.touched && allRequirementsMet()">
-            <div class="flex justify-between mb-1">
-              <span class="text-xs" [class.text-red-500]="passwordStrength < 40" [class.text-yellow-500]="
-                  passwordStrength >= 40 && passwordStrength < 70
-                " [class.text-green-500]="passwordStrength >= 70">
-                Password Strength: {{ getPasswordStrengthText() }}
-              </span>
-            </div>
-            <div class="w-full h-1 bg-gray-700 rounded-full">
-              <div class="h-full rounded-full transition-all duration-300" [style.width.%]="passwordStrength"
-                [class.bg-red-500]="passwordStrength < 40" [class.bg-yellow-500]="
-                  passwordStrength >= 40 && passwordStrength < 70
-                " [class.bg-green-500]="passwordStrength >= 70"></div>
-            </div>
-          </div>
-          <!-- Confirm Password -->
-          <div class="mb-5">
-            <div class="relative">
-              <input id="confirmPassword" [type]="Confirmshowpassword ? 'text' : 'password'"
-                formControlName="confirmPassword" placeholder="Confirm Password"
-                class="w-full text-white placeholder-white border-b border-white py-3 focus:border-b-2 focus:border-[#7DE7E5] transition-colors focus:outline-none peer bg-inherit text-sm" />
-              <div class="absolute right-11 top-1/2 transform -translate-y-1/2">
-                <fa-icon class="cursor-pointer text-white hover:text-[#7DE7E5] transition-colors text-xs"
-                  (click)="toggleConfirmPassword()" [icon]="Confirmshowpassword ? hideicon : showicon"></fa-icon>
-              </div>
-              <span class="absolute right-9 top-1/2 text-white transform -translate-y-1/2">|</span>
-              <span>
-                <i class="fas fa-lock text-white absolute right-3 top-1/2 transform -translate-y-1/2"></i>
-              </span>
-            </div>
-          </div>
-          <div *ngIf="signupForm.errors?.['passwordMismatch'] && (signupForm.get('confirmPassword')?.dirty || signupForm.get('confirmPassword')?.touched)"
-            class="text-red-400 text-xs mt-1 mb-4">
-            Passwords do not match.
-          </div>
-
-
-        <!-- Refral-->
-          <!-- <div class="mb-5">
-            <div class="relative">
-              <input id="referralcode" type="text" formControlName="referralcode" placeholder="Referral Code"
-                class="w-full text-white placeholder-white border-b border-white py-3 focus:border-b-2 focus:border-[#7DE7E5] transition-colors focus:outline-none peer bg-inherit text-sm"
-                (input)="restrictWhiteSpaces()" />
-              <span class="absolute right-10 top-1/2 text-white transform -translate-y-1/2">|</span>
-              <span>
-                <i class="fas fa-user text-white absolute right-3 top-1/2 transform -translate-y-1/2"></i>
-              </span>
-            </div>
-          </div> -->
-
-<div class="mb-5">
-  <div class="relative">
-    <input 
-      id="refferCode" 
-      type="text" 
-      formControlName="refferCode" 
-      placeholder="Referral Code (Optional)"
-      class="w-full text-white placeholder-white border-b border-white py-3 pr-16 focus:border-b-2 focus:border-[#7DE7E5] transition-colors focus:outline-none peer bg-inherit text-sm"
-      (input)="restrictWhiteSpaces()" 
-    />
-    
-    <div class="absolute right-0 top-1/2 transform -translate-y-1/2 flex items-center gap-3 pr-3">
-      <span class="text-sm">Referral Code</span>
-      <span class="text-white text-lg font-light">|</span>
-      <i class="fas fa-gift text-white"></i> 
-    </div>
-  </div>
-</div>
-
-          <!-- Remember me and Forgot Password -->
-          <!-- <div class="flex items-center justify-between mb-6 mt-6">
-            <label class="flex items-center text-sm text-white cursor-pointer">
-              <input
-                type="checkbox"
-                class="form-checkbox h-4 w-4 text-[#7DE7E5] bg-transparent border-white rounded focus:ring-[#7DE7E5] focus:ring-2 mr-3"
-              />
-              <span>Remember me</span>
-            </label>
-            <a
-              routerLink="/forgot-password"
-              class="text-[#7DE7E5] text-sm hover:text-white transition-colors"
-            >
-              Forgot Password?
-            </a>
-          </div> -->
-<div class="mb-5">
-  <label class="flex items-start gap-3 text-white text-sm cursor-pointer">
-    <input
-      type="checkbox"
-      formControlName="isAdult"
-      class="mt-1 h-4 w-4 rounded border-white bg-transparent text-[#7DE7E5] focus:ring-[#7DE7E5]"
-    />
-    <span class="leading-tight">
-      Confirm that you are 18 plus
-    </span>
-  </label>
-  <div
-    *ngIf="signupForm.get('isAdult')?.invalid && signupForm.get('isAdult')?.touched"
-    class="text-red-400 text-xs mt-2"
-  >
-    Confirm that you are 18 plus.
-  </div>
-</div>
-          <!-- Signup Button -->
-          <button
-            class="w-full mb-5 --button px-1 py-[0.55rem] font-semibold rounded-[0.45rem] transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105 text-base"
-            type="submit" (click)="createUser()">
-            Sign Up
-          </button>
-
-          <button (click)="continueWithGoogle()" style="display: flex;" class="w-full mb-5 flex flex-row !flex-nowrap items-center justify-center gap-1
-         border border-gray-300 bg-white text-gray-700
-         px-2 py-2 rounded-[0.45rem] shadow-sm
-         transform hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out
-         disabled:opacity-50 disabled:cursor-not-allowed">
-
-            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"
-              class="w-4 h-4 md:w-5 md:h-5 flex-shrink-0" />
-
-            <span class="text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap">
-              Continue with Google
-            </span>
-          </button>
-        </form>
-        <!-- Sign In Link -->
-        <p class="text-center text-xs mt-4 text-gray-300">
-          Already have an account?
-          <a routerLink="/login" class="text-[#7DE7E5] hover:text-white transition-colors ml-1">
-            Sign In
-          </a>
-        </p>
+        <div>
+          <input type="text" placeholder="Last Name" class="input" formControlName="lastName" autocomplete="family-name" />
+          <small class="field-error" *ngIf="signupForm.get('lastName')?.touched && signupForm.get('lastName')?.invalid">Last name is required.</small>
+        </div>
       </div>
-    </div>
+
+      <!-- USERNAME -->
+      <div class="input-group">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5z" stroke="currentColor" stroke-width="1.5" />
+            <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <input type="text" placeholder="Username" class="input" formControlName="username" autocomplete="username" (input)="restrictWhiteSpaces()" />
+      </div>
+      <small class="field-error" *ngIf="signupForm.get('username')?.touched && signupForm.get('username')?.invalid">Username is required.</small>
+
+      <!-- REFERRAL -->
+      <div class="input-group">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="8" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5" />
+            <path d="M12 8v13M3 12h18" stroke="currentColor" stroke-width="1.5" />
+            <path d="M7 8a2 2 0 114 0M13 8a2 2 0 114 0" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <input type="text" placeholder="Referral Code (Optional)" class="input" formControlName="referralCode" />
+      </div>
+
+      <!-- EMAIL -->
+      <div class="input-group">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5" />
+            <path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <input type="email" placeholder="Email Address" class="input" formControlName="email" autocomplete="email" />
+      </div>
+      <small class="field-error" *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid">Enter a valid email address.</small>
+
+      <!-- PASSWORD -->
+      <div class="input-group">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 11V7a4 4 0 118 0v4" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <input [type]="showpassword ? 'text' : 'password'" placeholder="Password (8+ chars)" class="input" formControlName="password" autocomplete="new-password" (input)="checkPasswordStrength()" (focus)="isPasswordFocused = true" />
+        <button type="button" class="eye" aria-label="Toggle password visibility" (click)="togglePassword()">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+      </div>
+      <div class="password-feedback" *ngIf="isPasswordFocused || showPasswordErrorsOnSubmit">
+        <small [class.requirement-met]="passwordChecks.length">8+ characters</small>
+        <small [class.requirement-met]="passwordChecks.numbers">2 numbers</small>
+        <small [class.requirement-met]="passwordChecks.uppercase">Uppercase letter</small>
+        <small [class.requirement-met]="passwordChecks.lowercase">Lowercase letter</small>
+        <small [class.requirement-met]="passwordChecks.special">Special character</small>
+      </div>
+
+      <!-- CONFIRM PASSWORD -->
+      <div class="input-group">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <input [type]="Confirmshowpassword ? 'text' : 'password'" placeholder="Confirm Password" class="input" formControlName="confirmPassword" autocomplete="new-password" />
+        <button type="button" class="eye" aria-label="Toggle confirm password visibility" (click)="toggleConfirmPassword()">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+      </div>
+      <small class="field-error" *ngIf="signupForm.get('confirmPassword')?.touched && signupForm.get('confirmPassword')?.hasError('required')">Confirm your password.</small>
+      <small class="field-error" *ngIf="signupForm.get('confirmPassword')?.touched && !signupForm.get('confirmPassword')?.hasError('required') && signupForm.hasError('passwordMismatch')">Passwords do not match.</small>
+
+      <!-- BUTTON -->
+      <button type="submit" class="primary-btn">
+        CREATE ACCOUNT →
+      </button>
+
+      <!-- DIVIDER -->
+      <div class="divider">
+        <span>OR</span>
+      </div>
+
+      <!-- GOOGLE -->
+      <button type="button" class="google-btn" (click)="continueWithGoogle()">
+        <svg class="google-icon" viewBox="0 0 48 48">
+          <path fill="#EA4335"
+            d="M24 9.5c3.54 0 6.69 1.22 9.19 3.61l6.85-6.85C35.9 2.54 30.37 0 24 0 14.61 0 6.36 5.44 2.44 13.32l7.98 6.2C12.26 13.39 17.68 9.5 24 9.5z" />
+          <path fill="#4285F4"
+            d="M46.5 24.5c0-1.63-.15-3.2-.42-4.7H24v9h12.7c-.55 2.9-2.17 5.36-4.62 7.01l7.2 5.6c4.2-3.87 6.62-9.58 6.62-16.91z" />
+          <path fill="#FBBC05"
+            d="M10.42 28.52A14.5 14.5 0 019.5 24c0-1.57.27-3.09.76-4.52l-7.98-6.2A23.93 23.93 0 000 24c0 3.87.92 7.53 2.56 10.68l7.86-6.16z" />
+          <path fill="#34A853"
+            d="M24 48c6.48 0 11.92-2.14 15.9-5.8l-7.2-5.6c-2 1.35-4.56 2.15-8.7 2.15-6.32 0-11.74-3.89-13.58-9.52l-7.86 6.16C6.36 42.56 14.61 48 24 48z" />
+        </svg>
+        Continue with Google
+      </button>
+
+    </form>
+
+    <!-- FOOTER -->
+    <p class="footer">
+      Already have an account?
+      <a href="#" class="signin-link" (click)="openLoginPopup($event)">
+        Sign In →
+      </a>
+    </p>
 
   </div>
-
-  <!-- Bottom Character Image - Mobile Only -->
-  <div class="lg:hidden fixed bottom-0 left-0 pl-2 flex justify-start items-end w-[8rem] pointer-events-none">
-    <!-- <img src="https://cmax.pages.dev/assets/Person.png" alt="Character" class="w-[7rem] sm:w-[8rem] h-auto" /> -->
-  </div>
-
 </div>

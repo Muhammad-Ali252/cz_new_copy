@@ -37,11 +37,11 @@
       <!-- Overlay Content -->
       <!-- Game Icon at Top -->
       <div
-        class="absolute mt-2 top-1 left-1/2 -translate-x-1/2 border border-yellow-400  rounded-full px-8 py-1 text-white text-md font-semibold shadow-lg z-999">
-        <span class="text-yellow-400">$</span> {{ cardData.ticketprice }}
+        class="absolute mt-2 top-1 left-1/2 -translate-x-1/2 border border-cyan-400  rounded-full px-8 py-1 text-white text-md font-semibold shadow-lg z-999">
+        <span class="text-cyan-400">$</span> {{ cardData.ticketprice }}
       </div>
 
-      <div class="absolute inset-0 text-white p-8 sm:p-6 top-0 sm:top-12">
+      <div class="absolute inset-0 text-white p-4 sm:p-6 top-0 sm:top-12">
         <div class="flex flex-col-reverse lg:flex-row justify-between gap-0 sm:gap-1 align-middle items-center">
           <div class="flex flex-col items-center m-auto">
             <!-- Title -->
@@ -51,7 +51,7 @@
                 <defs>
                   <linearGradient id="goldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" stop-color="#FFFACD" />
-                    <stop offset="40%" stop-color="#FFD700" />
+                    <stop offset="40%" stop-color="#00E5FF" />
                     <stop offset="70%" stop-color="#E6B800" />
                     <stop offset="100%" stop-color="#A67C00" />
                   </linearGradient>
@@ -76,13 +76,13 @@
             </div>
 
             <!-- Scratch & Win Text -->
-            <p class="text-xl text-center font-bold text-yellow-400">
+            <p class="text-xl text-center font-bold text-cyan-400">
               {{ isRevealed ? "You have won" : "Scratch &amp; Win!" }}
             </p>
 
             <!-- Scratch Area -->
             <div #scratchArea
-              class="relative w-[270px] aspect-[5/1] h-16 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg border-4 border-[#086873] shadow-2xl shadow-cyan-500/50 flex items-center justify-center mb-3 sm:mb-8 overflow-hidden modern-scratch-area"
+              class="relative w-[220px] sm:w-[270px] max-w-full aspect-[5/1] h-16 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg border-4 border-[#086873] shadow-2xl shadow-cyan-500/50 flex items-center justify-center mb-3 sm:mb-8 overflow-hidden modern-scratch-area"
               [ngClass]="{'scratching-shake': isScratching}">
 
               <!-- Scratch Canvas (default visible) -->
@@ -669,7 +669,7 @@
       </svg>
     </div>
 
-    <h3 class="text-yellow-400 text-xl font-extrabold mb-1">
+    <h3 class="text-cyan-400 text-xl font-extrabold mb-1">
       🎉 Congratulations!
     </h3>
     <p class="text-purple-200 text-sm mb-5">

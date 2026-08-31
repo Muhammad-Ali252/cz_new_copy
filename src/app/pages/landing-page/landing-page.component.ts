@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit, inject } from '@angular/core';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
+import { RouterModule } from '@angular/router';
 import { CasinoLandingComponent } from './casino-landing/casino-landing.component';
 import { GamesLandingComponent } from './games-landing/games-landing.component';
 import { AboutUsComponent } from './about-us/about-us.component';
@@ -23,6 +24,12 @@ import { HighlightCardComponent } from './highlight-card/highlight-card.componen
 import { GameService } from '../../Services/game.service';
 import { PwaInstallService } from '../../Services/pwa-install.service';
 import { ToastrService } from 'ngx-toastr';
+import { LoginComponent } from '../login/login.component';
+import { SignupComponent } from '../signup/signup.component';
+import { ForgotPasswordComponent } from '../forgot-password/forgot-password.component';
+import { SideBarComponent } from '../../components/side-bar/side-bar.component';
+import { SidebarService } from '../../Services/sidebar-service.service';
+import { HeaderComponent } from '../../components/header/header.component';
 
 @Component({
   selector: 'app-landing-page',
@@ -30,6 +37,8 @@ import { ToastrService } from 'ngx-toastr';
   imports: [
     CarouselModule,
     CommonModule,
+    RouterModule,
+    SideBarComponent,
     CasinoLandingComponent,
     GamesLandingComponent,
     AboutUsComponent,
@@ -42,27 +51,39 @@ import { ToastrService } from 'ngx-toastr';
     HeroSectionComponent,
     FooterComponent,
     HighlightCardComponent,
+    LoginComponent,
+    SignupComponent,
+    ForgotPasswordComponent,
+    HeaderComponent,
   ],
   templateUrl: './landing-page.component.html',
   styleUrl: './landing-page.component.scss',
 })
 export class LandingPageComponent implements OnInit {
+  NavigateToHome() {
+    this.router.navigate(['/']);
+  }
+
   private toastr = inject(ToastrService);
   public pwaInstall = inject(PwaInstallService);
   public showInstallButton: boolean = true;
   isMobile: boolean = false;
   isLandingPage: boolean = true;
   activeLotteries: any = [];
+  activeSection: string = 'dashboard';
+  activeFooterSection: string = 'dashboard';
+  activeAuthModal: 'login' | 'signup' | 'forgot' | null = null;
 
   constructor(
     private router: Router,
     private breakpointObserver: BreakpointObserver,
     private musicService: MusicService,
     private landingPageService: LandingPageService,
-    private gameService: GameService
+    private gameService: GameService,
+    private sidebarService: SidebarService,
   ) {
     // this.Games = [...this.gameService.getGames(),...this.gameService?.SystemGames];
-     this.Games = [...this.gameService.getGames()];
+    this.Games = [...this.gameService.getGames()];
   }
 
   hideInstallBtn(event: Event) {
@@ -98,7 +119,7 @@ export class LandingPageComponent implements OnInit {
   @HostListener('window:scroll', [])
   onWindowScroll() {
     const banner = document.querySelector(
-      '.main-banner-container'
+      '.main-banner-container',
     ) as HTMLElement;
     if (banner) {
       const bannerHeight = banner.offsetHeight;
@@ -111,8 +132,16 @@ export class LandingPageComponent implements OnInit {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
   }
 
-  RedirectToLogin(): void {
-    this.router.navigate(['/login']);
+  toggleLandingSidebar() {
+    this.sidebarService.toggleSidebar();
+  }
+
+  openAuthModal(type: 'login' | 'signup' | 'forgot'): void {
+    this.activeAuthModal = type;
+  }
+
+  closeAuthModal(): void {
+    this.activeAuthModal = null;
   }
 
   async installApp(): Promise<void> {
@@ -121,11 +150,11 @@ export class LandingPageComponent implements OnInit {
     if (result === 'unavailable') {
       this.toastr.info(
         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
-        'Install High Rollers',
-        { timeOut: 6000, positionClass: 'toast-top-center' }
+        'Install Casinoze',
+        { timeOut: 6000, positionClass: 'toast-top-center' },
       );
     } else if (result === 'accepted') {
-      this.toastr.success('App installed successfully!', 'High Rollers', {
+      this.toastr.success('App installed successfully!', 'Casinoze', {
         timeOut: 3000,
       });
     }
@@ -173,10 +202,6 @@ export class LandingPageComponent implements OnInit {
 
   toggleMusic() {
     this.musicService.muteUnmute();
-  }
-
-  get isMusicMuted(): boolean {
-    return this.musicService.isMusicMuted();
   }
 
   cardList = [
@@ -229,4 +254,13 @@ export class LandingPageComponent implements OnInit {
       time: { hh: '06', mm: '05', ss: '18' },
     },
   ];
+  GoToTermsAndConditions() {
+    this.activeSection = 'terms';
+    this.router.navigate(['/Terms&Conditions']);
+  }
+
+  GoToPrivacyPolicy() {
+    this.activeSection = 'privacy';
+    this.router.navigate(['/PrivacyPolicy']);
+  }
 }

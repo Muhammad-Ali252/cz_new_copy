@@ -263,16 +263,31 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
       (data: any) => data.GameName === this.selectedGame,
     );
 
-    // 1.
-    const bisOfferData = localStorage.getItem('bis_offer');
-    const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
+    // // 1.
+    // const bisOfferData = localStorage.getItem('bis_offer');
+    // const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
+    // // 2.
+    // const selectedGame = offerList.find(
+    //   (game: any) => game.GameName === this.selectedGame,
+    // );
+    // // 3.
+    // this.selectedGame = selectedGame;
+    // const gameId = selectedGame ? selectedGame.GameId : 0;
+
+     // panel id logic
+    // 1
+    const bisPlayerData = localStorage.getItem('bis_data');
+    const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
+
     // 2.
-    const selectedGame = offerList.find(
-      (game: any) => game.GameName === this.selectedGame,
+    const selectedplayer = playerList.find(
+      (player: any) => player.GameName === this.selectedGame,
     );
+
     // 3.
-    this.selectedGame = selectedGame;
-    const gameId = selectedGame ? selectedGame.GameId : 0;
+    const gameId = selectedplayer ? selectedplayer.systemgameid : 0;
+    const panelId = selectedplayer ? selectedplayer.PanelId : 0;
+
     return {
       gameName: selectedGameData?.GameName,
       customerID: this.getCustomerID()?.toString(),
@@ -287,10 +302,11 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
       cashTag: this.redeemForm.get('CustomerTag')?.value || '',
       gameId: gameId || 0,
       requestId: this.requestId || '',
+      panelId:panelId
     };
   }
-  getCustomerID(): number | null {
-    return Number(localStorage.getItem('customerId'));
+  getCustomerID(): string | null {
+    return localStorage.getItem('customerId');
   }
   score: any;
   addRedeemRequest() {
@@ -440,11 +456,13 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
 
     // 3.
     const playerID = selectedplayer ? selectedplayer.PlayerId : 0;
+    const panelId = selectedplayer ? selectedplayer.PanelId : 0;
     return {
       gameName: this.selectedGame || 0,
       gameId: gameId,
       customerID: this.getCustomerID()?.toString(),
       playerID: playerID,
+      panelId:panelId
     };
   }
   isScoreLoading: boolean = false;
@@ -459,7 +477,7 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
         (response) => {
           if (response && response.responseCode === 200) {
             // this.currentScore = response?.data;
-            this.currentScore = Math.floor(response?.data);
+             this.currentScore = response?.data?.score ? Math.floor(Number(response.data.score)) : 0;
             this.isScoreLoading = false;
           } else if (response && response.responseCode === 400) {
             // When opening the redeem modal a 400 is expected in some cases.

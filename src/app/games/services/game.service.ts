@@ -156,7 +156,7 @@ export class GameService {
       bet.numbers.map(num => ({
         betAmount: bet.amount / bet.numbers.length, // split amount if multiple numbers
         numbers: num,
-        customerId: customerId ? +customerId : null
+        customerId: customerId ?? null
       }))
     );
 

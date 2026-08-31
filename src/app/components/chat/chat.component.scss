@@ -29,7 +29,7 @@
 
 .chat-window {
   position: relative;
-  background: #13192e;
+  background: #0e2b4d;
   border-radius: 12px;
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -573,7 +573,7 @@
   background: linear-gradient(
     90deg,
     rgba(125, 231, 229, 0.5) 0.48%,
-    #0a0e1f 86.06%
+    #0a1f33 86.06%
   );
   backdrop-filter: blur(10px);
   border-radius: 0 0 12px 12px;
@@ -747,4 +747,8 @@
   .custom-textarea::placeholder {
     font-size: 12px; /* smaller on mobile */
   }
+}
+@keyframes chatPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
 }

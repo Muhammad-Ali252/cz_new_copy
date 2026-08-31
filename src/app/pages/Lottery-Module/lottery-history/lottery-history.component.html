@@ -83,7 +83,7 @@
 
 <div class="flex flex-col w-full mt-2">
   <!-- Table header -->
-  <div class="grid text-gray-400 text-sm mb-2 bg-[#13192e] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
+  <div class="grid text-gray-400 text-sm mb-2 bg-[#0e2b4d] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
   </div>
 </div>
 
@@ -119,9 +119,9 @@
           <td class="py-3 px-6">{{ record.PurchasedDate | date : "short" }}</td>
           <td class="py-3 px-6">{{ record.DrawTime | date : "short" }}</td>
           <td class="py-3 px-6">{{ record.Numbers }}</td>
-          <td class="py-3 px-6 font-semibold text-[#ffd700]">{{ record.Prize }}</td>
+          <td class="py-3 px-6 font-semibold text-[#00e5ff]">{{ record.Prize }}</td>
           <td class="py-3 px-6 font-semibold" [ngClass]="{
-            'text-yellow-400': record.Status === 'Pending',
+            'text-cyan-400': record.Status === 'Pending',
             'text-green-400': record.Status === 'Complete',
             'text-red-400': record.Status === 'Close'
           }">
@@ -144,7 +144,7 @@
 
             <!-- Status button if IsWinner & status exists -->
             <button type="button" *ngIf="record.IsWinner && record.LotteryClaimRequestStatus" [ngClass]="{
-              'bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-lg': record.LotteryClaimRequestStatus === 'Pending',
+              'bg-cyan-500/20 text-cyan-300 px-3 py-1 rounded-lg': record.LotteryClaimRequestStatus === 'Pending',
               'bg-green-500/20 text-green-300 px-3 py-1 rounded-lg': record.LotteryClaimRequestStatus === 'Complete',
               'bg-red-500/20 text-red-300 px-3 py-1 rounded-lg': record.LotteryClaimRequestStatus === 'Decline'
             }">
@@ -272,7 +272,7 @@
     class="fixed inset-0 bg-[#D3D3D31F] z-50 flex items-center justify-center p-4 backdrop-blur-sm">
     <div class="bg-[#4C2A70] border-[#3A2A5D] rounded-xl w-full max-w-md text-white p-5 shadow-xl">
       <h3 class="text-xl font-bold mb-1 text-center">Ticket Details</h3>
-      <h4 class="text-lg font-semibold text-center text-yellow-400 mb-4">
+      <h4 class="text-lg font-semibold text-center text-cyan-400 mb-4">
         {{ selectedRecord.name || "" }}
       </h4>
 
@@ -294,7 +294,7 @@
           </div>
           <div class="flex justify-between items-center">
             <span class="text-gray-300">Total Paid:</span>
-            <span class="font-medium text-yellow-300">{{ selectedRecord.TotalPaid || "" }}</span>
+            <span class="font-medium text-cyan-300">{{ selectedRecord.TotalPaid || "" }}</span>
           </div>
         </div>
       </div>

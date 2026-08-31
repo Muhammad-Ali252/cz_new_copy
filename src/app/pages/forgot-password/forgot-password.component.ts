@@ -1,4 +1,4 @@
-import { Component,OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -12,6 +12,7 @@ import { ToastrService } from 'ngx-toastr';
 import { LoaderComponent } from '../../components/loader/loader.component';
 import { LoaderService } from '../../Services/loader-service.service';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
+import { MusicService } from '../../Services/music.service';
 
 @Component({
   selector: 'app-forgot-password',
@@ -22,19 +23,30 @@ import { ErrorhandlingService } from '../../Services/error-handling.service';
 })
 export class ForgotPasswordComponent {
   forgotPasswordForm: FormGroup;
+  @Input() isPopup = false;
+  @Output() closed = new EventEmitter<void>();
+  @Output() backToLogin = new EventEmitter<void>();
 
   constructor(
-
     private fb: FormBuilder,
     private apiCallService: ApiCallService,
     private router: Router,
     private toastr: ToastrService,
     private loaderService: LoaderService,
-    private errorHandling: ErrorhandlingService
+    private errorHandling: ErrorhandlingService,
+    private musicService: MusicService
   ) {
     this.forgotPasswordForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
     });
+  }
+
+  toggleMusic() {
+    this.musicService.muteUnmute();
+  }
+
+  get isMusicMuted(): boolean {
+    return this.musicService.isMusicMuted();
   }
 
 
@@ -117,12 +129,14 @@ onSubmit() {
                 closeButton: true,
               }
             );
-            // Navigate to ForgotChangePasswordComponent and pass email
-            this.router.navigate(['/ForgotChangePassword'], {
-              queryParams: { email: email }, 
-            });
+            if (this.isPopup) {
+              this.closed.emit();
+            } else {
+              this.router.navigate(['/ForgotChangePassword'], {
+                queryParams: { email: email },
+              });
+            }
             this.loaderService.hide();
-            // console.log('first' + email);
           } else { 
             // this.toastr.error(
             //   response?.errorMessage || 'Failed to send password reset email. Please try again.',
@@ -149,6 +163,12 @@ onSubmit() {
 
 
 goBack() {
-      this.router.navigate(['/login']);
+      if (this.isPopup) {
+        this.backToLogin.emit();
+      } else if (this.router.url.includes('/dashboard/ForgotPassword')) {
+        this.router.navigate(['/dashboard/profile']);
+      } else {
+        this.router.navigate(['/login']);
+      }
     }
 }

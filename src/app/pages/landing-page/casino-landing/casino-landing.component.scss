@@ -1,65 +1,434 @@
-// Exact colors from your screenshot
-$neon-primary: #00e5ff; // The bright electric cyan
-$border-base: #004d53;  // The darker teal border base
-
-.neon-container {
-  // 1. The main border color
-  border: 1.8px solid $border-base;
-  
-  // 2. The multi-layered glow to match the screenshot
-  // - Inset 1: Subtle inner glow to lift the image off the background
-  // - Shadow 2: Sharp core neon line glow
-  // - Shadow 3: Wide atmospheric bloom
-  box-shadow: 
-    inset 0 0 12px rgba($neon-primary, 0.15), 
-    0 0 8px rgba($neon-primary, 0.4),          
-    0 0 20px rgba($neon-primary, 0.2);         
-
-  // 3. To get that "highlight" at the top center like the image:
-  // We use a pseudo-element for the glossy top-edge reflection
-  &::before {
-    content: "";
-    position: absolute;
-    top: -1.8px; 
-    left: 20%;
-    right: 20%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, $neon-primary, transparent);
-    z-index: 30;
-    filter: blur(0.5px);
-  }
-
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  cursor: pointer;
-
-  // &:hover {
-  //   border-color: rgba($neon-primary, 0.8);
-  //   transform: scale(1.02); // Slight pop-out effect
-  //   box-shadow: 
-  //     inset 0 0 20px rgba($neon-primary, 0.25),
-  //     0 0 15px rgba($neon-primary, 0.6),
-  //     0 0 35px rgba($neon-primary, 0.3);
-      
-  //   &::before {
-  //     left: 10%;
-  //     right: 10%;
-  //     background: $neon-primary;
-  //   }
-  // }
+:host {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
+// Wrapper to ensure identical width between Referral Banner & Slider on all viewports
+.banner-layout-wrapper {
+  margin: 0;
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    margin: 0 auto;
+    padding: 0 48px;
+    box-sizing: border-box;
+  }
+}
+
+// Exact image stretch from your previous working code (Prevents cutting edges/logos)
 .adjust-image {
   width: 100%;
   height: 100%;
+  object-fit: fill;
   object-position: center;
-  border-radius: inherit; //extra
+  display: block;
 }
-.button-active {
-  background: var(--button-back);
-  &:hover {
-    background: var(--gradient);
+
+// Owl stage reset to match exact bounds
+::ng-deep .custom-owl-slider {
+  .owl-carousel .owl-stage-outer {
+    border-radius: 0.75rem;
   }
 }
+
+.common-action-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0.75rem;
+  background: var(--modal-gradient-btn, linear-gradient(180deg, #06b6d4 0%, #7c3aed 100%));
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgba(6, 182, 212, 0.35),
+    0 4px 14px rgba(124, 58, 237, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: all 0.2s ease;
+  overflow: hidden;
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px) scale(1.02);
+    box-shadow:
+      0 0 0 1px rgba(6, 182, 212, 0.55),
+      0 6px 18px rgba(124, 58, 237, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+// 3D Referral Banner
+.referral-banner-3d {
+  position: relative;
+  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 -6px 14px rgba(0, 0, 0, 0.45) inset,
+    0 10px 24px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(0, 181, 216, 0.25);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(120deg, rgba(144, 224, 239, 0.55), rgba(0, 181, 216, 0.15) 40%, rgba(144, 224, 239, 0.45) 100%);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 6%;
+    right: 6%;
+    height: 45%;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+
+  &:hover {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.1) inset,
+      0 -6px 14px rgba(0, 0, 0, 0.45) inset,
+      0 14px 28px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(0, 181, 216, 0.4),
+      0 0 20px rgba(0, 181, 216, 0.15);
+  }
+}
+
+.referral-icon-3d {
+  background: linear-gradient(145deg, #0e2b4d, #0a1f33);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.06) inset,
+    0 -3px 6px rgba(0, 0, 0, 0.5) inset,
+    0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.referral-btn-3d {
+  background: linear-gradient(180deg, #90e0ef 0%, #00b5d8 55%, #023e8a 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 -3px 6px rgba(0, 0, 0, 0.25) inset,
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    0 0 16px rgba(0, 181, 216, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.35) inset,
+      0 -2px 4px rgba(0, 0, 0, 0.3) inset,
+      0 3px 6px rgba(0, 0, 0, 0.35);
+  }
+}
+
+// ================= Games Showcase Hero =================
+.games-hero-3d {
+  position: relative;
+  background: linear-gradient(160deg, #0f2b46 0%, #0a1f33 55%, #04101d 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 -8px 20px rgba(0, 0, 0, 0.45) inset,
+    0 16px 36px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(0, 181, 216, 0.25);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      120deg,
+      rgba(144, 224, 239, 0.5),
+      rgba(0, 181, 216, 0.12) 40%,
+      rgba(144, 224, 239, 0.35) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+
+  &--cyan {
+    width: 320px;
+    height: 320px;
+    top: -80px;
+    left: -60px;
+    background: #00b5d8;
+  }
+
+  &--purple {
+    width: 280px;
+    height: 280px;
+    bottom: -90px;
+    right: -40px;
+    background: #7c3aed;
+  }
+}
+
+.trust-badge-3d {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: 0.55rem;
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: #d7e9f2;
+  background: linear-gradient(145deg, #123a5c, #0a1f33);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 -2px 5px rgba(0, 0, 0, 0.45) inset,
+    0 3px 8px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(0, 181, 216, 0.2);
+  white-space: nowrap;
+
+  @media (min-width: 640px) {
+    gap: 0.4rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 0.65rem;
+    font-size: 0.72rem;
+  }
+}
+
+.games-hero-ticker {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #9fb7c9;
+  padding: 0.3rem 1rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-top: 1px solid rgba(0, 181, 216, 0.15);
+}
+
+// Left-copy entrance animation
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-fade-in {
+  opacity: 0;
+  animation: hero-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+// Animated gradient text for "Action?"
+@keyframes hero-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero-gradient-text {
+  background-image: linear-gradient(
+    90deg,
+    #90e0ef,
+    #00e5ff,
+    #00b5d8,
+    #90e0ef
+  );
+  background-size: 300% auto;
+  animation:
+    hero-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    hero-gradient-shift 4s ease-in-out infinite;
+}
+
+// Rotating tagline carousel
+.tagline-stage {
+  position: relative;
+  min-height: 1.9em;
+
+  @media (min-width: 640px) {
+    min-height: 1.6em;
+  }
+}
+
+@keyframes tagline-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  85% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.tagline-anim {
+  margin: 0;
+  animation: tagline-enter 2.8s ease forwards;
+}
+
+// Decorative, continuously-scrolling games marquee
+.games-marquee-viewport {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+}
+
+@keyframes games-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.games-marquee-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: max-content;
+  padding: 0.35rem 0;
+  animation: games-marquee-scroll 32s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+// Individual game tile — clickable, logo-only
+.game-tile-3d {
+  --tile-c1: #00b5d8;
+  --tile-c2: #023e8a;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.6rem;
+  padding: 0.35rem;
+  border: none;
+  border-radius: 0.85rem;
+  cursor: pointer;
+  background: linear-gradient(155deg, #14314f 0%, #0a1f33 70%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 -4px 8px rgba(0, 0, 0, 0.4) inset,
+    0 6px 14px rgba(0, 0, 0, 0.45),
+    0 0 0 1px color-mix(in srgb, var(--tile-c1) 35%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  @media (min-width: 640px) {
+    width: 5.6rem;
+    padding: 0.45rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.12) inset,
+      0 -4px 8px rgba(0, 0, 0, 0.4) inset,
+      0 12px 22px rgba(0, 0, 0, 0.5),
+      0 0 0 1px color-mix(in srgb, var(--tile-c1) 65%, transparent),
+      0 0 24px color-mix(in srgb, var(--tile-c1) 45%, transparent);
+  }
+
+  &:active {
+    transform: translateY(-1px) scale(1.02);
+  }
+}
+
+.game-tile-icon-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--tile-c1), var(--tile-c2));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 -3px 6px rgba(0, 0, 0, 0.35) inset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-tile-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+// Side Navigation & Responsive Helpers
 .mobile {
   z-index: 998;
   top: 0rem;
@@ -67,93 +436,46 @@ $border-base: #004d53;  // The darker teal border base
   width: 14rem;
   overflow-y: scroll;
   transition: transform 0.3s ease, opacity 0.3s ease;
-}
-.mobile.hidden {
-  transform: translateX(-100%);
-  opacity: 0;
-}
-.mobile.visible {
-  transform: translateX(0);
-  opacity: 1;
-}
-.hello {
-  cursor: pointer;
-}
-.profile {
-  // margin-top: 3rem;
-}
-@-webkit-keyframes animatetop {
-  from {
-    transform: translateX(0);
-    /* Start from below */
+
+  &.hidden {
+    transform: translateX(-100%);
     opacity: 0;
   }
-  to {
+
+  &.visible {
     transform: translateX(0);
-    /* Move to final position */
     opacity: 1;
   }
 }
-@keyframes animatetop {
-  from {
-    transform: translateX(0);
-    /* Start from below */
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    /* Move to final position */
-    opacity: 1;
-  }
-}
-@media (max-width: 800px) {
-  .mobile {
-    z-index: 999;
-    transition: transform 0.5s ease-in-out, opacity 0.3s ease;
-    -webkit-animation-name: animatetop;
-    -webkit-animation-duration: 0.4s;
-    animation-name: animatetop;
-    animation-duration: 0.4s;
-    // opacity: 0;
-  }
-  .mobile-overlay {
-    // opacity: 0;
-  }
-}
-/* Common sidebar item style */
+
 .sidebar-item {
   @apply flex items-center w-full h-12 px-3 gap-7 text-gray-400 relative transition-all duration-300;
+
+  img {
+    @apply w-8 h-8;
+  }
+
+  span {
+    @apply ml-2 text-base font-medium;
+  }
+
+  &.active {
+    @apply text-white font-semibold;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: calc(100% - 0.5rem);
+      border: 3px solid #2ee4e8;
+      border-right: 20px solid transparent;
+      border-radius: 6px 0 0 6px;
+    }
+  }
 }
-.sidebar-item img {
-  @apply w-8 h-8;
-}
-.sidebar-item span {
-  @apply ml-2 text-base font-medium;
-}
-/* Active state (ribbon effect) */
-.sidebar-item.active {
-  @apply text-white font-semibold;
-}
-.sidebar-item.active::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  /* full height */
-  width: calc(100% - 0.5rem);
-  border: 3px solid #2EE4E8;
-  border-right: 20px solid transparent;
-  border-radius: 6px 0 0 6px;
-  /* thoda aur smooth */
-}
+
 .booderr {
-  border-right: 1px solid #2EE4E8;
+  border-right: 1px solid #2ee4e8;
 }
-
-
-
-
-
-
-

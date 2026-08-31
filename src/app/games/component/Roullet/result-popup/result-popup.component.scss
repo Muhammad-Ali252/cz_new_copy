@@ -1,4 +1,4 @@
-.popup-backdrop {
+﻿.popup-backdrop {
   position: fixed;
   top: 0;
   left: 0;
@@ -16,9 +16,9 @@
   position: relative;
   background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
   border-radius: 16px;
-  border: 3px solid #d4af37;
+  border: 3px solid #00b5d8;
   box-shadow: 
-    0 0 40px rgba(212, 175, 55, 0.5),
+    0 0 40px rgba(2, 62, 138, 0.5),
     0 20px 60px rgba(0, 0, 0, 0.8);
   padding: 2rem;
   max-width: 400px;
@@ -47,7 +47,7 @@
 
   &:hover {
     background: rgba(255, 255, 255, 0.2);
-    border-color: #d4af37;
+    border-color: #00b5d8;
     transform: rotate(90deg);
   }
 
@@ -107,7 +107,7 @@
     font-weight: bold;
     letter-spacing: 2px;
     text-transform: uppercase;
-    background: linear-gradient(90deg, #d4af37, #ffd700, #d4af37);
+    background: linear-gradient(90deg, #00b5d8, #00e5ff, #00b5d8);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -141,7 +141,7 @@
   padding: 1rem 2rem;
   background: rgba(255, 255, 255, 0.05);
   border-radius: 8px;
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  border: 1px solid rgba(2, 62, 138, 0.3);
   width: 100%;
 }
 
@@ -173,7 +173,7 @@
   bottom: 0;
   left: 0;
   height: 4px;
-  background: linear-gradient(90deg, #d4af37, #ffd700);
+  background: linear-gradient(90deg, #00b5d8, #00e5ff);
   animation: auto-close 3s linear forwards;
   border-radius: 0 0 12px 12px;
 }
@@ -189,7 +189,7 @@
     transform: scale(1.05);
     box-shadow: 
       0 12px 32px rgba(0, 0, 0, 0.8),
-      0 0 0 8px rgba(212, 175, 55, 0.3);
+      0 0 0 8px rgba(2, 62, 138, 0.3);
   }
 }
 

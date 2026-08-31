@@ -5,6 +5,7 @@ import {
   OnInit,
   OnDestroy,
   ChangeDetectorRef,
+  Input,
   Output,
   Inject,
   PLATFORM_ID,
@@ -58,6 +59,9 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+  @Output() createAccount = new EventEmitter<void>();
+  @Output() signIn = new EventEmitter<void>();
+  @Input() mode: 'dashboard' | 'landing' = 'dashboard';
   isMuted: boolean = false;
   private clickListener!: () => void;
   private toastr = inject(ToastrService);
@@ -76,10 +80,32 @@ export class HeaderComponent implements OnInit, OnDestroy {
   isDropdownOpen = false;
   kycVerfication: string | null = '';
 
+  get isMusicMuted(): boolean {
+    return this.musicService.isMusicMuted();
+  }
+  RedirectToLogin(): void {
+    this.activeAuthModal = 'login';
+  }
+  RedirectToRegister(): void {
+    this.activeAuthModal = 'signup';
+  }
+  NavigateToHome() {
+    this.router.navigate(['/']);
+  }
+
+  activeAuthModal: 'login' | 'signup' | 'forgot' | null = null;
+  openAuthModal(type: 'login' | 'signup' | 'forgot'): void {
+    this.activeAuthModal = type;
+  }
+
+  closeAuthModal(): void {
+    this.activeAuthModal = null;
+  }
   profileImage = 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
   notifications: any[] = []; // Ensure notifications is an array
   showAlert: boolean = true; // Flag to control alert visibility
   @Output() openChatFromHeader = new EventEmitter<void>();
+  @Output() openAuth = new EventEmitter<'login' | 'signup'>();
 
   closeAlert() {
     this.showAlert = false; // Set the flag to false to hide the alert
@@ -98,7 +124,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     // private GameService: GameService,
     private _errorHandleService: ErrorhandlingService,
     private notificationService: NotificationService,
-    @Inject(PLATFORM_ID) private platformId: Object
+    @Inject(PLATFORM_ID) private platformId: Object,
   ) {
     // if (typeof window !== 'undefined' && window.localStorage) {
     // }
@@ -120,11 +146,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (result === 'unavailable') {
       this.toastr.info(
         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
-        'Install High Rollers',
-        { timeOut: 6000, positionClass: 'toast-top-center' }
+        'Install Casinoze',
+        { timeOut: 6000, positionClass: 'toast-top-center' },
       );
     } else if (result === 'accepted') {
-      this.toastr.success('App installed successfully!', 'High Rollers', { timeOut: 3000 });
+      this.toastr.success('App installed successfully!', 'Casinoze', {
+        timeOut: 3000,
+      });
     }
   }
 
@@ -226,6 +254,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.showKycPopup = false;
   }
   walletAmount: number = 0; // Example - you’ll set this dynamically from API
+  bonusWalletAmount: number = 0;
 
   ngOnDestroy() {
     // this.destroy$.next();
@@ -292,15 +321,16 @@ export class HeaderComponent implements OnInit, OnDestroy {
           this._errorHandleService.handleHttpError(error);
           this.loaderService.hide();
           // this.toastr.error('An error occurred during login. Please try again.');
-        }
+        },
       );
   }
 
   isDashboardRoute(): boolean {
     return (
-      this.router.url.includes('dashboard') &&
-      !this.router.url.includes('login') &&
-      !this.router.url.includes('SignUp')
+      this.mode === 'dashboard' ||
+      (this.router.url.includes('dashboard') &&
+        !this.router.url.includes('login') &&
+        !this.router.url.includes('SignUp'))
     );
   }
   isMobileMenuOpen = false;
@@ -311,9 +341,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   isLandingRoute(): boolean {
     return (
+      this.mode === 'landing' ||
       this.router.url.includes('login') ||
       this.router.url.includes('SignUp') ||
-      this.router.url === '/' 
+      this.router.url === '/'
     );
   }
   toggleDropdown(event: Event) {
@@ -413,7 +444,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
       (error) => {
         // console.error('Error fetching header values', error);
         this.loaderService.hide();
-      }
+      },
     );
   }
 
@@ -466,7 +497,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
               (error) => {
                 // console.error('Error saving profile image:', error);
                 this.loaderService.hide();
-              }
+              },
             );
         } catch (error) {
           // console.error('Error processing image file:', error);
@@ -528,6 +559,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   RedirectToWallet() {
+    // this._errorHandleService.showModalSubject.next(true);
+    this.loaderService?.triggerWalletFunction();
+    this.router.navigate(['dashboard/wallet']);
+  }
+  openWalletModal() {
     this._errorHandleService.showModalSubject.next(true);
     // this.loaderService?.triggerWalletFunction();
     // this.router.navigate(['dashboard/wallet']);
@@ -550,6 +586,18 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   isScreenWidthLessThan800(): boolean {
     return typeof window !== 'undefined' && window.innerWidth < 800;
+  }
+
+  get isLoggedIn(): boolean {
+    return typeof window !== 'undefined' && !!localStorage.getItem('token');
+  }
+
+  openJoinNow(): void {
+    if (this.openAuth.observed) {
+      this.openAuth.emit('signup');
+    } else {
+      this.router.navigate(['/SignUp']);
+    }
   }
 
   OpenDownload() {
@@ -579,17 +627,17 @@ export class HeaderComponent implements OnInit, OnDestroy {
       },
       (error) => {
         this._errorHandleService.handleHttpError(error);
-      }
+      },
     );
   }
   handleOpenChat() {
-  //  console.log('Header: openChatFromHeader emitted');
+    //  console.log('Header: openChatFromHeader emitted');
     this.openChatFromHeader.emit();
   }
 
   WalletPayload() {
     return {
-      customerId: Number(localStorage.getItem('customerId')),
+      customerId: localStorage.getItem('customerId'),
       pageNumber: 1,
       pageSize: 10,
       searchText: '',
@@ -622,9 +670,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
             //   response.data.totalBalance === ''
             //     ? this.walletAmount
             //     : parseFloat(response.data.totalBalance);
-            this.walletAmount = response.data.totalBalance === ''
-            ? this.walletAmount
-            : Math.floor(parseFloat(response.data.totalBalance) || 0);
+            this.walletAmount =
+              response.data.totalBalance === ''
+                ? this.walletAmount
+                : Math.floor(parseFloat(response.data.totalBalance) || 0);
+            this.bonusWalletAmount =
+              response.data.totalBonusBalance === ''
+                ? this.bonusWalletAmount
+                : Math.floor(parseFloat(response.data.totalBonusBalance) || 0);
           } else {
             // console.log('Data fetch failed', response);
             // this.loaderService.hide();
@@ -635,7 +688,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
           // console.error('Data fetch error', error);
           // this.loaderService.hide();
           this._errorHandleService.handleHttpError(error);
-        }
+        },
       );
   }
   isTreasurePickRoute(): boolean {
@@ -665,6 +718,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
         (response) => {
           if (response && response.responseCode == 200) {
             this.KycValues = response.data;
+            // localStorage.setItem(
+            //   'KYC',
+            //   this.KycValues.kycStatus || this.KycValues.status,
+            // );
             this.utilService.setData(this.KycValues, true);
           } else {
             //this._errorHandleService.handleResponseError(response);
@@ -672,45 +729,45 @@ export class HeaderComponent implements OnInit, OnDestroy {
         },
         (error) => {
           //this._errorHandleService.handleHttpError(error);
-        }
+        },
       );
   }
 
-
-showRefralModal:boolean=false;
-  // referralLink = "https://highrollers.game/SignUp?refral= ";
-  buttonText = "COPY LINK";
-private readonly baseUrl = "https://highrollers.game/SignUp?refral=";
-get referralLink(): string {
+  showRefralModal: boolean = false;
+  buttonText = 'COPY LINK';
+  private readonly baseUrl = 'https://casinoze.com/SignUp?refral=';
+  get referralLink(): string {
     const code = localStorage.getItem('code') || '';
     return `${this.baseUrl}${encodeURIComponent(code)}`;
   }
   copyToClipboard() {
     navigator.clipboard.writeText(this.referralLink).then(() => {
-      this.buttonText = "COPIED!";
-      setTimeout(() => this.buttonText = "COPY LINK", 2000);
+      this.buttonText = 'COPIED!';
+      setTimeout(() => (this.buttonText = 'COPY LINK'), 2000);
     });
   }
 
   closeReferal() {
-      this.showRefralModal=false;
+    this.showRefralModal = false;
   }
-  openrefral(){
-    this.showRefralModal=true;
+  openrefral() {
+    this.showRefralModal = true;
     this.getReferalbonus();
   }
-  refPercentage:any
-  refCount:any
-getReferalbonus() {
-  this.apiCallService
-    .GetCallWithoutToken('User/Getreferralbonus')
-    .subscribe({
+  refPercentage: any;
+  refCount: any;
+  getReferalbonus() {
+    this.apiCallService.GetCallWithoutToken('User/Getreferralbonus').subscribe({
       next: (response) => {
         if (response.responseCode === 200 && response.data) {
           const data = response.data;
           // Safely find the specific objects based on PaymentName
-          const percentageObj = data.find((item: any) => item.PaymentName === 'referralpercentage');
-          const countObj = data.find((item: any) => item.PaymentName === 'referralcount');
+          const percentageObj = data.find(
+            (item: any) => item.PaymentName === 'referralpercentage',
+          );
+          const countObj = data.find(
+            (item: any) => item.PaymentName === 'referralcount',
+          );
           // Assign the values if found, otherwise default to 0
           this.refPercentage = percentageObj ? percentageObj.Bonus : '';
           this.refCount = countObj ? countObj.Bonus : '';
@@ -720,48 +777,67 @@ getReferalbonus() {
         this.apiCallService.handleError(error);
       },
     });
-}
+  }
 
   // Add this variable to your class
-isBannerVisible = true;
+  isBannerVisible = true;
 
-// Add this function
-closeBanner(event: Event) {
-  // This prevents the click from bubbling up to the button underneath
-  event.stopPropagation();
-  this.isBannerVisible = false;
-}
+  // Add this function
+  closeBanner(event: Event) {
+    // This prevents the click from bubbling up to the button underneath
+    event.stopPropagation();
+    this.isBannerVisible = false;
+  }
 
-gotoreflist(){
-  this.showRefralModal=false;
-      this.router.navigate(['dashboard/referallist']);  
-}
+  gotoreflist() {
+    this.showRefralModal = false;
+    this.router.navigate(['dashboard/referallist']);
+  }
 
   getDeviceOS(): 'iOS' | 'Android' | 'Desktop' {
-  if (typeof window === 'undefined') return 'Desktop';
+    if (typeof window === 'undefined') return 'Desktop';
 
-  const ua = navigator.userAgent || navigator.vendor;
+    const ua = navigator.userAgent || navigator.vendor;
 
-  if (/android/i.test(ua)) {
-    return 'Android';
+    if (/android/i.test(ua)) {
+      return 'Android';
+    }
+
+    if (
+      /iPad|iPhone|iPod/i.test(ua) ||
+      (ua.includes('Mac') && navigator.maxTouchPoints > 1)
+    ) {
+      return 'iOS';
+    }
+
+    return 'Desktop';
   }
-
-  if (
-    /iPad|iPhone|iPod/i.test(ua) ||
-    (ua.includes('Mac') && navigator.maxTouchPoints > 1)
-  ) {
-    return 'iOS';
-  }
-
-  return 'Desktop';
-}
   async checkAndRequest() {
     const os = this.getDeviceOS();
     const permission = Notification.permission;
 
-    if ( os === 'iOS') {
+    if (os === 'iOS') {
       // Show your custom Modal here
       this.utilService.triggerFirebaseFunction(true);
+    }
+  }
+
+  onCreateAccount() {
+    // this.closeSidebarMobile();
+    if (this.createAccount.observed) {
+      this.createAccount.emit();
+    } else {
+      this.router.navigate(['/SignUp']);
+    }
+  }
+
+  onSignIn() {
+    // this.closeSidebarMobile();
+    // debugger;
+    if (this.signIn.observed) {
+      this.signIn.emit();
+    } else {
+      this.router.navigate(['/login']);
     }
   }
 }

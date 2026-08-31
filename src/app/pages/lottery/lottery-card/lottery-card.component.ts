@@ -33,7 +33,7 @@ export class LotteryCardComponent implements OnInit, OnDestroy {
     return status === 'Open'
       ? 'bg-green-600 text-white hover:bg-green-700'
       : status === 'Close'
-        ? 'bg-yellow-500 text-black hover:bg-yellow-600'
+        ? 'bg-cyan-500 text-black hover:bg-sky-600'
         : 'bg-blue-600 text-white hover:bg-blue-700';
   }
 
@@ -89,7 +89,7 @@ export class LotteryCardComponent implements OnInit, OnDestroy {
       } else {
         // Less than a month remaining
         lottery.Status = 'Close';
-        lottery.buttonStyle = 'bg-yellow-500 text-black hover:bg-yellow-600';
+        lottery.buttonStyle = 'bg-cyan-500 text-black hover:bg-sky-600';
       }
     });
   }

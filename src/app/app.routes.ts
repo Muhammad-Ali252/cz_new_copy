@@ -36,6 +36,11 @@ import { kycformComponent } from './pages/landing-page/kyc-form/kyc-form.compone
 import { VerifypaymentstripeComponent } from './pages/verifypaymentstripe/verifypaymentstripe.component';
 import { ViewReferalComponent } from './pages/view-referal/view-referal.component';
 import { VerifyPaymentTaptapComponent } from './pages/verify-payment-taptap/verify-payment-taptap.component';
+import { PrivacyPolicyComponent } from './pages/landing-page/privacy-policy/privacy-policy.component';
+import { QuickGamesComponent } from './pages/quick-games/quick-games.component';
+import { PlayerlevelComponent } from './pages/playerlevel/playerlevel.component';
+import { AccountNewPasswordComponent } from './pages/account-new-password/account-new-password.component';
+import { UnsubmailComponent } from './pages/unsubmail/unsubmail.component';
 export const routes: Routes = [
   // {
   //   path: '',
@@ -43,11 +48,11 @@ export const routes: Routes = [
   //   canActivate: [authGuardGuard],
   // },
   {
-  path: '',
-  pathMatch: 'full',
-  component: LandingPageComponent,
-  canActivate: [authGuardGuard],
-},
+    path: '',
+    pathMatch: 'full',
+    component: LandingPageComponent,
+    canActivate: [authGuardGuard],
+  },
   {
     path: 'ForgotPassword',
     component: ForgotPasswordComponent,
@@ -85,7 +90,8 @@ export const routes: Routes = [
     component: VerifyPaymentTaptapComponent,
   },
   { path: 'Terms&Condition', component: TermsAndConditionsComponent },
-
+  { path: 'Terms&Conditions', component: TermsAndConditionsComponent },
+  { path: 'PrivacyPolicy', component: PrivacyPolicyComponent },
 
   // { path: 'Refund&Cancellation', component: RefundComponent },
 
@@ -96,6 +102,7 @@ export const routes: Routes = [
     children: [
       { path: 'home', component: HomeComponent },
       { path: 'spinner', component: SpinnerComponent },
+      { path: 'player-lvl', component: PlayerlevelComponent },
       // { path: 'spinner', component: SpinnerNewComponent },
       // { path: 'spinner', component: SpinnerNewDesignComponent },
       { path: 'account', component: AccountComponent },
@@ -103,7 +110,12 @@ export const routes: Routes = [
       { path: 'redeem', component: RedeemComponent },
       { path: 'credentials', component: CredentialsComponent },
       { path: 'changePass', component: ChangePasswordComponent },
+        {
+    path: 'ForgotPassword',
+    component: ForgotPasswordComponent,
+  },
       { path: 'Terms&Conditions', component: TermsAndConditionsComponent },
+      { path: 'PrivacyPolicy', component: PrivacyPolicyComponent },
       { path: 'GuideLines', component: Guidelines },
       { path: 'edit-profile', component: EditUserprofileComponent },
       { path: 'profile', component: ProfileComponent },
@@ -111,6 +123,7 @@ export const routes: Routes = [
       { path: 'lottery', component: LotteryListComponent },
       { path: 'lottery-number', component: LotteryNumbersComponent },
       { path: 'SectrechCards', component: SectrechCardListComponent },
+      { path: 'quick-games', component: QuickGamesComponent },
       { path: 'KYCform', component: kycformComponent },
       { path: 'referallist', component: ViewReferalComponent },
 
@@ -120,8 +133,8 @@ export const routes: Routes = [
       { path: 'Roulette', loadComponent: () => import('../app/games/component/Roullet/game-layout/game-layout.component').then(m => m.GameLayoutComponent) },
       { path: 'Mines', loadComponent: () => import('../app/games/component/Mines/mines.component').then(m => m.MinesComponent) },
       { path: 'Plinko', loadComponent: () => import('../app/games/component/Plinko/plinko.component').then(m => m.PlinkoComponent) },
-  // {path: 'StackBuilder', loadComponent: () => import('../app/games/component/stack-builder/stack-builder.component').then(m => m.StackBuilderComponent) },
-  {path: 'Keno', loadComponent: () => import('../app/games/component/keno/keno.component').then(m => m.KenoComponent) },
+      // {path: 'StackBuilder', loadComponent: () => import('../app/games/component/stack-builder/stack-builder.component').then(m => m.StackBuilderComponent) },
+      { path: 'Keno', loadComponent: () => import('../app/games/component/keno/keno.component').then(m => m.KenoComponent) },
       {
         path: 'buy-now/:cardData',
         loadComponent: () =>
@@ -143,6 +156,14 @@ export const routes: Routes = [
   {
     path: 'login',
     component: LoginComponent,
+  },
+  {
+    path: 'account-new-password',
+    component: AccountNewPasswordComponent,
+  },
+  {
+    path: 'checkunsub',
+    component: UnsubmailComponent,
   },
 
   {

@@ -20,8 +20,8 @@ export interface PaymentResponse {
   type: string;
 }
 export interface ComingMessage {
-  UserId: number;
-  SenderId: number;
+  UserId: string;
+  SenderId: string;
   Message: string;
   MessageType: string;
   IsEngaged: boolean;
@@ -32,9 +32,9 @@ export interface ComingMessage {
 }
 
 export interface UserReceive {
-  AgentId: number;
-  UserId: number;
-  SenderId: number;
+  AgentId: string;
+  UserId: string;
+  SenderId: string;
   Message: string;
   SenderName: string;
   MessageType: string;
@@ -65,7 +65,8 @@ import { IconProp } from '@fortawesome/fontawesome-svg-core';
 export interface SpinnerSegment {
   id: string; // unique per wedge
   prize: string; // display label (e.g. '$5' or 'Free Spin')
-  icon: string; // Font Awesome icon reference
+  icon: string; // Font Awesome / ng-icon reference (fallback when no image)
+  image?: string; // optional prize artwork rendered on the wedge
 }
 export interface GameCard {
   id: number;
@@ -81,7 +82,7 @@ export interface Transaction {
   type: 'credit' | 'debit';
 }
 export interface CreateUser {
-  userID: number;
+  userID: string;
   clientId: number;
   firstName: string;
   lastName: string;

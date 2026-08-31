@@ -4,7 +4,7 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'localTime'
 })
 export class LocalTimePipe implements PipeTransform {
-    transform(value: string, format: string = 'MMM d, y, h:mm a'): string {
+    transform(value: string, format: string = 'MMM d, y h:mm a'): string {
         const date = new Date(value + 'Z'); // Ensure the date is treated as UTC
         return new Intl.DateTimeFormat('en-US', {
           year: 'numeric',
@@ -14,6 +14,6 @@ export class LocalTimePipe implements PipeTransform {
           minute: 'numeric',
           hour12: true,
           timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
-        }).format(date);
+        }).format(date).replace(', ', ' ');
       }
 }

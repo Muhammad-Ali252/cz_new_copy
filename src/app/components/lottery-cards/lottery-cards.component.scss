@@ -139,9 +139,9 @@
 
   span {
     display: inline-block;
-    color: #fbd602;
-    text-shadow: -1.5px -1.5px 0 #e34f02, 1.5px -1.5px 0 #e34f02,
-      -1.5px 1.5px 0 #e34f02, 1.5px 1.5px 0 #e34f02, 3px 3px 0px #a33800;
+    color: #00e5ff;
+    text-shadow: -1.5px -1.5px 0 #023e8a, 1.5px -1.5px 0 #023e8a,
+      -1.5px 1.5px 0 #023e8a, 1.5px 1.5px 0 #023e8a, 3px 3px 0px #0a1f33;
     animation: letter-pulse 1.5s infinite;
   }
 
@@ -197,18 +197,18 @@
 // @keyframes hot-text-flicker {
 //   0% {
 //     color: #fff;
-//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #ff6600,
-//       0 0 82px #ff6600, 0 0 92px #ff6600, 0 0 102px #ff6600, 0 0 151px #ff6600;
+//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #00e5ff,
+//       0 0 82px #00e5ff, 0 0 92px #00e5ff, 0 0 102px #00e5ff, 0 0 151px #00e5ff;
 //   }
 //   50% {
 //     color: #ffddba;
-//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #ff6600,
-//       0 0 82px #ff6600, 0 0 92px #ff6600, 0 0 102px #ff6600, 0 0 151px #ff6600;
+//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #00e5ff,
+//       0 0 82px #00e5ff, 0 0 92px #00e5ff, 0 0 102px #00e5ff, 0 0 151px #00e5ff;
 //   }
 //   100% {
 //     color: #fff;
-//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #ff6600,
-//       0 0 82px #ff6600, 0 0 92px #ff6600, 0 0 102px #ff6600, 0 0 151px #ff6600;
+//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #00e5ff,
+//       0 0 82px #00e5ff, 0 0 92px #00e5ff, 0 0 102px #00e5ff, 0 0 151px #00e5ff;
 //   }
 
 // }
@@ -311,13 +311,11 @@
 
 @media screen and (min-width: 768px) {
   .button-active {
-    // background-color: var(--button-back);
-    // cursor: pointer;
-    background: var(--gradient);
-    // background-color: var(--button-back);
+    background: #00b5d8;
+    font-weight: 600;
 
     &:hover {
-      background: var(--gradient);
+      background: #023e8a;
     }
 
     // &:hover {
@@ -423,7 +421,7 @@ button {
 }
 
 .chat {
-  background: var(--gradient);
+  background: #00b5d8;
   position: fixed;
   right: 25px;
   bottom: 25px;
@@ -639,11 +637,13 @@ button {
 }
 
 .btn-header {
-  background: var(--button-back);
+  background: #00b5d8;
+  font-weight: 600;
 }
 
 .game-btn {
-  background: var(--button-back);
+  background: #00b5d8;
+  font-weight: 600;
 }
 
 .download-btn {

@@ -6,6 +6,9 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   PLATFORM_ID,
   ChangeDetectorRef,
+  Input,
+  Output,
+  EventEmitter,
 } from '@angular/core';
 import {
   FormBuilder,
@@ -79,6 +82,9 @@ export class SignupComponent implements OnInit, AfterViewInit {
     special: false,
   };
   showPasswordErrorsOnSubmit: boolean = false;
+  @Input() isPopup = false;
+  @Output() closed = new EventEmitter<void>();
+  @Output() switchToLogin = new EventEmitter<void>();
 
   // slides: Slide[] = [
   //   {
@@ -122,7 +128,7 @@ export class SignupComponent implements OnInit, AfterViewInit {
     private notificationService: NotificationService,
     private musicService: MusicService,
     @Inject(PLATFORM_ID) private platformId: object,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
     this.window = this.isBrowser ? window : null;
@@ -131,30 +137,29 @@ export class SignupComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
+    //   if (isPlatformBrowser(this.platformId)) {
+    //   this.route.queryParamMap.subscribe(params => {
+    //     const referralCode = params.get('refral');
+    //     if (referralCode) {
+    //       sessionStorage.setItem('referralCode', referralCode);
+    //     }
+    //   });
+    // }
+    if (isPlatformBrowser(this.platformId)) {
+      this.route.queryParamMap.subscribe((params) => {
+        // Check for referral code
+        const referralCode = params.get('refral');
+        if (referralCode) {
+          sessionStorage.setItem('referralCode', referralCode);
+        }
 
-  //   if (isPlatformBrowser(this.platformId)) {
-  //   this.route.queryParamMap.subscribe(params => {
-  //     const referralCode = params.get('refral');
-  //     if (referralCode) {
-  //       sessionStorage.setItem('referralCode', referralCode);
-  //     }
-  //   });
-  // }
-  if (isPlatformBrowser(this.platformId)) {
-  this.route.queryParamMap.subscribe(params => {
-    // Check for referral code
-    const referralCode = params.get('refral');
-    if (referralCode) {
-      sessionStorage.setItem('referralCode', referralCode);
+        // Check for ad code (pixel code)
+        const adCode = params.get('ad');
+        if (adCode) {
+          sessionStorage.setItem('adCode', adCode);
+        }
+      });
     }
-
-    // Check for ad code (pixel code)
-    const adCode = params.get('ad');
-    if (adCode) {
-      sessionStorage.setItem('adCode', adCode); 
-    }
-  });
-}
     //    this.loaderService.show(); // Show loader immediately
     // setTimeout(() => {
     //   this.loaderService.hide(); // Hide loader after 2 seconds
@@ -167,59 +172,32 @@ export class SignupComponent implements OnInit, AfterViewInit {
     // Swiper is handled automatically; no additional logic needed
   }
 
-  // private initForm(): void {
-  //   this.signupForm = this.fb.group(
-  //     {
-  //       firstName: ['', Validators.required],
-  //       lastName: ['', Validators.required],
-  //       username: ['', Validators.required],
-  //       email: ['', [Validators.required, Validators.email]],
-  //       password: ['', [Validators.required, passwordValidator()]],
-  //       confirmPassword: ['', Validators.required],
-  //       referralcode: [''],
-  //     },
-  //     { validators: passwordMatchValidator() }
-  //   );
-  // }
   private initForm(): void {
-  // Check for values in storage if in browser
-  let storedReferral = '';
-  let storedAdCode = '';
+    let storedReferral = '';
+    let storedAdCode = '';
 
-  if (isPlatformBrowser(this.platformId)) {
-    storedReferral = sessionStorage.getItem('referralCode') || '';
-    storedAdCode = sessionStorage.getItem('adCode') || ''; 
+    if (isPlatformBrowser(this.platformId)) {
+      storedReferral = sessionStorage.getItem('referralCode') || '';
+      storedAdCode = sessionStorage.getItem('adCode') || '';
+    }
+
+    this.signupForm = this.fb.group(
+      {
+        firstName: ['', [Validators.required, Validators.pattern(/.*\S.*/)]],
+        lastName: ['', [Validators.required, Validators.pattern(/.*\S.*/)]],
+        username: ['', [Validators.required, Validators.pattern(/^\S+$/)]],
+        referralCode: [storedReferral],
+        email: ['', [Validators.required, Validators.email]],
+        password: ['', [Validators.required, passwordValidator()]],
+        confirmPassword: ['', Validators.required],
+        // dobDay: ['', Validators.required],
+        // dobMonth: ['', Validators.required],
+        // dobYear: ['', Validators.required],
+        // gender: ['', Validators.required]
+      },
+      { validators: passwordMatchValidator() },
+    );
   }
-
-  this.signupForm = this.fb.group({
-    firstName: ['', Validators.required],
-    lastName: ['', Validators.required],
-    username: ['', Validators.required],
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, passwordValidator()]],
-    confirmPassword: ['', Validators.required],
-    refferCode: [storedReferral], 
-    ad: [storedAdCode],
-     isAdult: [false, Validators.requiredTrue],
-  },
-{ validators: passwordMatchValidator() });
-}
-//   private initForm(): void {
-//   // Check for the value in session storage if in browser
-//   const storedReferral = isPlatformBrowser(this.platformId) 
-//     ? sessionStorage.getItem('referralCode') 
-//     : '';
-
-//   this.signupForm = this.fb.group({
-//     firstName: ['', Validators.required],
-//     lastName: ['', Validators.required],
-//     username: ['', Validators.required],
-//     email: ['', [Validators.required, Validators.email]],
-//     password: ['', [Validators.required, passwordValidator()]],
-//     confirmPassword: ['', Validators.required],
-//     refferCode: [storedReferral || ''], 
-//   });
-// }
 
   checkPasswordStrength(): void {
     const password = this.signupForm.get('password')?.value || '';
@@ -234,19 +212,19 @@ export class SignupComponent implements OnInit, AfterViewInit {
       const lengthScore = Math.min((password.length - 8) * 5, 30);
       const numbersScore = Math.min(
         (password.match(/[0-9]/g) || []).length * 10,
-        20
+        20,
       );
       const specialScore = Math.min(
         (password.match(/[!@#$%^&*(),.?":{}|<>]/g) || []).length * 10,
-        20
+        20,
       );
       const uppercaseScore = Math.min(
         (password.match(/[A-Z]/g) || []).length * 10,
-        15
+        15,
       );
       const lowercaseScore = Math.min(
         (password.match(/[a-z]/g) || []).length * 10,
-        15
+        15,
       );
 
       this.passwordStrength = Math.min(
@@ -255,7 +233,7 @@ export class SignupComponent implements OnInit, AfterViewInit {
           specialScore +
           uppercaseScore +
           lowercaseScore,
-        100
+        100,
       );
       // if requirements are met, clear the submit-error flag
       this.showPasswordErrorsOnSubmit = false;
@@ -295,7 +273,13 @@ export class SignupComponent implements OnInit, AfterViewInit {
       return;
     }
 
-    const userData: Partial<CreateUser> = this.signupForm.value;
+    const userData: Partial<CreateUser> = {
+      ...this.signupForm.value,
+      refferCode: this.signupForm.get('referralCode')?.value || '',
+      ad: isPlatformBrowser(this.platformId)
+        ? sessionStorage.getItem('adCode') || ''
+        : '',
+    };
     const payload = this.apiPayloadService.createCreateUserPayload(userData);
     this.loaderService.show();
 
@@ -311,9 +295,7 @@ export class SignupComponent implements OnInit, AfterViewInit {
               // this.router.navigate(['/login']);
             });
             this.loaderService.hide();
-          } 
-          
-          else {
+          } else {
             this.loaderService.hide();
             this.handleErrror.handleResponseError(response);
           }
@@ -325,12 +307,13 @@ export class SignupComponent implements OnInit, AfterViewInit {
       });
   }
   openPopup(
-    isGoogleLogin: boolean = false
+    isGoogleLogin: boolean = false,
   ): MatDialogRef<SignUpPopUpComponent> {
     const email = this.signupForm?.get('email')?.value;
     const dialogRef = this.dialog?.open(SignUpPopUpComponent, {
       width: '400px',
       disableClose: true,
+      panelClass: 'otp-verification-dialog',
       data: { email, isGoogleLogin },
     });
 
@@ -361,6 +344,24 @@ export class SignupComponent implements OnInit, AfterViewInit {
       usernameControl?.setValue(usernameValue.replace(/\s/g, ''));
     }
   }
+
+  closeSignup(): void {
+    if (this.isPopup) {
+      this.closed.emit();
+    } else {
+      this.router.navigate(['/']);
+    }
+  }
+
+  openLoginPopup(event: Event): void {
+    event.preventDefault();
+    if (this.isPopup) {
+      this.switchToLogin.emit();
+    } else {
+      this.router.navigate(['/login']);
+    }
+  }
+
   trackByFn(index: number, slide: Slide): string {
     return `${slide.id}-${index}`;
   }
@@ -378,8 +379,8 @@ export class SignupComponent implements OnInit, AfterViewInit {
 
   continueWithGoogle() {
     const clientId =
-      '996395306309-6amafcbh3p6faflbmhgmfa4ish1vt3b6.apps.googleusercontent.com';
-  const redirectUri = 'https://highrollers.game/login';
+      '82005628910-okvh7gp35sgdt486ms0bljnq88kojssv.apps.googleusercontent.com';
+    const redirectUri = 'https://casinoze.com/login'
     const responseType = 'id_token';
     const scope = 'openid email profile';
     const nonce = this.generateNonce();
@@ -433,7 +434,7 @@ export class SignupComponent implements OnInit, AfterViewInit {
         (error) => {
           this.loaderService.hide();
           this.handleErrror.handleHttpError(error);
-        }
+        },
       );
   }
 

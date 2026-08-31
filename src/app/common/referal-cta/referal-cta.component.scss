@@ -1,26 +1,26 @@
 // Exact colors from your screenshot
 $neon-primary: #00e5ff; // The bright electric cyan
-$border-base: #004d53;  // The darker teal border base
+$border-base: #004d53; // The darker teal border base
 
 .neon-container {
   // 1. The main border color
   border: 1.8px solid $border-base;
-  
+
   // 2. The multi-layered glow to match the screenshot
   // - Inset 1: Subtle inner glow to lift the image off the background
   // - Shadow 2: Sharp core neon line glow
   // - Shadow 3: Wide atmospheric bloom
-  // box-shadow: 
-  //   inset 0 0 12px rgba($neon-primary, 0.15), 
-  //   0 0 8px rgba($neon-primary, 0.4),          
-  //   0 0 20px rgba($neon-primary, 0.2);         
+  // box-shadow:
+  //   inset 0 0 12px rgba($neon-primary, 0.15),
+  //   0 0 8px rgba($neon-primary, 0.4),
+  //   0 0 20px rgba($neon-primary, 0.2);
 
   // 3. To get that "highlight" at the top center like the image:
   // We use a pseudo-element for the glossy top-edge reflection
   &::before {
     content: "";
     position: absolute;
-    top: -1.8px; 
+    top: -1.8px;
     left: 20%;
     right: 20%;
     height: 2px;
@@ -35,11 +35,11 @@ $border-base: #004d53;  // The darker teal border base
   // &:hover {
   //   border-color: rgba($neon-primary, 0.8);
   //   transform: scale(1.02); // Slight pop-out effect
-  //   box-shadow: 
+  //   box-shadow:
   //     inset 0 0 20px rgba($neon-primary, 0.25),
   //     0 0 15px rgba($neon-primary, 0.6),
   //     0 0 35px rgba($neon-primary, 0.3);
-      
+
   //   &::before {
   //     left: 10%;
   //     right: 10%;
@@ -54,12 +54,16 @@ $border-base: #004d53;  // The darker teal border base
   object-position: center;
   border-radius: inherit; //extra
 }
+
 .button-active {
-  background: var(--button-back);
+  background: #00b5d8;
+  font-weight: 600;
+
   &:hover {
-    background: var(--gradient);
+    background: #023e8a;
   }
 }
+
 .mobile {
   z-index: 998;
   top: 0rem;
@@ -68,44 +72,53 @@ $border-base: #004d53;  // The darker teal border base
   overflow-y: scroll;
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
+
 .mobile.hidden {
   transform: translateX(-100%);
   opacity: 0;
 }
+
 .mobile.visible {
   transform: translateX(0);
   opacity: 1;
 }
+
 .hello {
   cursor: pointer;
 }
+
 .profile {
   // margin-top: 3rem;
 }
+
 @-webkit-keyframes animatetop {
   from {
     transform: translateX(0);
     /* Start from below */
     opacity: 0;
   }
+
   to {
     transform: translateX(0);
     /* Move to final position */
     opacity: 1;
   }
 }
+
 @keyframes animatetop {
   from {
     transform: translateX(0);
     /* Start from below */
     opacity: 0;
   }
+
   to {
     transform: translateX(0);
     /* Move to final position */
     opacity: 1;
   }
 }
+
 @media (max-width: 800px) {
   .mobile {
     z-index: 999;
@@ -116,24 +129,30 @@ $border-base: #004d53;  // The darker teal border base
     animation-duration: 0.4s;
     // opacity: 0;
   }
+
   .mobile-overlay {
     // opacity: 0;
   }
 }
+
 /* Common sidebar item style */
 .sidebar-item {
   @apply flex items-center w-full h-12 px-3 gap-7 text-gray-400 relative transition-all duration-300;
 }
+
 .sidebar-item img {
   @apply w-8 h-8;
 }
+
 .sidebar-item span {
   @apply ml-2 text-base font-medium;
 }
+
 /* Active state (ribbon effect) */
 .sidebar-item.active {
   @apply text-white font-semibold;
 }
+
 .sidebar-item.active::before {
   content: "";
   position: absolute;
@@ -142,13 +161,14 @@ $border-base: #004d53;  // The darker teal border base
   height: 100%;
   /* full height */
   width: calc(100% - 0.5rem);
-  border: 3px solid #2EE4E8;
+  border: 3px solid #90E0EF;
   border-right: 20px solid transparent;
   border-radius: 6px 0 0 6px;
   /* thoda aur smooth */
 }
+
 .booderr {
-  border-right: 1px solid #2EE4E8;
+  border-right: 1px solid #90E0EF;
 }
 
 
@@ -158,7 +178,7 @@ $border-base: #004d53;  // The darker teal border base
 
 
 .bonus-strip {
-  background: linear-gradient(90deg, rgba(0, 229, 255, 0.08), rgba(0, 0, 0, 0.6));
+  background: linear-gradient(90deg, rgba(255, 213, 79, 0.08), rgba(0, 0, 0, 0.6));
   backdrop-filter: blur(6px);
   border-radius: 14px;
 }
@@ -172,16 +192,16 @@ $border-base: #004d53;  // The darker teal border base
   justify-content: center;
   border-radius: 10px;
 
-  background: rgba(125, 231, 229, 0.1);
-  border: 1px solid rgba(125, 231, 229, 0.3);
+  background: rgba(255, 213, 79, 0.1);
+  border: 1px solid rgba(255, 213, 79, 0.4);
 
   font-size: 18px;
 }
 
 /* Button */
 .claim-btn {
-  background: linear-gradient(135deg, #7de7e5, #00e5ff);
-  color: black;
+  background: #00b5d8;
+  color: #0A1F33;
   font-weight: 600;
   padding: 8px 14px;
   border-radius: 8px;
@@ -190,7 +210,7 @@ $border-base: #004d53;  // The darker teal border base
   transition: all 0.25s ease;
   white-space: nowrap;
 
-  box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+  box-shadow: 0 0 10px rgba(255, 213, 79, 0.4);
 
   &:hover {
     transform: scale(1.05);
@@ -236,22 +256,23 @@ $text-gray: #ccc;
   cursor: pointer;
   transition: 0.3s ease;
   background:
-  linear-gradient(
-      to bottom right,
-      #61ebf0 0%,
-      #103847 30%);
-  background-color: rgba(46, 142, 255, 0.2);
+    linear-gradient(to bottom right,
+      #90E0EF 0%,
+      #E99F30 30%);
+  background-color: rgba(255, 213, 79, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
   border: none;
-  padding: 2px; /* Gradient Border Thickness */
+  padding: 2px;
+  /* Gradient Border Thickness */
   width: 100%;
-  
-  &:hover, &:focus {
-    background-color: #03B1B6;
-    box-shadow: 0 0 15px #0D2E3B;
+
+  &:hover,
+  &:focus {
+    background-color: #EBA030;
+    box-shadow: 0 0 15px rgba(255, 213, 79, 0.4);
     outline: none;
   }
 }
@@ -259,7 +280,8 @@ $text-gray: #ccc;
 .btn-new-inner {
   width: 100%;
   height: 100%;
-  border-radius: 11px; /* Inner Background */
+  border-radius: 11px;
+  /* Inner Background */
   background-color: #1a1a1a;
   display: flex;
   align-items: center;
@@ -285,76 +307,132 @@ $text-gray: #ccc;
 }
 
 /* --- Modal Layout Styling --- */
-.modal-overlay {
-  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-  background: rgba(0, 0, 0, 0.85);
-  display: flex; justify-content: center; align-items: center;
-  z-index: 1000;
-  backdrop-filter: blur(5px);
-}
-.modal-gradient-wrapper {
-  background: linear-gradient(135deg, #61ebf0 0%, #103847 100%);
-  padding: 2px; /* This creates the thickness of your border */
-  border-radius: 18px; /* Slightly larger than the inner card */
-  width: 90%; 
-  max-width: 500px;
-}
+// .modal-overlay {
+//   position: fixed;
+//   top: 0;
+//   left: 0;
+//   width: 100vw;
+//   height: 100vh;
+//   background: rgba(0, 0, 0, 0.85);
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   z-index: 1000;
+//   backdrop-filter: blur(5px);
+// }
+
+// .modal-gradient-wrapper {
+//   background: linear-gradient(135deg, #90E0EF 0%, #E99F30 100%);
+//   padding: 2px;
+//   /* This creates the thickness of your border */
+//   border-radius: 18px;
+//   /* Slightly larger than the inner card */
+//   width: 90%;
+//   max-width: 500px;
+// }
 
 /* The actual modal content */
-.modal-card {
-  background: #1a1a1a; /* Must be solid to cover the wrapper's background */
-  border-radius: 16px; /* Should be 1-2px smaller than wrapper to look flush */
-  padding: 30px;
-  color: #fff;
-  position: relative;
-  /* Remove the old border property from here */
-  border: none;
+// .modal-card {
+//   background: #1a1a1a;
+//   border-radius: 16px;
+//   padding: 30px;
+//   color: #fff;
+//   position: relative;
+//   border: none;
+//   .close-btn {
+//     position: absolute;
+//     top: 15px;
+//     right: 15px;
+//     background: none;
+//     border: none;
+//     color: $text-white;
+//     cursor: pointer;
+//     font-size: 1.2rem;
+//   }
 
-  .close-btn { 
-    position: absolute; top: 15px; right: 15px; 
-    background: none; border: none; color: $text-white; 
-    cursor: pointer; font-size: 1.2rem;
-  }
+//   .title {
+//     color: #ffff;
+//     text-align: center;
+//     margin-bottom: 25px;
+//     letter-spacing: 1px;
+//     font-size: 30px;
+//   }
 
-  .title { 
-    color:#ffff;
-     text-align: center;
-      margin-bottom: 25px; 
-      letter-spacing: 1px;
-      font-size: 30px;
-  }
+//   .link-wrapper {
+//     display: flex;
+//     gap: 10px;
+//     margin-bottom: 25px;
 
-  .link-wrapper {
-    display: flex; gap: 10px; margin-bottom: 25px;
-    input { 
-      flex: 1; background: #000; border: 1px solid #333; 
-      color: $text-gray; padding: 12px; border-radius: 11px; 
-    }
-  }
+//     input {
+//       flex: 1;
+//       background: #000;
+//       border: 1px solid #90E0EF;
+//       color: $text-gray;
+//       padding: 12px;
+//       border-radius: 11px;
+//     }
+//   }
 
-  .rules-box {
-    background: rgba(255, 255, 255, 0.03); padding: 20px; 
-    border-radius: 10px; border: 1px solid #333;
-    h3 { margin: 0; color: $text-white; text-align: center; font-size: 1rem; }
-    .subtitle { text-align: center; color: #ffff; font-weight: bold; margin-bottom: 15px; }
-  }
+//   .rules-box {
+//     background: rgba(255, 255, 255, 0.03);
+//     padding: 20px;
+//     border-radius: 10px;
+//     border: 1px solid #90E0EF;
 
-  .steps-container {
-    display: flex; flex-direction: column; gap: 10px;
-    .step { display: flex; align-items: center; gap: 15px; font-size: 0.9rem; color: $text-gray; }
-    .step-number { 
-      background: $gold-primary; color: #000; 
-      width: 24px; height: 24px; border-radius: 50%; 
-      display: flex; justify-content: center; align-items: center; 
-      font-weight: bold; flex-shrink: 0;
-    }
-  }
-}
+//     h3 {
+//       margin: 0;
+//       color: $text-white;
+//       text-align: center;
+//       font-size: 1rem;
+//     }
+
+//     .subtitle {
+//       text-align: center;
+//       color: #ffff;
+//       font-weight: bold;
+//       margin-bottom: 15px;
+//     }
+//   }
+
+//   .steps-container {
+//     display: flex;
+//     flex-direction: column;
+//     gap: 10px;
+
+//     .step {
+//       display: flex;
+//       align-items: center;
+//       gap: 15px;
+//       font-size: 0.9rem;
+//       color: $text-gray;
+//     }
+
+//     .step-number {
+//       background: #90E0EF;
+//       color: #000;
+//       width: 24px;
+//       height: 24px;
+//       border-radius: 50%;
+//       display: flex;
+//       justify-content: center;
+//       align-items: center;
+//       font-weight: bold;
+//       flex-shrink: 0;
+//     }
+//   }
+// }
 
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .animate-floating {
@@ -363,6 +441,251 @@ $text-gray: #ccc;
 
 .animate-floating:hover {
   animation-play-state: paused;
-  transform: scale(1.05); /* Optional: slight zoom effect on hover */
+  transform: scale(1.05);
+  /* Optional: slight zoom effect on hover */
   transition: transform 0.2s ease;
+}
+
+
+
+
+
+
+/* ==========================================================================
+   Premium Dark Theme Variables (Matching "Add Funds")
+   ========================================================================== */
+$theme-bg-main: #0e2b4d;       // Deep dark navy canvas background (matches Add Funds modal)
+$theme-bg-field: #0b0f1a;      // Darker slate for nested cards, containers, and inputs
+$theme-border: rgba(0, 181, 216, 0.18); // Thin, crisp theme line border
+$theme-border-light: #00b5d8;  // Focus highlight color for borders
+$text-main: #ffffff;           // Pure white text for headings and prominence
+$text-muted: #94a3b8;          // Soft muted slate gray for secondary labels and steps
+$accent-color: #00b5d8;        // Site accent cyan for metrics and top highlight reflection
+
+/* Universal Accent Color Class Helper */
+.text-accent-color {
+  color: $accent-color !important;
+}
+
+/* ==========================================================================
+   Modal Main Layout & Mechanics
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(5, 7, 10, 0.85); /* Deep backdrop tint */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+}
+
+/* Slim invisible wrapper maintaining layout constraints */
+.modal-gradient-wrapper {
+  padding: 1px; 
+  width: 90%;
+  max-width: 500px;
+}
+
+/* ==========================================================================
+   The Modal Card Component
+   ========================================================================== */
+.modal-card {
+  background: $theme-bg-main;
+  border: 1px solid $theme-border;
+  border-radius: 16px;
+  padding: 30px;
+  color: $text-main;
+  position: relative;
+  overflow-x: hidden; /* CRUCIAL: Clips the top gold reflection to the border-radius */
+  overflow-y: auto;
+  max-height: 90vh;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+
+  @media (max-width: 480px) {
+    padding: 18px;
+  }
+
+  /* --- The Cyan Top-Border Reflection Highlight --- */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1.5px; /* Ultra thin, realistic metallic stroke */
+    background: linear-gradient(
+      90deg,
+      transparent 10%,
+      rgba($accent-color, 0.3) 30%,
+      $accent-color 50%,
+      rgba($accent-color, 0.3) 70%,
+      transparent 90%
+    );
+    z-index: 10;
+  }
+
+  /* --- Close Button Top Right --- */
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: $text-muted;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 20;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: $text-main;
+    }
+  }
+
+  /* --- Header Config --- */
+  .title {
+    color: $text-main;
+    text-align: left;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    letter-spacing: -0.5px;
+  }
+
+  /* --- Field Row (Input + Copy Button Grid) --- */
+  .link-wrapper {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+
+    input {
+      flex: 1;
+      background: #090c12; /* Deeply inset field background color */
+      border: 1px solid $theme-border;
+      color: $text-main;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+
+      &:focus {
+        outline: none;
+        border-color: $theme-border-light;
+      }
+    }
+  }
+
+  /* --- Rules Panel Content --- */
+  .rules-box {
+    background: $theme-bg-field;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid $theme-border;
+    margin-bottom: 25px;
+
+    h3 {
+      margin: 0 0 6px 0;
+      color: $text-main;
+      text-align: left;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      text-align: left;
+      color: $text-muted;
+      font-size: 0.9rem;
+      font-weight: normal;
+      margin-bottom: 20px;
+    }
+  }
+
+  /* --- Steps List Block --- */
+  .steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: $text-muted;
+      line-height: 1.4;
+    }
+
+    .step-number {
+      background: rgba(0, 181, 216, 0.12);
+      color: $accent-color;
+      border: 1px solid rgba(0, 181, 216, 0.35);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+   Action & Layout Buttons Style
+   ========================================================================== */
+.btn-new {
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: $accent-color;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(0, 181, 216, 0.2);
+
+  &:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 4px 16px rgba(0, 181, 216, 0.35);
+  }
+}
+
+.btn-new-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #023e8a;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  padding: 12px 20px;
+}
+
+/* Buttons Structural Alterations */
+.copy-btn-wrapper {
+  max-width: 120px;
+  .btn-new-inner { padding: 0 10px; }
+}
+
+.cta-btn-wrapper {
+  margin-top: 15px;
 }

@@ -15,10 +15,13 @@ import {
 import {
   provideHttpClient,
   withFetch,
+  withInterceptors,
   HttpTransferCacheOptions,
 } from '@angular/common/http';
 import { provideToastr } from 'ngx-toastr';
 import { provideServiceWorker } from '@angular/service-worker';
+import { clockDriftRetryInterceptor } from './Services/clock-drift-retry.interceptor';
+import { httpErrorInterceptor } from './Services/interceptors/http-error.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -29,11 +32,14 @@ export const appConfig: ApplicationConfig = {
         includePostRequests: true,
       }),
     ),
-    provideHttpClient(withFetch()),
+    provideHttpClient(
+      withFetch(),
+      withInterceptors([clockDriftRetryInterceptor, httpErrorInterceptor]),
+    ),
     provideToastr({}),
-    provideServiceWorker('ngsw-worker.js', {
-      enabled: true,
-      registrationStrategy: 'registerImmediately',
-    }),
+    // provideServiceWorker('ngsw-worker.js', {
+    //   enabled: true,
+    //   registrationStrategy: 'registerImmediately',
+    // }),
   ],
 };

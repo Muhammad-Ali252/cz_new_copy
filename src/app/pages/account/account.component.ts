@@ -160,6 +160,8 @@ export class AccountComponent {
 
   offerOnGame: number = 0;
   upToScore: number = 0;
+  selectedWallet: 'main' | 'bonus' = 'main';
+  promoCode: string = '';
   user = faUser;
   lock = faLock;
   openAddScoreModal(GameName: any): void {
@@ -278,8 +280,8 @@ export class AccountComponent {
     }
   }
 
-  getCustomerID(): number | null {
-    return Number(localStorage.getItem('customerId'));
+  getCustomerID(): string | null {
+    return localStorage.getItem('customerId');
   }
 
   //////////////////////////////////For Non PlayerName Games Modal
@@ -306,6 +308,18 @@ export class AccountComponent {
 
     // 3.
     const gameId = selectedGame ? selectedGame.GameId : 0;
+
+           // 1
+    const bisPlayerData = localStorage.getItem('bis_data');
+    const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
+
+    // 2.
+    const selectedplayer = playerList.find(
+      (player: any) => player.GameName === this.gameName,
+    );
+
+    // 3.
+    const panelId = selectedplayer ? selectedplayer.PanelId : 0;
     return {
       gameName: this.gameName || 0,
       gameId: gameId, // <-- New Field Added
@@ -318,8 +332,11 @@ export class AccountComponent {
       source: `AddScore,${this.gameName}`,
       totalScore: this.updatedGivenScore.toString(),
       bonus: '0',
+          requestType: this.selectedWallet === 'bonus' ? '2' : '1',
+      panelId:panelId
     };
   }
+
   tCode: string = '';
   addedScore: any;
   PalyerSubmit() {
@@ -436,6 +453,11 @@ export class AccountComponent {
     }
   }
 
+  changePasswordForAccount(details: any) {
+    localStorage.setItem('autoOpenChangePassword', 'true');
+    this.redirectionToCredentials(details);
+  }
+
   selectedPlayerId: number = 0;
   captchaCode: any;
   gameName?: any;
@@ -491,6 +513,19 @@ export class AccountComponent {
   getGameImage(gameName: string): string {
     const game = this.games.find((g: any) => g.name === gameName);
     return game ? game.image : ''; // Return empty string if no game is found
+  }
+
+  resolveGame(gameName: string): any {
+    const game = this.games.find((g: any) => g.name === gameName);
+    if (game) return game;
+    const systemGame = this._gameService.SystemGames.find((g: any) => g.name === gameName);
+    if (systemGame) return systemGame;
+    return {
+      name: gameName,
+      image: this.getGameImage(gameName),
+      bgclr: '#00B5D8',
+      color2: '#023E8A',
+    };
   }
 
   // filter section
@@ -720,22 +755,32 @@ export class AccountComponent {
     }
   }
   showScorePayload() {
-    // 1.
-    const bisOfferData = localStorage.getItem('bis_offer');
-    const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
-
+    // // 1.
+    // const bisOfferData = localStorage.getItem('bis_offer');
+    // const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
+    // // 2.
+    // const selectedGame = offerList.find(
+    //   (game: any) => game.GameName === this.gameName,
+    // );
+    // // 3.
+    // const gameId = selectedGame ? selectedGame.GameId : 0;
+    // panel id logic
+    // 1
+    const bisPlayerData = localStorage.getItem('bis_data');
+    const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
     // 2.
-    const selectedGame = offerList.find(
-      (game: any) => game.GameName === this.gameName,
+    const selectedplayer = playerList.find(
+      (player: any) => player.GameName === this.gameName,
     );
-
     // 3.
-    const gameId = selectedGame ? selectedGame.GameId : 0;
+    const gameId = selectedplayer ? selectedplayer.systemgameid : 0;
+    const panelId = selectedplayer ? selectedplayer.PanelId : 0;
     return {
       gameName: this.gameName || 0,
       gameId: gameId,
       customerID: this.getCustomerID()?.toString(),
       playerID: this.selectedPlayerId || 0,
+      panelId: panelId
     };
   }
   isScoreLoading: boolean = false;
@@ -749,7 +794,7 @@ export class AccountComponent {
       .subscribe(
         (response) => {
           if (response && response.responseCode === 200) {
-            this.currentScore = response?.data;
+           this.currentScore = Math.floor(Number(response?.data?.score ?? 0));
             this.isScoreLoading = false;
           } else {
             this.ErrorHandle.handleResponseError(response);

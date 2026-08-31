@@ -75,3 +75,29 @@
   &.yellow span:last-child { color: #aeb8e8; }
   &.green span:last-child { color: #b9c7ff; }
 }
+
+@media (max-width: 480px) {
+  .modal-content {
+    min-width: 0;
+    width: 92vw;
+  }
+  .modal-header {
+    padding: 0.85rem 1rem;
+    font-size: 1.05rem;
+  }
+  .modal-table {
+    padding: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .modal-content {
+    width: 94vw;
+  }
+  .modal-row {
+    font-size: 0.85rem;
+  }
+  .modal-table-header {
+    font-size: 0.85rem;
+  }
+}
