@@ -65,16 +65,13 @@
         >
       </div>
       <p class="card-sublabel">BONUS BALANCE</p>
-      <div class="card-bonus-footer">
-        <div class="bonus-footer-item">
-          <p class="card-sublabel">REDEMPTION RATE</p>
-          <span class="bonus-rate">10%</span>
-        </div>
-        <div class="bonus-footer-item bonus-footer-status">
-          <p class="card-sublabel">STATUS</p>
-          <span class="bonus-status">Active</span>
-        </div>
-      </div>
+      <button
+        class="btn-move-bonus"
+        [disabled]="totalBonusBalance <= 0"
+        (click)="openMoveToWalletModal()"
+      >
+        <span class="btn-icon">⇄</span> MOVE TO WALLET
+      </button>
     </div>
   </div>
 
@@ -446,16 +443,13 @@
         >
       </div>
       <p class="card-sublabel">BONUS BALANCE</p>
-      <div class="card-bonus-footer">
-        <div class="bonus-footer-item">
-          <p class="card-sublabel">REDEMPTION RATE</p>
-          <span class="bonus-rate">10%</span>
-        </div>
-        <div class="bonus-footer-item bonus-footer-status">
-          <p class="card-sublabel">STATUS</p>
-          <span class="bonus-status">Active</span>
-        </div>
-      </div>
+      <button
+        class="btn-move-bonus"
+        [disabled]="totalBonusBalance <= 0"
+        (click)="openMoveToWalletModal()"
+      >
+        <span class="btn-icon">⇄</span> MOVE TO WALLET
+      </button>
     </div>
   </div>
 
@@ -1142,6 +1136,98 @@
         class="rej-confirm"
       >
         Confirm Cancel
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MOVE BONUS TO WALLET MODAL ==================== -->
+<div
+  *ngIf="showMoveToWalletModal"
+  class="modal-overlay"
+  (click)="closeMoveToWalletModal()"
+>
+  <div class="move-box modal slide-up" (click)="$event.stopPropagation()">
+    <div class="move-head">
+      <h3 class="move-title">
+        <span class="move-title-icon">🎁</span> Move Bonus to Wallet
+      </h3>
+      <button class="modal-x" (click)="closeMoveToWalletModal()">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+    <div class="move-body">
+      <p class="move-desc">
+        Move your bonus balance to your main wallet balance.
+      </p>
+
+      <div class="form-group-m">
+        <label class="form-lbl">Bonus Balance</label>
+        <div class="move-amount-wrap">
+          <span class="move-amount-prefix">$</span>
+          <input
+            type="text"
+            [value]="integerBonusBalance"
+            readonly
+            class="move-amount-input"
+          />
+        </div>
+      </div>
+
+      <p class="move-hint" *ngIf="redeemPercentageOnBonusWallet > 0">
+        You will get <strong>{{ redeemPercentageOnBonusWallet }}%</strong> of
+        your bonus balance in your main wallet upon moving —
+        <span class="move-hint-amount">${{ bonusRedeemableAmount }}</span>
+      </p>
+    </div>
+    <div class="move-foot">
+      <button (click)="closeMoveToWalletModal()" class="rej-back">
+        Cancel
+      </button>
+      <button
+        (click)="moveBonusToWallet()"
+        [disabled]="isMovingBonusBalance || totalBonusBalance <= 0"
+        class="move-confirm"
+      >
+        {{ isMovingBonusBalance ? "Moving..." : "Move to Main Wallet" }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== RESET LIMIT MODAL ==================== -->
+<div
+  *ngIf="showResetLimitModal"
+  class="modal-overlay"
+  (click)="showResetLimitModal = false"
+>
+  <div class="reset-box modal slide-up" (click)="$event.stopPropagation()">
+    <div class="reset-head">
+      <h3 class="reset-title">
+        <span class="reset-pulse-dot"></span> Reset Limit Request
+      </h3>
+      <button class="modal-x" (click)="showResetLimitModal = false">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+    <div class="reset-body">
+      <div class="reset-alert">
+        <div class="reset-alert-icon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <p class="reset-alert-text">
+          Pay
+          <span class="reset-alert-amount">${{ thirtyPercentLimit }}</span>
+          to reset your withdraw limit.
+        </p>
+      </div>
+    </div>
+    <div class="reset-foot">
+      <button (click)="showResetLimitModal = false" class="rej-back">
+        Close
+      </button>
+      <button (click)="handleResetLimitProceed()" class="reset-confirm">
+        OK
       </button>
     </div>
   </div>

@@ -198,6 +198,16 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   public totalBalance = 0;
   public totalBonusBalance = 0;
 
+  // Move bonus balance to main wallet
+  showMoveToWalletModal = false;
+  isMovingBonusBalance = false;
+
+  // Customer level based withdraw limit / reset
+  customerWithdrawLimit: number | null = null;
+  thirtyPercentLimit: number | null = null;
+  redeemPercentageOnBonusWallet: number = 0;
+  showResetLimitModal: boolean = false;
+
   get privateValue(): number {
     return this.totalBalance;
   }
@@ -420,6 +430,165 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     this.tipAmount = 0;
     this.accountInfo = '';
     this.Customertag = '';
+    this.showResetLimitModal = false;
+    this.getCustomerLevelLimits();
+  }
+
+  // Fetches the customer's active level to derive their withdraw limit,
+  // the 15% fee to reset that limit, and their bonus->wallet redeem rate.
+  getCustomerLevelLimits() {
+    const customerId = localStorage.getItem('customerId');
+    if (!customerId) {
+      return;
+    }
+
+    this.apiCallService
+      .GetCallWithToken(`Customer/GetCustomerLevel?CustomerId=${customerId}`)
+      .subscribe({
+        next: (response: any) => {
+          if (response && response.responseCode === 200 && response.data) {
+            const data = response.data;
+            const playerLevel = data.playerLevel;
+
+            if (playerLevel && data.levels) {
+              const activeLevel = data.levels.find(
+                (l: any) =>
+                  l.LevelName?.trim().toLowerCase() ===
+                  playerLevel.trim().toLowerCase(),
+              );
+
+              if (activeLevel) {
+                this.customerWithdrawLimit = activeLevel.WithdrawLimit;
+                this.thirtyPercentLimit = +(
+                  activeLevel.WithdrawLimit * 0.15
+                ).toFixed(2);
+                this.redeemPercentageOnBonusWallet =
+                  +(
+                    activeLevel.RedeemPercentageOnBonusWallet ??
+                    activeLevel.redeemPercentageOnBonusWallet
+                  ) || 0;
+              }
+            }
+          }
+        },
+        error: (error: any) => {
+          this.handleError.handleHttpError(error);
+        },
+      });
+  }
+
+  // ==================== Move Bonus to Wallet ====================
+  openMoveToWalletModal() {
+    this.showMoveToWalletModal = true;
+    this.getCustomerLevelLimits();
+  }
+
+  closeMoveToWalletModal() {
+    this.showMoveToWalletModal = false;
+  }
+
+  get bonusRedeemableAmount(): string {
+    if (!this.redeemPercentageOnBonusWallet || this.totalBonusBalance <= 0) {
+      return '0';
+    }
+    return (
+      (this.totalBonusBalance * this.redeemPercentageOnBonusWallet) /
+      100
+    ).toFixed(2);
+  }
+
+  moveBonusToWallet() {
+    const customerId = this.getCustomerID();
+
+    if (!customerId) {
+      this.toastr.error(
+        'Customer ID not found. Please log in again.',
+        'Error',
+      );
+      return;
+    }
+
+    if (this.totalBonusBalance <= 0) {
+      this.toastr.info(
+        'You have no bonus balance to move.',
+        'Insufficient Bonus Balance',
+      );
+      return;
+    }
+
+    this.isMovingBonusBalance = true;
+    this.loaderService.show();
+
+    const apiUrl = `Wallet/TransferBonusBalanceToTotalBalance?CustomerID=${customerId}`;
+
+    this.apiCallService
+      .PostCallWithToken({}, apiUrl)
+      .subscribe({
+        next: (response: any) => {
+          this.isMovingBonusBalance = false;
+          this.loaderService.hide();
+
+          if (response && response.responseCode === 200) {
+            this.toastr.success(
+              response.responseMessage ||
+                'Bonus balance moved to your wallet successfully!',
+              'Success',
+            );
+            this.showMoveToWalletModal = false;
+            this.getWalletBalance();
+            this.loaderService?.triggerWalletFunction();
+          } else {
+            this.handleError.handleResponseError(response);
+          }
+        },
+        error: (error: any) => {
+          this.isMovingBonusBalance = false;
+          this.loaderService.hide();
+          this.handleError.handleHttpError(error);
+        },
+      });
+  }
+
+  // ==================== Reset Withdraw Limit ====================
+  handleResetLimitProceed() {
+    const customerId = localStorage.getItem('customerId');
+
+    if (!customerId) {
+      this.toastr.error(
+        'Customer ID not found. Please log in again.',
+        'Error',
+      );
+      return;
+    }
+
+    this.loaderService.show();
+
+    const apiUrl = `WalletRequest/ProcessLimitResetAsync?CustomerId=${customerId}`;
+
+    this.apiCallService
+      .PostCallWithToken({}, apiUrl)
+      .subscribe({
+        next: (response: any) => {
+          this.loaderService.hide();
+
+          if (response && response.responseCode === 200) {
+            this.toastr.success(
+              response.responseMessage ||
+                'Limit reset request processed successfully!',
+              'Success',
+            );
+            this.showResetLimitModal = false;
+            this.getCustomerLevelLimits();
+            this.getWalletBalance();
+          } else {
+            this.handleError.handleResponseError(response);
+          }
+        },
+        error: (error: any) => {
+          this.loaderService.hide();
+          this.handleError.handleHttpError(error);
+        },
+      });
   }
 
   selectWithdrawMethod(method: any) {
@@ -1064,7 +1233,21 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
             this.loaderService.hide();
             this.loaderService?.triggerWalletFunction();
           } else {
-            this.handleError.handleResponseError(response);
+            if (
+              response &&
+              response.errorMessage &&
+              response.errorMessage.toLowerCase().includes('withdrawal limit')
+            ) {
+              this.toastr.warning(
+                'Please reset your level limits to withdraw more.',
+                'Limit Reached',
+              );
+              this.showwithdrawModal = false;
+              this.getCustomerLevelLimits();
+              this.showResetLimitModal = true;
+            } else {
+              this.handleError.handleResponseError(response);
+            }
             this.loaderService.hide();
           }
         },
