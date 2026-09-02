@@ -25,7 +25,7 @@ export const paymentTypes: Record<string, PaymentType> = {
     name: 'CashApp1',
   },
   Square: {
-    ApiName: 'AuthorizeNet',
+    ApiName: 'square,card',
     bg_image: 'https://cmax-2.pages.dev/assets/payments/master.png',
     name: 'Card',
   },
