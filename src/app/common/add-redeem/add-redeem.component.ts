@@ -189,29 +189,8 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
   isShowManualEntry: boolean = true;
   isAcountDropDownSelected: boolean = false;
 
-  // submitRedeem() {
-  //   if (this.redeemForm.valid) {
-  //     if(this.currentScore === '' || this.currentScore === null || this.currentScore === undefined){
-  //     this.toastr.warning(
-  //       'Get Current Score to complete Redeem Request.'
-  //     );
-  //     }
-  //   else if (Number(this.redeemForm.get('score')?.value) > Number(this.currentScore)) {
-  //     this.toastr.warning(
-  //       `Score must not exceed your current score. Your current score is ${this.currentScore}. Entered score: ${this.redeemForm.get('score')?.value}`
-  //     );
-  //   }
-  //     else{
-  //     this.addRedeemRequest();
-  //     this.closeModal();
-  //     }
 
-  //   } else {
-  //     this.redeemForm.markAllAsTouched();
-  //   }
-  // }
-
-  submitRedeem() {
+  submitRedeem(isBonus: boolean = false) {
       if (
         this.currentScore === '' ||
         this.currentScore === null ||
@@ -221,38 +200,43 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
         return;
       }
 
-      if (this.currentScore === 0) {
-  this.toastr.warning('Score must be greater than zero to redeem request.');
-  return;
-}
-
-      // const enteredScore = Number(this.currentScore);
-      // const currentScoreNum = Number(this.currentScore);
-      // const eligibleScoreNum = Number(this.eligibleScore);
+      const enteredScore = Number(this.currentScore);
+      const currentScoreNum = Number(this.currentScore);
+      const eligibleScoreNum = Number(this.eligibleScore);
 
       // Check if entered score exceeds current score
-      // if (enteredScore > currentScoreNum) {
-      //   this.toastr.warning(
-      //     `Score must not exceed your current score. Your current score is ${this.currentScore}. Entered score: ${enteredScore}`,
-      //   );
-      //   return;
-      // }
+      if (enteredScore > currentScoreNum) {
+        this.toastr.warning(
+          `Score must not exceed your current score. Your current score is ${this.currentScore}. Entered score: ${enteredScore}`,
+        );
+        return;
+      }
 
       // Check if eligible score is less than or equal to current score
       // Then score must equal current score exactly (no more, no less)
-      // if (currentScoreNum <= eligibleScoreNum) {
+      if (currentScoreNum <= eligibleScoreNum) {
+         ;
+        if (enteredScore !== currentScoreNum) {
+          this.toastr.warning(
+            `Score must equal your current score exactly. Current score: ${this.currentScore}. Entered score: ${enteredScore}`,
+          );
+          return;
+        }
+      }
 
-      //   if (enteredScore !== currentScoreNum) {
-      //     this.toastr.warning(
-      //       `Score must equal your current score exactly. Current score: ${this.currentScore}. Entered score: ${enteredScore}`,
-      //     );
-      //     return;
-      //   }
-      // }
-
-      // All validations passed
+      // All validations passed - route based on bonus parameter
+    if (isBonus) {
+      this.addRedeemRequestBonus();
+      this.closeModal();
+    } else {
       this.addRedeemRequest();
       this.closeModal();
+    }
+
+      // // All validations passed
+      // this.addRedeemRequest();
+      // this.closeModal();
+
   }
 
   accountInfo: string = '';
@@ -499,6 +483,7 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
   redeemMultiplier: any;
   maxEligibleScre: any;
   maxRedeemX: any;
+  bonusRedeemPercent:any
   isFromFreeSpin:boolean = false;
   getelligibleScore() {
     const payload = {
@@ -514,6 +499,7 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
             this.redeemMultiplier = response?.data.redeemMultiplier;
             this.maxEligibleScre = response?.data.maxEligibleScre;
             this.maxRedeemX = response?.data.maxRedeemX;
+            this.bonusRedeemPercent = response?.data.bonusRedeemPercent;
             this.isFromFreeSpin = response?.data.isFromFreeSpin;
           } else {
             this.handleError.handleResponseError(response);
@@ -527,5 +513,90 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
 
   CopyToClipBoard(text: string) {
     navigator.clipboard.writeText(text);
+  }
+
+
+    addRedeemBonusPayload() {
+    const gameData = this.loaderService.getArrayInLocalStorage();
+    var selectedGameData = gameData.find(
+      (data: any) => data.GameName === this.selectedGame,
+    );
+
+    // // 1.
+    // const bisOfferData = localStorage.getItem('bis_offer');
+    // const offerList = bisOfferData ? JSON.parse(bisOfferData) : [];
+    // // 2.
+    // const selectedGame = offerList.find(
+    //   (game: any) => game.GameName === this.selectedGame,
+    // );
+    // // 3.
+    // this.selectedGame = selectedGame;
+    // const gameId = selectedGame ? selectedGame.GameId : 0;
+
+     // panel id logic
+    // 1
+    const bisPlayerData = localStorage.getItem('bis_data');
+    const playerList = bisPlayerData ? JSON.parse(bisPlayerData) : [];
+
+    // 2.
+    const selectedplayer = playerList.find(
+      (player: any) => player.GameName === this.selectedGame,
+    );
+
+    // 3.
+    const gameId = selectedplayer ? selectedplayer.systemgameid : 0;
+    const panelId = selectedplayer ? selectedplayer.PanelId : 0;
+
+    return {
+      gameName: selectedGameData?.GameName,
+      customerID: this.getCustomerID()?.toString(),
+      playerID: selectedGameData ? selectedGameData?.PlayerId : null,
+      //playerID: selectedGameData ? selectedGameData.GameID === 8 ? selectedGameData.PlayerId : selectedGameData.PlayerName : null,
+      addScore: this.currentScore.toString(),
+      capatchaCode: '',
+      tCode: '',
+      source: this.selectedPaymentMethod || 'Wallet',
+      accountType: this.accountType || '',
+      accountInfo: this.accountInfo || '',
+      cashTag: this.redeemForm.get('CustomerTag')?.value || '',
+      gameId: gameId || 0,
+      requestId: this.requestId || '',
+      panelId:panelId,
+      requestTo: '1'
+    };
+  }
+
+  
+    addRedeemRequestBonus() {
+    this.loaderService.show();
+    const payload = this.addRedeemBonusPayload();
+    if (this.selectedGame?.IsOnUpdate == 'True') {
+      this.handleError.showAlert(
+        'warning',
+        'Game is under update!. Please try again later.',
+      );
+      return;
+    }
+    this._apiCall
+      .PostCallWithToken(payload, 'AddGameScore/RedeemGameScoreFromPanel')
+      .subscribe({
+        next: (response) => {
+          if (response && response.responseCode === 200) {
+            this.toastr.success(response.responseMessage, 'Success');
+            this.utilsService.triggerRedeemHistory();
+            this.loaderService.hide();
+            this.utilsService.triggerScoreHistory();
+          } else {
+            this.handleError.handleResponseError(response);
+            this.utilsService.triggerScoreHistory();
+            // this.loaderService.hide();
+          }
+        },
+        error: (error) => {
+          this.handleError.handleHttpError(error);
+          this.utilsService.triggerScoreHistory();
+          // this.loaderService.hide();
+        },
+      });
   }
 }
