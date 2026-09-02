@@ -1239,12 +1239,13 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
               response.errorMessage.toLowerCase().includes('withdrawal limit')
             ) {
               this.toastr.warning(
-                'Please reset your level limits to withdraw more.',
+                // 'Please reset your level limits to withdraw more.',
+                'Today Withdraw Limit Reached',
                 'Limit Reached',
               );
-              this.showwithdrawModal = false;
-              this.getCustomerLevelLimits();
-              this.showResetLimitModal = true;
+              // this.showwithdrawModal = false;
+              // this.getCustomerLevelLimits();
+              // this.showResetLimitModal = true;
             } else {
               this.handleError.handleResponseError(response);
             }
