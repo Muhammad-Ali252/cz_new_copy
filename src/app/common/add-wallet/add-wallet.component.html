@@ -355,112 +355,70 @@
       </form> -->
 
 
-      <!-- <div [hidden]="!showcard"> -->
-      <!-- Square card sdk -->
-      <!-- <div id="card-container"></div> -->
+      <div [hidden]="!showcard">
+        <!-- Square card sdk -->
+        <div id="card-container"></div>
 
-      <!-- Stipe card -->
-
-      <!-- <div
-          style="
-            background: white;
-            height: 35px;
-            margin: 10px;
-            padding: 10px;
-            border-radius: 8px;
-          "
-          [hidden]="!stripeCardUi"
-        >
-          <div id="card-element"></div>
-        </div> -->
-
-      <!-- <button (click)="handlePayment()">Pay Now</button> -->
-
-      <!-- Sqaure form  -->
-      <!-- <form [formGroup]="paymentFormSquare">
-    <div class="mb-4">
-      <label class="dw-label">Add Amount</label>
-      <input
-        type="number"
-        formControlName="amount"
-        (input)="removeLeadingZero($event)"
-        class="dw-input"
-        placeholder="Add amount"
-      />
-    </div>
-
-    <div class="grid grid-cols-1 gap-3 mb-4">
-       <div class="grid grid-cols-2 gap-2">
-      <input formControlName="fullName" placeholder="Full Name" class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2" />
-      <input formControlName="streetAddress" placeholder="Street Address" class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2" />
-      </div>
-      <div class="grid grid-cols-2 gap-2">
-        <input formControlName="city" placeholder="City" class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2" />
-        <input formControlName="state" placeholder="State" class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2" />
-      </div>
-       <div class="grid grid-cols-2 gap-2">
-        <input formControlName="zip" type="number" placeholder="Zip/Postal" class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2" />
-        <input formControlName="country" placeholder="Country" class="w-full bg-gray-400/70 text-white rounded-md px-3 py-2" />
-      </div>
-    </div>
-  </form> -->
-      <!-- <form [formGroup]="squareForm" *ngIf="!stripeCardUi">
-          <div class="grid grid-cols-1 sm:grid-cols-1 gap-4 mb-4">
-            <div>
-              <label for="amount" class="dw-label"
-                >Add Amount</label
-              >
-              <input
-                id="amount"
-                type="number"
-                formControlName="amount"
-                (input)="removeLeadingZero($event)"
-                class="dw-input"
-                placeholder="Add amount"
-              />
+        <form [formGroup]="paymentFormSquare">
+          <div class="mb-4">
+            <label class="dw-label">Add Amount</label>
+            <div class="dw-amount-input">
+              <span class="dw-prefix">$</span>
+              <input type="number" formControlName="amount" (input)="removeLeadingZero($event)"
+                placeholder="0.00" />
             </div>
-            <div
-              *ngIf="
-                squareForm.get('amount')?.invalid &&
-                squareForm.get('amount')?.touched
-              "
-              class="text-red-500 text-sm mb-4"
-            >
+            <div *ngIf="paymentFormSquare.get('amount')?.invalid && paymentFormSquare.get('amount')?.touched"
+              class="text-red-500 text-sm mb-2">
               Amount is required.
             </div>
           </div>
-        </form> -->
 
-      <!-- <div class="flex justify-between gap-2 w-full" *ngIf="!stripeCardUi">
-          <button
-            (click)="hideWalletModal()"
-            class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center"
-          >
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <div>
+              <label class="dw-label">Full Name</label>
+              <input type="text" formControlName="fullName" class="dw-input dw-input--text" placeholder="Full Name" />
+            </div>
+            <div>
+              <label class="dw-label">Street Address</label>
+              <input type="text" formControlName="streetAddress" class="dw-input dw-input--text"
+                placeholder="Street Address" />
+            </div>
+            <div>
+              <label class="dw-label">City</label>
+              <input type="text" formControlName="city" class="dw-input dw-input--text" placeholder="City" />
+            </div>
+            <div>
+              <label class="dw-label">State</label>
+              <input type="text" formControlName="state" class="dw-input dw-input--text" placeholder="State" />
+            </div>
+            <div>
+              <label class="dw-label">Zip/Postal</label>
+              <input type="number" formControlName="zip" class="dw-input dw-input--text" placeholder="Zip/Postal" />
+            </div>
+            <div>
+              <label class="dw-label">Country</label>
+              <input type="text" formControlName="country" class="dw-input dw-input--text" placeholder="Country" />
+            </div>
+          </div>
+        </form>
+
+        <div class="flex justify-between gap-2 w-full">
+          <button (click)="hideWalletModal()"
+            class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center">
             Cancel
           </button>
 
-          <button (click)="handlePaymentSquare()"
-            class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center">
+          <button (click)="handlePaymentSquare()" [disabled]="isProcessingPayment"
+            class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+            @if (isProcessingPayment) {
+            <span class="dw-btn-spinner" aria-hidden="true"></span>
+            Processing...
+            } @else {
             Add Balance
+            }
           </button>
-        </div> -->
-
-      <!-- <div class="flex justify-between gap-2 w-full" *ngIf="stripeCardUi">
-          <button
-            (click)="hideWalletModal()"
-            class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center"
-          >
-            Cancel
-          </button>
-
-          <button
-            (click)="stripeCardAuthenticate()"
-            class="btn-primary whitespace-nowrap !px-10 text-sm flex justify-center items-center"
-          >
-            Add
-          </button>
-        </div> -->
-      <!-- </div> -->
+        </div>
+      </div>
 
       <!-- Cash App -->
       <!-- <form [formGroup]="cashappForm" (ngSubmit)="paycashApp()" *ngIf="showcashApp">

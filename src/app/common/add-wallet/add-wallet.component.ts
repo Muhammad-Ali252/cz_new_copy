@@ -398,31 +398,28 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   }
   // Square integration Start
   async initializeSquareCard() {
+    if (!this.SquareApiToken || !this.SquareProductId) {
+      console.error('Square keys missing');
+      return;
+    }
+    if (this.card) {
+      return;
+    }
+    if (!document.getElementById('card-container')) {
+      // Modal/card form isn't rendered yet; retry once it's opened.
+      return;
+    }
+
     const payments = Square.payments(this.SquareApiToken, this.SquareProductId);
 
-    this.card = await payments.card({
-      style: {
-        input: {
-          color: '#000000',
-          fontSize: '16px'
-        },
-        'input::placeholder': {
-          color: '#9aa0b4'
-        },
-        '.input-container': {
-          borderColor: '#3a3f5a',
-          borderRadius: '8px'
-        },
-        '.input-container.is-focus': {
-          borderColor: '#7de7e5'
-        },
-        '.message-text': {
-          color: '#ff4d4f'
-        }
-      }
-    });
-
+    this.card = await payments.card();
     await this.card.attach('#card-container');
+  }
+
+  tryInitializeSquareCard() {
+    setTimeout(() => {
+      this.initializeSquareCard();
+    });
   }
   // async initializeSquareCard() {
   //   if (!this.SquareApiToken || !this.SquareProductId) {
@@ -436,11 +433,13 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   //   await this.card.attach('#card-container');
   // }
   // whopPayment('whop,card')
+  isProcessingPayment = false;
   async handlePaymentSquare() {
     // 1. Extract the amount from the form
     const amount = this.paymentFormSquare.get('amount')?.value;
     // 2. Basic check: Ensure the form is valid and amount is provided
     if (this.paymentFormSquare.invalid) {
+      this.paymentFormSquare.markAllAsTouched();
       this.toastr.error('Please Fill All Fields', 'Form Error');
       return;
     }
@@ -465,6 +464,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     }
 
     this.loaderService.show();
+    this.isProcessingPayment = true;
     const result = await this.card.tokenize();
     if (result.status === 'OK') {
       //  console.log('Token created:', result.token);
@@ -475,6 +475,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       this.PostSquarePayment(result.token);
     }
     else {
+      this.isProcessingPayment = false;
       this.loaderService.hide()
         ;
     }
@@ -511,9 +512,10 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       .PostCallWithToken(payload, 'SquarePayment/CreateSquarePayment')
       .subscribe({
         next: (response) => {
+          this.isProcessingPayment = false;
           if (response && response.responseCode === 200) {
             this.toastr.success(response.responseMessage, 'Success');
-            this.squareForm.reset();
+            this.paymentFormSquare.reset({ country: 'United States' });
             this.loaderService.hide();
             this.hideWalletModal();
           } else {
@@ -523,6 +525,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
           }
         },
         error: (error) => {
+          this.isProcessingPayment = false;
           this.handleError.handleHttpError(error);
           this.loaderService.hide();
           this.hideWalletModal();
@@ -552,7 +555,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
             //  console.log('Square Accounts:', response.data);
 
-            await this.initializeSquareCard();
+            this.tryInitializeSquareCard();
           }
         },
         error: (error) => {
@@ -739,6 +742,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.selectedAccount = 'Manual';
     this.selectedAccounttitle = '';
     this.selectedAccountType = 'Card';
+    this.tryInitializeSquareCard();
   }
 
   getCustomerID(): string | null {
@@ -1692,6 +1696,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.StripeCardAccountID = '';
     this.StripeCardPublishKey = '';
     this.StripeCardSecret = '';
+    this.tryInitializeSquareCard();
   }
   showcashApp: boolean = false;
   showcashAppForm() {
