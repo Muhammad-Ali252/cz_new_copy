@@ -947,6 +947,9 @@
               <span
                 >BALANCE: <strong>${{ integerBalance }}</strong></span
               >
+              <span *ngIf="platformFeePercentage > 0" class="withdraw-fee"
+                >PLATFORM FEE: <strong>{{ platformFeePercentage }}%</strong></span
+              >
               <!-- <span class="withdraw-limit"
                 >LIMIT: <strong>${{ withdrawLimit }}</strong></span
               > -->
@@ -982,6 +985,14 @@
               (input)="removeZero($event)"
               placeholder="0"
             />
+          </div>
+          <div
+            class="withdraw-fee-note"
+            *ngIf="amouttowithdraw > 0 && platformFeePercentage > 0"
+          >
+            Fee ({{ platformFeePercentage }}%): -${{ withdrawFeeAmount }} —
+            You will receive
+            <strong>${{ withdrawAmountAfterFee }}</strong>
           </div>
           <!-- <div class="withdraw-max">Max allowed: ${{ withdrawLimit }}</div> -->
         </div>

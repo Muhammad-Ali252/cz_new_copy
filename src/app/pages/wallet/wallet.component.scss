@@ -1756,6 +1756,10 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   color: $c-gold;
 }
 
+.withdraw-fee strong {
+  color: $c-gold;
+}
+
 .withdraw-body {
   padding: 24px;
 }
@@ -1990,6 +1994,17 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   font-size: 11px;
   font-weight: 600;
   color: #64748b;
+}
+
+.withdraw-fee-note {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.withdraw-fee-note strong {
+  color: $c-gold;
 }
 
 .withdraw-quick-amounts {

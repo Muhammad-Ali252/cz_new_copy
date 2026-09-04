@@ -432,6 +432,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     this.Customertag = '';
     this.showResetLimitModal = false;
     this.getCustomerLevelLimits();
+    this.getTransactionFee();
   }
 
   // Fetches the customer's active level to derive their withdraw limit,
@@ -1187,6 +1188,42 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   amouttowithdraw: number = 0;
   tipAmount: number = 0;
   accountInfo: string = '';
+  platformFeePercentage: number = 0;
+
+  getTransactionFee() {
+    this.apiCallService
+      .GetCallWithToken(`WalletRequest/GetTransactionfee`)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response: any) => {
+          if (response && response.responseCode === 200) {
+            this.platformFeePercentage = +response.data || 0;
+            this.cdr.detectChanges();
+            this.cdr.markForCheck();
+          }
+        },
+        error: (error: any) => {
+          this.handleError.handleHttpError(error);
+        },
+      });
+  }
+
+  get withdrawFeeAmount(): number {
+    if (!this.amouttowithdraw || !this.platformFeePercentage) {
+      return 0;
+    }
+    return +(
+      (this.amouttowithdraw * this.platformFeePercentage) /
+      100
+    ).toFixed(2);
+  }
+
+  get withdrawAmountAfterFee(): number {
+    if (!this.amouttowithdraw) {
+      return 0;
+    }
+    return +(this.amouttowithdraw - this.withdrawFeeAmount).toFixed(2);
+  }
   createWithdrawRequest() {
     if (this.amouttowithdraw > this.totalBalance) {
       this.toastr.error(
@@ -1243,9 +1280,9 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
                 'Today Withdraw Limit Reached',
                 'Limit Reached',
               );
-              // this.showwithdrawModal = false;
-              // this.getCustomerLevelLimits();
-              // this.showResetLimitModal = true;
+              this.showwithdrawModal = false;
+              this.getCustomerLevelLimits();
+              this.showResetLimitModal = true;
             } else {
               this.handleError.handleResponseError(response);
             }
