@@ -1196,11 +1196,56 @@
         Cancel
       </button>
       <button
-        (click)="moveBonusToWallet()"
+        (click)="openMoveToWalletConfirm()"
         [disabled]="isMovingBonusBalance || totalBonusBalance <= 0"
         class="move-confirm"
       >
         {{ isMovingBonusBalance ? "Moving..." : "Move to Main Wallet" }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MOVE BONUS TO WALLET - CONFIRMATION MODAL ==================== -->
+<div
+  *ngIf="showMoveToWalletConfirmModal"
+  class="modal-overlay"
+  (click)="closeMoveToWalletConfirmModal()"
+>
+  <div class="move-box modal slide-up" (click)="$event.stopPropagation()">
+    <div class="move-head">
+      <h3 class="move-title">
+        <span class="move-title-icon">🎁</span> Confirm Move to Wallet
+      </h3>
+      <button class="modal-x" (click)="closeMoveToWalletConfirmModal()">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+    <div class="move-body">
+      <p class="move-desc">
+        You are moving your bonus balance of
+        <strong>${{ integerBonusBalance }}</strong> to your main wallet.
+        With the current
+        <strong>{{ redeemPercentageOnBonusWallet }}%</strong> redeem rate,
+        you will receive
+        <span class="move-hint-amount">${{ bonusRedeemableAmount }}</span>
+        in your main wallet.
+      </p>
+      <p class="move-desc">
+        <strong>Are you sure you want to move to wallet? This action cannot
+        be undone.</strong>
+      </p>
+    </div>
+    <div class="move-foot">
+      <button (click)="closeMoveToWalletConfirmModal()" class="rej-back">
+        Cancel
+      </button>
+      <button
+        (click)="moveBonusToWallet()"
+        [disabled]="isMovingBonusBalance || totalBonusBalance <= 0"
+        class="move-confirm"
+      >
+        {{ isMovingBonusBalance ? "Moving..." : "Confirm" }}
       </button>
     </div>
   </div>

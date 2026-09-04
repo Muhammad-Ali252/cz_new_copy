@@ -200,6 +200,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // Move bonus balance to main wallet
   showMoveToWalletModal = false;
+  showMoveToWalletConfirmModal = false;
   isMovingBonusBalance = false;
 
   // Customer level based withdraw limit / reset
@@ -488,6 +489,16 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     this.showMoveToWalletModal = false;
   }
 
+  // Step from the details modal into the "are you sure" confirmation modal
+  openMoveToWalletConfirm() {
+    this.showMoveToWalletModal = false;
+    this.showMoveToWalletConfirmModal = true;
+  }
+
+  closeMoveToWalletConfirmModal() {
+    this.showMoveToWalletConfirmModal = false;
+  }
+
   get bonusRedeemableAmount(): string {
     if (!this.redeemPercentageOnBonusWallet || this.totalBonusBalance <= 0) {
       return '0';
@@ -536,6 +547,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
               'Success',
             );
             this.showMoveToWalletModal = false;
+            this.showMoveToWalletConfirmModal = false;
             this.getWalletBalance();
             this.loaderService?.triggerWalletFunction();
           } else {
