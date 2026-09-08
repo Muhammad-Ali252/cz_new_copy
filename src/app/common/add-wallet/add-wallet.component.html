@@ -76,9 +76,7 @@
       @if (hasExcludedAccounts(['redeemmultiplier','Crypto', 'Chime', 'Zelle'])) {
       <div class="pm-section">
         <span class="pm-section-label">Instant</span>
-        @for (account of AccountType; track account.id) {
-        @if (account.name !== "redeemmultiplier" && account.name !== 'Crypto' &&
-        account.name !== 'Chime' && account.name !== 'Zelle') {
+        @for (account of instantAccountsSortedByBonus; track account.id) {
         <div class="pm-row" [class.pm-row-active]="selectedAccountType === account.name"
           (click)="togglePayment(account.name, account.isActive, account.kycStatus, $event)">
           <div class="flex items-center gap-3.5">
@@ -121,7 +119,6 @@
             </div>
           </div>
         </div>
-        }
         }
       </div>
       }
@@ -810,6 +807,28 @@
               <!-- End pay new -->
             </div>
 
+            <!-- Square Cash App Pay container: always present (not behind a structural @if) so the SDK
+                 can find #cash-app-pay-container-2 in the DOM as soon as $5 is selected. Uses a distinct
+                 id from the CashApp1 panel's #cash-app-pay-container to avoid a duplicate-id collision. -->
+            @if (selectedAccountType === "CashApp2") {
+            <div [hidden]="!(newBalance === 5 && cashAppPayInitialized)" class="flex justify-center mb-4 mt-2">
+              <div id="cash-app-pay-container-2" class="mx-auto"></div>
+            </div>
+            }
+
+            @if (selectedAccountType === "CashApp2" && newBalance === 5) {
+            @if (!cashAppPayInitialized) {
+            <div class="w-full p-3 mt-2 bg-green-500/20 border border-green-500 rounded-md text-center">
+              <p class="text-white text-sm">Loading Cash App Pay...</p>
+            </div>
+            }
+            <div class="flex justify-center w-full">
+              <button (click)="hideWalletModal()"
+                class="btn-outline whitespace-nowrap px-3 text-sm flex justify-center items-center">
+                Cancel
+              </button>
+            </div>
+            } @else {
             <div class="flex justify-between gap-2 w-full mt-2">
               @if (selectedAccountType === "GooglePay" || selectedAccountType === "ApplePay") {
               <button (click)="AddTapTapCashApp()"
@@ -832,6 +851,7 @@
               </button>
               }
             </div>
+            }
           </div>
         </div>
       </div>

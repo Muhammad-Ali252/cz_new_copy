@@ -73,6 +73,13 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   hasExcludedAccounts(excludedAccounts: string[]): boolean {
     return this.AccountType?.some((a: any) => !excludedAccounts.includes(a.name)) ?? false;
   }
+  get instantAccountsSortedByBonus(): any[] {
+    const excluded = ['redeemmultiplier', 'Crypto', 'Chime', 'Zelle'];
+    return (this.AccountType ?? [])
+      .filter((a: any) => !excluded.includes(a.name))
+      .slice()
+      .sort((a: any, b: any) => (b.Bonus || 0) - (a.Bonus || 0));
+  }
   showDateFilter: boolean = false;
   startDate: string | null = null;
   endDate: string | null = null;
@@ -567,7 +574,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   // Add this near the top of the class
   cashAppPayInitialized = false;
   // ...existing code...
-  async initializeCashAppPay(amount: number) {
+  async initializeCashAppPay(amount: number, containerId: string = 'cash-app-pay-container') {
     // 1. Locate the CashApp record from your data array
     const cashAppInfo = this.AccountType.find((account: any) => account.name === 'CashApp1');
     if (cashAppInfo) {
@@ -638,7 +645,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
         countryCode: 'US',
         currencyCode: 'USD',
         total: {
-          amount: (amount || 0).toFixed(2),
+          amount: (amount && amount > 0 ? amount : 5).toFixed(2),
           label: 'Total',
         },
       });
@@ -656,10 +663,10 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
         referenceId: `wallet-${Date.now()}`,
       });
 
-      const container = document.getElementById('cash-app-pay-container');
-      if (!container) throw new Error('cash-app-pay-container not found');
+      const container = document.getElementById(containerId);
+      if (!container) throw new Error(`${containerId} not found`);
       this.loaderService.hide();
-      await this.cashAppPay.attach('#cash-app-pay-container');
+      await this.cashAppPay.attach(`#${containerId}`);
       this.cashAppPayInitialized = true;
 
       // Use addEventListener instead of .on()
@@ -700,19 +707,21 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.loaderService.show();
     const payload = {
       customerId: localStorage.getItem('customerId'),
-      amount: this.squareForm.value.amount,
+      amount: this.squarecashForm.value.amount || this.squareForm.value.amount || this.newBalance,
       accountId: this.SquareAvailableAccounts?.Id,
       source: 'square,cashapp',
       cardSourceId: token,
     };
     this.apiCallService
       .PostCallWithToken(payload, 'SquarePayment/CreateSquarePayment')
+      .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
           ;
           if (response && response.responseCode === 200) {
             this.toastr.success(response.responseMessage, 'Success');
             this.squareForm.reset();
+            this.squarecashForm.reset();
             this.loaderService.hide();
             this.hideWalletModal();
           } else {
@@ -1160,6 +1169,24 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   selectCashAppAmount(amt: number) {
     this.newBalance = amt;
     this.cashAppDropdownOpen = false;
+
+    if (this.selectedAccountType === 'CashApp2') {
+      if (amt === 5) {
+        // $5 Cash App deposits go through Square's Cash App Pay widget
+        // instead of the regular TapTap redirect flow.
+        this.squarecashForm.patchValue({ amount: amt });
+        this.initializeCashAppPay(amt, 'cash-app-pay-container-2');
+      } else {
+        this.cashAppPayInitialized = false;
+        try {
+          if (this.cashAppPay && typeof this.cashAppPay.destroy === 'function') {
+            this.cashAppPay.destroy();
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      }
+    }
   }
 
   selectGoogleApplePayAmount(amt: number) {
@@ -1275,6 +1302,14 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.uploadProfileImage = '';
     this.selectedAccount = '';
     this.selectedAccounttitle = '';
+    this.newBalance = 0;
+    this.cashAppPayInitialized = false;
+    try {
+      if (this.cashAppPay && typeof this.cashAppPay.destroy === 'function')
+        this.cashAppPay.destroy();
+    } catch (e) {
+      /* ignore */
+    }
   }
 
   accountTypeDropdownOpen = false;
@@ -2138,7 +2173,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
 
   cashAppAmounts: number[] = [
-   10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
+   5, 10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
   ];
 
   googleApplePayAmounts: number[] = [
