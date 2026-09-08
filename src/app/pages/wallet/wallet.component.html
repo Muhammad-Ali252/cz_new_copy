@@ -1277,6 +1277,13 @@
           to reset your withdraw limit.
         </p>
       </div>
+
+      
+      <p class="reset-time-text" *ngIf="alreadyResetTime">
+        <i class="fa-solid fa-clock"></i>
+        Reset requested today: {{ alreadyResetTime }}
+      </p>
+
     </div>
     <div class="reset-foot">
       <button (click)="showResetLimitModal = false" class="rej-back">

@@ -208,6 +208,8 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   thirtyPercentLimit: number | null = null;
   redeemPercentageOnBonusWallet: number = 0;
   showResetLimitModal: boolean = false;
+  resetFeePercentage: number = 0;
+  alreadyResetTime: number = 0;
 
   get privateValue(): number {
     return this.totalBalance;
@@ -437,7 +439,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   // Fetches the customer's active level to derive their withdraw limit,
-  // the 15% fee to reset that limit, and their bonus->wallet redeem rate.
+  // the reset fee % (and reset cooldown time) to reset that limit, and their bonus->wallet redeem rate.
   getCustomerLevelLimits() {
     const customerId = localStorage.getItem('customerId');
     if (!customerId) {
@@ -445,7 +447,30 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     this.apiCallService
+      .GetCallWithToken(`WalletRequest/GetRestLimitfee?customerid=${customerId}`)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response: any) => {
+          if (response && response.responseCode === 200 && response.data) {
+            this.resetFeePercentage = +response.data.resetFee || 0;
+            this.alreadyResetTime = +response.data.alreadyResetTime || 0;
+
+            if (this.customerWithdrawLimit) {
+              this.thirtyPercentLimit = +(
+                this.customerWithdrawLimit *
+                (this.resetFeePercentage / 100)
+              ).toFixed(2);
+            }
+          }
+        },
+        error: (error: any) => {
+          this.handleError.handleHttpError(error);
+        },
+      });
+
+    this.apiCallService
       .GetCallWithToken(`Customer/GetCustomerLevel?CustomerId=${customerId}`)
+      .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response: any) => {
           if (response && response.responseCode === 200 && response.data) {
@@ -462,7 +487,8 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
               if (activeLevel) {
                 this.customerWithdrawLimit = activeLevel.WithdrawLimit;
                 this.thirtyPercentLimit = +(
-                  activeLevel.WithdrawLimit * 0.15
+                  activeLevel.WithdrawLimit *
+                  (this.resetFeePercentage / 100)
                 ).toFixed(2);
                 this.redeemPercentageOnBonusWallet =
                   +(
