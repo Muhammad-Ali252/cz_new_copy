@@ -88,20 +88,6 @@
             <span class="rule-sub">${{ maxEligibleScre || '0' }} will be added to your Wallet</span>
           </div>
         </li>
-        <li class="rule-success">
-          <span class="rule-icon"><i class="fas fa-check"></i></span>
-          <div class="rule-text">
-            <p>Redeem Eligible: <strong>{{ eligibleScore || '-' }}</strong></p>
-            <span class="rule-sub">Full amount added to wallet. No deduction.</span>
-          </div>
-        </li>
-        <li class="rule-warn">
-          <span class="rule-icon"><i class="fas fa-triangle-exclamation"></i></span>
-          <div class="rule-text">
-            <p>If Redeeming Less than <strong>{{ eligibleScore || '-' }}</strong></p>
-            <span class="rule-sub">Bonus deducted, remaining added to wallet.</span>
-          </div>
-        </li>
       }
       </ul>
     </div>

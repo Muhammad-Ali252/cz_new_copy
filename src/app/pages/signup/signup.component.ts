@@ -185,7 +185,7 @@ export class SignupComponent implements OnInit, AfterViewInit {
       {
         firstName: ['', [Validators.required, Validators.pattern(/.*\S.*/)]],
         lastName: ['', [Validators.required, Validators.pattern(/.*\S.*/)]],
-        username: ['', [Validators.required, Validators.pattern(/^\S+$/)]],
+        username: ['', [Validators.required, Validators.pattern(/^[^\s@]+$/)]],
         referralCode: [storedReferral],
         email: ['', [Validators.required, Validators.email]],
         password: ['', [Validators.required, passwordValidator()]],
@@ -336,12 +336,21 @@ export class SignupComponent implements OnInit, AfterViewInit {
   restrictWhiteSpaces(): void {
     //
     const usernameControl = this.signupForm.get('username');
-    const usernameValue = usernameControl?.value || '';
+    let usernameValue = usernameControl?.value || '';
 
     if (/\s/.test(usernameValue)) {
       //
       this.toastr.error('Username cannot contain white spaces.');
-      usernameControl?.setValue(usernameValue.replace(/\s/g, ''));
+      usernameValue = usernameValue.replace(/\s/g, '');
+    }
+
+    if (usernameValue.includes('@')) {
+      this.toastr.error('Username cannot contain @.');
+      usernameValue = usernameValue.replace(/@/g, '');
+    }
+
+    if (usernameValue !== (usernameControl?.value || '')) {
+      usernameControl?.setValue(usernameValue);
     }
   }
 

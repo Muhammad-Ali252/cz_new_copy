@@ -62,9 +62,6 @@ export class PlayerlevelComponent implements OnInit, OnDestroy {
   levels = signal<LevelData[]>([]);
   isLoading = signal<boolean>(true);
 
-  // UI controls
-  showAll = signal<boolean>(false);
-
   // Tier icon / theme pools, distributed round-robin across the levels
   private readonly gamingIcons = ['🥚', '🥉', '🥈', '🥇', '🛡️', '💎', '⚔️', '🔮', '🏆', '👑', '⭐️', '⚡️', '🔥', '🌀'];
   private readonly themeClasses = [
@@ -114,10 +111,6 @@ export class PlayerlevelComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.getCustomerLevel();
-  }
-
-  toggleLevelsView(): void {
-    this.showAll.update(val => !val);
   }
 
   getPaymentBonuses(level: LevelData) {
