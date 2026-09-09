@@ -349,9 +349,13 @@ export class ChatComponent implements OnInit, OnDestroy {
 
       if (message && message.Message != null) {
         if (message.Message.toString() !== '7808') {
-          const existingMessageIndex = this.messages.findIndex(
-            (msg) => msg.message_id === message.message_id,
-          );
+          const existingMessageIndex = message.message_id
+            ? this.messages.findIndex(
+                (msg) =>
+                  msg.message_id === message.message_id &&
+                  msg.Message === message.Message,
+              )
+            : -1;
 
           if (existingMessageIndex !== -1) {
             this.messages[existingMessageIndex].IsSeen = message.IsSeen;
