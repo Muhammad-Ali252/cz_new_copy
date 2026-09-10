@@ -456,10 +456,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
             this.alreadyResetTime = +response.data.alreadyResetTime || 0;
 
             if (this.customerWithdrawLimit) {
-              this.thirtyPercentLimit = +(
-                this.customerWithdrawLimit *
-                (this.resetFeePercentage / 100)
-              ).toFixed(2);
+              this.thirtyPercentLimit = this.resetFeePercentage;
             }
           }
         },
@@ -486,10 +483,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
 
               if (activeLevel) {
                 this.customerWithdrawLimit = activeLevel.WithdrawLimit;
-                this.thirtyPercentLimit = +(
-                  activeLevel.WithdrawLimit *
-                  (this.resetFeePercentage / 100)
-                ).toFixed(2);
+                this.thirtyPercentLimit = this.resetFeePercentage;
                 this.redeemPercentageOnBonusWallet =
                   +(
                     activeLevel.RedeemPercentageOnBonusWallet ??
