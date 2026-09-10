@@ -1643,6 +1643,63 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     this.RejectPaymentRequest(this.selectedRequestForRejection, false);
   }
 
+  // ==================== Revert Bonus Wallet Transfer ====================
+  showRevertModal = false;
+  selectedTransactionForRevert: any = null;
+  isRevertingBonusTransfer = false;
+
+  openRevertModal(transaction: any) {
+    this.selectedTransactionForRevert = transaction;
+    this.showRevertModal = true;
+  }
+
+  closeRevertModal() {
+    this.showRevertModal = false;
+    this.selectedTransactionForRevert = null;
+  }
+
+  confirmRevertBonusTransfer() {
+    const customerId = this.getCustomerID();
+
+    if (!customerId) {
+      this.toastr.error(
+        'Customer ID not found. Please log in again.',
+        'Error',
+      );
+      return;
+    }
+
+    this.isRevertingBonusTransfer = true;
+    this.loaderService.show();
+
+    const apiUrl = `Wallet/RevertBonusBalanceTransfer?CustomerID=${customerId}`;
+
+    this.apiCallService.PostCallWithToken({}, apiUrl).subscribe({
+      next: (response: any) => {
+        this.isRevertingBonusTransfer = false;
+        this.loaderService.hide();
+
+        if (response && response.responseCode === 200) {
+          this.toastr.success(
+            response.responseMessage ||
+              'Bonus wallet transfer reverted successfully!',
+            'Success',
+          );
+          this.closeRevertModal();
+          this.getWalletBalance();
+          this.loaderService?.triggerWalletFunction();
+        } else {
+          this.handleError.handleResponseError(response);
+        }
+      },
+      error: (error: any) => {
+        this.isRevertingBonusTransfer = false;
+        this.loaderService.hide();
+        this.handleError.handleHttpError(error);
+      },
+    });
+  }
+
   editingTransactionId: number | null = null;
   editWithdrawTransaction(transaction: any, event: Event) {
     event.stopPropagation();

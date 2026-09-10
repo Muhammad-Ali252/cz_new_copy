@@ -223,6 +223,16 @@
             "
             >(${{ transaction.netPaidAmount }} paid)</span
           >
+          <button
+            *ngIf="
+              transaction.source === 'Bonus_Wallet_Transfer' &&
+              transaction.isRevertable
+            "
+            (click)="openRevertModal(transaction)"
+            class="btn-revert-row"
+          >
+            <i class="fa-solid fa-rotate-left"></i> REVERT
+          </button>
         </div>
 
         <!-- Bonus -->
@@ -574,6 +584,13 @@
           <span class="status-tag sts-pending" *ngIf="tx.status === 'Pending'"
             ><span class="sts-dot"></span> {{ tx.status | uppercase }}</span
           >
+          <button
+            *ngIf="tx.source === 'Bonus_Wallet_Transfer' && tx.isRevertable"
+            (click)="openRevertModal(tx)"
+            class="btn-revert-row"
+          >
+            <i class="fa-solid fa-rotate-left"></i> REVERT
+          </button>
         </div>
       </div>
     </div>
@@ -1246,6 +1263,44 @@
         class="move-confirm"
       >
         {{ isMovingBonusBalance ? "Moving..." : "Confirm" }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REVERT BONUS TRANSFER MODAL ==================== -->
+<div
+  *ngIf="showRevertModal"
+  class="modal-overlay"
+  (click)="closeRevertModal()"
+>
+  <div class="rejection-box modal slide-up" (click)="$event.stopPropagation()">
+    <div class="rej-head">
+      <h3 class="rej-title">
+        <i class="fa-solid fa-rotate-left text-yellow-400"></i> Revert Bonus
+        Transfer
+      </h3>
+      <button class="modal-x" (click)="closeRevertModal()">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+    <div class="rej-body">
+      <p class="rej-desc">
+        Are you sure you want to revert this amount back to your bonus
+        wallet?
+        <span *ngIf="selectedTransactionForRevert">
+          Amount: <strong>${{ selectedTransactionForRevert.balance }}</strong>
+        </span>
+      </p>
+    </div>
+    <div class="rej-foot">
+      <button (click)="closeRevertModal()" class="rej-back">Go Back</button>
+      <button
+        (click)="confirmRevertBonusTransfer()"
+        [disabled]="isRevertingBonusTransfer"
+        class="revert-confirm"
+      >
+        {{ isRevertingBonusTransfer ? "Reverting..." : "Revert" }}
       </button>
     </div>
   </div>
