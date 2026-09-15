@@ -31,10 +31,10 @@ export class VerifyPaymentComponent implements OnInit {
   accountId!: string;
 
   ngOnInit() {
-    // this.paymentId = this.route.snapshot.queryParams['payment_intent'];
-    // this.accountId = this.route.snapshot.queryParams['accountId'];
-    // this.verifyPayment(this.paymentId);
-    this.show();
+    this.paymentId = this.route.snapshot.queryParams['payment_intent'];
+    this.accountId = this.route.snapshot.queryParams['accountId'];
+    this.verifyPayment(this.paymentId);
+    // this.show();
   }
 
   private verifyPayment(paymentId: string) {

@@ -1181,10 +1181,13 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
     if (this.selectedAccountType === 'CashApp2') {
       if (amt === 5) {
-        // $5 Cash App deposits go through Square's Cash App Pay widget
-        // instead of the regular TapTap redirect flow.
-        this.squarecashForm.patchValue({ amount: amt });
-        this.initializeCashAppPay(amt, 'cash-app-pay-container-2');
+        // Square Cash App Pay implementation (kept for reference, not removed)
+        // this.squarecashForm.patchValue({ amount: amt });
+        // this.initializeCashAppPay(amt, 'cash-app-pay-container-2');
+
+        // $5 Cash App deposits now go through Stripe Cash App payment flow
+        this.cashappForm.patchValue({ amount: amt });
+        this.paycashApp();
       } else {
         this.cashAppPayInitialized = false;
         try {
@@ -2192,7 +2195,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
 
   cashAppAmounts: number[] = [
-   10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
+   5,10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
   ];
 
   googleApplePayAmounts: number[] = [
