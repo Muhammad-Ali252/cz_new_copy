@@ -168,6 +168,15 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
     this.squareForm = this.fb.group({
       amount: ['', [Validators.required, Validators.min(1)]],
+      email: ['', [Validators.required, Validators.email]],
+      billerName: ['', Validators.required],
+      addressLine1: ['', Validators.required],
+      addressLine2: [''],
+      city: ['', Validators.required],
+      state: ['', Validators.required],
+      zip: ['', Validators.required],
+      postalCode: ['', Validators.required],
+      country: ['', Validators.required],
     });
     this.CashApp2Form = this.fb.group({
       amount: ['', [Validators.required, Validators.min(1)]],
@@ -1869,22 +1878,32 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
     this.squareForm.markAllAsTouched();
     if (this.squareForm.invalid) {
-      this.loaderService.hide();
       return;
     }
-    this.loaderService.show();
+    this.isProcessingPayment = true;
+    const formValue = this.squareForm.value;
     const payload = {
       customerId: localStorage.getItem('customerId'),
-      amount: this.squareForm.value.amount,
+      amount: formValue.amount,
       source: 'stripe,card',
       accountId: 0,
-      cardSourceId: ''
+      cardSourceId: '',
+      email: formValue.email,
+      addressLine1: formValue.addressLine1,
+      addressLine2: formValue.addressLine2,
+      city: formValue.city,
+      zip: Number(formValue.zip),
+      state: formValue.state,
+      postalCode: formValue.postalCode,
+      country: formValue.country,
+      billerName: formValue.billerName,
     }
     this.apiCallService
       .PostCallWithToken(
         payload,
         'PaymentIntent/CreateStripeCardPayment'
       )
+      .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
           if (response && response.responseCode === 200) {
@@ -1894,17 +1913,17 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
             this.StripeCardPublishKey = response?.data?.publishKey;
             this.StripeCardSecret = response?.data?.clientSecret;
             this.StripeCardPaymentIntentId = response?.data?.paymentIntentId;
-            this.loadCardUiStripe();
             this.stripeCardUi = true;
-            this.loaderService.hide();
+            this.loadCardUiStripe();
+            this.isProcessingPayment = false;
           } else {
             this.handleError.handleResponseError(response);
-            this.loaderService.hide();
+            this.isProcessingPayment = false;
           }
         },
         error: (error) => {
           this.handleError.handleHttpError(error);
-          this.loaderService.hide();
+          this.isProcessingPayment = false;
         },
       });
   }
@@ -2173,7 +2192,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
 
   cashAppAmounts: number[] = [
-   5, 10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
+   10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
   ];
 
   googleApplePayAmounts: number[] = [
