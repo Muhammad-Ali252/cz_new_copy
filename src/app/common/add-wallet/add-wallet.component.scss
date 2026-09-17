@@ -582,6 +582,76 @@
   border-radius: 50%;
 }
 
+.promo-code-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.promo-code-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.promo-code-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  background: #0A1F33;
+  border: 1px solid #252a33;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+
+  &:focus {
+    border-color: #00B5D8;
+  }
+
+  &::placeholder {
+    color: #4b5563;
+  }
+}
+
+.promo-code-btn {
+  flex-shrink: 0;
+  padding: 12px 20px;
+  background: #00B5D8;
+  color: #000000;
+  font-size: 13px;
+  font-weight: 800;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.promo-code-warning {
+  padding: 10px 12px;
+  background: rgba(255, 184, 0, 0.12);
+  border: 1px solid #FFB800;
+  border-radius: 10px;
+  color: #FFB800;
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
 .pm-footer {
   text-align: center;
   font-size: 11px;

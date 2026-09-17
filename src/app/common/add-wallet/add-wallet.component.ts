@@ -80,6 +80,21 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       .slice()
       .sort((a: any, b: any) => (b.Bonus || 0) - (a.Bonus || 0));
   }
+  get hasPromoAvailable(): boolean {
+    return this.AccountType?.some((a: any) => a.IsPromoAvailable) ?? false;
+  }
+  promoCode: string = '';
+  isPromoApplying: boolean = false;
+  promoApplied: boolean = false;
+  applyPromoCode() {
+    const code = this.promoCode?.trim();
+    if (!code) {
+      this.toastr.warning('Please enter a promo code.');
+      return;
+    }
+    this.isPromoApplying = true;
+    this.getActivePaymentMethods(code);
+  }
   showDateFilter: boolean = false;
   startDate: string | null = null;
   endDate: string | null = null;
@@ -1080,10 +1095,14 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   //     );
   // }
 
-  getActivePaymentMethods() {
+  getActivePaymentMethods(promoCode?: string) {
     this.loaderService.show();
+    const trimmedCode = (promoCode || '').trim();
+    const apiRoute = trimmedCode
+      ? `PaymentMethod/GetAllActivePaymentMethods?promocode=${encodeURIComponent(trimmedCode)}`
+      : 'PaymentMethod/GetAllActivePaymentMethods';
     this.apiCallService
-      .GetCallWithToken('PaymentMethod/GetAllActivePaymentMethods')
+      .GetCallWithToken(apiRoute)
       .subscribe(
         (res) => {
           if (res && res.responseCode == 200) {
@@ -1099,21 +1118,28 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
                   bg_image: matchedType?.bg_image,
                   kycStatus: accType.kycStatus,
                   MinDepositLimit: accType.MinDepositLimit,
-                  MaxDepositLimit: accType.MaxDepositLimit
+                  MaxDepositLimit: accType.MaxDepositLimit,
+                  IsPromoAvailable: accType.IsPromoAvailable
                 };
               })
               // 2. Only keep items where isActive is true
               .filter((acc: any) => acc.isActive === true || acc.isActive === 1);
 
             this.loadFirstPaymentMethod();
+            if (trimmedCode) {
+              this.promoApplied = true;
+              this.toastr.success('Promo code applied successfully.');
+            }
             console.log('Filtered Active Payment Methods:', this.AccountType);
           } else {
             this.AccountType = [];
             this.handleError.handleResponseError(res);
           }
+          this.isPromoApplying = false;
           this.loaderService.hide();
         },
         (error) => {
+          this.isPromoApplying = false;
           this.handleError.handleHttpError(error);
           this.loaderService.hide();
         }
@@ -1308,6 +1334,14 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.uploadProfileImage = '';
   }
   hideWalletModal() {
+    if (this.promoApplied) {
+      const confirmClose = window.confirm(
+        'You have an unclaimed promo bonus. If you close now without completing your payment, the bonus will be lost. Are you sure you want to close?'
+      );
+      if (!confirmClose) {
+        return;
+      }
+    }
     this.showModal = false;
     this.handleError.showModalSubject.next(false);
     // this.isShowManualEntry = false;
@@ -1316,6 +1350,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.selectedAccounttitle = '';
     this.newBalance = 0;
     this.cashAppPayInitialized = false;
+    this.promoApplied = false;
+    this.promoCode = '';
     try {
       if (this.cashAppPay && typeof this.cashAppPay.destroy === 'function')
         this.cashAppPay.destroy();
