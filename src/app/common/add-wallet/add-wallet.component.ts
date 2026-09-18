@@ -536,7 +536,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       addressLine1: formValue.streetAddress,
       city: formValue.city,
       zip: formValue.zip,
-      state: formValue.state
+      state: formValue.state,
+      promocode: this.promoCode?.trim() || ''
     };
 
     this.apiCallService
@@ -735,6 +736,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       accountId: this.SquareAvailableAccounts?.Id,
       source: 'square,cashapp',
       cardSourceId: token,
+      promocode: this.promoCode?.trim() || ''
     };
     this.apiCallService
       .PostCallWithToken(payload, 'SquarePayment/CreateSquarePayment')
@@ -775,6 +777,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.selectedAccount = 'Manual';
     this.selectedAccounttitle = '';
     this.selectedAccountType = 'Card';
+    this.promoCode = '';
+    this.promoApplied = false;
     this.tryInitializeSquareCard();
   }
 
@@ -842,6 +846,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       accountTitle: this.selectedAccounttitle || '',
       imageUrl: this.uploadProfileImage || '',
       accountInfo: this.CustomerTag || '',
+      promocode: this.promoCode?.trim() || '',
     };
   }
   addWalletRequest() {
@@ -1127,8 +1132,13 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
             this.loadFirstPaymentMethod();
             if (trimmedCode) {
-              this.promoApplied = true;
-              this.toastr.success('Promo code applied successfully.');
+              if (res.responseMessage && res.responseMessage.toLowerCase().includes('invalid')) {
+                this.promoApplied = false;
+                this.toastr.error(res.responseMessage);
+              } else {
+                this.promoApplied = true;
+                this.toastr.success('Promo code applied successfully.');
+              }
             }
             console.log('Filtered Active Payment Methods:', this.AccountType);
           } else {
@@ -1607,7 +1617,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     // const amount = this.cashappForm.get('amount')?.value;
     const amount = this.cashappForm.get('amount')?.value * 100;
     const customerId = this.getCustomerId();
-    const posturl = `PaymentIntent/CreatePaymentIntent?amount=${amount}&CustomerId=${customerId}&Source=stripe,cashapp`;
+    const promoCode = this.promoCode?.trim() || '';
+    const posturl = `PaymentIntent/CreatePaymentIntent?amount=${amount}&CustomerId=${customerId}&Source=stripe,cashapp&promocode=${encodeURIComponent(promoCode)}`;
 
     this.apiCallService.PostCallWithToken(null, posturl).subscribe({
       next: (response) => {
@@ -1936,6 +1947,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       postalCode: formValue.postalCode,
       country: formValue.country,
       billerName: formValue.billerName,
+      promocode: this.promoCode?.trim() || '',
     }
     this.apiCallService
       .PostCallWithToken(
@@ -2175,7 +2187,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       source: source,
       paymentProvider: paymentProvider,
       email: localEmail,
-      customerId: localCustomerId
+      customerId: localCustomerId,
+      promocode: this.promoCode?.trim() || ''
     };
   }
 
