@@ -75,6 +75,9 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   }
   get instantAccountsSortedByBonus(): any[] {
     const excluded = ['redeemmultiplier', 'Crypto', 'Chime', 'Zelle'];
+    if (this.showDisputePopup) {
+      excluded.push('GooglePay', 'ApplePay');
+    }
     return (this.AccountType ?? [])
       .filter((a: any) => !excluded.includes(a.name))
       .slice()
@@ -105,6 +108,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   CashApp2Form: FormGroup;
   squarecashForm: FormGroup;
   showKycPopup: boolean = false;
+  showDisputePopup: boolean = false;
   private payments: any;
   private cashAppPay: any;
 
@@ -780,6 +784,26 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.promoCode = '';
     this.promoApplied = false;
     this.tryInitializeSquareCard();
+    this.getDisputeNotification();
+  }
+
+  getDisputeNotification() {
+    const customerId = this.getCustomerID();
+    if (!customerId) {
+      return;
+    }
+    this.apiCallService
+      .GetCallWithToken(`Customer/GetDisputeNotification?CustomerId=${customerId}`)
+      .subscribe({
+        next: (response) => {
+          if (response && response.responseCode === 200) {
+            this.showDisputePopup = !!response.data?.showDisputePopup;
+          }
+        },
+        error: (error) => {
+          this.handleError.handleHttpError(error);
+        },
+      });
   }
 
   getCustomerID(): string | null {
@@ -1344,14 +1368,6 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.uploadProfileImage = '';
   }
   hideWalletModal() {
-    if (this.promoApplied) {
-      const confirmClose = window.confirm(
-        'You have an unclaimed promo bonus. If you close now without completing your payment, the bonus will be lost. Are you sure you want to close?'
-      );
-      if (!confirmClose) {
-        return;
-      }
-    }
     this.showModal = false;
     this.handleError.showModalSubject.next(false);
     // this.isShowManualEntry = false;
