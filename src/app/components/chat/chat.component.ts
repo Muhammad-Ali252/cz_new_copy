@@ -372,8 +372,9 @@ export class ChatComponent implements OnInit, OnDestroy {
         }
 
         if (
-          message.MessageFrom != 'Customer' &&
-          message.MessageType != 'UnEngaged'
+           message.MessageFrom != 'Customer' &&
+         message.MessageFrom != 'System' &&
+        message.MessageType != 'UnEngaged'
         ) {
           if (message.AgentId != '00000000-0000-0000-0000-000000000000') {
             this.swapSendingId = message.AgentId;

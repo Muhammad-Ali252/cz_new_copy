@@ -17,6 +17,7 @@ interface LevelData {
   WithdrawLimit: number;
   DepositBonus: number;
   maxredeemlimit: string;
+  maxredeemamount: string;
   LevelProgressPercentage?: number;
 
   // UI-only fields mapped by index
