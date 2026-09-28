@@ -1,0 +1,63 @@
+<div class="game-wrapper h-screen h-dvh max-h-screen max-h-dvh overflow-hidden bg-black relative flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-72 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+  <!-- Header -->
+  <div class="game-header border-b border-white/10 bg-zinc-950/80 backdrop-blur-md px-4 py-3 flex items-center justify-between flex-shrink-0 z-50">
+    <button class="flex items-center gap-1.5 bg-white/5 border border-white/10 text-slate-300 hover:text-white px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95" (click)="goBack()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      Lobby
+    </button>
+
+    <div class="flex items-center gap-2 text-base font-black uppercase tracking-wider bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-500 bg-clip-text text-transparent">
+      <span>Slots</span>
+    </div>
+
+    <app-game-wallet-panel #walletPanel [balanceOnly]="true" gameCode="SLOTS" gameName="Slots" [customerId]="customerId"
+                            (balanceChanged)="balance = $event"></app-game-wallet-panel>
+  </div>
+
+  <!-- Reels -->
+  <div class="flex-1 flex flex-col items-center justify-center gap-6 p-4">
+    <div class="status-banner w-full max-w-xs text-center py-2 px-3 rounded-xl border font-bold backdrop-blur-sm"
+         [class.border-emerald-500]="resultType === 'win'" [class.text-emerald-400]="resultType === 'win'"
+         [class.border-red-500]="resultType === 'lose'" [class.text-red-400]="resultType === 'lose'"
+         [class.border-white_10]="resultType === 'neutral'" [class.text-slate-300]="resultType === 'neutral'">
+      {{ resultMessage }}
+    </div>
+
+    <div class="flex gap-4 bg-zinc-900/60 border border-white/10 rounded-2xl p-6">
+      <div *ngFor="let icon of reels" class="w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center text-4xl sm:text-6xl bg-black/40 rounded-xl border border-white/10"
+           [class.animate-pulse]="isSpinning">
+        {{ symbolFor(icon) }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="border-t border-white/10 bg-zinc-950/90 backdrop-blur-md p-4 flex flex-col gap-3 flex-shrink-0">
+    <div class="flex items-center justify-center gap-2">
+      <button *ngFor="let p of presets" (click)="setPreset(p)"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/5 border border-white/10 text-slate-200 hover:text-white">
+        ${{ p }}
+      </button>
+    </div>
+
+    <div class="flex items-center justify-center gap-3">
+      <button (click)="setMinus()" class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-white font-black">-</button>
+      <div class="px-2 py-2 rounded-xl bg-black border border-white/10 text-white font-black min-w-[90px] text-center flex items-center gap-1">
+        <app-bet-half-double kind="half" [disabled]="isSpinning" (pressed)="halveBet()"></app-bet-half-double>
+        $<input type="number" inputmode="decimal" step="any" class="w-20 bg-transparent text-center outline-none" [value]="betAmount" (change)="onBetInput($event)" [disabled]="isSpinning" />
+        <app-bet-half-double kind="double" [disabled]="isSpinning" (pressed)="doubleBet()"></app-bet-half-double>
+      </div>
+      <button (click)="setPlus()" class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-white font-black">+</button>
+    </div>
+
+    <button (click)="spin()" [disabled]="isSpinning || betAmount <= 0"
+            class="w-full py-3 rounded-xl font-black text-sm bg-gradient-to-r from-amber-400 to-orange-500 text-black disabled:opacity-40 active:scale-95 transition-all">
+      {{ isSpinning ? 'Spinning...' : 'Spin' }}
+    </button>
+  </div>
+</div>

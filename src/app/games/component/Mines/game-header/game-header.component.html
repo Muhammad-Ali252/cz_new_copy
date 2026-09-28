@@ -1,10 +1,17 @@
-
-
-<div class="mb-2 text-center">
-  <div class="game-title text-5xl font-black tracking-[0.15em] sm:text-6xl">MINES</div>
+<div class="header-top mb-3 max-lg:hidden flex items-center justify-between text-xs text-white/70">
+  <div class="flex items-center gap-2">
+    <span>{{timeLabel}}</span>
+    <span class="text-white/40">|</span>
+    <span>Mines</span>
+  </div>
+  <div class="brand-badge h-6 w-6 rounded text-center text-sm font-extrabold leading-6">H</div>
 </div>
 
-<div class="mb-4 flex flex-wrap items-center justify-center gap-2">
+<div class="mb-2 max-lg:mb-1 text-center">
+  <div class="game-title text-5xl max-lg:text-3xl font-black tracking-[0.15em] sm:text-6xl max-lg:sm:text-3xl">MINES</div>
+</div>
+
+<div class="mb-4 max-lg:mb-1 flex flex-wrap items-center justify-center gap-2">
   <div class="pill pill--active">
     <span class="mr-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-white/10">
       <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -15,7 +22,7 @@
   </div>
 
   <div
-    *ngFor="let mult of multiplierDisplay; let i = index"
+    *ngFor="let mult of multiplierDisplay; let i = index; trackBy: trackByIndex"
     class="pill"
     [ngClass]="{ 'pill--active': revealedTiles > i }">
     {{mult}}

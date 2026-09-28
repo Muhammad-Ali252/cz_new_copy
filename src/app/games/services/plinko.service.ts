@@ -1,6 +1,7 @@
-import { Injectable, signal } from '@angular/core';
-import { ToastrService } from 'ngx-toastr';
+import { Injectable, signal, inject } from '@angular/core';
+import { GameToastService } from '../../Services/game-toast.service';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
+import { GameBetLimitsService, BetLimits } from '../../Services/game-bet-limits.service';
 
 export interface PlinkoSlot {
   multiplier: number;
@@ -11,42 +12,66 @@ export interface PlinkoSlot {
   providedIn: 'root'
 })
 export class PlinkoService {
-  readonly MAX_BET = 50;
+  private toastr = inject(GameToastService).forGame('plinko');
   // Game State
-  readonly balance = signal<number>(0);
+  readonly balance = signal<number>(100);
   readonly currentBet = signal<number>(10);
   readonly isGameRunning = signal<boolean>(false);
+  readonly limits = signal<BetLimits>({ minBet: 1, maxBet: 1000 });
 
   // Configuration
   readonly rows = 12; // Number of rows of pegs
 
   readonly multipliers: number[] = [10, 5, 2, 1, 0, 0, 0, 0, 0, 1, 2, 5, 10];
 
-  constructor(private toastr: ToastrService, private errorHandling: ErrorhandlingService) { }
+  constructor(private errorHandling: ErrorhandlingService, private betLimits: GameBetLimitsService) { }
+
+  async loadLimits() {
+    const l = await this.betLimits.load('PLINKO');
+    this.limits.set(l);
+    this.currentBet.set(this.betLimits.clamp(this.currentBet(), l));
+  }
 
   updateBet(amount: number) {
     if (this.isGameRunning()) return;
-    // Bets must be whole numbers — coerce to integer
-    amount = Math.floor(Number(amount) || 0);
-    if (amount < 1) amount = 1;
-    const maxBet = Math.min(this.MAX_BET, Math.floor(this.balance()));
+    // Any amount inside the GameEngineConfig min/max is allowed (up to 2 decimals)
+    amount = this.betLimits.round(amount);
+    const { minBet, maxBet: configMax } = this.limits();
+    if (amount < minBet) amount = minBet;
+    if (amount > configMax) amount = configMax;
+    const maxBet = this.betLimits.floor(this.balance());
     // If user has no available balance, keep UI bet at 1 but block play
-    if (maxBet < 1) {
+    if (maxBet < minBet) {
       this.toastr.error('Insufficient balance!');
-      this.errorHandling.showModalSubject.next(true);
-      this.currentBet.set(1);
+  //     const isTempPassword = localStorage.getItem('isTempPassword') === 'true';
+
+  // if (isTempPassword) {
+  //   this.errorHandling.showVerifyModal();
+  // } else {
+    // (no add-balance popup in games - deposits happen on the game's account page)
+  // }
+
+      this.currentBet.set(minBet);
       return;
-    }
-    if (amount > this.MAX_BET) {
-      this.toastr.warning(`Maximum bet is $${this.MAX_BET}!`);
-      amount = this.MAX_BET;
     }
     if (amount > maxBet) {
       this.toastr.error('Insufficient balance!');
-      this.errorHandling.showModalSubject.next(true);
+  //     const isTempPassword = localStorage.getItem('isTempPassword') === 'true';
+
+  // if (isTempPassword) {
+  //   this.errorHandling.showVerifyModal();
+  // } else {
+    // (no add-balance popup in games - deposits happen on the game's account page)
+  // }
+
       amount = maxBet;
     }
     this.currentBet.set(amount);
+  }
+
+  // +/- step for the bet buttons (1, or the min bet when the min is below 1)
+  step(): number {
+    return this.betLimits.step(this.limits());
   }
 
   incrementBet(val: number) {
@@ -56,11 +81,11 @@ export class PlinkoService {
   decrementBet(val: number) {
     const newAmount = this.currentBet() - val;
     // Ensure we don't go below 1, but allow 1 as minimum
-    this.updateBet(Math.max(1, newAmount));
+    this.updateBet(Math.max(this.limits().minBet, newAmount));
   }
 
   halveBet() {
-    this.updateBet(Math.max(1, Math.floor(this.currentBet() / 2)));
+    this.updateBet(Math.max(this.limits().minBet, this.currentBet() / 2));
   }
 
   doubleBet() {
@@ -68,19 +93,26 @@ export class PlinkoService {
   }
 
   maxBet() {
-    this.updateBet(this.MAX_BET);
+    this.updateBet(Math.min(this.betLimits.floor(this.balance()), this.limits().maxBet));
   }
 
   startGame(): boolean {
-    const available = Math.floor(this.balance());
-    if (this.currentBet() > this.MAX_BET) {
-      this.toastr.warning(`Maximum bet is $${this.MAX_BET}!`);
-      this.updateBet(this.MAX_BET);
+    const { minBet, maxBet } = this.limits();
+    if (this.currentBet() < minBet || this.currentBet() > maxBet) {
+      this.toastr.error(`Bet must be between $${minBet} and $${maxBet}.`);
       return false;
     }
+    const available = this.betLimits.floor(this.balance());
     if (available < this.currentBet()) {
       this.toastr.error('Insufficient balance!');
-      this.errorHandling.showModalSubject.next(true);
+  //     const isTempPassword = localStorage.getItem('isTempPassword') === 'true';
+
+  // if (isTempPassword) {
+  //   this.errorHandling.showVerifyModal();
+  // } else {
+    // (no add-balance popup in games - deposits happen on the game's account page)
+  // }
+
       return false;
     }
     this.balance.update(b => b - this.currentBet());

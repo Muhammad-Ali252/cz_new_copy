@@ -1,0 +1,442 @@
+<!-- src/app/games/component/royalmatch/royalmatch.component.html -->
+<!-- Top level on purpose: position:fixed is unreliable inside the game's own containers (filters/overflow). -->
+<div style="position:fixed; top:6px; right:8px; z-index:100; transform:scale(0.7); transform-origin:top right;">
+  <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="ACEWIN" gameName="Ace Win" [customerId]="customerId"
+    (balanceChanged)="onWalletBalance($event)"></app-game-wallet-panel>
+</div>
+<div class="h-screen h-dvh w-screen max-h-screen max-h-dvh max-w-vw bg-slate-950 text-slate-100 flex flex-col font-sans overflow-hidden select-none relative" id="app-root">
+
+  <!-- ========================================================= -->
+  <!-- 1. FULLSCREEN PROMINENT LOADER (NO BOTTOM BLACK SPACE)   -->
+  <!-- ========================================================= -->
+  <div *ngIf="isLoading" 
+       class="fixed inset-0 w-screen h-screen h-dvh z-[9999999] flex flex-col items-center justify-between p-6 sm:p-10 select-none overflow-hidden"
+       style="background: url('https://iideployed.pages.dev/assets/gamebg.jpg') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw;">
+
+    <!-- Soft Golden Ambient Glow In Center -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[560px] h-[380px] sm:h-[560px] bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Top Spacer -->
+    <div class="w-full relative z-10"></div>
+
+    <!-- Center Content -->
+    <div class="flex flex-col items-center text-center max-w-sm sm:max-w-md w-full relative z-10 my-auto">
+      
+      <!-- Big Logo -->
+      <div class="relative mb-5 flex items-center justify-center">
+        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-slate-950/80 backdrop-blur-md border-2 border-amber-500/50 shadow-[0_15px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(245,158,11,0.35)] flex items-center justify-center p-3.5">
+         <img src="https://iideployed.pages.dev/assets/ace.png" 
+     alt="ACE WIN Logo" 
+     class="w-full h-full object-contain filter drop-shadow-[0_6px_20px_rgba(245,158,11,0.7)]"
+     (error)="$any($event.target).style.display='none'">
+        </div>
+      </div>
+
+      <!-- Game Name -->
+      <h1 class="text-4xl sm:text-5xl font-black tracking-widest uppercase font-display bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(0,0,0,1)]">
+        ACE WIN
+      </h1>
+      <p class="text-[11px] sm:text-xs font-mono tracking-[0.32em] text-emerald-400 uppercase mt-1 mb-6 font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+        PREMIUM CARD SUITE
+      </p>
+
+      <!-- Progress Bar (Jab tak 100 na ho) -->
+      <div *ngIf="loadingProgress < 100" class="w-full">
+        <div class="w-full bg-slate-950/90 backdrop-blur-md border border-slate-700/80 rounded-full h-3.5 p-0.5 shadow-2xl overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 rounded-full transition-all duration-150 ease-out shadow-[0_0_15px_rgba(245,158,11,0.9)]"
+               [style.width.%]="loadingProgress">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between w-full mt-2 px-1 font-mono text-xs drop-shadow">
+          <span class="text-slate-300 tracking-wider font-semibold">INITIALIZING...</span>
+          <span class="text-amber-400 font-bold tracking-widest">{{ loadingProgress }}%</span>
+        </div>
+      </div>
+
+      <!-- PLAY NOW Button (100% hone ke baad) -->
+      <div *ngIf="loadingProgress === 100" class="w-full flex flex-col items-center gap-2.5">
+        <button (click)="startGame()"
+                class="w-full sm:w-64 py-3 sm:py-3.5 px-6 rounded-xl font-display font-black text-slate-950 text-base sm:text-lg tracking-widest uppercase bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-[0_0_40px_rgba(245,158,11,0.85)] border-2 border-amber-200 active:scale-95 transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer">
+          <span>PLAY NOW</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <span class="text-[11px] font-mono text-emerald-300 uppercase tracking-wider font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,1)]">Deck Ready • Good Luck!</span>
+      </div>
+
+    </div>
+
+    <!-- Bottom Center: Powered By ATG -->
+    <div class="w-full flex justify-center pb-2 relative z-10">
+      <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700/80 shadow-2xl">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-[10px] sm:text-xs font-mono tracking-widest uppercase text-slate-300">
+          POWERED BY <strong class="text-amber-400 font-bold tracking-wider">ATG</strong>
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. GAME CONTENTS (SIRF LOADING KHATAM HONE PAR DIKHEGA)    -->
+  <!-- ========================================================= -->
+  <ng-container *ngIf="!isLoading">
+
+    <!-- HEADER BANNER -->
+    <header class="bg-slate-950 border-b border-slate-900 sticky top-0 z-30 px-2 py-1.5 sm:px-6 sm:py-2 flex-shrink-0">
+      <div class="max-w-7xl mx-auto">
+        <div class="border border-amber-600/30 p-1.5 sm:p-2 bg-slate-950 rounded-xl shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-1 sm:gap-3">
+
+          <!-- Logo, Rules & Mobile Mute -->
+          <div class="flex items-center justify-between md:justify-start gap-2">
+            <div class="flex items-center gap-2">
+             <app-game-back-button gameCode="ACEWIN" [inline]="true"></app-game-back-button>
+             <img src="https://iideployed.pages.dev/assets/ace.png"
+     alt="ACE WIN" 
+     class="w-6 h-6 sm:w-7 sm:h-7 object-contain rounded"
+     (error)="$any($event.target).style.display='none'">
+              <span class="text-amber-500 font-bold text-sm sm:text-base">♦</span>
+              <span class="font-display font-bold text-xs sm:text-base tracking-wider uppercase text-slate-100 whitespace-nowrap">ACE WIN</span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button (click)="rulesOpen = true; playClick()" [disabled]="isDevToolsOpen" class="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-400 border border-amber-500/30 text-[9px] sm:text-xs font-mono font-bold transition-all disabled:opacity-50">
+                RULES
+              </button>
+
+              <button (click)="toggleMute()" class="p-1 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 md:hidden">
+                <ng-container *ngIf="isMuted; else mobPlaying">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+                </ng-container>
+                <ng-template #mobPlaying>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </ng-template>
+              </button>
+            </div>
+          </div>
+
+          <!-- Info Badges -->
+          <div class="flex-1 grid grid-cols-3 gap-1">
+            <div class="border border-slate-900/60 bg-slate-900/20 p-1 rounded flex flex-col items-center justify-center text-center">
+              <span class="text-[7px] sm:text-[9px] font-mono text-slate-500 uppercase">CAPACITY</span>
+              <span class="text-[9px] sm:text-xs font-mono font-bold text-amber-500 mt-0.5">4 CARDS MAX</span>
+            </div>
+            <div class="border border-slate-900/60 bg-slate-900/20 p-1 rounded flex flex-col items-center justify-center text-center">
+              <span class="text-[7px] sm:text-[9px] font-mono text-slate-500 uppercase">LAST WINNINGS</span>
+              <span class="text-[9px] sm:text-xs font-mono font-bold text-amber-500 mt-0.5">{{ lastWinnings }}</span>
+            </div>
+            <div class="border border-slate-900/60 bg-slate-900/20 p-1 rounded flex flex-col items-center justify-center text-center relative">
+              <span class="text-[7px] sm:text-[9px] font-mono text-slate-500 uppercase">WALLET</span>
+              <div class="flex items-center justify-center gap-1 mt-0.5 flex-wrap">
+                <span class="text-[9px] sm:text-xs font-mono font-bold text-[#00ffd2]">${{ balance.toLocaleString() }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Mute Button -->
+          <div class="hidden md:block">
+            <button (click)="toggleMute()" class="p-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200">
+              <ng-container *ngIf="isMuted; else dkPlaying">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+              </ng-container>
+              <ng-template #dkPlaying>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </ng-template>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN GAME LAYOUT -->
+    <main class="flex-1 max-w-4xl w-full mx-auto p-1.5 sm:p-3 flex flex-col justify-between gap-1.5 sm:gap-2 min-h-0 overflow-hidden">
+      <section class="w-full flex-1 flex flex-col gap-1.5 sm:gap-2 min-h-0 overflow-hidden" id="game-arena">
+
+        <!-- FELT TABLE -->
+        <div class="bg-radial from-emerald-900 via-emerald-950 to-slate-950 border-2 sm:border-4 border-slate-800 rounded-xl sm:rounded-2xl p-1.5 sm:p-3 shadow-3xl relative overflow-hidden flex flex-col items-center justify-between flex-1 min-h-0 border-double">
+
+          <div class="absolute inset-1 border border-amber-500/10 rounded-lg pointer-events-none"></div>
+
+          <!-- TOP CARDS ROW -->
+          <div class="w-full flex flex-col items-center gap-0.5 sm:gap-1 relative z-10 my-auto">
+            <div class="flex items-center justify-between w-full max-w-md px-1">
+              <span class="text-[8px] sm:text-xs font-mono font-bold text-amber-500/70 uppercase">
+                {{ phase === 'REVEALING' ? '⚡ REVEALING MYSTERY CARD...' : (phase === 'REVEALED' ? 'HAND RESULTS' : 'Mystery Cards Row') }}
+              </span>
+              <span class="text-[7px] sm:text-xs font-mono text-emerald-400/80 bg-emerald-950/60 px-1 py-0.2 rounded-full border border-emerald-800/40">
+                {{ phase === 'SHUFFLING' ? '⚡ 3D SHUFFLE...' : 'Top Deck' }}
+              </span>
+            </div>
+
+            <div class="flex justify-center gap-1.5 sm:gap-3 w-full">
+              <div *ngFor="let card of topCards; let idx = index"
+                   [ngClass]="{
+                     'shuffle-card-0': isShuffling && idx === 0,
+                     'shuffle-card-1': isShuffling && idx === 1,
+                     'shuffle-card-2': isShuffling && idx === 2,
+                     'shuffle-card-3': isShuffling && idx === 3
+                   }"
+                   class="relative transition-all duration-300">
+
+                <div class="relative w-[21vw] h-[30.5vw] sm:w-[120px] sm:h-[172px] text-sm flex-shrink-0 select-none"
+                     style="perspective: 1200px;">
+
+                  <div class="w-full h-full relative card-inner"
+                       [class.scale-105]="selectedTopCardIndex === idx"
+                       [style.transform]="card.isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'">
+
+                    <!-- FRONT FACE -->
+                    <div class="absolute inset-0 w-full h-full rounded-2xl bg-white border-2 flex items-center justify-center shadow-lg card-face card-face-front overflow-hidden transition-all duration-300"
+                         [ngClass]="selectedTopCardIndex === idx ? 'border-amber-400 ring-4 ring-amber-400/60 shadow-amber-400/30' : 'border-slate-300'">
+
+                      <img [src]="'https://ideploy.pages.dev/assets/' + card.suit + '_' + turnRank + '.png'"
+                           [alt]="turnRank + ' of ' + card.suit"
+                           class="w-full h-full object-cover pointer-events-none select-none transition-transform duration-300"
+                           style="image-rendering: -webkit-optimize-contrast; image-rendering: high-quality;">
+
+                      <div *ngIf="selectedTopCardIndex === idx" class="absolute top-1 right-1 bg-amber-500 text-slate-950 font-bold font-mono text-[7px] px-1 py-0.5 rounded uppercase tracking-wider z-10 shadow">
+                        DRAWN
+                      </div>
+                    </div>
+
+                    <!-- BACK FACE -->
+                    <div class="absolute inset-0 w-full h-full card-face card-face-back">
+                      <div class="w-full h-full relative rounded-2xl overflow-hidden flex flex-col items-center justify-between p-3 border-[6px] shadow-2xl select-none transition-all border-[#9a7300] bg-[#01140e]"
+                           style="background-image: radial-gradient(circle at center, #022e22 0%, #01130e 100%)">
+
+                        <div class="absolute inset-2 border border-[#9a7300]/20 rounded-xl pointer-events-none"></div>
+                        <div class="absolute top-2 left-2 w-5 h-5 border-t-2 border-l-2 border-[#9a7300]/40 rounded-tl-sm pointer-events-none"></div>
+                        <div class="absolute top-2 right-2 w-5 h-5 border-t-2 border-r-2 border-[#9a7300]/40 rounded-tr-sm pointer-events-none"></div>
+                        <div class="absolute bottom-2 left-2 w-5 h-5 border-b-2 border-l-2 border-[#9a7300]/40 rounded-bl-sm pointer-events-none"></div>
+                        <div class="absolute bottom-2 right-2 w-5 h-5 border-b-2 border-r-2 border-[#9a7300]/40 rounded-br-sm pointer-events-none"></div>
+
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none mb-[28%] sm:mb-10">
+                          <div class="w-[60%] h-[60%] sm:w-[88px] sm:h-[88px] aspect-square rounded-full bg-[#024431] border-2 border-[#9a7300]/75 flex items-center justify-center shadow-lg shadow-black/40 p-1 sm:p-0">
+                            <svg viewBox="0 0 100 100" class="w-[62%] h-[62%] sm:w-11 sm:h-11 fill-[#ffc800] filter drop-shadow-[0_2px_3px_rgba(0,0,0,0.5)]">
+                              <circle cx="50" cy="36" r="15" />
+                              <circle cx="34" cy="58" r="15" />
+                              <circle cx="66" cy="58" r="15" />
+                              <path d="M50 50 L43 84 L57 84 Z" stroke-linejoin="round" />
+                              <rect x="43" y="80" width="14" height="4" rx="1" />
+                            </svg>
+                          </div>
+                        </div>
+
+                        <div class="absolute bottom-[6%] sm:bottom-4 inset-x-0 flex flex-col items-center justify-center pointer-events-none px-3 sm:px-4">
+                          <div class="w-full h-[1.5px] bg-[#9a7300]/30"></div>
+                          <div class="py-1 sm:py-1.5 flex flex-col items-center justify-center gap-0.5 w-full">
+                            <div class="text-center font-mono text-[7px] sm:text-[10px] text-[#ffc800]/90 font-bold tracking-[0.22em] sm:tracking-[0.25em] leading-none uppercase truncate w-full">
+                              EMERALD
+                            </div>
+                            <div class="text-center font-mono text-[7px] sm:text-[10px] text-[#ffc800]/90 font-bold tracking-[0.22em] sm:tracking-[0.25em] leading-none uppercase truncate w-full mt-0.5">
+                              ORNATE
+                            </div>
+                          </div>
+                          <div class="w-full h-[1.5px] bg-[#9a7300]/30"></div>
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+                <!-- Match/Miss Result Badge -->
+                <div *ngIf="phase === 'REVEALED' && selectedTopCardIndex === idx" class="absolute -bottom-3 sm:-bottom-4 inset-x-0 text-center z-20">
+                  <span [ngClass]="card.suit === targetSuit ? 'bg-emerald-950 border-emerald-500 text-emerald-400' : 'bg-red-950 border-red-500 text-red-400'"
+                        class="text-[7px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full border uppercase shadow-lg">
+                    {{ card.suit === targetSuit ? 'MATCHED! 🎉' : 'MISSED ❌' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTER NOTIFICATIONS -->
+          <div class="w-full max-w-md py-0.5 text-center z-10 relative flex items-center justify-center h-6 sm:h-8">
+            <ng-container [ngSwitch]="phase">
+              <div *ngIf="phase === 'INITIAL'" class="text-slate-300 text-[9px] sm:text-xs">
+                <span class="text-amber-400 font-bold">Step 1:</span> Choose your target suit below.
+              </div>
+              <div *ngIf="phase === 'BETTING'" class="flex flex-col items-center">
+                <span class="text-slate-300 text-[9px] sm:text-xs">Set bet & click <strong class="text-amber-400 font-bold">Lock Bet & Shuffle</strong></span>
+              </div>
+              <div *ngIf="phase === 'SHUFFLING'" class="flex items-center gap-1.5 text-amber-400 font-bold uppercase tracking-widest text-[9px] sm:text-xs animate-pulse">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3 h-3 animate-spin text-amber-400"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+                Shuffling Deck...
+              </div>
+              <div *ngIf="phase === 'REVEALING'" class="bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-lg flex items-center gap-1 text-amber-300 text-[9px] sm:text-xs font-medium animate-pulse">
+                ⚡ Revealing mystery card...
+              </div>
+              <div *ngIf="phase === 'REVEALED'" class="flex flex-col items-center">
+                <div *ngIf="winNotification" class="flex flex-col items-center">
+                  <div *ngIf="winNotification.isMatch" class="bg-emerald-950/95 border border-emerald-500 text-emerald-300 px-2.5 py-0.5 rounded-lg shadow-xl">
+                    <p class="font-display font-bold text-[9px] sm:text-xs">MATCHED! Wins +${{ winNotification.amount.toLocaleString() }}</p>
+                  </div>
+                  <div *ngIf="!winNotification.isMatch" class="bg-red-950/95 border border-red-500 text-red-300 px-2.5 py-0.5 rounded-lg shadow-xl">
+                    <p class="font-display font-bold text-[9px] sm:text-xs">MISSED! Lost ${{ winNotification.amount.toLocaleString() }}</p>
+                  </div>
+                </div>
+              </div>
+              <div *ngIf="phase === 'GAME_OVER'" class="flex flex-col items-center gap-1">
+              </div>
+            </ng-container>
+          </div>
+
+          <!-- BOTTOM CARDS ROW -->
+          <div class="w-full flex flex-col items-center gap-0.5 relative z-10 my-auto">
+            <div class="flex justify-center gap-1.5 sm:gap-3 w-full">
+              <div *ngFor="let suit of suits"
+                   class="relative w-[21vw] h-[30.5vw] sm:w-[120px] sm:h-[172px] text-sm flex-shrink-0 cursor-pointer select-none"
+                   style="perspective: 1200px;"
+                   (click)="selectBottomCard(suit)">
+
+                <div class="w-full h-full relative card-inner transition-transform duration-500 ease-in-out"
+                      [class.hover:-translate-y-1]="phase === 'INITIAL' || phase === 'BETTING'"
+                      [class.hover:scale-105]="phase === 'INITIAL' || phase === 'BETTING'"
+                      [class.active:scale-95]="phase === 'INITIAL' || phase === 'BETTING'"
+                      style="transform: rotateY(180deg);">
+
+                  <!-- FRONT FACE -->
+                  <div class="absolute inset-0 w-full h-full rounded-2xl bg-white border-2 flex items-center justify-center shadow-lg card-face card-face-front overflow-hidden transition-all duration-300"
+                       [ngClass]="targetSuit === suit ? 'border-amber-400 ring-4 ring-amber-400/50 shadow-amber-400/20' : 'border-slate-300 hover:border-slate-400'">
+
+                    <img [src]="'https://ideploy.pages.dev/assets/' + suit + '_' + turnRank + '.png'"
+                         [alt]="turnRank + ' of ' + suit"
+                         class="w-full h-full object-cover pointer-events-none select-none transition-transform duration-300"
+                         style="image-rendering: -webkit-optimize-contrast; image-rendering: high-quality;">
+
+                    <div *ngIf="targetSuit === suit" class="absolute top-1 right-1 bg-amber-500 text-slate-950 font-bold font-mono text-[7px] px-1 py-0.5 rounded uppercase tracking-wider z-10 shadow">
+                      TARGET
+                    </div>
+                  </div>
+
+                  <!-- BACK FACE -->
+                  <div class="absolute inset-0 w-full h-full card-face card-face-back"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BETTING STATION -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 sm:p-3 flex flex-col gap-1.5 shadow-xl flex-shrink-0">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 sm:gap-3 items-center">
+            <div class="space-y-0.5">
+              <div class="flex flex-wrap gap-1">
+                <button
+                  *ngFor="let preset of betPresets"
+                  [disabled]="phase === 'SHUFFLING' || phase === 'REVEALING' || phase === 'REVEALED' || balance < preset || isDevToolsOpen"
+                  (click)="handleBetPreset(preset)"
+                  [class.opacity-50]="isDevToolsOpen"
+                  [ngClass]="bet === preset ? 'bg-amber-500 border-amber-400 text-slate-950 font-bold' : 'bg-slate-950 border-slate-800 text-slate-400'"
+                  class="px-1.5 py-0.5 sm:py-1 rounded-lg text-[9px] sm:text-xs font-mono flex-1 text-center border transition-all"
+                >${{ preset }}</button>
+                <button
+                  [disabled]="phase === 'SHUFFLING' || phase === 'REVEALING' || phase === 'REVEALED' || balance <= 0 || isDevToolsOpen"
+                  (click)="handleAllIn()"
+                  [class.opacity-50]="isDevToolsOpen"
+                  [ngClass]="bet === balance ? 'bg-red-600 border-red-500 text-white font-bold' : 'bg-slate-950 border-slate-800 text-slate-400'"
+                  class="px-1.5 py-0.5 sm:py-1 rounded-lg text-[9px] sm:text-xs font-mono border transition-all"
+                >ALL IN</button>
+              </div>
+            </div>
+
+            <div class="space-y-0.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[8px] sm:text-[10px] text-slate-400 font-mono">WAGER MAGNITUDE</span>
+                <span class="flex items-center gap-1">
+                  <app-bet-half-double kind="half" [disabled]="phase === 'SHUFFLING' || phase === 'REVEALING' || phase === 'REVEALED' || isDevToolsOpen" (pressed)="halveBet()"></app-bet-half-double>
+                  <input type="number" inputmode="decimal" step="any" class="font-mono text-[9px] sm:text-xs font-bold text-amber-400 w-20 text-center bg-transparent outline-none" [value]="bet" (change)="onBetTyped($event)" [disabled]="phase === 'SHUFFLING' || phase === 'REVEALING' || phase === 'REVEALED' || isDevToolsOpen" />
+                  <app-bet-half-double kind="double" [disabled]="phase === 'SHUFFLING' || phase === 'REVEALING' || phase === 'REVEALED' || isDevToolsOpen" (pressed)="doubleBet()"></app-bet-half-double>
+                </span>
+              </div>
+              <input
+                type="range" [min]="limits.minBet" [max]="sliderMax" [step]="betStep" [value]="bet"
+                (input)="onBetSliderChange($event)"
+                [disabled]="phase === 'SHUFFLING' || phase === 'REVEALING' || phase === 'REVEALED' || isDevToolsOpen"
+                [class.opacity-50]="isDevToolsOpen"
+                class="w-full h-1 bg-slate-950 rounded-lg appearance-none cursor-pointer accent-amber-500"
+              />
+            </div>
+          </div>
+
+          <div class="pt-1 border-t border-slate-800/60 flex flex-col sm:flex-row gap-1">
+            <button
+              *ngIf="phase === 'REVEALED'; else standardCta"
+              (click)="handlePlayAgain()"
+              [disabled]="isDevToolsOpen"
+              [class.opacity-50]="isDevToolsOpen"
+              [class.pointer-events-none]="isDevToolsOpen"
+              class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-1.5 sm:py-2 rounded-lg text-xs transition-all shadow-lg"
+            >PLAY ANOTHER HAND</button>
+
+            <ng-template #standardCta>
+              <button
+                [disabled]="!targetSuit || phase === 'SHUFFLING' || phase === 'REVEALING' || balance <= 0 || bet > balance || isDevToolsOpen"
+                (click)="startShuffle()"
+                [class.opacity-50]="isDevToolsOpen"
+                [class.pointer-events-none]="isDevToolsOpen"
+                [ngClass]="!targetSuit ? 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed shadow-none' : (phase === 'SHUFFLING' ? 'bg-amber-600 text-slate-950' : 'bg-amber-500 hover:bg-amber-400 text-slate-950')"
+                class="w-full font-bold py-1.5 sm:py-2 rounded-lg text-xs transition-all flex items-center justify-center gap-1 shadow-lg"
+              >LOCK BET & SHUFFLE (${{ bet.toLocaleString() }})</button>
+            </ng-template>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+  </ng-container>
+
+  <!-- RULES MODAL -->
+  <div *ngIf="rulesOpen" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50 transition-opacity" id="rules-modal">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl relative overflow-hidden">
+      <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-amber-400"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <h3 class="font-sans font-bold text-slate-100 text-lg">How to Play</h3>
+        </div>
+        <button (click)="rulesOpen = false; playClick()" class="text-slate-400 hover:text-white bg-slate-800 p-1.5 rounded-full transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-slate-300 text-sm">
+        <p><span class="text-amber-400 font-bold">1.</span> Choose a suit at the bottom row.</p>
+        <p><span class="text-amber-400 font-bold">2.</span> Set your bet amount and click <strong>Lock Bet & Shuffle</strong>.</p>
+        <p><span class="text-amber-400 font-bold">3.</span> The mystery cards swap positions in 3D shuffle animation.</p>
+        <p><span class="text-amber-400 font-bold">4.</span> Cards automatically reveal! If the drawn card matches your target, you win <span class="text-emerald-400 font-bold">2x profit</span>!</p>
+      </div>
+
+      <button (click)="rulesOpen = false; playClick()" class="w-full mt-6 bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold py-2.5 rounded-xl transition-all">Got It, Let's Play!</button>
+    </div>
+  </div>
+
+  <!-- DEVTOOLS WARNING MODALS -->
+  <div *ngIf="showDevToolsWarningModal" class="inspect-backdrop">
+    <div class="security-card">
+      <div class="warning-icon">⚠️</div>
+      <h2 class="card-title">SECURITY VIOLATION!</h2>
+      <div class="sub-pill">INSPECTION DETECTED</div>
+      <p class="desc-text">Developer Tools / Inspect Element is currently active. Please close all inspect windows to continue playing.</p>
+    </div>
+  </div>
+
+  <div *ngIf="showInspectClosedModal" class="inspect-backdrop">
+    <div class="security-card restart-card">
+      <div class="warning-icon restart-icon">🔄</div>
+      <h2 class="card-title" style="color: #38bdf8;">INSPECTION CLOSED</h2>
+      <div class="sub-pill" style="border-color: #38bdf8; color: #38bdf8;">SESSION EXPIRED</div>
+      <p class="desc-text">Inspect element close kar diya gaya hai. Game ko dobara start karne ke liye reload karein.</p>
+      
+      <button class="reload-action-btn" (click)="restartGameAfterInspect()">
+        OPEN GAME AGAIN
+      </button>
+    </div>
+  </div>
+
+</div>

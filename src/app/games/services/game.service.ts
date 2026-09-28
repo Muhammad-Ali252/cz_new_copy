@@ -1,18 +1,21 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject } from '@angular/core';
+import { GameToastService } from '../../Services/game-toast.service';
 import { firstValueFrom } from 'rxjs';
 import { Bet, BetType } from '../component/Baccaret/models/bet.model';
 import { SpinResult } from '../component/Baccaret/models/spin-result.model';
 import { WHEEL_ORDER, getNumberColor, RED_NUMBERS, BLACK_NUMBERS } from '../component/Baccaret/models/wheel-number.model';
 import { ApiCallService } from '../../Services/api-call-service.service';
-import { ToastrService } from 'ngx-toastr';
+import { GAME_EP } from '../../Services/game-endpoints';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
+import { GameBetLimitsService, BetLimits } from '../../Services/game-bet-limits.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GameService {
+  private toastr = inject(GameToastService).forGame('roulette');
   // Game state signals
-  private balanceSignal = signal<number>(0);
+  private balanceSignal = signal<number>(1001.50);
   private currentBetsSignal = signal<Bet[]>([]);
   private spinHistorySignal = signal<SpinResult[]>([]);
   private isSpinningSignal = signal<boolean>(false);
@@ -32,37 +35,53 @@ export class GameService {
   );
 
   // Floored balance for UI comparisons (no decimals)
-  readonly flooredBalance = computed(() => Math.floor(this.balanceSignal()));
+  readonly flooredBalance = computed(() => Math.floor(this.balanceSignal() * 100 + 1e-9) / 100);
   // Whether placing bets is possible given MIN_BET and available balance
   readonly canPlaceBets = computed(() => this.flooredBalance() >= this.MIN_BET);
 
   readonly canSpin = computed(() => 
     !this.isSpinningSignal() && 
     this.currentBetsSignal().length > 0 && 
-    this.totalBetAmount() >= 1
+    this.totalBetAmount() >= this.MIN_BET
   );
 
   // Constants
-  readonly MIN_BET = 1;
-  readonly MAX_BET = 50;
-  readonly CHIP_VALUES = [1, 5, 10, 25, 50];
+  // Bet range comes from GameEngineConfig (loadLimits) - the backend rejects a spin whose total
+  // is outside it. Signals so canPlaceBets/canSpin re-evaluate once the config arrives.
+  private readonly limitsSignal = signal<BetLimits>({ minBet: 1, maxBet: 1000 });
+  private readonly chipValuesSignal = signal<number[]>([1, 5, 10, 25, 100]);
+  get MIN_BET(): number { return this.limitsSignal().minBet; }
+  get MAX_BET(): number { return this.limitsSignal().maxBet; }
+  get CHIP_VALUES(): number[] { return this.chipValuesSignal(); }
+
+  async loadLimits(): Promise<void> {
+    const l = await this.betLimits.load('ROULETTE');
+    this.limitsSignal.set(l);
+    const chips = [...(l.minBet < 1 ? [l.minBet] : []), 1, 5, 10, 25, 100].filter(c => c <= l.maxBet);
+    this.chipValuesSignal.set(chips.length ? chips : [l.maxBet]);
+    if (!this.chipValuesSignal().includes(this.selectedChipSignal())) {
+      this.selectedChipSignal.set(this.chipValuesSignal()[0]);
+    }
+  }
 
   // RNG seed for deterministic testing (optional)
   private rngSeed: number | null = null;
 
-  constructor(private apiCallService: ApiCallService, private toastr: ToastrService, private errorHandling: ErrorhandlingService) {}
+  constructor(private apiCallService: ApiCallService, private errorHandling: ErrorhandlingService, private betLimits: GameBetLimitsService) {}
 
   // Chip selection
   selectChip(value: number): void {
     if (!this.CHIP_VALUES.includes(value)) return;
-    if (value > this.MAX_BET) {
-      this.toastr.warning(`Maximum chip value is $${this.MAX_BET}`);
-      return;
-    }
     // Prevent selecting a chip larger than available balance
     if (this.balanceSignal() < value) {
       this.toastr.error('Insufficient balance!');
-      this.errorHandling.showModalSubject.next(true);
+  //    const isTempPassword = localStorage.getItem('isTempPassword') === 'true';
+
+  // if (isTempPassword) {
+  //   this.errorHandling.showVerifyModal();
+  // } else {
+    // (no add-balance popup in games - deposits happen on the game's account page)
+  // }
       return;
     }
     this.selectedChipSignal.set(value);
@@ -81,7 +100,13 @@ export class GameService {
 
     if (this.balanceSignal() < chipValue) {
       this.toastr.error('Insufficient balance!');
-      this.errorHandling.showModalSubject.next(true);
+  //    const isTempPassword = localStorage.getItem('isTempPassword') === 'true';
+
+  // if (isTempPassword) {
+  //   this.errorHandling.showVerifyModal();
+  // } else {
+    // (no add-balance popup in games - deposits happen on the game's account page)
+  // }
       return false;
     }
 
@@ -156,7 +181,7 @@ export class GameService {
       bet.numbers.map(num => ({
         betAmount: bet.amount / bet.numbers.length, // split amount if multiple numbers
         numbers: num,
-        customerId: customerId ?? null
+        customerId: customerId ? +customerId : null
       }))
     );
 
@@ -164,7 +189,7 @@ export class GameService {
     // Call backend API (use firstValueFrom for Observable->Promise)
     let apiResponse: any;
     try {
-      apiResponse = await firstValueFrom(this.apiCallService.PostCallWithToken(apiPayload, 'BACCHRAT/SpinRoulette'));
+      apiResponse = await firstValueFrom(this.apiCallService.PostCallWithToken(apiPayload, GAME_EP.roulette));
     } catch (error) {
       // API failed — stop spinning and clear upcoming number. Balance already deducted at bet time,
       // so don't double-refund here. Re-throw so caller can handle UI.

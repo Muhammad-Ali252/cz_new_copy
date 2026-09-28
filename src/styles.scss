@@ -2,6 +2,8 @@
 @use "swiper/css/navigation";
 @use "swiper/css/pagination";
 @use "ngx-toastr/toastr";
+@use "./styles/game-toasts";
+@use "./styles/wallet-modal";
 @use "ngx-owl-carousel-o/lib/styles/scss/owl.carousel";
 // @use "ngx-owl-carousel-o/lib/styles/scss/owl.theme.default";
 /* SweetAlert2 default theme */

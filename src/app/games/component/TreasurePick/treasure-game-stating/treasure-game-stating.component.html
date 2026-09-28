@@ -1,7 +1,7 @@
 <div class="treasure-loader-bg">
   <!-- Game Name Top Left -->
   <div class="game-name-img">
-    <img [src]="gameName" alt="Game Name" />
+    <img loading="lazy" [src]="gameName" alt="Game Name" />
     <div class="game-info-container" *ngIf="loaderState === 'open' || loaderState === 'done'">
       <div class="game-info-text slide-in-info" style="animation-delay:0.2s">Choose Your Treasure Wisely</div>
       <div class="game-info-text slide-in-info" style="animation-delay:0.8s">Unlock Hidden Rewards</div>
@@ -14,7 +14,7 @@
   <!-- Centered Loader Content -->
   <div class="treasure-loader-center">
     <!-- Chest Animations -->
-    <img
+    <img loading="lazy"
       [src]="closedChest"
       alt="Closed Chest"
       class="treasure-chest-img closed-chest"
@@ -22,7 +22,7 @@
       *ngIf="loaderState === 'shake'"
     />
 
-    <img
+    <img loading="lazy"
       [src]="openChest"
       alt="Open Chest"
       class="treasure-chest-img open-chest"
@@ -49,8 +49,8 @@
 
   <!-- Falling Coins -->
   <div class="coin-fall-container">
-    <img
-      *ngFor="let coin of coins"
+    <img loading="lazy"
+      *ngFor="let coin of coins; trackBy: trackByCoinId"
       [src]="coinImg"
       class="falling-coin"
       [style.left.%]="coin.left"

@@ -8,7 +8,6 @@ import { NavigationEnd, Router } from '@angular/router';
 import { NotificationService } from './notification.service';
 import { Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { initializeApp } from 'firebase/app';
 import { GameService } from './game.service';
 @Injectable({
   providedIn: 'root',
@@ -26,6 +25,9 @@ export class WebSocketService {
   public invokeAddPlayerMessage = new EventEmitter<any>();
   public invokeAddRedeemMessage = new EventEmitter<any>();
   public invokeGameState = new EventEmitter<any>();
+  // Aviator's shared house round: AviatorBettingOpen / AviatorFlightStarted / AviatorCrashed,
+  // pushed by AviatorRoundEngine (backend) via SendRawSocketToAllUser - see avaitar.component.ts.
+  public invokeAviatorState = new EventEmitter<any>();
 
   private channel!: BroadcastChannel;
   private openTabs: string[] = [];
@@ -76,7 +78,8 @@ export class WebSocketService {
     const token = localStorage.getItem('token');
     // Staging Url
     // const url = `wss://154.38.161.3:44364/api/chat?token=${token}`;
-    const url = `wss://cz.lessonplay.win/api/chat?token=${token}`;
+     //const url = `wss://cz.lessonplay.win/api/chat?token=${token}`;
+     const url = `wss://localhost:7251/api/chat?token=${token}`;
 
     this.socket = new WebSocket(url);
     this.socket.binaryType = 'arraybuffer'; // Set binary type to handle large binary data
@@ -86,13 +89,7 @@ export class WebSocketService {
       this.reconnectAttempts = 0;
       this.connectionStatusSubject.next(true);
       console.log('WebSocket connection established');
-      // if (Notification.permission === 'granted') {
-      //   new Notification('Hello!', {
-      //     body: 'This is a frontend-triggered notification',
-      //   });
-      // }
 
-      // const app = initializeApp(firebaseConfig);
       // Start sending ping messages
       this.startPing();
     };
@@ -153,7 +150,7 @@ export class WebSocketService {
           timeOut: 0,
           tapToDismiss: false,
         });
-        this._utilService.triggerLogoutFunction();
+        // this._utilService.triggerLogoutFunction();
         // }
       } else if (messageData?.type === 'GameState') {
         this.invokeGameState.emit(messageData.data);
@@ -193,6 +190,12 @@ export class WebSocketService {
         this.notificationservice.loadNotifications(true);
       } else if (messageData?.Type == 'Deposit_Approval') {
         this.notificationservice.loadNotifications(true);
+      } else if (
+        messageData?.Type === 'AviatorBettingOpen' ||
+        messageData?.Type === 'AviatorFlightStarted' ||
+        messageData?.Type === 'AviatorCrashed'
+      ) {
+        this.invokeAviatorState.emit(messageData);
       } else {
         if (
           this._utilService?.showComponentSubject?.value === false &&
@@ -206,6 +209,15 @@ export class WebSocketService {
         ) {
           this.invokeMessages.emit(messageData);
         }
+        //         if (
+        //   (
+        //     (messageData?.Message && messageData?.Message.trim() !== '') ||
+        //     (messageData?.ImageUrl && messageData?.ImageUrl.trim() !== '')
+        //   ) &&
+        //   messageData?.Message !== '7808'
+        // ) {
+        //   this.invokeMessages.emit(messageData);
+        // }
       }
       // Emit the message data to the `invokeMessages` EventEmitter
     } catch (e) {

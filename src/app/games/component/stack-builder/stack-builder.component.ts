@@ -1,18 +1,28 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { BetHalfDoubleComponent } from '../../shared/bet-half-double/bet-half-double.component';
 import {
   AfterViewInit, Component, ElementRef, NgZone,
-  OnDestroy, PLATFORM_ID, ViewChild, inject
+  OnDestroy, OnInit, PLATFORM_ID, ViewChild, inject
 } from '@angular/core';
+import { GameToastService } from '../../../Services/game-toast.service';
 import { GameStateService } from '../../services/game-state.service';
 import { ApiCallService } from '../../../Services/api-call-service.service';
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
 import { UtilsService } from '../../../Services/utils.service';
-import { ToastrService } from 'ngx-toastr';
+import { GameBetLimitsService, BetLimits } from '../../../Services/game-bet-limits.service';
+import { GameEngineApiService } from '../../../Services/game-engine-api.service';
+import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
+import { DevToolsGuardService, DevToolsGuardHandle } from '../../shared/devtools-guard/devtools-guard.service';
+import { DevToolsGuardModalComponent } from '../../shared/devtools-guard/devtools-guard-modal.component';
+import { Subject, takeUntil } from 'rxjs';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 
 type BlockKind  = 'base' | 'normal';
-type BlockState = 'swinging' | 'falling' | 'stacked' | 'collapsed';
+// 'settling': block landed and is on the support, but this was a sealed-RNG bust despite a good
+// physical landing - briefly shown stacked before the tower gives way, instead of vanishing
+// instantly (see resolveDropWithServer/landBlock/triggerCollapse).
+type BlockState = 'swinging' | 'falling' | 'settling' | 'stacked' | 'collapsed';
 
 interface TowerBlock {
   id: number;
@@ -56,12 +66,15 @@ interface DustParticle {
 
 @Component({
   selector: 'app-stack-builder',
-  imports: [CommonModule  ],
+  imports: [BetHalfDoubleComponent, CommonModule, GameWalletPanelComponent, DevToolsGuardModalComponent],
   templateUrl: './stack-builder.component.html',
   styleUrl: './stack-builder.component.scss'
 })
-export class StackBuilderComponent implements AfterViewInit, OnDestroy {
+export class StackBuilderComponent implements OnInit, AfterViewInit, OnDestroy {
+  private toastr = inject(GameToastService).forGame('stack-builder');
+  private readonly destroy$ = new Subject<void>();
   @ViewChild('gameCanvas') private canvasRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
 
   readonly gameState = inject(GameStateService);
   private readonly platformId = inject(PLATFORM_ID);
@@ -69,27 +82,58 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
   private readonly apiCallService = inject(ApiCallService);
   private readonly errorHandling = inject(ErrorhandlingService);
   private readonly utilsService = inject(UtilsService);
-  private readonly toastr = inject(ToastrService);
-  
+  private readonly engine = inject(GameEngineApiService);
+  private readonly devToolsGuard = inject(DevToolsGuardService);
+  private readonly betLimits = inject(GameBetLimitsService);
+  limits: BetLimits = this.betLimits.defaults;
+
+  // See games/shared/devtools-guard - UI deterrent only, not a real security boundary (the actual
+  // money protection is SettleSequentialRound capping the claim server-side, which doesn't care
+  // whether this fires or not).
+  showDevToolsWarningModal = false;
+  private devToolsGuardHandle?: DevToolsGuardHandle;
+
   betAmount = 10;
-  readonly MAX_BET = 50;
   betError = '';
   customerId: string = '';
-  requestId: string = '';
+  // Mirrors the sealed server round - the physics/animation below is visual flavor only, the
+  // server (GameRoundServices' sequential "StackBuilder" mode) is the sole source of truth for
+  // whether a level is safe or busts, and for the real payout multiplier.
+  private roundId: number | null = null;
+  private stackLevel = 0;
+  private pendingRequestInFlight = false;
+  // Mirrors the server's GameRound.SupportOffsetFraction - the horizontal center (fraction of
+  // canvas width, offset from center) of the tower's current top. Used to compute real overlap
+  // locally, the exact same way the server does, so the landing can resolve the instant the block
+  // reaches the support instead of waiting on the network. See onCanvasTap/checkLanding.
+  private currentSupportOffsetFraction = 0;
+  // True once the round has visibly ended (collapse triggered) - guards against a late server
+  // response trying to trigger a second collapse.
+  private roundEnded = false;
+  // Set the instant a block is released (see onCanvasTap) - the tap-time swing position and the
+  // real overlap computed from it, using the exact same formula/constants as GameRoundServices.
+  // This is what lets the block land immediately instead of waiting on the network; the async
+  // response in resolveDropWithServer only ever confirms or (rarely, near the overlap threshold)
+  // corrects it.
+  private pendingLocalDrop: { tileIndex: number; offsetFraction: number; physicallyMissed: boolean } | null = null;
+
+  // Flip to false to revert to the server-authoritative flow (a RevealTile call per level,
+  // reconciled/rescued via confirmBust/confirmSafe - see resolveDropWithServer). true: the whole
+  // climb runs client-side with zero per-level calls; only StartRound (bet) and
+  // SettleSequentialRound (cash-out or a claimed bust) ever touch the network. Money safety in
+  // this mode comes entirely from SettleSequentialRound capping the claimed level against the
+  // sealed outcome server-side - see GameRoundServices.SettleSequentialRound.
+  private readonly CLIENT_ONLY_PHYSICS = true;
 
   constructor(private location: Location, private router: Router) {}
   goBack() {
     this.router.navigateByUrl('/dashboard/home', { replaceUrl: true });
   }
-  getRoundedBalance(): number {
-    return Math.floor(this.gameState.balance());
-  }
+
   // ─── Physics constants ──────────────────────────────────
   private readonly GRAVITY           = 2200;   // px/s²  – snappier falls
   private readonly SWING_AMPLITUDE   = 0.40;   // fraction of canvas width
-  private readonly SWING_BASE_SPEED  = 1.9;    // rad/s
-  private readonly SWING_SPEEDUP_AFTER_BOXES = 3;
-  private readonly SWING_SPEEDUP_MULTIPLIER  = 1.35;
+  private readonly SWING_SPEED       = 1.9;    // rad/s
   private readonly CRANE_ROPE_RATIO  = 0.18;   // rope length as fraction of canvas height
   private readonly CRANE_PIVOT_Y     = 28;     // canvas-space px from top
 
@@ -104,6 +148,33 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
   private readonly STABLE_TOL    = 12;   // More sensitive (was 24)
   private readonly COLLAPSE_TOL  = 28;   // More sensitive (was 48)
   private readonly INSTABILITY_MAX = 50; // More sensitive (was 100)
+  // Minimum fraction of the falling block's own width that must genuinely overlap the support to
+  // count as a landing - below this the drop really did miss. MUST match GameRoundServices'
+  // MinOverlapRatio exactly: this local copy is what lets the block resolve safe/bust the instant
+  // it reaches the support (no waiting on the network) - see onCanvasTap/checkLanding. The server
+  // independently recomputes the same overlap from its own wall-clock timing and is the true
+  // authority; this is only ever off by the latency between tap and request receipt, reconciled
+  // in resolveDropWithServer's response handler.
+  private readonly MIN_OVERLAP_RATIO = 0.55;
+
+  // ─── Difficulty ramp (CLIENT_ONLY_PHYSICS only) ─────────
+  // The swing speeds up and the acceptable landing window tightens as the tower gets taller - in
+  // this mode there's no per-level RNG doing any of the work, so the climb has to get physically
+  // harder on its own or every round would play identically. Capped so it never becomes truly
+  // impossible to read.
+  private effectiveSwingSpeed(level: number): number {
+    return Math.min(this.SWING_SPEED * 1.9, this.SWING_SPEED + level * 0.07);
+  }
+  private effectiveMinOverlapRatio(level: number): number {
+    return Math.min(0.85, this.MIN_OVERLAP_RATIO + level * 0.014);
+  }
+  // Single source of truth for "how fast is the swing right now" - MUST be used for both the
+  // per-frame visual render AND the tap-time drop calculation, or the two silently diverge (the
+  // render stays at the base speed while the tap math ramps up) and a drop that looks perfectly
+  // aligned on screen gets judged against a swing position the player never actually saw.
+  private currentSwingSpeed(): number {
+    return this.CLIENT_ONLY_PHYSICS ? this.effectiveSwingSpeed(this.stackLevel) : this.SWING_SPEED;
+  }
 
   // Camera: scroll starts when top block is above this fraction of canvas height
   private readonly SCROLL_TRIGGER_RATIO = 0.50;  // 50% = half screen
@@ -148,9 +219,9 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
     block: null
   };
   private readonly assetPaths = {
-    background: '/bg_city.png',
-    base:       '/image_0.png',
-    block:      '/block.png'
+    background: 'https://imagesdeployed.pages.dev/assets/bg_city.png',
+    base:       'https://imagesdeployed.pages.dev/assets/image_0.png',
+    block:      'https://imagesdeployed.pages.dev/assets/block.png'
   };
 
   // ─── Misc ────────────────────────────────────────────────
@@ -167,6 +238,20 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
   private groundWorldY = 0;   // in world coords (stays 0; ground is y=0 in world)
 
   // ─── Lifecycle ──────────────────────────────────────────
+  ngOnInit(): void {
+    // Must happen in ngOnInit, not ngAfterViewInit - Angular runs a child component's full
+    // lifecycle (including its own ngOnInit) BEFORE this component's ngAfterViewInit, so
+    // GameWalletPanelComponent's [customerId] input would still be reading the field's default
+    // 0 when it did its one-time initial balance fetch, silently no-op'ing (its refresh() guards
+    // on `!customerId`) with no retry - "no API call, balance shows $0" even though the DB has
+    // a real balance.
+    this.customerId = localStorage.getItem('customerId') || '';
+    this.betLimits.load('STACKBUILDER').then(l => {
+      this.limits = l;
+      if (this.betAmount < l.minBet || this.betAmount > l.maxBet) this.betAmount = this.betLimits.clamp(this.betAmount, l);
+    });
+  }
+
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
 
@@ -176,18 +261,20 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
     this.resizeCanvas();
     window.addEventListener('resize', this.onResize);
 
+    // Inspect guard: none here - GameGuardService guards every game page from one place.
+
     this.loadSprites().then(() => {
       this.lastTs = performance.now();
       this.ngZone.runOutsideAngular(() => {
         this.animId = requestAnimationFrame(ts => this.tick(ts));
       });
     });
-    
-    this.customerId = localStorage.getItem('customerId') || '';
-    this.getWalletBalance();
   }
 
   ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
@@ -204,86 +291,114 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
       clearTimeout(this.collapseTimerId);
       this.collapseTimerId = null;
     }
+
+    this.devToolsGuardHandle?.stop();
+  }
+
+  // Just the warning - see games/shared/devtools-guard for why this is a deterrent, not a real
+  // security boundary. Money safety doesn't depend on this at all.
+  private handleDevToolsViolation(reason: string): void {
+    if (this.showDevToolsWarningModal) return;
+    console.warn(`[ANTI-TAMPER] ${reason}.`);
+    this.ngZone.run(() => {
+      this.showDevToolsWarningModal = true;
+    });
+  }
+
+  closeDevToolsWarningModal(): void {
+    this.showDevToolsWarningModal = false;
+    this.ngZone.run(() => this.gameState.openMenu());
+    this.walletPanel?.refresh();
   }
 
   // ─── API Methods ───────────────────────────────────────
-  WalletPayload() {
-    return {
-      customerId: this.customerId,
-      pageNumber: 1,
-      pageSize: 10,
-      searchText: '',
-      startDate: '',
-      endDate: '',
-    };
-  }
-
-  getWalletBalance(): void {
-    const payload = this.WalletPayload();
-    this.apiCallService.PostCallWithToken(payload, 'Wallet/GetWalletBalance').subscribe({
-      next: (response) => {
-        if (response && response.responseCode === 200) {
-          this.gameState.balance.set(response.data.totalBalance);
-          this.utilsService.triggerWalletFunction();
-        } else {
-          this.errorHandling.handleResponseError(response);
-        }
-      },
-      error: (error) => {
-        this.errorHandling.handleResponseError(error);
-      }
-    });
-  }
-
   placeBetOnGame(): void {
-    const payload = {
-      betAmount: this.betAmount,
-      customerId: this.customerId,
-      gameName: 'StackBuilder'
-    };
-    
-    this.apiCallService.PostCallWithToken(payload, 'BACCHRAT/PlacebetonMinesOrSlot').subscribe({
-      next: (response) => {
-        if (response && response.responseCode === 200) {
-          this.requestId = response.data?.requestId || '';
-          // Initialize game after successful bet placement
-          this.initializeGameAfterBet();
-        } else {
-          this.betError = response?.errorMessage || 'Failed to place bet';
-          this.errorHandling.handleResponseError(response);
+    this.engine.startRound(this.customerId, 'STACKBUILDER', this.betAmount, 0)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          if (response && response.responseCode === 200) {
+            this.roundId = response.data?.roundId ?? null;
+            this.stackLevel = 0;
+            this.initializeGameAfterBet();
+          } else {
+            this.betError = response?.errorMessage || 'Failed to place bet';
+            this.errorHandling.handleResponseError(response);
+          }
+        },
+        error: (error) => {
+          this.betError = 'Failed to place bet. Please try again.';
+          this.errorHandling.handleResponseError(error);
         }
-      },
-      error: (error) => {
-        this.betError = 'Failed to place bet. Please try again.';
-        this.errorHandling.handleResponseError(error);
-      }
-    });
+      });
   }
 
-  cashOutToBackend(numberOfBox: number): void {
-    const payout = this.gameState.cashOut();
-    if (payout <= 0) return;
-    
-    const payload = {
-      numberOfBox: numberOfBox,
-      customerId: this.customerId,
-      betAmount: this.betAmount
-    };
-    
-    this.apiCallService.PostCallWithToken(payload, 'BACCHRAT/CashOutMines').subscribe({
-      next: (response) => {
-        if (response && response.responseCode === 200) {
-          this.resetWorld();
-          this.showFloat(`CASHOUT +${payout.toFixed(2)}`, 0);
-          this.getWalletBalance();
-        } else {
-          this.errorHandling.handleResponseError(response);
+  // Fired the instant the block is released (see onCanvasTap) - purely to get the authoritative
+  // confirmation/multiplier for money purposes. The animation itself never waits on this; it only
+  // reconciles a landing that's already playing (see confirmBust/confirmSafe).
+  private resolveDropWithServer(tileIndex: number): void {
+    if (!this.roundId) return;
+    this.pendingRequestInFlight = true;
+
+    this.engine.revealTile(this.customerId, this.roundId, tileIndex)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          this.pendingRequestInFlight = false;
+          if (response.responseCode !== 200) {
+            this.errorHandling.handleResponseError(response);
+            this.confirmBust();
+            return;
+          }
+
+          const data = response.data;
+          if (data.status === 'Busted') {
+            this.confirmBust();
+            return;
+          }
+
+          this.confirmSafe(tileIndex, data);
+        },
+        error: () => {
+          this.pendingRequestInFlight = false;
+          this.toastr.error('Connection issue - ending round.');
+          this.confirmBust();
         }
-      },
-      error: (error) => {
-        this.errorHandling.handleResponseError(error);
+      });
+  }
+
+  // The round is over - either the drop genuinely missed (already held in a 'settling' pose, see
+  // checkLanding) or a sealed-RNG bust just revealed itself on an otherwise fine landing (already
+  // stacked and play continued). Either way, triggerCollapse handles both cases fine on its own.
+  private confirmBust(): void {
+    if (this.roundEnded) return;
+    this.roundEnded = true;
+    this.triggerCollapse();
+  }
+
+  // Authoritative safe result. Usually just finalizes an already-stacked optimistic landing
+  // (correcting any small drift from tap-to-receipt network latency); occasionally rescues a
+  // block that local physics tentatively held as a probable miss.
+  private confirmSafe(tileIndex: number, data: any): void {
+    if (this.roundEnded) return;
+
+    const authoritativeOffset = typeof data.landingOffsetFraction === 'number' ? data.landingOffsetFraction : null;
+
+    if (this.activeBlock?.state === 'settling') {
+      const ab = this.activeBlock;
+      const offsetFraction = authoritativeOffset ?? (ab.x - this.canvasW / 2) / this.canvasW;
+      if (authoritativeOffset !== null) {
+        ab.x = this.canvasW / 2 + authoritativeOffset * this.canvasW;
       }
-    });
+      this.landBlock(ab, { tileIndex, offsetFraction });
+    } else if (authoritativeOffset !== null) {
+      this.currentSupportOffsetFraction = authoritativeOffset;
+      const support = this.blocks[this.blocks.length - 1];
+      if (support) support.x = this.canvasW / 2 + authoritativeOffset * this.canvasW;
+    }
+
+    this.stackLevel = data.revealedCount ?? this.stackLevel;
+    this.gameState.multiplier.set(data.currentMultiplier ?? this.gameState.multiplier());
   }
 
   // ─── Public actions ─────────────────────────────────────
@@ -291,56 +406,109 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
   retryGame():     void {
     this.ngZone.run(() => this.gameState.openMenu());
     this.resetWorld();
-    this.getWalletBalance();
+    this.walletPanel?.refresh();
   }
 
   cashOut(): void {
-    const blocksStacked = this.blocks.filter(b => b.state === 'stacked').length - 1; // Exclude base block
-    this.cashOutToBackend(blocksStacked);
+    if (!this.roundId) return;
+
+    // Same money-safe finalize either way - only the request differs. In CLIENT_ONLY_PHYSICS
+    // mode nothing was ever reported to the server while climbing, so the claimed level has to go
+    // along with this one call; SettleSequentialRound caps it against the sealed outcome itself.
+    const request$ = this.CLIENT_ONLY_PHYSICS
+      ? this.engine.settleSequentialRound(this.customerId, this.roundId, this.stackLevel, false)
+      : this.engine.cashOutRound(this.customerId, this.roundId);
+
+    request$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          if (response.responseCode === 200) {
+            const payout = response.data?.payoutAmount ?? 0;
+            this.gameState.phase.set('menu');
+            this.gameState.currentBet.set(0);
+            this.gameState.multiplier.set(1);
+            this.roundId = null;
+            this.resetWorld();
+            this.showFloat(`CASHOUT +${payout.toFixed(2)}`, 0);
+            this.walletPanel?.refresh();
+          } else {
+            this.errorHandling.handleResponseError(response);
+          }
+        },
+        error: (error) => {
+          this.errorHandling.handleResponseError(error);
+        }
+      });
   }
 
   goToMenu(): void {
     this.ngZone.run(() => this.gameState.openMenu());
     this.resetWorld();
-    this.getWalletBalance();
+    this.walletPanel?.refresh();
   }
 
   onBetInput(event: Event): void {
     const input = event.target as HTMLInputElement;
-    const onlyDigits = input.value.replace(/\D/g, '');
-    const parsed = Number.parseInt(onlyDigits, 10);
-    const clamped = Number.isFinite(parsed) ? Math.min(this.MAX_BET, parsed) : 0;
-
-    input.value = clamped > 0 ? String(clamped) : '';
-
-    if (Number.isFinite(parsed) && parsed > this.MAX_BET) {
-      this.betError = `Maximum bet is $${this.MAX_BET}.`;
-    }
-
-    this.betAmount = clamped;
+    const parsed = Number.parseFloat(input.value);
+    this.betAmount = Number.isFinite(parsed) ? parsed : 0;
   }
 
-  onBetKeyDown(event: KeyboardEvent): void {
-    const blockedKeys = ['.', ',', 'e', 'E', '+', '-'];
-    if (blockedKeys.includes(event.key)) {
-      event.preventDefault();
-    }
+  halveBet(): void {
+    this.betAmount = this.betLimits.clamp(this.betAmount / 2, this.limits);
+  }
+
+  doubleBet(): void {
+    this.betAmount = this.betLimits.clamp(this.betAmount * 2, this.limits);
+  }
+
+  // committed amount is snapped into the GameEngineConfig min/max
+  onBetCommit(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.betAmount = this.betLimits.clamp(this.betAmount, this.limits);
+    input.value = String(this.betAmount);
   }
 
   onCanvasTap(): void {
     if (this.gameState.phase() !== 'playing') return;
     if (!this.activeBlock || this.activeBlock.state !== 'swinging') return;
+    // Guards ordering, not smoothness - a fresh block only starts swinging once the previous
+    // drop's landing has visually resolved, so this only ever blocks a tap that arrives before
+    // that block itself exists yet. Irrelevant in CLIENT_ONLY_PHYSICS mode (nothing's ever in
+    // flight while climbing) but harmless to leave in. See resolveDropWithServer.
+    if (!this.CLIENT_ONLY_PHYSICS && this.pendingRequestInFlight) return;
 
-    const swingSpeed = this.getCurrentSwingSpeed();
+    // The tap freezes the swing position right here - this IS the drop. Server-authoritative mode
+    // uses the fixed SWING_SPEED/MIN_OVERLAP_RATIO (must match GameRoundServices exactly, since
+    // it independently recomputes this same formula); CLIENT_ONLY_PHYSICS mode ramps both with
+    // height instead, since nothing server-side is re-checking this level individually - see
+    // effectiveSwingSpeed/effectiveMinOverlapRatio.
+    const swingSpeed = this.currentSwingSpeed();
+    const minOverlap = this.CLIENT_ONLY_PHYSICS ? this.effectiveMinOverlapRatio(this.stackLevel) : this.MIN_OVERLAP_RATIO;
 
-    const swingVel = Math.cos(this.swingTime * swingSpeed)
-                   * this.SWING_AMPLITUDE * this.canvasW
-                   * swingSpeed;
+    const dropOffsetFraction = Math.sin(this.swingTime * swingSpeed) * this.SWING_AMPLITUDE;
+    const tileIndex = this.stackLevel;
+    const supportWidthFraction = tileIndex === 0 ? this.BASE_W_RATIO : this.NORMAL_W_RATIO;
+    const gap = Math.abs(dropOffsetFraction - this.currentSupportOffsetFraction);
+    const combinedHalfWidths = (this.NORMAL_W_RATIO + supportWidthFraction) / 2;
+    const overlapRatio = combinedHalfWidths > 0 ? Math.max(0, 1 - gap / combinedHalfWidths) : 0;
+    const physicallyMissed = overlapRatio < minOverlap;
 
     this.activeBlock.state = 'falling';
-    this.activeBlock.vx    = swingVel * 0.32;
+    this.activeBlock.vx    = 0;
     this.activeBlock.vy    = 0;
-    this.activeBlock.angularVelocity = this.activeBlock.vx * 0.0018;
+    this.activeBlock.angularVelocity = (dropOffsetFraction - this.currentSupportOffsetFraction) * 0.35;
+
+    this.pendingLocalDrop = { tileIndex, offsetFraction: dropOffsetFraction, physicallyMissed };
+
+    if (this.CLIENT_ONLY_PHYSICS) {
+      // Nothing to ask the server - the drop is fully decided right here. Landing/collapse plays
+      // out purely from checkLanding's local physics; see settleClientBust for the one call that
+      // eventually closes the round out (only on cash-out or a real bust, never per level).
+      return;
+    }
+
+    this.resolveDropWithServer(tileIndex);
   }
 
   // ─── Resize ─────────────────────────────────────────────
@@ -354,10 +522,10 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
     canvas.height = this.canvasH;
 
     // Recalculate block sizes based on canvas width
-    this.normalW = Math.floor(this.canvasW * this.NORMAL_W_RATIO);
-    this.normalH = Math.floor(this.canvasW * this.NORMAL_H_RATIO);
-    this.baseW   = Math.floor(this.canvasW * this.BASE_W_RATIO);
-    this.baseH   = Math.floor(this.canvasW * this.BASE_H_RATIO);
+    this.normalW = Math.round(this.canvasW * this.NORMAL_W_RATIO);
+    this.normalH = Math.round(this.canvasW * this.NORMAL_H_RATIO);
+    this.baseW   = Math.round(this.canvasW * this.BASE_W_RATIO);
+    this.baseH   = Math.round(this.canvasW * this.BASE_H_RATIO);
 
     // Clamp to reasonable sizes
     this.normalW = Math.max(70,  Math.min(130, this.normalW));
@@ -402,22 +570,27 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
   private updatePlaying(dt: number): void {
     this.instability = Math.max(0, this.instability - dt * 4);
 
-    // Sway stacked blocks
+    // Sway stacked blocks - two components. `swayFactor` is the existing instability-driven wobble
+    // from off-center landings. `idleSwayFactor` is new: a small ever-present sway that grows with
+    // height, present from the moment there's a block ON the base (blocks.length >= 2) even with
+    // zero instability, so a tall tower always visibly reads as "this could go" rather than
+    // sitting dead still until something actually goes wrong.
     const swayFactor = Math.min(1, this.instability / this.INSTABILITY_MAX);
+    const idleSwayFactor = this.blocks.length >= 2 ? Math.min(1, (this.blocks.length - 1) / 11) : 0;
     for (let i = 1; i < this.blocks.length; i++) {
       const b = this.blocks[i];
       if (b.state !== 'stacked') continue;
       const depth = i / Math.max(1, this.blocks.length - 1);
-      b.swayOffsetX = Math.sin(this.swingTime * 2.4 + i * 0.33) * depth * swayFactor * 12;
-      b.angle       = Math.sin(this.swingTime * 2.1 + i * 0.29) * depth * swayFactor * 0.13;
+      const totalSway = swayFactor + idleSwayFactor * 0.55;
+      b.swayOffsetX = Math.sin(this.swingTime * 0.9 + i * 0.33) * depth * totalSway * 12;
+      b.angle       = Math.sin(this.swingTime * 0.8 + i * 0.29) * depth * totalSway * 0.13;
     }
 
     // Active block
     if (this.activeBlock) {
       if (this.activeBlock.state === 'swinging') {
-        const swingSpeed = this.getCurrentSwingSpeed();
         const swingX = this.canvasW / 2
-          + Math.sin(this.swingTime * swingSpeed)
+          + Math.sin(this.swingTime * this.currentSwingSpeed())
           * this.SWING_AMPLITUDE * this.canvasW;
         this.activeBlock.x = swingX;
         this.activeBlock.angle = Math.sin(this.swingTime * 3.5) * 0.04;
@@ -432,55 +605,89 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
 
         this.checkLanding();
       }
+      // 'settling': held in place (no gravity) for the short beat it takes the server to confirm
+      // a drop that LOCALLY looked like a miss - see checkLanding/confirmBust/confirmSafe. Nothing
+      // to update here each frame; it just sits until the response resolves it one way or the other.
     }
 
     this.updateCamera(dt);
   }
 
   // ─── Collision / landing ────────────────────────────────
+  // The block's horizontal position was already fixed at tap time (see onCanvasTap) - it falls
+  // straight down to that exact spot, so landing is just detecting contact with the support, not
+  // deciding where the block ends up. Real overlap (computed identically to GameRoundServices'
+  // ComputeOverlapRatio, from the same tap-time offset) decides safe/miss the instant contact
+  // happens - no network round trip blocks the animation.
   private checkLanding(): void {
-    if (!this.activeBlock) return;
+    if (!this.activeBlock || !this.pendingLocalDrop) return;
     const ab = this.activeBlock;
 
-    // Support is the last stacked block
     const support = this.blocks[this.blocks.length - 1];
     if (!support) return;
-    const supportTop    = support.worldY + support.height / 2;   // top surface world Y
-    const activeBottom  = ab.worldY - ab.height / 2;             // bottom of active block
+    const supportTop   = support.worldY + support.height / 2;
+    const activeBottom = ab.worldY - ab.height / 2;
 
-    // Only check landing when falling toward the support
-    if (ab.vy <= 0) return;   // vy is in world-up units; positive = moving up, negative = falling
-
-    // activeBottom is reaching supportTop
+    if (ab.vy <= 0) return;
     if (activeBottom > supportTop) return; // hasn't reached yet
 
-    // Check horizontal overlap
-    const supportCX = support.x + support.swayOffsetX;
-    const signedOff = ab.x - supportCX;
-    const horizDist = Math.abs(signedOff);
-    const validSpan = ab.width / 2 + support.width / 2;
+    ab.worldY = supportTop + ab.height / 2;
+    ab.vy = 0;
+    ab.x  = this.canvasW / 2 + this.pendingLocalDrop.offsetFraction * this.canvasW;
 
-    if (horizDist >= validSpan - 4) {
+    this.spawnLandingDust(ab.x, supportTop, ab.width);
+
+    if (this.pendingLocalDrop.physicallyMissed) {
+      if (this.CLIENT_ONLY_PHYSICS) {
+        // Nothing to confirm against - this drop's physics IS the outcome. Trigger the loss
+        // immediately and settle it in one closing call (never per-level).
+        const side = this.pendingLocalDrop.offsetFraction >= this.currentSupportOffsetFraction ? 1 : -1;
+        ab.angle = side * 0.22;
+        this.settleClientBust();
+      } else {
+        // Looks like a genuine miss - hold this pose (tilted, precarious) instead of committing
+        // to a collapse before the server confirms. Only applies to drops that already look bad;
+        // a normal safe landing (the common case) commits immediately below with zero wait.
+        const side = this.pendingLocalDrop.offsetFraction >= this.currentSupportOffsetFraction ? 1 : -1;
+        ab.state = 'settling';
+        ab.angle = side * 0.22;
+      }
+    } else {
+      this.landBlock(ab, this.pendingLocalDrop);
+    }
+
+    this.pendingLocalDrop = null;
+  }
+
+  // CLIENT_ONLY_PHYSICS only: closes the round the instant a drop is a real physical miss. The
+  // bet was already debited at StartRound and a genuine loss never owes anything back, so this
+  // only exists to mark the round resolved server-side (tidy bookkeeping) - it doesn't gate the
+  // collapse animation, which plays immediately regardless of this call's result.
+  private settleClientBust(): void {
+    if (this.roundEnded || !this.roundId) {
       this.triggerCollapse();
       return;
     }
+    this.roundEnded = true;
+    const roundId = this.roundId;
+    this.triggerCollapse();
 
-    // Snap to top
-    ab.worldY = supportTop + ab.height / 2;
-    this.spawnLandingDust(ab.x, supportTop, ab.width);
-    this.landBlock(ab, support, supportCX, signedOff);
+    this.engine.settleSequentialRound(this.customerId, roundId, this.stackLevel, true)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({ error: () => {} }); // best-effort bookkeeping only - loss already stands visually
   }
 
-  private landBlock(ab: TowerBlock, support: TowerBlock, supportCX: number, signedOff: number): void {
-    const stackedBeforeLanding = this.getStackedPlayableBlockCount();
-    const offset = Math.abs(signedOff);
-    const side   = signedOff >= 0 ? 1 : -1;
-    const isPerfect = offset <= this.PERFECT_TOL;
-    const supportMotion = Math.abs(support.swayOffsetX) + Math.abs(support.angle) * support.width;
-    const movingTower = supportMotion > 0.9 || this.instability > 4;
+  // Stacks a block that's known-safe (locally predicted with a good overlap, or rescued from
+  // 'settling' once the server confirmed it actually held - see confirmSafe). Tap precision only
+  // ever affects HOW risky the landing looks (tilt/sway/instability), never whether it lands.
+  private landBlock(ab: TowerBlock, drop: { tileIndex: number; offsetFraction: number }): void {
+    const gapPx = Math.abs(drop.offsetFraction - this.currentSupportOffsetFraction) * this.canvasW;
+    const side  = drop.offsetFraction >= this.currentSupportOffsetFraction ? 1 : -1;
+    const isPerfect = gapPx <= this.PERFECT_TOL;
 
-    if (isPerfect) ab.x = supportCX;
-
+    ab.x               = isPerfect
+      ? this.canvasW / 2 + this.currentSupportOffsetFraction * this.canvasW
+      : this.canvasW / 2 + drop.offsetFraction * this.canvasW;
     ab.state           = 'stacked';
     ab.vx              = 0;
     ab.vy              = 0;
@@ -490,53 +697,31 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
 
     this.blocks.push(ab);
     this.activeBlock = null;
+    this.currentSupportOffsetFraction = drop.offsetFraction;
 
+    // Scoring/visual flavor only - the redeem multiplier itself comes from the server, applied
+    // once the response arrives (see confirmSafe).
     let scoreGain = 1;
 
     if (isPerfect) {
       scoreGain += 1;
       this.ngZone.run(() => this.gameState.registerPerfectHit());
       this.showFloat('PERFECT!', ab.worldY);
-      if (movingTower) {
-        const carrySide = Math.sign(support.swayOffsetX || signedOff || 1);
-        const carriedInstability = 14 + Math.min(18, supportMotion * 0.9);
-        this.instability = Math.max(this.instability + 6, carriedInstability);
-        ab.swayOffsetX = support.swayOffsetX * 0.92 + carrySide * 1.6;
-        ab.angle = support.angle * 0.95 + carrySide * 0.018;
-      } else {
-        this.instability = Math.max(0, this.instability - 4);
-      }
+      this.instability = Math.max(0, this.instability - 18);
     } else {
       this.ngZone.run(() => this.gameState.resetConsecutive());
-      this.instability += Math.max(0, offset - this.PERFECT_TOL) * 0.55;
+      this.instability += Math.max(0, gapPx - this.PERFECT_TOL) * 0.55;
     }
 
-    if (offset > this.STABLE_TOL) {
-      ab.angle       = side * Math.min(0.18, (offset / this.normalW) * 0.35);
-      ab.swayOffsetX = side * Math.min(10, offset * 0.18);
+    if (gapPx > this.STABLE_TOL) {
+      ab.angle       = side * Math.min(0.18, (gapPx / this.normalW) * 0.35);
+      ab.swayOffsetX = side * Math.min(10, gapPx * 0.18);
       this.instability += 14;
     }
 
-    this.ngZone.run(() => {
-      this.gameState.addScore(scoreGain);
-      this.gameState.applyLandingMultiplier(isPerfect);
-      const reward = this.gameState.rewardLanding(isPerfect);
-      if (reward > 0 && !isPerfect) {
-        this.showFloat(`+${reward.toFixed(2)}`, ab.worldY);
-      }
-    });
+    this.ngZone.run(() => this.gameState.addScore(scoreGain));
 
-    if (stackedBeforeLanding >= 6 && !isPerfect) {
-      this.showFloat('PERFECT REQUIRED AFTER 6', ab.worldY);
-      this.triggerCollapse();
-      return;
-    }
-
-    if (offset > this.COLLAPSE_TOL || this.instability > this.INSTABILITY_MAX) {
-      this.triggerCollapse();
-      return;
-    }
-
+    this.stackLevel = drop.tileIndex + 1;
     this.spawnActiveBlock();
   }
 
@@ -586,9 +771,8 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
     const spawnScreenY = this.CRANE_PIVOT_Y + ropeLen + this.normalH / 2;
     const spawnWorldY  = this.canvasH - spawnScreenY + this.worldOffsetY;
 
-    const swingSpeed = this.getCurrentSwingSpeed();
     const x = this.canvasW / 2
-      + Math.sin(this.swingTime * swingSpeed) * this.SWING_AMPLITUDE * this.canvasW;
+      + Math.sin(this.swingTime * this.currentSwingSpeed()) * this.SWING_AMPLITUDE * this.canvasW;
 
     this.activeBlock = {
       id:             ++this.blockIdCtr,
@@ -634,28 +818,18 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
       clearTimeout(this.collapseTimerId);
     }
 
-    // Show result only after collapse motion has played out.
+    // Show result only after collapse motion has played out. The bet was already debited at
+    // StartRound and nothing gets credited back on a bust, so the real return is $0 - not a
+    // local fallback fraction.
+    this.roundId = null;
     this.collapseTimerId = setTimeout(() => {
       this.isCollapseAnimating = false;
       this.ngZone.run(() => {
-        this.gameState.finishGame(0.5);
-        this.getWalletBalance();
+        this.gameState.finishGame(0);
+        this.walletPanel?.refresh();
       });
       this.collapseTimerId = null;
     }, 2100);
-  }
-
-  private getStackedPlayableBlockCount(): number {
-    return Math.max(0, this.blocks.filter(b => b.state === 'stacked').length - 1);
-  }
-
-  private getCurrentSwingSpeed(): number {
-    const stackedBoxes = this.getStackedPlayableBlockCount();
-    if (stackedBoxes >= this.SWING_SPEEDUP_AFTER_BOXES) {
-      return this.SWING_BASE_SPEED * this.SWING_SPEEDUP_MULTIPLIER;
-    }
-
-    return this.SWING_BASE_SPEED;
   }
 
   // ─── Collapse physics ───────────────────────────────────
@@ -706,7 +880,7 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
 
     // HUD canvas messages
     if (this.gameState.phase() === 'playing') {
-      this.drawMsg('TAP TO DROP', this.canvasH * 0.07, 'rgba(255,255,255,0.55)', Math.floor(this.canvasH * 0.030));
+      this.drawMsg('TAP TO DROP', this.canvasH * 0.07, 'rgba(255,255,255,0.55)', Math.round(this.canvasH * 0.030));
     }
 
     // Floating text
@@ -715,7 +889,7 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
       const yOff  = (1 - Math.min(1, this.floatingTextTimer)) * -30;
       ctx.save();
       ctx.globalAlpha = alpha;
-      this.drawMsg(this.floatingText, this.canvasH * 0.22 + yOff, '#fde047', Math.floor(this.canvasH * 0.06));
+      this.drawMsg(this.floatingText, this.canvasH * 0.22 + yOff, '#fde047', Math.round(this.canvasH * 0.06));
       ctx.restore();
     }
   }
@@ -858,7 +1032,7 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
   }
 
   private spawnLandingDust(centerX: number, impactWorldY: number, width: number): void {
-    const particleCount = Math.max(22, Math.min(48, Math.floor(width / 3.1)));
+    const particleCount = Math.max(22, Math.min(48, Math.round(width / 3.1)));
     for (let i = 0; i < particleCount; i++) {
       if (this.dustParticles.length >= this.DUST_MAX_PARTICLES) {
         this.dustParticles.shift();
@@ -929,12 +1103,9 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
 
   // ─── Start / Reset ──────────────────────────────────────
   private startGame(): void {
-    const normalizedBet = Number.isFinite(this.betAmount)
-      ? Math.min(this.MAX_BET, Math.floor(this.betAmount))
-      : 0;
-    this.betAmount = normalizedBet;
-    if (normalizedBet > this.MAX_BET) {
-      this.betError = `Maximum bet is $${this.MAX_BET}.`;
+    const normalizedBet = Number.isFinite(this.betAmount) ? this.betAmount : 0;
+    if (normalizedBet < this.limits.minBet || normalizedBet > this.limits.maxBet) {
+      this.betError = `Bet must be between ${this.limits.minBet} and ${this.limits.maxBet}.`;
       return;
     }
     if (!this.gameState.canStartWithBet(normalizedBet)) {
@@ -985,6 +1156,10 @@ export class StackBuilderComponent implements AfterViewInit, OnDestroy {
     this.floatingTextTimer = 0;
     this.swingTime    = 0;
     this.isCollapseAnimating = false;
+    this.pendingRequestInFlight = false;
+    this.pendingLocalDrop = null;
+    this.currentSupportOffsetFraction = 0;
+    this.roundEnded = false;
 
     if (this.collapseTimerId !== null) {
       clearTimeout(this.collapseTimerId);

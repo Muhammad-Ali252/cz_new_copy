@@ -1,4 +1,10 @@
-﻿<div class="page-container p-0 m-0">
+﻿<app-demo-badge></app-demo-badge>
+<app-devtools-guard-modal
+  [visible]="devToolsWarning.visible()"
+  [reason]="devToolsWarning.reason()"
+  (dismissed)="devToolsWarning.hide()">
+</app-devtools-guard-modal>
+<div class="page-container p-0 m-0">
   <!-- <div *ngIf="showSplashScreen" class="overflow-hidden overflow-y-hidden">
     <app-splash-screen></app-splash-screen>
   </div> -->

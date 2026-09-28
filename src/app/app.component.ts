@@ -56,6 +56,11 @@ import { AddWalletComponent } from './common/add-wallet/add-wallet.component';
 import { UserManualComponent } from './common/user-manual/user-manual.component';
 import { CommonModalComponent } from './common/common-modal/common-modal.component';
 import { PwaInstallService } from './Services/pwa-install.service';
+import { DemoBadgeComponent } from './games/shared/demo-badge/demo-badge.component';
+import { GameGuardService } from './games/shared/devtools-guard/game-guard.service';
+import { GameAvailabilityService } from './games/shared/game-availability.service';
+import { DevToolsGuardModalComponent } from './games/shared/devtools-guard/devtools-guard-modal.component';
+import { DevToolsWarningStateService } from './games/shared/devtools-guard/devtools-warning-state.service';
 // import { FirebaseService } from './Services/firebase.service';
 import Swal from 'sweetalert2';
 declare let fbq: Function;
@@ -81,6 +86,8 @@ declare var gtag: Function;
     FooterComponent,
     UserManualComponent,
     CommonModalComponent,
+    DemoBadgeComponent,
+    DevToolsGuardModalComponent,
   ],
 
   templateUrl: './app.component.html',
@@ -173,8 +180,14 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
 
     if (this.isBrowser) {
       this.handleScreenSize();
+      this.gameAvailability.start();
+      this.gameGuard.start();
     }
   }
+
+  private gameAvailability = inject(GameAvailabilityService);
+  private gameGuard = inject(GameGuardService);
+  readonly devToolsWarning = inject(DevToolsWarningStateService);
   private destroy$ = new Subject<void>();
   private subscription!: Subscription;
 

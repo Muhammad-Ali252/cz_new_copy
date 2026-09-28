@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100vh; height: 100dvh;
   background: url('https://treasure-box.pages.dev/houseOfLuck/treasureLoadingbg.png') center center / cover no-repeat;
   display: flex;
   align-items: center;
@@ -28,7 +28,7 @@
     transition: transform 0.2s;
     &:hover {
       transform: scale(1.07) rotate(-2deg);
-      filter: drop-shadow(0 8px 24px #00e5ff88);
+      filter: drop-shadow(0 8px 24px #ffd70088);
     }
   }
   .game-info-container {
@@ -54,7 +54,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   width: 100vw;
   z-index: 3;
   position: relative;
@@ -84,7 +84,7 @@
     transition: transform 0.2s, filter 0.2s;
     &:hover {
       transform: scale(1.07) rotate(-3deg);
-      filter: drop-shadow(0 16px 48px #00e5ffcc) brightness(1.15);
+      filter: drop-shadow(0 16px 48px #ffd700cc) brightness(1.15);
       animation: chestHoverPop 0.4s;
     }
   }
@@ -111,12 +111,12 @@
   30% {
     opacity: 0.7;
     transform: translateY(20px) scale(0.9) rotateY(-10deg);
-    filter: brightness(0.8) drop-shadow(0 15px 45px #00e5ff44);
+    filter: brightness(0.8) drop-shadow(0 15px 45px #ffd70044);
   }
   70% {
     opacity: 0.9;
     transform: translateY(-15px) scale(1.05) rotateY(5deg);
-    filter: brightness(1.2) drop-shadow(0 20px 50px #00e5ff66);
+    filter: brightness(1.2) drop-shadow(0 20px 50px #ffd70066);
   }
   100% {
     opacity: 1;
@@ -154,8 +154,8 @@
   background: linear-gradient(145deg, #2d1a00, #1a0f00 80%);
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 4px 12px #0006, 0 0 0 4px #00e5ff44;
-  border: 3px solid #00e5ff;
+  box-shadow: 0 4px 12px #0006, 0 0 0 4px #ffd70044;
+  border: 3px solid #ffd700;
   margin-bottom: 12px;
   position: relative;
 }
@@ -206,7 +206,7 @@
   font-weight: 600;
   color: #fffbe7;
   background: rgba(44, 32, 0, 0.82);
-  border-left: 4px solid #00e5ff;
+  border-left: 4px solid #ffd700;
   border-radius: 0 12px 12px 0;
   padding: 7px 18px 7px 14px;
   margin: 0;
@@ -238,7 +238,7 @@
   position: absolute;
   inset: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100vh; height: 100dvh;
   z-index: 1;
   overflow: hidden;
 }
@@ -248,10 +248,10 @@
   will-change: transform, opacity;
   animation: enhancedCoinFallBounce linear forwards;
   opacity: 0.9;
-  filter: drop-shadow(0 4px 12px #00e5ff44);
+  filter: drop-shadow(0 4px 12px #ffd70044);
   transition: filter 0.2s, transform 0.2s;
   &:hover {
-    filter: drop-shadow(0 8px 32px #00e5ffcc) brightness(1.2);
+    filter: drop-shadow(0 8px 32px #ffd700cc) brightness(1.2);
     transform: scale(1.2) rotate(10deg);
     z-index: 10;
     animation-play-state: paused;
@@ -302,10 +302,10 @@
 }
 .loader-bar-fg {
   height: 100%;
-  background: linear-gradient(90deg, #00e5ff 0%, #fffbe7 40%, #00e5ff 100%);
+  background: linear-gradient(90deg, #ffd700 0%, #fffbe7 40%, #ffd700 100%);
   border-radius: 18px 0 0 18px;
   transition: width 0.18s cubic-bezier(0.4, 0, 0.2, 1); // <--- Make this faster and smoother
-  box-shadow: 0 0 12px #00e5ff88, inset 0 2px 4px #fff9;
+  box-shadow: 0 0 12px #ffd70088, inset 0 2px 4px #fff9;
   position: relative;
   min-width: 12px;
   will-change: width;

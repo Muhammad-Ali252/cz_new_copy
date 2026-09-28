@@ -1,0 +1,195 @@
+// Deposit/Redeem modal for the instant (Game Engine) games - games/shared/game-wallet-panel/
+// game-wallet-panel.component.ts. That component has no styleUrls of its own (it's dropped into
+// every game's template as-is), so these classes live globally instead. Deliberately matches the
+// GameVault/Juwa "Add Score"/"Redeem" card look (credentials.component.scss / add-redeem.component.scss)
+// - same dark navy + cyan + gold palette - so an instant game's Add Score/Redeem reads as the same
+// product as the panel games', not a different theme bolted on.
+
+:root {
+  --modal-bg-secondary: #0f1423;
+  --modal-text-purple: #00b5d8; // kept for compat with the class names already used in the template
+  --modal-text-muted: #94a3b8;
+  --modal-text-yellow: #f0b84e;
+}
+
+.wallet-modal-backdrop {
+  background: rgba(4, 10, 20, 0.75);
+  backdrop-filter: blur(3px);
+}
+
+.wallet-modal-shell {
+  background: #0e2b4d;
+  border: 1px solid rgba(240, 184, 78, 0.15);
+  border-radius: 20px;
+  padding: 24px;
+  color: #f1f5f9;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.wallet-modal-title {
+  font-size: 22px;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.wallet-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--modal-text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--modal-text-purple);
+  }
+}
+
+.wallet-form-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #64748b;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.wallet-form-input {
+  width: 100%;
+  background: rgba(11, 15, 26, 0.6);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  border-radius: 12px;
+  padding: 14px;
+  color: #f1f5f9;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: #475569;
+  }
+
+  &:focus {
+    border-color: var(--modal-text-purple);
+  }
+}
+
+.wallet-stat-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(11, 15, 26, 0.6);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--modal-text-muted);
+
+  .label {
+    color: var(--modal-text-muted);
+  }
+
+  .value-cyan {
+    color: var(--modal-text-purple);
+    font-weight: 800;
+    font-size: 14px;
+  }
+}
+
+.wallet-btn-cancel {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  border-radius: 12px;
+  padding: 14px;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.wallet-btn-action {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--modal-text-purple);
+  color: #023e8a;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 8px 24px rgba(0, 181, 216, 0.25);
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.wallet-btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(2, 62, 138, 0.35);
+  border-top-color: #023e8a;
+  border-radius: 50%;
+  animation: wallet-spin 0.7s linear infinite;
+}
+
+@keyframes wallet-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wallet-level-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  background: rgba(0, 181, 216, 0.1);
+  border: 1px solid rgba(0, 181, 216, 0.3);
+  border-radius: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  .level-title {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--modal-text-purple);
+    letter-spacing: 0.06em;
+  }
+
+  .level-subtitle {
+    font-size: 8.5px;
+    color: var(--modal-text-muted);
+  }
+
+  &:hover {
+    border-color: var(--modal-text-purple);
+    background: rgba(0, 181, 216, 0.16);
+  }
+}

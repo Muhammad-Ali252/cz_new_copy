@@ -1,15 +1,21 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { BetHalfDoubleComponent } from '../../../shared/bet-half-double/bet-half-double.component';
+import { Component, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { GameToastService } from '../../../../Services/game-toast.service';
 import { SoundService } from '../../../services/sound.service';
 import { RulesComponent } from '../rules/rules.component';
-import { ToastrModule, ToastrService } from 'ngx-toastr';
+import { ToastrModule } from 'ngx-toastr';
 import { ApiCallService } from '../../../../Services/api-call-service.service';
+import { GAME_EP } from '../../../../Services/game-endpoints';
 import { Location } from '@angular/common';
 import { ErrorhandlingService } from '../../../../Services/error-handling.service';
 import { LoaderService } from '../../../../Services/loader-service.service';
-import { UtilsService } from '../../../../Services/utils.service';
-import { GameService } from '../../../../Services/game.service';
+import { GameEngineApiService } from '../../../../Services/game-engine-api.service';
+import { GameBetLimitsService, BetLimits } from '../../../../Services/game-bet-limits.service';
+import { GameWalletPanelComponent } from '../../../shared/game-wallet-panel/game-wallet-panel.component';
 import { Router } from '@angular/router';
+import { gameLobbyUrl } from '../../../shared/game-account/game-account.config';
+import { Subject, takeUntil } from 'rxjs';
 
 interface Reward {
   type: 'coins' | 'empty';
@@ -25,22 +31,29 @@ interface ChestState {
 @Component({
   selector: 'app-game-new',
   standalone: true,
-  imports: [CommonModule, RulesComponent, ToastrModule],
+  imports: [BetHalfDoubleComponent, CommonModule, RulesComponent, ToastrModule, GameWalletPanelComponent],
   templateUrl: './game-new.component.html',
   styleUrls: ['./game-new.component.scss']
 })
-export class GameNewComponent implements OnInit {
+export class GameNewComponent implements OnInit, OnDestroy {
+  private toastr = inject(GameToastService).forGame('treasure');
+  private readonly destroy$ = new Subject<void>();
+  @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
+  customerId: string = '';
+
+  // 3D Fullscreen Loader States
+  isLoading: boolean = true;
+  loadingProgress: number = 0;
+
   constructor(
     private soundService: SoundService,
     private apiCallService: ApiCallService,
     private location: Location,
     private errorHandle: ErrorhandlingService,
     private loaderService: LoaderService,
-    private utilsService: UtilsService,
-    private gameService: GameService,
+    private engine: GameEngineApiService,
+    private betLimits: GameBetLimitsService,
     private router: Router
-    , private toastr: ToastrService
-
   ) { }
 
   chests: ChestState[] = [];
@@ -50,40 +63,43 @@ export class GameNewComponent implements OnInit {
   walletSparkle = false;
   selectedChestAnimation: 'none' | 'shake' | 'opened' = 'none';
 
-  // Betting system: only 5, 10, 15, 20
+  // Bet ladder
+  allowedBets: number[] = [5, 10, 15, 20];
+  limits: BetLimits = { minBet: 1, maxBet: 1000 };
   private _betAmount: number = 5;
   get betAmount(): number {
     return this._betAmount;
   }
   set betAmount(value: number) {
-    const allowed = [5, 10, 15, 20,25,30,35,40,45,50];
-    this._betAmount = allowed.includes(value) ? value : 5;
+    // any amount is accepted, snapped into the GameEngineConfig min/max
+    this._betAmount = this.betLimits.clamp(value, this.limits);
     this.updateGameSettings();
   }
 
+  // Typed amount from the stake box
+  onBetInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.betAmount = parseFloat(input.value);
+    input.value = String(this.betAmount);
+  }
+
   incrementBetAmount(): void {
-    const allowed = [5, 10, 15, 20,25,30,35,40,45,50];
-    const idx = allowed.indexOf(this.betAmount);
-    if (idx < allowed.length - 1) {
-      const next = allowed[idx + 1];
+    const next = this.allowedBets.find(v => v > this.betAmount + 1e-9);
+    if (next !== undefined) {
       if (typeof this.currency === 'number' && next > this.currency) {
         this.toastr.error('Insufficient balance!');
-        this.errorHandle.showModalSubject.next(true);
         return;
       }
       this.betAmount = next;
     }
   }
   decrementBetAmount(): void {
-    const allowed = [5, 10, 15, 20,25,30,35,40,45,50];
-    const idx = allowed.indexOf(this.betAmount);
-    if (idx > 0) {
-      this.betAmount = allowed[idx - 1];
+    const prev = [...this.allowedBets].reverse().find(v => v < this.betAmount - 1e-9);
+    if (prev !== undefined) {
+      this.betAmount = prev;
     }
   }
-  getRoundedBalance(): number {
-    return Math.floor(this.displayedCurrency);
-  }
+
   // Wallet balance management
   private updateBalance: any;
   get walletBalance(): any {
@@ -104,28 +120,46 @@ export class GameNewComponent implements OnInit {
   flyingReward: { type: string, amount?: number, icon: string, start: DOMRect, end: { x: number, y: number, width: number, height: number } } | null = null;
   rewardAnimationInProgress = false;
 
-  // Getter for selected chest
   get selectedChest(): ChestState | undefined {
     return this.chests.find(c => c.id === this.selectedChestId);
   }
 
   async ngOnInit() {
-    try {
-      const saved = this.gameService.getTotalBalance?.();
-      if (saved !== undefined && saved !== null) {
-        const n = typeof saved === 'string' ? parseFloat(saved) : Number(saved);
-        if (!Number.isNaN(n)) this.updateBalance = n;
-      }
-    } catch { }
+    this.startLoaderSimulation();
+    this.customerId = localStorage.getItem('customerId') || '';
 
+    await this.loadBetLimits();
     await this.getWalletBalance();
     await this.updateGameSettings();
     this.initializeGame();
   }
 
+  startLoaderSimulation(): void {
+    this.isLoading = true;
+    this.loadingProgress = 0;
+    const interval = setInterval(() => {
+      if (this.loadingProgress >= 100) {
+        this.loadingProgress = 100;
+        clearInterval(interval);
+      } else {
+        this.loadingProgress += 5;
+      }
+    }, 40);
+  }
+
+  startGame(): void {
+    this.isLoading = false;
+  }
+
+  private async loadBetLimits(): Promise<void> {
+    const l = await this.betLimits.load('TREASUREPICK');
+    this.limits = l;
+    this.allowedBets = this.betLimits.presets([5, 10, 15, 20], l);
+    this._betAmount = this.betLimits.clamp(this._betAmount, l);
+  }
+
   private async updateGameSettings(): Promise<void> {
-    const allowed = [5, 10, 15, 20];
-    const selectedAmount = allowed.includes(this.betAmount) ? this.betAmount : 5;
+    const selectedAmount = this.betAmount;
 
     if (this.updateBalance === undefined || this.updateBalance === null) {
       await this.getWalletBalance();
@@ -141,55 +175,29 @@ export class GameNewComponent implements OnInit {
     }
   }
 
-
-  WalletPayload() {
-    return {
-      customerId: localStorage.getItem('customerId'),
-      pageNumber: 1,
-      pageSize: 10,
-      searchText: '',
-      startDate: '',
-      endDate: '',
-    }
-  }
-  //   getWalletBalance(pageNumber: number = 1, searchText: string = '') {
-  //     this.loaderService.show();
-  //     const CustomerID = localStorage.getItem('customerId');
-  //     // let payload = `Wallet/GetWalletBalance?CustomerId=${CustomerID}&PageNumber=${pageNumber}&PageSize=${10}`;
-  //     let payload = this.WalletPayload();
-
-  //     // if (searchText.trim()) {
-  //     //   payload += `&SearchText=${encodeURIComponent(searchText.trim())}`;
-  //     // }
-
-  //     this.apiCallService.PostCallWithToken(payload, 'Wallet/GetWalletBalance').subscribe(
-
-
   private getWalletBalance(): Promise<void> {
-    return new Promise((resolve, reject) => {
-      const CustomerID = localStorage.getItem('customerId');
-      const payload = this.WalletPayload();
+    return new Promise((resolve) => {
+      if (!this.customerId) { resolve(); return; }
 
-      this.apiCallService.PostCallWithToken(payload, 'Wallet/GetWalletBalance').subscribe(
-        (response) => {
+      this.engine.getGameWalletBalance(this.customerId, 'TREASUREPICK').pipe(takeUntil(this.destroy$)).subscribe({
+        next: (response) => {
           if (response && response.responseCode === 200) {
-            this.updateBalance = parseFloat(response.data.totalBalance || 0);
-            this.gameService.saveTotalBalance(response.data.totalBalance || 0);
-            this.currency = this.updateBalance;
-            this.displayedCurrency = this.currency;
-            this.utilsService.triggerWalletFunction();
-            resolve();
-          } else {
-            this.errorHandle.handleResponseError(response);
-            reject();
+            const bal = Number(response.data?.balance) || 0;
+            this.updateBalance = bal;
+            this.currency = bal;
+            this.displayedCurrency = bal;
           }
+          resolve();
         },
-        (error) => {
-          this.errorHandle.handleHttpError(error);
-          reject(error);
-        }
-      );
+        error: () => resolve()
+      });
     });
+  }
+
+  onGameWalletBalanceChanged(balance: number): void {
+    this.updateBalance = balance;
+    this.currency = balance;
+    this.displayedCurrency = balance;
   }
 
   triggerChestDropIn() {
@@ -207,7 +215,6 @@ export class GameNewComponent implements OnInit {
     this.selectedChestId = null;
     this.selectedChestAnimation = 'none';
 
-    // Assign prizes to all chests and shuffle them for randomness
     const prizes = this.getPrizeListForBet(this.betAmount);
     const shuffledPrizes = prizes
       .map(value => ({ value, sort: Math.random() }))
@@ -249,7 +256,7 @@ export class GameNewComponent implements OnInit {
 
     this.isChestOpening = true;
     this.selectedChestId = chestId;
-    this.selectedChestAnimation = 'shake'; // Start shaking immediately
+    this.selectedChestAnimation = 'shake';
 
     const chest = this.chests.find(c => c.id === chestId);
     if (!chest || chest.opened) {
@@ -259,38 +266,30 @@ export class GameNewComponent implements OnInit {
       return;
     }
 
-    // Check balance before proceeding
     if (typeof this.walletBalance === 'number' && this.betAmount > this.walletBalance) {
       this.isBalanceSufficient = false;
       this.isChestOpening = false;
       this.selectedChestId = null;
       this.selectedChestAnimation = 'none';
       this.toastr.error('Insufficient balance!');
-      this.errorHandle.showModalSubject.next(true);
       return;
     }
 
-    // Deduct bet amount from wallet on frontend immediately
     this.currency = Math.max(0, this.currency - this.betAmount);
     this.displayedCurrency = this.currency;
     this.updateBalance = this.currency;
 
     const payload = {
-      betType: 'treasure',
-      customerId: localStorage.getItem('customerId'),
-      bet: this.betAmount,
+      customerId: this.customerId,
+      betAmount: this.betAmount,
+      chestId,
     };
 
-    this.apiCallService.PostCallWithToken(payload, 'Spinner/CustomerBet').subscribe({
+    this.apiCallService.PostCallWithToken(payload, GAME_EP.treasurePick).pipe(takeUntil(this.destroy$)).subscribe({
       next: (response) => {
         if (response && response.responseCode === 200) {
-          // Override only the opened chest's reward with backend value
-          const apiPrize = response.data;
-          if (typeof apiPrize === 'number' && apiPrize > 0) {
-            chest.reward = { type: 'coins', amount: apiPrize };
-          } else {
-            chest.reward = { type: 'empty' };
-          }
+          const rewardAmount = Number(response.data?.rewardAmount) || 0;
+          chest.reward = rewardAmount > 0 ? { type: 'coins', amount: rewardAmount } : { type: 'empty' };
 
           this.gamePhase = 'reveal';
 
@@ -299,11 +298,10 @@ export class GameNewComponent implements OnInit {
           } else {
             this.soundService.playSound('lose');
           }
-          this.utilsService.triggerWalletFunction();
+          this.walletPanel?.refresh();
 
-          // After a short shake, open the chest and show reward
           setTimeout(() => {
-            this.selectedChestAnimation = 'opened'; // Switch to open animation
+            this.selectedChestAnimation = 'opened';
             chest.opened = true;
             setTimeout(() => {
               this.removeSelectedChestAndRevealOthers(chest);
@@ -316,7 +314,6 @@ export class GameNewComponent implements OnInit {
           this.isChestOpening = false;
           this.selectedChestId = null;
           this.selectedChestAnimation = 'none';
-          // If API fails, optionally refund the bet on frontend:
           this.currency += this.betAmount;
           this.displayedCurrency = this.currency;
           this.updateBalance = this.currency;
@@ -328,15 +325,14 @@ export class GameNewComponent implements OnInit {
         this.isChestOpening = false;
         this.selectedChestId = null;
         this.selectedChestAnimation = 'none';
-        // If API fails, optionally refund the bet on frontend:
         this.currency += this.betAmount;
         this.displayedCurrency = this.currency;
         this.updateBalance = this.currency;
       }
     });
   }
+
   private removeSelectedChestAndRevealOthers(chest: ChestState) {
-    // Start flying reward animation if not empty
     if (chest.reward.type === 'coins') {
       this.startFlyingRewardAnimation(chest);
     }
@@ -417,7 +413,7 @@ export class GameNewComponent implements OnInit {
       const endValue = startValue + prize;
       const duration = 800;
       const frameRate = 30;
-      const totalFrames = Math.floor(duration / (1000 / frameRate));
+      const totalFrames = Math.round(duration / (1000 / frameRate));
       let frame = 0;
 
       const animateCurrency = () => {
@@ -433,7 +429,6 @@ export class GameNewComponent implements OnInit {
           this.updateBalance = endValue;
           setTimeout(() => {
             this.finishGame();
-            // --- Only now, after animation, sync wallet from API ---
             this.getWalletBalance();
           }, 800);
         }
@@ -443,7 +438,6 @@ export class GameNewComponent implements OnInit {
     } else {
       setTimeout(() => {
         this.finishGame();
-        // No win, still sync wallet after finish (optional)
         this.getWalletBalance();
       }, 800);
     }
@@ -469,18 +463,24 @@ export class GameNewComponent implements OnInit {
   }
 
   goBack() {
-    this.router.navigate(['/dashboard/home']);
+    this.router.navigateByUrl(gameLobbyUrl('TREASUREPICK'));
   }
 
   retryGame() {
     this.initializeGame();
   }
-  // Prize assignment for each bet
+
   private getPrizeListForBet(bet: number): number[] {
-    if (bet <= 5) return [1, 2, 3, 4, 5, 6, 7, 8, 9];
-    if (bet === 10) return [2, 4, 6, 8, 10, 12, 14, 16, 18];
-    if (bet === 15) return [3, 6, 9, 12, 15, 18, 21, 24, 27];
-    if (bet === 20) return [4, 8, 12, 16, 20, 24, 28, 32, 36];
-    return [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    const step = bet / 5;
+    return Array.from({ length: 9 }, (_, i) => Math.round((i + 1) * step * 100) / 100);
+  }
+
+  trackByChestId(index: number, chest: ChestState): number {
+    return chest.id;
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

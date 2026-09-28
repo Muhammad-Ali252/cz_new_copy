@@ -1,0 +1,387 @@
+<div class="game-container relative w-screen h-screen h-dvh overflow-hidden select-none">
+
+  <!-- ========================================================= -->
+  <!-- 1. FULLSCREEN PROMINENT LOADER (0% -> 100% -> PLAY NOW)   -->
+  <!-- ========================================================= -->
+  <div *ngIf="isLoading" 
+       class="fixed inset-0 w-screen h-screen h-dvh z-[9999999] flex flex-col items-center justify-between p-6 sm:p-10 select-none overflow-hidden"
+       style="background: url('https://iideployed.pages.dev/assets/cardbg.jpg') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw;">
+
+    <!-- Soft Golden Ambient Center Glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[560px] h-[380px] sm:h-[560px] bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Top Spacer -->
+    <div class="w-full relative z-10"></div>
+
+    <!-- Center Content -->
+    <div class="flex flex-col items-center text-center max-w-sm sm:max-w-md w-full relative z-10 my-auto">
+      
+      <!-- Big Logo Container -->
+      <div class="relative mb-5 flex items-center justify-center">
+        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-slate-950/80 backdrop-blur-md border-2 border-amber-500/50 shadow-[0_15px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(245,158,11,0.35)] flex items-center justify-center p-3.5">
+          <img src="https://iideployed.pages.dev/assets/3cardbrag.png" 
+     alt="CARD BRAG 3 Logo" 
+     class="w-full h-full object-contain filter drop-shadow-[0_6px_20px_rgba(245,158,11,0.7)]"
+     (error)="$any($event.target).style.display='none'">
+        </div>
+      </div>
+
+      <!-- Game Name -->
+      <h1 class="text-4xl sm:text-5xl font-black tracking-widest uppercase font-display bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(0,0,0,1)]">
+        CARD BRAG 3
+      </h1>
+      <p class="text-[11px] sm:text-xs font-mono tracking-[0.32em] text-emerald-400 uppercase mt-1 mb-6 font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+        ROYAL CASINO CLASSIC
+      </p>
+
+      <!-- Progress Bar (Jab tak 100 na ho) -->
+      <div *ngIf="loadingProgress < 100" class="w-full">
+        <div class="w-full bg-slate-950/90 backdrop-blur-md border border-slate-700/80 rounded-full h-3.5 p-0.5 shadow-2xl overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 rounded-full transition-all duration-150 ease-out shadow-[0_0_15px_rgba(245,158,11,0.9)]"
+               [style.width.%]="loadingProgress">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between w-full mt-2 px-1 font-mono text-xs drop-shadow">
+          <span class="text-slate-300 tracking-wider font-semibold">SHUFFLING SHOE...</span>
+          <span class="text-amber-400 font-bold tracking-widest">{{ loadingProgress }}%</span>
+        </div>
+      </div>
+
+      <!-- PLAY NOW Button (100% hone par) -->
+      <div *ngIf="loadingProgress === 100" class="w-full flex flex-col items-center gap-2.5">
+        <button (click)="startGame()"
+                class="w-full sm:w-64 py-3 sm:py-3.5 px-6 rounded-xl font-display font-black text-slate-950 text-base sm:text-lg tracking-widest uppercase bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-[0_0_40px_rgba(245,158,11,0.85)] border-2 border-amber-200 active:scale-95 transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer">
+          <span>PLAY NOW</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <span class="text-[11px] font-mono text-emerald-300 uppercase tracking-wider font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,1)]">Cards Ready • Good Luck!</span>
+      </div>
+
+    </div>
+
+    <!-- Bottom Center: Powered By ATG -->
+    <div class="w-full flex justify-center pb-2 relative z-10">
+      <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700/80 shadow-2xl">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-[10px] sm:text-xs font-mono tracking-widest uppercase text-slate-300">
+          POWERED BY <strong class="text-amber-400 font-bold tracking-wider">ATG</strong>
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. GAME CONTENT (SIRF LOADER KHATAM HONE PAR DIKHEGA)     -->
+  <!-- ========================================================= -->
+  <ng-container *ngIf="!isLoading">
+
+    <!-- TOP HEADER BAR -->
+    <header class="game-header">
+      <div class="header-left">
+        <app-game-back-button gameCode="CARDBRAG3" [inline]="true"></app-game-back-button>
+        <div class="brand">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 p-1 flex items-center justify-center overflow-hidden">
+           <img src="https://iideployed.pages.dev/assets/3cardbrag.png" 
+     alt="CARD BRAG 3" 
+     class="w-full h-full object-contain"
+     (error)="$any($event.target).style.display='none'">
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">CARD BRAG 3</span>
+            <span class="brand-subtitle">CASINO CLASSIC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Balance Display -->
+        <div class="balance-badge">
+          <span class="coin-icon">🪙</span>
+          <div class="balance-details">
+            <span class="label">BALANCE</span>
+            <span class="amount">{{ gameService.balanceSignal() | number }}</span>
+          </div>
+        </div>
+
+        <div style="transform:scale(0.75); transform-origin:right center;">
+          <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="CARDBRAG3" gameName="Card Brag 3" [customerId]="customerId"
+            (balanceChanged)="gameService.setBalance($event)"></app-game-wallet-panel>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="header-actions">
+          <button class="btn-icon" (click)="audioService.toggleMute()" [title]="audioService.getMuted() ? 'Unmute' : 'Mute'">
+            {{ audioService.getMuted() ? '🔇' : '🔊' }}
+          </button>
+          <button class="btn-action" [disabled]="isDevToolsOpen" (click)="isRulesOpen = true">Rules</button>
+          <button class="btn-action" [disabled]="isDevToolsOpen" (click)="isStatsOpen = true">Stats</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- POKER TABLE STAGE -->
+    <main class="table-stage">
+      <div class="felt-table">
+        
+        <!-- Dealer Area / Shoe -->
+        <div class="dealer-section">
+          <div class="deck-shoe" [class.shuffling]="isDealing">
+            <div class="deck-card deck-3"></div>
+            <div class="deck-card deck-2"></div>
+            <div class="deck-card deck-1">🂠</div>
+          </div>
+          <div class="dealer-info">
+            <span class="dealer-title">ROYAL DEALER</span>
+            <span class="dealer-msg">
+              {{ isDealing ? 'Shuffling & Dealing...' : (currentEvaluation ? currentEvaluation.handName : 'Place your bet & Deal!') }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Three Cards Display Area -->
+        <div class="cards-area">
+          @if (gameService.currentCardsSignal().length === 3) {
+            @for (card of gameService.currentCardsSignal(); track card.id; let idx = $index) {
+              <div class="playing-card" [class.red]="isSuitRed(card.suit)" [style.animation-delay]="idx * 150 + 'ms'">
+                <div class="card-inner">
+                  <div class="card-corner top-left">
+                    <span class="rank">{{ getRankLabel(card.rank) }}</span>
+                    <span class="suit">{{ getSuitSymbol(card.suit) }}</span>
+                  </div>
+                  <div class="card-center">
+                    <span class="big-suit">{{ getSuitSymbol(card.suit) }}</span>
+                  </div>
+                  <div class="card-corner bottom-right">
+                    <span class="rank">{{ getRankLabel(card.rank) }}</span>
+                    <span class="suit">{{ getSuitSymbol(card.suit) }}</span>
+                  </div>
+                </div>
+              </div>
+            }
+          } @else {
+            <!-- Empty Slots when game hasn't dealt yet -->
+            <div class="card-slot"><span class="slot-text">CARD 1</span></div>
+            <div class="card-slot"><span class="slot-text">CARD 2</span></div>
+            <div class="card-slot"><span class="slot-text">CARD 3</span></div>
+          }
+        </div>
+
+        <!-- Evaluation Result Banner -->
+        @if (currentEvaluation && !isDealing) {
+          <div class="evaluation-banner" [class.win-banner]="currentEvaluation.multiplier > 0" [class.loss-banner]="currentEvaluation.multiplier === 0">
+            <span class="banner-badge">{{ currentEvaluation.handName }}</span>
+            <span class="banner-desc">{{ currentEvaluation.description }}</span>
+            @if (currentEvaluation.multiplier > 0) {
+              <span class="banner-payout">Payout: {{ currentEvaluation.multiplier }}x (+{{ lastCoinsWon | number }} coins)</span>
+            } @else {
+              <span class="banner-payout">No Win</span>
+            }
+          </div>
+        }
+
+        <!-- Betting Control Panel -->
+        <div class="betting-panel">
+          
+          <!-- Chips selector -->
+          <div class="chips-container">
+            @for (chip of chipOptions; track chip) {
+              <button
+                class="chip-button chip-{{ chip }}"
+                [class.active-chip]="gameService.currentBetSignal() === chip"
+                [disabled]="isDealing || isDevToolsOpen"
+                [class.opacity-50]="isDevToolsOpen"
+                (click)="selectChip(chip)">
+                <span class="chip-inner">{{ chip }}</span>
+              </button>
+            }
+          </div>
+
+          <!-- Quick Multipliers & Bet Input -->
+          <div class="bet-controls-row">
+            <div class="bet-quick-actions">
+              <button class="btn-bet-tweak" [disabled]="isDealing || isDevToolsOpen" (click)="adjustBet(-50)">-50</button>
+              <button class="btn-bet-tweak" [disabled]="isDealing || isDevToolsOpen" (click)="adjustBet(50)">+50</button>
+              <button class="btn-bet-tweak" [disabled]="isDealing || isDevToolsOpen" (click)="doubleBet()">2X</button>
+              <button class="btn-bet-tweak" [disabled]="isDealing || isDevToolsOpen" (click)="maxBet()">MAX</button>
+            </div>
+
+            <!-- Current Bet Indicator -->
+            <div class="current-bet-display">
+              <span class="bet-label">CURRENT BET</span>
+              <span class="bet-value" style="display:flex;align-items:center;gap:4px"><app-bet-half-double kind="half" [disabled]="isDealing || isDevToolsOpen" (pressed)="halveBet()"></app-bet-half-double>🪙 <input type="number" inputmode="decimal" step="any" style="background:transparent;border:0;outline:none;width:7ch;min-width:0;text-align:center;font:inherit;color:inherit;padding:0" [value]="gameService.currentBetSignal()" (change)="onBetInput($event)" [disabled]="isDealing || isDevToolsOpen" /><app-bet-half-double kind="double" [disabled]="isDealing || isDevToolsOpen" (pressed)="doubleBet()"></app-bet-half-double></span>
+            </div>
+
+            <!-- Deal Primary Action Button -->
+            <button class="btn-deal" [disabled]="isDealing || isDevToolsOpen" [class.opacity-50]="isDevToolsOpen" [class.pointer-events-none]="isDevToolsOpen" (click)="handlePlayRound()">
+              @if (isDealing) {
+                <span class="spinner"></span> DEALING...
+              } @else {
+                DEAL CARDS
+              }
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="game-footer">
+      <span>Card Brag 3 &bull; Press <strong>[SPACE]</strong> or Tap Deal &bull; Hand Evaluation: Trail > Pure Seq > Seq > Flush > Pair > High Card</span>
+    </footer>
+
+  </ng-container>
+
+  <!-- ========================================== -->
+  <!-- MODALS SECTION                             -->
+  <!-- ========================================== -->
+
+  <!-- 1. RULES & PAYOUTS MODAL -->
+  @if (isRulesOpen) {
+    <div class="modal-backdrop" (click)="isRulesOpen = false">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>🏆 Rules & Hand Payouts</h3>
+          <button class="btn-close" (click)="isRulesOpen = false">&times;</button>
+        </div>
+        <div class="modal-body">
+          <table class="rules-table">
+            <thead>
+              <tr>
+                <th>Hand Type</th>
+                <th>Multiplier</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (payout of payoutsList; track payout.type) {
+                <tr>
+                  <td class="hand-name"><strong>{{ payout.name }}</strong></td>
+                  <td class="multiplier-badge">{{ payout.multiplier > 0 ? payout.multiplier + 'x' : '0x' }}</td>
+                  <td class="hand-desc">{{ payout.description }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- 2. STATS MODAL -->
+  @if (isStatsOpen) {
+    <div class="modal-backdrop" (click)="isStatsOpen = false">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>📊 Game Statistics</h3>
+          <button class="btn-close" (click)="isStatsOpen = false">&times;</button>
+        </div>
+        <div class="modal-body">
+          @let stats = gameService.getStats();
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Total Rounds</span>
+              <span class="stat-value">{{ stats.totalRounds }}</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Total Wagered</span>
+              <span class="stat-value">🪙 {{ stats.totalBets | number }}</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Total Payouts</span>
+              <span class="stat-value">🪙 {{ stats.totalPayouts | number }}</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Net Profit</span>
+              <span class="stat-value" [class.text-green]="stats.totalNetProfit >= 0" [class.text-red]="stats.totalNetProfit < 0">
+                🪙 {{ stats.totalNetProfit | number }}
+              </span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Biggest Win</span>
+              <span class="stat-value text-gold">🪙 {{ stats.biggestWin | number }}</span>
+            </div>
+          </div>
+
+          <h4 class="mt-4">Distribution Analysis</h4>
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th>Hand</th>
+                <th>Count</th>
+                <th>Observed %</th>
+                <th>Target %</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of payoutsList; track item.type) {
+                <tr>
+                  <td>{{ item.name }}</td>
+                  <td>{{ stats.distribution[item.type].count }}</td>
+                  <td>{{ stats.distribution[item.type].empiricalPercentage | number:'1.1-2' }}%</td>
+                  <td>{{ stats.distribution[item.type].targetPercentage }}%</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- 4. ROUND RESULT MODAL -->
+  @if (showResultModal && currentEvaluation) {
+    <div class="modal-backdrop" (click)="showResultModal = false">
+      <div class="modal-card result-popup" [class.popup-win]="lastCoinsWon > 0" [class.popup-loss]="lastCoinsWon === 0" (click)="$event.stopPropagation()">
+        <div class="result-icon">{{ lastCoinsWon > 0 ? '🎉' : '💀' }}</div>
+        <h2 class="result-title">{{ lastCoinsWon > 0 ? 'YOU WON!' : 'ROUND OVER' }}</h2>
+        <h3 class="result-hand">{{ currentEvaluation.handName }}</h3>
+        <p class="result-desc">{{ currentEvaluation.description }}</p>
+
+        <div class="result-payout-box">
+          @if (lastCoinsWon > 0) {
+            <span class="payout-amount">+ {{ lastCoinsWon | number }} COINS</span>
+            <span class="payout-rate">Payout Rate: {{ currentEvaluation.multiplier }}x</span>
+          } @else {
+            <span class="payout-amount loss">- {{ gameService.currentBetSignal() | number }} COINS</span>
+            <span class="payout-rate">Better luck next hand!</span>
+          }
+        </div>
+
+        <button class="btn-continue" (click)="showResultModal = false">CONTINUE PLAYING</button>
+      </div>
+    </div>
+  }
+
+  <!-- 5. DEVTOOLS ACTIVE WARNING MODAL -->
+  @if (showDevToolsWarningModal) {
+    <div class="inspect-backdrop">
+      <div class="security-card">
+        <div class="warning-icon">⚠️</div>
+        <h2 class="card-title">SECURITY VIOLATION!</h2>
+        <div class="sub-pill">INSPECTION DETECTED</div>
+        <p class="desc-text">Developer Tools / Inspect Element is currently active. Please close all inspect windows to continue playing.</p>
+      </div>
+    </div>
+  }
+
+  <!-- 6. DEVTOOLS CLOSED / REOPEN GAME MODAL -->
+  @if (showInspectClosedModal) {
+    <div class="inspect-backdrop">
+      <div class="security-card restart-card">
+        <div class="warning-icon restart-icon">🔄</div>
+        <h2 class="card-title" style="color: #38bdf8;">INSPECTION CLOSED</h2>
+        <div class="sub-pill" style="border-color: #38bdf8; color: #38bdf8;">SESSION EXPIRED</div>
+        <p class="desc-text">Inspect element close kar diya gaya hai. Game ko dobara start karne ke liye reload karein.</p>
+        
+        <button class="reload-action-btn" (click)="restartGameAfterInspect()">
+          OPEN GAME AGAIN
+        </button>
+      </div>
+    </div>
+  }
+
+</div>

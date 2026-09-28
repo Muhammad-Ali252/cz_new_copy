@@ -1,56 +1,60 @@
-
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { CommonModule, Location } from '@angular/common';
+import { Component, OnDestroy, ViewChild, inject } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
+import { gameLobbyUrl } from '../../shared/game-account/game-account.config';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GameHeaderComponent } from './game-header/game-header.component';
 import { ControlPanelComponent, GameState } from './control-panel/control-panel.component';
 import { GameStatusComponent } from './game-status/game-status.component';
 import { GameGridComponent, Tile } from './game-grid/game-grid.component';
-import { MinesApiService } from '../../services/mines-api.service';
-import { ToastrService } from 'ngx-toastr';
-import { ApiCallService } from '../../../Services/api-call-service.service';
+import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
+import { GameEngineApiService } from '../../../Services/game-engine-api.service';
+import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
+import { GameToastService } from '../../../Services/game-toast.service';
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
+import { Subject, takeUntil } from 'rxjs';
 
+// Fixed to match the backend's grid - Sp_GameEngine/GameRoundServices hardcodes a 5x5 (25 tile)
+// Mines board (see GameRoundServices.MinesTotalTiles). Not customer-selectable.
+const GRID_SIZE = 5;
 
 @Component({
   selector: 'app-mines',
-  imports: [RouterOutlet, CommonModule, FormsModule, GameHeaderComponent, ControlPanelComponent, GameStatusComponent, GameGridComponent],
+  imports: [RouterOutlet, CommonModule, FormsModule, GameHeaderComponent, ControlPanelComponent, GameStatusComponent, GameGridComponent, GameWalletPanelComponent],
   templateUrl: './mines.component.html',
   styleUrl: './mines.component.scss'
 })
-export class MinesComponent {
- title = 'Mines';
-  readonly MAX_BET = 50;
-  
+export class MinesComponent implements OnDestroy {
+  private readonly destroy$ = new Subject<void>();
+  title = 'Mines';
+
+  @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
+
   // Game settings
   balance = 0;
   betAmount = 2.00;
+  minBet = 1;
+  maxBet = 1000;
   numberOfMines = 3;
-  gridSize = 5;
-  selectionLimit = 0;
-  requestId: string = '';
+  gridSize = GRID_SIZE;
   customerId: string = '';
-  constructor(private minesApiService: MinesApiService, private apiCallService: ApiCallService, private errorHandling: ErrorhandlingService, private location: Location, private toastr: ToastrService) {
+  private roundId: number | null = null;
+  private toastr = inject(GameToastService).forGame('mines');
 
+  constructor(
+    private engine: GameEngineApiService,
+    private errorHandling: ErrorhandlingService,
+    private router: Router,
+    private betLimits: GameBetLimitsService,
+  ) {
     this.customerId = localStorage.getItem('customerId') || '';
   }
 
   goBack() {
-    try {
-      if (window.history && window.history.length > 1) {
-        this.location.back();
-      } else {
-        window.location.href = '/dashboard/home';
-      }
-    } catch (e) {
-      window.location.href = '/dashboard/home';
-    }
+    this.walletPanel?.refresh();
+    this.router.navigateByUrl(gameLobbyUrl('MINES'));
   }
-    getRoundedBalance(): number {
-    return Math.floor(this.balance);
-  }
-  
+
   // Game state
   gameState: GameState = {
     isPlaying: false,
@@ -58,52 +62,31 @@ export class MinesComponent {
     won: false,
     revealedTiles: 0,
     currentMultiplier: 0,
-    potentialPayout: 0
-    ,picksMade: 0
-    ,selectionLimit: 0
+    potentialPayout: 0,
+    picksMade: 0,
+    selectionLimit: 0
   };
-  
+
   tiles: Tile[] = [];
-  minePositions: number[] = [];
-  
+
   // UI state
   soundEnabled = true;
   musicEnabled = true;
-  
-  // Grid size options
-  gridSizes = [3, 5, 7, 9];
-  mineOptions = [1, 2, 3, 5,10];
-  
+
+  // Grid size is fixed to match the backend - only one option shown.
+  gridSizes = [GRID_SIZE];
+  mineOptions = [1, 2, 3, 5, 10];
+
   ngOnInit() {
-    this.getWalletBalance();
+    // Inspect guard: none here - GameGuardService guards every game page from one place.
+    this.betLimits.load('MINES').then(l => {
+      this.minBet = l.minBet;
+      this.maxBet = l.maxBet;
+      this.betAmount = this.betLimits.clamp(this.betAmount, { minBet: this.minBet, maxBet: this.maxBet });
+    });
     this.initializeGrid();
   }
-    WalletPayload() {
-    return {
-      customerId: this.customerId,
-      pageNumber: 1,
-      pageSize: 10,
-      searchText: '',
-      startDate: '',
-      endDate: '',
-    };
-  }
-  getWalletBalance(): void {
-        const payload = this.WalletPayload(); 
-    this.apiCallService.PostCallWithToken(payload,'Wallet/GetWalletBalance').subscribe({
-      next: (response) => {
-        if (response.responseCode === 200) {
-          this.balance = response.data.totalBalance;
-        } else {
-          this.errorHandling.handleResponseError(response);
-        }
-      },
-      error: (error) => {
-        this.apiCallService.handleError(error);
-      }
-    });
-  }
-  
+
   initializeGrid() {
     this.tiles = [];
     for (let row = 0; row < this.gridSize; row++) {
@@ -118,216 +101,169 @@ export class MinesComponent {
       }
     }
   }
-  
-  placeMines() {
-    this.minePositions = [];
-    const totalTiles = this.gridSize * this.gridSize;
-    
-    while (this.minePositions.length < this.numberOfMines) {
-      const position = Math.floor(Math.random() * totalTiles);
-      if (!this.minePositions.includes(position)) {
-        this.minePositions.push(position);
-        this.tiles[position].isMine = true;
-      }
-    }
-  }
-  
-  calculateMultiplier(revealedTiles: number): number {
-    if (revealedTiles === 0) return 0;
-    
-    const totalTiles = this.gridSize * this.gridSize;
-    const safeTiles = totalTiles - this.numberOfMines;
-    
-    // Calculate multiplier based on revealed safe tiles
-    const multiplier = Math.pow(totalTiles / (totalTiles - this.numberOfMines), revealedTiles);
-    return Math.floor(multiplier * 100) / 100;
-  }
-  
+
   startGame() {
-    // ensure bet is integer and valid
-    this.betAmount = Math.floor(this.betAmount);
-    if (this.betAmount < 1) {
-      this.toastr.warning('Bet must be at least 1');
+    this.betAmount = this.betLimits.round(this.betAmount);
+    if (this.betAmount < this.minBet) {
+      this.toastr.warning(`Bet must be at least ${this.minBet}`);
       return;
     }
-    if (this.betAmount > this.MAX_BET) {
-      this.toastr.warning(`Maximum bet is $${this.MAX_BET}`);
-      this.betAmount = this.MAX_BET;
+    if (this.betAmount > this.maxBet) {
+      this.toastr.warning(`Bet can't exceed ${this.maxBet}`);
       return;
     }
     if (this.betAmount > this.balance) {
       this.toastr.error('Insufficient balance!');
-      this.errorHandling.showModalSubject.next(true);
+      this.walletPanel?.openDeposit();
       return;
     }
-    
-    // Call payment request API
-    const payload = {
-      customerId: this.customerId,
-      source: 'MINES',
-      amount: this.betAmount
-    };
-    
-    this.minesApiService.createPaymentRequest(payload).subscribe({
-      next: (response) => {
-        if (response.responseCode === 200) {
-          // Save the request ID for later use
-          this.requestId = response.data;
-          
-          this.gameState = {
-            isPlaying: true,
-            gameOver: false,
-            won: false,
-            revealedTiles: 0,
-            currentMultiplier: 0,
-            potentialPayout: this.betAmount
-            ,picksMade: 0
-            ,selectionLimit: this.selectionLimit || 0
-          };
-          
-          this.initializeGrid();
-          this.getWalletBalance();
-          // Don't place mines on client side, let API determine the result
-        } else {
-          alert(response.errorMessage || 'Failed to start game');
+
+    this.engine.startRound(this.customerId, 'MINES', this.betAmount, this.numberOfMines)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          if (response.responseCode === 200) {
+            const data = response.data;
+            this.roundId = data.roundId;
+
+            this.gameState = {
+              isPlaying: true,
+              gameOver: false,
+              won: false,
+              revealedTiles: 0,
+              currentMultiplier: data.currentMultiplier ?? 1,
+              potentialPayout: this.betAmount,
+              picksMade: 0,
+              selectionLimit: 0
+            };
+
+            this.initializeGrid();
+            this.walletPanel?.refresh();
+          } else {
+            this.toastr.error(response.errorMessage || 'Failed to start game');
+          }
+        },
+        error: () => {
+          this.toastr.error('Failed to start game. Please try again.');
         }
-      },
-      error: (error) => {
-        console.error('Error starting game:', error);
-        alert('Failed to start game. Please try again.');
-      }
-    });
+      });
   }
-  
+
   revealTile(tile: Tile) {
     if (!this.gameState.isPlaying || tile.revealed || this.gameState.gameOver) {
       return;
     }
-    // Enforce selection limit (if set)
-    if (this.gameState.selectionLimit && (this.gameState.picksMade ?? 0) >= this.gameState.selectionLimit) {
+    if (!this.roundId) {
+      this.toastr.warning('Start a game first.', 'No active round');
       return;
     }
 
-    // Call bet API to determine if it's a bomb or diamond
-    if (!this.requestId) {
-      this.toastr.warning('Request ID missing. Start a game first.', 'Missing Request ID');
-      return;
-    }
-    const betPayload = {
-      customerId: this.customerId,
-      requestId: this.requestId,
-      totalMines: this.numberOfMines,
-      cubeSize: String(this.gridSize)
-    };
+    this.engine.revealTile(this.customerId, this.roundId, tile.id)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          if (response.responseCode !== 200) {
+            this.toastr.error(response.errorMessage || 'Reveal failed');
+            return;
+          }
 
-    this.minesApiService.placeBet(betPayload).subscribe({
-      next: (response) => {
-        if (response.responseCode === 200) {
+          const data = response.data;
           tile.revealed = true;
-          this.gameState.picksMade = (this.gameState.picksMade ?? 0) + 1;
-          
-          if (response.data.type === 'BOMB') {
-            // Hit a mine
+
+          if (data.status === 'Busted') {
+            // Hit a mine - reveal every mine the backend sealed for this round.
             tile.isMine = true;
             this.gameState.gameOver = true;
             this.gameState.isPlaying = false;
-            // Reveal all mines
+            const minePositions: number[] = data.minePositions ?? [];
             this.tiles.forEach(t => {
-              if (t.isMine) t.revealed = true;
+              if (minePositions.includes(t.id)) {
+                t.isMine = true;
+                t.revealed = true;
+              }
             });
+            this.roundId = null;
           } else {
-            // Safe tile (DIAMOND)
             tile.isMine = false;
-            this.gameState.revealedTiles++;
-            this.gameState.currentMultiplier = this.calculateMultiplier(this.gameState.revealedTiles);
-            this.gameState.potentialPayout = this.betAmount * this.gameState.currentMultiplier;
-            
-            // Check if all safe tiles are revealed
+            this.gameState.revealedTiles = data.revealedCount ?? (this.gameState.revealedTiles + 1);
+            this.gameState.currentMultiplier = data.currentMultiplier ?? this.gameState.currentMultiplier;
+            this.gameState.potentialPayout = data.potentialPayout ?? this.gameState.potentialPayout;
+
             const totalSafeTiles = (this.gridSize * this.gridSize) - this.numberOfMines;
             if (this.gameState.revealedTiles === totalSafeTiles) {
               this.cashOut();
             }
           }
-        } else {
-          alert(response.errorMessage || 'Bet failed');
+        },
+        error: () => {
+          this.toastr.error('Failed to reveal tile. Please try again.');
         }
-      },
-      error: (error) => {
-        console.error('Error placing bet:', error);
-        alert('Failed to place bet. Please try again.');
-      }
-    });
+      });
   }
-  
-  cashOut() {
-    if (!this.gameState.isPlaying) return;
 
-    // Call checkout API
-    const payload = {
-      customerId: this.customerId,
-      requestId: this.requestId,
-      source: 'MINES',
-      amount: this.gameState.potentialPayout
-    };
-    
-    this.minesApiService.checkout(payload).subscribe({
-      next: (response) => {
-        if (response.responseCode === 200) {
-          this.gameState.isPlaying = false;
-          this.gameState.won = true;
-          this.getWalletBalance();
-        } else {
-          alert(response.errorMessage || 'Checkout failed');
+  cashOut() {
+    if (!this.gameState.isPlaying || !this.roundId) return;
+
+    this.engine.cashOutRound(this.customerId, this.roundId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          if (response.responseCode === 200) {
+            this.gameState.isPlaying = false;
+            this.gameState.won = true;
+            this.gameState.potentialPayout = response.data?.payoutAmount ?? this.gameState.potentialPayout;
+            this.roundId = null;
+            this.walletPanel?.refresh();
+          } else {
+            this.toastr.error(response.errorMessage || 'Checkout failed');
+          }
+        },
+        error: () => {
+          this.toastr.error('Failed to cash out. Please try again.');
         }
-      },
-      error: (error) => {
-        console.error('Error cashing out:', error);
-        alert('Failed to cash out. Please try again.');
-      }
-    });
+      });
   }
-  
+
   resetGame() {
+    this.roundId = null;
     this.gameState = {
       isPlaying: false,
       gameOver: false,
       won: false,
       revealedTiles: 0,
       currentMultiplier: 0,
-      potentialPayout: 0
-      ,picksMade: 0
-      ,selectionLimit: 0
+      potentialPayout: 0,
+      picksMade: 0,
+      selectionLimit: 0
     };
     this.initializeGrid();
   }
-  
+
+  // Typed amount: any value is accepted and snapped into the GameEngineConfig min/max
+  setTypedBet(amount: number) {
+    if (this.gameState.isPlaying) return;
+    this.betAmount = this.betLimits.clamp(amount, { minBet: this.minBet, maxBet: this.maxBet });
+  }
+
   adjustBet(amount: number) {
-    // enforce integer bet amounts (no decimals)
-    const newBet = Math.floor(this.betAmount) + Math.floor(amount);
-    const clamped = Math.max(1, Math.min(this.MAX_BET, Math.floor(newBet)));
+    // +/-1 from the panel becomes one step of the config range (0.1 when the min bet is 0.1)
+    const limits = { minBet: this.minBet, maxBet: this.maxBet };
+    const newBet = this.betAmount + Math.sign(amount) * this.betLimits.step(limits);
+    const clamped = this.betLimits.clamp(newBet, limits);
     if (clamped > this.balance) {
       this.toastr.error('Insufficient balance!');
-      this.errorHandling.showModalSubject.next(true);
+      this.walletPanel?.openDeposit();
       return;
     }
     this.betAmount = clamped;
   }
-  
+
   setGridSize(size: number) {
-    if (!this.gameState.isPlaying) {
-      this.gridSize = Math.floor(size);
-      // ensure grid size is integer; if current mines exceed allowed, prompt user to reselect
-      const maxMines = this.gridSize * this.gridSize - 1;
-      if (this.numberOfMines > maxMines) {
-        this.toastr.warning(`Selected grid ${this.gridSize}x${this.gridSize} allows a maximum of ${maxMines} mines. Please re-select mine count.`, 'Invalid mine count');
-      }
-      this.initializeGrid();
-    }
+    // No-op - grid size is fixed to match the backend's 5x5 board.
   }
-  
+
   setMineCount(count: number) {
     if (!this.gameState.isPlaying) {
-      // enforce integer and valid range based on grid size
       const intCount = Math.floor(count);
       const totalTiles = this.gridSize * this.gridSize;
       const maxMines = Math.max(1, totalTiles - 1);
@@ -336,7 +272,7 @@ export class MinesComponent {
         return;
       }
       if (intCount > maxMines) {
-        this.toastr.warning(`Too many mines for the current grid (${this.gridSize}x${this.gridSize}). Max is ${maxMines}. Please choose a lower value.`, 'Invalid mine count');
+        this.toastr.warning(`Too many mines for a ${this.gridSize}x${this.gridSize} grid. Max is ${maxMines}.`, 'Invalid mine count');
         return;
       }
       this.numberOfMines = intCount;
@@ -344,29 +280,39 @@ export class MinesComponent {
   }
 
   setSelectionLimit(count: number) {
-    if (!this.gameState.isPlaying) {
-      // enforce integer selection limit
-      const intCount = Math.floor(count);
-      this.selectionLimit = intCount;
-      this.gameState.selectionLimit = intCount;
-    }
+    // Selection limit isn't enforced server-side - customers can reveal until they cash out or
+    // hit a mine, so this is left as a client-side no-op for now.
   }
-  
+
   toggleSound() {
     this.soundEnabled = !this.soundEnabled;
   }
-  
+
   toggleMusic() {
     this.musicEnabled = !this.musicEnabled;
   }
-  
+
+  // Approximate preview multipliers shown before a round starts - the real multiplier always
+  // comes from the server (RevealTile response), this is just a UI hint using the fair-odds
+  // formula with no house edge applied.
   getMultiplierDisplay(): string[] {
-    return [
-      this.calculateMultiplier(1).toFixed(2) + 'x',
-      this.calculateMultiplier(2).toFixed(2) + 'x',
-      this.calculateMultiplier(3).toFixed(2) + 'x',
-      this.calculateMultiplier(4).toFixed(2) + 'x',
-      this.calculateMultiplier(5).toFixed(2) + 'x'
-    ];
+    const totalTiles = this.gridSize * this.gridSize;
+    const safeTiles = totalTiles - this.numberOfMines;
+    const fairMultiplier = (revealed: number) => {
+      let m = 1;
+      for (let i = 0; i < revealed; i++) {
+        const remainingTiles = totalTiles - i;
+        const remainingSafe = safeTiles - i;
+        if (remainingSafe <= 0) return m;
+        m *= remainingTiles / remainingSafe;
+      }
+      return m;
+    };
+    return [1, 2, 3, 4, 5].map(n => fairMultiplier(n).toFixed(2) + 'x');
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

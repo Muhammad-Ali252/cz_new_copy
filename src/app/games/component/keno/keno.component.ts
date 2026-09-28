@@ -1,25 +1,31 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { BetHalfDoubleComponent } from '../../shared/bet-half-double/bet-half-double.component';
+import { Component, inject, OnDestroy, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { KenoService, PaytableEntry } from '../../services/keno.service';
 import { ApiCallService } from '../../../Services/api-call-service.service';
+import { GAME_EP } from '../../../Services/game-endpoints';
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
 import { UtilsService } from '../../../Services/utils.service';
-import { firstValueFrom } from 'rxjs';
+import { GameBetLimitsService, BetLimits } from '../../../Services/game-bet-limits.service';
+import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
+import { firstValueFrom, Subject, takeUntil } from 'rxjs';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
+import { gameLobbyUrl } from '../../shared/game-account/game-account.config';
 
 export type GameStatus = 'idle' | 'drawing' | 'results';
 
 @Component({
   selector: 'app-keno',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [BetHalfDoubleComponent, CommonModule, FormsModule, GameWalletPanelComponent],
   templateUrl: './keno.component.html',
   styleUrl: './keno.component.scss'
 })
-export class KenoComponent {
-  readonly MAX_BET = 50;
+export class KenoComponent implements OnDestroy {
+  private readonly destroy$ = new Subject<void>();
+  @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
   showResultToast = false;
   resultToastMessage = '';
   isControlPanelCollapsed = false;
@@ -27,6 +33,8 @@ export class KenoComponent {
   private readonly apiCallService = inject(ApiCallService);
   private readonly errorHandling = inject(ErrorhandlingService);
   private readonly utilsService = inject(UtilsService);
+  private readonly betLimits = inject(GameBetLimitsService);
+  limits: BetLimits = this.betLimits.defaults;
   readonly boardNumbers = this.kenoService.getBoardNumbers();
   readonly maxSpots = 10;
   
@@ -38,7 +46,7 @@ export class KenoComponent {
   betAmount = 1;
   currentPayout = 0;
   statusMessage = 'SELECT UP TO 10 SPOTS';
-  balance = 0;
+  balance = 1000;
   isAutoPlaying = false;
   currentAutoRound = 0;
   autoPlayRounds = 0;
@@ -48,62 +56,34 @@ export class KenoComponent {
   constructor(private location: Location, private router: Router) {}
 
   goBack() {
-    this.router.navigate(['/dashboard/home']);
+    this.router.navigateByUrl(gameLobbyUrl('KENO'));
   }
-  getRoundedBalance(): number {
-    return Math.floor(this.balance);
-  }
+
   selectedNumberSet = new Set<number>();
   winningNumberSet = new Set<number>();
   revealedWinningNumberSet = new Set<number>();
   matchedNumberSet = new Set<number>();
 
-  get canPlay(): boolean {
-    const normalizedBet = Math.floor(Number(this.betAmount) || 0);
-    return (
-      this.selectedNumbers.length > 0 &&
-      !this.isInteractionLocked &&
-      normalizedBet >= 1 &&
-      normalizedBet <= this.MAX_BET &&
-      normalizedBet <= Math.floor(this.balance)
-    );
-  }
+  get canPlay(): boolean { return this.selectedNumbers.length > 0 && !this.isInteractionLocked; }
   get isInteractionLocked(): boolean { return this.gameStatus === 'drawing' || this.isAutoPlaying; }
   get paytableSpotCount(): number { return this.selectedNumbers.length || 10; }
   get paytableEntries(): PaytableEntry[] { return this.kenoService.getPaytableEntries(this.paytableSpotCount); }
 
   ngOnInit(): void {
     this.customerId = localStorage.getItem('customerId') || '';
-    this.getWalletBalance();
-    this.scrollToTopSmooth();
-  }
-
-  WalletPayload() {
-    return {
-      customerId: this.customerId,
-      pageNumber: 1,
-      pageSize: 10,
-      searchText: '',
-      startDate: '',
-      endDate: '',
-    };
-  }
-
-  getWalletBalance(): void {
-    const payload = this.WalletPayload();
-    this.apiCallService.PostCallWithToken(payload, 'Wallet/GetWalletBalance').subscribe({
-      next: (response) => {
-        if (response && response.responseCode === 200) {
-          this.balance = Number(response.data?.totalBalance ?? 0);
-          this.utilsService.triggerWalletFunction();
-        } else {
-          this.errorHandling.handleResponseError(response);
-        }
-      },
-      error: (error) => {
-        this.errorHandling.handleResponseError(error);
-      }
+    this.betLimits.load('KENO').then(l => {
+      this.limits = l;
+      if (this.betAmount < l.minBet) this.betAmount = l.minBet;
     });
+  }
+
+  private validateBet(): boolean {
+    const bet = Number(this.betAmount);
+    if (!(bet >= this.limits.minBet && bet <= this.limits.maxBet)) {
+      this.errorHandling.showAlert('error', `Bet must be between $${this.limits.minBet} and $${this.limits.maxBet}`);
+      return false;
+    }
+    return true;
   }
 
   toggleNumber(value: number): void {
@@ -133,24 +113,14 @@ export class KenoComponent {
     this.statusMessage = 'SELECT UP TO 10 SPOTS';
   }
 
-  onBetKeyDown(event: KeyboardEvent): void {
-    const blocked = ['.', ',', 'e', 'E', '+', '-'];
-    if (blocked.includes(event.key)) {
-      event.preventDefault();
-    }
-  }
-
   async play(): Promise<void> {
-    this.normalizeBetAmount();
-    if (!this.canPlay) return;
-    this.isControlPanelCollapsed = true;
+    if (!this.canPlay || !this.validateBet()) return;
     this.isAutoPlaying = false;
     await this.runRound();
   }
 
   async startAutoPlay(rounds: number): Promise<void> {
-    this.normalizeBetAmount();
-    if (!this.canPlay) return;
+    if (!this.canPlay || !this.validateBet()) return;
     this.isAutoPlaying = true;
     this.autoPlayRounds = rounds;
     for (let i = 1; i <= rounds; i++) {
@@ -162,11 +132,6 @@ export class KenoComponent {
   }
 
   private async runRound(current?: number, total?: number): Promise<void> {
-    this.normalizeBetAmount();
-    if (this.betAmount > this.MAX_BET) {
-      this.statusMessage = `MAX BET IS $${this.MAX_BET}`;
-      return;
-    }
     this.gameStatus = 'drawing';
     const payload = {
       betAmount: this.betAmount,
@@ -176,7 +141,7 @@ export class KenoComponent {
 
     try {
       const response = await firstValueFrom(
-        this.apiCallService.PostCallWithToken(payload, 'BACCHRAT/Playkino')
+        this.apiCallService.PostCallWithToken(payload, GAME_EP.keno)
       );
 
       if (!(response && response.responseCode === 200)) {
@@ -188,6 +153,7 @@ export class KenoComponent {
       this.winningNumbers = response.data?.winningNumbers ?? [];
       this.matchedNumbers = response.data?.matches ?? [];
       this.currentPayout = Number(response.data?.rewardAmount ?? 0);
+      this.walletPanel?.refresh();
     } catch (error) {
       this.gameStatus = 'idle';
       this.errorHandling.handleResponseError(error);
@@ -216,7 +182,7 @@ export class KenoComponent {
     this.showResultToast = true;
     setTimeout(() => { this.showResultToast = false; }, 2600);
 
-    this.getWalletBalance();
+    this.walletPanel?.refresh();
   }
 
   private resetRoundState() {
@@ -242,55 +208,26 @@ export class KenoComponent {
   }
 
   trackByNumber(index: number, value: number) { return value; }
+  trackByMatches(index: number, row: PaytableEntry) { return row.matches; }
     isPaytableHit(matchCount: number): boolean {
     return this.gameStatus === 'results' && this.matchedNumbers.length === matchCount;
   }
 
-  onBetAmountChange(value: number | string): void {
-    const parsed = Math.floor(Number(value) || 0);
-    const maxByBalance = Math.floor(this.balance);
-    const maxAllowed = Math.min(this.MAX_BET, maxByBalance > 0 ? maxByBalance : this.MAX_BET);
-
-    if (parsed < 1) {
-      this.betAmount = 1;
-      return;
-    }
-
-    this.betAmount = Math.min(parsed, maxAllowed);
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
-  private normalizeBetAmount(): void {
-    this.onBetAmountChange(this.betAmount);
+  halveBet(): void {
+    this.betAmount = this.betLimits.clamp(Number(this.betAmount) / 2, this.limits);
   }
 
+  doubleBet(): void {
+    this.betAmount = this.betLimits.clamp(Number(this.betAmount) * 2, this.limits);
+  }
 
-
-  private scrollToTopSmooth(): void {
-  setTimeout(() => {
-    try {
-      const scrollElement =
-        document.scrollingElement ||
-        document.documentElement ||
-        document.body;
-
-      scrollElement.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    } catch {
-      const scrollElement =
-        document.scrollingElement ||
-        document.documentElement ||
-        document.body;
-
-      scrollElement.scrollTop = 0;
-      window.scrollTo(0, 0);
-    }
-  }, 100);
-}
+  // typed amount is snapped into the GameEngineConfig min/max when the field is committed
+  snapBet(): void {
+    this.betAmount = this.betLimits.clamp(Number(this.betAmount), this.limits);
+  }
 }

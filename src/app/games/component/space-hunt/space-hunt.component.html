@@ -1,0 +1,298 @@
+<!-- ========================================================= -->
+<!-- 1. FULLSCREEN PROMINENT 3D LOADER (NO BACKGROUND CARD)    -->
+<!-- ========================================================= -->
+<div *ngIf="isLoading"
+     class="fixed inset-0 w-screen h-screen h-dvh z-[99999999] flex flex-col items-center justify-between p-6 sm:p-10 select-none overflow-hidden"
+     style="background: url('https://iideployed.pages.dev/assets/spacebg.jpg') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw; image-rendering: -webkit-optimize-contrast; image-rendering: high-quality;">
+
+  <!-- Subtle Ambient Glow -->
+  <div class="absolute inset-0 bg-radial from-transparent via-black/10 to-black/60 pointer-events-none"></div>
+
+  <!-- Top Spacer -->
+  <div class="w-full relative z-10"></div>
+
+  <!-- Center Content Area with strict vertical gap -->
+  <div class="flex flex-col items-center text-center max-w-2xl w-full relative z-10 my-auto" style="gap: 32px;">
+    
+    <!-- PURE TRANSPARENT 3D FLOATING LOGO (NO BOX / NO CARD) -->
+    <div class="relative flex items-center justify-center" style="perspective: 1200px; margin-bottom: 12px;">
+      <!-- Glowing Aura behind Astronaut Logo -->
+      <div class="absolute inset-0 rounded-full bg-cyan-400/30 blur-3xl transform scale-125 pointer-events-none"></div>
+
+      <!-- Pure Logo Image Container (Zero Card Background) -->
+      <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center transform hover:scale-105 transition-all duration-300"
+           style="transform: rotateX(6deg) rotateY(-4deg); transform-style: preserve-3d;">
+        
+       <img src="https://iideployed.pages.dev/assets/space-hunt.png" 
+     alt="SPACE HUNT Logo" 
+     class="w-full h-full object-contain filter drop-shadow-[0_20px_30px_rgba(0,0,0,0.95)] drop-shadow-[0_0_35px_rgba(34,211,238,0.7)]"
+     style="transform: translateZ(35px);"
+     (error)="$any($event.target).style.display='none'">
+      </div>
+    </div>
+
+    <!-- Title & Subtitle Group (Proper Gap) -->
+    <div class="flex flex-col items-center" style="gap: 16px;">
+      <h1 class="whitespace-nowrap text-4xl sm:text-6xl md:text-7xl font-black tracking-widest uppercase font-['Exo_2',sans-serif] bg-gradient-to-r from-sky-100 via-cyan-400 to-amber-300 bg-clip-text text-transparent drop-shadow-[0_6px_25px_rgba(0,0,0,1)] leading-none">
+        SPACE HUNT
+      </h1>
+      
+      <p class="text-xs sm:text-sm md:text-base font-mono tracking-[0.4em] text-cyan-300 uppercase font-bold drop-shadow-[0_3px_10px_rgba(0,0,0,1)]" style="margin: 0;">
+        INTERSTELLAR CRASH SUITE
+      </p>
+    </div>
+
+    <!-- Progress Bar (Jab tak 100 na ho) -->
+    <div *ngIf="loadingProgress < 100" class="w-full max-w-md sm:max-w-lg md:max-w-xl px-4 flex flex-col items-center" style="gap: 14px; margin-top: 10px;">
+      <div class="w-full bg-slate-950/90 border-2 border-cyan-500/50 rounded-full h-4 sm:h-5 p-0.5 shadow-2xl overflow-hidden">
+        <div class="h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-amber-400 rounded-full transition-all duration-150 ease-out shadow-[0_0_20px_rgba(34,211,238,0.9)]"
+             [style.width.%]="loadingProgress">
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between w-full px-2 font-mono text-xs sm:text-sm drop-shadow-[0_2px_6px_rgba(0,0,0,1)]">
+        <span class="text-slate-200 tracking-wider font-semibold">PREPARING THRUSTERS...</span>
+        <span class="text-cyan-300 font-bold tracking-widest">{{ loadingProgress }}%</span>
+      </div>
+    </div>
+
+    <!-- PLAY NOW Button Container (Clear Spacing) -->
+    <div *ngIf="loadingProgress === 100" class="w-full flex flex-col items-center" style="gap: 18px; margin-top: 10px;">
+      <button (click)="startGame()"
+              class="w-72 sm:w-88 md:w-96 py-4 sm:py-4.5 px-8 rounded-2xl font-['Exo_2',sans-serif] font-black text-slate-950 text-xl sm:text-2xl tracking-widest uppercase bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-400 hover:from-cyan-300 hover:to-sky-400 shadow-[0_0_50px_rgba(34,211,238,0.9)] border-2 border-cyan-200 active:scale-95 transition-all duration-150 flex items-center justify-center gap-3 cursor-pointer"
+              style="margin: 0;">
+        <span>PLAY NOW</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      
+      <span class="text-xs sm:text-sm font-mono text-cyan-300 uppercase tracking-widest font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,1)]" style="margin: 0;">
+        Orbit Ready • Good Luck!
+      </span>
+    </div>
+
+  </div>
+
+  <!-- Bottom Center: Powered By ATG -->
+  <div class="w-full flex justify-center pb-4 relative z-10">
+    <div class="flex items-center gap-2 px-5 py-2 rounded-full bg-slate-950/90 border border-cyan-500/40 shadow-2xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+      <span class="text-xs sm:text-sm font-mono tracking-widest uppercase text-slate-300">
+        POWERED BY <strong class="text-amber-400 font-bold tracking-wider">ATG</strong>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- 2. GAME CONTENT (SIRF LOADER KHATAM HONE PAR DIKHEGA)     -->
+<!-- ========================================================= -->
+<div class="page relative w-screen h-screen h-dvh overflow-hidden select-none" *ngIf="!isLoading">
+
+  <div class="game-card">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+
+      <app-game-back-button gameCode="SPACEHUNT" [inline]="true"></app-game-back-button>
+
+      <!-- LOGO -->
+      <div class="logo">
+        <div class="logo-icon-wrap overflow-hidden p-1 flex items-center justify-center">
+          <img src="https://iideployed.pages.dev/assets/space-hunt.png" 
+     alt="SPACE HUNT" 
+     class="w-full h-full object-contain" 
+     (error)="$any($event.target).style.display='none'">
+          <div class="logo-glow"></div>
+        </div>
+        <div class="logo-text">SPACE<span>HUNT</span></div>
+      </div>
+
+      <!-- RIGHT CONTROLS & WALLET -->
+      <div class="top-right">
+        <button 
+          class="icon-action-btn" 
+          [class.btn-muted]="soundService.getMuted()"
+          (click)="toggleSound()" 
+          [title]="soundService.getMuted() ? 'Unmute Sound' : 'Mute Sound'">
+          <span class="btn-icon">{{ soundService.getMuted() ? '🔇' : '🔊' }}</span>
+        </button>
+        <button class="icon-action-btn" (click)="toggleFullscreen()" title="Fullscreen">
+          <span class="btn-icon">⛶</span>
+        </button>
+
+        <button class="nav-how-btn" (click)="toggleHowToPlay(true)">
+          <span class="info-circle">?</span>
+          <span class="btn-text">Rules</span>
+        </button>
+
+        <!-- PREMIUM WALLET CARD -->
+        <app-game-wallet-panel #walletPanel [balanceOnly]="true" gameCode="SPACEHUNT" gameName="Space Hunt" [customerId]="customerId"
+                                (balanceChanged)="balance = $event"></app-game-wallet-panel>
+      </div>
+
+    </div>
+
+    <!-- PHASER GAME CANVAS & 3D GLB MODEL -->
+    <div #gameContainer class="game-container">
+      <model-viewer 
+        src="https://imagesdeployed.pages.dev/assets/ship.glb" 
+        alt="3D Space Ship"
+        [attr.camera-orbit]="spacemanCameraOrbit"
+        shadow-intensity="1"
+        class="spaceman-3d-overlay">
+      </model-viewer>
+    </div>
+
+    <!-- BOTTOM CONTROLS -->
+    <div class="bottom-controls">
+
+      <!-- BET CARD CONSOLE -->
+      <div class="bet-card">
+        <div class="bet-header">
+          <span class="bet-tag">BET AMOUNT</span>
+          <span class="bet-currency-tag">USD</span>
+        </div>
+
+        <div class="minmax-row">
+          <button class="minmax-btn" (click)="setMinBet()" [disabled]="isPlaying">MIN</button>
+          <button class="adjust-btn" (click)="decreaseBet()" [disabled]="isPlaying">−</button>
+          
+          <div class="bet-amount-display">
+            <app-bet-half-double kind="half" [disabled]="isPlaying" (pressed)="halveBet()"></app-bet-half-double>
+            <span class="curr-sign">$</span>
+            <input type="number" inputmode="decimal" step="any" class="bet-val" style="background:transparent;border:0;outline:none;width:7ch;min-width:0;text-align:center;padding:0" [value]="selectedBet" (change)="onBetInput($event)" [disabled]="isPlaying" />
+            <app-bet-half-double kind="double" [disabled]="isPlaying" (pressed)="doubleBet()"></app-bet-half-double>
+          </div>
+          
+          <button class="adjust-btn" (click)="increaseBet()" [disabled]="isPlaying">+</button>
+          <button class="minmax-btn" (click)="setMaxBet()" [disabled]="isPlaying">MAX</button>
+        </div>
+
+        <div class="bet-buttons">
+          <button
+            *ngFor="let amount of betOptions"
+            [class.active]="selectedBet === amount"
+            (click)="selectBet(amount)"
+            [disabled]="isPlaying">
+            <span class="amt">{{ amount }}</span>
+            <div class="bet-coin">$</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- MISSION BRIEF -->
+      <div class="game-hint">
+        <div class="hint-header">
+          <span class="hint-dot"></span>
+          <span class="hint-badge">MISSION BRIEF</span>
+        </div>
+        <div class="hint-title">Target the Planets 🪐</div>
+        <div class="hint-text">
+          Launch astronaut, tap <span class="highlight">Move</span> or press <kbd>Space</kbd> to hop nodes. Multipliers rise each leap!
+        </div>
+      </div>
+
+      <!-- MAIN ACTION CONTAINER -->
+      <div class="mobile-main-action">
+
+        <!-- PLAY BUTTON -->
+        <button
+          *ngIf="!isPlaying && !showRetry"
+          class="cyber-action-btn play-button"
+          (click)="playGame()">
+          <span class="btn-flare"></span>
+          <span class="btn-main-text">LAUNCH SHIP</span>
+          <span class="btn-sub-text">CLICK OR SPACEBAR</span>
+        </button>
+
+        <!-- ACTIVE ROUND ACTIONS -->
+        <div *ngIf="isPlaying && !showRetry" class="active-game-actions">
+          <button class="cyber-action-btn cashout-button" (click)="cashOut()">
+            <span class="btn-main-text">CASH OUT</span>
+            <span class="cashout-multi">{{ currentMultiplier }}</span>
+          </button>
+
+          <button class="cyber-action-btn jump-button" (click)="jumpForward()" [disabled]="currentStep >= maxSteps">
+            <span class="btn-flare"></span>
+            <span class="btn-main-text">{{ currentStep >= maxSteps ? 'MAX ALTITUDE' : 'MOVE ➜' }}</span>
+            <span class="btn-sub-text">NEXT PLANET</span>
+          </button>
+        </div>
+
+        <!-- RETRY BUTTON -->
+        <button
+          *ngIf="showRetry"
+          class="cyber-action-btn retry-button"
+          (click)="retryGame()">
+          <span class="btn-main-text">↺ PLAY AGAIN</span>
+          <span class="btn-sub-text">START NEW ROUND</span>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- CELEBRATION OVERLAY -->
+<canvas #celebrationCanvas class="celebration-canvas" [class.active]="showWinModal"></canvas>
+
+<!-- MODALS -->
+<div class="modal-overlay" *ngIf="showHowToPlayModal">
+  <div class="modal-card animate-pop">
+    <h2>How to Play SpaceHunt 🚀</h2>
+    <hr class="modal-divider" />
+    <ul class="rules-list">
+      <li>Choose your <strong>Bet Amount</strong>.</li>
+      <li>Click <strong>Play</strong> to launch your astronaut.</li>
+      <li>Click <strong>Move</strong> or press <strong>Spacebar</strong> to travel to the next planet.</li>
+      <li>Multiplier increases with every target planet reached!</li>
+      <li>Click <strong>Cash Out</strong> to collect your earnings before a meteor strikes.</li>
+    </ul>
+    <button class="modal-btn" (click)="toggleHowToPlay(false)">Got It!</button>
+  </div>
+</div>
+
+<!-- CASH OUT POPUP -->
+<div class="modal-overlay win-modal-overlay" *ngIf="showWinModal">
+  <div class="modal-card win-card animate-win-pop">
+    <div class="modal-icon win-icon-anim">🛸</div>
+    <h2 class="win-title">CASHED OUT!</h2>
+    <div class="multiplier-badge badge-pulse">{{ lastWinMultiplier }}</div>
+    <p class="win-text">You Won: <span class="counter-text">${{ displayWinAmount }}</span></p>
+    <button class="modal-btn win-btn pulse-button" (click)="closeWinModal()">Play Again</button>
+  </div>
+</div>
+
+<!-- LOSS POPUP -->
+<div class="modal-overlay" *ngIf="showLossModal">
+  <div class="modal-card loss-card animate-loss-pop">
+    <div class="modal-icon loss-icon-anim">☄️</div>
+    <h2 class="loss-title">SHIP STRIKE!</h2>
+    <p class="loss-text">Your rocket was hit by a space hazard!</p>
+    <button class="modal-btn loss-btn" (click)="closeLossModal()">Try Again ↺</button>
+  </div>
+</div>
+
+<!-- DEVTOOLS SECURITY MODAL -->
+<div class="modal-overlay security-modal-overlay" *ngIf="showDevToolsWarningModal">
+  <div class="modal-card security-card animate-loss-pop">
+    <div class="security-icon-wrapper">
+      <span class="security-icon">⚠️</span>
+    </div>
+    <h2 class="security-title">SECURITY VIOLATION!</h2>
+    <div class="security-badge">INSPECTION DETECTED</div>
+    <p class="security-text">
+      {{ securityWarningReason }}
+    </p>
+    <div class="security-consequence">
+      💥 <span>Inspection tools are strictly prohibited. Close inspect to continue playing.</span>
+    </div>
+    <button class="modal-btn security-btn pulse-button" (click)="closeDevToolsWarningModal()">
+      RETURN TO LAUNCHPAD
+    </button>
+  </div>
+</div>

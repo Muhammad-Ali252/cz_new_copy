@@ -1,137 +1,584 @@
-<!-- Selected chest overlay (center screen) -->
+<!-- ========================================================= -->
+<!-- 1. FULLSCREEN PROMINENT 3D LOADER                         -->
+<!-- ========================================================= -->
+<div *ngIf="isLoading" 
+     class="fixed inset-0 w-screen h-screen z-[99999999] flex flex-col items-center justify-between p-6 sm:p-10 select-none overflow-hidden"
+     style="background: url('https://imagesdeployed.pages.dev/assets/treasurebg.png') center center / cover no-repeat; min-height: 100vh; min-width: 100vw; image-rendering: -webkit-optimize-contrast; image-rendering: high-quality;">
+
+  <!-- Subtle Ambient Vignette -->
+  <div class="absolute inset-0 bg-radial from-transparent via-black/20 to-black/70 pointer-events-none"></div>
+
+  <!-- Top Spacer -->
+  <div class="w-full relative z-10"></div>
+
+  <!-- Center Content Area -->
+  <div class="flex flex-col items-center text-center max-w-4xl w-full relative z-10 my-auto" style="gap: 24px;">
+    
+    <!-- MASSIVE 3D FLOATING LOGO (treasure.png) -->
+    <div class="relative flex items-center justify-center w-full" style="perspective: 1200px;">
+      <div class="absolute inset-0 rounded-full bg-amber-500/25 blur-3xl transform scale-125 pointer-events-none"></div>
+
+      <div class="relative w-[85vw] max-w-sm sm:max-w-md md:max-w-lg h-auto flex items-center justify-center transform hover:scale-105 transition-all duration-300"
+           style="transform: rotateX(6deg); transform-style: preserve-3d;">
+        <img src="https://imagesdeployed.pages.dev/assets/treasure.png" 
+             alt="TREASURE PICK Logo" 
+             class="w-full h-auto max-h-[36vh] sm:max-h-[44vh] object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.95)] drop-shadow-[0_0_40px_rgba(245,158,11,0.6)]" 
+             style="transform: translateZ(40px);" 
+             (error)="$any($event.target).style.display='none'">
+      </div>
+    </div>
+
+    <!-- Tagline -->
+    <p class="text-xs sm:text-sm md:text-base font-mono tracking-[0.4em] text-amber-300 uppercase font-bold drop-shadow-[0_3px_10px_rgba(0,0,0,1)]" style="margin: 0;">
+      SURPRISE EGGS & REWARD VAULT
+    </p>
+
+    <!-- Progress Bar -->
+    <div *ngIf="loadingProgress < 100" class="w-full max-w-md sm:max-w-lg md:max-w-xl px-4 flex flex-col items-center" style="gap: 12px;">
+      <div class="w-full bg-slate-950/90 border-2 border-[#d4af37]/60 rounded-full h-4 sm:h-5 p-0.5 shadow-2xl overflow-hidden">
+        <div class="h-full bg-gradient-to-r from-[#996515] via-[#d4af37] to-amber-300 rounded-full transition-all duration-150 ease-out shadow-[0_0_20px_rgba(212,175,55,0.9)]"
+             [style.width.%]="loadingProgress">
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between w-full px-2 font-mono text-xs sm:text-sm drop-shadow-[0_2px_6px_rgba(0,0,0,1)]">
+        <span class="text-neutral-300 tracking-wider font-semibold">PREPARING EGGS...</span>
+        <span class="text-amber-400 font-bold tracking-widest">{{ loadingProgress }}%</span>
+      </div>
+    </div>
+
+    <!-- PLAY NOW Button Container -->
+    <div *ngIf="loadingProgress === 100" class="w-full flex flex-col items-center" style="gap: 16px;">
+      <button (click)="startGame()"
+              class="w-72 sm:w-88 md:w-96 py-4 px-8 rounded-2xl font-serif font-black text-black text-xl sm:text-2xl tracking-widest uppercase bg-gradient-to-r from-[#996515] via-[#d4af37] to-[#ffd700] hover:brightness-110 shadow-[0_0_50px_rgba(212,175,55,0.9)] border-2 border-amber-200 active:scale-95 transition-all duration-150 flex items-center justify-center gap-3 cursor-pointer"
+              style="margin: 0;">
+        <span>PLAY NOW</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      
+      <span class="text-xs sm:text-sm font-mono text-amber-300 uppercase tracking-widest font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,1)]" style="margin: 0;">
+        Eggs Ready • Good Luck!
+      </span>
+    </div>
+
+  </div>
+
+  <!-- Bottom Center: Powered By ATG -->
+  <div class="w-full flex justify-center pb-4 relative z-10">
+    <div class="flex items-center gap-2 px-5 py-2 rounded-full bg-slate-950/90 border border-[#d4af37]/40 shadow-2xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="text-xs sm:text-sm font-mono tracking-widest uppercase text-slate-300">
+        POWERED BY <strong class="text-amber-400 font-bold tracking-wider">ATG</strong>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- 2. MAIN GAME AREA                                         -->
+<!-- ========================================================= -->
+
+<!-- Selected Kinder Joy Modal (Center Screen Egg Split & Reveal) -->
 <div *ngIf="selectedChestId !== null" class="selected-chest-overlay">
+  <div class="selected-backdrop-glow"></div>
+
   <div class="selected-chest-container" [ngClass]="{
       'chest-anim-shake': selectedChestAnimation === 'shake',
       'chest-anim-open': selectedChestAnimation === 'opened'
     }">
+
     <ng-container *ngIf="selectedChest?.opened; else selectedClosedChest">
       <div class="selected-reward-box">
-        <img src="https://treasure-box.pages.dev/houseOfLuck/closetreasure.png" alt="Open Treasure Box"
-          class="selected-open-chest-image" />
+        <div class="kinder-energy-burst"></div>
+        <div class="sparkle-burst-particles"></div>
+
+        <img loading="lazy" src="https://treasure-box.pages.dev/houseOfLuck/closetreasure.png" alt="Open" class="legacy-hidden-img" />
+
         <div class="selected-reward-display" [ngSwitch]="selectedChest?.reward?.type || ''">
-          <div *ngSwitchCase="'coins'" class="selected-reward-content">
-            <span class="selected-reward-text">{{
-              selectedChest?.reward?.amount ?? ""
-              }}</span>
-            <img [src]="goldCoins" alt="Gold Coins" class="selected-reward-icon" />
+          
+          <!-- Win State: Golden Coins -->
+          <div *ngSwitchCase="'coins'" class="selected-reward-content win-burst">
+            <span class="kinder-win-badge">★ BIG WIN! ★</span>
+            <span class="selected-reward-text">+{{ selectedChest?.reward?.amount ?? "" }}</span>
+            <div class="reward-coin-wrapper">
+              <img loading="lazy" [src]="goldCoins" alt="Coins" class="selected-reward-icon" />
+              <span class="reward-coin-label">GOLD COINS</span>
+            </div>
           </div>
-          <div *ngSwitchDefault class="selected-reward-content">
-            <span class="selected-reward-text empty">Try Again</span>
+
+          <!-- 0 Win State: Surprise Toy Pop-Out -->
+          <div *ngSwitchDefault class="selected-reward-content toy-burst">
+            <div class="modal-toy-wrapper">
+              <svg viewBox="0 0 100 100" class="toy-svg-large">
+                <circle cx="50" cy="12" r="7" fill="none" stroke="#FFD54F" stroke-width="3"/>
+                <rect x="48" y="19" width="4" height="7" fill="#FFD54F"/>
+                <rect x="28" y="26" width="44" height="30" rx="8" fill="#00B0FF"/>
+                <rect x="34" y="32" width="32" height="18" rx="4" fill="#0D47A1"/>
+                <circle cx="43" cy="41" r="3.5" fill="#00E676"/>
+                <circle cx="57" cy="41" r="3.5" fill="#00E676"/>
+                <path d="M45 46 Q50 50 55 46" stroke="#00E676" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <rect x="30" y="58" width="40" height="28" rx="6" fill="#FF1744"/>
+                <circle cx="42" cy="68" r="4" fill="#FFD600"/>
+                <circle cx="58" cy="68" r="4" fill="#00E5FF"/>
+                <rect x="18" y="62" width="10" height="16" rx="4" fill="#00B0FF"/>
+                <rect x="72" y="62" width="10" height="16" rx="4" fill="#00B0FF"/>
+                <ellipse cx="38" cy="89" rx="8" ry="4" fill="#263238"/>
+                <ellipse cx="62" cy="89" rx="8" ry="4" fill="#263238"/>
+              </svg>
+              <div class="toy-speech-bubble">SURPRISE TOY! 🤖</div>
+            </div>
+            <span class="toy-badge">YOU GOT A TOY!</span>
+            <span class="selected-reward-text empty">0 WIN</span>
           </div>
+
         </div>
       </div>
     </ng-container>
+
     <ng-template #selectedClosedChest>
-      <img [src]="treasureChest" alt="Treasure Chest" class="selected-chest-image" />
+      <div class="modal-egg-view">
+        <div class="modal-kinder-egg">
+          <div class="egg-suspense-glow"></div>
+          <svg viewBox="0 0 100 135" class="egg-large-svg">
+            <defs>
+              <radialGradient id="mRedPlastic" cx="42%" cy="38%" r="62%">
+                <stop offset="0%" stop-color="#FF5B36" />
+                <stop offset="28%" stop-color="#FF1A00" />
+                <stop offset="68%" stop-color="#C20000" />
+                <stop offset="90%" stop-color="#7A0000" />
+                <stop offset="100%" stop-color="#420000" />
+              </radialGradient>
+              <radialGradient id="mWhitePlastic" cx="38%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="55%" stop-color="#F8FAFC" />
+                <stop offset="82%" stop-color="#E2E7EE" />
+                <stop offset="100%" stop-color="#C5CDD8" />
+              </radialGradient>
+              <linearGradient id="mGoldRing" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFDE7" />
+                <stop offset="25%" stop-color="#FFD54F" />
+                <stop offset="65%" stop-color="#FF8F00" />
+                <stop offset="90%" stop-color="#B26500" />
+                <stop offset="100%" stop-color="#5D2E00" />
+              </linearGradient>
+              <filter id="mDropShadow" x="-10%" y="-10%" width="120%" height="130%">
+                <feDropShadow dx="0" dy="2.5" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.4" />
+              </filter>
+            </defs>
+
+            <ellipse cx="50" cy="126" rx="46" ry="9" fill="url(#mGoldRing)" stroke="#FFFDE7" stroke-width="1.5" />
+            <ellipse cx="50" cy="122" rx="40" ry="6" fill="#FFA000" />
+            <ellipse cx="50" cy="120" rx="34" ry="4" fill="#FFD54F" opacity="0.6" />
+            <ellipse cx="50" cy="116" rx="26" ry="3.5" fill="#2E1600" opacity="0.75" />
+
+            <path d="M 4,65 L 8,61 L 8,69 Z" fill="#E2E7EE" />
+            <path d="M 96,65 L 92,61 L 92,69 Z" fill="#E2E7EE" />
+
+            <path d="M 7,64 C 7,95 24,114 50,114 C 76,114 93,95 93,64 Z" fill="url(#mRedPlastic)" />
+            <path d="M 7,64 C 7,30 24,10 50,10 C 76,10 93,30 93,64 Q 78,59 69,66 Q 60,73 50,65 Q 40,57 31,66 C 31,73 24,75 21,70 C 17,65 14,62 7,64 Z"
+                  fill="url(#mWhitePlastic)" filter="url(#mDropShadow)" />
+            <ellipse cx="21" cy="71.5" rx="4.2" ry="6" fill="url(#mWhitePlastic)" />
+
+            <text x="50" y="44" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="14.5" letter-spacing="-0.5">
+              <tspan fill="#E53935">K</tspan><tspan fill="#212121">inder</tspan>
+            </text>
+
+            <path d="M 26,18 C 36,13 46,13 49,15 C 50,16 38,38 31,36 C 27,35 22,21 26,18 Z" fill="#FFFFFF" opacity="0.75" />
+            <path d="M 88,40 C 91,52 91,70 87,85" stroke="#FFFFFF" stroke-width="1.8" opacity="0.25" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="hatching-suspense-text">UNWRAPPING...</span>
+        <img loading="lazy" [src]="treasureChest" alt="Egg" class="legacy-hidden-img" />
+      </div>
     </ng-template>
+
   </div>
 </div>
 
-<div class="game-background" [ngClass]="{ 'game-blurred': showRules }">
-  <!-- Back Button -->
-<button
-  class="absolute top-6 left-6 z-50 bg-[#EABD44] text-white px-4 py-2 rounded-lg shadow hover:bg-[#263143] transition back-btn-custom"
-  (click)="goBack()">
-  ← Back
-</button>
-  <div class="info-btn-container">
-    <button class="info-btn" (click)="onInfoClick()" aria-label="Info">
-      <img src="https://treasure-box.pages.dev/houseOfLuck/infobtn.png" alt="Info" />
+<div class="game-background" 
+     [ngClass]="{ 'game-blurred': showRules }"
+     style="background-image: url('https://imagesdeployed.pages.dev/assets/treasurebg.png'); background-position: center center; background-size: cover; background-repeat: no-repeat;">
+
+  <!-- Warm Golden Flooring and Background Casino Elements -->
+  <div class="casino-floor-glow"></div>
+  <div class="side-scene-glow left-chest-glow"></div>
+  <div class="side-scene-glow right-pillar-glow"></div>
+
+  <!-- Floating Sparkles Atmosphere -->
+  <div class="ambient-particle p-1">✨</div>
+  <div class="ambient-particle p-2">✨</div>
+  <div class="ambient-particle p-3">✨</div>
+  <div class="ambient-particle p-4">★</div>
+
+  <!-- Header HUD -->
+  <header class="game-top-bar">
+    <button class="exact-leave-btn" (click)="goBack()" aria-label="Exit Game">
+      <span class="leave-chevron">‹</span>
+      <span class="leave-text">LEAVE</span>
     </button>
-  </div>
-  <!-- Flying reward animation -->
+
+    <div class="top-right-group">
+      <button class="exact-info-btn" (click)="onInfoClick()" aria-label="Rules">
+        <span>?</span>
+      </button>
+
+      <div class="wallet-bar exact-balance-pill">
+        <div class="balance-coin-badge">
+          <img loading="lazy" [src]="goldCoins" alt="Coin" class="wallet-coin-img" />
+        </div>
+        <div class="balance-text-group">
+          <span class="balance-label">BALANCE</span>
+          <span class="balance-value">{{ displayedCurrency | number:'1.0-0' }}</span>
+        </div>
+        <div *ngIf="walletSparkle" class="wallet-sparkle"></div>
+      </div>
+
+      <!-- Keeps the game wallet balance in sync (same panel every engine game uses); nothing visible -->
+      <app-game-wallet-panel #walletPanel class="hidden" [hideControls]="true" gameCode="TREASUREPICK" gameName="Treasure Pick" [customerId]="customerId"
+        (balanceChanged)="onGameWalletBalanceChanged($event)"></app-game-wallet-panel>
+    </div>
+  </header>
+
+  <!-- Flying Coin Reward Animation -->
   <div *ngIf="flyingReward" class="flying-reward" [style.left.px]="flyingReward.start.x"
     [style.top.px]="flyingReward.start.y" [style.width.px]="flyingReward.start.width"
     [style.height.px]="flyingReward.start.height" [ngStyle]="{
       '--end-x': flyingReward.end.x + 'px',
       '--end-y': flyingReward.end.y + 'px'
     }">
-    <img [src]="flyingReward.icon" class="flying-reward-icon" />
+    <img loading="lazy" [src]="flyingReward.icon" class="flying-reward-icon" />
   </div>
 
-  <!-- Wallet bar -->
-  <div class="wallet-container">
-    <div class="wallet-bar">
-      <img src="https://treasure-box.pages.dev/houseOfLuck/wallet1.png" alt="Wallet" class="wallet-icon" />
-      <span class="wallet-amount-abs">{{ getRoundedBalance() }}</span>
-      <div *ngIf="walletSparkle" class="wallet-sparkle"></div>
-    </div>
-  </div>
+  <!-- Main Game Board Frame -->
+  <main class="game-content">
+    <div class="board-wrapper">
+      
+      <!-- 3D Header Logo directly above the box in the middle -->
+      <div class="exact-header-logo">
+        <svg viewBox="0 0 520 145" class="logo-3d-svg">
+          <defs>
+            <linearGradient id="ribbonGoldEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFF9C4" />
+              <stop offset="40%" stop-color="#FFD54F" />
+              <stop offset="80%" stop-color="#FF9800" />
+              <stop offset="100%" stop-color="#795548" />
+            </linearGradient>
 
-  <!-- Bet bar (show only when game is NOT finished) -->
-  <div class="bet-container" *ngIf="gamePhase !== 'finished'">
-    <div class="bet-controls">
-      <button class="bet-btn minus-btn" (click)="decrementBetAmount()" [disabled]="betAmount <= 5">
-        <img src="https://treasure-box.pages.dev/houseOfLuck/minusbtn.png" alt="Decrease Bet" class="bet-btn-icon" />
-      </button>
-      <div class="bet-bar">
-        <img src="https://treasure-box.pages.dev/houseOfLuck/betbar.png" alt="Bet Bar" class="bet-bar-image" />
-        <div class="bet-display">
-          <img [src]="goldCoins" alt="Coins" class="bet-coin-icon" />
-          <span class="bet-amount-text">{{ betAmount }}</span>
-        </div>
+            <linearGradient id="ribbonRedBody" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FF4B5C" />
+              <stop offset="30%" stop-color="#FF1744" />
+              <stop offset="70%" stop-color="#D5001C" />
+              <stop offset="100%" stop-color="#7B000E" />
+            </linearGradient>
+
+            <linearGradient id="ribbonTailDark" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#B71C1C" />
+              <stop offset="100%" stop-color="#4A0006" />
+            </linearGradient>
+
+            <linearGradient id="crownGold3D" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="25%" stop-color="#FFF59D" />
+              <stop offset="60%" stop-color="#FFC107" />
+              <stop offset="100%" stop-color="#FF8F00" />
+            </linearGradient>
+
+            <radialGradient id="starGold3D" cx="40%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#FFFDE7" />
+              <stop offset="45%" stop-color="#FFD54F" />
+              <stop offset="90%" stop-color="#FF8F00" />
+              <stop offset="100%" stop-color="#E65100" />
+            </radialGradient>
+
+            <linearGradient id="titleFaceGold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="18%" stop-color="#FFF9C4" />
+              <stop offset="50%" stop-color="#FFD54F" />
+              <stop offset="82%" stop-color="#FFB300" />
+              <stop offset="100%" stop-color="#FF8F00" />
+            </linearGradient>
+
+            <filter id="title3DShadow" x="-10%" y="-10%" width="120%" height="130%">
+              <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#000000" flood-opacity="0.9" />
+            </filter>
+
+            <path id="archTextPath" d="M 125,58 Q 260,33 395,58" />
+          </defs>
+
+          <!-- 1. BACK RIBBON TAILS -->
+          <g class="ribbon-tails">
+            <path d="M 115,50 L 68,68 L 86,55 L 70,42 L 115,35 Z" fill="url(#ribbonTailDark)" stroke="url(#ribbonGoldEdge)" stroke-width="1.8" />
+            <path d="M 115,50 L 98,62 L 98,42 Z" fill="#3E0005" />
+
+            <path d="M 405,50 L 452,68 L 434,55 L 450,42 L 405,35 Z" fill="url(#ribbonTailDark)" stroke="url(#ribbonGoldEdge)" stroke-width="1.8" />
+            <path d="M 405,50 L 422,62 L 422,42 Z" fill="#3E0005" />
+          </g>
+
+          <!-- 2. MAIN 3D ARCHED RED RIBBON -->
+          <g class="main-ribbon">
+            <path d="M 92,44 Q 260,18 428,44 L 428,73 Q 260,47 92,73 Z" fill="#000000" opacity="0.45" filter="blur(3px)" transform="translate(0, 3)" />
+            <path d="M 92,44 Q 260,18 428,44 L 428,73 Q 260,47 92,73 Z" fill="url(#ribbonRedBody)" stroke="url(#ribbonGoldEdge)" stroke-width="2.5" />
+            <path d="M 98,47 Q 260,23 422,47" stroke="#FFFFFF" stroke-width="1.5" opacity="0.45" fill="none" />
+          </g>
+
+          <!-- 3. REALISTIC 3D GOLDEN CROWN ON TOP -->
+          <g class="top-crown" transform="translate(236, 4)">
+            <path d="M 4,24 L 44,24 L 47,8 L 34,16 L 24,2 L 14,16 L 1,8 Z" fill="#000000" opacity="0.5" filter="blur(2px)" />
+            <path d="M 4,24 L 44,24 L 47,8 L 34,16 L 24,2 L 14,16 L 1,8 Z" fill="url(#crownGold3D)" stroke="#FFFDE7" stroke-width="1.2" />
+            <circle cx="1" cy="8" r="2" fill="#FFFDE7" />
+            <circle cx="24" cy="2" r="2.5" fill="#FFFDE7" />
+            <circle cx="47" cy="8" r="2" fill="#FFFDE7" />
+            <ellipse cx="24" cy="18" rx="2.5" ry="3.5" fill="#D50000" stroke="#FFFDE7" stroke-width="0.8" />
+          </g>
+
+          <!-- 4. RIBBON TEXT AND FLANKING 3D STARS -->
+          <g class="ribbon-text-group">
+            <polygon points="122,45 125,52 132,52 126,57 128,64 122,60 116,64 118,57 112,52 119,52" fill="url(#starGold3D)" stroke="#FFFDE7" stroke-width="0.8" />
+
+            <text font-family="'Montserrat', 'Arial Black', sans-serif" font-weight="900" font-size="14" letter-spacing="2.2px" fill="#FFFFFF" filter="drop-shadow(0 2px 2px rgba(0,0,0,0.8))">
+              <textPath href="#archTextPath" startOffset="50%" text-anchor="middle">
+                KINDER JOY SURPRISE
+              </textPath>
+            </text>
+
+            <polygon points="398,45 401,52 408,52 402,57 404,64 398,60 392,64 394,57 388,52 395,52" fill="url(#starGold3D)" stroke="#FFFDE7" stroke-width="0.8" />
+          </g>
+
+          <!-- 5. 3D GOLDEN WING STARS -->
+          <polygon points="68,90 73,102 85,102 75,110 79,122 68,114 57,122 61,110 51,102 63,102"
+            fill="url(#starGold3D)" stroke="#FFFDE7" stroke-width="1.2" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.8))" />
+
+          <polygon points="452,90 457,102 469,102 459,110 463,122 452,114 441,122 445,110 435,102 447,102"
+            fill="url(#starGold3D)" stroke="#FFFDE7" stroke-width="1.2" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.8))" />
+
+          <!-- 6. 3D CHUNKY EXTRUDED TITLE: "TREASURE PICK" -->
+          <g class="title-3d-text" filter="url(#title3DShadow)">
+            <text x="260" y="126" text-anchor="middle" font-family="'Arial Black', 'Impact', sans-serif" font-weight="900" font-size="44" letter-spacing="3px"
+              stroke="#2B0500" stroke-width="13" stroke-linejoin="round" fill="#2B0500">
+              TREASURE PICK
+            </text>
+
+            <text x="260" y="124" text-anchor="middle" font-family="'Arial Black', 'Impact', sans-serif" font-weight="900" font-size="44" letter-spacing="3px"
+              stroke="#6B1300" stroke-width="11" stroke-linejoin="round" fill="#6B1300">
+              TREASURE PICK
+            </text>
+            <text x="260" y="122" text-anchor="middle" font-family="'Arial Black', 'Impact', sans-serif" font-weight="900" font-size="44" letter-spacing="3px"
+              stroke="#B73000" stroke-width="9" stroke-linejoin="round" fill="#B73000">
+              TREASURE PICK
+            </text>
+            <text x="260" y="120" text-anchor="middle" font-family="'Arial Black', 'Impact', sans-serif" font-weight="900" font-size="44" letter-spacing="3px"
+              stroke="#E65100" stroke-width="7" stroke-linejoin="round" fill="#E65100">
+              TREASURE PICK
+            </text>
+
+            <text x="260" y="118" text-anchor="middle" font-family="'Arial Black', 'Impact', sans-serif" font-weight="900" font-size="44" letter-spacing="3px"
+              stroke="#FFE57F" stroke-width="3" stroke-linejoin="round" fill="#FFE57F">
+              TREASURE PICK
+            </text>
+
+            <text x="260" y="118" text-anchor="middle" font-family="'Arial Black', 'Impact', sans-serif" font-weight="900" font-size="44" letter-spacing="3px"
+              fill="url(#titleFaceGold)">
+              TREASURE PICK
+            </text>
+          </g>
+        </svg>
       </div>
-      <button class="bet-btn plus-btn" (click)="incrementBetAmount()"
-        [disabled]="betAmount >= 50 || betAmount >= currency">
-        <img src="https://treasure-box.pages.dev/houseOfLuck/addbtn.png" alt="Increase Bet" class="bet-btn-icon" />
+
+      <!-- Main Box Container -->
+      <div class="exact-board-frame" [ngClass]="{ 'shelf-bounce-in': shelfBounceIn }">
+        
+        <div class="frame-crown-arch"></div>
+        <div class="frame-hinge hinge-left"></div>
+        <div class="frame-hinge hinge-right"></div>
+
+        <!-- Banner inside the board -->
+        <div class="board-header-banner">
+          <span class="banner-star pulse-star">★</span>
+          <span class="banner-title">CHOOSE A KINDER JOY TO UNWRAP YOUR SURPRISE!</span>
+          <span class="banner-star pulse-star">★</span>
+        </div>
+
+        <!-- 3x3 Kinder Joy Grid -->
+        <div class="game-overlay">
+          <div class="chests-grid" *ngIf="showChests"
+            [ngClass]="{ 'chests-visible': showChests, 'chest-disabled': isChestOpening }">
+
+            <ng-container *ngFor="let chest of chests; let i = index; trackBy: trackByChestId">
+              <div class="chest-slot kinder-slot" *ngIf="chestDropStates[i]" [ngClass]="{
+                  'chest-opened': chest.opened,
+                  'chest-drop-in': chestDropStates[i] && !chest.opened
+                }" (click)="handleChestClick(chest.id)" [attr.data-chest-id]="chest.id"
+                [style.--egg-stagger]="i * 0.22 + 's'">
+
+                <!-- Split Open State -->
+                <ng-container *ngIf="chest.opened; else closedChest">
+                  <div class="reward-box-container">
+                    <div class="opened-egg-shell" [ngSwitch]="chest.reward.type">
+                      
+                      <!-- Coin Win -->
+                      <div *ngSwitchCase="'coins'" class="opened-content win-egg">
+                        <span class="win-mini-label">WIN!</span>
+                        <span class="reward-text">+{{ chest.reward.amount }}</span>
+                        <img loading="lazy" [src]="goldCoins" alt="Coins" class="reward-icon" />
+                      </div>
+
+                      <!-- 0 Win Toy -->
+                      <div *ngSwitchDefault class="opened-content toy-egg">
+                        <svg viewBox="0 0 100 100" class="mini-toy-svg">
+                          <circle cx="50" cy="14" r="6" fill="none" stroke="#FFD54F" stroke-width="2.5"/>
+                          <rect x="48" y="20" width="4" height="6" fill="#FFD54F"/>
+                          <rect x="30" y="26" width="40" height="28" rx="7" fill="#00B0FF"/>
+                          <rect x="36" y="32" width="28" height="16" rx="4" fill="#0D47A1"/>
+                          <circle cx="44" cy="40" r="3" fill="#00E676"/>
+                          <circle cx="56" cy="40" r="3" fill="#00E676"/>
+                          <rect x="32" y="56" width="36" height="24" rx="5" fill="#FF1744"/>
+                          <ellipse cx="40" cy="85" rx="7" ry="3.5" fill="#263238"/>
+                          <ellipse cx="60" cy="85" rx="7" ry="3.5" fill="#263238"/>
+                        </svg>
+                        <span class="toy-mini-label">TOY (0 WIN)</span>
+                      </div>
+
+                    </div>
+                    <div class="egg-gold-pedestal"></div>
+                    <img loading="lazy" src="https://treasure-box.pages.dev/houseOfLuck/closetreasure.png" alt="Open" class="legacy-hidden-img" />
+                  </div>
+                </ng-container>
+
+                <!-- Realistic Chonky/Wider 3D Kinder Joy Egg -->
+                <ng-template #closedChest>
+                  <div class="egg-pedestal-wrapper">
+                    <div class="egg-ambient-aura"></div>
+
+                    <div class="exact-kinder-egg">
+                      <svg viewBox="0 0 100 135" class="egg-svg">
+                        <defs>
+                          <radialGradient [attr.id]="'realRed_' + i" cx="42%" cy="38%" r="62%">
+                            <stop offset="0%" stop-color="#FF5B36" />
+                            <stop offset="28%" stop-color="#FF1A00" />
+                            <stop offset="68%" stop-color="#C20000" />
+                            <stop offset="90%" stop-color="#7A0000" />
+                            <stop offset="100%" stop-color="#420000" />
+                          </radialGradient>
+
+                          <radialGradient [attr.id]="'realBlue_' + i" cx="42%" cy="38%" r="62%">
+                            <stop offset="0%" stop-color="#38C8FF" />
+                            <stop offset="28%" stop-color="#0091EA" />
+                            <stop offset="68%" stop-color="#01579B" />
+                            <stop offset="90%" stop-color="#002D6E" />
+                            <stop offset="100%" stop-color="#001740" />
+                          </radialGradient>
+
+                          <radialGradient [attr.id]="'realWhite_' + i" cx="38%" cy="30%" r="65%">
+                            <stop offset="0%" stop-color="#FFFFFF" />
+                            <stop offset="55%" stop-color="#F8FAFC" />
+                            <stop offset="82%" stop-color="#E2E7EE" />
+                            <stop offset="100%" stop-color="#C5CDD8" />
+                          </radialGradient>
+
+                          <linearGradient [attr.id]="'realPedestal_' + i" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFDE7" />
+                            <stop offset="22%" stop-color="#FFD54F" />
+                            <stop offset="60%" stop-color="#FF8F00" />
+                            <stop offset="88%" stop-color="#B26500" />
+                            <stop offset="100%" stop-color="#5D2E00" />
+                          </linearGradient>
+
+                          <filter [attr.id]="'whiteShadow_' + i" x="-10%" y="-10%" width="120%" height="130%">
+                            <feDropShadow dx="0" dy="2.2" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.38" />
+                          </filter>
+                        </defs>
+
+                        <ellipse cx="50" cy="124" rx="45" ry="9" [attr.fill]="'url(#realPedestal_' + i + ')'" stroke="#FFFDE7" stroke-width="1.3" />
+                        <ellipse cx="50" cy="120" rx="38" ry="6" fill="#FFA000" />
+                        <ellipse cx="50" cy="118" rx="32" ry="4" fill="#FFD54F" opacity="0.6" />
+                        <ellipse cx="50" cy="115" rx="24" ry="3.2" fill="#2E1600" opacity="0.75" />
+
+                        <path d="M 4,65 L 8,61 L 8,69 Z" fill="#E2E7EE" />
+                        <path d="M 96,65 L 92,61 L 92,69 Z" fill="#E2E7EE" />
+
+                        <path d="M 7,64 C 7,95 24,114 50,114 C 76,114 93,95 93,64 Z"
+                          [attr.fill]="(i % 2 === 0) ? 'url(#realRed_' + i + ')' : 'url(#realBlue_' + i + ')'" />
+
+                        <path d="M 7,64 C 7,30 24,10 50,10 C 76,10 93,30 93,64 Q 78,59 69,66 Q 60,73 50,65 Q 40,57 31,66 C 31,73 24,75 21,70 C 17,65 14,62 7,64 Z"
+                          [attr.fill]="'url(#realWhite_' + i + ')'" [attr.filter]="'url(#whiteShadow_' + i + ')'" />
+
+                        <ellipse cx="21" cy="71.5" rx="4.2" ry="6" [attr.fill]="'url(#realWhite_' + i + ')'" />
+
+                        <text x="50" y="44" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="14.5" letter-spacing="-0.5">
+                          <tspan fill="#E53935">K</tspan><tspan fill="#212121">inder</tspan>
+                        </text>
+
+                        <path d="M 26,18 C 36,13 46,13 49,15 C 50,16 38,38 31,36 C 27,35 22,21 26,18 Z" fill="#FFFFFF" opacity="0.75" />
+                        <path d="M 88,40 C 91,52 91,70 87,85" stroke="#FFFFFF" stroke-width="1.8" opacity="0.25" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="50" cy="110" rx="30" ry="4" fill="#FFC107" opacity="0.32" />
+                      </svg>
+
+                      <div class="egg-shine-sweep"></div>
+                    </div>
+
+                    <img loading="lazy" [src]="treasureChest" alt="Egg" class="legacy-hidden-img" />
+                  </div>
+                </ng-template>
+
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Stake Console -->
+  <footer class="bet-container" *ngIf="gamePhase !== 'finished'">
+    <div class="exact-stake-console">
+      <button class="exact-console-btn minus-btn" (click)="decrementBetAmount()" [disabled]="betAmount <= allowedBets[0]" aria-label="Decrease Bet">
+        <span>−</span>
+      </button>
+
+      <div class="stake-display-center">
+        <svg viewBox="0 0 24 36" class="laurel-svg left-laurel">
+          <path d="M12 34 C12 20 8 10 2 4 C6 10 6 18 10 28" stroke="#FFC107" stroke-width="2" fill="none"/>
+          <path d="M4 6 C8 4 12 7 8 11 Z" fill="#FFC107"/>
+          <path d="M6 13 C11 11 14 15 10 18 Z" fill="#FFC107"/>
+          <path d="M8 20 C13 18 16 22 12 25 Z" fill="#FFC107"/>
+        </svg>
+
+        <div class="stake-info">
+          <span class="stake-label">STAKE COINS</span>
+          <div class="stake-val-row">
+            <div class="stake-coin-circle">
+              <img loading="lazy" [src]="goldCoins" alt="Coins" class="stake-coin-img" />
+            </div>
+            <app-bet-half-double kind="half" (pressed)="betAmount = betAmount / 2"></app-bet-half-double>
+            <input type="number" inputmode="decimal" step="any" class="stake-amount-text" style="background:transparent;border:0;outline:none;width:5ch;min-width:0;text-align:center;font:inherit;color:inherit;padding:0" [value]="betAmount" (change)="onBetInput($event)" />
+            <app-bet-half-double kind="double" (pressed)="betAmount = betAmount * 2"></app-bet-half-double>
+          </div>
+        </div>
+
+        <svg viewBox="0 0 24 36" class="laurel-svg right-laurel">
+          <path d="M12 34 C12 20 8 10 2 4 C6 10 6 18 10 28" stroke="#FFC107" stroke-width="2" fill="none"/>
+          <path d="M4 6 C8 4 12 7 8 11 Z" fill="#FFC107"/>
+          <path d="M6 13 C11 11 14 15 10 18 Z" fill="#FFC107"/>
+          <path d="M8 20 C13 18 16 22 12 25 Z" fill="#FFC107"/>
+        </svg>
+      </div>
+
+      <button class="exact-console-btn plus-btn" (click)="incrementBetAmount()"
+        [disabled]="betAmount >= allowedBets[allowedBets.length - 1] || betAmount >= currency" aria-label="Increase Bet">
+        <span>+</span>
       </button>
     </div>
-  </div>
+  </footer>
 
-  <!-- Retry Button (Play Again) - show only when game is finished -->
+  <!-- Play Again Button -->
   <div class="game-footer" *ngIf="gamePhase === 'finished'">
-    <button (click)="retryGame()" [disabled]="currency < betAmount"
-      class="play-again-button flex items-center gap-2 justify-center"
-      style="min-width: 180px; font-size: 1.2rem; padding: 0.75rem 2.5rem;">
-      <span>Play Again</span>
+    <button (click)="retryGame()" [disabled]="currency < betAmount" class="exact-play-again-btn">
+      <span>UNWRAP AGAIN!</span>
     </button>
   </div>
-
-  <!-- Main game content -->
-  <div class="game-content">
-    <!-- Game host character -->
-    <div class="game-host-container">
-      <img [src]="gameHost" alt="Game Host" class="game-host" />
-    </div>
-
-    <!-- Shelf and chests -->
-    <div class="shelf-frame">
-      <img src="https://treasure-box.pages.dev/houseOfLuck/shelf.png" alt="Shelf" class="shelf-image"
-        [ngClass]="{ 'shelf-bounce-in': shelfBounceIn }" />
-
-      <div class="game-overlay">
-        <div class="chests-grid" *ngIf="showChests"
-          [ngClass]="{ 'chests-visible': showChests, 'chest-disabled': isChestOpening }">
-
-          <ng-container *ngFor="let chest of chests; let i = index">
-            <div class="chest-slot" *ngIf="chestDropStates[i]" [ngClass]="{
-                'chest-opened': chest.opened,
-                'chest-drop-in': chestDropStates[i] && !chest.opened
-              }" (click)="handleChestClick(chest.id)" [attr.data-chest-id]="chest.id">
-              <ng-container *ngIf="chest.opened; else closedChest">
-                <div class="reward-box-container">
-                  <img src="https://treasure-box.pages.dev/houseOfLuck/closetreasure.png" alt="Open Treasure Box"
-                    class="open-chest-image" />
-                  <div class="reward-display" [ngSwitch]="chest.reward.type">
-                    <div *ngSwitchCase="'coins'" class="reward-content">
-                      <span class="reward-text">{{ chest.reward.amount }}</span>
-                      <img [src]="goldCoins" alt="Gold Coins" class="reward-icon" />
-                    </div>
-                    <div *ngSwitchDefault class="reward-content">
-                      <span class="reward-text empty">Try Again</span>
-                    </div>
-                  </div>
-                </div>
-              </ng-container>
-              <ng-template #closedChest>
-                <img [src]="treasureChest" alt="Treasure Chest" class="chest-image" />
-              </ng-template>
-            </div>
-          </ng-container>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
-<!-- Show rules popup -->
+
+<!-- Rules Popup -->
 <app-rules *ngIf="showRules" (closed)="onRulesClosed()"></app-rules>
