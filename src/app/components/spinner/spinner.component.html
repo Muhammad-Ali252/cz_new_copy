@@ -54,7 +54,7 @@
                 [attr.transform]="textTransform(i)"
                 text-anchor="middle"
               >
-                {{ segment.prize }}
+                {{ segmentDisplayLabel(i) }}
               </text>
             </g>
           </svg>
@@ -104,8 +104,24 @@
       </div>
       <div class="stat-card">
         <p class="stat-card-label">Bonus</p>
-        <p class="stat-card-value stat-card-value--teal">$0.00</p>
+        <p class="stat-card-value stat-card-value--teal">
+          ${{ bonusBalanceDisplay | number: "1.2-2" }}
+        </p>
       </div>
+    </div>
+
+    <div class="wallet-type-control">
+      <label for="walletTypeSelect" class="stat-card-label">Bet From</label>
+      <select
+        id="walletTypeSelect"
+        class="wallet-type-select"
+        [value]="walletType"
+        (change)="onWalletTypeChange($event)"
+        [disabled]="freeSpinAvailable"
+      >
+        <option value="wallet">Wallet</option>
+        <option value="bonus">Bonus Wallet</option>
+      </select>
     </div>
 
     <div class="pay-banner">

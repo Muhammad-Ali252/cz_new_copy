@@ -274,6 +274,15 @@ export class SpinnerComponent implements OnInit, OnDestroy {
     heroGift: '🎁',
   };
 
+  segmentDisplayLabel(i: number): string {
+    const prize = this.segments[i]?.prize ?? '';
+    const value = parseFloat(prize.replace(/[^0-9.]/g, ''));
+    const bet = parseFloat(this.spinAmount) || 1;
+    if (!Number.isFinite(value) || !bet) return prize;
+    const multiplier = Math.round((value / bet) * 10) / 10;
+    return `${Number.isInteger(multiplier) ? multiplier : multiplier.toFixed(1)}X`;
+  }
+
   segIcon(i: number): string {
     const seg = this.segments[i];
     return this.ICON_GLYPHS[seg?.icon ?? ''] ?? '💰';
@@ -410,7 +419,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
       this.ensureWalletBalance(false);
     }
 
-    const bal = this.walletBalance;
+    const bal = this.currentModeBalance;
     if (typeof bal === 'number') {
       this.isBalanceSufficient = selectedAmount <= bal;
       this.isSpinAllowed = this.isBalanceSufficient;
@@ -683,6 +692,25 @@ export class SpinnerComponent implements OnInit, OnDestroy {
 
   isBalanceSufficient: boolean = false;
 
+  walletType: 'wallet' | 'bonus' = 'wallet';
+  private bonusWalletBalance: number = 0;
+
+  onWalletTypeChange(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    this.walletType = value === 'bonus' ? 'bonus' : 'wallet';
+    this.updateSegmentValues();
+  }
+
+  private get currentModeBalance(): number {
+    return this.walletType === 'bonus'
+      ? this.bonusWalletBalance
+      : this.walletBalance;
+  }
+
+  get bonusBalanceDisplay(): number {
+    return this.bonusWalletBalance ?? 0;
+  }
+
   async freeSpin() {
     if (this.requireLogin) {
       this.router.navigate(['/login']);
@@ -699,13 +727,16 @@ export class SpinnerComponent implements OnInit, OnDestroy {
 
     this.ensureWalletBalance(false);
 
-    const bal = this.walletBalance;
+    const bal = this.currentModeBalance;
     if (typeof bal === 'number' && selectedAmount > bal) {
       this.isBalanceSufficient = false;
       Swal.fire({
         icon: 'warning',
         title: 'Insufficient Balance',
-        text: 'Insufficient balance. Please add funds to your wallet.',
+        text:
+          this.walletType === 'bonus'
+            ? 'Insufficient bonus wallet balance.'
+            : 'Insufficient balance. Please add funds to your wallet.',
         customClass: { popup: 'swal-compact' },
       });
       return;
@@ -1145,6 +1176,9 @@ export class SpinnerComponent implements OnInit, OnDestroy {
           (response) => {
             if (response && response.responseCode === 200) {
               this.updateBalance = parseFloat(response.data.totalBalance || 0);
+              this.bonusWalletBalance = parseFloat(
+                response.data.totalBonusBalance || 0,
+              );
               this.GameService.saveTotalBalance(
                 response.data.totalBalance || 0,
               );
@@ -1573,6 +1607,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
       betType: 'spinner',
       customerId: localStorage.getItem('customerId'),
       bet: this.spinAmount,
+      walletType: this.walletType,
     };
   }
 
