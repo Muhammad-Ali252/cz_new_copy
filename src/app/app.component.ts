@@ -210,7 +210,16 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     );
   }
   isBonusButton(): boolean {
+    if (!this.isBrowser) return false;
+
     const currentUrl = this.router.url.split('?')[0];
+    const hasToken = !!localStorage.getItem('token');
+
+    // Same rule as isShowBonusBanner(): never float this over a game/dashboard screen.
+    if (hasToken || currentUrl.includes('/dashboard')) {
+      return false;
+    }
+
     return currentUrl === '/';
   }
 
