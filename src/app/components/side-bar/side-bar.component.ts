@@ -15,6 +15,7 @@ import { SidebarService } from '../../Services/sidebar-service.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { LogoutmodelComponent } from '../header/logoutmodel/logoutmodel.component';
 import { UtilsService } from '../../Services/utils.service';
+import { HotGamesService } from '../../Services/hot-games.service';
 import { faHouse } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Subscription } from 'rxjs';
@@ -43,6 +44,8 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
   email: any;
   isLogoutModalOpen: boolean = false;
 
+  hotCount = 0;
+  private hotSub?: Subscription;
   private sidebarSub?: Subscription;
   private profileIntervalId?: any;
 
@@ -50,6 +53,7 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
     private sidebarService: SidebarService,
     private router: Router,
     private utilsService: UtilsService,
+    private hotGamesService: HotGamesService,
     @Inject(PLATFORM_ID) private platformId: Object,
   ) {}
 
@@ -58,6 +62,10 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
 
     this.sidebarSub = this.sidebarService.sidebarOpen$.subscribe((isOpen) => {
       this.isSidebarOpen = isOpen;
+    });
+
+    this.hotSub = this.hotGamesService.hotCount$.subscribe((count) => {
+      this.hotCount = count;
     });
   }
 
@@ -71,6 +79,9 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (this.hotSub) {
+      this.hotSub.unsubscribe();
+    }
     if (this.sidebarSub) {
       this.sidebarSub.unsubscribe();
     }
@@ -216,6 +227,10 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
       this.router.navigate(['/']);
     }
     this.closeSidebarMobile();
+  }
+
+  goToHotGames() {
+    this.hotGamesService.scrollToHotGames();
   }
 
   goToPrivacyPolicy() {

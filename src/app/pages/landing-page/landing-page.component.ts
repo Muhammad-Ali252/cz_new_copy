@@ -4,6 +4,7 @@ import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { RouterModule } from '@angular/router';
 import { CasinoLandingComponent } from './casino-landing/casino-landing.component';
 import { GamesLandingComponent } from './games-landing/games-landing.component';
+import { TopWinnersComponent } from './top-winners/top-winners.component';
 import { AboutUsComponent } from './about-us/about-us.component';
 import { CustomerReviewsComponent } from './customer-reviews/customer-reviews.component';
 import { GamePromoBannerComponent } from './game-promo-banner/game-promo-banner.component';
@@ -41,6 +42,7 @@ import { HeaderComponent } from '../../components/header/header.component';
     SideBarComponent,
     CasinoLandingComponent,
     GamesLandingComponent,
+    TopWinnersComponent,
     AboutUsComponent,
     CustomerReviewsComponent,
     GamePromoBannerComponent,

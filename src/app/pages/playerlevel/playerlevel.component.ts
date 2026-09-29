@@ -19,6 +19,7 @@ interface LevelData {
   maxredeemlimit: string;
   maxredeemamount: string;
   LevelProgressPercentage?: number;
+  RedeemPercentageOnBonusWallet?: number;
 
   // UI-only fields mapped by index
   Icon?: string;

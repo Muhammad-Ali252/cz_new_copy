@@ -1326,17 +1326,22 @@
         <div class="reset-alert-icon">
           <i class="fa-solid fa-triangle-exclamation"></i>
         </div>
-        <p class="reset-alert-text">
+        <p class="reset-alert-text" *ngIf="!isResetLimitReached">
           Pay
           <span class="reset-alert-amount">${{ thirtyPercentLimit }}</span>
           to reset your withdraw limit.
         </p>
+        <p class="reset-alert-text" *ngIf="isResetLimitReached">
+          You have used all
+          <span class="reset-alert-amount">{{ maxResetCount }}</span>
+          limit resets for today. Your withdraw limit will refresh tomorrow.
+        </p>
       </div>
 
-      
-      <p class="reset-time-text" *ngIf="alreadyResetTime">
+
+      <p class="reset-time-text" *ngIf="alreadyResetTime && !isResetLimitReached">
         <i class="fa-solid fa-clock"></i>
-        Reset requested today: {{ alreadyResetTime }}
+        Reset requested today: {{ alreadyResetTime }}<ng-container *ngIf="maxResetCount"> / {{ maxResetCount }}</ng-container>
       </p>
 
     </div>
@@ -1344,7 +1349,7 @@
       <button (click)="showResetLimitModal = false" class="rej-back">
         Close
       </button>
-      <button (click)="handleResetLimitProceed()" class="reset-confirm">
+      <button *ngIf="!isResetLimitReached" (click)="handleResetLimitProceed()" class="reset-confirm">
         OK
       </button>
     </div>

@@ -31,6 +31,7 @@ import {
   TabItem,
 } from '../../../components/tab-navigation/tab-navigation.component';
 import { UtilsService } from '../../../Services/utils.service';
+import { HotGamesService } from '../../../Services/hot-games.service';
 import { LotteryCardComponent } from '../../lottery/lottery-card/lottery-card.component';
 import { LotteryCardsComponent } from '../../../components/lottery-cards/lottery-cards.component';
 import { SectrechCardListComponent } from '../../../dashboard/Sectrech Cards/sectrech-card-list/sectrech-card-list.component';
@@ -574,6 +575,7 @@ export class GamesLandingComponent implements AfterViewInit {
     private breakpointObserver: BreakpointObserver,
     private _utilsService: UtilsService,
     private engine: GameEngineApiService,
+    private hotGamesService: HotGamesService,
   ) {
     this.isLandingPage = this.router.url === '/';
 
@@ -596,6 +598,22 @@ export class GamesLandingComponent implements AfterViewInit {
     this.NewPlayerAddPayload.account = '';
     this.NewPlayerAddPayload.agentcode = '';
   }
+  // Games that carry the HOT tag, shown again in their own section below all games
+  get hotGames() {
+    return this.filteredGames.filter((game: any) => !!game.isHot);
+  }
+
+  // Tell the sidebar whether to show the "Hot Games" tab
+  private lastHotCount = -1;
+  ngDoCheck() {
+    const count = this.hotGames.length;
+    if (count !== this.lastHotCount) {
+      this.lastHotCount = count;
+      // deferred so the sidebar isn't changed in the middle of a change detection pass
+      Promise.resolve().then(() => this.hotGamesService.setHotCount(count));
+    }
+  }
+
   get filteredGames() {
     return this.games.filter((game: any) => {
       const matchesSearch =

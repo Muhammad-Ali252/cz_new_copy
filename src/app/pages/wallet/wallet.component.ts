@@ -210,6 +210,8 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   showResetLimitModal: boolean = false;
   resetFeePercentage: number = 0;
   alreadyResetTime: number = 0;
+  maxResetCount: number = 0;
+  isResetLimitReached: boolean = false;
 
   get privateValue(): number {
     return this.totalBalance;
@@ -454,6 +456,8 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
           if (response && response.responseCode === 200 && response.data) {
             this.resetFeePercentage = +response.data.resetFee || 0;
             this.alreadyResetTime = +response.data.alreadyResetTime || 0;
+            this.maxResetCount = +response.data.maxResetCount || 0;
+            this.isResetLimitReached = !!response.data.isLimitReached;
 
             if (this.customerWithdrawLimit) {
               this.thirtyPercentLimit = this.resetFeePercentage;

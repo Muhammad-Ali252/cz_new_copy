@@ -426,6 +426,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.GetSquareAvilableAccount('Card');
 
     this.getActivePaymentMethods();
+    this.loadDynamicPaymentAmounts();
 
     // const payments = Square.payments(this?.SquareApiToken, this?.SquareProductId);
     // this.card = await payments.card();
@@ -2259,11 +2260,55 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   }
 
 
+  // Fallback amounts, used until PaymentValues/GetPaymentValueByMethodName returns
+  // something usable (API not deployed yet, no rows for that name, or a 0/empty result).
   cashAppAmounts: number[] = [
    5,10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
   ];
 
+  // Apple Pay and Google Pay share the same amount list.
   googleApplePayAmounts: number[] = [
     10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
   ];
+
+  // PaymentMethodName values to look up in the PaymentValues table. Update these if the
+  // rows are added under different names.
+  private readonly CASH_APP_PAYMENT_METHOD_NAME = 'CashApp';
+  private readonly GOOGLE_APPLE_PAY_PAYMENT_METHOD_NAME = 'GooglePay';
+
+  // Pulls cashAppAmounts / googleApplePayAmounts from the backend, falling back to the
+  // hardcoded defaults above whenever the API isn't reachable yet or returns nothing usable.
+  private loadDynamicPaymentAmounts() {
+    this.fetchPaymentAmounts(this.CASH_APP_PAYMENT_METHOD_NAME, (amounts) => {
+      this.cashAppAmounts = amounts;
+    });
+    this.fetchPaymentAmounts(this.GOOGLE_APPLE_PAY_PAYMENT_METHOD_NAME, (amounts) => {
+      this.googleApplePayAmounts = amounts;
+    });
+  }
+
+  private fetchPaymentAmounts(
+    paymentMethodName: string,
+    applyAmounts: (amounts: number[]) => void,
+  ) {
+    this.apiCallService
+      .GetCallWithToken(
+        `PaymentValues/GetPaymentValueByMethodName?paymentMethodName=${encodeURIComponent(paymentMethodName)}`,
+      )
+      .subscribe({
+        next: (response: any) => {
+          const rows = response?.responseCode === 200 ? response.data : [];
+          const amounts = (Array.isArray(rows) ? rows : [])
+            .map((row: any) => Number(row?.values ?? row?.Values))
+            .filter((amount: number) => !isNaN(amount) && amount > 0);
+
+          // Empty / all-zero / not-found result -> keep the hardcoded defaults.
+          if (amounts.length) {
+            applyAmounts(amounts);
+          }
+        },
+        // API not deployed yet or errored -> keep the hardcoded defaults.
+        error: () => {},
+      });
+  }
 }

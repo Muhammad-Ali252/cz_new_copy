@@ -78,6 +78,11 @@
         <li><span class="check-icon">✦</span> Max Redeem Amount
           <strong>${{ level.maxredeemamount | number }}</strong>
         </li>
+        @if (level.RedeemPercentageOnBonusWallet != null) {
+        <li><span class="check-icon">✦</span> Bonus to Wallet
+          <strong>{{ level.RedeemPercentageOnBonusWallet }}%</strong>
+        </li>
+        }
       </ul>
     </div>
     }
