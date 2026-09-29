@@ -170,7 +170,7 @@
               </span>
             </div>
 
-            <div class="flex justify-center gap-1.5 sm:gap-3 w-full">
+            <div class="flex justify-center gap-1.5 sm:gap-3 w-full" style="perspective: 1200px;">
               <div *ngFor="let card of topCards; let idx = index"
                    [ngClass]="{
                      'shuffle-card-0': isShuffling && idx === 0,
@@ -178,7 +178,7 @@
                      'shuffle-card-2': isShuffling && idx === 2,
                      'shuffle-card-3': isShuffling && idx === 3
                    }"
-                   class="relative transition-all duration-300">
+                   class="relative">
 
                 <div class="relative w-[21vw] h-[30.5vw] sm:w-[120px] sm:h-[172px] text-sm flex-shrink-0 select-none"
                      style="perspective: 1200px;">

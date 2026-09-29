@@ -934,7 +934,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   gameState = signal<GameState>('BETTING');
   playerName = signal<string>('BulletProof');
   balance = signal<number>(0);
-  currentBet = signal<BetAmount>(10);
+  currentBet = signal<BetAmount>(1);
   quickBets: number[] = [5, 10, 25, 50];
   score = signal<number>(0);
   gameOverReason = signal<string | null>(null);
@@ -1152,7 +1152,8 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   adjustBet(offset: number) {
     if (this.isDevToolsOpen()) return;
     audio.playBet();
-    this.currentBet.update((prev) => this.betLimits.clamp(prev + offset, this.limits));
+    const cap = Math.min(this.limits.maxBet, this.balance());
+    this.currentBet.update((prev) => this.betLimits.clamp(prev + offset, { minBet: this.limits.minBet, maxBet: cap }));
   }
 
   setQuickBet(amount: BetAmount) {

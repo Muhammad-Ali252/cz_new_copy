@@ -210,7 +210,7 @@
             <!-- Current Bet Indicator -->
             <div class="current-bet-display">
               <span class="bet-label">CURRENT BET</span>
-              <span class="bet-value" style="display:flex;align-items:center;gap:4px"><app-bet-half-double kind="half" [disabled]="isDealing || isDevToolsOpen" (pressed)="halveBet()"></app-bet-half-double>🪙 <input type="number" inputmode="decimal" step="any" style="background:transparent;border:0;outline:none;width:7ch;min-width:0;text-align:center;font:inherit;color:inherit;padding:0" [value]="gameService.currentBetSignal()" (change)="onBetInput($event)" [disabled]="isDealing || isDevToolsOpen" /><app-bet-half-double kind="double" [disabled]="isDealing || isDevToolsOpen" (pressed)="doubleBet()"></app-bet-half-double></span>
+              <span class="bet-value" style="display:flex;align-items:center;gap:4px"><app-bet-half-double kind="half" [disabled]="isDealing || isDevToolsOpen" (pressed)="halveBet()"></app-bet-half-double><button type="button" class="btn-bet-step" [disabled]="isDealing || isDevToolsOpen" (click)="adjustBet(-1)">&minus;</button>🪙 <input type="number" inputmode="decimal" step="any" style="background:transparent;border:0;outline:none;width:7ch;min-width:0;text-align:center;font:inherit;color:inherit;padding:0" [value]="gameService.currentBetSignal()" (change)="onBetInput($event)" [disabled]="isDealing || isDevToolsOpen" /><button type="button" class="btn-bet-step" [disabled]="isDealing || isDevToolsOpen" (click)="adjustBet(1)">+</button><app-bet-half-double kind="double" [disabled]="isDealing || isDevToolsOpen" (pressed)="doubleBet()"></app-bet-half-double></span>
             </div>
 
             <!-- Deal Primary Action Button -->
@@ -227,11 +227,6 @@
 
       </div>
     </main>
-
-    <!-- FOOTER -->
-    <footer class="game-footer">
-      <span>Card Brag 3 &bull; Press <strong>[SPACE]</strong> or Tap Deal &bull; Hand Evaluation: Trail > Pure Seq > Seq > Flush > Pair > High Card</span>
-    </footer>
 
   </ng-container>
 

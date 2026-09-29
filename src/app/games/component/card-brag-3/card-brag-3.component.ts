@@ -650,7 +650,7 @@ export interface BetValidation {
 export class GameService {
   // Real money: the CARDBRAG3 game wallet, fed by the wallet panel (see AppComponent).
   private balance = signal<number>(0);
-  private currentBet = signal<number>(100);
+  private currentBet = signal<number>(1);
   private gameState = signal<GameState>('IDLE');
   private roundCount = signal<number>(0);
   private currentCards = signal<CardData[]>([]);
@@ -1065,7 +1065,8 @@ export class AppComponent implements OnInit, OnDestroy {
     if (this.isDevToolsOpen || this.isDealing) return;
     const current = this.gameService.getCurrentBet();
     const { minBet, maxBet } = this.gameService.getLimits();
-    const newBet = Math.min(maxBet, Math.max(minBet, current + delta));
+    const cap = Math.min(maxBet, this.gameService.getBalance());
+    const newBet = Math.min(cap, Math.max(minBet, current + delta));
     this.audioService.playChipSound();
     this.gameService.setBet(newBet);
   }

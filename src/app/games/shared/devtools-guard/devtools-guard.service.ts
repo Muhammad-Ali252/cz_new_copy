@@ -2,7 +2,7 @@ import { Injectable, NgZone, inject } from '@angular/core';
 
 // Single on/off switch for every game wired to this service (Stack Builder, Mines, Aviator).
 // Comment out for local dev testing, uncomment before shipping to production.
-const DEVTOOLS_GUARD_ENABLED = true;
+const DEVTOOLS_GUARD_ENABLED = false;
 
 export interface DevToolsGuardHandle {
   stop(): void;

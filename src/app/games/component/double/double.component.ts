@@ -113,7 +113,7 @@ export class DoubleComponent implements OnInit, AfterViewInit, OnDestroy {
   betPresets: number[] = [5, 10, 25, 50];
   MIN_BET = 1;
   MAX_BET = 1000;
-  betAmount = 5;
+  betAmount = 1;
   selectedColor: BetColor = 'red';
   isSpinning = false;
   isWaiting = false;
@@ -820,7 +820,7 @@ export class DoubleComponent implements OnInit, AfterViewInit, OnDestroy {
 
   increaseBet() {
     const next = this.betAmount + this.betStep;
-    this.betAmount = this.betLimits.clamp(next, { minBet: this.MIN_BET, maxBet: this.MAX_BET });
+    this.betAmount = this.betLimits.clamp(next, { minBet: this.MIN_BET, maxBet: Math.min(this.MAX_BET, this.balance) });
   }
 
   halveBet() {

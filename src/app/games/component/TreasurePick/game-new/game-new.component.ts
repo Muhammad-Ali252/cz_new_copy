@@ -66,7 +66,7 @@ export class GameNewComponent implements OnInit, OnDestroy {
   // Bet ladder
   allowedBets: number[] = [5, 10, 15, 20];
   limits: BetLimits = { minBet: 1, maxBet: 1000 };
-  private _betAmount: number = 5;
+  private _betAmount: number = 1;
   get betAmount(): number {
     return this._betAmount;
   }

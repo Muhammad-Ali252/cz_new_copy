@@ -14,9 +14,9 @@ export const DEMO_START_BALANCE = 100;
  * Target return-to-player (%) for EVERY game in the demo: each game's win chance is worked out from its own
  * payout table so it returns about this much over time (100 = break-even, no house edge).
  */
-export const DEMO_RTP = 97;
+export const DEMO_RTP = 125;
 /** Extra survival chance (percentage points) per level in Stack Builder / Space Hunt. */
-export const DEMO_SURVIVAL_BONUS = 3;
+export const DEMO_SURVIVAL_BONUS = 6;
 export const DEMO_MIN_BET = 0.1;
 export const DEMO_MAX_BET = 100;
 

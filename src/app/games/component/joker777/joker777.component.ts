@@ -46,7 +46,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   // Real money: the JOKER777 game wallet (wallet panel in the corner), bets go through
   // InstantGame/PlaceBet and the server decides every spin - the reels only animate its verdict.
   balance: number = 0;
-  bet: number = 0.09;
+  bet: number = 1;
   customerId: string = '';
   limits: BetLimits = { minBet: 0.09, maxBet: 9 };
   private pendingResult: { winAmount: number; balance: number } | null = null;
@@ -106,6 +106,11 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       this.cdr.detectChanges();
     });
     this.startLoadingScreen();
+    // This game is landscape-only on mobile - lock the real <body> so nothing can ever make the
+    // whole page scroll. The component's own `html, body { overflow: hidden }` rule in its scoped
+    // stylesheet never actually reaches the real <html>/<body> elements (Angular's view
+    // encapsulation only scopes to elements it renders), so this has to be done from the class.
+    document.body.classList.add('game-body-lock');
   }
 
   ngAfterViewInit(): void {
@@ -160,6 +165,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.loadingInterval) clearInterval(this.loadingInterval);
     if (this.devToolsCheckInterval) clearInterval(this.devToolsCheckInterval);
     if (this.animFrameId !== null) cancelAnimationFrame(this.animFrameId);
+    document.body.classList.remove('game-body-lock');
   }
 
   private startLoadingScreen(): void {
@@ -218,14 +224,16 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   increaseBet(): void {
-    if (this.isSpinning || this.isDevToolsOpen || this.bet + this.limits.minBet > this.limits.maxBet + 1e-9) return;
-    this.bet = +(this.bet + this.limits.minBet).toFixed(2);
+    if (this.isSpinning || this.isDevToolsOpen) return;
+    const cap = Math.min(this.limits.maxBet, this.balance);
+    if (this.bet + 1 > cap + 1e-9) return;
+    this.bet = +(this.bet + 1).toFixed(2);
     this.cdr.detectChanges();
   }
 
   decreaseBet(): void {
-    if (this.isSpinning || this.isDevToolsOpen || this.bet - this.limits.minBet < this.limits.minBet - 1e-9) return;
-    this.bet = +(this.bet - this.limits.minBet).toFixed(2);
+    if (this.isSpinning || this.isDevToolsOpen || this.bet - 1 < this.limits.minBet - 1e-9) return;
+    this.bet = +(this.bet - 1).toFixed(2);
     this.cdr.detectChanges();
   }
 

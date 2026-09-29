@@ -70,7 +70,7 @@ export class AppComponent implements OnInit, OnDestroy {
   @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
   targetSuit: CardSuit | null = null;
   turnRank: 'A' | 'K' | 'Q' = 'A';
-  bet: number = 100;
+  bet: number = 1;
 
   topCards: Card[] = [
     { id: 'top-HEART', suit: 'HEART', isFlipped: false },

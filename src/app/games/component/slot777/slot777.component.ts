@@ -50,12 +50,6 @@ export class AppComponent implements OnInit, OnDestroy {
     { name: 'Diagonal ↗', coords: [[0, 2], [1, 1], [2, 0]] }
   ];
 
-  // Bet steps come from the game's GameEngineConfig min/max (ngOnInit) - these are just the
-  // preferred steps, trimmed to whatever range the config allows.
-  private readonly BET_TIER_PRESETS = [1, 2, 5, 10, 20, 50, 100];
-  private readonly betTiersSignal = signal<number[]>(this.BET_TIER_PRESETS);
-  get BET_TIERS(): number[] { return this.betTiersSignal(); }
-
   // Real money now: this is the SLOT777 game wallet balance (see the wallet panel in the header),
   // not a local demo balance. The server decides every spin's result (InstantGame/PlaceBet).
   customerId: string = '';
@@ -64,7 +58,7 @@ export class AppComponent implements OnInit, OnDestroy {
   // Core Reactive Signals
   balance = signal<number>(0);
   limits = signal<BetLimits>({ minBet: 1, maxBet: 100 });
-  bet = signal<number>(5);
+  bet = signal<number>(1);
   lastWinAmount = signal<number>(0);
   statusMessage = signal<string>('READY TO SPIN');
   
@@ -114,7 +108,6 @@ export class AppComponent implements OnInit, OnDestroy {
     this.customerId = localStorage.getItem('customerId') || '';
     this.betLimits.load('SLOT777').then(l => {
       this.limits.set(l);
-      this.betTiersSignal.set(this.betLimits.presets(this.BET_TIER_PRESETS, l));
       this.bet.set(this.betLimits.clamp(this.bet(), l));
     });
   }
@@ -225,15 +218,16 @@ export class AppComponent implements OnInit, OnDestroy {
   increaseBet(): void {
     if (this.isSpinning() || this.isDevToolsOpen()) return;
     this.playSound('click');
-    const next = this.BET_TIERS.find(t => t > this.bet() + 1e-9);
-    if (next !== undefined) this.bet.set(next);
+    const l = this.limits();
+    const cap = Math.min(l.maxBet, this.balance());
+    this.bet.set(this.betLimits.clamp(this.bet() + this.betLimits.step(l), { minBet: l.minBet, maxBet: cap }));
   }
 
   decreaseBet(): void {
     if (this.isSpinning() || this.isDevToolsOpen()) return;
     this.playSound('click');
-    const prev = [...this.BET_TIERS].reverse().find(t => t < this.bet() - 1e-9);
-    if (prev !== undefined) this.bet.set(prev);
+    const l = this.limits();
+    this.bet.set(this.betLimits.clamp(this.bet() - this.betLimits.step(l), l));
   }
 
   setMaxBet(): void {

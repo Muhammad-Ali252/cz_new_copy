@@ -1,4 +1,3 @@
-<app-game-back-button gameCode="SLOT777"></app-game-back-button>
 <div class="casino-main-bg relative h-[100dvh] max-h-[100dvh] w-screen flex flex-col justify-between items-center p-2 sm:p-3 overflow-hidden select-none font-sans">
 
   <!-- ========================================================= -->
@@ -85,6 +84,7 @@
     <!-- HEADER -->
     <header class="w-full max-w-2xl bg-gradient-to-b from-neutral-900/95 to-black/95 backdrop-blur-md border border-amber-500/40 rounded-2xl px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.85)] z-20 shrink-0">
       <div class="flex items-center gap-2 sm:gap-2.5">
+        <app-game-back-button gameCode="SLOT777" [inline]="true"></app-game-back-button>
         <div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-800 p-0.5 shadow-[0_0_12px_rgba(245,158,11,0.5)] flex items-center justify-center overflow-hidden">
           <img src="https://iideployed.pages.dev/assets/slot777.png" 
      alt="SLOT 777 Logo" 
@@ -310,21 +310,21 @@
       <div class="w-full mt-3 bg-gradient-to-b from-neutral-900 via-neutral-950 to-black border-2 border-amber-500/60 rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 flex items-center justify-between gap-2 shadow-[0_12px_40px_rgba(0,0,0,0.95)]">
         
         <!-- Bet Adjuster Deck -->
-        <div class="flex items-center gap-1.5 sm:gap-2 flex-1 max-w-[58%]">
+        <div class="flex items-center gap-1 sm:gap-2 flex-1 max-w-[66%] sm:max-w-[58%]">
           <button (click)="decreaseBet()" [disabled]="isSpinning() || currentBet() <= limits().minBet || isDevToolsOpen()"
             [class.opacity-50]="isDevToolsOpen()"
             [class.pointer-events-none]="isDevToolsOpen()"
-            class="w-9 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-b from-amber-900 to-[#3b1a03] hover:from-amber-800 hover:to-[#4e2204] active:translate-y-0.5 border-2 border-amber-500/70 text-amber-200 font-black text-xl disabled:opacity-30 disabled:pointer-events-none transition shadow-md flex items-center justify-center shrink-0">
+            class="w-7 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-b from-amber-900 to-[#3b1a03] hover:from-amber-800 hover:to-[#4e2204] active:translate-y-0.5 border-2 border-amber-500/70 text-amber-200 font-black text-xl disabled:opacity-30 disabled:pointer-events-none transition shadow-md flex items-center justify-center shrink-0">
             −
           </button>
 
-          <div class="bg-black/95 px-2 sm:px-3 py-1 rounded-xl border border-amber-500/60 flex flex-col items-center flex-1 shadow-[inset_0_2px_8px_rgba(0,0,0,0.95)] min-w-[65px]">
+          <div class="bg-black/95 px-1.5 sm:px-3 py-1 rounded-xl border border-amber-500/60 flex flex-col items-center flex-1 shadow-[inset_0_2px_8px_rgba(0,0,0,0.95)] min-w-0">
             <span class="text-[7px] sm:text-[8px] font-black text-amber-400/80 uppercase tracking-widest leading-none">TOTAL BET</span>
-            <div class="flex items-center w-full gap-1">
+            <div class="flex items-center w-full gap-0.5 sm:gap-1">
               <app-bet-half-double kind="half" [disabled]="isSpinning() || isDevToolsOpen()" (pressed)="halveBet()"></app-bet-half-double>
               <input type="number" inputmode="decimal" [min]="limits().minBet" [max]="limits().maxBet" step="any"
                 [value]="currentBet()" (change)="onBetInput($event)" [disabled]="isSpinning() || isDevToolsOpen()"
-                class="flex-1 min-w-0 bg-transparent text-center text-base sm:text-xl font-mono font-black text-yellow-300 leading-tight drop-shadow-[0_0_8px_rgba(253,224,71,0.6)] outline-none" />
+                class="flex-1 min-w-[24px] bg-transparent text-center text-sm sm:text-xl font-mono font-black text-yellow-300 leading-tight drop-shadow-[0_0_8px_rgba(253,224,71,0.6)] outline-none" />
               <app-bet-half-double kind="double" [disabled]="isSpinning() || isDevToolsOpen()" (pressed)="doubleBet()"></app-bet-half-double>
             </div>
           </div>
@@ -332,24 +332,24 @@
           <button (click)="increaseBet()" [disabled]="isSpinning() || currentBet() >= limits().maxBet || isDevToolsOpen()"
             [class.opacity-50]="isDevToolsOpen()"
             [class.pointer-events-none]="isDevToolsOpen()"
-            class="w-9 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-b from-amber-900 to-[#3b1a03] hover:from-amber-800 hover:to-[#4e2204] active:translate-y-0.5 border-2 border-amber-500/70 text-amber-200 font-black text-xl disabled:opacity-30 disabled:pointer-events-none transition shadow-md flex items-center justify-center shrink-0">
+            class="w-7 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-b from-amber-900 to-[#3b1a03] hover:from-amber-800 hover:to-[#4e2204] active:translate-y-0.5 border-2 border-amber-500/70 text-amber-200 font-black text-xl disabled:opacity-30 disabled:pointer-events-none transition shadow-md flex items-center justify-center shrink-0">
             +
           </button>
 
           <button (click)="setMaxBet()" [disabled]="isSpinning() || isDevToolsOpen()"
             [class.opacity-50]="isDevToolsOpen()"
             [class.pointer-events-none]="isDevToolsOpen()"
-            class="px-2 sm:px-3 h-11 sm:h-12 rounded-xl bg-gradient-to-b from-amber-600 via-amber-700 to-amber-950 hover:brightness-110 active:translate-y-0.5 border-2 border-amber-400/80 text-[10px] sm:text-xs font-black text-yellow-200 uppercase tracking-wider transition shadow-md flex items-center justify-center shrink-0">
+            class="px-1.5 sm:px-3 h-11 sm:h-12 rounded-xl bg-gradient-to-b from-amber-600 via-amber-700 to-amber-950 hover:brightness-110 active:translate-y-0.5 border-2 border-amber-400/80 text-[9px] sm:text-xs font-black text-yellow-200 uppercase tracking-wider transition shadow-md flex items-center justify-center shrink-0">
             MAX
           </button>
         </div>
 
         <!-- Spin & Auto Actions -->
-        <div class="flex items-center gap-1.5 sm:gap-2 flex-1 max-w-[42%] justify-end">
+        <div class="flex items-center gap-1 sm:gap-2 flex-1 max-w-[34%] sm:max-w-[42%] justify-end">
           <button (click)="toggleAutoSpin()" [disabled]="(isSpinning() && !autoSpinActive()) || isDevToolsOpen()"
             [class.opacity-50]="isDevToolsOpen()"
             [class.pointer-events-none]="isDevToolsOpen()"
-            class="flex-1 max-w-[70px] h-11 sm:h-12 rounded-xl font-black text-[10px] sm:text-xs uppercase tracking-wider border-2 transition active:translate-y-0.5 flex flex-col items-center justify-center leading-tight shadow-md"
+            class="flex-1 max-w-[52px] sm:max-w-[70px] h-11 sm:h-12 rounded-xl font-black text-[9px] sm:text-xs uppercase tracking-wider border-2 transition active:translate-y-0.5 flex flex-col items-center justify-center leading-tight shadow-md"
             [ngClass]="autoSpinActive() ? 'bg-gradient-to-b from-rose-600 to-rose-900 text-white border-rose-400 animate-pulse shadow-[0_0_15px_rgba(225,29,72,0.7)]' : 'bg-neutral-800/90 text-amber-300/90 border-neutral-700 hover:border-amber-400'">
             <span>{{ autoSpinActive() ? 'STOP' : 'AUTO' }}</span>
             <span class="text-[7px] opacity-75 font-normal">{{ autoSpinActive() ? 'ACTIVE' : 'SPIN' }}</span>
@@ -450,7 +450,7 @@
               {{ sym.multiplier }}x
             </div>
             <span class="text-[9px] font-mono text-yellow-300/80 font-bold mt-0.5">
-              Pays {{ currentBet() * sym.multiplier | number }} 🪙
+              Pays {{ currentBet() * sym.multiplier | number:'1.0-2' }} 🪙
             </span>
           </div>
         </div>

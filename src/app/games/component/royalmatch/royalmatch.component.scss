@@ -63,6 +63,14 @@ html, body {
   100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); z-index: 1; }
 }
 
+.shuffle-card-0, .shuffle-card-1, .shuffle-card-2, .shuffle-card-3 {
+  // Promotes each card to its own GPU compositor layer up front so mobile doesn't drop frames
+  // creating/discarding layers every 0.28s loop, and backface-visibility avoids a flicker some
+  // mobile browsers show on translate3d elements with a z component.
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
 .shuffle-card-0 {
   animation: shuffleSpreadLeft 0.28s cubic-bezier(0.25, 1, 0.5, 1) infinite;
 }

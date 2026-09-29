@@ -74,14 +74,17 @@ export class SpaceHuntComponent implements OnInit, AfterViewInit, OnDestroy {
   customerId: string = '';
   private roundId: number | null = null;
   private resolvingJump = false;
-  readonly maxSteps = 10;
+  // No fixed "max altitude" by design - 100 is high enough that the compounding 85%-per-level
+  // survival chance (see the real backend's GameRoundServices) makes actually reaching it
+  // astronomically unlikely, so in practice nothing stops the player except a bust or cashing out.
+  readonly maxSteps = 100;
 
   // Loader States
   public isLoading: boolean = true;
   public loadingProgress: number = 0;
   private loaderInterval: any = null;
 
-  selectedBet = 8;
+  selectedBet = 1;
   isPlaying = false;
   isJumping = false;
   showRetry = false;
@@ -297,7 +300,8 @@ export class SpaceHuntComponent implements OnInit, AfterViewInit, OnDestroy {
   increaseBet(): void {
     if (this.isPlaying) return;
     if (this.selectedBet < this.limits.maxBet) {
-      this.selectedBet = this.betLimits.clamp(this.selectedBet + this.betLimits.step(this.limits), this.limits);
+      const cap = Math.min(this.limits.maxBet, this.balance);
+      this.selectedBet = this.betLimits.clamp(this.selectedBet + this.betLimits.step(this.limits), { minBet: this.limits.minBet, maxBet: cap });
       this.soundService.playBetChange();
     }
   }
@@ -408,7 +412,7 @@ export class SpaceHuntComponent implements OnInit, AfterViewInit, OnDestroy {
 
     this.drawLaunchDock(scene);
 
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < this.maxSteps; i++) {
       this.drawPlanetNode(scene, i);
       if (i % 3 === 0) {
         this.spawnRealisticMeteor(scene, i);
@@ -558,6 +562,20 @@ export class SpaceHuntComponent implements OnInit, AfterViewInit, OnDestroy {
     planet.name = 'planet';
     this.drawIdlePlanet(planet, style);
     floatGroup.add(planet);
+
+    // Tapping the very next (unreached) planet does the same thing as the MOVE button - a bit of
+    // extra tap padding beyond the drawn radius so it's easy to hit on mobile. Planets already
+    // passed or further ahead than one step don't respond - a jump always advances exactly one
+    // step, same as the button.
+    const tapRadius = (this.isIPhoneDevice ? 66 : 52) + 24;
+    planet.setInteractive({
+      hitArea: new Phaser.Geom.Circle(0, 0, tapRadius),
+      hitAreaCallback: Phaser.Geom.Circle.Contains,
+      useHandCursor: true,
+    });
+    planet.on('pointerdown', () => {
+      if (i === this.currentStep) this.jumpForward();
+    });
 
     if (style.ring) {
       const ringFront = scene.add.graphics();

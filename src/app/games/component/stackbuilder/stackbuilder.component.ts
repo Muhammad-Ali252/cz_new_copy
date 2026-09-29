@@ -135,7 +135,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   // Extra levels claimed by winning the golden block gamble.
   private bonusLevels = 0;
   private readonly MAX_LEVELS = 15;
-  bet: number = 8;
+  bet: number = 1;
   height: number = 0;
   multiplier: number = 1.0;
   payout: number = 8;

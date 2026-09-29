@@ -46,9 +46,10 @@ export class GameBetLimitsService {
     return Math.floor((Number(value) || 0) * 100 + 1e-9) / 100;
   }
 
-  // +/- step for bet buttons: 1, or the min bet itself when the min is below 1 (e.g. 0.1).
+  // +/- step for bet buttons: always a clean whole unit so clicking steps 1, 2, 3, 4 ... rather
+  // than drifting by a fractional min bet (e.g. minBet = 0.3 giving 1, 1.3, 1.6).
   step(limits: BetLimits): number {
-    return limits.minBet < 1 ? limits.minBet : 1;
+    return 1;
   }
 
   // A game's preferred quick-bet amounts trimmed to the config range, always including the min and

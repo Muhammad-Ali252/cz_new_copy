@@ -93,7 +93,7 @@ export class StackBuilderComponent implements OnInit, AfterViewInit, OnDestroy {
   showDevToolsWarningModal = false;
   private devToolsGuardHandle?: DevToolsGuardHandle;
 
-  betAmount = 10;
+  betAmount = 1;
   betError = '';
   customerId: string = '';
   // Mirrors the sealed server round - the physics/animation below is visual flavor only, the

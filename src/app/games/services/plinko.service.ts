@@ -15,7 +15,7 @@ export class PlinkoService {
   private toastr = inject(GameToastService).forGame('plinko');
   // Game State
   readonly balance = signal<number>(100);
-  readonly currentBet = signal<number>(10);
+  readonly currentBet = signal<number>(1);
   readonly isGameRunning = signal<boolean>(false);
   readonly limits = signal<BetLimits>({ minBet: 1, maxBet: 1000 });
 

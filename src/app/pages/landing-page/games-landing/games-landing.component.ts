@@ -533,6 +533,7 @@ export class GamesLandingComponent implements AfterViewInit {
   redirectTo(game: any) {
     if (!this.isToken) {
       this.redirectToSignUp();
+      return;
     }
     // 1. Handle external links
     if (game.redirectLink.startsWith('http')) {

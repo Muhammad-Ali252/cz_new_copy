@@ -384,6 +384,19 @@ body {
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
+// Toggled by landscape-only games (CashBull, Joker 777) while they're active. A game component's
+// own scoped `html, body { overflow: hidden }` rule never actually reaches the real <html>/<body>
+// (Angular's view encapsulation only scopes to elements it renders), so this is the one place that
+// really works - position: fixed on body is the reliable cross-browser way to fully stop the page
+// scrolling (plain overflow: hidden alone is unreliable on iOS Safari).
+body.game-body-lock {
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 /* Lock background scroll while the Level Journey modal is open */
 body.lvlm-open {
   overflow: hidden;

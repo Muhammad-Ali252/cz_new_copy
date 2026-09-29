@@ -32,7 +32,7 @@ export class MinesComponent implements OnDestroy {
 
   // Game settings
   balance = 0;
-  betAmount = 2.00;
+  betAmount = 1;
   minBet = 1;
   maxBet = 1000;
   numberOfMines = 3;

@@ -195,7 +195,7 @@ export class App implements OnInit, OnDestroy {
   customerId: string = '';
   limits = signal<BetLimits>({ minBet: 1, maxBet: 300 });
   @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
-  baseBet = signal<number>(10);
+  baseBet = signal<number>(1);
   betMode = signal<BetMode>('numbers');
   selectedNumbers = signal<number[]>([6, 7, 8]);
   dice1 = signal<number>(3);
@@ -223,7 +223,8 @@ export class App implements OnInit, OnDestroy {
   dice2RotY = signal<number>(0);
 
   totalWager = computed(() => {
-    return this.betMode() === 'numbers' ? this.baseBet() * 3 : this.baseBet();
+    const raw = this.betMode() === 'numbers' ? this.baseBet() * 3 : this.baseBet();
+    return Math.round(raw * 100) / 100;
   });
 
   // Numbers mode stakes the base bet on 3 numbers, so the config's total min/max applies to 3x.
@@ -231,7 +232,7 @@ export class App implements OnInit, OnDestroy {
   maxBase = computed(() => Math.floor((this.betMode() === 'numbers' ? this.limits().maxBet / 3 : this.limits().maxBet) * 100 + 1e-9) / 100);
 
   // +/- step: 5, or the smallest allowed base bet when that is below 1 (e.g. 0.1)
-  betStep = computed(() => (this.minBase() < 1 ? this.minBase() : 5));
+  betStep = computed(() => 1);
 
   private clampBase(value: number): number {
     return Math.min(this.maxBase(), Math.max(this.minBase(), Math.round((Number(value) || 0) * 100) / 100));
@@ -355,10 +356,17 @@ export class App implements OnInit, OnDestroy {
     this.baseBet.set(this.clampBase(amount));
   }
 
+  private affordableBase(): number {
+    const isTarget = this.betMode() === 'numbers';
+    return Math.floor((isTarget ? this.balance() / 3 : this.balance()) * 100 + 1e-9) / 100;
+  }
+
   handleAdjustBet(delta: number) {
     if (this.isProcessing() || this.isDevToolsOpen()) return;
     soundManager.playChipClick();
-    this.baseBet.set(this.clampBase(this.baseBet() + delta));
+    const cap = delta > 0 ? Math.min(this.maxBase(), this.affordableBase()) : this.maxBase();
+    const next = Math.round((this.baseBet() + delta) * 100) / 100;
+    this.baseBet.set(Math.min(cap, Math.max(this.minBase(), next)));
   }
 
   halveBet() {
@@ -380,9 +388,7 @@ export class App implements OnInit, OnDestroy {
   handleAllIn() {
     if (this.isProcessing() || this.isDevToolsOpen()) return;
     soundManager.playChipClick();
-    const isTarget = this.betMode() === 'numbers';
-    const affordable = Math.floor((isTarget ? this.balance() / 3 : this.balance()) * 100 + 1e-9) / 100;
-    this.baseBet.set(this.clampBase(affordable));
+    this.baseBet.set(this.clampBase(this.affordableBase()));
   }
 
   get3DRotation(val: number, isDie2: boolean = false): string {

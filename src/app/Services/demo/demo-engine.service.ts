@@ -35,7 +35,7 @@ const INSTANT: Record<string, Record<string, Outcome[]>> = {
 // ---- Round games (mirror of GameRoundServices.cs) -------------------------------------------------
 const MINES_TILES = 25;
 const STACK_LEVELS = 15, STACK_SURVIVAL = 90;
-const SPACE_LEVELS = 10, SPACE_SURVIVAL = 85;
+const SPACE_LEVELS = 100, SPACE_SURVIVAL = 85; // no fixed "max altitude" - matches the real backend
 const SHOOTER_BULLETS = 6, SHOOTER_PERFECT_BONUS = 1.5;
 const SHOOTER_MULT = [0, 0.002, 0.005, 0.007, 0.02, 0.2, 0.5, 0.7];
 
@@ -565,10 +565,14 @@ export class DemoEngineService {
     if (r.kind !== 'seq') return this.fail(`${r.gameCode} does not support client-driven settlement.`);
     if (r.status !== 'Active') return this.fail('This round has already been resolved.');
 
-    const firstBust = r.positions.length ? Math.min(...r.positions) : r.totalTiles;
+    // Stack Builder: trust the client's own placement physics completely, same as the real backend -
+    // if a block visually landed perfectly the player must never see it retroactively "collapse"
+    // against a hidden bust level. Space Hunt keeps the sealed-position cap.
+    const clientDecides = r.gameCode === 'STACKBUILDER';
     const claimed = Math.max(0, Math.min(Number(p?.claimedLevel) || 0, r.totalTiles));
-    const trueLevel = Math.min(claimed, firstBust);
-    const busted = !!p?.playerBusted || claimed >= firstBust;
+    const firstBust = r.positions.length ? Math.min(...r.positions) : r.totalTiles;
+    const trueLevel = clientDecides ? claimed : Math.min(claimed, firstBust);
+    const busted = clientDecides ? !!p?.playerBusted : (!!p?.playerBusted || claimed >= firstBust);
     r.revealed = Array.from({ length: trueLevel }, (_, i) => i);
     if (busted) {
       r.status = 'Busted';
