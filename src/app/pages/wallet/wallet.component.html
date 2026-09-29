@@ -1328,8 +1328,8 @@
         </div>
         <p class="reset-alert-text" *ngIf="!isResetLimitReached">
           Pay
-          <span class="reset-alert-amount">${{ thirtyPercentLimit }}</span>
-          to reset your withdraw limit.
+          <span class="reset-alert-amount">{{ thirtyPercentLimit }}%</span>
+          of your daily withdraw limit to reset it.
         </p>
         <p class="reset-alert-text" *ngIf="isResetLimitReached">
           You have used all
