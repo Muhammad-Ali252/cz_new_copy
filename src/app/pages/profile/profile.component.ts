@@ -139,6 +139,11 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
             if (currentLevel) {
               this.withdrawLimit = currentLevel.WithdrawLimit;
               this.scoreRedeemLimit = Number(currentLevel.maxredeemlimit);
+              // Reset fee % per attempt set in admin, e.g. "10/30/45%"; default rule is 15% x reset number, max 3
+              const resetFees: { LimitResetFee: number }[] = currentLevel.ResetFees ?? [];
+              this.limitResetText = resetFees.length
+                ? resetFees.map((f) => f.LimitResetFee).join('/') + '%'
+                : '15/30/45%';
             }
           }
         },
@@ -166,6 +171,7 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
   xpToNext: number = 2000;
   scoreRedeemLimit: number = 100;
   withdrawLimit: number = 100;
+  limitResetText: string = '15/30/45%';
   mainWallet: number = 0;
   bonusWallet: number = 0;
 
