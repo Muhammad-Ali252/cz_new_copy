@@ -145,14 +145,26 @@ export class FooterComponent implements OnInit {
   isTreasurePickRoute(): boolean {
     const current = this.router.url;
     return (
-      current === '/dashboard/TreasurePick' ||
-      current === '/dashboard/Avaitar' ||
+      current === '/dashboard/treasure-pick' ||
+      current === '/dashboard/stack-builder' ||
+      current === '/dashboard/ace-win' ||
+      current === '/dashboard/card-brag-3' ||
+      current === '/dashboard/lucky-trigger' ||
+      current === '/dashboard/sum-dice' ||
+      current === '/dashboard/cashbull' ||
+      current === '/dashboard/slot-777' ||
+      current === '/dashboard/joker-777' ||
+      current === '/dashboard/space-hunt' ||
+      current === '/dashboard/aviator' ||
       current === '/dashboard/StackBuilder' ||
-      current === '/dashboard/Baccaret' ||
-      current === '/dashboard/Roulette' ||
-      current === '/dashboard/Mines' ||
-      current === '/dashboard/Plinko' ||
-      current === '/dashboard/Keno'
+      current === '/dashboard/baccarat' ||
+      current === '/dashboard/roulette' ||
+      current === '/dashboard/mines' ||
+      current === '/dashboard/plinko' ||
+      current === '/dashboard/keno' ||
+      current === '/dashboard/double' ||
+      current === '/dashboard/toss' ||
+      current === '/dashboard/slots'
     );
   }
 

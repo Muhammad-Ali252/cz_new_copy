@@ -192,7 +192,17 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
   private subscription!: Subscription;
 
   isShowBonusBanner(): boolean {
+    if (!this.isBrowser) return false;
+
     const currentUrl = this.router.url;
+    const hasToken = !!localStorage.getItem('token');
+
+    // Never show the signup-bonus promo ticker over a game (or any dashboard screen) -
+    // it's a guest-acquisition banner, not something a logged-in player mid-game should see.
+    if (hasToken || currentUrl.includes('/dashboard')) {
+      return false;
+    }
+
     return (
       currentUrl === '/' ||
       currentUrl.includes('/login') ||
@@ -994,9 +1004,26 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
   isTreasurePickRoute(): boolean {
     const current = this.router.url;
     return (
-      current === '/dashboard/TreasurePick' ||
-      current === '/dashboard/Avaitar' ||
-      current === '/dashboard/Baccaret'
+      current === '/dashboard/treasure-pick' ||
+      current === '/dashboard/stack-builder' ||
+      current === '/dashboard/card-brag-3' ||
+      current === '/dashboard/ace-win' ||
+      current === '/dashboard/lucky-trigger' ||
+      current === '/dashboard/sum-dice' ||
+      current === '/dashboard/space-hunt' ||
+      current === '/dashboard/cashbull' ||
+      current === '/dashboard/joker-777' ||
+      current === '/dashboard/aviator' ||
+      current === '/dashboard/slot-777' ||
+      current === '/dashboard/baccarat' ||
+      current === '/dashboard/roulette' ||
+      current === '/dashboard/StackBuilder' ||
+      current === '/dashboard/keno' ||
+      current === '/dashboard/double' ||
+      current === '/dashboard/toss' ||
+      current === '/dashboard/slots' ||
+      current === '/dashboard/mines' ||
+      current === '/dashboard/plinko'
     );
   }
 

@@ -183,14 +183,26 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
   isTreasurePickRoute(): boolean {
     const current = this.router.url;
     return (
-      current === '/dashboard/TreasurePick' ||
+      current === '/dashboard/treasure-pick' ||
+      current === '/dashboard/stack-builder' ||
+      current === '/dashboard/ace-win' ||
+      current === '/dashboard/card-brag-3' ||
+      current === '/dashboard/lucky-trigger' ||
+      current === '/dashboard/sum-dice' ||
+      current === '/dashboard/cashbull' ||
+      current === '/dashboard/slot-777' ||
+      current === '/dashboard/joker-777' ||
+      current === '/dashboard/space-hunt' ||
+      current === '/dashboard/aviator' ||
       current === '/dashboard/StackBuilder' ||
-      current === '/dashboard/Avatar' ||
-      current === '/dashboard/Baccaret' ||
-      current === '/dashboard/Keno' ||
-      current === '/dashboard/Roulette' ||
-      current === '/dashboard/Mines' ||
-      current === '/dashboard/Plinko'
+      current === '/dashboard/baccarat' ||
+      current === '/dashboard/roulette' ||
+      current === '/dashboard/mines' ||
+      current === '/dashboard/plinko' ||
+      current === '/dashboard/keno' ||
+      current === '/dashboard/double' ||
+      current === '/dashboard/toss' ||
+      current === '/dashboard/slots'
     );
   }
 
