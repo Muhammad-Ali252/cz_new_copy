@@ -6,6 +6,7 @@ import {
   Output,
   OnDestroy,
   Input,
+  HostListener,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GuideStep, SpinnerSegment } from '../../Interfaces/interfaces';
@@ -693,12 +694,26 @@ export class SpinnerComponent implements OnInit, OnDestroy {
   isBalanceSufficient: boolean = false;
 
   walletType: 'wallet' | 'bonus' = 'wallet';
+  walletDropdownOpen = false;
   private bonusWalletBalance: number = 0;
 
-  onWalletTypeChange(event: Event): void {
-    const value = (event.target as HTMLSelectElement).value;
-    this.walletType = value === 'bonus' ? 'bonus' : 'wallet';
+  toggleWalletDropdown(): void {
+    this.walletDropdownOpen = !this.walletDropdownOpen;
+  }
+
+  selectWalletType(type: 'wallet' | 'bonus'): void {
+    this.walletType = type;
+    this.walletDropdownOpen = false;
     this.updateSegmentValues();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClickForWalletDropdown(event: MouseEvent): void {
+    if (!this.walletDropdownOpen) return;
+    const target = event.target as HTMLElement;
+    if (!target.closest('.wallet-type-dropdown-wrap')) {
+      this.walletDropdownOpen = false;
+    }
   }
 
   private get currentModeBalance(): number {

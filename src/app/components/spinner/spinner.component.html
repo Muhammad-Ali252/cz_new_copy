@@ -111,17 +111,43 @@
     </div>
 
     <div class="wallet-type-control">
-      <label for="walletTypeSelect" class="stat-card-label">Bet From</label>
-      <select
-        id="walletTypeSelect"
-        class="wallet-type-select"
-        [value]="walletType"
-        (change)="onWalletTypeChange($event)"
-        [disabled]="freeSpinAvailable"
-      >
-        <option value="wallet">Wallet</option>
-        <option value="bonus">Bonus Wallet</option>
-      </select>
+      <p class="stat-card-label">Bet From</p>
+      <div class="wallet-type-dropdown-wrap">
+        <button
+          type="button"
+          class="wallet-type-toggle"
+          [class.open]="walletDropdownOpen"
+          [disabled]="freeSpinAvailable"
+          (click)="toggleWalletDropdown()"
+        >
+          <span>{{ walletType === 'bonus' ? 'Bonus Wallet' : 'Wallet' }}</span>
+          <svg
+            class="wallet-type-caret"
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+        <ul class="wallet-type-list" *ngIf="walletDropdownOpen">
+          <li
+            [class.active]="walletType === 'wallet'"
+            (click)="selectWalletType('wallet')"
+          >
+            Wallet
+          </li>
+          <li
+            [class.active]="walletType === 'bonus'"
+            (click)="selectWalletType('bonus')"
+          >
+            Bonus Wallet
+          </li>
+        </ul>
+      </div>
     </div>
 
     <div class="pay-banner">
