@@ -1225,6 +1225,27 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   tipAmount: number = 0;
   accountInfo: string = '';
   platformFeePercentage: number = 0;
+  private readonly emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  private isEmailFormat(value: string): boolean {
+    return !!value && this.emailPattern.test(value.trim());
+  }
+
+  get isPaypalMethod(): boolean {
+    return this.selectedWithdrawMethod?.name === 'Paypal';
+  }
+
+  get accountTitleHasEmailError(): boolean {
+    return !this.isPaypalMethod && this.isEmailFormat(this.accountInfo);
+  }
+
+  get accountNameHasEmailError(): boolean {
+    return !this.isPaypalMethod && this.isEmailFormat(this.Customertag);
+  }
+
+  get hasWithdrawEmailError(): boolean {
+    return this.accountTitleHasEmailError || this.accountNameHasEmailError;
+  }
 
   getTransactionFee() {
     this.apiCallService
@@ -1277,6 +1298,14 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     ) {
       this.toastr.info(
         'Please enter a valid amount and provide account details.',
+        'Validation',
+      );
+      return;
+    }
+
+    if (this.hasWithdrawEmailError) {
+      this.toastr.error(
+        'Email address is not allowed in this field.',
         'Validation',
       );
       return;

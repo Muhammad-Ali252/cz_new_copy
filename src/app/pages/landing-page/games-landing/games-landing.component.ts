@@ -600,7 +600,23 @@ export class GamesLandingComponent implements AfterViewInit {
   }
   // Games that carry the HOT tag, shown again in their own section below all games
   get hotGames() {
-    return this.filteredGames.filter((game: any) => !!game.isHot);
+    return [
+      ...this.filteredGames.filter((game: any) => !!game.isHot),
+      ...this.quickGames.filter((game: any) => !game.hidden && !!game.isHot),
+    ];
+  }
+
+  // Shared card click: instant games open their own route/lobby, panel games go through the Add Player / credentials flow
+  playGame(game: any) {
+    if (this.quickGames.includes(game)) {
+      if (game.maintenance) {
+        this.errorHandling.showAlert('warning', 'Game is under update!. Please try again later.');
+        return;
+      }
+      this.redirectTo(game);
+      return;
+    }
+    this.OnPlayNow(game);
   }
 
   // Tell the sidebar whether to show the "Hot Games" tab

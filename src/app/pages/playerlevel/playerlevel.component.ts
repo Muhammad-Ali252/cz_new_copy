@@ -20,10 +20,14 @@ interface LevelData {
   maxredeemamount: string;
   LevelProgressPercentage?: number;
   RedeemPercentageOnBonusWallet?: number;
+  // Withdraw limit reset fee % per attempt, set per level in admin
+  ResetFees?: { AttemptNumber: number; LimitResetFee: number }[];
+  LimitResetText?: string;
 
   // UI-only fields mapped by index
   Icon?: string;
   CardClass?: string;
+  WithdrawFee?: string;
 
   // Dynamic payment fields coming from the API
   Zelle: number;
@@ -146,6 +150,13 @@ export class PlayerlevelComponent implements OnInit, OnDestroy {
     card.style.setProperty('--ry', `0deg`);
   }
 
+  // Same rule as Gilded: top level 0%, the two levels below it 1%, every other level 3%
+  private computeWithdrawFee(index: number, totalLevels: number): string {
+    if (index === totalLevels - 1) return '0%';
+    if (index === totalLevels - 2 || index === totalLevels - 3) return '1%';
+    return '3%';
+  }
+
   private getCustomerLevel(): void {
     this.isLoading.set(true);
     const customerId = localStorage.getItem('customerId');
@@ -169,7 +180,12 @@ export class PlayerlevelComponent implements OnInit, OnDestroy {
             const mappedLevels = data.levels.map((level, index) => ({
               ...level,
               Icon: this.gamingIcons[index % this.gamingIcons.length],
-              CardClass: this.themeClasses[index % this.themeClasses.length]
+              CardClass: this.themeClasses[index % this.themeClasses.length],
+              WithdrawFee: this.computeWithdrawFee(index, data.levels.length),
+              // e.g. "15/25/30%"; default rule (15% x reset number, max 3) when the level has no fees set
+              LimitResetText: level.ResetFees?.length
+                ? level.ResetFees.map((f) => f.LimitResetFee).join('/') + '%'
+                : '15/30/45%'
             }));
 
             this.levels.set(mappedLevels);

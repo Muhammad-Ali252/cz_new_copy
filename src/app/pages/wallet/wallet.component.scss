@@ -2096,6 +2096,15 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   color: #475569;
 }
 
+.withdraw-input.input-error {
+  border-color: #ef4444;
+}
+
+.withdraw-input.input-error:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
 .withdraw-file-drop {
   background: rgba(255, 255, 255, 0.02);
   border: 1px dashed #334155;
@@ -2224,6 +2233,17 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .withdraw-submit:hover {
   filter: brightness(1.06);
   transform: translateY(-1px);
+}
+
+.withdraw-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.withdraw-submit:disabled:hover {
+  filter: none;
+  transform: none;
 }
 
 @media (max-width: 520px) {
