@@ -1042,7 +1042,11 @@
                 : 'Enter account title'
             "
             class="withdraw-input"
+            [class.input-error]="accountTitleHasEmailError"
           />
+          <div class="field-err" *ngIf="accountTitleHasEmailError">
+            Email address is not allowed in this field.
+          </div>
         </div>
 
         <div class="withdraw-field">
@@ -1052,7 +1056,11 @@
             [(ngModel)]="Customertag"
             placeholder="Full Name"
             class="withdraw-input"
+            [class.input-error]="accountNameHasEmailError"
           />
+          <div class="field-err" *ngIf="accountNameHasEmailError">
+            Email address is not allowed in this field.
+          </div>
         </div>
 
         <div class="withdraw-field">
@@ -1116,6 +1124,7 @@
         <button
           type="button"
           class="withdraw-submit"
+          [disabled]="hasWithdrawEmailError"
           (click)="createWithdrawRequest()"
         >
           <fa-icon [icon]="faCheck"></fa-icon> SUBMIT WITHDRAWAL
