@@ -1,0 +1,358 @@
+<!-- Top level on purpose: position:fixed is unreliable inside the game's own containers (filters/overflow). -->
+<app-game-back-button gameCode="JOKER777"></app-game-back-button>
+<div style="position:fixed; top:6px; right:8px; z-index:100; transform:scale(0.8); transform-origin:top right;">
+  <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="JOKER777" gameName="Joker 777" [customerId]="customerId"
+    (balanceChanged)="balance = $event"></app-game-wallet-panel>
+</div>
+<div class="rotate-device-overlay">
+  <div class="rotate-phone-anim">📱</div>
+  <div class="rotate-msg-title">PLEASE ROTATE YOUR DEVICE</div>
+  <div class="rotate-msg-sub">Play in Landscape mode for full experience!</div>
+</div>
+
+<div class="slot-machine-screen">
+  
+  <div class="loading-screen-overlay" *ngIf="isLoading" (click)="isReadyToStart ? enterGame() : null">
+    <div class="loading-bg-art"></div>
+    <div class="loading-vignette"></div>
+
+    <div class="loading-content-center">
+      <div class="loading-logo-box">
+        <span class="joker-logo-main">joker <span class="gold-star">★</span> 777</span>
+      </div>
+
+      <div class="loader-track-wrap" *ngIf="!isReadyToStart">
+        <div class="loader-track-bar">
+          <div class="loader-fill-bar" [style.width.%]="loadingProgress"></div>
+        </div>
+        <div class="loader-stats-text">
+          <span class="loader-label">LOADING JOKER CASINO...</span>
+          <span class="loader-percentage">{{ loadingProgress }}%</span>
+        </div>
+      </div>
+
+      <button *ngIf="isReadyToStart" (click)="enterGame()" class="tap-to-play-btn">
+        <span>TAP TO START</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="circus-bg-wrapper">
+    <div class="game-bg-art"></div>
+    <div class="circus-arena-glow"></div>
+  </div>
+
+  <!-- Top bar: just the balance, top-right (the old fake jackpot banner was removed) -->
+  <header class="top-balance-header">
+    <div class="top-balance-pill">
+      <span class="tb-label">BALANCE</span>
+      <span class="tb-val">${{ balance.toFixed(2) }}</span>
+    </div>
+  </header>
+
+  <!-- MIDDLE GAME ARENA -->
+  <main class="middle-game-board">
+    
+    <div class="machine-stage-wrapper">
+      
+     <img src="https://ideploy.pages.dev/assets/frame.png" 
+     alt="Slot Frame" 
+     class="frame-bg-image" 
+     (error)="$any($event.target).src = 'https://ideploy.pages.dev/assets/reel.png'" />
+
+      <!-- EXACT 3-ROW VIEWPORT -->
+      <div class="reels-stage-window" #reelsContainer>
+        
+        <!-- CENTER PAYLINE REFERENCE -->
+        <div class="center-payline-guide"></div>
+        <div *ngIf="winLineActive" class="single-payline-glow"></div>
+
+        <!-- REEL 1 -->
+        <div class="reel-column-box">
+          <div class="reel-strip" 
+               [class.motion-blur]="reels[0].state === 'spinning' || reels[0].state === 'stopping'"
+               [style.transform]="'translate3d(0, ' + reels[0].offsetY + 'px, 0)'">
+            <div *ngFor="let item of reels[0].visibleSymbols; let idx = index" 
+                 class="symbol-cell-item"
+                 [ngClass]="'cell-row-' + idx"
+                 [style.height.px]="itemHeightPx"
+                 [class.win-pulse]="winLineActive && idx === 1">
+              <ng-container *ngTemplateOutlet="symRenderer; context: { item: item, isWin: winLineActive && idx === 1 }"></ng-container>
+            </div>
+          </div>
+        </div>
+
+        <!-- REEL 2 -->
+        <div class="reel-column-box">
+          <div class="reel-strip" 
+               [class.motion-blur]="reels[1].state === 'spinning' || reels[1].state === 'stopping'"
+               [style.transform]="'translate3d(0, ' + reels[1].offsetY + 'px, 0)'">
+            <div *ngFor="let item of reels[1].visibleSymbols; let idx = index" 
+                 class="symbol-cell-item"
+                 [ngClass]="'cell-row-' + idx"
+                 [style.height.px]="itemHeightPx"
+                 [class.win-pulse]="winLineActive && idx === 1">
+              <ng-container *ngTemplateOutlet="symRenderer; context: { item: item, isWin: winLineActive && idx === 1 }"></ng-container>
+            </div>
+          </div>
+        </div>
+
+        <!-- REEL 3 -->
+        <div class="reel-column-box">
+          <div class="reel-strip" 
+               [class.motion-blur]="reels[2].state === 'spinning' || reels[2].state === 'stopping'"
+               [style.transform]="'translate3d(0, ' + reels[2].offsetY + 'px, 0)'">
+            <div *ngFor="let item of reels[2].visibleSymbols; let idx = index" 
+                 class="symbol-cell-item"
+                 [ngClass]="'cell-row-' + idx"
+                 [style.height.px]="itemHeightPx"
+                 [class.win-pulse]="winLineActive && idx === 1">
+              <ng-container *ngTemplateOutlet="symRenderer; context: { item: item, isWin: winLineActive && idx === 1 }"></ng-container>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="bottom-control-bar">
+    <div class="console-body-frame">
+      
+      <div class="console-left-group">
+        <!-- INFO BUTTON -->
+        <div class="btn-pocket-socket round-socket">
+          <button (click)="toggleInfoModal()" class="exact-round-cyan-btn" title="Paytable & Rules">
+            <span class="info-letter-icon">i</span>
+          </button>
+        </div>
+
+        <div class="exact-balance-cluster">
+          <div class="exact-lines-badge">
+            <span class="lines-num">1</span>
+            <span class="lines-txt">LINES</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="console-center-group">
+        <div class="exact-goodluck-banner" [class.win-pulse-glow]="winLineActive">
+          <span class="goodluck-txt">{{ statusText }}</span>
+        </div>
+      </div>
+
+      <div class="console-right-group">
+        <div class="exact-total-pay-module">
+          <button (click)="decreaseBet()" [disabled]="isSpinning" class="stepper-cyan-btn minus-btn">-</button>
+          <div class="total-pay-display">
+            <span class="total-pay-title">TOTAL PAY</span>
+            <div style="display:flex;align-items:center;gap:4px;width:100%">
+              <app-bet-half-double kind="half" [disabled]="isSpinning || isDevToolsOpen" (pressed)="halveBet()"></app-bet-half-double>
+              <input type="number" inputmode="decimal" step="any" class="total-pay-num" style="background:transparent;border:0;outline:none;flex:1;width:100%;min-width:0;text-align:center;font:inherit;color:inherit;padding:0" [value]="bet.toFixed(2)" (change)="onBetInput($event)" [disabled]="isSpinning || isDevToolsOpen" />
+              <app-bet-half-double kind="double" [disabled]="isSpinning || isDevToolsOpen" (pressed)="doubleBet()"></app-bet-half-double>
+            </div>
+          </div>
+          <button (click)="increaseBet()" [disabled]="isSpinning" class="stepper-cyan-btn plus-btn">+</button>
+        </div>
+
+        <div class="btn-pocket-socket spin-socket">
+          <button 
+  (click)="spin()" 
+  [disabled]="isSpinning || balance < bet || isDevToolsOpen" 
+  [class.opacity-50]="isDevToolsOpen"
+  [class.pointer-events-none]="isDevToolsOpen"
+  class="exact-spin-button">
+  <span class="spin-label-main">SPIN</span>
+</button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+</div>
+
+<!-- PAYTABLE / GAME INFO MODAL (ENGLISH) -->
+<div *ngIf="showInfoModal" class="info-modal-backdrop" (click)="closeInfoModal()">
+  <div class="info-modal-card" (click)="$event.stopPropagation()">
+    <header class="info-modal-header">
+      <div class="header-title-wrap">
+        <span class="info-title-icon">🎰</span>
+        <h2 class="info-modal-title">PAYTABLE & GAME RULES</h2>
+      </div>
+      <button class="info-close-btn" (click)="closeInfoModal()">✕</button>
+    </header>
+
+    <div class="info-modal-body">
+      
+      <!-- HOW TO WIN SECTION -->
+      <section class="info-section line-rules-box">
+        <h3 class="section-title">📍 HOW & WHERE TO WIN</h3>
+        <p class="section-desc">
+          This game features <strong class="highlight-cyan">1 ACTIVE CENTER PAYLINE</strong> (the middle horizontal row).
+          Wins are evaluated across all 3 reels on the center payline only. Top and bottom rows do not trigger line payouts.
+        </p>
+        <div class="payline-visual-preview">
+          <div class="preview-row inactive">Row 1 (Top) — Inactive</div>
+          <div class="preview-row active-payline">
+            <span class="payline-tag">⭐ ACTIVE CENTER PAYLINE ⭐</span>
+          </div>
+          <div class="preview-row inactive">Row 3 (Bottom) — Inactive</div>
+        </div>
+      </section>
+
+      <!-- PAYTABLE LIST -->
+      <section class="info-section">
+        <div class="paytable-header-row">
+          <h3 class="section-title">💰 WIN MULTIPLIERS & PAYTABLE</h3>
+          <span class="current-bet-tag">CURRENT BET: ${{ bet.toFixed(2) }}</span>
+        </div>
+
+        <div class="paytable-grid">
+          
+          <!-- WILD -->
+          <div class="paytable-row-card wild-card">
+            <div class="sym-thumb">
+              <img src="https://ideploy.pages.dev/assets/wild.png" alt="WILD" />
+            </div>
+            <div class="sym-details">
+              <div class="sym-name">3x WILD</div>
+              <div class="sym-note">Highest payout & substitutes for any BAR</div>
+            </div>
+            <div class="sym-payout">
+              <span class="x-badge">55.5x</span>
+              <span class="cash-val">${{ getCalculatedPayout(5.00) }}</span>
+            </div>
+          </div>
+
+          <!-- 7 BAR -->
+          <div class="paytable-row-card">
+            <div class="sym-thumb">
+              <img src="https://ideploy.pages.dev/assets/7bar.png" alt="7 BAR" />
+            </div>
+            <div class="sym-details">
+              <div class="sym-name">3x 7-BAR</div>
+              <div class="sym-note">3 matching 7-BAR symbols</div>
+            </div>
+            <div class="sym-payout">
+              <span class="x-badge">33.3x</span>
+              <span class="cash-val">${{ getCalculatedPayout(3.00) }}</span>
+            </div>
+          </div>
+
+          <!-- BAR 2 -->
+          <div class="paytable-row-card">
+            <div class="sym-thumb">
+              <img src="https://ideploy.pages.dev/assets/bar2.png" alt="BAR 2" />
+            </div>
+            <div class="sym-details">
+              <div class="sym-name">3x DOUBLE BAR</div>
+              <div class="sym-note">3 matching Double BAR symbols</div>
+            </div>
+            <div class="sym-payout">
+              <span class="x-badge">16.6x</span>
+              <span class="cash-val">${{ getCalculatedPayout(1.50) }}</span>
+            </div>
+          </div>
+
+          <!-- BAR 1 -->
+          <div class="paytable-row-card">
+            <div class="sym-thumb">
+              <img src="https://ideploy.pages.dev/assets/bar1.png" alt="BAR 1" />
+            </div>
+            <div class="sym-details">
+              <div class="sym-name">3x SINGLE BAR</div>
+              <div class="sym-note">3 matching Single BAR symbols</div>
+            </div>
+            <div class="sym-payout">
+              <span class="x-badge">8.3x</span>
+              <span class="cash-val">${{ getCalculatedPayout(0.75) }}</span>
+            </div>
+          </div>
+
+          <!-- ANY BAR -->
+          <div class="paytable-row-card anybar-card">
+            <div class="sym-thumb-combo">
+              <img src="https://ideploy.pages.dev/assets/bar1.png" alt="BAR1" />
+              <img src="https://ideploy.pages.dev/assets/bar2.png" alt="BAR2" />
+              <img src="https://ideploy.pages.dev/assets/7bar.png" alt="7BAR" />
+            </div>
+            <div class="sym-details">
+              <div class="sym-name">ANY 3 BARS</div>
+              <div class="sym-note">Any mixed combination of BAR symbols</div>
+            </div>
+            <div class="sym-payout">
+              <span class="x-badge">5.0x</span>
+              <span class="cash-val">${{ getCalculatedPayout(0.45) }}</span>
+            </div>
+          </div>
+
+          <!-- JOKER NOTE -->
+          <div class="paytable-row-card joker-card">
+            <div class="sym-thumb">
+              <img src="https://ideploy.pages.dev/assets/joker.png" alt="JOKER" />
+            </div>
+            <div class="sym-details">
+              <div class="sym-name">JOKER (BLOCKER)</div>
+              <div class="sym-note">Joker on the center payline blocks the win (No Payout)</div>
+            </div>
+            <div class="sym-payout">
+              <span class="x-badge zero-badge">0x</span>
+              <span class="cash-val">$0.00</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="info-modal-footer">
+      <button class="info-done-btn" (click)="closeInfoModal()">GOT IT</button>
+    </footer>
+  </div>
+</div>
+
+<!-- INSPECT CLOSED / RESTART REQUIRED MODAL -->
+<div *ngIf="showInspectClosedModal" class="inspect-closed-backdrop">
+  <div class="inspect-closed-card">
+    <div class="icon-wrap">
+      <span>🔄</span>
+    </div>
+
+    <h2 class="modal-title">INSPECTION CLOSED</h2>
+    <p class="modal-sub">Security session has expired because DevTools were opened.</p>
+
+    <div class="info-box">
+      <span>⚠️ Please reopen / reload the game to continue playing securely.</span>
+    </div>
+
+    <button class="reload-btn" (click)="restartGameAfterInspect()">
+      OPEN GAME AGAIN
+    </button>
+  </div>
+</div>
+
+<ng-template #symRenderer let-item="item" let-isWin="isWin">
+  <div *ngIf="item === 'bar1'" class="sym-png-container" [class.symbol-winning-glow]="isWin">
+    <img src="https://ideploy.pages.dev/assets/bar1.png" alt="BAR 1" class="sym-png-img" />
+  </div>
+
+  <div *ngIf="item === 'bar2'" class="sym-png-container" [class.symbol-winning-glow]="isWin">
+    <img src="https://ideploy.pages.dev/assets/bar2.png" alt="BAR 2" class="sym-png-img" />
+  </div>
+
+  <div *ngIf="item === '7bar'" class="sym-png-container" [class.symbol-winning-glow]="isWin">
+    <img src="https://ideploy.pages.dev/assets/7bar.png" alt="7 BAR" class="sym-png-img" />
+  </div>
+
+  <div *ngIf="item === 'wild'" class="sym-png-container" [class.symbol-winning-glow]="isWin">
+    <img src="https://ideploy.pages.dev/assets/wild.png" alt="WILD" class="sym-png-img" />
+  </div>
+
+  <div *ngIf="item === 'joker'" class="sym-png-container">
+    <img src="https://ideploy.pages.dev/assets/joker.png" alt="JOKER" class="sym-png-img joker-sym-img" />
+  </div>
+</ng-template>

@@ -1,12 +1,14 @@
 <div class="game-shell">
 <div class="game-wrapper">
-  <div class="w-full mb-3">
+  <div class="w-full mb-3 flex items-center justify-between flex-wrap gap-2">
     <button (click)="goBack()" class="back-btn flex items-center gap-2 px-3 py-2 rounded-xl">
       <svg fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="#2ee4e8" class="w-5 h-5">
         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
       </svg>
       Back
     </button>
+    <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="STACKBUILDER" gameName="Stack Builder" [customerId]="customerId"
+                            (balanceChanged)="gameState.balance.set($event)"></app-game-wallet-panel>
   </div>
   <!-- HUD -->
   <header class="hud">
@@ -29,7 +31,7 @@
 
     <div class="hud-stat best">
       <span class="label">Balance</span>
-      <span class="value">{{ getRoundedBalance() }}</span>
+      <span class="value">{{ gameState.balance() | number:'1.0-2' }}</span>
     </div>
   </header>
 
@@ -39,8 +41,6 @@
       class="game-canvas"
       #gameCanvas
       (pointerdown)="onCanvasTap()"
-      (touchstart)="onCanvasTap()"
-      (click)="onCanvasTap()"
     ></canvas>
 
     <!-- MENU -->
@@ -49,20 +49,23 @@
       <p class="menu-sub">Precision · Stability · Height</p>
 
       <div class="bet-panel">
-        <p class="bet-balance">Wallet: {{getRoundedBalance() }}</p>
+        <p class="bet-balance">Wallet: {{ gameState.balance() | number:'1.0-2' }}</p>
         <label class="bet-label" for="betInput">Bet</label>
-        <input
-          id="betInput"
-          class="bet-input"
-          type="number"
-          inputmode="numeric"
-          pattern="[0-9]*"
-          min="1"
-          step="1"
-          [value]="betAmount"
-          (keydown)="onBetKeyDown($event)"
-          (input)="onBetInput($event)"
-        />
+        <div style="display:flex;align-items:center;gap:6px;justify-content:center">
+          <app-bet-half-double kind="half" (pressed)="halveBet()"></app-bet-half-double>
+          <input
+            id="betInput"
+            class="bet-input"
+            type="number"
+            [attr.min]="limits.minBet"
+            [attr.max]="limits.maxBet"
+            [attr.step]="limits.minBet < 1 ? limits.minBet : 1"
+            [value]="betAmount"
+            (input)="onBetInput($event)"
+            (change)="onBetCommit($event)"
+          />
+          <app-bet-half-double kind="double" (pressed)="doubleBet()"></app-bet-half-double>
+        </div>
       </div>
 
       <button class="btn-play play-button" (click)="startFromMenu()">Start Building</button>
@@ -104,4 +107,9 @@
   </div>
 
 </div>
+
+<app-devtools-guard-modal
+  [visible]="showDevToolsWarningModal"
+  (dismissed)="closeDevToolsWarningModal()">
+</app-devtools-guard-modal>
 </div>

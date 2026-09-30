@@ -1,0 +1,670 @@
+<div class="fixed inset-0 w-full h-full h-[100dvh] text-neutral-100 flex flex-col justify-between items-center font-sans select-none antialiased p-2 overflow-hidden touch-none overscroll-none"
+     style="background: url('https://iideployed.pages.dev/assets/shootbg.jpg') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw; image-rendering: -webkit-optimize-contrast; image-rendering: high-quality;">
+
+  <!-- Top level on purpose: position:fixed is unreliable inside the game's own containers (filters/overflow). -->
+  <div style="position:fixed; top:6px; right:8px; z-index:100; transform:scale(0.75); transform-origin:top right;">
+    <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="LUCKYTRIGGER" gameName="Lucky Trigger" [customerId]="customerId"
+      (balanceChanged)="balance.set($event)"></app-game-wallet-panel>
+  </div>
+
+  <div class="pt-0.5 shrink-0"></div>
+  <!-- ========================================================= -->
+  <!-- 1. FULLSCREEN PROMINENT 3D LOADER (MASSIVE LOGO OVERLAY)  -->
+  <!-- ========================================================= -->
+  <div *ngIf="isLoading()" 
+       class="fixed inset-0 w-screen h-screen h-dvh z-[99999999] flex flex-col items-center justify-between p-6 sm:p-10 select-none overflow-hidden"
+       style="background: url('https://iideployed.pages.dev/assets/shootbg.jpg') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw; image-rendering: -webkit-optimize-contrast; image-rendering: high-quality;">
+
+    <!-- Subtle Ambient Vignette -->
+    <div class="absolute inset-0 bg-radial from-transparent via-black/10 to-black/60 pointer-events-none"></div>
+
+    <!-- Top Spacer -->
+    <div class="w-full relative z-10"></div>
+
+    <!-- Center Content Area -->
+    <div class="flex flex-col items-center text-center max-w-4xl w-full relative z-10 my-auto" style="gap: 28px;">
+      
+      <!-- MASSIVE 3D FLOATING LOGO -->
+      <div class="relative flex items-center justify-center w-full" style="perspective: 1200px;">
+        <div class="absolute inset-0 rounded-full bg-amber-500/25 blur-3xl transform scale-125 pointer-events-none"></div>
+
+        <div class="relative w-[85vw] max-w-lg sm:max-w-xl md:max-w-2xl h-auto flex items-center justify-center transform hover:scale-105 transition-all duration-300"
+             style="transform: rotateX(5deg); transform-style: preserve-3d;">
+          <img src="https://iideployed.pages.dev/assets/lucky-trigger.png" 
+               alt="LUCKY TRIGGER Logo" 
+               class="w-full h-auto max-h-[38vh] sm:max-h-[46vh] object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.95)] drop-shadow-[0_0_40px_rgba(245,158,11,0.6)]" 
+               style="transform: translateZ(40px);" 
+               (error)="$any($event.target).style.display='none'">
+        </div>
+      </div>
+
+      <!-- Tagline -->
+      <p class="text-xs sm:text-sm md:text-base font-mono tracking-[0.4em] text-amber-300 uppercase font-bold drop-shadow-[0_3px_10px_rgba(0,0,0,1)]" style="margin: 0;">
+        TACTICAL ROULETTE SHOOTER
+      </p>
+
+      <!-- Progress Bar (Jab tak 100 na ho) -->
+      <div *ngIf="loadingProgress() < 100" class="w-full max-w-md sm:max-w-lg md:max-w-xl px-4 flex flex-col items-center" style="gap: 12px;">
+        <div class="w-full bg-slate-950/90 border-2 border-[#d4af37]/50 rounded-full h-4 sm:h-5 p-0.5 shadow-2xl overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-[#996515] via-[#d4af37] to-emerald-400 rounded-full transition-all duration-150 ease-out shadow-[0_0_20px_rgba(212,175,55,0.9)]"
+               [style.width.%]="loadingProgress()">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between w-full px-2 font-mono text-xs sm:text-sm drop-shadow-[0_2px_6px_rgba(0,0,0,1)]">
+          <span class="text-neutral-300 tracking-wider font-semibold">LOADING CYLINDER...</span>
+          <span class="text-amber-400 font-bold tracking-widest">{{ loadingProgress() }}%</span>
+        </div>
+      </div>
+
+      <!-- PLAY NOW Button Container -->
+      <div *ngIf="loadingProgress() === 100" class="w-full flex flex-col items-center" style="gap: 16px;">
+        <button (click)="startGame()"
+                class="w-72 sm:w-88 md:w-96 py-4 px-8 rounded-2xl font-serif font-black text-black text-xl sm:text-2xl tracking-widest uppercase bg-gradient-to-r from-[#996515] via-[#d4af37] to-[#ffd700] hover:brightness-110 shadow-[0_0_50px_rgba(212,175,55,0.9)] border-2 border-amber-200 active:scale-95 transition-all duration-150 flex items-center justify-center gap-3 cursor-pointer"
+                style="margin: 0;">
+          <span>PLAY NOW</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        
+        <span class="text-xs sm:text-sm font-mono text-amber-300 uppercase tracking-widest font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,1)]" style="margin: 0;">
+          Chamber Armed • Good Luck!
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Bottom Center: Powered By ATG -->
+    <div class="w-full flex justify-center pb-4 relative z-10">
+      <div class="flex items-center gap-2 px-5 py-2 rounded-full bg-slate-950/90 border border-[#d4af37]/40 shadow-2xl">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-xs sm:text-sm font-mono tracking-widest uppercase text-slate-300">
+          POWERED BY <strong class="text-amber-400 font-bold tracking-wider">ZEVYRO</strong>
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. ACTUAL GAME ELEMENTS                                   -->
+  <!-- ========================================================= -->
+
+  <!-- HEADER BRANDING BAR -->
+  <header class="w-full max-w-xl flex items-center justify-between border-b border-[#d4af37]/30 pb-1.5 pt-0.5 shrink-0 z-20 backdrop-blur-md bg-black/50 px-2 rounded-lg">
+    <div class="flex items-center gap-2">
+      <app-game-back-button gameCode="LUCKYTRIGGER" [inline]="true"></app-game-back-button>
+      <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-black border border-[#d4af37]/40 p-0.5 flex items-center justify-center overflow-hidden">
+        <img src="https://iideployed.pages.dev/assets/lucky-trigger.png" 
+             alt="LUCKY TRIGGER" 
+             class="w-full h-full object-contain" 
+             (error)="$any($event.target).style.display='none'">
+      </div>
+      <div class="flex flex-col">
+        <span class="font-serif font-black text-xs sm:text-sm text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-[#d4af37] to-amber-500 tracking-wider uppercase leading-none">
+          LUCKY TRIGGER
+        </span>
+        <span class="text-[8px] font-mono text-neutral-400 uppercase tracking-widest leading-none mt-0.5">
+          TACTICAL SHOOTER
+        </span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <button (click)="toggleInfoModal()" [disabled]="isDevToolsOpen()" class="text-[8px] font-mono uppercase tracking-widest px-2 py-1 border border-[#d4af37]/30 bg-black/60 text-amber-400 hover:bg-[#d4af37]/20 transition-all rounded disabled:opacity-50">
+        ℹ️ RULES
+      </button>
+      <button (click)="handleToggleMute()" class="p-1 border border-neutral-800 bg-black/60 text-neutral-400 hover:text-amber-400 rounded transition-all">
+        @if (isMuted()) {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 text-neutral-500" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 text-amber-400" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        }
+      </button>
+    </div>
+  </header>
+
+  <main class="w-full max-w-xl flex-1 flex flex-col justify-between min-h-0 overflow-hidden py-1">
+    
+    <!-- 1. TOP BAR -->
+    <div class="shrink-0 w-full z-10">
+      @if (gameState() === 'PLAYING') {
+        <div class="grid grid-cols-3 gap-2 bg-[#0c0c0e]/85 backdrop-blur-md border border-[#d4af37]/30 p-1.5 shadow-xl">
+          <div class="flex flex-col items-center justify-center bg-black/70 py-1 px-1 border border-[#d4af37]/10">
+            <span class="text-[8px] font-mono text-neutral-500 uppercase tracking-widest mb-0.5">AMMO SPENT</span>
+            <span class="text-xs font-black font-mono text-[#d4af37]">{{ currentBulletIndex() }} / 6</span>
+          </div>
+          <div class="flex flex-col items-center justify-center bg-black/70 py-1 px-1 border border-[#d4af37]/10 text-center">
+            <span class="text-[8px] font-mono text-neutral-500 uppercase tracking-widest mb-0.5">MODE</span>
+            <span class="text-[9px] font-black font-mono text-[#d4af37] uppercase tracking-tighter truncate w-full px-1">{{ luckProfile() }}</span>
+          </div>
+          <div class="flex flex-col items-center justify-center bg-black/70 py-1 px-1 border border-[#d4af37]/10">
+            <span class="text-[8px] font-mono text-neutral-500 uppercase tracking-widest mb-0.5">ACCUMULATED</span>
+            <span class="text-xs font-black font-mono text-emerald-400">+${{ roundWinnings().toFixed(2) }}</span>
+          </div>
+        </div>
+      } @else if (gameState() === 'GAMEOVER') {
+        <div class="grid grid-cols-3 gap-2 p-1.5 shadow-xl border bg-[#161205]/90 backdrop-blur-md border-[#d4af37]/40">
+          <div class="flex flex-col items-center justify-center bg-black/75 py-1 px-2 border col-span-2 border-[#d4af37]/15">
+            <span class="text-[8px] font-mono uppercase tracking-widest mb-0.5 text-[#d4af37]">
+              {{ roundWinnings() === 0 ? 'BETTER LUCK' : 'ROUND COMPLETED' }}
+            </span>
+            <span class="text-[10px] font-black font-mono uppercase tracking-widest text-amber-200">
+              {{ roundWinnings() === 0 ? 'NEXT TIME!' : 'SURVIVED & SECURED' }}
+            </span>
+          </div>
+          <div class="flex flex-col items-center justify-center bg-black/75 py-1 px-1 border border-[#d4af37]/15">
+            <span class="text-[8px] font-mono text-neutral-500 uppercase tracking-widest mb-0.5">WINNINGS</span>
+            <span class="text-xs font-black font-mono text-[#d4af37]">${{ roundWinnings().toFixed(2) }}</span>
+          </div>
+        </div>
+      } @else {
+        <div class="grid grid-cols-3 gap-2 bg-[#0c0c0e]/85 backdrop-blur-md border border-[#d4af37]/20 p-1.5 shadow-xl">
+          <div class="flex flex-col items-center justify-center bg-black/70 py-1 px-1 border border-neutral-900">
+            <span class="text-[8px] font-mono text-neutral-500 uppercase tracking-widest mb-0.5">CAPACITY</span>
+            <span class="text-[9px] font-black font-mono text-[#d4af37]/70 uppercase">6 Shots Max</span>
+          </div>
+          <div class="flex flex-col items-center justify-center bg-black/70 py-1 px-1 border border-neutral-900">
+            <span class="text-[8px] font-mono text-neutral-500 uppercase tracking-widest mb-0.5">LAST WINNINGS</span>
+            <span class="text-[9px] font-black font-mono text-[#d4af37]/70 uppercase">
+              {{ roundWinnings() > 0 ? '+$' + roundWinnings().toFixed(2) : 'READY' }}
+            </span>
+          </div>
+          
+          <!-- PROMINENT WALLET + REFILL BUTTON -->
+          <div class="flex flex-col items-center justify-center bg-black/80 py-1 px-1 border border-emerald-500/40 relative">
+            <span class="text-[8px] font-mono text-neutral-400 uppercase tracking-widest mb-0.5">WALLET BALANCE</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-black font-mono text-emerald-400">${{ balance().toFixed(2) }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- 2. CENTER STAGE -->
+    <div class="w-full relative flex flex-col items-center justify-center flex-1 min-h-0 my-1 overflow-hidden">
+      
+      <!-- ENGLISH INFO MODAL POPUP -->
+      @if (showInfoModal()) {
+        <div class="fixed inset-0 flex items-center justify-center z-[110] bg-black/85 backdrop-blur-md p-3">
+          <div class="bg-[#0e0e11] border-2 border-[#d4af37] p-4 max-w-md w-full max-h-[90vh] flex flex-col rounded-xl shadow-[0_0_50px_rgba(212,175,55,0.35)] relative overflow-hidden">
+            
+            <div class="flex items-center justify-between border-b border-[#d4af37]/30 pb-2.5 mb-3 shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="text-base">ℹ️</span>
+                <div>
+                  <h2 class="text-xs font-black font-serif uppercase tracking-[0.15em] text-[#d4af37]">
+                    GAME RULES & PAYTABLE
+                  </h2>
+                  <p class="text-[8px] font-mono text-neutral-400 uppercase tracking-wider">
+                    Payout Multipliers, Risk Profiles & Bonuses
+                  </p>
+                </div>
+              </div>
+              <button 
+                (click)="toggleInfoModal()" 
+                class="w-6 h-6 rounded-full border border-neutral-800 bg-neutral-900/80 text-neutral-400 hover:text-white hover:border-[#d4af37] flex items-center justify-center text-xs font-bold transition-all">
+                ✕
+              </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto space-y-3 pr-1 text-left font-mono text-[10px]">
+              
+              <div class="bg-black/60 border border-[#d4af37]/25 p-2.5 rounded-lg space-y-2">
+                <div class="flex items-center justify-between border-b border-neutral-800/80 pb-1">
+                  <span class="text-[9px] font-bold text-amber-300 uppercase tracking-widest">🎯 TARGET HIT MULTIPLIERS (X-WINS)</span>
+                  <span class="text-[8px] text-neutral-500 uppercase">PER SUCCESSFUL HIT</span>
+                </div>
+                <p class="text-neutral-300 text-[9px] leading-relaxed">
+                  Each bottle hit adds profits calculated from your active bet and bullet multiplier:
+                </p>
+                <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+                  <div class="bg-emerald-950/20 border border-emerald-500/30 p-1.5 rounded flex justify-between items-center">
+                    <span class="text-neutral-400 text-[9px]">Jackpot Hit:</span>
+                    <strong class="text-emerald-400 font-black">+0.70x (+70%)</strong>
+                  </div>
+                  <div class="bg-emerald-950/20 border border-emerald-500/30 p-1.5 rounded flex justify-between items-center">
+                    <span class="text-neutral-400 text-[9px]">High Hit:</span>
+                    <strong class="text-emerald-400 font-black">+0.50x (+50%)</strong>
+                  </div>
+                  <div class="bg-neutral-900 border border-neutral-800 p-1.5 rounded flex justify-between items-center">
+                    <span class="text-neutral-400 text-[9px]">Medium Hit:</span>
+                    <strong class="text-amber-400 font-black">+0.20x (+20%)</strong>
+                  </div>
+                  <div class="bg-neutral-900 border border-neutral-800 p-1.5 rounded flex justify-between items-center">
+                    <span class="text-neutral-400 text-[9px]">Minor Hit:</span>
+                    <strong class="text-amber-400 font-black">+0.02x (+2%)</strong>
+                  </div>
+                  <div class="bg-neutral-900 border border-neutral-800 p-1.5 rounded flex justify-between items-center">
+                    <span class="text-neutral-300 font-black">+0.007x (+0.7%)</span>
+                  </div>
+                  <div class="bg-neutral-900 border border-neutral-800 p-1.5 rounded flex justify-between items-center">
+                    <span class="text-neutral-400 text-[9px]">Micro Hit:</span>
+                    <strong class="text-neutral-300 font-black">+0.005x (+0.5%)</strong>
+                  </div>
+                  <div class="bg-neutral-900 border border-neutral-800 p-1.5 rounded flex justify-between items-center">
+                    <span class="text-neutral-400 text-[9px]">Micro Hit:</span>
+                    <strong class="text-neutral-300 font-black">+0.002x (+0.2%)</strong>
+                  </div>
+                  <div class="bg-neutral-900 border border-neutral-800 p-1.5 rounded flex justify-between items-center">
+                    <span class="text-neutral-400 text-[9px]">Empty Hit:</span>
+                    <strong class="text-neutral-500 font-black">+0.00x (+0%)</strong>
+                  </div>
+                </div>
+                <div class="text-[8px] text-neutral-400 bg-neutral-950/80 p-1.5 border border-neutral-900 rounded">
+                  💡 <strong>Formula:</strong> <code class="text-emerald-400 font-bold">Added Profit = Bet × Multiplier</code> (accumulates per target shattered).
+                </div>
+              </div>
+
+              <div class="bg-gradient-to-r from-amber-950/30 to-black border border-[#d4af37]/40 p-2.5 rounded-lg space-y-1">
+                <div class="flex items-center gap-1.5 text-amber-300 font-bold text-[9px] uppercase tracking-wider">
+                  <span>🏆</span>
+                  <span>PERFECT 6/6 SHOTS BONUS (1.5X BOOST)</span>
+                </div>
+                <p class="text-neutral-300 text-[9px] leading-relaxed">
+                  Hit all <strong>6 targets</strong> in a round without hitting a bomb or missing to receive an automatic <strong class="text-amber-300">1.5X Retention Multiplier</strong> on your total accumulated net winnings!
+                </p>
+              </div>
+
+              <div class="bg-black/60 border border-neutral-800 p-2.5 rounded-lg space-y-2">
+                <span class="text-[9px] font-bold text-neutral-300 uppercase tracking-widest">💰 CASHOUT & RISK PROFILES</span>
+                
+                <div class="space-y-1.5 text-[9px] text-neutral-300">
+                  <div class="flex gap-2">
+                    <span class="text-emerald-400 font-bold shrink-0">💵 Cash Out:</span>
+                    <span>Tap <strong>CASH OUT</strong> anytime after 1 or more hits to lock in and credit your initial Stake + Accumulated Profits.</span>
+                  </div>
+                  <div class="flex gap-2">
+                    <span class="text-amber-400 font-bold shrink-0">🌟 Good Luck (5%):</span>
+                    <span>Zero bombs loaded in the clip. All 6 bullets are 100% safe to fire.</span>
+                  </div>
+                  <div class="flex gap-2">
+                    <span class="text-amber-500 font-bold shrink-0">⚠️ Standard (90%):</span>
+                    <span>1 or 2 bullets in your 6-shot clip are randomly armed with bombs.</span>
+                  </div>
+                  <div class="flex gap-2">
+                    <span class="text-amber-600 font-bold shrink-0">⚠️ Risky 40 (5%):</span>
+                    <span>Each bullet in the clip carries an independent 40% bomb detonation chance.</span>
+                  </div>
+                  <div class="flex gap-2">
+                    <span class="text-red-400 font-bold shrink-0">💥 Bomb Detonation:</span>
+                    <span>Hitting a bottle with a bomb explodes the clip, resulting in an immediate <strong>$0.00 payout</strong> and loss of bet.</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <button 
+              (click)="toggleInfoModal()" 
+              class="w-full mt-3 py-2 bg-gradient-to-r from-[#996515] to-[#d4af37] text-black font-sans font-black uppercase tracking-[0.15em] text-[10px] rounded shadow transition-all hover:brightness-110 active:scale-98 shrink-0">
+              CLOSE & CONTINUE
+            </button>
+
+          </div>
+        </div>
+      }
+
+      @if (viewLeaderboard()) {
+        <div class="w-full max-h-full overflow-y-auto bg-[#0d0d0d]/95 border border-[#d4af37]/30 p-4 shadow-2xl backdrop-blur-md">
+          <div class="flex items-center justify-between mb-4 border-b border-[#d4af37]/20 pb-2">
+            <h2 class="text-sm font-bold tracking-[0.15em] text-[#d4af37] font-serif uppercase">
+              Aureum Leaderboard
+            </h2>
+            @if (sortedEntries().length > 0) {
+              <button (click)="handleResetLeaderboard()" [disabled]="isDevToolsOpen()" class="text-[9px] font-mono text-[#d4af37]/60 hover:text-red-400 transition-colors py-0.5 px-2 border border-[#d4af37]/20 bg-black/50 uppercase disabled:opacity-50">
+                Reset
+              </button>
+            }
+          </div>
+
+          @if (sortedEntries().length === 0) {
+            <div class="py-6 text-center text-neutral-500 text-xs font-mono uppercase tracking-widest">
+              The Leaderboard is Empty
+            </div>
+          } @else {
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#d4af37]/20 text-[9px] font-mono text-[#d4af37]/70 tracking-widest uppercase">
+                    <th class="py-1.5 px-2">Rank</th>
+                    <th class="py-1.5 px-2">Player</th>
+                    <th class="py-1.5 px-2 text-center">Bet</th>
+                    <th class="py-1.5 px-2 text-center">Hits</th>
+                    <th class="py-1.5 px-2 text-right">Winnings</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-neutral-900">
+                  @for (entry of sortedEntries().slice(0, 7); track entry.id) {
+                    <tr [ngClass]="{ 'bg-[#d4af37]/10 text-amber-200 font-semibold border-l border-[#d4af37]': $first, 'text-neutral-300': !$first }" class="text-[11px] font-mono">
+                      <td class="py-2 px-2">#{{ $index + 1 }}</td>
+                      <td class="py-2 px-2 font-serif text-white truncate max-w-[90px]">{{ entry.name }}</td>
+                      <td class="py-2 px-2 text-center text-neutral-400">${{ entry.bet }}</td>
+                      <td class="py-2 px-2 text-center font-bold text-[#d4af37]">{{ entry.score }}</td>
+                      <td class="py-2 px-2 text-right font-semibold text-emerald-400">+${{ entry.winnings.toFixed(2) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+      } @else {
+        <!-- CANVAS ARENA -->
+        <div class="w-full relative flex flex-col items-center justify-center flex-1 min-h-0 overflow-hidden">
+          <div #containerRef class="w-full aspect-[16/9] bg-black/40 backdrop-blur-xs border-2 border-[#d4af37] rounded-none overflow-hidden relative shadow-[0_0_30px_rgba(212,175,55,0.15)] flex items-center justify-center cursor-crosshair touch-none">
+            <canvas #canvasRef id="shooting-canvas" (mousedown)="handleShoot($event)" (touchstart)="handleShoot($event)" class="block w-full h-full aspect-[16/9]"></canvas>
+
+            <div class="absolute top-2 left-2 pointer-events-none flex items-center gap-1 bg-neutral-950/85 border border-[#d4af37]/30 py-1 px-2 text-[9px] font-mono text-[#d4af37] uppercase tracking-widest backdrop-blur-sm">
+              <span>Tap Anywhere to Fire</span>
+            </div>
+          </div>
+
+          <!-- CASHOUT VICTORY POPUP OVERLAY -->
+          @if (showCashoutPopup()) {
+            <div class="fixed inset-0 flex items-center justify-center z-[100] bg-black/80 backdrop-blur-sm px-4">
+              <div [@cashoutModal] class="bg-[#0f0e0b] p-5 max-w-[310px] w-full border-2 border-[#d4af37] shadow-[0_0_50px_rgba(212,175,55,0.4)] flex flex-col items-center text-center rounded-xl relative overflow-hidden">
+                
+                <div class="absolute -top-16 inset-x-0 h-32 bg-gradient-to-b from-[#d4af37]/30 to-transparent blur-xl pointer-events-none"></div>
+
+                <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#996515] to-[#fef08a] p-0.5 shadow-[0_0_25px_rgba(212,175,55,0.6)] mb-3 relative animate-bounce">
+                  <div class="w-full h-full bg-black rounded-full flex items-center justify-center border border-[#d4af37]/40 text-xl">
+                    💰
+                  </div>
+                </div>
+
+                <h2 class="text-sm font-black font-serif uppercase tracking-[0.2em] text-[#d4af37] mb-0.5">
+                  CASHOUT SECURED!
+                </h2>
+                <p class="text-[9px] font-mono text-neutral-400 uppercase tracking-widest mb-4">
+                  PROFILES & WALLET CREDITED
+                </p>
+
+                <div class="w-full bg-black/60 border border-[#d4af37]/25 p-3 rounded-lg space-y-2 mb-4 text-[11px] font-mono">
+                  <div class="flex justify-between items-center border-b border-neutral-800/80 pb-1.5">
+                    <span class="text-neutral-400 uppercase text-[9px] tracking-wider">Stake Returned</span>
+                    <span class="text-neutral-200 font-bold">${{ cashoutDetails().bet.toFixed(2) }}</span>
+                  </div>
+                  <div class="flex justify-between items-center border-b border-neutral-800/80 pb-1.5">
+                    <span class="text-neutral-400 uppercase text-[9px] tracking-wider">Target Hits</span>
+                    <span class="text-[#d4af37] font-bold">{{ cashoutDetails().hits }} Bottles</span>
+                  </div>
+                  <div class="flex justify-between items-center border-b border-neutral-800/80 pb-1.5">
+                    <span class="text-neutral-400 uppercase text-[9px] tracking-wider">Net Profit</span>
+                    <span class="text-emerald-400 font-bold">+${{ cashoutDetails().profits.toFixed(2) }}</span>
+                  </div>
+                  <div class="flex justify-between items-center pt-1 font-extrabold text-xs">
+                    <span class="text-neutral-300 uppercase text-[10px] tracking-widest">TOTAL CREDITED</span>
+                    <span class="text-amber-300 text-sm tracking-wide font-black">${{ cashoutDetails().total.toFixed(2) }}</span>
+                  </div>
+                </div>
+
+                <button 
+                  (click)="closeCashoutPopup()"
+                  class="w-full h-11 bg-gradient-to-r from-[#996515] via-[#d4af37] to-[#996515] text-black font-sans font-black uppercase tracking-[0.15em] text-xs rounded-lg shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all hover:brightness-110 active:scale-[0.98]">
+                  CLAIM & CONTINUE
+                </button>
+              </div>
+            </div>
+          }
+
+          <!-- BOMB EXPLOSION OVERLAY -->
+          @if (isExploding()) {
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-50 overflow-hidden bg-red-950/20 backdrop-blur-xs animate-pulse">
+              <div class="w-full h-full flex flex-col items-center justify-center relative transition-transform" [@shakePhase]="bombPhase()">
+
+                @if (bombPhase() === 'blast') {
+                  <div [@flashAnimation] class="absolute inset-0 bg-gradient-to-br from-white via-orange-500 to-red-700 z-55 mix-blend-screen opacity-90 animate-ping"></div>
+                }
+
+                <div class="relative w-80 h-80 flex items-center justify-center select-none">
+                  <div class="absolute w-72 h-72 rounded-full border-8 border-orange-500/80 shadow-[0_0_80px_rgba(239,68,68,1)] animate-ping"></div>
+                  
+                  <svg viewBox="0 0 400 400" class="w-full h-full drop-shadow-[0_20px_50px_rgba(255,69,0,0.9)]">
+                    <defs>
+                      <radialGradient id="bombCore" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="20%" stop-color="#ffcc00" />
+                        <stop offset="60%" stop-color="#ff3300" />
+                        <stop offset="100%" stop-color="#000000" />
+                      </radialGradient>
+                    </defs>
+                    <circle cx="200" cy="200" r="120" fill="url(#bombCore)" class="animate-pulse" />
+                    @for (s of sparks(); track s.id) {
+                      <circle [attr.cx]="s.x" [attr.cy]="s.y" [attr.r]="s.size * 1.5" [attr.fill]="s.color" [attr.opacity]="s.alpha" />
+                    }
+                  </svg>
+                </div>
+
+                <div class="absolute bottom-12 flex flex-col items-center justify-center text-center z-60">
+                  <span class="px-4 py-1.5 bg-black border-2 border-red-500 text-red-500 font-mono text-xs font-black tracking-widest uppercase shadow-[0_0_30px_rgba(239,68,68,0.8)] animate-bounce">
+                    💥 BOMB EXPLOSION!
+                  </span>
+                </div>
+
+              </div>
+            </div>
+          }
+
+          <!-- GAMEOVER OVERLAY -->
+          @if (gameState() === 'GAMEOVER') {
+            <div class="absolute inset-0 flex items-center justify-center z-50 bg-black/75 backdrop-blur-xs px-4">
+              <div class="bg-[#121214] p-4 max-w-[285px] w-full border border-[#d4af37]/50 shadow-[0_0_30px_rgba(0,0,0,0.8)] flex flex-col gap-3 rounded-sm">
+                
+                @if (roundWinnings() === 0) {
+                  <div class="w-8 h-8 rounded-full bg-red-950/20 border border-red-500/30 flex items-center justify-center mx-auto text-red-500 text-sm font-black">!</div>
+                  <h3 class="text-xs font-black font-serif italic text-red-500 uppercase tracking-[0.15em] text-center leading-tight">BETTER LUCK NEXT TIME</h3>
+                  <p class="text-[8px] font-mono text-center text-neutral-400 uppercase tracking-widest -mt-2">
+                    🚨 {{ gameOverReason() === 'bomb' ? 'HIT A BOMB!' : 'SHOT MISSED!' }}
+                  </p>
+                  
+                  <div class="text-[10px] font-mono text-neutral-400 border-t border-neutral-800/80 pt-2 space-y-1.5 text-left bg-black/40 p-2 border border-neutral-900 rounded-sm">
+                    <div class="flex justify-between"><span class="text-neutral-500">TARGET HITS:</span><strong class="text-[#d4af37]">{{ score() }}</strong></div>
+                    <div class="flex justify-between"><span class="text-neutral-500">SHOTS FIRED:</span><strong class="text-neutral-300">{{ shotsFiredCount() }} / 6</strong></div>
+                    <div class="flex justify-between"><span class="text-neutral-500">LOST BET:</span><strong class="text-red-400">${{ currentBet() }}</strong></div>
+                    <div class="flex justify-between border-t border-neutral-800/60 pt-1 font-bold"><span class="text-neutral-500">PAYOUT:</span><strong class="text-red-500">$0.00</strong></div>
+                  </div>
+                } @else {
+                  <div class="w-8 h-8 rounded-full bg-amber-950/20 border border-[#d4af37]/30 flex items-center justify-center mx-auto text-[#d4af37] text-xs">🏆</div>
+                  
+                  @if (score() === 6) {
+                    <h3 class="text-xs font-black font-serif italic text-amber-400 uppercase tracking-[0.15em] text-center leading-tight">
+                      🏆 PERFECT 6/6 SHOTS!
+                    </h3>
+                    <p class="text-[8px] font-mono text-center text-emerald-400 uppercase tracking-widest -mt-2 font-bold">
+                      🌟 1.5X RETENTION BONUS APPLIED!
+                    </p>
+                  } @else {
+                    <h3 class="text-xs font-black font-serif italic text-[#d4af37] uppercase tracking-[0.15em] text-center leading-tight">
+                      YOU SURVIVED!
+                    </h3>
+                    <p class="text-[8px] font-mono text-center text-neutral-300 uppercase tracking-widest -mt-2">
+                      🎉 {{ gameOverReason() === 'completed' ? 'ROUND COMPLETED!' : 'PRIZES SECURED!' }}
+                    </p>
+                  }
+                  
+                  <div class="text-[10px] font-mono text-neutral-300 border-t border-[#d4af37]/10 pt-2 space-y-1.5 text-left bg-black/40 p-2 border border-neutral-900 rounded-sm">
+                    <div class="flex justify-between"><span class="text-neutral-500">TARGET HITS:</span><strong class="text-[#d4af37]">{{ score() }}</strong></div>
+                    <div class="flex justify-between"><span class="text-neutral-500">SHOTS FIRED:</span><strong class="text-neutral-300">{{ shotsFiredCount() }} / 6</strong></div>
+                    <div class="flex justify-between"><span class="text-neutral-500">BET VALUE:</span><strong class="text-amber-400/80">${{ currentBet() }}</strong></div>
+                    <div class="flex justify-between border-t border-neutral-800/60 pt-1 font-bold text-emerald-400"><span class="text-neutral-500">NET WINNINGS:</span><strong>+${{ roundWinnings().toFixed(2) }}</strong></div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- CLIP DASHBOARD -->
+      @if (gameState() === 'PLAYING' && bullets().length > 0) {
+        <div class="w-full px-1 mt-1 shrink-0">
+          <div class="bg-black/90 border border-[#d4af37]/20 p-1 flex items-center justify-center gap-1 rounded-sm shadow-xl">
+            <span class="text-[8px] font-mono text-neutral-500 uppercase tracking-widest mr-1">Clip:</span>
+            @for (bullet of bullets(); track $index) {
+              <div 
+                [ngClass]="{
+                  'bg-amber-950/40 border-amber-500/30 text-amber-500/80 font-bold': bullet.fired && bullet.isBomb,
+                  'bg-emerald-950/20 border-emerald-500/30 text-emerald-400 font-extrabold': bullet.fired && !bullet.isBomb,
+                  'bg-[#d4af37]/20 border-[#d4af37] text-amber-400 font-black': $index === currentBulletIndex() && !bullet.fired,
+                  'bg-neutral-950 border-neutral-800 text-neutral-600': $index !== currentBulletIndex() && !bullet.fired
+                }"
+                class="flex-1 flex flex-col items-center justify-center py-0.5 border text-[9px] font-mono max-w-[55px] rounded-sm transition-all">
+                <span>{{ bullet.fired ? (bullet.isBomb ? '💥' : bullet.resultText) : 'S' + ($index + 1) }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- 3. BOTTOM CONTROL PANEL -->
+    <div class="shrink-0 w-full flex flex-col z-10">
+      @if (gameState() === 'PLAYING') {
+        <div class="bg-[#0c0c0e]/95 backdrop-blur-md border border-[#d4af37]/30 p-2 flex flex-col gap-1.5 shadow-2xl">
+          <div class="flex justify-between items-center bg-black/80 border border-neutral-900 px-3 py-1 text-[10px] font-mono">
+            <span class="text-neutral-500 uppercase">STAKE IN PLAY: <strong class="text-[#d4af37]">${{ currentBet() }}</strong></span>
+            <span class="text-neutral-500 uppercase">ACCUMULATED: <strong class="text-emerald-400">+${{ roundWinnings().toFixed(2) }}</strong></span>
+          </div>
+          <button 
+            [disabled]="currentBulletIndex() === 0 || isExploding() || isDevToolsOpen()"
+            (click)="handleCashOut()"
+            [class.opacity-50]="isDevToolsOpen()"
+            [class.pointer-events-none]="isDevToolsOpen()"
+            [ngClass]="{
+              'bg-gradient-to-r from-[#996515] to-[#d4af37] text-black border-t border-white/20 shadow-[0_0_20px_rgba(212,175,55,0.2)] active:scale-[0.99] font-black uppercase': currentBulletIndex() > 0 && !isExploding() && !isDevToolsOpen(),
+              'bg-black text-neutral-600 border-neutral-900 cursor-not-allowed font-semibold': currentBulletIndex() === 0 || isExploding() || isDevToolsOpen()
+            }"
+            class="w-full h-11 flex flex-col items-center justify-center border font-sans select-none rounded-none transition-all">
+            <span class="text-[7px] uppercase tracking-[0.12em] font-mono mb-0.5">
+              {{ currentBulletIndex() > 0 ? 'TAP TO SECURE ACCUMULATED PROFITS' : 'FIRE SHOTS TO ACCUMULATE PRIZES' }}
+            </span>
+            <span class="text-xs font-black tracking-widest font-mono">
+              {{ currentBulletIndex() > 0 ? 'CASH OUT $' + (currentBet() + roundWinnings()).toFixed(2) : 'ACTIVE ENGAGEMENT' }}
+            </span>
+          </button>
+        </div>
+      } @else if (gameState() === 'GAMEOVER') {
+        <div class="bg-[#0c0c0e]/95 backdrop-blur-md border border-[#d4af37]/40 p-2 flex flex-col gap-1.5 shadow-2xl">
+          <div class="flex justify-between items-center bg-black/80 border border-neutral-900 px-3 py-1 text-[10px] font-mono text-[#d4af37]">
+            <span class="uppercase font-bold">{{ roundWinnings() === 0 ? 'BET LOST IN RANGE' : 'ROUND COMPLETED' }}</span>
+            <span class="font-bold font-mono" [ngClass]="{'text-red-400': roundWinnings() === 0, 'text-emerald-400': roundWinnings() > 0}">
+              {{ roundWinnings() === 0 ? '-$' + currentBet() + ' LOST' : '+$' + roundWinnings().toFixed(2) + ' WON' }}
+            </span>
+          </div>
+          <button (click)="gameState.set('BETTING')" [disabled]="isDevToolsOpen()" class="w-full h-10 text-[#1c1408] font-sans font-black uppercase tracking-[0.15em] text-xs bg-gradient-to-r from-[#996515] to-[#d4af37] transition-all hover:brightness-105 active:brightness-95 disabled:opacity-50">
+            RETURN TO RANGE BASE
+          </button>
+        </div>
+      } @else {
+        <div class="bg-[#0b0b0d]/95 backdrop-blur-md border border-neutral-900 p-2.5 sm:p-3 flex flex-col gap-2 shadow-2xl rounded-xl">
+          <div class="flex gap-2 items-center justify-between border-b border-neutral-900/60 pb-1">
+            <div class="flex items-center gap-2 flex-1 min-w-0">
+              <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-wider shrink-0">CALLSIGN:</span>
+              <input 
+                type="text" 
+                maxLength="12" 
+                [value]="playerName()" 
+                (input)="updatePlayerName($event)"
+                [disabled]="isDevToolsOpen()"
+                placeholder="AUREUM_X" 
+                class="bg-transparent text-xs font-black text-neutral-200 focus:text-[#d4af37] outline-none w-24 border-b border-transparent focus:border-[#d4af37]/30 font-mono transition-all uppercase truncate" />
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button 
+                (click)="toggleInfoModal()" 
+                [disabled]="isDevToolsOpen()" 
+                class="text-[8px] font-mono uppercase tracking-widest px-2 py-0.5 border border-[#d4af37]/30 bg-black/40 text-amber-400 hover:bg-[#d4af37]/10 transition-all rounded-none flex items-center gap-1 disabled:opacity-50">
+                ℹ️ INFO
+              </button>
+
+              <button (click)="toggleLeaderboardView()" [disabled]="isDevToolsOpen()" [ngClass]="{'bg-[#d4af37] text-black border-[#d4af37] font-black': viewLeaderboard(), 'bg-black/40 text-amber-400 border-[#d4af37]/30': !viewLeaderboard()}" class="text-[8px] font-mono uppercase tracking-widest px-2 py-0.5 border transition-all rounded-none flex items-center gap-1 disabled:opacity-50">
+                🏆 {{ viewLeaderboard() ? 'GAME' : 'LEADERBOARD' }}
+              </button>
+              <button (click)="handleToggleMute()" class="p-0.5 border border-neutral-800 bg-black/40 text-neutral-400 hover:text-amber-400 transition-all flex items-center justify-center rounded-sm">
+                @if (isMuted()) {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3 h-3 text-neutral-500" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                } @else {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3 h-3 text-amber-400" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                }
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="text-[8px] font-extrabold tracking-widest text-neutral-500 uppercase">AMOUNT</span>
+            <div class="flex items-center gap-2">
+              <button (click)="adjustBet(-10)" [disabled]="isDevToolsOpen()" class="bg-[#121214] hover:bg-[#1a1a1f] text-neutral-200 border border-neutral-800/80 rounded-lg h-9 w-12 font-black flex items-center justify-center text-xs transition-transform active:scale-95 disabled:opacity-50">-10</button>
+              <button (click)="adjustBet(-1)" [disabled]="isDevToolsOpen()" class="bg-[#121214] hover:bg-[#1a1a1f] text-neutral-200 border border-neutral-800/80 rounded-lg h-9 w-10 font-black flex items-center justify-center text-xs transition-transform active:scale-95 disabled:opacity-50">-1</button>
+              <div class="flex-1 bg-[#d4af37]/5 border border-[#d4af37]/35 rounded-lg h-9 flex items-center justify-center text-amber-400 font-black text-xs tracking-wide font-mono">
+                <app-bet-half-double kind="half" class="mr-auto ml-1" [disabled]="isDevToolsOpen()" (pressed)="halveBet()"></app-bet-half-double>
+                $<input type="number" inputmode="decimal" step="any" style="background:transparent;border:0;outline:none;width:7ch;min-width:0;text-align:center;font:inherit;color:inherit;padding:0" [value]="currentBet()" (change)="onBetInput($event)" [disabled]="isDevToolsOpen()" />
+                <app-bet-half-double kind="double" class="ml-auto mr-1" [disabled]="isDevToolsOpen()" (pressed)="doubleBet()"></app-bet-half-double>
+              </div>
+              <button (click)="adjustBet(1)" [disabled]="isDevToolsOpen()" class="bg-[#121214] hover:bg-[#1a1a1f] text-neutral-200 border border-neutral-800/80 rounded-lg h-9 w-10 font-black flex items-center justify-center text-xs transition-transform active:scale-95 disabled:opacity-50">+1</button>
+              <button (click)="adjustBet(10)" [disabled]="isDevToolsOpen()" class="bg-[#121214] hover:bg-[#1a1a1f] text-neutral-200 border border-neutral-800/80 rounded-lg h-9 w-12 font-black flex items-center justify-center text-xs transition-transform active:scale-95 disabled:opacity-50">+10</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5 mt-0.5">
+            @for (amt of quickBets; track amt) {
+              @if (amt >= limits.minBet && amt <= limits.maxBet) {
+              <button 
+                (click)="setQuickBet(amt)" 
+                [disabled]="isDevToolsOpen()" 
+                [ngClass]="{ 'bg-[#d4af37]/10 border-[#d4af37]/50 text-amber-400 shadow-[0_0_12px_rgba(212,175,55,0.12)]': currentBet() === amt, 'bg-[#121214] border-neutral-800/80 text-neutral-300': currentBet() !== amt }" 
+                class="h-9 rounded-lg font-black text-xs flex items-center justify-center border transition-all active:scale-95 font-mono disabled:opacity-50">
+                ${{ amt }}
+              </button>
+              }
+            }
+          </div>
+
+          <!-- PLACE BET BUTTON -->
+          <button (click)="handleStartRound()" 
+                  [disabled]="isDevToolsOpen()" 
+                  [class.opacity-50]="isDevToolsOpen()" 
+                  [class.pointer-events-none]="isDevToolsOpen()" 
+                  class="w-full h-11 bg-gradient-to-r from-[#996515] to-[#d4af37] text-black font-sans font-black uppercase tracking-[0.1em] text-xs rounded-xl flex items-center justify-center gap-2 relative transition-all active:scale-[0.99] border-t border-white/25 mt-0.5 shadow-xl">
+            <span>🎯</span>
+            <span>PLACE BET</span>
+            <span class="absolute right-3 bg-black/20 text-[#ffeeb5] px-3 py-0.5 rounded-full text-xs font-black font-mono shadow-inner">
+              ${{ currentBet() }}
+            </span>
+          </button>
+        </div>
+      }
+    </div>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- MODALS SECTION                                           -->
+  <!-- ======================================================== -->
+  @if (showDevToolsWarningModal()) {
+    <div class="inspect-backdrop">
+      <div class="security-card">
+        <div class="warning-icon">⚠️</div>
+        <h2 class="card-title">SECURITY VIOLATION!</h2>
+        <div class="sub-pill">INSPECTION DETECTED</div>
+        <p class="desc-text">Developer Tools / Inspect Element is currently active. Please close all inspect windows to continue playing.</p>
+      </div>
+    </div>
+  }
+
+  @if (showInspectClosedModal()) {
+    <div class="inspect-backdrop">
+      <div class="security-card restart-card">
+        <div class="warning-icon restart-icon">🔄</div>
+        <h2 class="card-title" style="color: #38bdf8;">INSPECTION CLOSED</h2>
+        <div class="sub-pill" style="border-color: #38bdf8; color: #38bdf8;">SESSION EXPIRED</div>
+        <p class="desc-text">Inspect element close kar diya gaya hai. Game ko dobara start karne ke liye reload karein.</p>
+        
+        <button class="reload-action-btn" (click)="restartGameAfterInspect()">
+          OPEN GAME AGAIN
+        </button>
+      </div>
+    </div>
+  }
+
+</div>

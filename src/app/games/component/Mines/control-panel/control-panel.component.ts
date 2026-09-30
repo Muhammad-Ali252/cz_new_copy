@@ -1,5 +1,5 @@
-
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { BetHalfDoubleComponent } from '../../../shared/bet-half-double/bet-half-double.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -17,13 +17,15 @@ export interface GameState {
 @Component({
   selector: 'app-control-panel',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [BetHalfDoubleComponent, CommonModule, FormsModule],
   templateUrl: './control-panel.component.html',
   styleUrl: './control-panel.component.scss'
 })
-export class ControlPanelComponent implements OnInit {
+export class ControlPanelComponent {
   @Input() balance: number = 0;
   @Input() betAmount: number = 0;
+  @Input() minBet: number = 1;
+  @Input() maxBet: number = 1000;
   @Input() numberOfMines: number = 3;
   @Input() gridSize: number = 0;
   @Input() gameState!: GameState;
@@ -36,6 +38,7 @@ export class ControlPanelComponent implements OnInit {
   @Output() cashOut = new EventEmitter<void>();
   @Output() resetGame = new EventEmitter<void>();
   @Output() adjustBet = new EventEmitter<number>();
+  @Output() typedBet = new EventEmitter<number>();
   @Output() setMineCount = new EventEmitter<number>();
   @Output() setSelectionLimit = new EventEmitter<number>();
   @Output() setGridSize = new EventEmitter<number>();
@@ -47,15 +50,20 @@ export class ControlPanelComponent implements OnInit {
         this.compactView = true;
 
   }
-  getRoundedBalance(): number {
-    return Math.floor(this.balance);
-  }
+
   onCashOut() {
     this.cashOut.emit();
   }
 
   onResetGame() {
     this.resetGame.emit();
+  }
+
+  onTypedBet(event: Event) {
+    const input = event.target as HTMLInputElement;
+    this.typedBet.emit(parseFloat(input.value));
+    // the parent snaps the amount into min/max; show whatever it settled on
+    setTimeout(() => (input.value = String(this.betAmount)));
   }
 
   onAdjustBet(amount: number) {
@@ -85,13 +93,11 @@ export class ControlPanelComponent implements OnInit {
   // local compact/expanded state for mobile
   compactView = false;
 
-  ngOnInit(): void {
-    if (typeof window !== 'undefined' && window.innerWidth < 640) {
-      this.compactView = true;
-    }
-  }
-
   toggleCompactView() {
     this.compactView = !this.compactView;
+  }
+
+  trackByIndex(index: number): number {
+    return index;
   }
 }

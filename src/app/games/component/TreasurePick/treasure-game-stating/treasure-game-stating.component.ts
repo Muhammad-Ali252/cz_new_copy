@@ -86,4 +86,8 @@ export class TreasureGameStatingComponent implements OnInit, OnDestroy {
       this.coins = this.coins.filter(c => c.id !== id);
     }, (duration + delay) * 1000 + 300);
   }
+
+  trackByCoinId(index: number, coin: { id: number }): number {
+    return coin.id;
+  }
 }

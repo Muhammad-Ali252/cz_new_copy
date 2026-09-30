@@ -1,0 +1,14 @@
+<div #modalRoot class="dtg-overlay" [style.display]="visible ? 'flex' : 'none'">
+  <div class="dtg-card">
+    <div class="dtg-icon-wrapper">
+      <span class="dtg-icon">⚠️</span>
+    </div>
+    <h2 class="dtg-title">SECURITY VIOLATION!</h2>
+    <div class="dtg-badge">INSPECTION DETECTED</div>
+    <p class="dtg-text">{{ reason }}</p>
+    <div class="dtg-consequence">
+      💥 <span>Inspection tools are strictly prohibited. Close inspect to continue playing.</span>
+    </div>
+    <button class="dtg-btn" (click)="close()">RETURN TO LOBBY</button>
+  </div>
+</div>

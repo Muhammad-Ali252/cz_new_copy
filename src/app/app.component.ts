@@ -56,6 +56,11 @@ import { AddWalletComponent } from './common/add-wallet/add-wallet.component';
 import { UserManualComponent } from './common/user-manual/user-manual.component';
 import { CommonModalComponent } from './common/common-modal/common-modal.component';
 import { PwaInstallService } from './Services/pwa-install.service';
+import { DemoBadgeComponent } from './games/shared/demo-badge/demo-badge.component';
+import { GameGuardService } from './games/shared/devtools-guard/game-guard.service';
+import { GameAvailabilityService } from './games/shared/game-availability.service';
+import { DevToolsGuardModalComponent } from './games/shared/devtools-guard/devtools-guard-modal.component';
+import { DevToolsWarningStateService } from './games/shared/devtools-guard/devtools-warning-state.service';
 // import { FirebaseService } from './Services/firebase.service';
 import Swal from 'sweetalert2';
 declare let fbq: Function;
@@ -81,6 +86,8 @@ declare var gtag: Function;
     FooterComponent,
     UserManualComponent,
     CommonModalComponent,
+    DemoBadgeComponent,
+    DevToolsGuardModalComponent,
   ],
 
   templateUrl: './app.component.html',
@@ -173,13 +180,29 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
 
     if (this.isBrowser) {
       this.handleScreenSize();
+      this.gameAvailability.start();
+      this.gameGuard.start();
     }
   }
+
+  private gameAvailability = inject(GameAvailabilityService);
+  private gameGuard = inject(GameGuardService);
+  readonly devToolsWarning = inject(DevToolsWarningStateService);
   private destroy$ = new Subject<void>();
   private subscription!: Subscription;
 
   isShowBonusBanner(): boolean {
+    if (!this.isBrowser) return false;
+
     const currentUrl = this.router.url;
+    const hasToken = !!localStorage.getItem('token');
+
+    // Never show the signup-bonus promo ticker over a game (or any dashboard screen) -
+    // it's a guest-acquisition banner, not something a logged-in player mid-game should see.
+    if (hasToken || currentUrl.includes('/dashboard')) {
+      return false;
+    }
+
     return (
       currentUrl === '/' ||
       currentUrl.includes('/login') ||
@@ -187,7 +210,16 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     );
   }
   isBonusButton(): boolean {
+    if (!this.isBrowser) return false;
+
     const currentUrl = this.router.url.split('?')[0];
+    const hasToken = !!localStorage.getItem('token');
+
+    // Same rule as isShowBonusBanner(): never float this over a game/dashboard screen.
+    if (hasToken || currentUrl.includes('/dashboard')) {
+      return false;
+    }
+
     return currentUrl === '/';
   }
 
@@ -981,9 +1013,26 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
   isTreasurePickRoute(): boolean {
     const current = this.router.url;
     return (
-      current === '/dashboard/TreasurePick' ||
-      current === '/dashboard/Avaitar' ||
-      current === '/dashboard/Baccaret'
+      current === '/dashboard/treasure-pick' ||
+      current === '/dashboard/stack-builder' ||
+      current === '/dashboard/card-brag-3' ||
+      current === '/dashboard/ace-win' ||
+      current === '/dashboard/lucky-trigger' ||
+      current === '/dashboard/sum-dice' ||
+      current === '/dashboard/space-hunt' ||
+      current === '/dashboard/cashbull' ||
+      current === '/dashboard/joker-777' ||
+      current === '/dashboard/aviator' ||
+      current === '/dashboard/slot-777' ||
+      current === '/dashboard/baccarat' ||
+      current === '/dashboard/roulette' ||
+      current === '/dashboard/StackBuilder' ||
+      current === '/dashboard/keno' ||
+      current === '/dashboard/double' ||
+      current === '/dashboard/toss' ||
+      current === '/dashboard/slots' ||
+      current === '/dashboard/mines' ||
+      current === '/dashboard/plinko'
     );
   }
 

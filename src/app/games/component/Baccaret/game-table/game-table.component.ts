@@ -1,25 +1,34 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { GameToastService } from '../../../../Services/game-toast.service';
 import { CommonModule } from '@angular/common';
 import { BaccaratGameService } from '../../../services/baccarat-game.service';
 import { DeckService } from '../../../services/deck.service';
 import { Hand, GameResult, BetType, GameStats, Card } from '../models/card.model';
 import { CardComponent } from '../card/card.component';
 import { ScoreBoardComponent } from '../score-board/score-board.component';
-import { ToastrModule, ToastrService } from 'ngx-toastr';
+import { ToastrModule } from 'ngx-toastr';
 import { ApiCallService } from '../../../../Services/api-call-service.service';
+import { GAME_EP } from '../../../../Services/game-endpoints';
 import { UtilsService } from '../../../../Services/utils.service';
+import { GameBetLimitsService, BetLimits } from '../../../../Services/game-bet-limits.service';
+import { GameWalletPanelComponent } from '../../../shared/game-wallet-panel/game-wallet-panel.component';
 import { Router } from '@angular/router';
+import { gameLobbyUrl } from '../../../shared/game-account/game-account.config';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-game-table',
   standalone: true,
-  imports: [CommonModule, CardComponent, ScoreBoardComponent, ToastrModule],
+  imports: [CommonModule, CardComponent, ScoreBoardComponent, ToastrModule, GameWalletPanelComponent],
   templateUrl: './game-table.component.html',
   styleUrls: ['./game-table.component.scss'],
   providers: [ApiCallService]
 })
-export class GameTableComponent implements OnInit {
-  readonly MAX_BET = 50;
+export class GameTableComponent implements OnInit, OnDestroy {
+  private toastr = inject(GameToastService).forGame('baccarat');
+  private readonly destroy$ = new Subject<void>();
+  @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
+  customerId: string = '';
   playerHand: Hand = { cards: [], score: 0 };
   bankerHand: Hand = { cards: [], score: 0 };
   gameResult: GameResult | null = null;
@@ -29,33 +38,40 @@ export class GameTableComponent implements OnInit {
   gameMessage = '';
   remainingCards = 52;
   balance = 0;
-  chipValues = [1, 2, 3, 4, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
+  chipValues = [1, 2, 3, 4, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100];
   selectedChip = 1;
+  limits: BetLimits = { minBet: 1, maxBet: 1000 };
   betAmounts = { player: 0, banker: 0, tie: 0 };
   currentBetAmount = 0;
 
   constructor(
     private apiCallService: ApiCallService,
     private utilsService: UtilsService,
+    private betLimits: GameBetLimitsService,
     private router: Router
-    , private toastr: ToastrService
   ) {}
 
 ngOnInit(): void {
+  this.customerId = this.utilsService.getItem('customerId') || '';
   this.preloadCardImages();
-  this.getWalletBalance();
-  this.scrollToTopSmooth();
+  this.betLimits.load('BACCARAT').then(l => {
+    this.limits = l;
+    const chips = [...(l.minBet < 1 ? [l.minBet] : []), ...this.chipValues].filter(c => c <= l.maxBet);
+    this.chipValues = chips.length ? chips : [l.maxBet];
+    if (!this.chipValues.includes(this.selectedChip)) this.selectedChip = this.chipValues[0];
+  });
+}
+
+ngOnDestroy(): void {
+  this.destroy$.next();
+  this.destroy$.complete();
 }
   goBack(): void {
-    this.router.navigate(['/dashboard/home']);
+    this.router.navigateByUrl(gameLobbyUrl('BACCARAT'));
   }
   // --- BETTING LOGIC ---
   selectChip(value: number): void {
     if (this.isGameInProgress) return;
-    if (value > this.MAX_BET) {
-      this.toastr.error(`Maximum bet is $${this.MAX_BET}!`);
-      return;
-    }
     if (value > this.balance) {
       this.toastr.error('Insufficient balance!');
       return;
@@ -65,25 +81,18 @@ ngOnInit(): void {
 trackByCardId(index: number, card: Card): string {
   return card.id;
 }
+
+trackByIndex(index: number): number {
+  return index;
+}
   placeBetOnArea(betType: BetType): void {
     if (this.isGameInProgress) return;
-    // --- NEW CHECK: Only allow one bet type at a time ---
-  const existingBetType = Object.keys(this.betAmounts).find(
-    (key) => this.betAmounts[key as BetType] > 0
-  );
-
-  if (existingBetType && existingBetType !== betType) {
-    this.toastr.warning(`You can only bet on one area at a time! Remove your ${existingBetType} bet first.`);
-    return;
-  }
-  // ----------------------------------------------------
-  
-    if (this.currentBetAmount + this.selectedChip > this.MAX_BET) {
-      this.toastr.error(`Maximum total bet is $${this.MAX_BET}!`);
-      return;
-    }
     if (this.balance < this.selectedChip) {
       this.toastr.error('Insufficient balance!');
+      return;
+    }
+    if (this.currentBetAmount + this.selectedChip > this.limits.maxBet) {
+      this.toastr.warning(`Max bet is ${this.limits.maxBet}`);
       return;
     }
     this.betAmounts[betType] += this.selectedChip;
@@ -105,8 +114,8 @@ trackByCardId(index: number, card: Card): string {
   // --- DEAL CARDS & API INTEGRATION ---
   async dealCards(): Promise<void> {
     if (this.currentBetAmount === 0 || this.isGameInProgress) return;
-    if (this.currentBetAmount > this.MAX_BET) {
-      this.toastr.error(`Maximum total bet is $${this.MAX_BET}!`);
+    if (this.currentBetAmount < this.limits.minBet) {
+      this.toastr.warning(`Minimum total bet is ${this.limits.minBet}`);
       return;
     }
     this.isGameInProgress = true;
@@ -119,10 +128,10 @@ trackByCardId(index: number, card: Card): string {
     if (this.betAmounts.banker > 0) bets.push({ betType: 'Banker', betAmount: this.betAmounts.banker });
     if (this.betAmounts.tie > 0) bets.push({ betType: 'Tie', betAmount: this.betAmounts.tie });
 
-    const customerID = this.utilsService.getItem('customerId');
+    const customerID = this.utilsService.getItem('customerId') || '';
     const payload = { customerID, bets };
 
-    this.apiCallService.PostCallWithToken(payload, 'BACCHRAT/PlayBACCHRATBets').subscribe({
+    this.apiCallService.PostCallWithToken(payload, GAME_EP.baccarat).pipe(takeUntil(this.destroy$)).subscribe({
       next: (response) => {
         if (response && response.responseCode === 200) {
           const data = response.data;
@@ -141,6 +150,7 @@ trackByCardId(index: number, card: Card): string {
             bankerHand: this.bankerHand.cards
           };
           this.balance = data.finalBalance;
+          this.walletPanel?.refresh();
           this.gameMessage = `Winner: ${data.winner}. ${this.getResultMessage(data.bets)}`;
         } else {
           this.gameMessage = response.errorMessage || 'Error dealing cards.';
@@ -223,25 +233,6 @@ mapNumberToCard(num: number): Card {
     this.bankerHand = { cards: [], score: 0 };
   }
 
-  // --- WALLET ---
-  getWalletBalance(): void {
-    const payload = {
-      customerId: this.utilsService.getItem('customerId'),
-      pageNumber: 1,
-      pageSize: 10,
-      searchText: '',
-      startDate: '',
-      endDate: ''
-    };
-    this.apiCallService.PostCallWithToken(payload, 'Wallet/GetWalletBalance').subscribe({
-      next: (response) => {
-        if (response && response.responseCode === 200) {
-          this.balance = parseFloat(response.data.totalBalance || '0');
-          this.utilsService.triggerWalletFunction();
-        }
-      }
-    });
-  }
 preloadCardImages(): void {
   const suits: Array<'S' | 'H' | 'C' | 'D'> = ['S', 'H', 'C', 'D'];
   const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -304,36 +295,4 @@ preloadCardImages(): void {
     };
     return colors[value] || 'linear-gradient(135deg, #6b7280, #4b5563)';
   }
-    getRoundedBalance(): number {
-    return Math.floor(this.balance);
-  }
-  private scrollToTopSmooth(): void {
-  setTimeout(() => {
-    try {
-      const scrollElement =
-        document.scrollingElement ||
-        document.documentElement ||
-        document.body;
-
-      scrollElement.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    } catch {
-      const scrollElement =
-        document.scrollingElement ||
-        document.documentElement ||
-        document.body;
-
-      scrollElement.scrollTop = 0;
-      window.scrollTo(0, 0);
-    }
-  }, 100);
-}
-  
 }

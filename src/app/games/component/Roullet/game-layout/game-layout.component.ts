@@ -1,5 +1,5 @@
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GameService } from '../../../services/game.service';
 import { ChipSelectorComponent } from '../chip-selector/chip-selector.component';
@@ -11,7 +11,10 @@ import { ResultPopupComponent } from '../result-popup/result-popup.component';
 import { ApiCallService } from '../../../../Services/api-call-service.service';
 import { LoaderService } from '../../../../Services/loader-service.service';
 import { ErrorhandlingService } from '../../../../Services/error-handling.service';
+import { GameWalletPanelComponent } from '../../../shared/game-wallet-panel/game-wallet-panel.component';
 import { Router } from '@angular/router';
+import { gameLobbyUrl } from '../../../shared/game-account/game-account.config';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-game-layout',
@@ -23,17 +26,20 @@ import { Router } from '@angular/router';
     RouletteWheelComponent,
     BetHistoryComponent,
     ResultPopupComponent,
-    
+    GameWalletPanelComponent,
   ],
   templateUrl: './game-layout.component.html',
   styleUrls: ['./game-layout.component.scss']
 })
-export class GameLayoutComponent {
+export class GameLayoutComponent implements OnInit, OnDestroy {
+  private readonly destroy$ = new Subject<void>();
   gameService = inject(GameService);
   private apiCallService = inject(ApiCallService);
   private loaderService = inject(LoaderService);
   private _errorHandleService = inject(ErrorhandlingService);
   private router = inject(Router);
+  customerId = localStorage.getItem('customerId') || '';
+  @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
 
   showWheel = false;
   lastSpinResult: SpinResult | null = null;
@@ -48,44 +54,18 @@ export class GameLayoutComponent {
   balanceDelta: number | null = null;
   showBalanceDelta: boolean = false;
 
-  constructor() {
-    this.getWalletBalance();
-    this.scrollToTopSmooth();
+  ngOnInit(): void {
+    this.gameService.loadLimits();
   }
 
   goBack(): void {
-    this.router.navigate(['/dashboard/home']);
+    this.router.navigateByUrl(gameLobbyUrl('ROULETTE'));
   }
 
-  getRoundedBalance(): number {
-    return Math.floor(this.gameService.balance());
-  }
-
-  getWalletBalance(pageNumber: number = 1): void {
-    const CustomerID = localStorage.getItem('customerId');
-    const payload = this.WalletPayload();
-    this.apiCallService.PostCallWithToken(payload, 'Wallet/GetWalletBalance').subscribe(
-      (response: any) => {
-        if (response && response.responseCode == 200) {
-          const parsed = response.data.totalBalance === '' ? this.gameService.balance() : parseFloat(response.data.totalBalance);
-          this.gameService.setBalance(parsed as number);
-        } else {
-          this._errorHandleService.handleResponseError(response);
-        }
-      },
-      (error: any) => {
-        this._errorHandleService.handleHttpError(error);
-      }
-    );
-  }
-
-  WalletPayload() {
-    const CustomerID = localStorage.getItem('customerId');
-    return {
-      CustomerId: CustomerID,
-      PageNumber: 1,
-      PageSize: 10
-    };
+  // The ROULETTE game wallet balance/deposit/redeem panel emits here on load and after every
+  // deposit/redeem - bets are placed against this balance, not the main account Wallet.
+  onGameWalletBalance(amount: number): void {
+    this.gameService.setBalance(amount);
   }
 
   async onSpin(): Promise<void> {
@@ -152,33 +132,8 @@ export class GameLayoutComponent {
     return this.gameService.currentBets().length > 0 && !this.gameService.isSpinning();
   }
 
-
-    private scrollToTopSmooth(): void {
-  setTimeout(() => {
-    try {
-      const scrollElement =
-        document.scrollingElement ||
-        document.documentElement ||
-        document.body;
-
-      scrollElement.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    } catch {
-      const scrollElement =
-        document.scrollingElement ||
-        document.documentElement ||
-        document.body;
-
-      scrollElement.scrollTop = 0;
-      window.scrollTo(0, 0);
-    }
-  }, 100);
-}
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 }

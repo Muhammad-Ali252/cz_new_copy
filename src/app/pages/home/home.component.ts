@@ -34,6 +34,7 @@ import { LotteryListComponent } from '../Lottery-Module/lottery-list/lottery-lis
 import { GamesLandingComponent } from '../landing-page/games-landing/games-landing.component';
 import { CasinoLandingComponent } from '../landing-page/casino-landing/casino-landing.component';
 import { FeaturedCardsComponent } from './featured-cards/featured-cards.component';
+import { TopWinnersComponent } from '../landing-page/top-winners/top-winners.component';
 import { SectrechCardListComponent } from '../../dashboard/Sectrech Cards/sectrech-card-list/sectrech-card-list.component';
 
 @Component({
@@ -48,6 +49,7 @@ import { SectrechCardListComponent } from '../../dashboard/Sectrech Cards/sectre
     FeaturedCardsComponent,
     GamesLandingComponent,
     CasinoLandingComponent,
+    TopWinnersComponent,
     // SectrechCardListComponent
   ],
   templateUrl: './home.component.html',

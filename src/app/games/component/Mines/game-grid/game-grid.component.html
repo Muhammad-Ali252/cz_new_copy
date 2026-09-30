@@ -1,7 +1,7 @@
-<div class="flex justify-center p-6">
+<div class="flex justify-center p-6 max-lg:p-1">
   <div class="w-full max-w-[650px] lg:max-w-[560px]">
     <div
-      class="grid-shell mx-auto grid gap-3 sm:gap-4 lg:gap-2 p-4 lg:p-3"
+      class="grid-shell mx-auto grid gap-3 sm:gap-4 lg:gap-2 max-lg:!gap-2 p-4 max-lg:!p-2 lg:p-3"
       [style.grid-template-columns]="'repeat(' + gridSize + ', 1fr)'">
 
       <button
@@ -24,14 +24,14 @@
 
         <div *ngIf="tile.revealed && !tile.isMine" class="absolute inset-0 flex items-center justify-center animate-in zoom-in spin-in-3 duration-500">
           <div class="relative h-3/4 w-3/4 drop-shadow-[0_10px_15px_rgba(0,0,0,0.5)]">
-            <img src="diamond.png" class="w-full h-full object-contain" />
+            <img loading="lazy" src="https://imagesdeployed.pages.dev/assets/diamond.png" class="w-full h-full object-contain" />
             <div class="absolute inset-0 bg-gradient-to-t from-emerald-500/20 to-transparent rounded-full blur-xl"></div>
           </div>
         </div>
 
         <div *ngIf="tile.revealed && tile.isMine" class="absolute inset-0 flex items-center justify-center animate-in zoom-in scale-110 duration-300">
           <div class="relative h-3/4 w-3/4 drop-shadow-[0_15px_20px_rgba(0,0,0,0.7)]">
-             <img src="bomb.png" class="w-full h-full object-contain" />
+             <img loading="lazy" src="https://imagesdeployed.pages.dev/assets/bomb.png" class="w-full h-full object-contain" />
              <div class="absolute top-1 right-1 h-4 w-4 bg-red-500 rounded-full animate-ping shadow-[0_0_20px_#ef4444]"></div>
           </div>
         </div>

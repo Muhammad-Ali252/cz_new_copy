@@ -1,0 +1,141 @@
+<div class="credentials-page">
+  <span class="back-link" (click)="backToGames()">
+    <i class="fa-solid fa-chevron-left text-xs"></i> Back
+  </span>
+
+  <!-- Top Banner -->
+  <div class="game-banner" [style.background]="cardBackground">
+    <div class="banner-content">
+      <div class="banner-logo-card">
+        <img [src]="info.image" [alt]="info.gameName" />
+      </div>
+      <div class="banner-info">
+        <span class="premium-badge">INSTANT PLAY</span>
+        <h1 class="banner-title">{{ info.gameName || 'Game' }}</h1>
+        <p class="banner-description">{{ info.description }}</p>
+      </div>
+      <button class="banner-play-btn" (click)="playGame()">
+        <i class="fas fa-play"></i> PLAY NOW
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="main-grid">
+    <!-- Left: Game Account -->
+    <div class="account-card">
+      <div class="card-label">GAME ACCOUNT</div>
+
+      <div class="stats-row">
+        <div class="stat-pill">
+          <div class="flex items-center justify-center gap-2">
+            @if (isGetScoreLoading) {
+              <div class="flex gap-1 h-[20px] items-center">
+                <span class="w-1 h-1 bg-white rounded-full animate-bounce" style="animation-delay: 0s"></span>
+                <span class="w-1 h-1 bg-white rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                <span class="w-1 h-1 bg-white rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+              </div>
+            } @else {
+              <span class="stat-value">{{ showBalance ? scoreValue.toLocaleString() : '••••' }}</span>
+              <button type="button" class="score-toggle" (click)="showScore()"
+                [attr.aria-label]="showBalance ? 'Hide score' : 'Show score'">
+                <i class="fa-solid" [class.fa-eye]="!showBalance" [class.fa-eye-slash]="showBalance"></i>
+              </button>
+              <fa-icon *ngIf="isGetScoreFailed" [icon]="refresh" class="w-[14px] h-[14px] cursor-pointer opacity-80"
+                (click)="$event.stopPropagation(); showScore()"></fa-icon>
+            }
+          </div>
+          <span class="stat-label">SCORE</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">{{ offerOnGame || 0 }}%</span>
+          <span class="stat-label">OFFER</span>
+        </div>
+      </div>
+
+      <div class="account-actions">
+        <button class="btn-gold" (click)="openAddScore()">
+          <i class="fas fa-plus"></i> ADD SCORE
+        </button>
+        <button class="btn-dark" (click)="playDemo()">
+          <i class="fas fa-bolt"></i> PLAY DEMO
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Actions & History -->
+    <div class="actions-card">
+      <div class="action-list">
+        <div class="action-item" (click)="openAddScore()">
+          <div class="action-icon gold"><i class="fas fa-plus"></i></div>
+          <div class="action-text">
+            <span class="action-title">ADD SCORE</span>
+            <span class="action-sub">Add credits to your game account</span>
+          </div>
+          <i class="fas fa-chevron-right action-arrow"></i>
+        </div>
+        <div class="action-item" (click)="openRedeem()">
+          <div class="action-icon red"><i class="fas fa-minus"></i></div>
+          <div class="action-text">
+            <span class="action-title">REDEEM SCORE</span>
+            <span class="action-sub">Withdraw credits from your game account</span>
+          </div>
+          <i class="fas fa-chevron-right action-arrow"></i>
+        </div>
+        <div class="action-item" (click)="scrollToHistory()">
+          <div class="action-icon blue"><i class="fas fa-history"></i></div>
+          <div class="action-text">
+            <span class="action-title">GAME HISTORY</span>
+            <span class="action-sub">View your recent transactions</span>
+          </div>
+          <i class="fas fa-chevron-right action-arrow"></i>
+        </div>
+      </div>
+
+      <button class="play-bar" (click)="playGame()">
+        <i class="fas fa-play"></i> PLAY NOW
+      </button>
+
+      <!-- History -->
+      <div class="history-section" id="gameHistorySection">
+        <div class="history-tabs">
+          <button *ngFor="let tab of historyTabs" [class.active]="historyFilter === tab.value"
+            (click)="historyFilter = tab.value">
+            {{ tab.label }}
+          </button>
+        </div>
+
+        <div class="history-table-wrap">
+          <div class="history-table-header">
+            <span>DATE</span>
+            <span>TYPE</span>
+            <span>SCORE</span>
+            <span>REQUEST ID</span>
+            <span>STATUS</span>
+          </div>
+          <div class="history-table-body">
+            <div *ngIf="filteredScoreHistory.length === 0" class="no-history">
+              No transactions this period.
+            </div>
+            <div *ngFor="let entry of filteredScoreHistory" class="history-row">
+              <span>{{ entry.AddedDate | localTime }}</span>
+              <span class="type-cell" [class.score]="entry.ActionType === 'Score'"
+                [class.redeem]="entry.ActionType === 'Redeem'">
+                {{ entry.ActionType }}
+              </span>
+              <span>{{ entry.TotalScore }}</span>
+              <span class="table-mono">{{ entry.RequestId || '-' }}</span>
+              <span class="status-cell">
+                <span class="status-badge complete">Complete</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Only hosts the Deposit/Redeem modals; its inline strip is hidden. -->
+<app-game-wallet-panel #panel [hideControls]="true" [gameCode]="info.gameCode" [gameName]="info.gameName"
+                       [customerId]="customerId" (balanceChanged)="onBalance($event)"></app-game-wallet-panel>

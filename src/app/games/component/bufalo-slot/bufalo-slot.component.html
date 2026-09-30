@@ -1,0 +1,560 @@
+<!-- Top level on purpose: position:fixed is unreliable inside the game's own containers (filters/overflow). -->
+<app-game-back-button gameCode="CASHBULL"></app-game-back-button>
+<div style="position:fixed; top:6px; right:8px; z-index:100; transform:scale(0.8); transform-origin:top right;">
+  <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="CASHBULL" gameName="CashBull" [customerId]="customerId"
+    (balanceChanged)="balance = $event"></app-game-wallet-panel>
+</div>
+
+<!-- ROTATE TO LANDSCAPE PROMPT (ONLY ON MOBILE PORTRAIT) -->
+<div class="rotate-device-overlay">
+  <div class="rotate-phone-anim">📱</div>
+  <div class="rotate-msg-title">PLEASE ROTATE YOUR DEVICE</div>
+  <div class="rotate-msg-sub">Play in Landscape mode for the real casino experience!</div>
+</div>
+
+<div class="slot-machine-screen">
+  
+  <!-- FULLSCREEN LOADING SCREEN OVERLAY -->
+  <div class="loading-screen-overlay" *ngIf="isLoading" (click)="isReadyToStart ? enterGame() : null">
+    <div class="loading-bg-art"></div>
+    <div class="loading-vignette"></div>
+
+    <div class="loading-content-center">
+      <div class="loading-logo-box">
+        <span class="loading-title-buffalo">BUFFALO</span>
+        <span class="loading-title-777">777</span>
+      </div>
+
+      <!-- LOADER BAR -->
+      <div class="loader-track-wrap" *ngIf="!isReadyToStart">
+        <div class="loader-track-bar">
+          <div class="loader-fill-bar" [style.width.%]="loadingProgress">
+            <div class="loader-shine"></div>
+          </div>
+        </div>
+        <div class="loader-stats-text">
+          <span class="loader-label">LOADING ASSETS...</span>
+          <span class="loader-percentage">{{ loadingProgress }}%</span>
+        </div>
+      </div>
+
+      <!-- TAP TO PLAY BUTTON -->
+      <button *ngIf="isReadyToStart" (click)="enterGame()" class="tap-to-play-btn">
+        <span>TAP TO START</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- REALISTIC BULL CASINO DESERT BACKGROUND -->
+  <div class="bg-gradient-desert">
+    <div class="bull-main-bg-art"></div>
+    <div class="bull-bg-vignette-overlay"></div>
+  </div>
+
+  <!-- TOP HEADER: game logo in the centre, balance top-right (the fake jackpot pills were removed) -->
+  <header class="top-jackpot-header">
+    <!-- CENTER LOGO CREST -->
+    <div class="game-logo-crest">
+      <div class="logo-wings-bg"></div>
+      <div class="title-buffalo-wrap"><span class="title-buffalo">BUFFALO</span></div>
+      <div class="title-777-wrap"><span class="title-777">777</span></div>
+    </div>
+
+    <div class="top-balance-pill">
+      <span class="tb-label">BALANCE</span>
+      <span class="tb-val"><span class="currency-sym">$</span>{{ balance.toFixed(2) }}</span>
+    </div>
+  </header>
+
+  <!-- MIDDLE ARENA -->
+  <main class="middle-game-board">
+    
+    <!-- LEFT EXPANDED WOODEN LADDER -->
+    <div class="wooden-ladder left-ladder">
+      <div class="rope rope-left"></div>
+      <div class="rope rope-right"></div>
+
+      <div class="plank-wood gold-plank-glow">
+        <div class="vector-coin-row">
+          <div class="mini-gold-disc"><span>$</span></div>
+          <div class="mini-gold-disc"><span>$</span></div>
+          <div class="mini-gold-disc"><span>$</span></div>
+        </div>
+        <div class="plank-label">BONUS</div>
+      </div>
+
+      <div class="plank-wood money-img-plank">
+        <div class="plank-img-box">
+          <img src="https://ideploy.pages.dev/assets/money.png" alt="Money" class="ladder-money-img" />
+        </div>
+        <div class="plank-num">2.50</div>
+      </div>
+
+      <div class="plank-wood bar-img-plank">
+        <div class="plank-img-box">
+          <img src="https://ideploy.pages.dev/assets/baar3.png" alt="3 BAR" class="ladder-bar-img" />
+        </div>
+        <div class="plank-num">1.00</div>
+      </div>
+
+      <div class="plank-wood bar-img-plank">
+        <div class="plank-img-box">
+          <img src="https://ideploy.pages.dev/assets/baar2.png" alt="2 BAR" class="ladder-bar-img" />
+        </div>
+        <div class="plank-num">0.75</div>
+      </div>
+
+      <div class="plank-wood bar-img-plank">
+        <div class="plank-img-box">
+          <img src="https://ideploy.pages.dev/assets/baar1.png" alt="1 BAR" class="ladder-bar-img" />
+        </div>
+        <div class="plank-num">0.50</div>
+      </div>
+
+      <div class="plank-wood any-plank">
+        <div class="any-txt"><span class="badge">ANY</span> BAR</div>
+        <div class="plank-num">0.15</div>
+      </div>
+    </div>
+
+    <!-- 3 JUMBO LARGE REELS -->
+    <div class="reels-stage-wrapper">
+      
+      <!-- 3D GOLD CASINO PAYLINE POINTERS -->
+      <div class="payline-pointer arrow-left" [class.pointer-active]="winLineActive">
+        <svg class="pointer-svg" viewBox="0 0 50 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff6a3" />
+              <stop offset="35%" stop-color="#f59e0b" />
+              <stop offset="70%" stop-color="#b45309" />
+              <stop offset="100%" stop-color="#ffb703" />
+            </linearGradient>
+            <linearGradient id="redBadge" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ff2e2e" />
+              <stop offset="100%" stop-color="#7a0000" />
+            </linearGradient>
+            <filter id="glowL" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.8"/>
+            </filter>
+          </defs>
+          <path d="M 4 4 L 32 4 L 46 20 L 32 36 L 4 36 C 2 36 0 34 0 32 L 0 8 C 0 6 2 4 4 4 Z" 
+                fill="url(#goldGradL)" stroke="#fff8b5" stroke-width="2.5" filter="url(#glowL)"/>
+          <rect x="5" y="8" width="22" height="24" rx="4" fill="url(#redBadge)" stroke="#ffe57f" stroke-width="1.5" />
+          <text x="16" y="25" text-anchor="middle" font-family="Impact, sans-serif" font-size="16" fill="#fff" font-weight="bold">1</text>
+        </svg>
+      </div>
+
+      <div class="payline-pointer arrow-right" [class.pointer-active]="winLineActive">
+        <svg class="pointer-svg" viewBox="0 0 50 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGradR" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff6a3" />
+              <stop offset="35%" stop-color="#f59e0b" />
+              <stop offset="70%" stop-color="#b45309" />
+              <stop offset="100%" stop-color="#ffb703" />
+            </linearGradient>
+          </defs>
+          <path d="M 46 4 L 18 4 L 4 20 L 18 36 L 46 36 C 48 36 50 34 50 32 L 50 8 C 50 6 48 4 46 4 Z" 
+                fill="url(#goldGradR)" stroke="#fff8b5" stroke-width="2.5" filter="url(#glowL)"/>
+          <rect x="23" y="8" width="22" height="24" rx="4" fill="url(#redBadge)" stroke="#ffe57f" stroke-width="1.5" />
+          <text x="34" y="25" text-anchor="middle" font-family="Impact, sans-serif" font-size="16" fill="#fff" font-weight="bold">1</text>
+        </svg>
+      </div>
+
+      <!-- HIGH-VOLTAGE LASER PAYLINE BEAM -->
+      <div class="payline-center-beam" [class.beam-active]="winLineActive">
+        <div class="beam-core"></div>
+        <div class="beam-flare"></div>
+      </div>
+
+      <!-- REELS -->
+      <div *ngFor="let reel of reels; let i = index" class="reel-box">
+        <div class="reel-track" 
+             [class.motion-blur]="reel.state === 'spinning' || reel.state === 'stopping'"
+             [style.transform]="'translate3d(0, ' + (reel.offsetY - itemHeight) + 'px, 0)'">
+          
+          <div *ngFor="let item of reel.visibleSymbols" 
+               class="reel-symbol-cell"
+               [style.height.px]="itemHeight"
+               [style.min-height.px]="itemHeight"
+               [style.max-height.px]="itemHeight">
+            <ng-container *ngTemplateOutlet="symRenderer; context: { item: item }"></ng-container>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT EXPANDED WOODEN LADDER -->
+    <div class="wooden-ladder right-ladder">
+      <div class="rope rope-left"></div>
+      <div class="rope rope-right"></div>
+
+      <div class="plank-wood buffalo-plank">
+        <div class="ladder-buffalo-row">
+          <img src="https://ideploy.pages.dev/assets/buffalo.jpg" alt="Buffalo" class="mini-ladder-buff-img" />
+          <img src="https://ideploy.pages.dev/assets/buffalo.jpg" alt="Buffalo" class="mini-ladder-buff-img" />
+          <img src="https://ideploy.pages.dev/assets/buffalo.jpg" alt="Buffalo" class="mini-ladder-buff-img" />
+        </div>
+        <div class="plank-num">0.10</div>
+      </div>
+
+      <div class="plank-wood card-plank">
+        <div class="card-triplets color-A">A A A</div>
+        <div class="plank-num">0.05</div>
+      </div>
+
+      <div class="plank-wood card-plank">
+        <div class="card-triplets color-K">K K K</div>
+        <div class="plank-num">0.04</div>
+      </div>
+
+      <div class="plank-wood card-plank">
+        <div class="card-triplets color-Q">Q Q Q</div>
+        <div class="plank-num">0.03</div>
+      </div>
+
+      <div class="plank-wood card-plank">
+        <div class="card-triplets color-J">J J J</div>
+        <div class="plank-num">0.02</div>
+      </div>
+
+      <div class="plank-wood card-plank">
+        <div class="card-triplets color-10">10 10 10</div>
+        <div class="plank-num">0.01</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM CONTROL CONSOLE -->
+  <footer class="bottom-control-bar">
+    <div class="deck-top-glow-line"></div>
+
+    <div class="bar-left-cluster">
+      <!-- INFO BUTTON -->
+      <button class="cyan-round-btn info-btn" (click)="toggleInfoModal()" title="Game Rules & Paytable">
+        <span class="icon-info">ℹ</span>
+      </button>
+
+      <button class="cyan-round-btn menu-btn" (click)="toggleInfoModal()" title="Menu">
+        <div class="burger-icon"><span></span><span></span><span></span></div>
+      </button>
+
+      <div class="hud-display-box balance-box">
+        <div class="hud-label-row">
+          <span class="hud-tag">1 LINE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bar-center-cluster">
+      <div class="status-badge-wrap">
+        <div class="status-orange-badge" [class.badge-win]="winLineActive">
+          <span class="status-text-content">{{ statusText }}</span>
+          <div class="status-shine"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bar-right-cluster">
+      <div class="hud-display-box bet-box">
+        <button (click)="decreaseBet()" [disabled]="isSpinning || isDevToolsOpen" class="bet-stepper-btn minus-btn">-</button>
+        <div class="bet-val-wrap">
+          <span class="bet-txt-lbl">TOTAL BET</span>
+          <span class="bet-txt-num" style="display:flex;align-items:center;gap:4px;width:100%"><app-bet-half-double kind="half" [disabled]="isSpinning || isDevToolsOpen" (pressed)="halveBet()"></app-bet-half-double><span class="currency-sym-sm">$</span><input type="number" inputmode="decimal" step="any" style="background:transparent;border:0;outline:none;width:100%;min-width:0;text-align:center;font:inherit;color:inherit;padding:0" [value]="bet.toFixed(2)" (change)="onBetInput($event)" [disabled]="isSpinning || isDevToolsOpen" /><app-bet-half-double kind="double" [disabled]="isSpinning || isDevToolsOpen" (pressed)="doubleBet()"></app-bet-half-double></span>
+        </div>
+        <button (click)="increaseBet()" [disabled]="isSpinning || isDevToolsOpen" class="bet-stepper-btn plus-btn">+</button>
+      </div>
+
+      <!-- SPIN BUTTON -->
+      <button (click)="spin()" 
+              [disabled]="isSpinning || balance < bet || isDevToolsOpen"
+              [class.opacity-50]="isDevToolsOpen"
+              [class.pointer-events-none]="isDevToolsOpen"
+              class="neon-green-spin-btn"
+              [class.spin-btn-active]="isSpinning">
+        <div class="spin-btn-bevel"></div>
+        <span class="spin-main-txt">SPIN</span>
+      </button>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ================= GAME INFO / PAYTABLE MODAL ================= -->
+<div *ngIf="showInfoModal" class="info-modal-backdrop" (click)="closeInfoModal()">
+  <div class="info-modal-card" (click)="$event.stopPropagation()">
+    
+    <!-- MODAL HEADER -->
+    <div class="info-header">
+      <div class="info-title-wrap">
+        <span class="info-badge">GAME RULES & PAYTABLE</span>
+        <h2 class="info-title">HOW TO PLAY & WIN MULTIPLIERS</h2>
+      </div>
+      <button class="info-close-btn" (click)="closeInfoModal()">✕</button>
+    </div>
+
+    <!-- MODAL BODY -->
+    <div class="info-scroll-body">
+      
+      <!-- RULE 1: ACTIVE PAYLINE -->
+      <div class="info-section line-rule-box">
+        <div class="section-title-bar">
+          <span class="sec-dot"></span>
+          <span>1. ACTIVE PAYLINE (CENTER HORIZONTAL LINE)</span>
+        </div>
+        <div class="line-visual-row">
+          <div class="mini-reel-diagram">
+            <div class="diagram-cell dim">✕</div>
+            <div class="diagram-cell dim">✕</div>
+            <div class="diagram-cell dim">✕</div>
+            
+            <!-- Center Line Active -->
+            <div class="diagram-cell active-line">★ LINE 1 ★</div>
+            <div class="diagram-cell active-line">★ LINE 1 ★</div>
+            <div class="diagram-cell active-line">★ LINE 1 ★</div>
+            
+            <div class="diagram-cell dim">✕</div>
+            <div class="diagram-cell dim">✕</div>
+            <div class="diagram-cell dim">✕</div>
+          </div>
+          <div class="line-explain-text">
+            <p>Wins are paid only on the **Center Horizontal Payline (Line 1)**.</p>
+            <p class="sub-rule-text">Symbols appearing on the top or bottom rows do not trigger a payout.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RULE 2: WINNING COMBINATIONS -->
+      <div class="info-section">
+        <div class="section-title-bar">
+          <span class="sec-dot"></span>
+          <span>2. WINNING COMBINATIONS</span>
+        </div>
+        <div class="rules-pills-row">
+          <div class="rule-chip">
+            <span class="chip-num">✔ 3-OF-A-KIND</span>
+            <span>Land 3 identical symbols across the center payline to win the corresponding multiplier.</span>
+          </div>
+          <div class="rule-chip chip-gold">
+            <span class="chip-num">✔ ANY 3 BAR WIN</span>
+            <span>Any combination of 3 BAR symbols (BAR 1, BAR 2, BAR 3 mixed) pays 15x your bet!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RULE 3: PAYTABLE & MULTIPLIERS -->
+      <div class="info-section">
+        <div class="section-title-bar">
+          <span class="sec-dot"></span>
+          <span>3. PAYTABLE & MULTIPLIERS</span>
+        </div>
+        <div class="bet-reminder-banner">
+          Current Total Bet: <span class="highlight-bet">${{ bet.toFixed(2) }}</span> (Total Win = Bet × Multiplier)
+        </div>
+
+        <div class="paytable-grid">
+
+          <!-- 3x COIN -->
+          <div class="pay-card card-epic">
+            <div class="card-sym-visual">
+              <div class="mini-coin-rep">$</div>
+              <div class="mini-coin-rep">$</div>
+              <div class="mini-coin-rep">$</div>
+            </div>
+            <div class="card-info">
+              <span class="sym-name">3x GOLD COINS</span>
+              <span class="sym-mult">250x</span>
+            </div>
+            <div class="card-cash-win">${{ (bet * 250).toFixed(2) }}</div>
+          </div>
+
+          <!-- 3x MONEY BAGS -->
+          <div class="pay-card card-epic">
+            <div class="card-sym-visual">
+              <img src="https://ideploy.pages.dev/assets/money.png" alt="Money" class="mini-sym-img" />
+              <img src="https://ideploy.pages.dev/assets/money.png" alt="Money" class="mini-sym-img" />
+              <img src="https://ideploy.pages.dev/assets/money.png" alt="Money" class="mini-sym-img" />
+            </div>
+            <div class="card-info">
+              <span class="sym-name">3x MONEY BAGS</span>
+              <span class="sym-mult">250x</span>
+            </div>
+            <div class="card-cash-win">${{ (bet * 250).toFixed(2) }}</div>
+          </div>
+
+          <!-- 3x BAR 3 -->
+          <div class="pay-card">
+            <div class="card-sym-visual">
+              <img src="https://ideploy.pages.dev/assets/baar3.png" alt="BAR 3" class="mini-sym-bar" />
+            </div>
+            <div class="card-info">
+              <span class="sym-name">3x TRIPLE BAR</span>
+              <span class="sym-mult">100x</span>
+            </div>
+            <div class="card-cash-win">${{ (bet * 100).toFixed(2) }}</div>
+          </div>
+
+          <!-- 3x BAR 2 -->
+          <div class="pay-card">
+            <div class="card-sym-visual">
+              <img src="https://ideploy.pages.dev/assets/baar2.png" alt="BAR 2" class="mini-sym-bar" />
+            </div>
+            <div class="card-info">
+              <span class="sym-name">3x DOUBLE BAR</span>
+              <span class="sym-mult">75x</span>
+            </div>
+            <div class="card-cash-win">${{ (bet * 75).toFixed(2) }}</div>
+          </div>
+
+          <!-- 3x BAR 1 -->
+          <div class="pay-card">
+            <div class="card-sym-visual">
+              <img src="https://ideploy.pages.dev/assets/baar1.png" alt="BAR 1" class="mini-sym-bar" />
+            </div>
+            <div class="card-info">
+              <span class="sym-name">3x SINGLE BAR</span>
+              <span class="sym-mult">50x</span>
+            </div>
+            <div class="card-cash-win">${{ (bet * 50).toFixed(2) }}</div>
+          </div>
+
+          <!-- ANY BAR -->
+          <div class="pay-card card-highlight">
+            <div class="card-sym-visual">
+              <span class="any-bar-mini-tag">ANY BAR MIX</span>
+            </div>
+            <div class="card-info">
+              <span class="sym-name">ANY 3 BARs</span>
+              <span class="sym-mult">15x</span>
+            </div>
+            <div class="card-cash-win">${{ (bet * 15).toFixed(2) }}</div>
+          </div>
+
+          <!-- 3x BUFFALO -->
+          <div class="pay-card">
+            <div class="card-sym-visual">
+              <img src="https://ideploy.pages.dev/assets/buffalo.jpg" alt="Buffalo" class="mini-sym-round" />
+            </div>
+            <div class="card-info">
+              <span class="sym-name">3x BUFFALO</span>
+              <span class="sym-mult">10x</span>
+            </div>
+            <div class="card-cash-win">${{ (bet * 10).toFixed(2) }}</div>
+          </div>
+
+          <!-- 3x A -->
+          <div class="pay-card">
+            <div class="card-sym-visual font-card-letter color-A">A A A</div>
+            <div class="card-info">
+              <span class="sym-name">3x ACES (A)</span>
+              <span class="sym-mult">5x</span>
+            </div>
+            <div class="card-cash-win">${{ (bet * 5).toFixed(2) }}</div>
+          </div>
+
+          <!-- 3x K -->
+          <div class="pay-card">
+            <div class="card-sym-visual font-card-letter color-K">K K K</div>
+            <div class="card-info">
+              <span class="sym-name">3x KINGS (K)</span>
+              <span class="sym-mult">4x</span>
+            </div>
+            <div class="card-cash-win">${{ (bet * 4).toFixed(2) }}</div>
+          </div>
+
+          <!-- 3x Q -->
+          <div class="pay-card">
+            <div class="card-sym-visual font-card-letter color-Q">Q Q Q</div>
+            <div class="card-info">
+              <span class="sym-name">3x QUEENS (Q)</span>
+              <span class="sym-mult">3x</span>
+            </div>
+            <div class="card-cash-win">${{ (bet * 3).toFixed(2) }}</div>
+          </div>
+
+          <!-- 3x J -->
+          <div class="pay-card">
+            <div class="card-sym-visual font-card-letter color-J">J J J</div>
+            <div class="card-info">
+              <span class="sym-name">3x JACKS (J)</span>
+              <span class="sym-mult">2x</span>
+            </div>
+            <div class="card-cash-win">${{ (bet * 2).toFixed(2) }}</div>
+          </div>
+
+          <!-- 3x 10 -->
+          <div class="pay-card">
+            <div class="card-sym-visual font-card-letter color-10">10 10 10</div>
+            <div class="card-info">
+              <span class="sym-name">3x TENS (10)</span>
+              <span class="sym-mult">1x</span>
+            </div>
+            <div class="card-cash-win">${{ (bet * 1).toFixed(2) }}</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MODAL FOOTER -->
+    <div class="info-footer">
+      <button class="info-gotit-btn" (click)="closeInfoModal()">GOT IT, PLAY NOW!</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- 1. DEVTOOLS OPEN WARNING MODAL -->
+<div *ngIf="showDevToolsWarningModal" class="inspect-backdrop">
+  <div class="security-card">
+    <div class="warning-icon">⚠️</div>
+    <h2 class="card-title">SECURITY VIOLATION!</h2>
+    <div class="sub-pill">INSPECTION DETECTED</div>
+    <p class="desc-text">Developer Tools / Inspect Element is currently active. Please close all inspect windows to continue playing.</p>
+  </div>
+</div>
+
+<!-- 2. DEVTOOLS CLOSED / REOPEN GAME MODAL -->
+<div *ngIf="showInspectClosedModal" class="inspect-backdrop">
+  <div class="security-card restart-card">
+    <div class="warning-icon restart-icon">🔄</div>
+    <h2 class="card-title" style="color: #38bdf8;">INSPECTION CLOSED</h2>
+    <div class="sub-pill" style="border-color: #38bdf8; color: #38bdf8;">SESSION EXPIRED</div>
+    <p class="desc-text">Inspect element close kar diya gaya hai. Game ko dobara start karne ke liye reload karein.</p>
+    
+    <button class="reload-action-btn" (click)="restartGameAfterInspect()">
+      OPEN GAME AGAIN
+    </button>
+  </div>
+</div>
+
+<!-- SYMBOL RENDER TEMPLATE -->
+<ng-template #symRenderer let-item="item">
+  <div *ngIf="item === 'bar3'" class="sym-bar-img-wrap">
+    <img src="https://ideploy.pages.dev/assets/baar3.png" alt="BAR 3" class="reel-bar-img" />
+  </div>
+  <div *ngIf="item === 'bar2'" class="sym-bar-img-wrap">
+    <img src="https://ideploy.pages.dev/assets/baar2.png" alt="BAR 2" class="reel-bar-img" />
+  </div>
+  <div *ngIf="item === 'bar1'" class="sym-bar-img-wrap">
+    <img src="https://ideploy.pages.dev/assets/baar1.png" alt="BAR 1" class="reel-bar-img" />
+  </div>
+  <div *ngIf="item === 'bags'" class="sym-money-wrap">
+    <img src="https://ideploy.pages.dev/assets/money.png" alt="Money" class="reel-money-img" />
+  </div>
+  <div *ngIf="item === 'coin'" class="sym-gold-coin">
+    <div class="coin-emboss"><span class="c-dollar">$</span></div>
+  </div>
+  <div *ngIf="item === 'buffalo'" class="sym-buffalo-wrap">
+    <img src="https://ideploy.pages.dev/assets/buffalo.jpg" alt="Buffalo" class="reel-buffalo-img" />
+  </div>
+  <div *ngIf="item === 'Q'" class="font-3d-western let-Q">Q</div>
+  <div *ngIf="item === 'K'" class="font-3d-western let-K">K</div>
+  <div *ngIf="item === 'A'" class="font-3d-western let-A">A</div>
+  <div *ngIf="item === 'J'" class="font-3d-western let-J">J</div>
+  <div *ngIf="item === '10'" class="font-3d-western let-10">10</div>
+</ng-template>

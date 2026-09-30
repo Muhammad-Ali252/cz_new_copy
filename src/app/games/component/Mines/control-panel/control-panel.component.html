@@ -1,25 +1,25 @@
-<div class="control-panel w-full lg:w-[340px] select-none rounded-2xl p-3 sm:p-4">
+<div class="control-panel w-full lg:w-[360px] select-none rounded-2xl p-4 max-lg:p-2.5">
   
-  <div class="flex items-center justify-between mb-2 sm:hidden">
+  <div class="hidden">
     <div class="text-sm font-black text-slate-300">Controls</div>
     <button (click)="toggleCompactView()" class="compact-toggle px-2 py-1 rounded text-xs font-bold">{{ compactView ? 'Expand' : 'Compact' }}</button>
   </div>
 
-  <div *ngIf="compactView" class="space-y-2">
+  <div *ngIf="compactView" class="space-y-3">
     <div class="flex items-center justify-between">
       <div class="text-[10px] font-black text-slate-400 uppercase">Bet</div>
-      <div class="text-sm font-black text-white">${{betAmount | number:'1.0-0'}}</div>
+      <div class="text-sm font-black text-white">${{betAmount | number:'1.0-2'}}</div>
     </div>
     <div>
-      <button *ngIf="!gameState.isPlaying" (click)="onStartGame()" class="cta-btn cta-btn--place w-full rounded-xl py-2.5 sm:py-3 font-black">Place Bet</button>
-      <button *ngIf="gameState.isPlaying && !gameState.gameOver" (click)="onCashOut()" [disabled]="gameState.revealedTiles === 0" class="cta-btn cta-btn--cash w-full rounded-xl py-2.5 sm:py-3 font-black">Cash Out</button>
+      <button *ngIf="!gameState.isPlaying" (click)="onStartGame()" class="cta-btn cta-btn--place w-full rounded-xl py-3 font-black">Place Bet</button>
+      <button *ngIf="gameState.isPlaying && !gameState.gameOver" (click)="onCashOut()" [disabled]="gameState.revealedTiles === 0" class="cta-btn cta-btn--cash w-full rounded-xl py-3 font-black">Cash Out</button>
     </div>
   </div>
 
-  <div *ngIf="!compactView" class="space-y-3 sm:space-y-5">
+  <div *ngIf="!compactView" class="space-y-5 max-lg:space-y-2">
     
     <div>
-      <div class="flex justify-between items-end mb-2 px-1">
+      <div class="flex justify-between items-end mb-2 max-lg:mb-1 px-1">
         <h3 class="text-[10px] font-black tracking-[0.15em] text-slate-400 uppercase">Number of Mines</h3>
         <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
           {{numberOfMines}} Mines
@@ -27,10 +27,10 @@
       </div>
       <div class="option-grid grid grid-cols-5 gap-1 p-1 rounded-xl">
         <button 
-          *ngFor="let option of mineOptions" 
+          *ngFor="let option of mineOptions; trackBy: trackByIndex"
           (click)="onSetMineCount(option)"
           [disabled]="gameState.isPlaying"
-          class="mine-chip relative py-2.5 text-xs font-bold rounded-lg transition-all duration-200 active:scale-95"
+          class="mine-chip relative py-2.5 max-lg:py-1.5 text-xs font-bold rounded-lg transition-all duration-200 active:scale-95"
           [ngClass]="{
             'mine-chip--active text-white shadow-lg ring-1 ring-white/20': numberOfMines === option,
             'text-slate-400 hover:bg-white/5 hover:text-white': numberOfMines !== option,
@@ -60,14 +60,14 @@
       </div> -->
     </div>
 
-    <div>
-      <h3 class="mb-2 px-1 text-[10px] font-black tracking-[0.15em] text-slate-400 uppercase">Grid Size</h3>
+    <div [ngClass]="{'max-lg:hidden': gridSizes.length <= 1}">
+      <h3 class="mb-2 max-lg:mb-1 px-1 text-[10px] font-black tracking-[0.15em] text-slate-400 uppercase">Grid Size</h3>
       <div class="grid grid-cols-4 gap-2">
         <button 
-          *ngFor="let size of gridSizes" 
+          *ngFor="let size of gridSizes; trackBy: trackByIndex"
           (click)="onSetGridSize(size)"
           [disabled]="gameState.isPlaying"
-          class="size-chip group relative overflow-hidden rounded-xl py-3 transition-all hover:ring-1 hover:ring-emerald-500/50"
+          class="size-chip group relative overflow-hidden rounded-xl py-3 max-lg:py-1.5 transition-all hover:ring-1 hover:ring-emerald-500/50"
           [ngClass]="{'size-chip--active ring-2 ring-emerald-500 bg-emerald-500/5': gridSize === size}">
           <span class="relative z-10 text-xs font-black" [ngClass]="gridSize === size ? 'text-emerald-400' : 'text-slate-300'">
             {{size}}x{{size}}
@@ -79,14 +79,14 @@
 
     <div class="stats-shell relative overflow-hidden rounded-xl p-[1px] ring-1 ring-white/10">
       <div class="grid grid-cols-2 divide-x divide-white/5 bg-[#07111a] rounded-xl">
-        <div class="p-3">
+        <div class="p-3 max-lg:p-1.5">
           <div class="text-[9px] font-black tracking-widest text-slate-500 uppercase">Balance</div>
           <div class="flex items-center gap-1.5">
             <div class="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></div>
-            <div class="text-lg font-black text-white">{{getRoundedBalance()}}</div>
+            <div class="text-lg font-black text-white">{{balance | number:'1.0-0'}}</div>
           </div>
         </div>
-        <div class="p-3 text-right">
+        <div class="p-3 max-lg:p-1.5 text-right">
           <div class="text-[9px] font-black tracking-widest text-slate-500 uppercase">Potential Win</div>
           <div class="text-lg font-black transition-all duration-500" 
                [ngClass]="gameState.isPlaying ? 'text-emerald-400 scale-105' : 'text-slate-600'">
@@ -96,14 +96,18 @@
       </div>
     </div>
 
-    <div class="space-y-3">
+    <div class="space-y-3 max-lg:space-y-1.5">
       <div class="flex items-center justify-between px-1">
         <span class="text-[10px] font-black text-slate-400 tracking-widest uppercase">Bet Amount</span>
-        <span class="text-sm font-black text-white">${{betAmount.toFixed(2)}}</span>
+        <span class="flex items-center gap-1">
+          <app-bet-half-double kind="half" [disabled]="gameState.isPlaying" (pressed)="typedBet.emit(betAmount / 2)"></app-bet-half-double>
+          <input type="number" inputmode="decimal" step="any" class="w-20 bg-transparent text-center text-sm font-black text-white outline-none" [value]="betAmount" (change)="onTypedBet($event)" [disabled]="gameState.isPlaying" />
+          <app-bet-half-double kind="double" [disabled]="gameState.isPlaying" (pressed)="typedBet.emit(betAmount * 2)"></app-bet-half-double>
+        </span>
       </div>
       
-      <div class="bet-adjuster flex items-center gap-3 p-2 rounded-2xl ring-1 ring-white/10">
-        <button (click)="onAdjustBet(-1)" [disabled]="gameState.isPlaying || betAmount <= 1"
+      <div class="bet-adjuster flex items-center gap-3 p-2 max-lg:p-1 rounded-2xl ring-1 ring-white/10">
+        <button (click)="onAdjustBet(-1)" [disabled]="gameState.isPlaying || betAmount <= minBet"
           class="adjust-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-md transition active:scale-90 disabled:opacity-30">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M20 12H4"/></svg>
         </button>
@@ -112,33 +116,27 @@
           <div class="absolute h-full bg-emerald-500 transition-all duration-300" [style.width.%]="(betAmount / balance) * 100"></div>
         </div>
 
-        <button (click)="onAdjustBet(1)" [disabled]="gameState.isPlaying || betAmount >= balance || betAmount >= 50"
+        <button (click)="onAdjustBet(1)" [disabled]="gameState.isPlaying || betAmount >= balance || betAmount >= maxBet"
           class="adjust-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-md transition active:scale-90 disabled:opacity-30">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"/></svg>
         </button>
       </div>
 
-      <div class="pt-2">
+      <div class="pt-2 max-lg:pt-0">
         <button *ngIf="!gameState.isPlaying" (click)="onStartGame()"
-          class="group cta-btn cta-btn--place relative w-full overflow-hidden rounded-xl py-4 transition-all active:scale-[0.98]">
+          class="group cta-btn cta-btn--place relative w-full overflow-hidden rounded-xl py-4 max-lg:py-2.5 transition-all active:scale-[0.98]">
           <span class="relative z-10 text-base font-black uppercase tracking-widest text-[#07111a]">Place Bet</span>
         </button>
 
         <button *ngIf="gameState.isPlaying && !gameState.gameOver" (click)="onCashOut()"
           [disabled]="gameState.revealedTiles === 0"
           class="cta-btn cta-btn--cash w-full rounded-xl py-3 transition-all active:scale-[0.98] disabled:opacity-50">
-          <div class="text-[10px] font-black uppercase tracking-tighter text-blue-950/70 leading-none">Cash Out</div>
-            <div class="text-lg font-black text-blue-950">${{(gameState.potentialPayout | number:'1.0-0')}}</div>
+          <div class="text-[10px] font-black uppercase tracking-tighter text-amber-950/70 leading-none">Cash Out</div>
+            <div class="text-lg font-black text-amber-950">${{(gameState.potentialPayout | number:'1.0-0')}}</div>
         </button>
       </div>
     </div>
 
-    <div class="flex gap-2 pt-2">
-      <button *ngFor="let icon of ['sound', 'music', 'info']" 
-        class="mini-action-btn flex-1 flex flex-col items-center justify-center py-2 rounded-xl text-slate-500 hover:text-emerald-400 transition-all border border-white/5">
-        <div class="text-[8px] font-black uppercase tracking-tighter">{{icon}}</div>
-      </button>
-    </div>
 
   </div>
 </div>

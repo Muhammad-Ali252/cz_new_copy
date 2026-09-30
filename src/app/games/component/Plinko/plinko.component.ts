@@ -1,8 +1,14 @@
-import { CommonModule, isPlatformBrowser, Location } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Router } from '@angular/router';
+import { gameLobbyUrl } from '../../shared/game-account/game-account.config';
 import { Component, OnInit, AfterViewInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, computed, inject } from '@angular/core';
 import { ApiCallService } from '../../../Services/api-call-service.service';
+import { GAME_EP } from '../../../Services/game-endpoints';
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
 import { PlinkoService } from '../../services/plinko.service';
+import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
+import { BetHalfDoubleComponent } from '../../shared/bet-half-double/bet-half-double.component';
+import { Subject, takeUntil } from 'rxjs';
 
 interface PlinkoResult {
   winSlotIndex: number;
@@ -14,16 +20,17 @@ interface PlinkoResult {
 @Component({
   selector: 'app-plinko',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, GameWalletPanelComponent, BetHalfDoubleComponent],
   templateUrl: './plinko.component.html',
   styleUrl: './plinko.component.scss'
 })
 export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
+  private readonly destroy$ = new Subject<void>();
   // --- Injected Services ---
   public plinkoService = inject(PlinkoService);
   private apiCallService = inject(ApiCallService);
   private errorHandling = inject(ErrorhandlingService);
-  private location = inject(Location);
+  private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
 
   title = 'Plinko';
@@ -31,6 +38,7 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // --- Board / Canvas ---
   @ViewChild('boardCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
 
   private ctx!: CanvasRenderingContext2D;
   private animationFrameId: number = 0;
@@ -42,7 +50,7 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly rowCount = 6;
   private readonly colsPerRow = 7;
   private pegSpacingX = 0;
-  private readonly pegSpacingY = 50;
+  private pegSpacingY = 50;
 
   multipliers = [3, 2, 0, 5, 0, 7];
   isGameRunning = this.plinkoService.isGameRunning;
@@ -55,7 +63,7 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
   recentDrops: { slot: number; multiplier: number; winAmount: number; color: string; bet: number }[] = [];
 
   // Computed helpers used in template
-  availableBalance = computed(() => Math.floor(this.plinkoService.balance()));
+  availableBalance = computed(() => Math.floor(this.plinkoService.balance() * 100 + 1e-9) / 100);
 
   showMobileControls = true;
   isMobileView = false;
@@ -64,9 +72,9 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
   private resizeListener?: () => void;
 
   dropDisabled(): boolean {
-    const available = Math.floor(this.plinkoService.balance());
-    const bet = Math.floor(this.plinkoService.currentBet());
-    return this.isGameRunning() || this.isWaitingForApi || available < 1 || bet > available;
+    const available = this.availableBalance();
+    const bet = this.plinkoService.currentBet();
+    return this.isGameRunning() || this.isWaitingForApi || available < this.plinkoService.limits().minBet || bet > available;
   }
 
   constructor() {
@@ -74,8 +82,7 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.getWalletBalance();
-    this.scrollToTopSmooth();
+    this.plinkoService.loadLimits();
   }
 
   ngAfterViewInit() {
@@ -88,68 +95,31 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
     if (isPlatformBrowser(this.platformId)) {
       cancelAnimationFrame(this.animationFrameId);
       if (this.resizeListener) window.removeEventListener('resize', this.resizeListener);
     }
   }
-  getRoundedBalance(): number {
-    return Math.floor(this.plinkoService.balance());
-  }
+
   // --- Navigation ---
   goBack() {
-    try {
-      if (window.history && window.history.length > 1) {
-        this.location.back();
-      } else {
-        window.location.href = '/dashboard/home';
-      }
-    } catch (e) {
-      window.location.href = '/dashboard/home';
-    }
+    this.router.navigateByUrl(gameLobbyUrl('PLINKO'));
   }
 
   // --- Bet Input ---
   onBetInput(value: any) {
     const n = Number(value);
-    let v = Number.isFinite(n) ? Math.floor(n) : 1;
-    if (v < 1) v = 1;
+    const v = Number.isFinite(n) ? n : 0;
     this.plinkoService.updateBet(v);
   }
 
   onBetKeyDown(event: KeyboardEvent) {
-    const blocked = ['e', 'E', '.', ',', '+', '-'];
+    const blocked = ['e', 'E', ',', '+', '-'];
     if (blocked.includes(event.key)) {
       event.preventDefault();
     }
-  }
-
-  // --- Wallet ---
-  WalletPayload() {
-    return {
-      customerId: this.customerId,
-      pageNumber: 1,
-      pageSize: 10,
-      searchText: '',
-      startDate: '',
-      endDate: '',
-    };
-  }
-
-  getWalletBalance(): void {
-    const payload = this.WalletPayload();
-    this.apiCallService.PostCallWithToken(payload, 'Wallet/GetWalletBalance').subscribe({
-      next: (response) => {
-        if (response.responseCode === 200) {
-          this.plinkoService.balance.set(response.data.totalBalance);
-        } else {
-          this.errorHandling.handleResponseError(response);
-        }
-      },
-      error: (error) => {
-        this.apiCallService.handleError(error);
-      }
-    });
   }
 
   // --- API Call ---
@@ -159,7 +129,7 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
       customerId: this.customerId,
       startSlotIndex: startIndex
     };
-    const response = await this.apiCallService.PostCallWithToken(payload, 'BACCHRAT/PlayerPlinko').toPromise();
+    const response = await this.apiCallService.PostCallWithToken(payload, GAME_EP.plinko).toPromise();
     if (response.responseCode !== 200) {
       throw new Error(response.errorMessage || 'API Error');
     }
@@ -185,6 +155,7 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
     this.isWaitingForApi = true;
     try {
       const result = await this.fetchGameResult(zoneIndex);
+      this.walletPanel?.refresh();
       const startX = (zoneIndex + 0.5) * (this.width / 6);
       this.animateBall(result.path, result.winSlotIndex, startX, result.winAmount);
     } catch (error) {
@@ -205,9 +176,9 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   }
 
-  // Open deposit modal (used by banner Deposit button)
+  // Open the PLINKO game wallet's deposit modal (used by the insufficient-balance banner).
   openDeposit(): void {
-    this.errorHandling.showModalSubject.next(true);
+    this.walletPanel?.openDeposit();
   }
 
   // --- Animation ---
@@ -271,6 +242,8 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
     const canvas = this.canvasRef.nativeElement;
     const container = canvas.parentElement!;
     this.width = container.clientWidth;
+    // shorter board on phones so the whole game fits without page scroll
+    this.pegSpacingY = window.innerWidth < 1024 ? 30 : 50;
     this.height = this.rowCount * this.pegSpacingY + 60;
     canvas.width = this.width;
     canvas.height = this.height;
@@ -402,7 +375,7 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
   // Slot click handler (visual feedback or future use)
   onSlotClick(slotIndex: number): void {
     // Can be used for animations, previews, or stats
-  //  console.log('Slot clicked:', slotIndex);
+    console.log('Slot clicked:', slotIndex);
   }
 
   // Update mobile view flag on resize
@@ -413,33 +386,9 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
       this.showMobileControls = false;
     }
   }
-  
-    private scrollToTopSmooth(): void {
-  setTimeout(() => {
-    try {
-      const scrollElement =
-        document.scrollingElement ||
-        document.documentElement ||
-        document.body;
 
-      scrollElement.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
+  trackByIndex(index: number): number {
+    return index;
+  }
 
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    } catch {
-      const scrollElement =
-        document.scrollingElement ||
-        document.documentElement ||
-        document.body;
-
-      scrollElement.scrollTop = 0;
-      window.scrollTo(0, 0);
-    }
-  }, 100);
-}
 }

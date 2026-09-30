@@ -10,13 +10,7 @@
     router.url !== '/dashboard/account' &&
     router.url !== '/dashboard/credentials' &&
     router.url !== '/dashboard/redeem' &&
-    router.url !== '/dashboard/TreasurePick' &&
-    router.url !== '/dashboard/Baccaret' &&
-    router.url !== '/dashboard/Keno' &&
-    router.url !== '/dashboard/Roulette' &&
-    router.url !== '/dashboard/StackBuilder' &&
-    router.url !== '/dashboard/Mines' &&
-    router.url !== '/dashboard/Plinko'
+    !isTreasurePickRoute()
       ? 'mb-[5rem]'
       : 'mb-[0rem]'
   "
@@ -25,14 +19,14 @@
     router.url !== '/dashboard/SectrechCards' &&
     router.url.startsWith('dashboard/buy-now') -->
   <div
-    *ngIf="!isHiddenSidebarRoute()"
+    *ngIf="!isHiddenSidebarRoute() && !isTreasurePickRoute()"
     class="md:w-[240px] w-[0%] flex-shrink-0"
   >
     <app-side-bar></app-side-bar>
   </div>
   <div
     [ngClass]="[
-      isHiddenSidebarRoute() ? 'w-[100%]' : 'md:w-[calc(100%-240px)] w-[100%]',
+      isHiddenSidebarRoute() || isTreasurePickRoute() ? 'w-[100%]' : 'md:w-[calc(100%-240px)] w-[100%]',
       'min-w-0',
       isSpinnerModule() ? 'lg:mb-0' : '',
     ]"

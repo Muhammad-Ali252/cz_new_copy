@@ -1,0 +1,522 @@
+<div class="h-dvh w-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-slate-950 overflow-hidden">
+
+  <!-- ========================================================= -->
+  <!-- 1. FULLSCREEN PROMINENT 3D LOADER (NATURAL UNCOMPRESSED BG)-->
+  <!-- ========================================================= -->
+  <div *ngIf="isLoading()" 
+       class="fixed inset-0 w-screen h-screen h-dvh z-[99999999] flex flex-col items-center justify-between p-4 sm:p-10 select-none overflow-hidden"
+       style="background-image: url('https://iideployed.pages.dev/assets/dicebg.png'); background-position: center 50%; background-size: cover; background-repeat: no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw;" >
+
+    <!-- Subtle Depth Overlay -->
+    <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
+
+    <!-- Top Spacer -->
+    <div class="w-full relative z-10"></div>
+
+    <!-- Center Content Area -->
+    <div class="flex flex-col items-center text-center max-w-4xl w-full relative z-10 my-auto" style="gap: 16px;">
+      
+      <!-- MASSIVE 3D FLOATING LOGO -->
+      <div class="relative flex items-center justify-center w-full" style="perspective: 1200px;">
+        <!-- Glowing Ambient Backlight -->
+        <div class="absolute inset-0 rounded-full bg-emerald-500/25 blur-3xl transform scale-110 pointer-events-none"></div>
+
+        <!-- Big Logo Container -->
+        <div class="relative w-[80vw] max-w-sm sm:max-w-xl md:max-w-2xl h-auto flex items-center justify-center transform hover:scale-105 transition-all duration-300"
+             style="transform: rotateX(4deg); transform-style: preserve-3d;">
+          <img src="https://iideployed.pages.dev/assets/dice-roll.png" 
+     alt="SUM DICE Logo" 
+     class="w-full h-auto max-h-[30vh] sm:max-h-[42vh] object-contain filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.95)] drop-shadow-[0_0_35px_rgba(16,185,129,0.55)]" 
+     style="transform: translateZ(35px);" 
+     (error)="$any($event.target).style.display='none'">
+        </div>
+      </div>
+
+      <!-- Tagline -->
+      <p class="text-[11px] sm:text-sm md:text-base font-mono tracking-[0.35em] text-emerald-300 uppercase font-bold drop-shadow-[0_3px_10px_rgba(0,0,0,1)]" style="margin: 0;">
+        TRIPLE TARGET DICE ROLLER
+      </p>
+
+      <!-- Progress Bar (Jab tak 100 na ho) -->
+      <div *ngIf="loadingProgress() < 100" class="w-full max-w-xs sm:max-w-lg md:max-w-xl px-2 flex flex-col items-center" style="gap: 10px; margin-top: 6px;">
+        <div class="w-full bg-slate-950/90 border-2 border-emerald-500/50 rounded-full h-4 sm:h-5 p-0.5 shadow-2xl overflow-hidden backdrop-blur-md">
+          <div class="h-full bg-gradient-to-r from-teal-500 via-emerald-400 to-emerald-300 rounded-full transition-all duration-150 ease-out shadow-[0_0_20px_rgba(16,185,129,0.9)]"
+               [style.width.%]="loadingProgress()">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between w-full px-2 font-mono text-xs sm:text-sm drop-shadow-[0_2px_6px_rgba(0,0,0,1)]">
+          <span class="text-slate-200 tracking-wider font-semibold">PREPARING ARENA...</span>
+          <span class="text-emerald-400 font-bold tracking-widest">{{ loadingProgress() }}%</span>
+        </div>
+      </div>
+
+      <!-- PLAY NOW Button Container -->
+      <div *ngIf="loadingProgress() === 100" class="w-full flex flex-col items-center" style="gap: 12px; margin-top: 6px;">
+        <button (click)="startGame()"
+                class="w-64 sm:w-88 md:w-96 py-3.5 sm:py-4 px-6 rounded-2xl font-sans font-black text-slate-950 text-lg sm:text-2xl tracking-widest uppercase bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400 hover:brightness-110 shadow-[0_0_45px_rgba(16,185,129,0.9)] border-2 border-emerald-200 active:scale-95 transition-all duration-150 flex items-center justify-center gap-3 cursor-pointer"
+                style="margin: 0;">
+          <span>PLAY NOW</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        
+        <span class="text-[11px] sm:text-sm font-mono text-emerald-300 uppercase tracking-widest font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,1)]" style="margin: 0;">
+          Dice Ready • Good Luck!
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Bottom Center: Powered By ATG -->
+    <div class="w-full flex justify-center pb-4 relative z-10">
+      <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-emerald-500/40 shadow-2xl">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-[10px] sm:text-xs font-mono tracking-widest uppercase text-slate-300">
+          POWERED BY <strong class="text-emerald-400 font-bold tracking-wider">ZEVYRO</strong>
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. ACTUAL GAME ELEMENTS (ALWAYS PRESENT IN DOM)           -->
+  <!-- ========================================================= -->
+  
+  <!-- Top Navbar -->
+  <header class="shrink-0 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between shadow-md z-20">
+    <div class="flex items-center gap-2.5">
+      <app-game-back-button gameCode="SUMDICE" [inline]="true"></app-game-back-button>
+      <div class="w-8 h-8 rounded-lg bg-black border border-emerald-500/40 p-0.5 flex items-center justify-center overflow-hidden shadow-md">
+        <img src="https://iideployed.pages.dev/assets/dice-roll.png" 
+     alt="SUM DICE" 
+     class="w-full h-full object-contain" 
+     (error)="$any($event.target).style.display='none'">
+      </div>
+      <div class="flex flex-col">
+        <h1 class="text-xs sm:text-base font-black tracking-tight text-white leading-tight">
+          SUM DICE
+        </h1>
+        <span class="text-[8px] font-mono text-emerald-400 uppercase tracking-widest leading-none mt-0.5">
+          TARGET ROLLER
+        </span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-xl border border-slate-800">
+        <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="8" cy="8" r="6"/><path d="M18 8a6 6 0 0 1-6 6"/><path d="M20 12a6 6 0 0 1-6 6"/>
+        </svg>
+        <div class="flex flex-col">
+          <span class="text-[8px] sm:text-[9px] uppercase tracking-wider text-slate-400 font-bold leading-none">Balance</span>
+          <span class="text-xs sm:text-sm font-black text-emerald-400 font-mono leading-tight">${{ balance().toLocaleString() }}</span>
+        </div>
+      </div>
+
+      <div style="transform:scale(0.75); transform-origin:right center;">
+        <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="SUMDICE" gameName="Sum Dice" [customerId]="customerId"
+          (balanceChanged)="balance.set($event)"></app-game-wallet-panel>
+      </div>
+
+      <button (click)="toggleMute()" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center border border-slate-700/60 transition">
+        @if (isMuted()) {
+          <svg class="w-3.5 h-3.5 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+        } @else {
+          <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        }
+      </button>
+
+      <button (click)="setIsRulesOpen(true)" [disabled]="isDevToolsOpen()" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1 border border-slate-700/60 transition disabled:opacity-50">
+        Rules
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Game Area -->
+  <main class="flex-1 max-w-4xl w-full mx-auto p-2 sm:p-4 flex flex-col justify-between gap-2.5 overflow-hidden">
+    
+    <!-- Stage 1: Dynamic Dice Arena -->
+    <div class="flex-1 w-full relative bg-gradient-to-b from-slate-900 via-slate-900/90 to-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-6 shadow-2xl overflow-hidden flex flex-col items-center justify-between">
+      <div class="absolute inset-0 bg-radial from-emerald-900/10 via-transparent to-transparent pointer-events-none"></div>
+
+      <div class="z-10 flex items-center justify-between w-full border-b border-slate-800/80 pb-1.5 text-xs sm:text-sm text-slate-400">
+        <span class="flex items-center gap-1.5">
+          Target:
+          <strong class="text-emerald-400 font-mono text-xs sm:text-sm ml-0.5">
+            @if (betMode() === 'numbers') {
+              {{ selectedNumbers().length === 3 ? '[' + selectedNumbers().join(', ') + ']' : '[Select 3]' }}
+            } @else if (betMode() === 'high_rollers') { Double 6s [6, 6] }
+            @else if (betMode() === 'low_rollers') { Double 1s [1, 1] }
+            @else if (betMode() === 'both_even') { Both Even }
+            @else if (betMode() === 'both_odd') { Both Odd }
+          </strong>
+        </span>
+        <span class="font-semibold text-slate-300">
+          Wager: <strong class="text-emerald-400 font-mono">${{ totalWager() }}</strong>
+        </span>
+      </div>
+
+      <!-- 3D Dice Display -->
+      <div class="z-10 flex items-center justify-center gap-8 sm:gap-16 my-auto">
+        <!-- Die 1 -->
+        <div class="flex flex-col items-center gap-1.5">
+          <div class="relative w-20 h-20 sm:w-28 sm:h-28 perspective-1000">
+            <div class="w-full h-full relative transform-style-3d dice-cube"
+                 [class.animate-realistic-roll]="isRolling()"
+                 [style.transform]="get3DRotation(dice1())">
+              <div class="absolute inset-0 backface-hidden" style="transform: rotateY(0deg) translateZ(40px)">
+                <div class="w-full h-full p-2 sm:p-3 grid grid-cols-3 grid-rows-3 gap-1 bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-2xl border-2 border-slate-950 shadow-2xl">
+                  <div class="col-start-2 row-start-2 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-red-600 shadow-inner"></div></div>
+                </div>
+              </div>
+              <div class="absolute inset-0 backface-hidden" style="transform: rotateY(180deg) translateZ(40px)">
+                <div class="w-full h-full p-2 sm:p-3 grid grid-cols-3 grid-rows-3 gap-1 bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-2xl border-2 border-slate-950 shadow-2xl">
+                  <div class="col-start-3 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-1 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                </div>
+              </div>
+              <div class="absolute inset-0 backface-hidden" style="transform: rotateY(90deg) translateZ(40px)">
+                <div class="w-full h-full p-2 sm:p-3 grid grid-cols-3 grid-rows-3 gap-1 bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-2xl border-2 border-slate-950 shadow-2xl">
+                  <div class="col-start-3 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-2 row-start-2 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-1 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                </div>
+              </div>
+              <div class="absolute inset-0 backface-hidden" style="transform: rotateY(-90deg) translateZ(40px)">
+                <div class="w-full h-full p-2 sm:p-3 grid grid-cols-3 grid-rows-3 gap-1 bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-2xl border-2 border-slate-950 shadow-2xl">
+                  <div class="col-start-1 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-1 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                </div>
+              </div>
+              <div class="absolute inset-0 backface-hidden" style="transform: rotateX(90deg) translateZ(40px)">
+                <div class="w-full h-full p-2 sm:p-3 grid grid-cols-3 grid-rows-3 gap-1 bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-2xl border-2 border-slate-950 shadow-2xl">
+                  <div class="col-start-1 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-2 row-start-2 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-1 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                </div>
+              </div>
+              <div class="absolute inset-0 backface-hidden" style="transform: rotateX(-90deg) translateZ(40px)">
+                <div class="w-full h-full p-2 sm:p-3 grid grid-cols-3 grid-rows-3 gap-1 bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-2xl border-2 border-slate-950 shadow-2xl">
+                  <div class="col-start-1 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-1 row-start-2 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-2 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-1 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="text-[10px] sm:text-xs font-black text-emerald-400 uppercase tracking-widest mt-1">Die 1</span>
+        </div>
+
+        <div class="text-3xl sm:text-4xl font-black text-slate-700 flex items-center justify-center">+</div>
+
+        <!-- Die 2 -->
+        <div class="flex flex-col items-center gap-1.5">
+          <div class="relative w-20 h-20 sm:w-28 sm:h-28 perspective-1000">
+            <div class="w-full h-full relative transform-style-3d dice-cube"
+                 [class.animate-realistic-roll-die2]="isRolling()"
+                 [style.transform]="get3DRotation(dice2(), true)">
+              <div class="absolute inset-0 backface-hidden" style="transform: rotateY(0deg) translateZ(40px)">
+                <div class="w-full h-full p-2 sm:p-3 grid grid-cols-3 grid-rows-3 gap-1 bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-2xl border-2 border-slate-950 shadow-2xl">
+                  <div class="col-start-2 row-start-2 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-red-600 shadow-inner"></div></div>
+                </div>
+              </div>
+              <div class="absolute inset-0 backface-hidden" style="transform: rotateY(180deg) translateZ(40px)">
+                <div class="w-full h-full p-2 sm:p-3 grid grid-cols-3 grid-rows-3 gap-1 bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-2xl border-2 border-slate-950 shadow-2xl">
+                  <div class="col-start-3 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-1 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                </div>
+              </div>
+              <div class="absolute inset-0 backface-hidden" style="transform: rotateY(90deg) translateZ(40px)">
+                <div class="w-full h-full p-2 sm:p-3 grid grid-cols-3 grid-rows-3 gap-1 bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-2xl border-2 border-slate-950 shadow-2xl">
+                  <div class="col-start-3 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-2 row-start-2 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-1 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                </div>
+              </div>
+              <div class="absolute inset-0 backface-hidden" style="transform: rotateY(-90deg) translateZ(40px)">
+                <div class="w-full h-full p-2 sm:p-3 grid grid-cols-3 grid-rows-3 gap-1 bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-2xl border-2 border-slate-950 shadow-2xl">
+                  <div class="col-start-1 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-1 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                </div>
+              </div>
+              <div class="absolute inset-0 backface-hidden" style="transform: rotateX(90deg) translateZ(40px)">
+                <div class="w-full h-full p-2 sm:p-3 grid grid-cols-3 grid-rows-3 gap-1 bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-2xl border-2 border-slate-950 shadow-2xl">
+                  <div class="col-start-1 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-2 row-start-2 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-1 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                </div>
+              </div>
+              <div class="absolute inset-0 backface-hidden" style="transform: rotateX(-90deg) translateZ(40px)">
+                <div class="w-full h-full p-2 sm:p-3 grid grid-cols-3 grid-rows-3 gap-1 bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-2xl border-2 border-slate-950 shadow-2xl">
+                  <div class="col-start-1 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-1 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-1 row-start-2 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-2 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-1 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                  <div class="col-start-3 row-start-3 flex items-center justify-center"><div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 shadow-inner"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="text-[10px] sm:text-xs font-black text-emerald-400 uppercase tracking-widest mt-1">Die 2</span>
+        </div>
+      </div>
+
+      <div class="z-10 h-6 flex items-center justify-center">
+        @if (isRolling()) {
+          <div class="flex items-center gap-1.5 text-emerald-400 font-extrabold text-xs uppercase bg-emerald-500/10 px-3 py-1 rounded border border-emerald-500/20 animate-pulse">
+            <span>Rolling Physics...</span>
+          </div>
+        } @else {
+          <div class="text-slate-500 text-[10px] sm:text-xs font-bold uppercase bg-slate-900/80 px-3 py-0.5 rounded-md border border-slate-800">
+            Select targets & hit Roll
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Stage 2: Bottom Controls Board -->
+    <div class="shrink-0 bg-slate-900/95 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-2xl backdrop-blur-md flex flex-col gap-2.5">
+      
+      <div class="grid grid-cols-3 sm:flex sm:items-center gap-1 sm:gap-1.5 pb-2 border-b border-slate-800/80">
+        <button
+          [disabled]="isRolling() || isProcessing() || isDevToolsOpen()"
+          (click)="setBetMode('numbers')"
+          [class.opacity-50]="isDevToolsOpen()"
+          [class.pointer-events-none]="isDevToolsOpen()"
+          class="px-1.5 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-black flex items-center justify-center gap-1 transition-all text-center"
+          [class]="betMode() === 'numbers' ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20 ring-1 ring-emerald-300' : 'bg-slate-800/80 text-slate-300 border border-slate-700/60'">
+          <span>3 Targets (2x)</span>
+        </button>
+
+        <button
+          [disabled]="isRolling() || isProcessing() || isDevToolsOpen()"
+          (click)="setBetMode('high_rollers')"
+          [class.opacity-50]="isDevToolsOpen()"
+          [class.pointer-events-none]="isDevToolsOpen()"
+          class="px-1.5 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-black flex items-center justify-center gap-1 transition-all text-center"
+          [class]="betMode() === 'high_rollers' ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20 ring-1 ring-emerald-300' : 'bg-slate-800/80 text-slate-300 border border-slate-700/60'">
+          <span>High Rollers (6x)</span>
+        </button>
+
+        <button
+          [disabled]="isRolling() || isProcessing() || isDevToolsOpen()"
+          (click)="setBetMode('low_rollers')"
+          [class.opacity-50]="isDevToolsOpen()"
+          [class.pointer-events-none]="isDevToolsOpen()"
+          class="px-1.5 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-black flex items-center justify-center gap-1 transition-all text-center"
+          [class]="betMode() === 'low_rollers' ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20 ring-1 ring-emerald-300' : 'bg-slate-800/80 text-slate-300 border border-slate-700/60'">
+          <span>Low Rollers (6x)</span>
+        </button>
+
+        <button
+          [disabled]="isRolling() || isProcessing() || isDevToolsOpen()"
+          (click)="setBetMode('both_even')"
+          [class.opacity-50]="isDevToolsOpen()"
+          [class.pointer-events-none]="isDevToolsOpen()"
+          class="px-1.5 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-black flex items-center justify-center gap-1 transition-all text-center col-span-1.5 sm:col-span-1"
+          [class]="betMode() === 'both_even' ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20 ring-1 ring-emerald-300' : 'bg-slate-800/80 text-slate-300 border border-slate-700/60'">
+          <span>Both Even (3x)</span>
+        </button>
+
+        <button
+          [disabled]="isRolling() || isProcessing() || isDevToolsOpen()"
+          (click)="setBetMode('both_odd')"
+          [class.opacity-50]="isDevToolsOpen()"
+          [class.pointer-events-none]="isDevToolsOpen()"
+          class="px-1.5 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-black flex items-center justify-center gap-1 transition-all text-center col-span-1.5 sm:col-span-1"
+          [class]="betMode() === 'both_odd' ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20 ring-1 ring-emerald-300' : 'bg-slate-800/80 text-slate-300 border border-slate-700/60'">
+          <span>Both Odd (3x)</span>
+        </button>
+      </div>
+
+      <!-- Numbers Grid (2 - 12) -->
+      <div class="grid grid-cols-11 gap-1 my-0.5">
+        @for (num of numbers; track num) {
+          <button
+            [disabled]="isRolling() || isProcessing() || betMode() !== 'numbers' || isDevToolsOpen()"
+            (click)="handleToggleNumber(num)"
+            [class.opacity-50]="isDevToolsOpen()"
+            [class.pointer-events-none]="isDevToolsOpen()"
+            class="relative rounded-xl py-2 px-0.5 flex items-center justify-center min-h-[38px] sm:min-h-[44px] border transition-all duration-200 select-none active:scale-95 disabled:cursor-default"
+            [class]="getNumberClass(num)">
+            <span class="text-sm sm:text-base font-black tracking-tight" [class]="getNumberTextClass(num)">
+              {{ num }}
+            </span>
+          </button>
+        }
+      </div>
+
+      <!-- Bet Controls Row -->
+      <div class="border-t border-slate-800/80 pt-2 flex items-center justify-between gap-2 flex-nowrap">
+        <div class="flex items-center gap-1.5">
+          <button
+            [disabled]="isRolling() || isProcessing() || baseBet() <= minBase() || isDevToolsOpen()"
+            (click)="handleAdjustBet(-betStep())"
+            [class.opacity-50]="isDevToolsOpen()"
+            [class.pointer-events-none]="isDevToolsOpen()"
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-extrabold text-sm border border-slate-700/80 transition disabled:opacity-40 flex items-center justify-center">
+            -
+          </button>
+
+          <app-bet-half-double kind="half" [disabled]="isRolling() || isProcessing() || isDevToolsOpen()" (pressed)="halveBet()"></app-bet-half-double>
+          <div class="relative w-16 sm:w-20">
+            <span class="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">$</span>
+            <input
+              type="number"
+              [min]="minBase()"
+              [step]="betStep()"
+              [max]="maxBase()"
+              [value]="baseBet()"
+              (input)="onBetInputChange($event)"
+              [disabled]="isRolling() || isProcessing() || isDevToolsOpen()"
+              [class.opacity-50]="isDevToolsOpen()"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl py-1.5 pl-5 pr-1 text-white font-black text-xs sm:text-sm focus:outline-none focus:border-emerald-500 transition" />
+          </div>
+          <app-bet-half-double kind="double" [disabled]="isRolling() || isProcessing() || isDevToolsOpen()" (pressed)="doubleBet()"></app-bet-half-double>
+
+          <button
+            [disabled]="isRolling() || isProcessing() || isDevToolsOpen()"
+            (click)="handleAdjustBet(betStep())"
+            [class.opacity-50]="isDevToolsOpen()"
+            [class.pointer-events-none]="isDevToolsOpen()"
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-extrabold text-sm border border-slate-700/80 transition disabled:opacity-40 flex items-center justify-center">
+            +
+          </button>
+
+          <button
+            [disabled]="isRolling() || isProcessing() || balance() < limits().minBet || isDevToolsOpen()"
+            (click)="handleAllIn()"
+            [class.opacity-50]="isDevToolsOpen()"
+            [class.pointer-events-none]="isDevToolsOpen()"
+            class="px-2 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-black text-xs hover:bg-emerald-500/25 transition disabled:opacity-40">
+            MAX
+          </button>
+        </div>
+
+        <!-- Right Action Button -->
+        <button
+          [disabled]="!isReadyToRoll() || isDevToolsOpen()"
+          (click)="handleRoll()"
+          [class.opacity-50]="isDevToolsOpen()"
+          [class.pointer-events-none]="isDevToolsOpen()"
+          class="flex-1 max-w-[170px] sm:max-w-[220px] py-2.5 sm:py-3 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg transition-all duration-200 active:scale-95"
+          [class]="isReadyToRoll() && !isDevToolsOpen() ? 'bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-500 text-slate-950 shadow-emerald-500/25 cursor-pointer ring-2 ring-emerald-300/40' : 'bg-slate-800 text-slate-500 border border-slate-700/60 cursor-not-allowed'">
+          @if (isRolling() || isProcessing()) {
+            <div class="flex items-center gap-1.5">
+              <div class="w-3.5 h-3.5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></div>
+              <span>Rolling...</span>
+            </div>
+          } @else {
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Roll (${{ totalWager() }})</span>
+          }
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- MODALS SECTION                                           -->
+  <!-- ======================================================== -->
+  @if (showDevToolsWarningModal()) {
+    <div class="inspect-backdrop">
+      <div class="security-card">
+        <div class="warning-icon">⚠️</div>
+        <h2 class="card-title">SECURITY VIOLATION!</h2>
+        <div class="sub-pill">INSPECTION DETECTED</div>
+        <p class="desc-text">Developer Tools / Inspect Element is currently active. Please close all inspect windows to continue playing.</p>
+      </div>
+    </div>
+  }
+
+  @if (showInspectClosedModal()) {
+    <div class="inspect-backdrop">
+      <div class="security-card restart-card">
+        <div class="warning-icon restart-icon">🔄</div>
+        <h2 class="card-title" style="color: #38bdf8;">INSPECTION CLOSED</h2>
+        <div class="sub-pill" style="border-color: #38bdf8; color: #38bdf8;">SESSION EXPIRED</div>
+        <p class="desc-text">Inspect element close kar diya gaya hai. Game ko dobara start karne ke liye reload karein.</p>
+        
+        <button class="reload-action-btn" (click)="restartGameAfterInspect()">
+          OPEN GAME AGAIN
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- WINNING POPUP MODAL -->
+  @if (showWinModal() && lastResult(); as result) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fadeIn">
+      <div class="bg-gradient-to-b from-slate-900 via-slate-900 to-emerald-950 border-2 border-emerald-400 rounded-2xl max-w-xs w-full p-5 shadow-2xl text-center relative flex flex-col items-center gap-2.5 animate-bounceIn">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-emerald-400 to-teal-200 flex items-center justify-center text-slate-950 shadow-lg shadow-emerald-500/40 animate-pulse">
+          <svg class="w-7 h-7 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H7.5s-1 0-1-1.5V14"/><path d="M14 14.66V17c0 .55.45 1 1 1h1.5s1 0 1-1.5V14"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        </div>
+        <h2 class="text-xl font-black text-emerald-300 uppercase tracking-widest">YOU WON!</h2>
+        <div class="bg-slate-950/80 border border-emerald-500/30 rounded-xl w-full p-2.5 flex flex-col gap-0.5">
+          <span class="text-[11px] text-slate-300 font-medium">Result: <strong class="text-white font-mono">{{ result.die1 }} + {{ result.die2 }} = {{ result.sum }}</strong></span>
+          <div class="text-xl font-black text-emerald-400 font-mono my-0.5">+${{ result.payout }}</div>
+          <span class="text-[10px] text-emerald-300 font-semibold uppercase">Net Profit: +${{ result.netProfit }}</span>
+        </div>
+        <button (click)="showWinModal.set(false)" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-xs uppercase tracking-wider transition shadow-lg active:scale-95">
+          PLAY AGAIN
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- LOSING POPUP MODAL -->
+  @if (showLossModal() && lastResult(); as result) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fadeIn">
+      <div class="bg-gradient-to-b from-slate-900 via-slate-900 to-red-950/70 border-2 border-red-500/60 rounded-2xl max-w-xs w-full p-5 shadow-2xl text-center relative flex flex-col items-center gap-2.5 animate-bounceIn">
+        <div class="w-12 h-12 rounded-full bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 shadow-md">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg>
+        </div>
+        <h2 class="text-lg font-black text-red-400 uppercase tracking-widest">NO MATCH!</h2>
+        <div class="bg-slate-950/80 border border-red-500/20 rounded-xl w-full p-2.5 flex flex-col gap-0.5">
+          <span class="text-[11px] text-slate-400">Rolled: <strong class="text-white font-mono">{{ result.die1 }} + {{ result.die2 }} = {{ result.sum }}</strong></span>
+          <div class="text-lg font-black text-red-400 font-mono my-0.5">-${{ result.totalWager }}</div>
+          <span class="text-[9px] text-slate-400">Better luck next roll!</span>
+        </div>
+        <button (click)="showLossModal.set(false)" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs uppercase tracking-wider transition active:scale-95">
+          TRY AGAIN
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- RULES MODAL -->
+  @if (isRulesOpen()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full p-4 shadow-2xl flex flex-col gap-2.5 text-slate-200">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <h3 class="text-sm font-bold text-white">How to Play</h3>
+          <button (click)="setIsRulesOpen(false)" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <div class="space-y-1.5 text-xs text-slate-300">
+          <p>• Pick your betting mode.</p>
+          <p>• Choose base bet and click <strong>Roll</strong>.</p>
+          <p>• Win payouts if rolled sum/condition matches!</p>
+        </div>
+        <button (click)="setIsRulesOpen(false)" class="w-full py-1.5 bg-emerald-500 text-slate-950 font-bold text-xs rounded-lg">GOT IT</button>
+      </div>
+    </div>
+  }
+
+  <!-- Confetti Canvas -->
+  <canvas #confettiCanvas class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+</div>

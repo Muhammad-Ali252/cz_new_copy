@@ -111,6 +111,6 @@ export class ScoreBoardComponent {
         break;
     }
 
-    return Math.floor((wins / total) * 100);
+    return Math.round((wins / total) * 100);
   }
 }
