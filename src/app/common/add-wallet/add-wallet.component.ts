@@ -1157,7 +1157,10 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
             this.loadFirstPaymentMethod();
             if (trimmedCode) {
-              if (res.responseMessage && res.responseMessage.toLowerCase().includes('invalid')) {
+              const message = res.responseMessage ? res.responseMessage.toLowerCase() : '';
+              const errorKeywords = ['invalid', 'not eligible', 'already used', 'expired'];
+              const isPromoError = errorKeywords.some((keyword) => message.includes(keyword));
+              if (isPromoError) {
                 this.promoApplied = false;
                 this.toastr.error(res.responseMessage);
               } else {
