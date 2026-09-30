@@ -78,6 +78,12 @@
         <li><span class="check-icon">✦</span> Max Redeem Amount
           <strong>${{ level.maxredeemamount | number }}</strong>
         </li>
+        <li><span class="check-icon">✦</span> Withdrawal Fee
+          <strong>{{ level.WithdrawFee }}</strong>
+        </li>
+        <li><span class="check-icon">✦</span> Limit Resets
+          <strong>{{ level.LimitResetText }}</strong>
+        </li>
         @if (level.RedeemPercentageOnBonusWallet != null) {
         <li><span class="check-icon">✦</span> Bonus to Wallet
           <strong>{{ level.RedeemPercentageOnBonusWallet }}%</strong>

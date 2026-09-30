@@ -118,7 +118,7 @@
 <ng-template #gameCardTpl let-game>
   <div class="game-card-wrapper game-card-3d">
     <div
-      (click)="OnPlayNow(game)"
+      (click)="playGame(game)"
       class="group mt-3 relative w-full max-w-[115px] sm:max-w-[140px] md:max-w-[190px] aspect-[115/165] sm:aspect-[140/210] md:aspect-[190/225] mx-auto rounded-[15px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] game-card-tilt"
     >
       <!-- Card Border -->
@@ -248,7 +248,7 @@
 
               <button
                 *ngIf="game.buttonText != ''"
-                (click)="OnPlayNow(game)"
+                (click)="playGame(game); $event.stopPropagation()"
                 class="flex items-center gap-1.5 w-full transition-colors duration-300"
                 [ngClass]="
                   game.buttonText === 'Play Now'
@@ -308,32 +308,6 @@
       *ngTemplateOutlet="gameCardTpl; context: { $implicit: game }"
     ></ng-container>
   </ng-container>
-</div>
-
-<!-- HOT GAMES: only the games that carry the HOT tag -->
-<div *ngIf="hotGames.length" id="hot-games-section" class="scroll-mt-24 mt-6">
-  <h2
-    class="text-[20px] pl-4 font-extrabold italic uppercase leading-none flex items-center gap-2"
-  >
-    <span class="text-white drop-shadow-[1px_1px_0px_rgba(0,0,0,0.5)]">
-      HOT
-    </span>
-    <span
-      class="bg-gradient-to-b from-[#ED314E] via-[#FFD970] to-[#ED314E] bg-clip-text text-transparent drop-shadow-[1px_1px_0px_rgba(0,0,0,0.4)]"
-    >
-      GAMES
-    </span>
-    <span class="text-lg not-italic">🔥</span>
-  </h2>
-  <div
-    class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4"
-  >
-    <ng-container *ngFor="let game of hotGames">
-      <ng-container
-        *ngTemplateOutlet="gameCardTpl; context: { $implicit: game }"
-      ></ng-container>
-    </ng-container>
-  </div>
 </div>
 
 <!-- instant games cards  -->
@@ -483,6 +457,32 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- HOT GAMES: every HOT-tagged game from Games + Instant Games (they also stay in their own sections) -->
+<div *ngIf="hotGames.length" id="hot-games-section" class="scroll-mt-24 mt-6">
+  <h2
+    class="text-[20px] pl-4 font-extrabold italic uppercase leading-none flex items-center gap-2"
+  >
+    <span class="text-white drop-shadow-[1px_1px_0px_rgba(0,0,0,0.5)]">
+      HOT
+    </span>
+    <span
+      class="bg-gradient-to-b from-[#ED314E] via-[#FFD970] to-[#ED314E] bg-clip-text text-transparent drop-shadow-[1px_1px_0px_rgba(0,0,0,0.4)]"
+    >
+      GAMES
+    </span>
+    <span class="text-lg not-italic">🔥</span>
+  </h2>
+  <div
+    class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4"
+  >
+    <ng-container *ngFor="let game of hotGames">
+      <ng-container
+        *ngTemplateOutlet="gameCardTpl; context: { $implicit: game }"
+      ></ng-container>
+    </ng-container>
   </div>
 </div>
 
