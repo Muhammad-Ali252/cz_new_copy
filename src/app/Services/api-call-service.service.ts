@@ -14,8 +14,8 @@ import { DevToolsGuardService } from '../games/shared/devtools-guard/devtools-gu
 })
 export class ApiCallService {
     
-     private baseRoute = 'https://154.38.161.3:44364/api/';
-    //private baseRoute = 'https://cz.lessonplay.win/api/';
+    //  private baseRoute = 'https://154.38.161.3:44364/api/';
+    private baseRoute = 'https://cz.lessonplay.win/api/';
       //private baseRoute = 'https://localhost:7251/api/';
 
   constructor(
