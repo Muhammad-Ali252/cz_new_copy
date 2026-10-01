@@ -46,13 +46,24 @@ export class GlobalSecurityService {
       true
     );
 
-    // 3. Continuous Detection Loop (every 400ms)
+    // 3. Run one check immediately - don't wait for the first interval tick. Without this, a tab
+    // that already has devtools open when this page loads (e.g. pasted into an existing inspected
+    // tab) gets up to `checkInterval`'s delay before anything notices, during which early API calls
+    // (chat count, signup bonus, etc.) would otherwise go out while the network tab is watching.
+    this.checkDevToolsStatus();
+
+    // 4. Continuous Detection Loop (every 400ms)
     this.checkInterval = setInterval(() => {
       this.checkDevToolsStatus();
     }, 400);
   }
 
-  private checkDevToolsStatus(): void {
+  // Synchronous, side-effect-free probe - same three heuristics as the interval loop, but callable
+  // on demand right before anything sensitive (an API call) happens, instead of trusting whatever
+  // `isDevToolsCurrentlyOpen` was last set to up to 400ms ago.
+  private probeDevToolsOpen(): boolean {
+    if (typeof window === 'undefined') return false;
+
     let isOpen = false;
 
     // Check 1: Docked inspection (window dimensions)
@@ -78,6 +89,12 @@ export class GlobalSecurityService {
     });
     console.log('%c', element);
 
+    return isOpen;
+  }
+
+  private checkDevToolsStatus(): void {
+    const isOpen = this.probeDevToolsOpen();
+
     if (isOpen) {
       this.isDevToolsCurrentlyOpen = true;
       this.handleViolation();
@@ -87,6 +104,21 @@ export class GlobalSecurityService {
         this.removeLockOverlay();
       }
     }
+  }
+
+  // Call right before any API request leaves the app. Re-checks synchronously (rather than trusting
+  // the cached flag from the last interval tick) and, if devtools is open, runs the full lockdown
+  // (wipe storage, lock overlay, redirect, toast) and reports back so the caller can refuse to send
+  // the request at all - the goal is that no network call is ever visible in an open inspector.
+  public blockIfInspecting(): boolean {
+    if (typeof window === 'undefined') return false;
+
+    if (this.isDevToolsCurrentlyOpen || this.probeDevToolsOpen()) {
+      this.isDevToolsCurrentlyOpen = true;
+      this.handleViolation();
+      return true;
+    }
+    return false;
   }
 
   private handleViolation(): void {
@@ -113,8 +145,8 @@ export class GlobalSecurityService {
       if (now - this.lastAlertTime > 4000) {
         this.lastAlertTime = now;
         this.toastr.error(
-          'Developer Tools / Inspection detected. Please close Developer Tools to continue.',
-          'Access Denied!',
+          'Unusual activity detected. Please reload the page and avoid irregular activity.',
+          'Security Alert',
           {
             timeOut: 4000,
             closeButton: true,
@@ -152,9 +184,9 @@ export class GlobalSecurityService {
     this.overlayElement.innerHTML = `
       <div style="max-width: 440px; background: rgba(15, 23, 42, 0.9); border: 2px solid #ef4444; border-radius: 24px; padding: 32px; box-shadow: 0 0 50px rgba(239, 68, 68, 0.35);">
         <div style="font-size: 50px; margin-bottom: 12px;">🚫</div>
-        <h2 style="font-size: 24px; font-weight: 900; color: #ef4444; margin: 0 0 8px;">INSPECTION DETECTED</h2>
+        <h2 style="font-size: 24px; font-weight: 900; color: #ef4444; margin: 0 0 8px;">UNUSUAL ACTIVITY DETECTED</h2>
         <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5; margin: 0 0 16px;">
-          Developer tools are active in your browser. You cannot log in or use this application until you completely close the Developer Tools window.
+          Please reload the page and avoid irregular activity. Close Developer Tools completely to continue using this application.
         </p>
         <span style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; font-size: 11px; font-weight: 800; letter-spacing: 1px;">
           CLOSE DEVTOOLS TO UNLOCK
