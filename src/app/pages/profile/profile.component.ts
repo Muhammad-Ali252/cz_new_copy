@@ -139,6 +139,11 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
             if (currentLevel) {
               this.withdrawLimit = currentLevel.WithdrawLimit;
               this.scoreRedeemLimit = Number(currentLevel.maxredeemlimit);
+              // Reset fee % per attempt set in admin, e.g. "10/30/45%"; default rule is 15% x reset number, max 3
+              const resetFees: { LimitResetFee: number }[] = currentLevel.ResetFees ?? [];
+              this.limitResetText = resetFees.length
+                ? resetFees.map((f) => f.LimitResetFee).join('/') + '%'
+                : '15/30/45%';
             }
           }
         },
@@ -166,6 +171,7 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
   xpToNext: number = 2000;
   scoreRedeemLimit: number = 100;
   withdrawLimit: number = 100;
+  limitResetText: string = '15/30/45%';
   mainWallet: number = 0;
   bonusWallet: number = 0;
 
@@ -287,14 +293,14 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
   //* Dummy data for now — sourced from the Dashboard games (games-landing quickGames).
   //* Replace `username` with real linked-account handles when the API is wired.
   gameAccounts: Array<{ name: string; username: string; image: string; route: string }> = [
-    { name: 'Aviator', username: '@aviator_8821', image: 'Images/Avaitar.png', route: '/dashboard/Avaitar' },
-    { name: 'Baccarat', username: '@vip_baccarat', image: 'Images/Baccarat.png', route: '/dashboard/Baccaret' },
+    { name: 'Aviator', username: '@aviator_8821', image: 'https://imagesdeployed.pages.dev/assets/Avaitar.png', route: '/dashboard/Avaitar' },
+    { name: 'Baccarat', username: '@vip_baccarat', image: 'https://imagesdeployed.pages.dev/assets/Baccarat.png', route: '/dashboard/Baccaret' },
     { name: 'Treasure', username: '@treasure_hunt', image: 'Images/treasure-vault.png', route: '/dashboard/TreasurePick' },
-    { name: 'Mines', username: '@miner_4471', image: 'bomb.png', route: '/dashboard/Mines' },
-    { name: 'Plinko', username: '@plinko_pro', image: 'plinko.png', route: '/dashboard/Plinko' },
+    { name: 'Mines', username: '@miner_4471', image: 'https://imagesdeployed.pages.dev/assets/bomb.png', route: '/dashboard/Mines' },
+    { name: 'Plinko', username: '@plinko_pro', image: 'https://imagesdeployed.pages.dev/assets/plinko.png', route: '/dashboard/Plinko' },
     { name: 'Roulette', username: '@roulette_king', image: 'Rouleet.png', route: '/dashboard/Roulette' },
-    { name: 'Keno', username: '@keno_player', image: 'Images/keno.png', route: '/dashboard/Keno' },
-    { name: 'Scratch', username: '@lucky_scratch', image: 'Images/sactrach.png', route: '/dashboard/SectrechCards' },
+    { name: 'Keno', username: '@keno_player', image: 'https://imagesdeployed.pages.dev/assets/keno.png', route: '/dashboard/Keno' },
+    { name: 'Scratch', username: '@lucky_scratch', image: 'https://imagesdeployed.pages.dev/assets/sactrach.png', route: '/dashboard/SectrechCards' },
   ];
 
   //* Launch a game account

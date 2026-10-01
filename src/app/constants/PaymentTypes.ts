@@ -14,21 +14,21 @@ export const paymentTypes: Record<string, PaymentType> = {
   //   bg_image: 'https://cmax-2.pages.dev/assets/payments/cashapp.png',
   //   name: 'CashApp',
   // },
-  // Square: {
-  //   ApiName: 'Square',
-  //   bg_image: 'https://cmax-2.pages.dev/assets/payments/master.png',
-  //   name: 'Card',
-  // },
+  Square: {
+    ApiName: 'stripe,card',
+    bg_image: 'https://cmax-2.pages.dev/assets/payments/master.png',
+    name: 'Card',
+  },
   CashApp1: {
     ApiName: 'square,cashapp',
     bg_image: 'https://cmax-2.pages.dev/assets/payments/cashapp.png',
     name: 'CashApp1',
   },
-  Square: {
-    ApiName: 'AuthorizeNet',
-    bg_image: 'https://cmax-2.pages.dev/assets/payments/master.png',
-    name: 'Card',
-  },
+  // Square: {
+  //   ApiName: 'square,card',
+  //   bg_image: 'https://cmax-2.pages.dev/assets/payments/master.png',
+  //   name: 'Card',
+  // },
   Chime: {
     ApiName: 'Chime',
     bg_image: 'https://cmax-2.pages.dev/assets/payments/chime.png',

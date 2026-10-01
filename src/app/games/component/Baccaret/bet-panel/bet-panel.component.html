@@ -1,16 +1,16 @@
-<div class="bet-panel bg-gradient-to-br from-blue-900 to-blue-950 rounded-xl p-6 shadow-2xl border-4 border-sky-700">
-  <h3 class="text-xl font-bold text-cyan-100 mb-4 text-center">Place Your Bet</h3>
+<div class="bet-panel bg-gradient-to-br from-amber-900 to-amber-950 rounded-xl p-6 shadow-2xl border-4 border-amber-700">
+  <h3 class="text-xl font-bold text-amber-100 mb-4 text-center">Place Your Bet</h3>
   
   <!-- Chip Selection -->
   <div class="mb-6">
-    <p class="text-sm text-cyan-200 mb-2">Select Chip Value:</p>
+    <p class="text-sm text-amber-200 mb-2">Select Chip Value:</p>
     <div class="flex gap-2 justify-center flex-wrap">
       <button
-        *ngFor="let chip of chipValues"
+        *ngFor="let chip of chipValues; trackBy: trackByIndex"
         (click)="selectChip(chip)"
         [disabled]="chip > balance || isGameInProgress"
         [class.ring-4]="selectedChip === chip"
-        [class.ring-cyan-400]="selectedChip === chip"
+        [class.ring-yellow-400]="selectedChip === chip"
         class="chip w-14 h-14 sm:w-16 sm:h-16 rounded-full font-bold text-white shadow-lg transform transition-all hover:scale-110 disabled:opacity-40 disabled:cursor-not-allowed"
         [ngClass]="getChipColorClass(chip)"
         [attr.title]="chip > balance ? 'Insufficient balance' : ''"
@@ -22,8 +22,8 @@
 
   <!-- Current Bet Display -->
   <div class="mb-4 text-center bg-black bg-opacity-30 rounded-lg p-3">
-    <p class="text-cyan-200 text-sm">Current Bet</p>
-    <p class="text-3xl font-bold text-cyan-400">${{currentBet}}</p>
+    <p class="text-amber-200 text-sm">Current Bet</p>
+    <p class="text-3xl font-bold text-yellow-400">${{currentBet}}</p>
   </div>
 
   <!-- Bet Options -->
@@ -60,7 +60,7 @@
       [class.ring-red-400]="selectedBetType === 'banker'"
       class="bet-button bg-gradient-to-br from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-bold py-4 px-3 rounded-lg shadow-lg transform transition-all hover:scale-105 disabled:cursor-not-allowed"
     >
-      <div class="text-xs mb-1">BANKER0</div>
+      <div class="text-xs mb-1">BANKER</div>
       <div class="text-sm">0.95:1</div>
     </button>
   </div>
@@ -78,14 +78,14 @@
     <button
       (click)="confirmBet()"
       [disabled]="isGameInProgress || currentBet === 0 || !selectedBetType"
-      class="bg-gradient-to-r from-cyan-500 to-sky-600 hover:from-cyan-400 hover:to-cyan-500 text-black font-bold py-3 px-4 rounded-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+      class="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-black font-bold py-3 px-4 rounded-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all"
     >
       Deal Cards
     </button>
   </div>
 
   <!-- Bet Info -->
-  <div *ngIf="selectedBetType && currentBet > 0" class="mt-4 text-center text-cyan-100 text-sm">
+  <div *ngIf="selectedBetType && currentBet > 0" class="mt-4 text-center text-amber-100 text-sm">
     Betting ${{currentBet}} on <span class="font-bold uppercase">{{selectedBetType}}</span>
   </div>
 </div>

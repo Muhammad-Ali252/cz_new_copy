@@ -101,6 +101,10 @@
             <p class="pk-l">Withdraw Limit</p>
             <p class="pk-v">${{ withdrawLimit }}</p>
           </div>
+          <div class="perk-chip">
+            <p class="pk-l">Limit Resets</p>
+            <p class="pk-v">{{ limitResetText }}</p>
+          </div>
         </div>
       </div>
     </div>
@@ -228,36 +232,6 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 mt-auto pt-5">
-        <button type="button" class="btn-gold" (click)="openAddFunds()">
-          <svg
-            class="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" d="M12 5v14M5 12h14" />
-          </svg>
-          Deposit
-        </button>
-        <button type="button" class="btn-ghost" (click)="openWithdraw()">
-          <svg
-            class="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M12 5v14M19 12l-7 7-7-7"
-            />
-          </svg>
-          Withdraw
-        </button>
-      </div>
     </div>
   </div>
 

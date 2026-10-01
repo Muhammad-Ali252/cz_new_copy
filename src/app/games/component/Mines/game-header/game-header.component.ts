@@ -39,4 +39,8 @@ export class GameHeaderComponent {
     }
     return `${this.currentMultiplier.toFixed(2)}x`;
   }
+
+  trackByIndex(index: number): number {
+    return index;
+  }
 }

@@ -18,7 +18,7 @@
       </div>
     </div>
 
-    <!-- @if (nextLevelData(); as next) {
+    @if (nextLevelData(); as next) {
     <div class="status-progress shrink-0">
       <div class="flex items-center justify-between mb-1.5">
         <span class="xp-pct">{{ progressPercentage() }}%</span>
@@ -28,97 +28,15 @@
         <div class="xp-fill" [style.width.%]="progressPercentage()"></div>
       </div>
     </div>
-    } -->
+    }
   </div>
 
-  <!-- ============ VIEW TOGGLE BAR ============ -->
+  <!-- ============ SECTION HEADER ============ -->
   <div class="flex items-center justify-between gap-3">
     <h2 class="section-title font-barlow">Player Tiers</h2>
-    <button type="button" class="btn-gold" (click)="toggleLevelsView()">
-      {{ showAll() ? 'Show Less' : 'Show All Levels' }}
-    </button>
   </div>
 
-  <!-- ============ CURRENT + NEXT ============ -->
-  @if (!showAll()) {
-  <div class="levels-grid">
-
-    @if (currentLevelData(); as current) {
-    <div class="level-card current" [ngClass]="current.CardClass" (mousemove)="onCardMove($event)"
-      (mouseleave)="onCardLeave($event)">
-      <div class="card-glare"></div>
-      <div class="card-status status-active">Active Tier</div>
-
-      <div class="card-header">
-        <span class="tier-icon">{{ current.Icon }}</span>
-        <h3 class="tier-name font-barlow">{{ current.LevelName }}</h3>
-      </div>
-
-      <hr class="divider" />
-
-      <div class="bonus-section">
-        <span class="caps-label">✨ Deposit Bonuses</span>
-        <div class="bonus-grid">
-          @for (method of getPaymentBonuses(current); track method.key) {
-          <div class="bonus-item">
-            <span class="method-name">{{ method.key }}</span>
-            <span class="bonus-val">+{{ method.value }}%</span>
-          </div>
-          }
-        </div>
-      </div>
-
-      <hr class="divider" />
-
-      <ul class="perks-list">
-        <li><span class="check-icon">✦</span> Withdraw Limit
-          <strong>${{ current.WithdrawLimit | number }}</strong>
-        </li>
-        <li><span class="check-icon">✦</span> Max Redeem <strong>{{ current.maxredeemlimit }}X</strong></li>
-      </ul>
-    </div>
-    }
-
-    @if (nextLevelData(); as next) {
-    <div class="level-card locked-card" [ngClass]="next.CardClass" (mousemove)="onCardMove($event)"
-      (mouseleave)="onCardLeave($event)">
-      <div class="card-glare"></div>
-      <div class="card-status status-next">Next Tier</div>
-
-      <div class="card-header">
-        <span class="tier-icon">{{ next.Icon }}</span>
-        <h3 class="tier-name font-barlow">{{ next.LevelName }}</h3>
-      </div>
-
-      <hr class="divider" />
-
-      <div class="bonus-section">
-        <span class="caps-label">✨ Potential Bonuses</span>
-        <div class="bonus-grid">
-          @for (method of getPaymentBonuses(next); track method.key) {
-          <div class="bonus-item">
-            <span class="method-name">{{ method.key }}</span>
-            <span class="bonus-val">+{{ method.value }}%</span>
-          </div>
-          }
-        </div>
-      </div>
-
-      <hr class="divider" />
-
-      <ul class="perks-list">
-        <li><span class="check-icon">✦</span> Withdraw Limit
-          <strong>${{ next.WithdrawLimit | number }}</strong>
-        </li>
-        <li><span class="check-icon">✦</span> Max Redeem <strong>{{ next.maxredeemlimit }}X</strong></li>
-      </ul>
-    </div>
-    }
-
-  </div>
-  } @else {
-
-  <!-- ============ FULL MATRIX ============ -->
+  <!-- ============ FULL MATRIX (ALL TIERS) ============ -->
   <div class="levels-grid levels-grid-full">
     @for (level of levels(); track level.Id) {
     <div class="level-card" [ngClass]="[level.LevelName === currentLevelName() ? 'current' : '', level.CardClass || '']"
@@ -157,11 +75,23 @@
           <strong>${{ level.WithdrawLimit | number }}</strong>
         </li>
         <li><span class="check-icon">✦</span> Max Redeem <strong>{{ level.maxredeemlimit }}X</strong></li>
+        <li><span class="check-icon">✦</span> Max Redeem Amount
+          <strong>${{ level.maxredeemamount | number }}</strong>
+        </li>
+        <li><span class="check-icon">✦</span> Withdrawal Fee
+          <strong>{{ level.WithdrawFee }}</strong>
+        </li>
+        <li><span class="check-icon">✦</span> Limit Resets
+          <strong>{{ level.LimitResetText }}</strong>
+        </li>
+        @if (level.RedeemPercentageOnBonusWallet != null) {
+        <li><span class="check-icon">✦</span> Bonus to Wallet
+          <strong>{{ level.RedeemPercentageOnBonusWallet }}%</strong>
+        </li>
+        }
       </ul>
     </div>
     }
   </div>
-  }
-
   }
 </div>

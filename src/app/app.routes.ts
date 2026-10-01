@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { devToolsEntryGuard } from './Guards/devtools-entry.guard';
 import { LandingPageComponent } from './pages/landing-page/landing-page.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { HomeComponent } from './pages/home/home.component';
@@ -127,14 +128,49 @@ export const routes: Routes = [
       { path: 'KYCform', component: kycformComponent },
       { path: 'referallist', component: ViewReferalComponent },
 
-      { path: 'TreasurePick', loadComponent: () => import('../app/games/component/TreasurePick/treasurepick.component').then(m => m.TreasurepickComponent) },
-      { path: 'Avaitar', loadComponent: () => import('../app/games/component/Avaitar/avaitar/avaitar.component').then(m => m.AvaitarComponent) },
-      { path: 'Baccaret', loadComponent: () => import('../app/games/component/Baccaret/game-table/game-table.component').then(m => m.GameTableComponent) },
-      { path: 'Roulette', loadComponent: () => import('../app/games/component/Roullet/game-layout/game-layout.component').then(m => m.GameLayoutComponent) },
-      { path: 'Mines', loadComponent: () => import('../app/games/component/Mines/mines.component').then(m => m.MinesComponent) },
-      { path: 'Plinko', loadComponent: () => import('../app/games/component/Plinko/plinko.component').then(m => m.PlinkoComponent) },
-      // {path: 'StackBuilder', loadComponent: () => import('../app/games/component/stack-builder/stack-builder.component').then(m => m.StackBuilderComponent) },
-      { path: 'Keno', loadComponent: () => import('../app/games/component/keno/keno.component').then(m => m.KenoComponent) },
+      // Old game URLs (before the games were renamed/canonicalized) - kept so bookmarks and shared links still open the game.
+      { path: 'royalmatch', redirectTo: 'ace-win', pathMatch: 'full' },
+      { path: 'BottleShooter', redirectTo: 'lucky-trigger', pathMatch: 'full' },
+      { path: 'DiceRoll', redirectTo: 'sum-dice', pathMatch: 'full' },
+      { path: 'bufalo-slot', redirectTo: 'cashbull', pathMatch: 'full' },
+      // CZ's scratch-card game keeps its existing route name/component (SectrechCards); 'scratch' is
+      // only an alias so the shared game-account.config.ts route ('scratch') resolves to it too.
+      { path: 'scratch', redirectTo: 'SectrechCards', pathMatch: 'full' },
+      { path: 'TreasurePick', redirectTo: 'treasure-pick', pathMatch: 'full' },
+      { path: 'stackbuilder', redirectTo: 'stack-builder', pathMatch: 'full' },
+      { path: 'StackBuilder', redirectTo: 'stack-builder', pathMatch: 'full' },
+      { path: 'Avaitar', redirectTo: 'aviator', pathMatch: 'full' },
+      { path: 'Baccaret', redirectTo: 'baccarat', pathMatch: 'full' },
+      { path: 'slot777', redirectTo: 'slot-777', pathMatch: 'full' },
+      { path: 'joker777', redirectTo: 'joker-777', pathMatch: 'full' },
+      { path: 'Roulette', redirectTo: 'roulette', pathMatch: 'full' },
+      { path: 'Mines', redirectTo: 'mines', pathMatch: 'full' },
+      { path: 'Plinko', redirectTo: 'plinko', pathMatch: 'full' },
+      { path: 'Keno', redirectTo: 'keno', pathMatch: 'full' },
+      { path: 'Double', redirectTo: 'double', pathMatch: 'full' },
+      { path: 'Coin', redirectTo: 'toss', pathMatch: 'full' },
+      { path: 'Slots', redirectTo: 'slots', pathMatch: 'full' },
+
+      { path: 'treasure-pick', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/TreasurePick/treasurepick.component').then(m => m.TreasurepickComponent) },
+      { path: 'stack-builder', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/stackbuilder/stackbuilder.component').then(m => m.AppComponent) },
+      { path: 'ace-win', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/royalmatch/royalmatch.component').then(m => m.AppComponent) },
+      { path: 'card-brag-3', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/card-brag-3/card-brag-3.component').then(m => m.AppComponent) },
+      { path: 'game-account/:gameCode', canActivate: [devToolsEntryGuard], loadComponent: () => import('./games/shared/game-account/game-account.component').then(m => m.GameAccountComponent) },
+      { path: 'aviator', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/Avaitar/avaitar/avaitar.component').then(m => m.AvaitarComponent) },
+      { path: 'lucky-trigger', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/bottle-shooter/bottle-shooter.component').then(m => m.AppComponent) },
+      { path: 'baccarat', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/Baccaret/game-table/game-table.component').then(m => m.GameTableComponent) },
+      { path: 'sum-dice', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/dice-roll/dice-roll.component').then(m => m.App) },
+      { path: 'space-hunt', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/space-hunt/space-hunt.component').then(m => m.SpaceHuntComponent) },
+      { path: 'cashbull', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/bufalo-slot/bufalo-slot.component').then(m => m.AppComponent) },
+      { path: 'slot-777', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/slot777/slot777.component').then(m => m.AppComponent) },
+      { path: 'joker-777', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/joker777/joker777.component').then(m => m.AppComponent) },
+      { path: 'roulette', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/Roullet/game-layout/game-layout.component').then(m => m.GameLayoutComponent) },
+      { path: 'mines', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/Mines/mines.component').then(m => m.MinesComponent) },
+      { path: 'plinko', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/Plinko/plinko.component').then(m => m.PlinkoComponent) },
+      { path: 'keno', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/keno/keno.component').then(m => m.KenoComponent) },
+      { path: 'double', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/double/double.component').then(m => m.DoubleComponent) },
+      { path: 'toss', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/coin-flip/coin-flip.component').then(m => m.CoinFlipComponent) },
+      { path: 'slots', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/slots/slots.component').then(m => m.SlotsComponent) },
       {
         path: 'buy-now/:cardData',
         loadComponent: () =>

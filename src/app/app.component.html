@@ -1,4 +1,10 @@
-﻿<div class="page-container p-0 m-0">
+﻿<app-demo-badge></app-demo-badge>
+<app-devtools-guard-modal
+  [visible]="devToolsWarning.visible()"
+  [reason]="devToolsWarning.reason()"
+  (dismissed)="devToolsWarning.hide()">
+</app-devtools-guard-modal>
+<div class="page-container p-0 m-0">
   <!-- <div *ngIf="showSplashScreen" class="overflow-hidden overflow-y-hidden">
     <app-splash-screen></app-splash-screen>
   </div> -->
@@ -10,41 +16,57 @@
       (openChatFromHeader)="openChatHandler()"
     ></app-header>
 
-    <!-- <div *ngIf="isShowBonusBanner()" class="bonus-banner-container">
+    <div
+      *ngIf="isShowBonusBanner()"
+      class="bonus-banner-container"
+      (click)="redirectToSignup()"
+    >
       <div class="bonus-scroll-container">
-        <div class="bonus-scroll-content flex items-center space-x-12 font-bold">
-          <div class="flex items-center gap-2 whitespace-nowrap">
-            <span class="text-[#00B5D8]">
-              ðŸ’° {{ signupBonus > 0 ? signupBonus + "%" : "HUGE" }} SIGNUP BONUS
-            </span>
-            <span class="text-white">ON YOUR FIRST DEPOSIT!</span>
-          </div>
-          <div class="flex items-center gap-2 whitespace-nowrap">
-            <span class="text-[#00B5D8]">ðŸ”¥ SIGN UP NOW</span>
-            <span class="text-white">TO CLAIM YOUR EXCLUSIVE BONUS!</span>
-          </div>
-          <div class="flex items-center gap-2 whitespace-nowrap">
-            <span class="text-[#00B5D8]">ðŸ’Ž LIMITED TIME OFFER</span>
-            <span class="text-white">DON'T MISS OUT!</span>
-          </div>
-          
-          <div class="flex items-center gap-2 whitespace-nowrap">
-            <span class="text-[#00B5D8]">
-              ðŸ’° {{ signupBonus > 0 ? signupBonus + "%" : "HUGE" }} SIGNUP BONUS
-            </span>
-            <span class="text-white">ON YOUR FIRST DEPOSIT!</span>
-          </div>
-          <div class="flex items-center gap-2 whitespace-nowrap">
-            <span class="text-[#00B5D8]">ðŸ”¥ SIGN UP NOW</span>
-            <span class="text-white">TO CLAIM YOUR EXCLUSIVE BONUS!</span>
-          </div>
-          <div class="flex items-center gap-2 whitespace-nowrap">
-            <span class="text-[#00B5D8]">ðŸ’Ž LIMITED TIME OFFER</span>
-            <span class="text-white">DON'T MISS OUT!</span>
-          </div>
+        <div class="bonus-scroll-content">
+          <span class="bonus-scroll-item">
+            <span class="bonus-scroll-icon">🎁</span>
+            <span class="bonus-scroll-highlight">{{ signupBonus > 0 ? signupBonus + "%" : "AMAZING" }} SIGNUP BONUS</span>
+            <span class="bonus-scroll-text">ON YOUR FIRST DEPOSIT!</span>
+          </span>
+          <span class="bonus-scroll-item">
+            <span class="bonus-scroll-icon">🔥</span>
+            <span class="bonus-scroll-highlight">SIGN UP NOW</span>
+            <span class="bonus-scroll-text">TO CLAIM YOUR EXCLUSIVE BONUS!</span>
+          </span>
+          <span class="bonus-scroll-item">
+            <span class="bonus-scroll-icon">💎</span>
+            <span class="bonus-scroll-highlight">LIMITED TIME OFFER</span>
+            <span class="bonus-scroll-text">DON'T MISS OUT!</span>
+          </span>
+          <span class="bonus-scroll-item">
+            <span class="bonus-scroll-icon">💰</span>
+            <span class="bonus-scroll-highlight">{{ signupBonus > 0 ? signupBonus + "%" : "AMAZING" }} SIGNUP BONUS</span>
+            <span class="bonus-scroll-text">ON YOUR NEXT WIN!</span>
+          </span>
+          <!-- duplicate set for seamless loop -->
+          <span class="bonus-scroll-item">
+            <span class="bonus-scroll-icon">🎁</span>
+            <span class="bonus-scroll-highlight">{{ signupBonus > 0 ? signupBonus + "%" : "AMAZING" }} SIGNUP BONUS</span>
+            <span class="bonus-scroll-text">ON YOUR FIRST DEPOSIT!</span>
+          </span>
+          <span class="bonus-scroll-item">
+            <span class="bonus-scroll-icon">🔥</span>
+            <span class="bonus-scroll-highlight">SIGN UP NOW</span>
+            <span class="bonus-scroll-text">TO CLAIM YOUR EXCLUSIVE BONUS!</span>
+          </span>
+          <span class="bonus-scroll-item">
+            <span class="bonus-scroll-icon">💎</span>
+            <span class="bonus-scroll-highlight">LIMITED TIME OFFER</span>
+            <span class="bonus-scroll-text">DON'T MISS OUT!</span>
+          </span>
+          <span class="bonus-scroll-item">
+            <span class="bonus-scroll-icon">💰</span>
+            <span class="bonus-scroll-highlight">{{ signupBonus > 0 ? signupBonus + "%" : "AMAZING" }} SIGNUP BONUS</span>
+            <span class="bonus-scroll-text">ON YOUR NEXT WIN!</span>
+          </span>
         </div>
       </div>
-    </div> -->
+    </div>
     <div *ngIf="addBalance">
       <app-add-wallet [showModal]="addBalance"></app-add-wallet>
     </div>

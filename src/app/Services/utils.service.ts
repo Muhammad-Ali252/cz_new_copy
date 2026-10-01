@@ -238,13 +238,13 @@ export class UtilsService {
 
   // Define this mapping outside the function or as a private property
   private readonly gameMapping: { [key: string]: string } = {
-    EGame: 'eg',
+    EStar: 'es',
     GameVault: 'gv',
-    GoldenTreasure: 'gt',
+    RoyalTreasure: 'rt',
     Juwa: 'jw',
     Juwa2: 'jw2',
-    UltraPanda: 'up',
-    VBLink: 'vb',
+    UltraThunder: 'ut',
+    DragonFury: 'df',
     Vegas: 'vs',
     GameRoom: 'gr',
     MilkyWay: 'mw',

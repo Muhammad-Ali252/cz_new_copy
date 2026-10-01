@@ -16,11 +16,11 @@
     </div>
 
     <!-- Free spin info -->
-    <div *ngIf="isFromFreeSpin" class="info-banner">
+    <!-- <div *ngIf="isFromFreeSpin" class="info-banner">
       <span class="font-semibold text-cyan-200">Info:</span>
       Score below 10 (from free play) will still be redeemed, but it won’t add to your wallet — it will be lost. Play
       more to reach the eligible score to redeem into wallet.
-    </div>
+    </div> -->
 
     <!-- Retry banner -->
     <div *ngIf="requestId" class="retry-banner">
@@ -56,11 +56,13 @@
           <fa-icon (click)="getScoreforAddding()" [icon]="refresh" class="refresh-icon"></fa-icon>
         </span>
       </div>
+       @if (!isFromFreeSpin) {
       <div class="score-row">
         <span>Eligible Score</span>
         <span class="score-value">{{ eligibleScore || '-' }} <span class="text-[10px] text-gray-500 font-normal">({{
             redeemMultiplier || '-' }} X) of Deposit</span></span>
       </div>
+    }
     </div>
 
     <!-- Info messages -->
@@ -70,12 +72,15 @@
         <span>Redeem Rules</span>
       </div>
       <ul class="rules-list">
+         @if (isFromFreeSpin) {
         <li>
           <span class="rule-icon"><i class="fas fa-percent"></i></span>
           <div class="rule-text">
-            <p>Free Play Score is <strong>10%</strong> Redeemable</p>
+            <p>Bonus Score is <strong>{{bonusRedeemPercent}}%</strong> Redeemable</p>
           </div>
         </li>
+      }
+       @if (!isFromFreeSpin) {
         <li class="rule-highlight">
           <span class="rule-icon"><i class="fas fa-star"></i></span>
           <div class="rule-text">
@@ -83,20 +88,7 @@
             <span class="rule-sub">${{ maxEligibleScre || '0' }} will be added to your Wallet</span>
           </div>
         </li>
-        <li class="rule-success">
-          <span class="rule-icon"><i class="fas fa-check"></i></span>
-          <div class="rule-text">
-            <p>Redeem Eligible: <strong>{{ eligibleScore || '-' }}</strong></p>
-            <span class="rule-sub">Full amount added to wallet. No deduction.</span>
-          </div>
-        </li>
-        <li class="rule-warn">
-          <span class="rule-icon"><i class="fas fa-triangle-exclamation"></i></span>
-          <div class="rule-text">
-            <p>If Redeeming Less than <strong>{{ eligibleScore || '-' }}</strong></p>
-            <span class="rule-sub">Bonus deducted, remaining added to wallet.</span>
-          </div>
-        </li>
+      }
       </ul>
     </div>
 
@@ -149,19 +141,20 @@
         </ul>
       </div>
 
-      <div class="form-group" *ngIf="isAccountTypeSelected">
-        <label>Account Title</label>
-        <input formControlName="accountInfo" [(ngModel)]="accountInfo" placeholder="Enter Title" />
-      </div>
 
-      <div class="form-group" *ngIf="accountType === 'Chime'">
-        <label>Account Number/ Tag</label>
-        <input formControlName="CustomerTag" [(ngModel)]="CustomerTag" placeholder="Enter Tag" />
-      </div>
-
-      <button type="button" class="btn-gold-modal" (click)="submitRedeem()">
+      <!-- <button type="button" class="btn-gold-modal" (click)="submitRedeem()">
         REDEEM <i class="fas fa-arrow-right"></i>
-      </button>
+      </button> -->
+
+                @if (isFromFreeSpin) {
+            <button type="button" class="btn-gold-modal" (click)="$event.preventDefault(); submitRedeem(true)">
+              Redeem to Bonus Wallet <i class="fas fa-arrow-right"></i>
+            </button>
+          } @else {
+          <button type="button" class="btn-gold-modal" (click)="$event.preventDefault(); submitRedeem(false)">
+            Redeem <i class="fas fa-arrow-right"></i>
+          </button>
+          }
     </form>
   </div>
 </div>

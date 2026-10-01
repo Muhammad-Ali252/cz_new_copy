@@ -7,8 +7,9 @@ import * as CryptoJS from 'crypto-js';
 
 const SERVER_TIME_SYNC_TIMEOUT_MS = 5000;
 
-// const BASE_ROUTE = 'https://154.38.161.3:44364/api/';
+//  const BASE_ROUTE = 'https://154.38.161.3:44364/api/';
 const BASE_ROUTE = 'https://cz.lessonplay.win/api/';
+//const BASE_ROUTE = 'https://localhost:7251/api/';
 
 @Injectable({
   providedIn: 'root',
@@ -65,6 +66,11 @@ export class CryptooService {
       map(() => void 0),
       catchError(() => of(void 0))
     );
+  }
+
+  /** Current time corrected for this device's clock drift (ms since epoch, server clock). */
+  serverNowMs(): number {
+    return Math.round(Date.now() + this.clockOffsetMs);
   }
 
   /**

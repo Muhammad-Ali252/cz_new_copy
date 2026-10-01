@@ -198,6 +198,21 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   public totalBalance = 0;
   public totalBonusBalance = 0;
 
+  // Move bonus balance to main wallet
+  showMoveToWalletModal = false;
+  showMoveToWalletConfirmModal = false;
+  isMovingBonusBalance = false;
+
+  // Customer level based withdraw limit / reset
+  customerWithdrawLimit: number | null = null;
+  thirtyPercentLimit: number | null = null;
+  redeemPercentageOnBonusWallet: number = 0;
+  showResetLimitModal: boolean = false;
+  resetFeePercentage: number = 0;
+  alreadyResetTime: number = 0;
+  maxResetCount: number = 0;
+  isResetLimitReached: boolean = false;
+
   get privateValue(): number {
     return this.totalBalance;
   }
@@ -420,6 +435,197 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     this.tipAmount = 0;
     this.accountInfo = '';
     this.Customertag = '';
+    this.showResetLimitModal = false;
+    this.getCustomerLevelLimits();
+    this.getTransactionFee();
+  }
+
+  // Fetches the customer's active level to derive their withdraw limit,
+  // the reset fee % (and reset cooldown time) to reset that limit, and their bonus->wallet redeem rate.
+  getCustomerLevelLimits() {
+    const customerId = localStorage.getItem('customerId');
+    if (!customerId) {
+      return;
+    }
+
+    this.apiCallService
+      .GetCallWithToken(`WalletRequest/GetRestLimitfee?customerid=${customerId}`)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response: any) => {
+          if (response && response.responseCode === 200 && response.data) {
+            this.resetFeePercentage = +response.data.resetFee || 0;
+            this.alreadyResetTime = +response.data.alreadyResetTime || 0;
+            this.maxResetCount = +response.data.maxResetCount || 0;
+            this.isResetLimitReached = !!response.data.isLimitReached;
+
+            if (this.customerWithdrawLimit) {
+              this.thirtyPercentLimit = this.resetFeePercentage;
+            }
+          }
+        },
+        error: (error: any) => {
+          this.handleError.handleHttpError(error);
+        },
+      });
+
+    this.apiCallService
+      .GetCallWithToken(`Customer/GetCustomerLevel?CustomerId=${customerId}`)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response: any) => {
+          if (response && response.responseCode === 200 && response.data) {
+            const data = response.data;
+            const playerLevel = data.playerLevel;
+
+            if (playerLevel && data.levels) {
+              const activeLevel = data.levels.find(
+                (l: any) =>
+                  l.LevelName?.trim().toLowerCase() ===
+                  playerLevel.trim().toLowerCase(),
+              );
+
+              if (activeLevel) {
+                this.customerWithdrawLimit = activeLevel.WithdrawLimit;
+                this.thirtyPercentLimit = this.resetFeePercentage;
+                this.redeemPercentageOnBonusWallet =
+                  +(
+                    activeLevel.RedeemPercentageOnBonusWallet ??
+                    activeLevel.redeemPercentageOnBonusWallet
+                  ) || 0;
+              }
+            }
+          }
+        },
+        error: (error: any) => {
+          this.handleError.handleHttpError(error);
+        },
+      });
+  }
+
+  // ==================== Move Bonus to Wallet ====================
+  openMoveToWalletModal() {
+    this.showMoveToWalletModal = true;
+    this.getCustomerLevelLimits();
+  }
+
+  closeMoveToWalletModal() {
+    this.showMoveToWalletModal = false;
+  }
+
+  // Step from the details modal into the "are you sure" confirmation modal
+  openMoveToWalletConfirm() {
+    this.showMoveToWalletModal = false;
+    this.showMoveToWalletConfirmModal = true;
+  }
+
+  closeMoveToWalletConfirmModal() {
+    this.showMoveToWalletConfirmModal = false;
+  }
+
+  get bonusRedeemableAmount(): string {
+    if (!this.redeemPercentageOnBonusWallet || this.totalBonusBalance <= 0) {
+      return '0';
+    }
+    return (
+      (this.totalBonusBalance * this.redeemPercentageOnBonusWallet) /
+      100
+    ).toFixed(2);
+  }
+
+  moveBonusToWallet() {
+    const customerId = this.getCustomerID();
+
+    if (!customerId) {
+      this.toastr.error(
+        'Customer ID not found. Please log in again.',
+        'Error',
+      );
+      return;
+    }
+
+    if (this.totalBonusBalance <= 0) {
+      this.toastr.info(
+        'You have no bonus balance to move.',
+        'Insufficient Bonus Balance',
+      );
+      return;
+    }
+
+    this.isMovingBonusBalance = true;
+    this.loaderService.show();
+
+    const apiUrl = `Wallet/TransferBonusBalanceToTotalBalance?CustomerID=${customerId}`;
+
+    this.apiCallService
+      .PostCallWithToken({}, apiUrl)
+      .subscribe({
+        next: (response: any) => {
+          this.isMovingBonusBalance = false;
+          this.loaderService.hide();
+
+          if (response && response.responseCode === 200) {
+            this.toastr.success(
+              response.responseMessage ||
+                'Bonus balance moved to your wallet successfully!',
+              'Success',
+            );
+            this.showMoveToWalletModal = false;
+            this.showMoveToWalletConfirmModal = false;
+            this.getWalletBalance();
+            this.loaderService?.triggerWalletFunction();
+          } else {
+            this.handleError.handleResponseError(response);
+          }
+        },
+        error: (error: any) => {
+          this.isMovingBonusBalance = false;
+          this.loaderService.hide();
+          this.handleError.handleHttpError(error);
+        },
+      });
+  }
+
+  // ==================== Reset Withdraw Limit ====================
+  handleResetLimitProceed() {
+    const customerId = localStorage.getItem('customerId');
+
+    if (!customerId) {
+      this.toastr.error(
+        'Customer ID not found. Please log in again.',
+        'Error',
+      );
+      return;
+    }
+
+    this.loaderService.show();
+
+    const apiUrl = `WalletRequest/ProcessLimitResetAsync?CustomerId=${customerId}`;
+
+    this.apiCallService
+      .PostCallWithToken({}, apiUrl)
+      .subscribe({
+        next: (response: any) => {
+          this.loaderService.hide();
+
+          if (response && response.responseCode === 200) {
+            this.toastr.success(
+              response.responseMessage ||
+                'Limit reset request processed successfully!',
+              'Success',
+            );
+            this.showResetLimitModal = false;
+            this.getCustomerLevelLimits();
+            this.getWalletBalance();
+          } else {
+            this.handleError.handleResponseError(response);
+          }
+        },
+        error: (error: any) => {
+          this.loaderService.hide();
+          this.handleError.handleHttpError(error);
+        },
+      });
   }
 
   selectWithdrawMethod(method: any) {
@@ -1018,6 +1224,63 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
   amouttowithdraw: number = 0;
   tipAmount: number = 0;
   accountInfo: string = '';
+  platformFeePercentage: number = 0;
+  private readonly emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  private isEmailFormat(value: string): boolean {
+    return !!value && this.emailPattern.test(value.trim());
+  }
+
+  get isPaypalMethod(): boolean {
+    return this.selectedWithdrawMethod?.name === 'Paypal';
+  }
+
+  get accountTitleHasEmailError(): boolean {
+    return !this.isPaypalMethod && this.isEmailFormat(this.accountInfo);
+  }
+
+  get accountNameHasEmailError(): boolean {
+    return !this.isPaypalMethod && this.isEmailFormat(this.Customertag);
+  }
+
+  get hasWithdrawEmailError(): boolean {
+    return this.accountTitleHasEmailError || this.accountNameHasEmailError;
+  }
+
+  getTransactionFee() {
+    this.apiCallService
+      .GetCallWithToken(`WalletRequest/GetTransactionfee`)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response: any) => {
+          if (response && response.responseCode === 200) {
+            this.platformFeePercentage = +response.data || 0;
+            this.cdr.detectChanges();
+            this.cdr.markForCheck();
+          }
+        },
+        error: (error: any) => {
+          this.handleError.handleHttpError(error);
+        },
+      });
+  }
+
+  get withdrawFeeAmount(): number {
+    if (!this.amouttowithdraw || !this.platformFeePercentage) {
+      return 0;
+    }
+    return +(
+      (this.amouttowithdraw * this.platformFeePercentage) /
+      100
+    ).toFixed(2);
+  }
+
+  get withdrawAmountAfterFee(): number {
+    if (!this.amouttowithdraw) {
+      return 0;
+    }
+    return +(this.amouttowithdraw - this.withdrawFeeAmount).toFixed(2);
+  }
   createWithdrawRequest() {
     if (this.amouttowithdraw > this.totalBalance) {
       this.toastr.error(
@@ -1035,6 +1298,14 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     ) {
       this.toastr.info(
         'Please enter a valid amount and provide account details.',
+        'Validation',
+      );
+      return;
+    }
+
+    if (this.hasWithdrawEmailError) {
+      this.toastr.error(
+        'Email address is not allowed in this field.',
         'Validation',
       );
       return;
@@ -1064,7 +1335,22 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
             this.loaderService.hide();
             this.loaderService?.triggerWalletFunction();
           } else {
-            this.handleError.handleResponseError(response);
+            if (
+              response &&
+              response.errorMessage &&
+              response.errorMessage.toLowerCase().includes('withdrawal limit')
+            ) {
+              this.toastr.warning(
+                // 'Please reset your level limits to withdraw more.',
+                'Today Withdraw Limit Reached',
+                'Limit Reached',
+              );
+              this.showwithdrawModal = false;
+              this.getCustomerLevelLimits();
+              this.showResetLimitModal = true;
+            } else {
+              this.handleError.handleResponseError(response);
+            }
             this.loaderService.hide();
           }
         },
@@ -1382,6 +1668,63 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
     this.RejectPaymentRequest(this.selectedRequestForRejection, false);
+  }
+
+  // ==================== Revert Bonus Wallet Transfer ====================
+  showRevertModal = false;
+  selectedTransactionForRevert: any = null;
+  isRevertingBonusTransfer = false;
+
+  openRevertModal(transaction: any) {
+    this.selectedTransactionForRevert = transaction;
+    this.showRevertModal = true;
+  }
+
+  closeRevertModal() {
+    this.showRevertModal = false;
+    this.selectedTransactionForRevert = null;
+  }
+
+  confirmRevertBonusTransfer() {
+    const customerId = this.getCustomerID();
+
+    if (!customerId) {
+      this.toastr.error(
+        'Customer ID not found. Please log in again.',
+        'Error',
+      );
+      return;
+    }
+
+    this.isRevertingBonusTransfer = true;
+    this.loaderService.show();
+
+    const apiUrl = `Wallet/RevertBonusBalanceTransfer?CustomerID=${customerId}`;
+
+    this.apiCallService.PostCallWithToken({}, apiUrl).subscribe({
+      next: (response: any) => {
+        this.isRevertingBonusTransfer = false;
+        this.loaderService.hide();
+
+        if (response && response.responseCode === 200) {
+          this.toastr.success(
+            response.responseMessage ||
+              'Bonus wallet transfer reverted successfully!',
+            'Success',
+          );
+          this.closeRevertModal();
+          this.getWalletBalance();
+          this.loaderService?.triggerWalletFunction();
+        } else {
+          this.handleError.handleResponseError(response);
+        }
+      },
+      error: (error: any) => {
+        this.isRevertingBonusTransfer = false;
+        this.loaderService.hide();
+        this.handleError.handleHttpError(error);
+      },
+    });
   }
 
   editingTransactionId: number | null = null;

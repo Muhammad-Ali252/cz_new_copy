@@ -25,7 +25,7 @@ export class FeaturedCardsComponent implements OnInit {
     {
       title: 'Aviator',
       description: 'Fly high and cash out',
-      imageSrc: 'Images/Avaitar.png',
+      imageSrc: 'https://imagesdeployed.pages.dev/assets/Avaitar.png',
       route: 'Avaitar',
       hot: '',
       gradient: 'from-red-600 via-red-500 to-rose-400'
@@ -33,7 +33,7 @@ export class FeaturedCardsComponent implements OnInit {
     {
       title: 'Baccarat',
       description: 'Classic card action',
-      imageSrc: 'Images/Baccarat.png',
+      imageSrc: 'https://imagesdeployed.pages.dev/assets/Baccarat.png',
       route: 'Baccaret',
       hot: '',
       gradient: 'from-emerald-700 via-teal-600 to-cyan-500'
@@ -49,7 +49,7 @@ export class FeaturedCardsComponent implements OnInit {
     {
       title: 'Mines',
       description: 'Avoid the bombs to win',
-      imageSrc: '/bomb.png',
+      imageSrc: 'https://imagesdeployed.pages.dev/assets/bomb.png',
       route: 'Mines',
       hot: '',
       gradient: 'from-slate-800 via-gray-700 to-zinc-500'
@@ -57,7 +57,7 @@ export class FeaturedCardsComponent implements OnInit {
     {
       title: 'Plinko',
       description: 'Watch the balls drop',
-      imageSrc: '/plinko.png',
+      imageSrc: 'https://imagesdeployed.pages.dev/assets/plinko.png',
       route: 'Plinko',
       hot: '',
       gradient: 'from-pink-600 via-purple-600 to-indigo-500'
@@ -81,7 +81,7 @@ export class FeaturedCardsComponent implements OnInit {
     {
       title: 'Scratch',
       description: 'Reveal instant rewards',
-      imageSrc: 'Images/sactrach.png',
+      imageSrc: 'https://imagesdeployed.pages.dev/assets/sactrach.png',
       route: 'SectrechCards',
       hot: '',
       gradient: 'from-violet-800 via-purple-700 to-fuchsia-500'

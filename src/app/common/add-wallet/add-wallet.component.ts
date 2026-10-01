@@ -73,6 +73,31 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   hasExcludedAccounts(excludedAccounts: string[]): boolean {
     return this.AccountType?.some((a: any) => !excludedAccounts.includes(a.name)) ?? false;
   }
+  get instantAccountsSortedByBonus(): any[] {
+    const excluded = ['redeemmultiplier', 'Crypto', 'Chime', 'Zelle'];
+    if (this.showDisputePopup) {
+      excluded.push('GooglePay', 'ApplePay');
+    }
+    return (this.AccountType ?? [])
+      .filter((a: any) => !excluded.includes(a.name))
+      .slice()
+      .sort((a: any, b: any) => (b.Bonus || 0) - (a.Bonus || 0));
+  }
+  get hasPromoAvailable(): boolean {
+    return this.AccountType?.some((a: any) => a.IsPromoAvailable) ?? false;
+  }
+  promoCode: string = '';
+  isPromoApplying: boolean = false;
+  promoApplied: boolean = false;
+  applyPromoCode() {
+    const code = this.promoCode?.trim();
+    if (!code) {
+      this.toastr.warning('Please enter a promo code.');
+      return;
+    }
+    this.isPromoApplying = true;
+    this.getActivePaymentMethods(code);
+  }
   showDateFilter: boolean = false;
   startDate: string | null = null;
   endDate: string | null = null;
@@ -83,6 +108,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   CashApp2Form: FormGroup;
   squarecashForm: FormGroup;
   showKycPopup: boolean = false;
+  showDisputePopup: boolean = false;
   private payments: any;
   private cashAppPay: any;
 
@@ -161,6 +187,15 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
     this.squareForm = this.fb.group({
       amount: ['', [Validators.required, Validators.min(1)]],
+      email: ['', [Validators.required, Validators.email]],
+      billerName: ['', Validators.required],
+      addressLine1: ['', Validators.required],
+      addressLine2: [''],
+      city: ['', Validators.required],
+      state: ['', Validators.required],
+      zip: ['', Validators.required],
+      postalCode: ['', Validators.required],
+      country: ['', Validators.required],
     });
     this.CashApp2Form = this.fb.group({
       amount: ['', [Validators.required, Validators.min(1)]],
@@ -391,6 +426,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.GetSquareAvilableAccount('Card');
 
     this.getActivePaymentMethods();
+    this.loadDynamicPaymentAmounts();
 
     // const payments = Square.payments(this?.SquareApiToken, this?.SquareProductId);
     // this.card = await payments.card();
@@ -398,31 +434,28 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   }
   // Square integration Start
   async initializeSquareCard() {
+    if (!this.SquareApiToken || !this.SquareProductId) {
+      console.error('Square keys missing');
+      return;
+    }
+    if (this.card) {
+      return;
+    }
+    if (!document.getElementById('card-container')) {
+      // Modal/card form isn't rendered yet; retry once it's opened.
+      return;
+    }
+
     const payments = Square.payments(this.SquareApiToken, this.SquareProductId);
 
-    this.card = await payments.card({
-      style: {
-        input: {
-          color: '#000000',
-          fontSize: '16px'
-        },
-        'input::placeholder': {
-          color: '#9aa0b4'
-        },
-        '.input-container': {
-          borderColor: '#3a3f5a',
-          borderRadius: '8px'
-        },
-        '.input-container.is-focus': {
-          borderColor: '#7de7e5'
-        },
-        '.message-text': {
-          color: '#ff4d4f'
-        }
-      }
-    });
-
+    this.card = await payments.card();
     await this.card.attach('#card-container');
+  }
+
+  tryInitializeSquareCard() {
+    setTimeout(() => {
+      this.initializeSquareCard();
+    });
   }
   // async initializeSquareCard() {
   //   if (!this.SquareApiToken || !this.SquareProductId) {
@@ -436,11 +469,13 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   //   await this.card.attach('#card-container');
   // }
   // whopPayment('whop,card')
+  isProcessingPayment = false;
   async handlePaymentSquare() {
     // 1. Extract the amount from the form
     const amount = this.paymentFormSquare.get('amount')?.value;
     // 2. Basic check: Ensure the form is valid and amount is provided
     if (this.paymentFormSquare.invalid) {
+      this.paymentFormSquare.markAllAsTouched();
       this.toastr.error('Please Fill All Fields', 'Form Error');
       return;
     }
@@ -465,6 +500,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     }
 
     this.loaderService.show();
+    this.isProcessingPayment = true;
     const result = await this.card.tokenize();
     if (result.status === 'OK') {
       //  console.log('Token created:', result.token);
@@ -475,6 +511,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       this.PostSquarePayment(result.token);
     }
     else {
+      this.isProcessingPayment = false;
       this.loaderService.hide()
         ;
     }
@@ -504,16 +541,18 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       addressLine1: formValue.streetAddress,
       city: formValue.city,
       zip: formValue.zip,
-      state: formValue.state
+      state: formValue.state,
+      promocode: this.promoCode?.trim() || ''
     };
 
     this.apiCallService
       .PostCallWithToken(payload, 'SquarePayment/CreateSquarePayment')
       .subscribe({
         next: (response) => {
+          this.isProcessingPayment = false;
           if (response && response.responseCode === 200) {
             this.toastr.success(response.responseMessage, 'Success');
-            this.squareForm.reset();
+            this.paymentFormSquare.reset({ country: 'United States' });
             this.loaderService.hide();
             this.hideWalletModal();
           } else {
@@ -523,6 +562,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
           }
         },
         error: (error) => {
+          this.isProcessingPayment = false;
           this.handleError.handleHttpError(error);
           this.loaderService.hide();
           this.hideWalletModal();
@@ -552,7 +592,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
             //  console.log('Square Accounts:', response.data);
 
-            await this.initializeSquareCard();
+            this.tryInitializeSquareCard();
           }
         },
         error: (error) => {
@@ -564,7 +604,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   // Add this near the top of the class
   cashAppPayInitialized = false;
   // ...existing code...
-  async initializeCashAppPay(amount: number) {
+  async initializeCashAppPay(amount: number, containerId: string = 'cash-app-pay-container') {
     // 1. Locate the CashApp record from your data array
     const cashAppInfo = this.AccountType.find((account: any) => account.name === 'CashApp1');
     if (cashAppInfo) {
@@ -635,7 +675,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
         countryCode: 'US',
         currencyCode: 'USD',
         total: {
-          amount: (amount || 0).toFixed(2),
+          amount: (amount && amount > 0 ? amount : 5).toFixed(2),
           label: 'Total',
         },
       });
@@ -653,10 +693,10 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
         referenceId: `wallet-${Date.now()}`,
       });
 
-      const container = document.getElementById('cash-app-pay-container');
-      if (!container) throw new Error('cash-app-pay-container not found');
+      const container = document.getElementById(containerId);
+      if (!container) throw new Error(`${containerId} not found`);
       this.loaderService.hide();
-      await this.cashAppPay.attach('#cash-app-pay-container');
+      await this.cashAppPay.attach(`#${containerId}`);
       this.cashAppPayInitialized = true;
 
       // Use addEventListener instead of .on()
@@ -697,19 +737,22 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.loaderService.show();
     const payload = {
       customerId: localStorage.getItem('customerId'),
-      amount: this.squareForm.value.amount,
+      amount: this.squarecashForm.value.amount || this.squareForm.value.amount || this.newBalance,
       accountId: this.SquareAvailableAccounts?.Id,
       source: 'square,cashapp',
       cardSourceId: token,
+      promocode: this.promoCode?.trim() || ''
     };
     this.apiCallService
       .PostCallWithToken(payload, 'SquarePayment/CreateSquarePayment')
+      .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
           ;
           if (response && response.responseCode === 200) {
             this.toastr.success(response.responseMessage, 'Success');
             this.squareForm.reset();
+            this.squarecashForm.reset();
             this.loaderService.hide();
             this.hideWalletModal();
           } else {
@@ -739,6 +782,29 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.selectedAccount = 'Manual';
     this.selectedAccounttitle = '';
     this.selectedAccountType = 'Card';
+    this.promoCode = '';
+    this.promoApplied = false;
+    this.tryInitializeSquareCard();
+    this.getDisputeNotification();
+  }
+
+  getDisputeNotification() {
+    const customerId = this.getCustomerID();
+    if (!customerId) {
+      return;
+    }
+    this.apiCallService
+      .GetCallWithToken(`Customer/GetDisputeNotification?CustomerId=${customerId}`)
+      .subscribe({
+        next: (response) => {
+          if (response && response.responseCode === 200) {
+            this.showDisputePopup = !!response.data?.showDisputePopup;
+          }
+        },
+        error: (error) => {
+          this.handleError.handleHttpError(error);
+        },
+      });
   }
 
   getCustomerID(): string | null {
@@ -805,6 +871,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       accountTitle: this.selectedAccounttitle || '',
       imageUrl: this.uploadProfileImage || '',
       accountInfo: this.CustomerTag || '',
+      promocode: this.promoCode?.trim() || '',
     };
   }
   addWalletRequest() {
@@ -1058,10 +1125,14 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   //     );
   // }
 
-  getActivePaymentMethods() {
+  getActivePaymentMethods(promoCode?: string) {
     this.loaderService.show();
+    const trimmedCode = (promoCode || '').trim();
+    const apiRoute = trimmedCode
+      ? `PaymentMethod/GetAllActivePaymentMethods?promocode=${encodeURIComponent(trimmedCode)}`
+      : 'PaymentMethod/GetAllActivePaymentMethods';
     this.apiCallService
-      .GetCallWithToken('PaymentMethod/GetAllActivePaymentMethods')
+      .GetCallWithToken(apiRoute)
       .subscribe(
         (res) => {
           if (res && res.responseCode == 200) {
@@ -1077,21 +1148,36 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
                   bg_image: matchedType?.bg_image,
                   kycStatus: accType.kycStatus,
                   MinDepositLimit: accType.MinDepositLimit,
-                  MaxDepositLimit: accType.MaxDepositLimit
+                  MaxDepositLimit: accType.MaxDepositLimit,
+                  IsPromoAvailable: accType.IsPromoAvailable
                 };
               })
               // 2. Only keep items where isActive is true
               .filter((acc: any) => acc.isActive === true || acc.isActive === 1);
 
             this.loadFirstPaymentMethod();
+            if (trimmedCode) {
+              const message = res.responseMessage ? res.responseMessage.toLowerCase() : '';
+              const errorKeywords = ['invalid', 'not eligible', 'already used', 'expired'];
+              const isPromoError = errorKeywords.some((keyword) => message.includes(keyword));
+              if (isPromoError) {
+                this.promoApplied = false;
+                this.toastr.error(res.responseMessage);
+              } else {
+                this.promoApplied = true;
+                this.toastr.success('Promo code applied successfully.');
+              }
+            }
             console.log('Filtered Active Payment Methods:', this.AccountType);
           } else {
             this.AccountType = [];
             this.handleError.handleResponseError(res);
           }
+          this.isPromoApplying = false;
           this.loaderService.hide();
         },
         (error) => {
+          this.isPromoApplying = false;
           this.handleError.handleHttpError(error);
           this.loaderService.hide();
         }
@@ -1156,6 +1242,27 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   selectCashAppAmount(amt: number) {
     this.newBalance = amt;
     this.cashAppDropdownOpen = false;
+
+    if (this.selectedAccountType === 'CashApp2') {
+      if (amt === 5) {
+        // Square Cash App Pay implementation (kept for reference, not removed)
+        // this.squarecashForm.patchValue({ amount: amt });
+        // this.initializeCashAppPay(amt, 'cash-app-pay-container-2');
+
+        // $5 Cash App deposits now go through Stripe Cash App payment flow
+        this.cashappForm.patchValue({ amount: amt });
+        this.paycashApp();
+      } else {
+        this.cashAppPayInitialized = false;
+        try {
+          if (this.cashAppPay && typeof this.cashAppPay.destroy === 'function') {
+            this.cashAppPay.destroy();
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      }
+    }
   }
 
   selectGoogleApplePayAmount(amt: number) {
@@ -1271,6 +1378,16 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.uploadProfileImage = '';
     this.selectedAccount = '';
     this.selectedAccounttitle = '';
+    this.newBalance = 0;
+    this.cashAppPayInitialized = false;
+    this.promoApplied = false;
+    this.promoCode = '';
+    try {
+      if (this.cashAppPay && typeof this.cashAppPay.destroy === 'function')
+        this.cashAppPay.destroy();
+    } catch (e) {
+      /* ignore */
+    }
   }
 
   accountTypeDropdownOpen = false;
@@ -1520,7 +1637,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     // const amount = this.cashappForm.get('amount')?.value;
     const amount = this.cashappForm.get('amount')?.value * 100;
     const customerId = this.getCustomerId();
-    const posturl = `PaymentIntent/CreatePaymentIntent?amount=${amount}&CustomerId=${customerId}&Source=stripe,cashapp`;
+    const promoCode = this.promoCode?.trim() || '';
+    const posturl = `PaymentIntent/CreatePaymentIntent?amount=${amount}&CustomerId=${customerId}&Source=stripe,cashapp&promocode=${encodeURIComponent(promoCode)}`;
 
     this.apiCallService.PostCallWithToken(null, posturl).subscribe({
       next: (response) => {
@@ -1692,6 +1810,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.StripeCardAccountID = '';
     this.StripeCardPublishKey = '';
     this.StripeCardSecret = '';
+    this.tryInitializeSquareCard();
   }
   showcashApp: boolean = false;
   showcashAppForm() {
@@ -1829,22 +1948,33 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
     this.squareForm.markAllAsTouched();
     if (this.squareForm.invalid) {
-      this.loaderService.hide();
       return;
     }
-    this.loaderService.show();
+    this.isProcessingPayment = true;
+    const formValue = this.squareForm.value;
     const payload = {
       customerId: localStorage.getItem('customerId'),
-      amount: this.squareForm.value.amount,
+      amount: formValue.amount,
       source: 'stripe,card',
       accountId: 0,
-      cardSourceId: ''
+      cardSourceId: '',
+      email: formValue.email,
+      addressLine1: formValue.addressLine1,
+      addressLine2: formValue.addressLine2,
+      city: formValue.city,
+      zip: Number(formValue.zip),
+      state: formValue.state,
+      postalCode: formValue.postalCode,
+      country: formValue.country,
+      billerName: formValue.billerName,
+      promocode: this.promoCode?.trim() || '',
     }
     this.apiCallService
       .PostCallWithToken(
         payload,
         'PaymentIntent/CreateStripeCardPayment'
       )
+      .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
           if (response && response.responseCode === 200) {
@@ -1854,17 +1984,17 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
             this.StripeCardPublishKey = response?.data?.publishKey;
             this.StripeCardSecret = response?.data?.clientSecret;
             this.StripeCardPaymentIntentId = response?.data?.paymentIntentId;
-            this.loadCardUiStripe();
             this.stripeCardUi = true;
-            this.loaderService.hide();
+            this.loadCardUiStripe();
+            this.isProcessingPayment = false;
           } else {
             this.handleError.handleResponseError(response);
-            this.loaderService.hide();
+            this.isProcessingPayment = false;
           }
         },
         error: (error) => {
           this.handleError.handleHttpError(error);
-          this.loaderService.hide();
+          this.isProcessingPayment = false;
         },
       });
   }
@@ -2077,7 +2207,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       source: source,
       paymentProvider: paymentProvider,
       email: localEmail,
-      customerId: localCustomerId
+      customerId: localCustomerId,
+      promocode: this.promoCode?.trim() || ''
     };
   }
 
@@ -2132,11 +2263,55 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   }
 
 
+  // Fallback amounts, used until PaymentValues/GetPaymentValueByMethodName returns
+  // something usable (API not deployed yet, no rows for that name, or a 0/empty result).
   cashAppAmounts: number[] = [
-   10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
+   5,10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
   ];
 
+  // Apple Pay and Google Pay share the same amount list.
   googleApplePayAmounts: number[] = [
     10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
   ];
+
+  // PaymentMethodName values to look up in the PaymentValues table. Update these if the
+  // rows are added under different names.
+  private readonly CASH_APP_PAYMENT_METHOD_NAME = 'CashApp';
+  private readonly GOOGLE_APPLE_PAY_PAYMENT_METHOD_NAME = 'GooglePay';
+
+  // Pulls cashAppAmounts / googleApplePayAmounts from the backend, falling back to the
+  // hardcoded defaults above whenever the API isn't reachable yet or returns nothing usable.
+  private loadDynamicPaymentAmounts() {
+    this.fetchPaymentAmounts(this.CASH_APP_PAYMENT_METHOD_NAME, (amounts) => {
+      this.cashAppAmounts = amounts;
+    });
+    this.fetchPaymentAmounts(this.GOOGLE_APPLE_PAY_PAYMENT_METHOD_NAME, (amounts) => {
+      this.googleApplePayAmounts = amounts;
+    });
+  }
+
+  private fetchPaymentAmounts(
+    paymentMethodName: string,
+    applyAmounts: (amounts: number[]) => void,
+  ) {
+    this.apiCallService
+      .GetCallWithToken(
+        `PaymentValues/GetPaymentValueByMethodName?paymentMethodName=${encodeURIComponent(paymentMethodName)}`,
+      )
+      .subscribe({
+        next: (response: any) => {
+          const rows = response?.responseCode === 200 ? response.data : [];
+          const amounts = (Array.isArray(rows) ? rows : [])
+            .map((row: any) => Number(row?.values ?? row?.Values))
+            .filter((amount: number) => !isNaN(amount) && amount > 0);
+
+          // Empty / all-zero / not-found result -> keep the hardcoded defaults.
+          if (amounts.length) {
+            applyAmounts(amounts);
+          }
+        },
+        // API not deployed yet or errored -> keep the hardcoded defaults.
+        error: () => {},
+      });
+  }
 }

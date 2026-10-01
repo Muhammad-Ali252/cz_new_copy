@@ -1,0 +1,546 @@
+<div class="casino-main-bg relative h-[100dvh] max-h-[100dvh] w-screen flex flex-col justify-between items-center p-2 sm:p-3 overflow-hidden select-none font-sans">
+
+  <!-- ========================================================= -->
+  <!-- 1. FULLSCREEN PROMINENT LOADER (0% -> 100% -> PLAY NOW)   -->
+  <!-- ========================================================= -->
+  <div *ngIf="isLoading()" 
+       class="fixed inset-0 w-screen h-screen h-dvh z-[9999999] flex flex-col items-center justify-between p-6 sm:p-10 select-none overflow-hidden"
+       style="background: url('https://iideployed.pages.dev/assets/slotgamebg.jpg') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw;">
+
+    <!-- Soft Golden Ambient Glow In Center -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[560px] h-[380px] sm:h-[560px] bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Top Spacer -->
+    <div class="w-full relative z-10"></div>
+
+    <!-- Center Content -->
+    <div class="flex flex-col items-center text-center max-w-sm sm:max-w-md w-full relative z-10 my-auto">
+      
+      <!-- Big Logo Container -->
+      <div class="relative mb-5 flex items-center justify-center">
+        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-slate-950/80 backdrop-blur-md border-2 border-amber-500/50 shadow-[0_15px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(245,158,11,0.35)] flex items-center justify-center p-3.5">
+          <img src="https://iideployed.pages.dev/assets/slot777.png" 
+     alt="SLOT 777 Logo" 
+     class="w-full h-full object-contain filter drop-shadow-[0_6px_20px_rgba(245,158,11,0.7)]"
+     (error)="$any($event.target).style.display='none'">
+        </div>
+      </div>
+
+      <!-- Game Name -->
+      <h1 class="text-4xl sm:text-5xl font-black tracking-widest uppercase font-['Alfa_Slab_One'] bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(0,0,0,1)]">
+        SLOT 777
+      </h1>
+      <p class="text-[11px] sm:text-xs font-mono tracking-[0.32em] text-emerald-400 uppercase mt-1 mb-6 font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+        CLASSIC DELUXE EDITION
+      </p>
+
+      <!-- Progress Bar (Jab tak 100 na ho) -->
+      <div *ngIf="loadingProgress() < 100" class="w-full">
+        <div class="w-full bg-slate-950/90 backdrop-blur-md border border-slate-700/80 rounded-full h-3.5 p-0.5 shadow-2xl overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 rounded-full transition-all duration-150 ease-out shadow-[0_0_15px_rgba(245,158,11,0.9)]"
+               [style.width.%]="loadingProgress()">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between w-full mt-2 px-1 font-mono text-xs drop-shadow">
+          <span class="text-slate-300 tracking-wider font-semibold">INITIALIZING REELS...</span>
+          <span class="text-amber-400 font-bold tracking-widest">{{ loadingProgress() }}%</span>
+        </div>
+      </div>
+
+      <!-- PLAY NOW Button (100% hone par) -->
+      <div *ngIf="loadingProgress() === 100" class="w-full flex flex-col items-center gap-2.5">
+        <button (click)="startGame()"
+                class="w-full sm:w-64 py-3 sm:py-3.5 px-6 rounded-xl font-['Alfa_Slab_One'] font-black text-slate-950 text-base sm:text-lg tracking-widest uppercase bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-[0_0_40px_rgba(245,158,11,0.85)] border-2 border-amber-200 active:scale-95 transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer">
+          <span>PLAY NOW</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <span class="text-[11px] font-mono text-emerald-300 uppercase tracking-wider font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,1)]">Reels Ready • Good Luck!</span>
+      </div>
+
+    </div>
+
+    <!-- Bottom Center: Powered By ATG -->
+    <div class="w-full flex justify-center pb-2 relative z-10">
+      <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700/80 shadow-2xl">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-[10px] sm:text-xs font-mono tracking-widest uppercase text-slate-300">
+          POWERED BY <strong class="text-amber-400 font-bold tracking-wider">ZEVYRO</strong>
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. GAME CONTENT (SIRF LOADER KHATAM HONE PAR DIKHEGA)     -->
+  <!-- ========================================================= -->
+  <ng-container *ngIf="!isLoading()">
+    
+    <!-- Ambient Casino Lighting Flares -->
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[750px] h-[350px] bg-gradient-to-b from-amber-500/25 via-yellow-500/10 to-transparent rounded-full blur-[100px] pointer-events-none z-0"></div>
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[220px] bg-rose-600/15 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- HEADER -->
+    <header class="w-full max-w-2xl bg-gradient-to-b from-neutral-900/95 to-black/95 backdrop-blur-md border border-amber-500/40 rounded-2xl px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.85)] z-20 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <app-game-back-button gameCode="SLOT777" [inline]="true"></app-game-back-button>
+        <div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-800 p-0.5 shadow-[0_0_12px_rgba(245,158,11,0.5)] flex items-center justify-center overflow-hidden">
+          <img src="https://iideployed.pages.dev/assets/slot777.png" 
+     alt="SLOT 777 Logo" 
+     class="w-full h-full object-contain filter drop-shadow-[0_6px_20px_rgba(245,158,11,0.7)]"
+     (error)="$any($event.target).style.display='none'">
+        </div>
+        <div>
+          <h1 class="text-xs sm:text-sm font-black tracking-widest bg-gradient-to-r from-amber-100 via-yellow-300 to-amber-500 bg-clip-text text-transparent font-['Alfa_Slab_One'] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+            SLOT 777
+          </h1>
+          <div class="flex items-center gap-1.5 -mt-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-[8px] text-amber-300/80 font-bold uppercase tracking-widest">5 Active Paylines</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Balance & Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <div class="bg-gradient-to-b from-neutral-950 to-neutral-900 border border-amber-500/50 px-2.5 py-1 rounded-xl flex items-center gap-1.5 shadow-inner">
+          <span class="text-amber-400 text-xs sm:text-sm drop-shadow-[0_0_6px_rgba(251,191,36,0.6)]">🪙</span>
+          <div class="flex flex-col items-end leading-none">
+            <span class="text-[7px] text-amber-400/70 font-black uppercase tracking-wider">Balance</span>
+            <span class="text-xs sm:text-sm font-mono font-black text-yellow-300 tracking-tight">
+              {{ balance() | number:'1.0-0' }}
+            </span>
+          </div>
+        </div>
+
+        <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="SLOT777" gameName="Slot 777" [customerId]="customerId"
+          (balanceChanged)="balance.set($event)"></app-game-wallet-panel>
+
+        <div class="flex items-center gap-1">
+          <button (click)="toggleSound()" [title]="soundEnabled() ? 'Mute' : 'Unmute'"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 border border-amber-500/40 text-xs text-amber-300 flex items-center justify-center active:scale-90 transition">
+            {{ soundEnabled() ? '🔊' : '🔇' }}
+          </button>
+
+          <button (click)="togglePaytable()" title="Payout Table & Multipliers Info"
+            class="h-7 sm:h-8 px-2 sm:px-2.5 rounded-xl bg-gradient-to-b from-amber-500/30 to-amber-950/60 hover:bg-amber-500/40 border border-amber-400/70 text-yellow-300 text-xs font-black flex items-center gap-1 active:scale-90 transition shadow-[0_0_10px_rgba(251,191,36,0.3)]">
+            <span>ℹ️</span>
+            <span class="text-[9px] uppercase tracking-wider hidden sm:inline font-bold">Payouts</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN MACHINE CABINET CONTAINER -->
+    <main class="relative w-full max-w-[500px] sm:max-w-[540px] flex flex-col items-center z-10 my-auto py-1 shrink-1 scale-[0.94] sm:scale-100 origin-center transition-all">
+      
+      <!-- TOP ARCH MARQUEE -->
+      <div class="relative w-[340px] sm:w-[400px] h-[125px] sm:h-[145px] rounded-t-full gold-cabinet-outer border-[6px] border-[#381f01] p-[6px] flex flex-col items-center justify-start -mb-6 z-10 shadow-[0_20px_50px_rgba(0,0,0,0.9)] overflow-hidden">
+        
+        <div class="absolute top-[8px] left-[45px] bulb"></div>
+        <div class="absolute top-[4px] left-[100px] bulb"></div>
+        <div class="absolute top-[2px] left-1/2 -translate-x-1/2 bulb"></div>
+        <div class="absolute top-[4px] right-[100px] bulb"></div>
+        <div class="absolute top-[8px] right-[45px] bulb"></div>
+        
+        <div class="absolute top-[38px] left-[18px] bulb"></div>
+        <div class="absolute top-[38px] right-[18px] bulb"></div>
+        <div class="absolute top-[72px] left-[8px] bulb"></div>
+        <div class="absolute top-[72px] right-[8px] bulb"></div>
+
+        <div class="w-full h-full rounded-t-full bg-gradient-to-b from-[#8a1400] via-[#540801] to-[#250301] border-[4px] border-[#ffde73] flex flex-col items-center justify-center relative shadow-[inset_0_4px_16px_rgba(0,0,0,0.85)] overflow-hidden pt-1">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,215,0,0.35)_0%,_transparent_75%)] pointer-events-none"></div>
+          <div class="absolute top-1 text-[9px] sm:text-[10px] uppercase tracking-[0.35em] font-black text-amber-300/85 drop-shadow">★ DELUXE EDITION ★</div>
+          <span class="text-mega text-2xl sm:text-3xl text-rose-400 font-black -mb-1.5 z-10 tracking-wider">Royal</span>
+          <span class="text-slots text-3xl sm:text-4xl font-black uppercase tracking-wider z-10">SLOTS</span>
+        </div>
+      </div>
+
+      <!-- MAIN MACHINE BODY CHASSIS -->
+      <div class="relative w-full rounded-3xl gold-cabinet-outer border-[7px] sm:border-[8px] border-[#381f01] p-3 sm:p-4 shadow-[0_25px_60px_rgba(0,0,0,0.95)] flex flex-col items-center">
+        
+        <div class="absolute top-8 left-1.5 bulb"></div>
+        <div class="absolute top-25 left-1.5 bulb"></div>
+        <div class="absolute top-42 left-1.5 bulb"></div>
+        <div class="absolute bottom-9 left-1.5 bulb"></div>
+
+        <div class="absolute top-8 right-1.5 bulb"></div>
+        <div class="absolute top-25 right-1.5 bulb"></div>
+        <div class="absolute top-42 right-1.5 bulb"></div>
+        <div class="absolute bottom-9 right-1.5 bulb"></div>
+
+        <!-- 3-REEL DRUM HOUSING -->
+        <div class="relative w-full rounded-2xl gold-rim p-1.5 sm:p-2 shadow-[inset_0_4px_18px_rgba(0,0,0,0.95)] overflow-hidden bg-[#1e1003]">
+          
+          <div class="absolute top-1/2 -translate-y-1/2 left-1.5 red-arrow-left z-30"></div>
+          <div class="absolute top-1/2 -translate-y-1/2 right-1.5 red-arrow-right z-30"></div>
+          <div class="absolute inset-x-2 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-transparent via-yellow-400/60 to-transparent shadow-[0_0_12px_rgba(255,230,0,0.9)] z-20 pointer-events-none"></div>
+
+          <!-- 3 Cylindrical Drum Viewports -->
+          <div class="grid grid-cols-3 gap-1.5 rounded-xl overflow-hidden border-2 border-[#452902] bg-neutral-950 p-1 shadow-2xl">
+            
+            <!-- REEL 1 -->
+            <div class="relative h-[240px] gold-drum-cylinder overflow-hidden rounded-lg">
+              <div *ngIf="reel1Rolling()" class="reel-strip-spinning">
+                <div *ngFor="let sym of SYMBOLS" class="w-full h-[80px] flex flex-col items-center justify-center select-none shrink-0 motion-blur">
+                  <ng-container *ngIf="sym.id === 'seven'; else spinIcon1">
+                    <div class="font-['Alfa_Slab_One'] text-4xl sm:text-5xl text-seven-3d bg-gradient-to-b from-[#ff7d70] via-[#e62210] to-[#8a0a00] bg-clip-text text-transparent font-black tracking-tight leading-none">7</div>
+                  </ng-container>
+                  <ng-template #spinIcon1><span class="text-3xl sm:text-4xl drop-shadow-md select-none leading-none">{{ sym.icon }}</span></ng-template>
+                  <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider text-amber-950/80 mt-1 leading-none">{{ sym.name }}</span>
+                </div>
+                <div *ngFor="let sym of SYMBOLS" class="w-full h-[80px] flex flex-col items-center justify-center select-none shrink-0 motion-blur">
+                  <ng-container *ngIf="sym.id === 'seven'; else spinIcon1b">
+                    <div class="font-['Alfa_Slab_One'] text-4xl sm:text-5xl text-seven-3d bg-gradient-to-b from-[#ff7d70] via-[#e62210] to-[#8a0a00] bg-clip-text text-transparent font-black tracking-tight leading-none">7</div>
+                  </ng-container>
+                  <ng-template #spinIcon1b><span class="text-3xl sm:text-4xl drop-shadow-md select-none leading-none">{{ sym.icon }}</span></ng-template>
+                  <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider text-amber-950/80 mt-1 leading-none">{{ sym.name }}</span>
+                </div>
+              </div>
+
+              <div *ngIf="!reel1Rolling()" class="w-full h-full flex flex-col justify-around items-center reel-landed-bounce">
+                <div *ngFor="let symbol of grid()[0]; let rowIdx = index" 
+                     class="w-full h-[80px] flex flex-col items-center justify-center select-none shrink-0 transition-all duration-300"
+                     [ngClass]="isWinning(0, rowIdx) ? 'scale-110 drop-shadow-[0_0_20px_rgba(255,215,0,1)] ring-4 ring-yellow-400 bg-amber-400/30 rounded-xl z-20 animate-pulse' : ''">
+                  <ng-container *ngIf="symbol.id === 'seven'; else staticIcon1">
+                    <div class="font-['Alfa_Slab_One'] text-4xl sm:text-5xl text-seven-3d bg-gradient-to-b from-[#ff7d70] via-[#e62210] to-[#8a0a00] bg-clip-text text-transparent font-black tracking-tight leading-none">7</div>
+                  </ng-container>
+                  <ng-template #staticIcon1><span class="text-3xl sm:text-4xl drop-shadow-md select-none leading-none">{{ symbol.icon }}</span></ng-template>
+                  <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider text-amber-950/90 mt-1 leading-none">{{ symbol.name }}</span>
+                </div>
+              </div>
+
+              <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-black/80 pointer-events-none z-10"></div>
+              <div class="absolute inset-x-0 top-[48%] h-5 bg-white/20 blur-[1px] pointer-events-none z-10"></div>
+            </div>
+
+            <!-- REEL 2 -->
+            <div class="relative h-[240px] gold-drum-cylinder overflow-hidden rounded-lg">
+              <div *ngIf="reel2Rolling()" class="reel-strip-spinning">
+                <div *ngFor="let sym of SYMBOLS" class="w-full h-[80px] flex flex-col items-center justify-center select-none shrink-0 motion-blur">
+                  <ng-container *ngIf="sym.id === 'seven'; else spinIcon2">
+                    <div class="font-['Alfa_Slab_One'] text-4xl sm:text-5xl text-seven-3d bg-gradient-to-b from-[#ff7d70] via-[#e62210] to-[#8a0a00] bg-clip-text text-transparent font-black tracking-tight leading-none">7</div>
+                  </ng-container>
+                  <ng-template #spinIcon2><span class="text-3xl sm:text-4xl drop-shadow-md select-none leading-none">{{ sym.icon }}</span></ng-template>
+                  <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider text-amber-950/80 mt-1 leading-none">{{ sym.name }}</span>
+                </div>
+                <div *ngFor="let sym of SYMBOLS" class="w-full h-[80px] flex flex-col items-center justify-center select-none shrink-0 motion-blur">
+                  <ng-container *ngIf="sym.id === 'seven'; else spinIcon2b">
+                    <div class="font-['Alfa_Slab_One'] text-4xl sm:text-5xl text-seven-3d bg-gradient-to-b from-[#ff7d70] via-[#e62210] to-[#8a0a00] bg-clip-text text-transparent font-black tracking-tight leading-none">7</div>
+                  </ng-container>
+                  <ng-template #spinIcon2b><span class="text-3xl sm:text-4xl drop-shadow-md select-none leading-none">{{ sym.icon }}</span></ng-template>
+                  <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider text-amber-950/80 mt-1 leading-none">{{ sym.name }}</span>
+                </div>
+              </div>
+
+              <div *ngIf="!reel2Rolling()" class="w-full h-full flex flex-col justify-around items-center reel-landed-bounce">
+                <div *ngFor="let symbol of grid()[1]; let rowIdx = index" 
+                     class="w-full h-[80px] flex flex-col items-center justify-center select-none shrink-0 transition-all duration-300"
+                     [ngClass]="isWinning(1, rowIdx) ? 'scale-110 drop-shadow-[0_0_20px_rgba(255,215,0,1)] ring-4 ring-yellow-400 bg-amber-400/30 rounded-xl z-20 animate-pulse' : ''">
+                  <ng-container *ngIf="symbol.id === 'seven'; else staticIcon2">
+                    <div class="font-['Alfa_Slab_One'] text-4xl sm:text-5xl text-seven-3d bg-gradient-to-b from-[#ff7d70] via-[#e62210] to-[#8a0a00] bg-clip-text text-transparent font-black tracking-tight leading-none">7</div>
+                  </ng-container>
+                  <ng-template #staticIcon2><span class="text-3xl sm:text-4xl drop-shadow-md select-none leading-none">{{ symbol.icon }}</span></ng-template>
+                  <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider text-amber-950/90 mt-1 leading-none">{{ symbol.name }}</span>
+                </div>
+              </div>
+
+              <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-black/80 pointer-events-none z-10"></div>
+              <div class="absolute inset-x-0 top-[48%] h-5 bg-white/20 blur-[1px] pointer-events-none z-10"></div>
+            </div>
+
+            <!-- REEL 3 -->
+            <div class="relative h-[240px] gold-drum-cylinder overflow-hidden rounded-lg">
+              <div *ngIf="reel3Rolling()" class="reel-strip-spinning">
+                <div *ngFor="let sym of SYMBOLS" class="w-full h-[80px] flex flex-col items-center justify-center select-none shrink-0 motion-blur">
+                  <ng-container *ngIf="sym.id === 'seven'; else spinIcon3">
+                    <div class="font-['Alfa_Slab_One'] text-4xl sm:text-5xl text-seven-3d bg-gradient-to-b from-[#ff7d70] via-[#e62210] to-[#8a0a00] bg-clip-text text-transparent font-black tracking-tight leading-none">7</div>
+                  </ng-container>
+                  <ng-template #spinIcon3><span class="text-3xl sm:text-4xl drop-shadow-md select-none leading-none">{{ sym.icon }}</span></ng-template>
+                  <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider text-amber-950/80 mt-1 leading-none">{{ sym.name }}</span>
+                </div>
+                <div *ngFor="let sym of SYMBOLS" class="w-full h-[80px] flex flex-col items-center justify-center select-none shrink-0 motion-blur">
+                  <ng-container *ngIf="sym.id === 'seven'; else spinIcon3b">
+                    <div class="font-['Alfa_Slab_One'] text-4xl sm:text-5xl text-seven-3d bg-gradient-to-b from-[#ff7d70] via-[#e62210] to-[#8a0a00] bg-clip-text text-transparent font-black tracking-tight leading-none">7</div>
+                  </ng-container>
+                  <ng-template #spinIcon3b><span class="text-3xl sm:text-4xl drop-shadow-md select-none leading-none">{{ sym.icon }}</span></ng-template>
+                  <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider text-amber-950/80 mt-1 leading-none">{{ sym.name }}</span>
+                </div>
+              </div>
+
+              <div *ngIf="!reel3Rolling()" class="w-full h-full flex flex-col justify-around items-center reel-landed-bounce">
+                <div *ngFor="let symbol of grid()[2]; let rowIdx = index" 
+                     class="w-full h-[80px] flex flex-col items-center justify-center select-none shrink-0 transition-all duration-300"
+                     [ngClass]="isWinning(2, rowIdx) ? 'scale-110 drop-shadow-[0_0_20px_rgba(255,215,0,1)] ring-4 ring-yellow-400 bg-amber-400/30 rounded-xl z-20 animate-pulse' : ''">
+                  <ng-container *ngIf="symbol.id === 'seven'; else staticIcon3">
+                    <div class="font-['Alfa_Slab_One'] text-4xl sm:text-5xl text-seven-3d bg-gradient-to-b from-[#ff7d70] via-[#e62210] to-[#8a0a00] bg-clip-text text-transparent font-black tracking-tight leading-none">7</div>
+                  </ng-container>
+                  <ng-template #staticIcon3><span class="text-3xl sm:text-4xl drop-shadow-md select-none leading-none">{{ symbol.icon }}</span></ng-template>
+                  <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider text-amber-950/90 mt-1 leading-none">{{ symbol.name }}</span>
+                </div>
+              </div>
+
+              <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-black/80 pointer-events-none z-10"></div>
+              <div class="absolute inset-x-0 top-[48%] h-5 bg-white/20 blur-[1px] pointer-events-none z-10"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- JACKPOT LOWER METALLIC MARQUEE -->
+        <div class="w-full mt-2.5 bg-gradient-to-b from-neutral-900 via-black to-neutral-900 border border-amber-600/50 rounded-xl px-3 py-1.5 flex items-center justify-between shadow-[inset_0_2px_8px_rgba(0,0,0,0.9)]">
+          <div class="flex items-center gap-1 text-amber-400 text-xs font-mono animate-pulse">
+            <span>★</span><span>★</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] sm:text-xs text-amber-300/80 font-bold tracking-widest uppercase">TOP PRIZE</span>
+            <span class="font-['Alfa_Slab_One'] text-xs sm:text-base tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 drop-shadow-[0_0_10px_rgba(255,215,0,0.8)]">
+              50X JACKPOT
+            </span>
+          </div>
+          <div class="flex items-center gap-1 text-amber-400 text-xs font-mono animate-pulse">
+            <span>★</span><span>★</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TACTILE ARCADE CONTROL DECK -->
+      <div class="w-full mt-3 bg-gradient-to-b from-neutral-900 via-neutral-950 to-black border-2 border-amber-500/60 rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 flex items-center justify-between gap-2 shadow-[0_12px_40px_rgba(0,0,0,0.95)]">
+        
+        <!-- Bet Adjuster Deck -->
+        <div class="flex items-center gap-1 sm:gap-2 flex-1 max-w-[66%] sm:max-w-[58%]">
+          <button (click)="decreaseBet()" [disabled]="isSpinning() || currentBet() <= limits().minBet || isDevToolsOpen()"
+            [class.opacity-50]="isDevToolsOpen()"
+            [class.pointer-events-none]="isDevToolsOpen()"
+            class="w-7 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-b from-amber-900 to-[#3b1a03] hover:from-amber-800 hover:to-[#4e2204] active:translate-y-0.5 border-2 border-amber-500/70 text-amber-200 font-black text-xl disabled:opacity-30 disabled:pointer-events-none transition shadow-md flex items-center justify-center shrink-0">
+            −
+          </button>
+
+          <div class="bg-black/95 px-1.5 sm:px-3 py-1 rounded-xl border border-amber-500/60 flex flex-col items-center flex-1 shadow-[inset_0_2px_8px_rgba(0,0,0,0.95)] min-w-0">
+            <span class="text-[7px] sm:text-[8px] font-black text-amber-400/80 uppercase tracking-widest leading-none">TOTAL BET</span>
+            <div class="flex items-center w-full gap-0.5 sm:gap-1">
+              <app-bet-half-double kind="half" [disabled]="isSpinning() || isDevToolsOpen()" (pressed)="halveBet()"></app-bet-half-double>
+              <input type="number" inputmode="decimal" [min]="limits().minBet" [max]="limits().maxBet" step="any"
+                [value]="currentBet()" (change)="onBetInput($event)" [disabled]="isSpinning() || isDevToolsOpen()"
+                class="flex-1 min-w-[24px] bg-transparent text-center text-sm sm:text-xl font-mono font-black text-yellow-300 leading-tight drop-shadow-[0_0_8px_rgba(253,224,71,0.6)] outline-none" />
+              <app-bet-half-double kind="double" [disabled]="isSpinning() || isDevToolsOpen()" (pressed)="doubleBet()"></app-bet-half-double>
+            </div>
+          </div>
+
+          <button (click)="increaseBet()" [disabled]="isSpinning() || currentBet() >= limits().maxBet || isDevToolsOpen()"
+            [class.opacity-50]="isDevToolsOpen()"
+            [class.pointer-events-none]="isDevToolsOpen()"
+            class="w-7 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-b from-amber-900 to-[#3b1a03] hover:from-amber-800 hover:to-[#4e2204] active:translate-y-0.5 border-2 border-amber-500/70 text-amber-200 font-black text-xl disabled:opacity-30 disabled:pointer-events-none transition shadow-md flex items-center justify-center shrink-0">
+            +
+          </button>
+
+          <button (click)="setMaxBet()" [disabled]="isSpinning() || isDevToolsOpen()"
+            [class.opacity-50]="isDevToolsOpen()"
+            [class.pointer-events-none]="isDevToolsOpen()"
+            class="px-1.5 sm:px-3 h-11 sm:h-12 rounded-xl bg-gradient-to-b from-amber-600 via-amber-700 to-amber-950 hover:brightness-110 active:translate-y-0.5 border-2 border-amber-400/80 text-[9px] sm:text-xs font-black text-yellow-200 uppercase tracking-wider transition shadow-md flex items-center justify-center shrink-0">
+            MAX
+          </button>
+        </div>
+
+        <!-- Spin & Auto Actions -->
+        <div class="flex items-center gap-1 sm:gap-2 flex-1 max-w-[34%] sm:max-w-[42%] justify-end">
+          <button (click)="toggleAutoSpin()" [disabled]="(isSpinning() && !autoSpinActive()) || isDevToolsOpen()"
+            [class.opacity-50]="isDevToolsOpen()"
+            [class.pointer-events-none]="isDevToolsOpen()"
+            class="flex-1 max-w-[52px] sm:max-w-[70px] h-11 sm:h-12 rounded-xl font-black text-[9px] sm:text-xs uppercase tracking-wider border-2 transition active:translate-y-0.5 flex flex-col items-center justify-center leading-tight shadow-md"
+            [ngClass]="autoSpinActive() ? 'bg-gradient-to-b from-rose-600 to-rose-900 text-white border-rose-400 animate-pulse shadow-[0_0_15px_rgba(225,29,72,0.7)]' : 'bg-neutral-800/90 text-amber-300/90 border-neutral-700 hover:border-amber-400'">
+            <span>{{ autoSpinActive() ? 'STOP' : 'AUTO' }}</span>
+            <span class="text-[7px] opacity-75 font-normal">{{ autoSpinActive() ? 'ACTIVE' : 'SPIN' }}</span>
+          </button>
+
+          <!-- SPIN BUTTON -->
+          <button (click)="spin()" [disabled]="isSpinning() || balance() < currentBet() || isDevToolsOpen()"
+            [class.opacity-50]="isDevToolsOpen()"
+            [class.pointer-events-none]="isDevToolsOpen()"
+            class="flex-1 h-11 sm:h-12 rounded-xl font-['Alfa_Slab_One'] text-sm sm:text-lg tracking-widest uppercase bg-gradient-to-b from-[#fff6be] via-[#e5aa1e] to-[#7d4f00] text-amber-950 border-2 border-yellow-200 shadow-[0_4px_25px_rgba(229,170,30,0.85)] hover:brightness-110 active:translate-y-0.5 active:shadow-inner disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center justify-center">
+            <span *ngIf="!isSpinning()">SPIN</span>
+            <span *ngIf="isSpinning()" class="flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-950 animate-bounce"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-950 animate-bounce [animation-delay:0.15s]"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-950 animate-bounce [animation-delay:0.3s]"></span>
+            </span>
+          </button>
+        </div>
+
+      </div>
+
+    </main>
+
+  </ng-container>
+
+  <!-- ======================================================== -->
+  <!-- MODALS SECTION                                           -->
+  <!-- ======================================================== -->
+
+  <!-- DEVTOOLS ACTIVE WARNING MODAL -->
+  <div *ngIf="showDevToolsWarningModal()" class="inspect-backdrop">
+    <div class="security-card">
+      <div class="warning-icon">⚠️</div>
+      <h2 class="card-title">SECURITY VIOLATION!</h2>
+      <div class="sub-pill">INSPECTION DETECTED</div>
+      <p class="desc-text">Developer Tools / Inspect Element is currently active. Please close all inspect windows to continue playing.</p>
+    </div>
+  </div>
+
+  <!-- DEVTOOLS CLOSED / REOPEN GAME MODAL -->
+  <div *ngIf="showInspectClosedModal()" class="inspect-backdrop">
+    <div class="security-card restart-card">
+      <div class="warning-icon restart-icon">🔄</div>
+      <h2 class="card-title" style="color: #38bdf8;">INSPECTION CLOSED</h2>
+      <div class="sub-pill" style="border-color: #38bdf8; color: #38bdf8;">SESSION EXPIRED</div>
+      <p class="desc-text">Inspect element close kar diya gaya hai. Game ko dobara start karne ke liye reload karein.</p>
+      
+      <button class="reload-action-btn" (click)="restartGameAfterInspect()">
+        OPEN GAME AGAIN
+      </button>
+    </div>
+  </div>
+
+  <!-- COMPLETE INFO & PAYTABLE MODAL -->
+  <div *ngIf="showPaytable()" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4">
+    <div class="relative w-full max-w-md bg-gradient-to-b from-[#241203] via-[#120701] to-black border-[3px] border-amber-500/80 rounded-3xl p-4 sm:p-5 shadow-[0_0_60px_rgba(245,158,11,0.35)] flex flex-col max-h-[92vh]">
+      
+      <button (click)="togglePaytable()"
+        class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/60 hover:bg-neutral-800 border border-amber-500/40 text-amber-300 font-bold text-sm flex items-center justify-center transition active:scale-95">
+        ✕
+      </button>
+
+      <div class="text-center pb-2.5 border-b border-amber-500/30 shrink-0">
+        <div class="inline-flex items-center gap-1 text-xs text-amber-400 font-bold uppercase tracking-widest">
+          <span>★</span><span>PAYOUT RULES & GUIDE</span><span>★</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-['Alfa_Slab_One'] text-yellow-300 tracking-wide mt-0.5">
+          WINNING MULTIPLIERS
+        </h2>
+        <p class="text-[10px] text-amber-200/70">Connect 3 matching symbols on any of the 5 active lines</p>
+      </div>
+
+      <div class="overflow-y-auto pr-1 my-3 space-y-2 flex-1 custom-scrollbar">
+        <div *ngFor="let sym of SYMBOLS" 
+             class="flex items-center justify-between p-2 sm:p-2.5 rounded-xl bg-gradient-to-r from-neutral-900/90 to-black/90 border border-amber-500/30 hover:border-amber-400/60 transition shadow-sm">
+          
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-950/60 border border-amber-500/40 flex items-center justify-center shrink-0 shadow-inner">
+              <ng-container *ngIf="sym.id === 'seven'; else symListIcon">
+                <span class="font-['Alfa_Slab_One'] text-2xl text-red-500 drop-shadow">7</span>
+              </ng-container>
+              <ng-template #symListIcon>
+                <span class="text-2xl drop-shadow">{{ sym.icon }}</span>
+              </ng-template>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs sm:text-sm font-black text-amber-100 uppercase tracking-wider">{{ sym.name }}</span>
+                <span *ngIf="sym.multiplier >= 50" class="px-1.5 py-0.2 rounded bg-amber-400 text-black text-[8px] font-black uppercase tracking-wider">JACKPOT</span>
+                <span *ngIf="sym.multiplier === 10" class="px-1.5 py-0.2 rounded bg-rose-500 text-white text-[8px] font-black uppercase tracking-wider">HOT</span>
+              </div>
+              <span class="text-[9px] text-amber-300/60 font-mono block">3 of a kind match</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-end">
+            <div class="px-2.5 py-0.5 rounded-lg bg-gradient-to-b from-amber-400 to-yellow-500 text-black font-['Alfa_Slab_One'] text-xs sm:text-sm tracking-wide shadow">
+              {{ sym.multiplier }}x
+            </div>
+            <span class="text-[9px] font-mono text-yellow-300/80 font-bold mt-0.5">
+              Pays {{ currentBet() * sym.multiplier | number:'1.0-2' }} 🪙
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-amber-500/30">
+          <div class="text-[10px] font-black text-amber-300 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+            <span>📐</span><span>5 ACTIVE WINNING PAYLINES:</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10px]">
+            <div *ngFor="let line of PAYLINES" class="px-2.5 py-1.5 rounded-lg bg-black/60 border border-amber-500/25 flex items-center justify-between">
+              <span class="font-bold text-amber-200">{{ line.name }}</span>
+              <span class="text-[8px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-yellow-300 font-bold">ACTIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-auto pt-2.5 border-t border-amber-500/30 flex items-center justify-between text-[10px] text-amber-300/80 shrink-0">
+        <span>Current Bet: <strong class="text-yellow-300 font-mono text-xs">{{ currentBet() }}</strong> 🪙</span>
+        <button (click)="togglePaytable()" class="px-3.5 py-1 bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-bold uppercase rounded-lg shadow-sm">
+          Got It
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BIG WIN MODAL -->
+  <div *ngIf="showWinModal()" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="relative w-full max-w-xs rounded-3xl gold-cabinet-outer border-[5px] border-[#3b2000] p-5 text-center shadow-[0_0_60px_rgba(255,215,0,0.6)]">
+      <div class="w-14 h-14 mx-auto mb-2 rounded-2xl bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 border-2 border-yellow-200 flex items-center justify-center text-3xl shadow-xl animate-bounce">
+        👑
+      </div>
+      <h2 class="text-2xl font-['Alfa_Slab_One'] text-yellow-300 tracking-wider">BIG WIN!</h2>
+      <p class="text-[9px] font-bold text-amber-200 uppercase tracking-widest my-0.5">LUCKY COMBINATION HIT</p>
+      
+      <div class="my-3.5 bg-gradient-to-b from-neutral-900 to-black border-2 border-yellow-400/80 rounded-2xl py-3 shadow-inner">
+        <span class="text-[9px] text-amber-400/90 font-bold uppercase tracking-widest block">Total Payout</span>
+        <span class="text-3xl font-mono font-black text-yellow-300 drop-shadow-[0_0_10px_rgba(253,224,71,0.8)]">
+          +{{ lastWinAmount() | number }}
+        </span>
+      </div>
+
+      <button (click)="closeModals()"
+        class="w-full py-2.5 bg-gradient-to-b from-[#ffe57f] via-[#d49a15] to-[#7a4f00] hover:brightness-110 text-black font-['Alfa_Slab_One'] text-sm tracking-wider uppercase rounded-xl border border-yellow-200 active:scale-95 transition shadow-lg">
+        COLLECT COINS
+      </button>
+    </div>
+  </div>
+
+  <!-- JACKPOT MODAL -->
+  <div *ngIf="showJackpotModal()" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="relative w-full max-w-xs rounded-3xl bg-gradient-to-b from-[#5c1300] via-[#240500] to-black border-4 border-yellow-300 p-6 text-center shadow-[0_0_80px_rgba(234,179,8,0.8)]">
+      <div class="text-4xl mb-1 animate-bounce">🎰</div>
+      <h2 class="text-3xl font-['Alfa_Slab_One'] text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-amber-300 to-yellow-100">
+        MEGA JACKPOT!
+      </h2>
+      <p class="text-[9px] font-bold text-amber-300 uppercase tracking-widest my-1">ROYAL 50X MAX PAYOUT HIT</p>
+      <div class="bg-black/90 border border-yellow-400/80 rounded-2xl py-3 my-3">
+        <span class="text-3xl font-mono font-black text-yellow-300 drop-shadow-[0_0_12px_rgba(253,224,71,1)]">
+          +{{ lastWinAmount() | number }}
+        </span>
+      </div>
+      <button (click)="closeModals()"
+        class="w-full py-2.5 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-black font-['Alfa_Slab_One'] text-sm uppercase rounded-xl border border-yellow-100 shadow-xl active:scale-95 transition">
+        COLLECT JACKPOT
+      </button>
+    </div>
+  </div>
+
+  <!-- LOSE MODAL -->
+  <div *ngIf="showLoseModal()" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="relative w-full max-w-xs rounded-3xl bg-gradient-to-b from-[#3b1207] to-[#120300] border-[4px] border-[#5e1f0b] p-5 text-center shadow-[0_0_40px_rgba(225,29,72,0.35)]">
+      <div class="w-12 h-12 mx-auto mb-1.5 rounded-2xl bg-gradient-to-b from-rose-600 to-rose-950 border border-rose-400/60 flex items-center justify-center text-2xl shadow-lg">
+        💔
+      </div>
+      <h2 class="text-xl font-['Alfa_Slab_One'] text-rose-400 tracking-wider">NO MATCH</h2>
+      <p class="text-[9px] font-bold text-rose-200/70 uppercase tracking-widest my-0.5">BETTER LUCK NEXT SPIN</p>
+      
+      <div class="my-3 bg-black/80 border border-rose-600/40 rounded-xl py-2">
+        <span class="text-[9px] text-rose-400/80 font-bold uppercase tracking-widest block">Deducted Bet</span>
+        <span class="text-xl font-mono font-black text-rose-400">-{{ currentBet() }}</span>
+      </div>
+
+      <button (click)="closeModals()"
+        class="w-full py-2.5 bg-gradient-to-b from-rose-600 to-rose-900 text-white font-['Alfa_Slab_One'] text-xs tracking-wider uppercase rounded-xl border border-rose-400 active:scale-95 transition">
+        SPIN AGAIN
+      </button>
+    </div>
+  </div>
+
+
+</div>

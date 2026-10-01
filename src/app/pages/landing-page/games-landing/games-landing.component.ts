@@ -31,6 +31,7 @@ import {
   TabItem,
 } from '../../../components/tab-navigation/tab-navigation.component';
 import { UtilsService } from '../../../Services/utils.service';
+import { HotGamesService } from '../../../Services/hot-games.service';
 import { LotteryCardComponent } from '../../lottery/lottery-card/lottery-card.component';
 import { LotteryCardsComponent } from '../../../components/lottery-cards/lottery-cards.component';
 import { SectrechCardListComponent } from '../../../dashboard/Sectrech Cards/sectrech-card-list/sectrech-card-list.component';
@@ -48,6 +49,8 @@ import { filter, Subscription } from 'rxjs';
 import { SpinnerComponent } from '../../../components/spinner/spinner.component';
 import { GameService } from '../../../Services/game.service';
 import { LotteryListComponent } from '../../Lottery-Module/lottery-list/lottery-list.component';
+import { gameAccountRoute, GAME_ACCOUNT_BY_ROUTE } from '../../../games/shared/game-account/game-account.config';
+import { GameEngineApiService } from '../../../Services/game-engine-api.service';
 
 @Component({
   selector: 'app-games-landing',
@@ -132,7 +135,7 @@ export class GamesLandingComponent implements AfterViewInit {
   //     id: 5,
   //     name: 'Aviator',
   //     lookup: 'aviator',
-  //     image: 'Images/Avaitar.png',
+  //     image: 'https://imagesdeployed.pages.dev/assets/Avaitar.png',
   //     redirectLink: '/dashboard/Avaitar',
   //     bgclr: '#00dbde',
   //     color2: '#00a0a0',
@@ -145,7 +148,7 @@ export class GamesLandingComponent implements AfterViewInit {
   //     id: 6,
   //     name: 'Baccarat',
   //     lookup: 'bacchrat',
-  //     image: 'Images/Baccarat.png',
+  //     image: 'https://imagesdeployed.pages.dev/assets/Baccarat.png',
   //     redirectLink: '/dashboard/Baccaret',
   //     bgclr: '#7c3aed',
   //     color2: '#6d28d9',
@@ -171,7 +174,7 @@ export class GamesLandingComponent implements AfterViewInit {
   //     id: 8,
   //     name: 'Mines',
   //     lookup: 'Mines',
-  //     image: '/bomb.png',
+  //     image: 'https://imagesdeployed.pages.dev/assets/bomb.png',
   //     redirectLink: '/dashboard/Mines',
   //     bgclr: '#ef4444',
   //     color2: '#dc2626',
@@ -184,7 +187,7 @@ export class GamesLandingComponent implements AfterViewInit {
   //     id: 9,
   //     name: 'Plinko',
   //     lookup: 'Plinko',
-  //     image: '/plinko.png',
+  //     image: 'https://imagesdeployed.pages.dev/assets/plinko.png',
   //     redirectLink: '/dashboard/Plinko',
   //     bgclr: '#ec4899',
   //     color2: '#db2777',
@@ -223,7 +226,7 @@ export class GamesLandingComponent implements AfterViewInit {
   //     id: 11,
   //     name: 'Kino',
   //     lookup: 'kino',
-  //     image: 'Images/keno.png',
+  //     image: 'https://imagesdeployed.pages.dev/assets/keno.png',
   //     redirectLink: '/dashboard/Keno',
   //     bgclr: '#3b82f6',
   //     color2: '#2563eb',
@@ -236,7 +239,7 @@ export class GamesLandingComponent implements AfterViewInit {
   //     id: 3,
   //     name: 'Scratch',
   //     lookup: 'scratch',
-  //     image: 'Images/sactrach.png',
+  //     image: 'https://imagesdeployed.pages.dev/assets/sactrach.png',
   //     redirectLink: '/dashboard/SectrechCards',
   //     bgclr: '#f97316',
   //     color2: '#ea580c',
@@ -258,8 +261,8 @@ export class GamesLandingComponent implements AfterViewInit {
       id: 5,
       name: 'Aviator',
       lookup: 'aviator',
-      image: 'Images/Avaitar.png',
-      redirectLink: '/dashboard/Avaitar',
+      image: 'https://imagesdeployed.pages.dev/assets/Avaitar.png',
+      redirectLink: '/dashboard/aviator',
       bgclr: '#00E5FF',
       color2: '#00B8D4',
       color3: '#006064',
@@ -271,8 +274,8 @@ export class GamesLandingComponent implements AfterViewInit {
       id: 6,
       name: 'Baccarat',
       lookup: 'bacchrat',
-      image: 'Images/Baccarat.png',
-      redirectLink: '/dashboard/Baccaret',
+      image: 'https://imagesdeployed.pages.dev/assets/Baccarat.png',
+      redirectLink: '/dashboard/baccarat',
       bgclr: '#A855F7',
       color2: '#7E22CE',
       color3: '#4C1D95',
@@ -284,21 +287,21 @@ export class GamesLandingComponent implements AfterViewInit {
       id: 4,
       name: 'Treasure',
       lookup: 'Treasure',
-      image: 'Images/treasure-vault.png',
-      redirectLink: '/dashboard/TreasurePick',
+      image: 'https://imagesdeployed.pages.dev/assets/treasure-card.png',
+      redirectLink: '/dashboard/treasure-pick',
       bgclr: '#90E0EF',
       color2: '#F59E0B',
       color3: '#B45309',
       bonus: 0,
-      isHot: true,
+      isHot: false,
       buttonText: 'Play',
     },
     {
       id: 8,
       name: 'Mines',
       lookup: 'Mines',
-      image: '/bomb.png',
-      redirectLink: '/dashboard/Mines',
+      image: 'https://imagesdeployed.pages.dev/assets/mines.png',
+      redirectLink: '/dashboard/mines',
       bgclr: '#FF5252',
       color2: '#E53935',
       color3: '#8B0000',
@@ -310,8 +313,8 @@ export class GamesLandingComponent implements AfterViewInit {
       id: 9,
       name: 'Plinko',
       lookup: 'Plinko',
-      image: '/plinko.png',
-      redirectLink: '/dashboard/Plinko',
+      image: 'https://imagesdeployed.pages.dev/assets/plinko.png',
+      redirectLink: '/dashboard/plinko',
       bgclr: '#FF4FA3',
       color2: '#EC4899',
       color3: '#9D174D',
@@ -323,8 +326,8 @@ export class GamesLandingComponent implements AfterViewInit {
       id: 7,
       name: 'Roulette',
       lookup: 'roulette',
-      image: '/Rouleet.png',
-      redirectLink: '/dashboard/Roulette',
+      image: 'https://imagesdeployed.pages.dev/assets/roulet.png',
+      redirectLink: '/dashboard/roulette',
       bgclr: '#38BDF8',
       color2: '#0284C7',
       color3: '#075985',
@@ -342,15 +345,15 @@ export class GamesLandingComponent implements AfterViewInit {
       color2: '#10B981',
       color3: '#065F46',
       bonus: 0,
-      isHot: true,
+      isHot: false,
       buttonText: 'Play',
     },
     {
       id: 11,
-      name: 'Kino',
+      name: 'Keno',
       lookup: 'kino',
-      image: 'Images/keno.png',
-      redirectLink: '/dashboard/Keno',
+      image: 'https://imagesdeployed.pages.dev/assets/keno.png',
+      redirectLink: '/dashboard/keno',
       bgclr: '#60A5FA',
       color2: '#2563EB',
       color3: '#1E3A8A',
@@ -362,7 +365,7 @@ export class GamesLandingComponent implements AfterViewInit {
       id: 3,
       name: 'Scratch',
       lookup: 'scratch',
-      image: 'Images/sactrach.png',
+      image: 'https://imagesdeployed.pages.dev/assets/sactrach.png',
       redirectLink: '/dashboard/SectrechCards',
       bgclr: '#FB923C',
       color2: '#F97316',
@@ -371,10 +374,167 @@ export class GamesLandingComponent implements AfterViewInit {
       isHot: false,
       buttonText: 'Play',
     },
+    {
+      id: 21,
+      name: 'Double',
+      lookup: 'double',
+      image: 'https://imagesdeployed.pages.dev/assets/double.png',
+      redirectLink: '/dashboard/double',
+      bgclr: '#A3E635',
+      color2: '#65A30D',
+      color3: '#365314',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play',
+    },
+    {
+      id: 22,
+      name: 'Toss',
+      lookup: 'toss',
+      image: 'https://imagesdeployed.pages.dev/assets/toss.png',
+      redirectLink: '/dashboard/toss',
+      bgclr: '#FDE047',
+      color2: '#CA8A04',
+      color3: '#713F12',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play',
+    },
+    {
+      id: 23,
+      name: 'Slots',
+      lookup: 'slots',
+      image: 'https://imagesdeployed.pages.dev/assets/slots.png',
+      redirectLink: '/dashboard/slots',
+      bgclr: '#F59E0B',
+      color2: '#D97706',
+      color3: '#78350F',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play',
+    },
+    {
+      id: 10,
+      name: 'Stack Builder',
+      lookup: 'stackbuilder',
+      image: 'https://imagesdeployed.pages.dev/assets/stack-builder.png',
+      redirectLink: '/dashboard/stack-builder',
+      bgclr: '#FBBF24',
+      color2: '#B45309',
+      color3: '#78350F',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play',
+    },
+    {
+      id: 24,
+      name: 'Ace Win',
+      lookup: 'acewin',
+      image: 'https://iideployed.pages.dev/assets/ace.png',
+      redirectLink: '/dashboard/ace-win',
+      bgclr: '#818CF8',
+      color2: '#4F46E5',
+      color3: '#312E81',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play',
+    },
+    {
+      id: 25,
+      name: 'Slot 777',
+      lookup: 'slot777',
+      image: 'https://iideployed.pages.dev/assets/slot777.png',
+      redirectLink: '/dashboard/slot-777',
+      bgclr: '#F472B6',
+      color2: '#DB2777',
+      color3: '#831843',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play',
+    },
+    {
+      id: 26,
+      name: 'Card Brag 3',
+      lookup: 'cardbrag3',
+      image: 'https://iideployed.pages.dev/assets/3cardbrag.png',
+      redirectLink: '/dashboard/card-brag-3',
+      bgclr: '#4ADE80',
+      color2: '#16A34A',
+      color3: '#14532D',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play',
+    },
+    {
+      id: 27,
+      name: 'Space Hunt',
+      lookup: 'spacehunt',
+      image: 'https://iideployed.pages.dev/assets/space-hunt.png',
+      redirectLink: '/dashboard/space-hunt',
+      bgclr: '#818CF8',
+      color2: '#6366F1',
+      color3: '#312E81',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play',
+    },
+    {
+      id: 28,
+      name: 'Lucky Trigger',
+      lookup: 'luckytrigger',
+      image: 'https://iideployed.pages.dev/assets/lucky-trigger.png',
+      redirectLink: '/dashboard/lucky-trigger',
+      bgclr: '#FCA5A5',
+      color2: '#DC2626',
+      color3: '#7F1D1D',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play',
+    },
+    {
+      id: 29,
+      name: 'CashBull',
+      lookup: 'cashbull',
+      image: 'https://iideployed.pages.dev/assets/cashbull.png',
+      redirectLink: '/dashboard/cashbull',
+      bgclr: '#86EFAC',
+      color2: '#22C55E',
+      color3: '#14532D',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play',
+    },
+    {
+      id: 30,
+      name: 'Joker 777',
+      lookup: 'joker777',
+      image: 'https://iideployed.pages.dev/assets/joker777.png',
+      redirectLink: '/dashboard/joker-777',
+      bgclr: '#C4B5FD',
+      color2: '#7C3AED',
+      color3: '#4C1D95',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play',
+    },
+    {
+      id: 31,
+      name: 'Sum Dice',
+      lookup: 'sumdice',
+      image: 'https://iideployed.pages.dev/assets/dice-roll.png',
+      redirectLink: '/dashboard/sum-dice',
+      bgclr: '#93C5FD',
+      color2: '#3B82F6',
+      color3: '#1E3A8A',
+      bonus: 0,
+      isHot: false,
+      buttonText: 'Play',
+    },
   ];
   redirectTo(game: any) {
     if (!this.isToken) {
       this.redirectToSignUp();
+      return;
     }
     // 1. Handle external links
     if (game.redirectLink.startsWith('http')) {
@@ -396,8 +556,12 @@ export class GamesLandingComponent implements AfterViewInit {
       return;
     }
 
-    // 5. If everything is fine, proceed to navigate
-    this.router.navigate([game.redirectLink]);
+    // 5. If everything is fine, proceed to navigate. Game Engine games (Aviator, Mines, ...) open
+    // their account lobby first (Add Score / Redeem / Play Now / Play Demo), same as the old panel
+    // games do their own way - gameAccountRoute() only matches those, so panel games (GameVault,
+    // Juwa, ...) are untouched and keep going straight to game.redirectLink.
+    const lobbyRoute = gameAccountRoute(game.redirectLink.replace('/dashboard/', ''));
+    this.router.navigate([lobbyRoute ?? game.redirectLink]);
   }
 
   constructor(
@@ -410,6 +574,8 @@ export class GamesLandingComponent implements AfterViewInit {
     private gameService: GameService,
     private breakpointObserver: BreakpointObserver,
     private _utilsService: UtilsService,
+    private engine: GameEngineApiService,
+    private hotGamesService: HotGamesService,
   ) {
     this.isLandingPage = this.router.url === '/';
 
@@ -432,6 +598,38 @@ export class GamesLandingComponent implements AfterViewInit {
     this.NewPlayerAddPayload.account = '';
     this.NewPlayerAddPayload.agentcode = '';
   }
+  // Games that carry the HOT tag, shown again in their own section below all games
+  get hotGames() {
+    return [
+      ...this.filteredGames.filter((game: any) => !!game.isHot),
+      ...this.quickGames.filter((game: any) => !game.hidden && !!game.isHot),
+    ];
+  }
+
+  // Shared card click: instant games open their own route/lobby, panel games go through the Add Player / credentials flow
+  playGame(game: any) {
+    if (this.quickGames.includes(game)) {
+      if (game.maintenance) {
+        this.errorHandling.showAlert('warning', 'Game is under update!. Please try again later.');
+        return;
+      }
+      this.redirectTo(game);
+      return;
+    }
+    this.OnPlayNow(game);
+  }
+
+  // Tell the sidebar whether to show the "Hot Games" tab
+  private lastHotCount = -1;
+  ngDoCheck() {
+    const count = this.hotGames.length;
+    if (count !== this.lastHotCount) {
+      this.lastHotCount = count;
+      // deferred so the sidebar isn't changed in the middle of a change detection pass
+      Promise.resolve().then(() => this.hotGamesService.setHotCount(count));
+    }
+  }
+
   get filteredGames() {
     return this.games.filter((game: any) => {
       const matchesSearch =
@@ -483,6 +681,7 @@ export class GamesLandingComponent implements AfterViewInit {
     this.getGameNews();
     if (this.isToken) {
       this.getGameAccount(0);
+      this.loadInstantGameBadges();
     }
     this.breakpointObserver
       .observe([Breakpoints.Handset])
@@ -510,6 +709,7 @@ export class GamesLandingComponent implements AfterViewInit {
 
     this._utilsService.getTriggerOfferHistoryObservable().subscribe(() => {
       this.getGameNews();
+      if (this.isToken) this.loadInstantGameBadges();
     });
   }
 
@@ -663,6 +863,37 @@ export class GamesLandingComponent implements AfterViewInit {
     if (this.showAllGames) return sortedGames;
     const count = this.getInitialVisibleCount();
     return sortedGames.slice(0, count);
+  }
+
+  // Same hot-first ordering as displayedGames above, for the Instant Games grid.
+  get displayedQuickGames() {
+    return [...this.quickGames]
+      .filter((g) => !g.hidden)
+      .sort((a, b) => (b.isHot ? 1 : 0) - (a.isHot ? 1 : 0));
+  }
+
+  // HOT tag and bonus % on the instant game cards come from the game engine config (set by staff
+  // in the admin panel's Game Engine Config screen) - never hardcoded, so a card only shows HOT or
+  // a bonus badge when staff actually turned that on for that game.
+  private loadInstantGameBadges(): void {
+    this.engine.getAllPlayableInfo().subscribe({
+      next: (r: any) => {
+        if (r?.responseCode !== 200 || !Array.isArray(r.data)) return;
+        const byCode = new Map<string, any>(r.data.map((x: any) => [String(x.gameCode ?? x.GameCode).toUpperCase(), x]));
+
+        for (const game of this.quickGames) {
+          const route = String(game.redirectLink || '').replace('/dashboard/', '').toLowerCase();
+          const code = GAME_ACCOUNT_BY_ROUTE[route]?.gameCode;
+          const cfg = code ? byCode.get(code) : undefined;
+          game.isHot = !!(cfg?.isHot ?? cfg?.IsHot);
+          game.hidden = !!cfg && (cfg.isActive ?? cfg.IsActive) === false;
+          game.maintenance = !!cfg && (cfg.isUnderMaintenance ?? cfg.IsUnderMaintenance) === true;
+          const bonus = Number(cfg?.bonusPercentage ?? cfg?.BonusPercentage ?? 0);
+          game.bonus = bonus > 0 ? bonus : 0;
+        }
+      },
+      error: () => { /* cards just show without tags */ },
+    });
   }
 
   getCustomerID(): string | null {

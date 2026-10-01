@@ -65,16 +65,13 @@
         >
       </div>
       <p class="card-sublabel">BONUS BALANCE</p>
-      <div class="card-bonus-footer">
-        <div class="bonus-footer-item">
-          <p class="card-sublabel">REDEMPTION RATE</p>
-          <span class="bonus-rate">10%</span>
-        </div>
-        <div class="bonus-footer-item bonus-footer-status">
-          <p class="card-sublabel">STATUS</p>
-          <span class="bonus-status">Active</span>
-        </div>
-      </div>
+      <button
+        class="btn-move-bonus"
+        [disabled]="totalBonusBalance <= 0"
+        (click)="openMoveToWalletModal()"
+      >
+        <span class="btn-icon">⇄</span> MOVE TO WALLET
+      </button>
     </div>
   </div>
 
@@ -226,6 +223,16 @@
             "
             >(${{ transaction.netPaidAmount }} paid)</span
           >
+          <button
+            *ngIf="
+              transaction.source === 'Bonus_Wallet_Transfer' &&
+              transaction.isRevertable
+            "
+            (click)="openRevertModal(transaction)"
+            class="btn-revert-row"
+          >
+            <i class="fa-solid fa-rotate-left"></i> REVERT
+          </button>
         </div>
 
         <!-- Bonus -->
@@ -446,16 +453,13 @@
         >
       </div>
       <p class="card-sublabel">BONUS BALANCE</p>
-      <div class="card-bonus-footer">
-        <div class="bonus-footer-item">
-          <p class="card-sublabel">REDEMPTION RATE</p>
-          <span class="bonus-rate">10%</span>
-        </div>
-        <div class="bonus-footer-item bonus-footer-status">
-          <p class="card-sublabel">STATUS</p>
-          <span class="bonus-status">Active</span>
-        </div>
-      </div>
+      <button
+        class="btn-move-bonus"
+        [disabled]="totalBonusBalance <= 0"
+        (click)="openMoveToWalletModal()"
+      >
+        <span class="btn-icon">⇄</span> MOVE TO WALLET
+      </button>
     </div>
   </div>
 
@@ -580,6 +584,13 @@
           <span class="status-tag sts-pending" *ngIf="tx.status === 'Pending'"
             ><span class="sts-dot"></span> {{ tx.status | uppercase }}</span
           >
+          <button
+            *ngIf="tx.source === 'Bonus_Wallet_Transfer' && tx.isRevertable"
+            (click)="openRevertModal(tx)"
+            class="btn-revert-row"
+          >
+            <i class="fa-solid fa-rotate-left"></i> REVERT
+          </button>
         </div>
       </div>
     </div>
@@ -953,6 +964,9 @@
               <span
                 >BALANCE: <strong>${{ integerBalance }}</strong></span
               >
+              <span *ngIf="platformFeePercentage > 0" class="withdraw-fee"
+                >PLATFORM FEE: <strong>{{ platformFeePercentage }}%</strong></span
+              >
               <!-- <span class="withdraw-limit"
                 >LIMIT: <strong>${{ withdrawLimit }}</strong></span
               > -->
@@ -989,6 +1003,14 @@
               placeholder="0"
             />
           </div>
+          <div
+            class="withdraw-fee-note"
+            *ngIf="amouttowithdraw > 0 && platformFeePercentage > 0"
+          >
+            Fee ({{ platformFeePercentage }}%): -${{ withdrawFeeAmount }} —
+            You will receive
+            <strong>${{ withdrawAmountAfterFee }}</strong>
+          </div>
           <!-- <div class="withdraw-max">Max allowed: ${{ withdrawLimit }}</div> -->
         </div>
 
@@ -1020,7 +1042,11 @@
                 : 'Enter account title'
             "
             class="withdraw-input"
+            [class.input-error]="accountTitleHasEmailError"
           />
+          <div class="field-err" *ngIf="accountTitleHasEmailError">
+            Email address is not allowed in this field.
+          </div>
         </div>
 
         <div class="withdraw-field">
@@ -1030,7 +1056,11 @@
             [(ngModel)]="Customertag"
             placeholder="Full Name"
             class="withdraw-input"
+            [class.input-error]="accountNameHasEmailError"
           />
+          <div class="field-err" *ngIf="accountNameHasEmailError">
+            Email address is not allowed in this field.
+          </div>
         </div>
 
         <div class="withdraw-field">
@@ -1094,6 +1124,7 @@
         <button
           type="button"
           class="withdraw-submit"
+          [disabled]="hasWithdrawEmailError"
           (click)="createWithdrawRequest()"
         >
           <fa-icon [icon]="faCheck"></fa-icon> SUBMIT WITHDRAWAL
@@ -1142,6 +1173,193 @@
         class="rej-confirm"
       >
         Confirm Cancel
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MOVE BONUS TO WALLET MODAL ==================== -->
+<div
+  *ngIf="showMoveToWalletModal"
+  class="modal-overlay"
+  (click)="closeMoveToWalletModal()"
+>
+  <div class="move-box modal slide-up" (click)="$event.stopPropagation()">
+    <div class="move-head">
+      <h3 class="move-title">
+        <span class="move-title-icon">🎁</span> Move Bonus to Wallet
+      </h3>
+      <button class="modal-x" (click)="closeMoveToWalletModal()">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+    <div class="move-body">
+      <p class="move-desc">
+        Move your bonus balance to your main wallet balance.
+      </p>
+
+      <div class="form-group-m">
+        <label class="form-lbl">Bonus Balance</label>
+        <div class="move-amount-wrap">
+          <span class="move-amount-prefix">$</span>
+          <input
+            type="text"
+            [value]="integerBonusBalance"
+            readonly
+            class="move-amount-input"
+          />
+        </div>
+      </div>
+
+      <p class="move-hint" *ngIf="redeemPercentageOnBonusWallet > 0">
+        You will get <strong>{{ redeemPercentageOnBonusWallet }}%</strong> of
+        your bonus balance in your main wallet upon moving —
+        <span class="move-hint-amount">${{ bonusRedeemableAmount }}</span>
+      </p>
+    </div>
+    <div class="move-foot">
+      <button (click)="closeMoveToWalletModal()" class="rej-back">
+        Cancel
+      </button>
+      <button
+        (click)="openMoveToWalletConfirm()"
+        [disabled]="isMovingBonusBalance || totalBonusBalance <= 0"
+        class="move-confirm"
+      >
+        {{ isMovingBonusBalance ? "Moving..." : "Move to Main Wallet" }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MOVE BONUS TO WALLET - CONFIRMATION MODAL ==================== -->
+<div
+  *ngIf="showMoveToWalletConfirmModal"
+  class="modal-overlay"
+  (click)="closeMoveToWalletConfirmModal()"
+>
+  <div class="move-box modal slide-up" (click)="$event.stopPropagation()">
+    <div class="move-head">
+      <h3 class="move-title">
+        <span class="move-title-icon">🎁</span> Confirm Move to Wallet
+      </h3>
+      <button class="modal-x" (click)="closeMoveToWalletConfirmModal()">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+    <div class="move-body">
+      <p class="move-desc">
+        You are moving your bonus balance of
+        <strong>${{ integerBonusBalance }}</strong> to your main wallet.
+        With the current
+        <strong>{{ redeemPercentageOnBonusWallet }}%</strong> redeem rate,
+        you will receive
+        <span class="move-hint-amount">${{ bonusRedeemableAmount }}</span>
+        in your main wallet.
+      </p>
+      <p class="move-desc">
+        <strong>Are you sure you want to move to wallet? This action cannot
+        be undone.</strong>
+      </p>
+    </div>
+    <div class="move-foot">
+      <button (click)="closeMoveToWalletConfirmModal()" class="rej-back">
+        Cancel
+      </button>
+      <button
+        (click)="moveBonusToWallet()"
+        [disabled]="isMovingBonusBalance || totalBonusBalance <= 0"
+        class="move-confirm"
+      >
+        {{ isMovingBonusBalance ? "Moving..." : "Confirm" }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REVERT BONUS TRANSFER MODAL ==================== -->
+<div
+  *ngIf="showRevertModal"
+  class="modal-overlay"
+  (click)="closeRevertModal()"
+>
+  <div class="rejection-box modal slide-up" (click)="$event.stopPropagation()">
+    <div class="rej-head">
+      <h3 class="rej-title">
+        <i class="fa-solid fa-rotate-left text-yellow-400"></i> Revert Bonus
+        Transfer
+      </h3>
+      <button class="modal-x" (click)="closeRevertModal()">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+    <div class="rej-body">
+      <p class="rej-desc">
+        Are you sure you want to revert this amount back to your bonus
+        wallet?
+        <span *ngIf="selectedTransactionForRevert">
+          Amount: <strong>${{ selectedTransactionForRevert.balance }}</strong>
+        </span>
+      </p>
+    </div>
+    <div class="rej-foot">
+      <button (click)="closeRevertModal()" class="rej-back">Go Back</button>
+      <button
+        (click)="confirmRevertBonusTransfer()"
+        [disabled]="isRevertingBonusTransfer"
+        class="revert-confirm"
+      >
+        {{ isRevertingBonusTransfer ? "Reverting..." : "Revert" }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== RESET LIMIT MODAL ==================== -->
+<div
+  *ngIf="showResetLimitModal"
+  class="modal-overlay"
+  (click)="showResetLimitModal = false"
+>
+  <div class="reset-box modal slide-up" (click)="$event.stopPropagation()">
+    <div class="reset-head">
+      <h3 class="reset-title">
+        <span class="reset-pulse-dot"></span> Reset Limit Request
+      </h3>
+      <button class="modal-x" (click)="showResetLimitModal = false">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+    <div class="reset-body">
+      <div class="reset-alert">
+        <div class="reset-alert-icon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <p class="reset-alert-text" *ngIf="!isResetLimitReached">
+          Pay
+          <span class="reset-alert-amount">{{ thirtyPercentLimit }}%</span>
+          of your daily withdraw limit to reset it.
+        </p>
+        <p class="reset-alert-text" *ngIf="isResetLimitReached">
+          You have used all
+          <span class="reset-alert-amount">{{ maxResetCount }}</span>
+          limit resets for today. Your withdraw limit will refresh tomorrow.
+        </p>
+      </div>
+
+
+      <p class="reset-time-text" *ngIf="alreadyResetTime && !isResetLimitReached">
+        <i class="fa-solid fa-clock"></i>
+        Reset requested today: {{ alreadyResetTime }}<ng-container *ngIf="maxResetCount"> / {{ maxResetCount }}</ng-container>
+      </p>
+
+    </div>
+    <div class="reset-foot">
+      <button (click)="showResetLimitModal = false" class="rej-back">
+        Close
+      </button>
+      <button *ngIf="!isResetLimitReached" (click)="handleResetLimitProceed()" class="reset-confirm">
+        OK
       </button>
     </div>
   </div>

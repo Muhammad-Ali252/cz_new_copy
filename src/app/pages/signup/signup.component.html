@@ -54,7 +54,8 @@
         </span>
         <input type="text" placeholder="Username" class="input" formControlName="username" autocomplete="username" (input)="restrictWhiteSpaces()" />
       </div>
-      <small class="field-error" *ngIf="signupForm.get('username')?.touched && signupForm.get('username')?.invalid">Username is required.</small>
+      <small class="field-error" *ngIf="signupForm.get('username')?.touched && signupForm.get('username')?.hasError('required')">Username is required.</small>
+      <small class="field-error" *ngIf="signupForm.get('username')?.touched && signupForm.get('username')?.hasError('pattern')">Username cannot contain &#64;.</small>
 
       <!-- REFERRAL -->
       <div class="input-group">

@@ -147,7 +147,7 @@ export class GameStateService {
   }
 
   private normalizeMoney(value: number): number {
-    return Math.floor(value * 100) / 100;
+    return Math.round(value * 100) / 100;
   }
 
   private persistHighScore(score: number): void {

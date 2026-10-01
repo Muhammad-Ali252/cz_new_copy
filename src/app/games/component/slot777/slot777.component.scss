@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Lobster&display=swap');
+
+/* Lock entire viewport from scrolling */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Main Background - Crystal Clear & Prominent */
+/* Main Background - Crystal Clear & Prominent */
+.casino-main-bg {
+  background-image: 
+    radial-gradient(circle at center, rgba(0, 0, 0, 0.1) 20%, rgba(0, 0, 0, 0.4) 100%), 
+    url('https://ideploy.pages.dev/assets/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Bulbs & Chase Lights */
+.bulb {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffef5 20%, #ffe066 60%, #e68a00 100%);
+  box-shadow: 0 0 6px #ffe066, 0 0 12px rgba(255, 170, 0, 0.9);
+  border: 1px solid #573300;
+  animation: bulb-pulse 1.3s infinite alternate ease-in-out;
+}
+
+.bulb:nth-child(even) {
+  animation-delay: 0.65s;
+}
+
+@keyframes bulb-pulse {
+  0% {
+    filter: brightness(0.85);
+    box-shadow: 0 0 4px #ffe066;
+  }
+  100% {
+    filter: brightness(1.5);
+    box-shadow: 0 0 10px #ffffff, 0 0 18px rgba(255, 205, 50, 1);
+  }
+}
+
+/* 3D Skeuomorphic Gold Cabinet */
+.gold-cabinet-outer {
+  background: radial-gradient(circle at 50% 0%, #ffefa8 0%, #d4af37 32%, #8c6414 70%, #4a2c00 100%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95), inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -4px 8px rgba(0, 0, 0, 0.85);
+}
+
+.gold-rim {
+  background: linear-gradient(180deg, #fff2a8 0%, #d89e2c 35%, #855306 70%, #d89e2c 100%);
+  border: 2px solid #573300;
+}
+
+.gold-drum-cylinder {
+  background: linear-gradient(
+    180deg,
+    #523703 0%,
+    #b38b29 18%,
+    #fff8c9 45%,
+    #ffffff 50%,
+    #fff8c9 55%,
+    #b38b29 82%,
+    #3f2700 100%
+  );
+  box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.85), inset 0 -12px 24px rgba(0, 0, 0, 0.85);
+}
+
+/* Typography Enhancements */
+.text-mega {
+  font-family: 'Lobster', cursive;
+  text-shadow: 0 2px 0 #570000, 0 4px 6px rgba(0, 0, 0, 0.8);
+}
+
+.text-slots {
+  font-family: 'Alfa Slab One', cursive;
+  background: linear-gradient(180deg, #fff8cc 0%, #e0a322 40%, #7d4e00 70%, #ffd966 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 #3b1e00) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.9));
+  -webkit-text-stroke: 1px #ffeaa7;
+}
+
+.text-seven-3d {
+  filter: drop-shadow(0px 3px 0px #700c02) drop-shadow(0px 6px 4px rgba(0, 0, 0, 0.6));
+}
+
+/* Payline Red Indicator Arrows */
+.red-arrow-left {
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 14px solid #f43f5e;
+  filter: drop-shadow(-1px 1px 3px rgba(0, 0, 0, 0.9));
+}
+
+.red-arrow-right {
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 14px solid #f43f5e;
+  filter: drop-shadow(1px 1px 3px rgba(0, 0, 0, 0.9));
+}
+
+/* Synchronized 80px/Symbol Roll Animation */
+@keyframes slotTapeRoll {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-640px); }
+}
+
+.reel-strip-spinning {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation: slotTapeRoll 0.25s linear infinite;
+}
+
+.motion-blur {
+  filter: blur(1.5px);
+}
+
+/* Authentic Mechanical Landing Bounce */
+@keyframes reelLandingBounce {
+  0% { transform: translateY(-16px); }
+  60% { transform: translateY(5px); }
+  85% { transform: translateY(-2px); }
+  100% { transform: translateY(0px); }
+}
+
+.reel-landed-bounce {
+  animation: reelLandingBounce 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Custom Scrollbar for Info Paytable Modal */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.4);
+  border-radius: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.7);
+}
+
+/* =====================================================================
+   ANTI-INSPECT SECURITY MODALS & CONTROL GUARDS
+===================================================================== */
+.inspect-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(10px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.security-card {
+  width: 100%;
+  max-width: 440px;
+  background: #141721;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 20px;
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(239, 68, 68, 0.2);
+}
+
+.security-card.restart-card {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(56, 189, 248, 0.2);
+}
+
+.warning-icon {
+  font-size: 38px;
+  margin-bottom: 0.8rem;
+}
+
+.card-title {
+  color: #ef4444;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin: 0 0 0.5rem;
+}
+
+.sub-pill {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  margin-bottom: 1.2rem;
+}
+
+.desc-text {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.reload-action-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #030712;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.4);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.reload-action-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-2px);
+}
+
+.reload-action-btn:active {
+  transform: translateY(1px);
+}
+
+/* Security Control Locks */
+.opacity-50 {
+  opacity: 0.5 !important;
+}
+
+.pointer-events-none {
+  pointer-events: none !important;
+}

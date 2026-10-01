@@ -306,6 +306,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     this.requestId = '';
     this.selectedWallet = 'main';
     this.isBonusWalletSelected = false;
+    this.getelligibleScore();
     this.getScoreforAddding();
     // if (!this.isAddScoreDisable) {
     //   this.showAddScoreModal = true;
@@ -354,12 +355,14 @@ export class CredentialsComponent implements OnInit, OnDestroy {
       // const bonus = (this.upToScore * this.offerOnGame) / 100;
       // this.updatedGivenScore = Number(this.addedScore) + bonus;
       let bonus: number = 0;
-      if (this.addedScore > this.upToScore) {
-        bonus = (this.upToScore * this.offerOnGame) / 100;
-      } else {
-        bonus = this.offerOnGame
-          ? (this.addedScore * this.offerOnGame) / 100
-          : 0;
+      if (this.selectedWallet !== 'bonus') {
+        if (this.addedScore > this.upToScore) {
+          bonus = (this.upToScore * this.offerOnGame) / 100;
+        } else {
+          bonus = this.offerOnGame
+            ? (this.addedScore * this.offerOnGame) / 100
+            : 0;
+        }
       }
       this.updatedGivenScore = this.addedScore + bonus;
 
@@ -456,9 +459,9 @@ export class CredentialsComponent implements OnInit, OnDestroy {
         this.Toaster.warning(
           'Get Current Score to complete Add Score Request.',
         );
-      } else if (this.currentScore >= 3) {
+      } else if (this.currentScore >= 1) {
         this.Toaster.warning(
-          `Score Must be less than 3 to add more score. Your current Score is ${this.currentScore}.`,
+          `Score Must be less than 1 to add more score. Your current Score is ${this.currentScore}.`,
         );
       } else {
         this.onScoreSubmit();
@@ -1382,5 +1385,28 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     if (track) {
       track.scrollBy({ left: direction * 320, behavior: 'smooth' });
     }
+  }
+
+  bonusRedeemPercent:any
+    getelligibleScore() {
+    const payload = {
+      gameName: this.gameName || 0,
+      customerID: this.getCustomerID()?.toString(),
+    };
+    this.apicallservice
+      .PostCallWithToken(payload, 'AddGameScore/GetEligibleScore')
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (response) => {
+          if (response && response.responseCode === 200) {
+            this.bonusRedeemPercent = response?.data.bonusRedeemPercent;
+          } else {
+            this.ErroHandling.handleResponseError(response);
+          }
+        },
+        (error) => {
+          this.ErroHandling.handleHttpError(error);
+        },
+      );
   }
 }
