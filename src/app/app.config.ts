@@ -20,6 +20,7 @@ import {
 } from '@angular/common/http';
 import { provideToastr } from 'ngx-toastr';
 import { provideServiceWorker } from '@angular/service-worker';
+import { tokenRefreshInterceptor } from './Services/interceptors/token-refresh.interceptor';
 import { clockDriftRetryInterceptor } from './Services/clock-drift-retry.interceptor';
 import { httpErrorInterceptor } from './Services/interceptors/http-error.interceptor';
 
@@ -34,7 +35,7 @@ export const appConfig: ApplicationConfig = {
     ),
     provideHttpClient(
       withFetch(),
-      withInterceptors([clockDriftRetryInterceptor, httpErrorInterceptor]),
+      withInterceptors([tokenRefreshInterceptor, clockDriftRetryInterceptor, httpErrorInterceptor]),
     ),
     provideToastr({}),
     // provideServiceWorker('ngsw-worker.js', {

@@ -9,6 +9,8 @@ import { NotificationService } from './notification.service';
 import { Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { GameService } from './game.service';
+import { TokenRefreshService } from './token-refresh.service';
+import { ConnectionGateService } from './connection-gate.service';
 @Injectable({
   providedIn: 'root',
 })
@@ -41,6 +43,8 @@ export class WebSocketService {
     private _router: Router,
     private notificationservice: NotificationService,
     private gameService: GameService,
+    private tokenRefreshService: TokenRefreshService,
+    private connectionGate: ConnectionGateService,
     @Inject(PLATFORM_ID) private platformId: Object,
   ) {
     if (isPlatformBrowser(this.platformId)) {
@@ -73,6 +77,13 @@ export class WebSocketService {
       this.socket.close();
     }
 
+    // Hold authenticated API calls until this connection is up and the token has been replaced
+    if (localStorage.getItem('token')) {
+      this.connectionGate.close();
+    } else {
+      this.connectionGate.open();
+    }
+
     // Retrieve token and create a new WebSocket connection
 
     const token = localStorage.getItem('token');
@@ -90,6 +101,9 @@ export class WebSocketService {
       this.connectionStatusSubject.next(true);
       console.log('WebSocket connection established');
 
+      // Rotate the stored token on every (re)connection
+      this.refreshConnectionToken();
+
       // Start sending ping messages
       this.startPing();
     };
@@ -105,12 +119,15 @@ export class WebSocketService {
 
     this.socket.onerror = (event) => {
       console.error('WebSocket error:', event);
+      if (event.target === this.socket) this.connectionGate.open(); // never keep API calls waiting on a dead socket
       this.messagesSubject.error(event);
     };
 
     this.socket.onclose = (event) => {
       this.isConnected = false;
       this.connectionStatusSubject.next(false);
+      // ignore a superseded socket closing after a newer connect() has taken over
+      if (event.target === this.socket) this.connectionGate.open();
       if (event.wasClean) {
         console.log(
           `Connection closed cleanly, code=${event.code} reason=${event.reason}`,
@@ -120,6 +137,20 @@ export class WebSocketService {
         this.reconnect(); // Attempt to reconnect
       }
     };
+  }
+
+  /**
+   * On every socket connection: RefreshToken -> GenerateConnectionToken -> store the new token
+   * (see TokenRefreshService).
+   */
+  private refreshConnectionToken(): void {
+    this.tokenRefreshService.refresh().subscribe({
+      next: () => this.connectionGate.open(),
+      error: (e) => {
+        console.error('Failed to refresh connection token:', e);
+        this.connectionGate.open();
+      },
+    });
   }
 
   public async handleMessage(event: MessageEvent): Promise<void> {
@@ -397,6 +428,8 @@ export class WebSocketService {
   }
 
   close(): void {
+    // Logged out: the next login must connect and replace the token before calls go out
+    this.connectionGate.close();
     this.socket.close();
     clearInterval(this.pongTimeoutTimer);
     clearInterval(this.pingTimer);

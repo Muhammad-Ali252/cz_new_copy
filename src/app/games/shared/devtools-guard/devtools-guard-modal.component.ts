@@ -16,7 +16,7 @@ import {
 })
 export class DevToolsGuardModalComponent implements AfterViewInit, OnDestroy {
   @Input() visible = false;
-  @Input() reason = 'Opening Developer Tools or Inspect Element during an active game is strictly prohibited! Your round has been ended.';
+  @Input() reason = 'Unusual activity detected during an active game. Your round has been ended.';
   @Output() dismissed = new EventEmitter<void>();
 
   @ViewChild('modalRoot') private modalRootRef!: ElementRef<HTMLElement>;

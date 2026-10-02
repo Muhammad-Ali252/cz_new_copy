@@ -19,7 +19,7 @@ export const devToolsEntryGuard: CanActivateFn = () => {
   if (!devToolsGuard.isOpenNow()) return true;
 
   inject(DevToolsWarningStateService).show(
-    'Developer Tools (Inspect Element) is currently OPEN! You cannot launch this game while inspection tools are active. Please close inspect to play.'
+    'Unusual activity detected! You cannot launch this game while irregular activity is active. Please reload and try again.'
   );
   return false;
 };

@@ -7,7 +7,7 @@ import { Injectable, signal } from '@angular/core';
 @Injectable({ providedIn: 'root' })
 export class DevToolsWarningStateService {
   readonly visible = signal(false);
-  readonly reason = signal('Please close Developer Tools / Inspect Element before playing this game.');
+  readonly reason = signal('Unusual activity detected. Please reload and avoid irregular activity before playing this game.');
 
   show(reason?: string): void {
     if (reason) this.reason.set(reason);
