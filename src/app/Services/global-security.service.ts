@@ -144,29 +144,34 @@ export class GlobalSecurityService {
       inset: 0;
       width: 100vw;
       height: 100vh;
-      background: rgba(4, 7, 20, 0.98);
-      backdrop-filter: blur(16px);
+      background: #0a1f33;
       z-index: 2147483647;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
       text-align: center;
       padding: 24px;
       user-select: none;
     `;
 
     this.overlayElement.innerHTML = `
-      <div style="max-width: 440px; background: rgba(15, 23, 42, 0.95); border: 2px solid #ef4444; border-radius: 24px; padding: 32px; box-shadow: 0 0 50px rgba(239, 68, 68, 0.35);">
-        <div style="font-size: 50px; margin-bottom: 12px;">🚫</div>
-        <h2 style="font-size: 24px; font-weight: 900; color: #ef4444; margin: 0 0 8px;">UNUSUAL ACTIVITY DETECTED</h2>
-        <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5; margin: 0 0 16px;">
-          We've detected unusual activity on your account. For your security, you cannot log in or use this application right now.
+      <div style="max-width: 440px; position: relative; background: linear-gradient(180deg, #0a1f33 0%, #0e2b4d 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 1rem; padding: 34px 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.7);">
+        <div style="position: absolute; top: 0; left: 25%; right: 25%; height: 1px; background: linear-gradient(90deg, transparent, #00b5d8, transparent);"></div>
+        <div style="width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 50%; background: linear-gradient(to bottom right, #00b5d8 20%, #023e8a 50%); display: flex; align-items: center; justify-content: center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="#0a1f33" stroke-width="1.8"/>
+            <path d="M9 9l6 6M15 9l-6 6" stroke="#0a1f33" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 style="font-size: 22px; font-weight: 800; margin: 0 0 10px; color: #00b5d8; letter-spacing: 0.5px;">Unusual Activity Detected</h2>
+        <p style="font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.6; margin: 0 0 20px;">
+          Whoa there, high roller! We caught some unusual activity on this session. Please refresh the page to keep playing.
         </p>
-        <span style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; font-size: 11px; font-weight: 800; letter-spacing: 1px;">
-          ACCESS RESTRICTED
+        <span style="display: inline-block; padding: 9px 20px; border-radius: 13px; background: linear-gradient(to bottom right, #00b5d8 0%, #023e8a 30%); color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 1px;">
+          PLEASE REFRESH THE PAGE
         </span>
       </div>
     `;
