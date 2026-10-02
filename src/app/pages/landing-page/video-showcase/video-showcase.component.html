@@ -1,0 +1,106 @@
+<!-- Player stories - rendered ONLY when the backend returns at least one active review -->
+<section *ngIf="state === 'ready' && current as cur" class="vsc" aria-labelledby="vsc-title">
+  <header class="vsc-head">
+    <span class="vsc-eyebrow"><i class="fa-solid fa-video"></i> Player Stories</span>
+    <h2 id="vsc-title">Hear it from our <span>winners</span></h2>
+    <p>Real Casinoze players sharing their experience - press play on any story.</p>
+  </header>
+
+  <!-- ============ tablet / desktop: framed stage + filmstrip ============ -->
+  <div class="vsc-desk">
+    <div class="vsc-stage-frame">
+      <div class="vsc-stage">
+        <video *ngIf="stagePlaying; else stagePoster" #stageVideo [src]="cur.VideoUrl" [poster]="cur.PosterUrl"
+          controls playsinline preload="none" controlsList="nodownload" disablePictureInPicture
+          (ended)="onStageEnded()" (error)="onStageError()"></video>
+        <ng-template #stagePoster>
+          <button type="button" class="vsc-poster" (click)="playStage()" [attr.aria-label]="'Play story by ' + cur.CustomerName">
+            <img *ngIf="cur.PosterUrl" [src]="cur.PosterUrl" alt="" loading="lazy" decoding="async" />
+            <span class="vsc-play"><i class="fa-solid fa-play"></i></span>
+            <span class="vsc-dur">{{ duration(cur.DurationSeconds) }}</span>
+            <span *ngIf="stageError" class="vsc-err">This video could not be played. Tap to try again.</span>
+          </button>
+        </ng-template>
+      </div>
+
+      <div class="vsc-caption">
+        <span class="vsc-avatar">{{ initials(cur.CustomerName) }}</span>
+        <div class="vsc-caption-main">
+          <div class="vsc-who">
+            <strong>{{ cur.CustomerName }}</strong>
+            <span *ngIf="cur.LevelName" class="vsc-lv" [ngClass]="levelClass(cur.LevelName)"><i class="fa-solid fa-crown"></i> {{ cur.LevelName }}</span>
+          </div>
+          <h3 *ngIf="cur.Title">{{ cur.Title }}</h3>
+          <p *ngIf="cur.ReviewText">“{{ cur.ReviewText }}”</p>
+        </div>
+        <span class="vsc-counter">{{ active + 1 }}<small>/{{ reviews.length }}</small></span>
+      </div>
+    </div>
+
+    <div class="vsc-strip-wrap" *ngIf="reviews.length > 1">
+      <div class="vsc-strip" #playlist role="list">
+        <button *ngFor="let r of reviews; let i = index; trackBy: trackById" type="button" role="listitem" data-item
+          class="vsc-frame" [class.on]="i === active" (click)="select(i)" [attr.aria-label]="'Play story by ' + r.CustomerName">
+          <span class="vsc-frame-media">
+            <img *ngIf="r.PosterUrl" [src]="r.PosterUrl" alt="" loading="lazy" decoding="async" />
+            <span class="vsc-frame-play"><i class="fa-solid" [ngClass]="i === active && stagePlaying ? 'fa-volume-high' : 'fa-play'"></i></span>
+            <span class="vsc-dur sm">{{ duration(r.DurationSeconds) }}</span>
+          </span>
+          <span class="vsc-frame-name">{{ r.CustomerName }}</span>
+          <span class="vsc-frame-lv">{{ r.LevelName }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ phone: swipe cards ============ -->
+  <div class="vsc-cards" role="list">
+    <button *ngFor="let r of reviews; let i = index; trackBy: trackById" type="button" role="listitem" class="vsc-card"
+      (click)="openSheet(i)" [attr.aria-label]="'Watch story by ' + r.CustomerName">
+      <span class="vsc-card-media">
+        <img *ngIf="r.PosterUrl" [src]="r.PosterUrl" alt="" loading="lazy" decoding="async" />
+        <span class="vsc-play sm"><i class="fa-solid fa-play"></i></span>
+        <span class="vsc-dur">{{ duration(r.DurationSeconds) }}</span>
+      </span>
+      <span class="vsc-card-body">
+        <span class="vsc-who">
+          <strong>{{ r.CustomerName }}</strong>
+          <span *ngIf="r.LevelName" class="vsc-lv" [ngClass]="levelClass(r.LevelName)"><i class="fa-solid fa-crown"></i> {{ r.LevelName }}</span>
+        </span>
+        <span class="vsc-card-quote" *ngIf="r.Title || r.ReviewText">{{ r.Title || r.ReviewText }}</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ phone: full screen player ============ -->
+<div *ngIf="sheetReview as s" class="vsc-sheet" role="dialog" aria-modal="true" [attr.aria-label]="'Story by ' + s.CustomerName"
+  (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+  <div class="vsc-sheet-top">
+    <div class="vsc-bars">
+      <span *ngFor="let r of reviews; let i = index" [class.done]="i < (sheetIndex ?? 0)" [class.on]="i === sheetIndex"></span>
+    </div>
+    <div class="vsc-sheet-who">
+      <span class="vsc-avatar sm">{{ initials(s.CustomerName) }}</span>
+      <strong>{{ s.CustomerName }}</strong>
+      <span *ngIf="s.LevelName" class="vsc-lv" [ngClass]="levelClass(s.LevelName)"><i class="fa-solid fa-crown"></i> {{ s.LevelName }}</span>
+      <button type="button" class="vsc-close" (click)="closeSheet()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+
+  <div class="vsc-sheet-video">
+    <video #sheetVideo [src]="s.VideoUrl" [poster]="s.PosterUrl" controls playsinline preload="none"
+      controlsList="nodownload" disablePictureInPicture (ended)="stepSheet(1)" (error)="sheetError = true"></video>
+    <span *ngIf="sheetError" class="vsc-err">This video could not be played right now.</span>
+  </div>
+
+  <div class="vsc-sheet-cap">
+    <h3 *ngIf="s.Title">{{ s.Title }}</h3>
+    <p *ngIf="s.ReviewText">“{{ s.ReviewText }}”</p>
+    <div class="vsc-sheet-nav">
+      <button type="button" (click)="stepSheet(-1)" [disabled]="sheetIndex === 0" aria-label="Previous story"><i class="fa-solid fa-chevron-left"></i></button>
+      <span>{{ (sheetIndex ?? 0) + 1 }} / {{ reviews.length }} &middot; swipe</span>
+      <button type="button" (click)="stepSheet(1)" [disabled]="sheetIndex === reviews.length - 1" aria-label="Next story"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</div>

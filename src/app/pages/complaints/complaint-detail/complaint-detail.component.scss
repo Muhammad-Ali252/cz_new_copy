@@ -1,0 +1,776 @@
+@use '../cz-support' as *;
+
+:host {
+  display: block;
+}
+
+.czd-page {
+  min-height: 100%;
+  padding: 22px 28px 48px;
+  font-family: $font-body;
+  color: $c-text;
+  background:
+    radial-gradient(900px 420px at 0% -10%, rgba(0, 212, 255, 0.1), transparent 60%),
+    radial-gradient(700px 360px at 100% 0%, rgba(255, 207, 92, 0.07), transparent 55%),
+    $c-bg;
+
+  @media (max-width: 767px) {
+    padding: 12px 10px 24px;
+  }
+}
+
+.cz-eyebrow {
+  @include eyebrow;
+}
+
+.cz-btn-gold {
+  @include btn-gold;
+}
+
+.czd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-bottom: 16px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid $c-border;
+  background: rgba(13, 26, 46, 0.8);
+  color: $c-dim;
+  font-family: $font-display;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover {
+    color: $c-gold;
+    border-color: rgba(255, 207, 92, 0.4);
+  }
+}
+
+.czd-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(300px, 370px) 1fr;
+  }
+}
+
+.czd-side {
+  @media (min-width: 1024px) {
+    position: sticky;
+    top: 90px;
+  }
+}
+
+/* ---------------- ticket card ---------------- */
+.czd-ticket {
+  @include glass;
+  @include status-colors;
+  position: relative;
+  padding: 20px;
+  overflow: hidden;
+  border-top: 3px solid var(--st, #{$c-gold});
+
+  @media (max-width: 767px) {
+    padding: 16px;
+  }
+}
+
+.czd-ticket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.czd-no {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: $c-gold;
+  font-family: $font-display;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.czd-status {
+  @include status-pill;
+}
+
+.czd-subject {
+  margin: 12px 0 0;
+  font-family: $font-display;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: $c-text;
+  word-break: break-word;
+}
+
+// perforated divider with ticket notches
+.czd-perf {
+  position: relative;
+  height: 0;
+  margin: 18px -20px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.09);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: $c-bg;
+  }
+
+  &::before {
+    left: -8px;
+  }
+
+  &::after {
+    right: -8px;
+  }
+
+  @media (max-width: 767px) {
+    margin: 16px -16px;
+  }
+}
+
+.czd-details {
+  margin: 0;
+}
+
+.czd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+
+  & + & {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: $c-dim;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    i {
+      width: 16px;
+      color: $c-cyan;
+      text-align: center;
+    }
+  }
+
+  dd {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 0;
+    margin: 0;
+    color: $c-text;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: right;
+    word-break: break-word;
+
+    small {
+      color: $c-muted;
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+  }
+}
+
+.czd-count {
+  min-width: 30px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(34, 229, 152, 0.14);
+  color: $c-green;
+  font-family: $font-display;
+  font-size: 0.95rem;
+  text-align: center;
+
+  &.zero {
+    background: rgba(255, 255, 255, 0.06);
+    color: $c-muted;
+  }
+}
+
+.czd-block-title {
+  display: block;
+  margin-bottom: 12px;
+  color: $c-dim;
+  font-family: $font-display;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.czd-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding-bottom: 18px;
+
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 34px;
+      bottom: 2px;
+      left: 15px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    &.done:not(:last-child)::before {
+      background: linear-gradient(180deg, $c-gold, $c-gold-deep);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+}
+
+.czd-dot {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid $c-border;
+  background: rgba(255, 255, 255, 0.04);
+  color: $c-muted;
+  font-size: 0.75rem;
+
+  .done & {
+    border-color: transparent;
+    background: linear-gradient(180deg, #ffe08a, $c-gold 50%, $c-gold-deep);
+    color: #1a1206;
+    box-shadow: 0 0 14px rgba(255, 207, 92, 0.35);
+  }
+
+  .current & {
+    border-color: rgba(0, 212, 255, 0.6);
+    color: $c-cyan;
+    animation: czd-pulse 1.8s ease-in-out infinite;
+  }
+
+  .done.rejected & {
+    background: linear-gradient(180deg, #ff8095, $c-red);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(255, 77, 106, 0.35);
+  }
+}
+
+@keyframes czd-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(0, 212, 255, 0);
+  }
+}
+
+.czd-step-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 4px;
+
+  strong {
+    color: $c-muted;
+    font-family: $font-display;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    .done &,
+    .current & {
+      color: $c-text;
+    }
+  }
+
+  small {
+    color: $c-muted;
+    font-size: 0.74rem;
+  }
+}
+
+/* ---------------- conversation ---------------- */
+.czd-chat {
+  @include glass;
+  display: flex;
+  flex-direction: column;
+  min-height: 520px;
+  overflow: hidden;
+
+  @media (max-width: 1023px) {
+    min-height: 0;
+  }
+}
+
+.czd-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid $c-border;
+}
+
+.czd-chat-count {
+  color: $c-muted;
+  font-size: 0.76rem;
+}
+
+.czd-thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  max-height: 62vh;
+  overflow-y: auto;
+
+  @media (max-width: 1023px) {
+    max-height: none;
+    padding: 14px 12px;
+  }
+}
+
+.czd-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 82%;
+
+  &.mine {
+    align-self: flex-end;
+
+    .czd-bubble {
+      border-color: rgba(0, 212, 255, 0.3);
+      border-bottom-right-radius: 4px;
+      background: linear-gradient(160deg, rgba(0, 181, 216, 0.22), rgba(2, 62, 138, 0.25));
+    }
+
+    .czd-sender {
+      color: $c-cyan;
+    }
+  }
+
+  &.theirs {
+    align-self: flex-start;
+
+    .czd-bubble {
+      border-bottom-left-radius: 4px;
+    }
+
+    .czd-sender {
+      color: $c-gold;
+    }
+  }
+
+  @media (max-width: 575px) {
+    max-width: 92%;
+  }
+}
+
+.czd-avatar {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe08a, $c-gold 50%, $c-gold-deep);
+  color: #1a1206;
+  font-size: 0.8rem;
+}
+
+.czd-bubble {
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid $c-border;
+  background: $c-card2;
+}
+
+.czd-bubble-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.czd-sender {
+  font-family: $font-display;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.czd-time {
+  margin-left: auto;
+  color: $c-muted;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.czd-text {
+  margin: 0;
+  color: $c-text;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.czd-imgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.czd-img {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid $c-border;
+  background: #000;
+  cursor: zoom-in;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.czd-img-x {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.czd-system {
+  display: flex;
+  justify-content: center;
+
+  span {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 207, 92, 0.2);
+    background: rgba(255, 207, 92, 0.06);
+    color: $c-dim;
+    font-size: 0.72rem;
+    text-align: center;
+  }
+}
+
+.czd-waiting {
+  align-self: center;
+  max-width: 460px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px dashed rgba(0, 212, 255, 0.3);
+  color: $c-dim;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.czd-closed {
+  @include status-colors;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--st-bg);
+  color: var(--st);
+
+  div {
+    display: flex;
+    flex-direction: column;
+    color: $c-text;
+    font-size: 0.85rem;
+
+    span {
+      color: $c-dim;
+      font-size: 0.78rem;
+    }
+  }
+}
+
+.czd-composer {
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid $c-border;
+  background: rgba(6, 14, 26, 0.65);
+
+  @media (max-width: 1023px) {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+  }
+}
+
+.czd-pending {
+  margin: 0 0 8px;
+}
+
+.czd-compose-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+
+  textarea {
+    @include field;
+    flex: 1;
+    min-height: 46px;
+    max-height: 160px;
+    padding: 12px 14px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+}
+
+.czd-attach,
+.czd-send {
+  position: relative;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.czd-attach {
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  background: rgba(0, 212, 255, 0.06);
+  color: $c-cyan;
+
+  &.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.czd-file-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.czd-send {
+  border: none;
+  background: linear-gradient(180deg, #ffe08a, $c-gold 50%, $c-gold-deep);
+  color: #1a1206;
+  box-shadow: 0 8px 18px rgba(232, 169, 52, 0.3);
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+.czd-compose-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  color: $c-muted;
+  font-size: 0.7rem;
+}
+
+/* ---------------- skeleton / empty ---------------- */
+.sk {
+  @include shimmer;
+  display: block;
+  border-radius: 8px;
+}
+
+.sk-line {
+  height: 12px;
+  margin: 8px 0;
+
+  &.w-30 {
+    width: 30%;
+  }
+
+  &.w-40 {
+    width: 40%;
+  }
+
+  &.w-80 {
+    width: 80%;
+  }
+
+  &.tall {
+    height: 24px;
+  }
+}
+
+.sk-block {
+  height: 160px;
+  margin-top: 16px;
+  border-radius: 12px;
+}
+
+.sk-bubble {
+  width: 60%;
+  height: 64px;
+  margin: 14px 0;
+  border-radius: 16px;
+
+  &.right {
+    margin-left: auto;
+  }
+}
+
+.czd-empty {
+  @include glass;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 20px;
+  text-align: center;
+
+  h3 {
+    margin: 10px 0 0;
+    font-family: $font-display;
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 0 0 12px;
+    color: $c-dim;
+  }
+}
+
+.czd-empty-icon {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 77, 106, 0.45);
+  color: $c-red;
+  font-size: 1.6rem;
+}
+
+/* ---------------- image viewer ---------------- */
+.czd-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 14, 0.92);
+
+  img {
+    max-width: 100%;
+    max-height: 86vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.czd-vbtn {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+
+  &.close {
+    top: 16px;
+    right: 16px;
+  }
+
+  &.prev {
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &.next {
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.czd-vcount {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: $c-dim;
+  font-size: 0.8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk,
+  .czd-dot {
+    animation: none !important;
+  }
+}
