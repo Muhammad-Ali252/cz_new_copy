@@ -167,11 +167,8 @@ import { UtilsService } from '../../../Services/utils.service';
           </div>
 
           <div class="mt-3 space-y-1" *ngIf="!isLoadingRedeemInfo">
-            <p *ngIf="bonusFundedBalance > 0" class="text-[var(--modal-text-yellow)] font-extrabold text-[11px] tracking-tight">
-              \${{ bonusFundedBalance.toFixed(2) }} will be added to your Bonus Wallet (in full, no cap)
-            </p>
-            <p *ngIf="bonusFundedBalance <= 0" class="text-[var(--modal-text-yellow)] font-extrabold text-[11px] tracking-tight">
-              {{ maxRealRedeemAmount === null ? 'The rest' : ('$' + maxRealRedeemAmount!.toFixed(2)) }} will be added to your Wallet
+            <p class="text-[var(--modal-text-yellow)] font-extrabold text-[11px] tracking-tight">
+              {{ maxRealRedeemAmount === null ? 'The rest' : ('$' + maxRealRedeemAmount!.toFixed(2)) }} will be added to your {{ bonusFundedBalance > 0 ? 'Bonus Wallet' : 'Wallet' }}
             </p>
           </div>
         </div>
