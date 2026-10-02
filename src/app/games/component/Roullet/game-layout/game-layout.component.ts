@@ -1,5 +1,4 @@
-
-import { Component, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, ViewChild, ChangeDetectorRef, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GameService } from '../../../services/game.service';
 import { ChipSelectorComponent } from '../chip-selector/chip-selector.component';
@@ -14,7 +13,7 @@ import { ErrorhandlingService } from '../../../../Services/error-handling.servic
 import { GameWalletPanelComponent } from '../../../shared/game-wallet-panel/game-wallet-panel.component';
 import { Router } from '@angular/router';
 import { gameLobbyUrl } from '../../../shared/game-account/game-account.config';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-game-layout',
@@ -38,8 +37,18 @@ export class GameLayoutComponent implements OnInit, OnDestroy {
   private loaderService = inject(LoaderService);
   private _errorHandleService = inject(ErrorhandlingService);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
+  private ngZone = inject(NgZone);
+
   customerId = localStorage.getItem('customerId') || '';
   @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
+
+  // ── Loader States ──
+  isLoadingAssets = true;
+  isLoaderFading = false;
+  isReadyToPlay = false;
+  loadingProgress = 0;
+  loadingStatusText = 'Configuring Roulette Table...';
 
   showWheel = false;
   lastSpinResult: SpinResult | null = null;
@@ -48,44 +57,77 @@ export class GameLayoutComponent implements OnInit, OnDestroy {
   highlightedNumber: number | null = null;
   private spinningPromise: Promise<SpinResult> | null = null;
 
-  // walletAmount is now sourced from GameService.balance()
-  // transient balance delta shown after spin
   private balanceBeforeSpin: number = 0;
   balanceDelta: number | null = null;
   showBalanceDelta: boolean = false;
 
   ngOnInit(): void {
     this.gameService.loadLimits();
+    this.startLoaderFlow();
+  }
+
+  // ── Loader Flow ──
+  private startLoaderFlow(): void {
+    let progress = 15;
+    this.loadingProgress = progress;
+    this.loadingStatusText = 'Setting Up Casino Stage...';
+
+    const interval = setInterval(() => {
+      progress += Math.floor(Math.random() * 18) + 12;
+
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(interval);
+
+        this.ngZone.run(() => {
+          this.loadingProgress = 100;
+          this.loadingStatusText = 'Roulette Table Ready!';
+          this.isReadyToPlay = true;
+          this.cdr.detectChanges();
+        });
+      } else {
+        if (progress > 55) {
+          this.loadingStatusText = 'Polishing the Golden Wheel...';
+        }
+        this.loadingProgress = progress;
+        this.cdr.detectChanges();
+      }
+    }, 110);
+  }
+
+  enterGameFromLoader(): void {
+    this.isLoaderFading = true;
+    this.cdr.detectChanges();
+
+    setTimeout(() => {
+      this.isLoadingAssets = false;
+      this.cdr.detectChanges();
+    }, 450);
   }
 
   goBack(): void {
     this.router.navigateByUrl(gameLobbyUrl('ROULETTE'));
   }
 
-  // The ROULETTE game wallet balance/deposit/redeem panel emits here on load and after every
-  // deposit/redeem - bets are placed against this balance, not the main account Wallet.
   onGameWalletBalance(amount: number): void {
     this.gameService.setBalance(amount);
   }
 
   async onSpin(): Promise<void> {
-    if (!this.gameService.canSpin()) {
+    if (this.isLoadingAssets || !this.gameService.canSpin()) {
       return;
     }
 
     this.showWheel = true;
     this.highlightedNumber = null;
-
-    // record balance before spin so we can show delta after API updates
     this.balanceBeforeSpin = this.gameService.balance();
 
     try {
       this.spinningPromise = this.gameService.spin();
       const result = await this.spinningPromise;
       this.lastSpinResult = result;
-      // show the result popup
       this.showResultPopup = true;
-      // compute balance delta (GameService.spin() updates balanceSignal from API)
+
       const newBal = this.gameService.balance();
       this.balanceDelta = newBal - this.balanceBeforeSpin;
       if (this.balanceDelta !== 0) {
@@ -108,19 +150,17 @@ export class GameLayoutComponent implements OnInit, OnDestroy {
     }
   }
 
-  // Called when ResultPopup emits close
   handleResultPopupClose(): void {
     this.showResultPopup = false;
     if (this.lastSpinResult && (this.lastSpinResult as any).responseMessage) {
       this.responseMessageToShow = (this.lastSpinResult as any).responseMessage;
-      // auto-hide message after 5s
       setTimeout(() => (this.responseMessageToShow = null), 5000);
     }
-    // clear last result after handling
     this.lastSpinResult = null;
   }
 
   onClearBets(): void {
+    if (this.isLoadingAssets) return;
     this.gameService.clearBets();
   }
 
@@ -129,7 +169,7 @@ export class GameLayoutComponent implements OnInit, OnDestroy {
   }
 
   get canClearBets(): boolean {
-    return this.gameService.currentBets().length > 0 && !this.gameService.isSpinning();
+    return !this.isLoadingAssets && this.gameService.currentBets().length > 0 && !this.gameService.isSpinning();
   }
 
   ngOnDestroy(): void {

@@ -36,7 +36,7 @@ export class ApiCallService {
    */
   private inspectionBlocked<T>(): Observable<T> | null {
     if (typeof window === 'undefined') return null;
-    if (!this.globalSecurity.blockIfInspecting()) return null;
+    if (this.globalSecurity.canProceed()) return null;
 
     return throwError(() => new HttpErrorResponse({
       status: 403,

@@ -1,3 +1,39 @@
+<!-- ═══ FULLSCREEN ROULETTE PRELOADER (HERO DESIGN) ═══════════════ -->
+<div class="game-loader-screen" *ngIf="isLoadingAssets" [class.fade-out]="isLoaderFading">
+  <div class="loader-bg-overlay"></div>
+
+  <div class="loader-content-open">
+    <!-- Big Prominent Roulette Logo -->
+    <div class="loader-logo-wrapper">
+      <img src="https://newimages.pages.dev/roulette.png" alt="Roulette Logo" class="loader-logo-img" />
+      <div class="logo-pulse-glow"></div>
+    </div>
+
+    <!-- Crystal Clear 3D Metallic Title -->
+    <h1 class="loader-title">ROULETTE</h1>
+
+    <!-- Progress State (0% to 100%) -->
+    <ng-container *ngIf="!isReadyToPlay">
+      <div class="loader-progress-track">
+        <div class="loader-progress-fill" [style.width.%]="loadingProgress"></div>
+      </div>
+
+      <div class="loader-status-row">
+        <span class="status-msg">{{ loadingStatusText }}</span>
+        <span class="status-pct">{{ loadingProgress }}%</span>
+      </div>
+    </ng-container>
+
+    <!-- Play Button State -->
+    <div class="loader-play-wrapper" *ngIf="isReadyToPlay">
+      <button type="button" class="loader-play-btn animate-pulse-btn" (click)="enterGameFromLoader()">
+        <span>PLAY NOW ➔</span>
+      </button>
+      <p class="ready-subtext">The wheel is spinning! Place your bets and take your chance.</p>
+    </div>
+  </div>
+</div>
+
 <div class="game-layout" [class.is-spinning]="showWheel && gameService.isSpinning()">
   <!-- Header -->
   <header class="game-header">
@@ -21,8 +57,6 @@
         <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="ROULETTE" gameName="Roulette" [customerId]="customerId"
                                 (balanceChanged)="onGameWalletBalance($event)"></app-game-wallet-panel>
 
-
-        
         <div class="stat-limits">
           <span class="limit-text">MIN BET: {{ gameService.MIN_BET }}</span>
           <span class="limit-text">MAX BET: {{ gameService.MAX_BET }}</span>
@@ -49,7 +83,6 @@
           (click)="onSpin()"
           aria-label="Spin">
           <span class="btn-icon" aria-hidden="true">
-            <!-- Play-in-circle / spin SVG -->
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
               <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none" />
               <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="currentColor" />
@@ -64,7 +97,6 @@
           (click)="onClearBets()"
           aria-label="Clear bets">
           <span class="btn-icon" aria-hidden="true">
-            <!-- Trash / clear SVG -->
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
               <path d="M3 6H5H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M8 6V4C8 3.44772 8.44772 3 9 3H15C15.5523 3 16 3.44772 16 4V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -109,5 +141,4 @@
       (close)="handleResultPopupClose()">
     </app-result-popup>
   }
-
-  </div>
+</div>
