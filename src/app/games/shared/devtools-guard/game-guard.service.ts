@@ -44,7 +44,7 @@ export class GameGuardService {
         () => true,
         (reason) => {
           console.warn(`[ANTI-TAMPER] ${reason}.`);
-          this.warning.show('Developer Tools (Inspect Element) is open. Close it to keep playing.');
+          this.warning.show('Unusual activity detected. Please reload and avoid irregular activity to keep playing.');
           this.router.navigate(['/dashboard/home']);
         },
       );

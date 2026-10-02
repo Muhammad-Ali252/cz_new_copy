@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { BetHalfDoubleComponent } from '../../shared/bet-half-double/bet-half-double.component';
-import { Component, inject, OnDestroy, ViewChild } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, ViewChild, ChangeDetectorRef, NgZone } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { KenoService, PaytableEntry } from '../../services/keno.service';
 import { ApiCallService } from '../../../Services/api-call-service.service';
@@ -23,17 +23,28 @@ export type GameStatus = 'idle' | 'drawing' | 'results';
   templateUrl: './keno.component.html',
   styleUrl: './keno.component.scss'
 })
-export class KenoComponent implements OnDestroy {
+export class KenoComponent implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
   @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
   showResultToast = false;
   resultToastMessage = '';
   isControlPanelCollapsed = false;
+
   private readonly kenoService = inject(KenoService);
   private readonly apiCallService = inject(ApiCallService);
   private readonly errorHandling = inject(ErrorhandlingService);
   private readonly utilsService = inject(UtilsService);
   private readonly betLimits = inject(GameBetLimitsService);
+  private cdr = inject(ChangeDetectorRef);
+  private ngZone = inject(NgZone);
+
+  // ── Loader States ──
+  isLoadingAssets = true;
+  isLoaderFading = false;
+  isReadyToPlay = false;
+  loadingProgress = 0;
+  loadingStatusText = 'Configuring Keno Matrix...';
+
   limits: BetLimits = this.betLimits.defaults;
   readonly boardNumbers = this.kenoService.getBoardNumbers();
   readonly maxSpots = 10;
@@ -64,17 +75,58 @@ export class KenoComponent implements OnDestroy {
   revealedWinningNumberSet = new Set<number>();
   matchedNumberSet = new Set<number>();
 
-  get canPlay(): boolean { return this.selectedNumbers.length > 0 && !this.isInteractionLocked; }
-  get isInteractionLocked(): boolean { return this.gameStatus === 'drawing' || this.isAutoPlaying; }
+  get canPlay(): boolean { return !this.isLoadingAssets && this.selectedNumbers.length > 0 && !this.isInteractionLocked; }
+  get isInteractionLocked(): boolean { return this.isLoadingAssets || this.gameStatus === 'drawing' || this.isAutoPlaying; }
   get paytableSpotCount(): number { return this.selectedNumbers.length || 10; }
   get paytableEntries(): PaytableEntry[] { return this.kenoService.getPaytableEntries(this.paytableSpotCount); }
 
   ngOnInit(): void {
     this.customerId = localStorage.getItem('customerId') || '';
+    this.startLoaderFlow();
+
     this.betLimits.load('KENO').then(l => {
       this.limits = l;
       if (this.betAmount < l.minBet) this.betAmount = l.minBet;
     });
+  }
+
+  // ── Loader Flow ──
+  private startLoaderFlow(): void {
+    let progress = 15;
+    this.loadingProgress = progress;
+    this.loadingStatusText = 'Loading Keno Numbers 1-80...';
+
+    const interval = setInterval(() => {
+      progress += Math.floor(Math.random() * 18) + 12;
+
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(interval);
+
+        this.ngZone.run(() => {
+          this.loadingProgress = 100;
+          this.loadingStatusText = 'Board & Paytables Ready!';
+          this.isReadyToPlay = true;
+          this.cdr.detectChanges();
+        });
+      } else {
+        if (progress > 55) {
+          this.loadingStatusText = 'Calibrating Random Generator...';
+        }
+        this.loadingProgress = progress;
+        this.cdr.detectChanges();
+      }
+    }, 110);
+  }
+
+  enterGameFromLoader(): void {
+    this.isLoaderFading = true;
+    this.cdr.detectChanges();
+
+    setTimeout(() => {
+      this.isLoadingAssets = false;
+      this.cdr.detectChanges();
+    }, 450);
   }
 
   private validateBet(): boolean {
@@ -170,14 +222,13 @@ export class KenoComponent implements OnDestroy {
       this.revealedWinningNumberSet.add(num);
       const revealedMatches = this.matchedNumbers.filter((match) => this.revealedWinningNumberSet.has(match));
       this.matchedNumberSet = new Set(revealedMatches);
-      await new Promise(r => setTimeout(r, 80)); // Snappy stagger
+      await new Promise(r => setTimeout(r, 80));
     }
 
     this.matchedNumberSet = new Set(this.matchedNumbers);
     this.gameStatus = 'results';
     this.statusMessage = this.currentPayout > 0 ? `WIN: $${this.currentPayout.toFixed(2)}` : `NO MATCH`;
 
-    // Show result toast
     this.resultToastMessage = this.currentPayout > 0 ? `🎉 WIN: $${this.currentPayout.toFixed(2)}` : 'No Match. Try Again!';
     this.showResultToast = true;
     setTimeout(() => { this.showResultToast = false; }, 2600);
@@ -209,13 +260,8 @@ export class KenoComponent implements OnDestroy {
 
   trackByNumber(index: number, value: number) { return value; }
   trackByMatches(index: number, row: PaytableEntry) { return row.matches; }
-    isPaytableHit(matchCount: number): boolean {
+  isPaytableHit(matchCount: number): boolean {
     return this.gameStatus === 'results' && this.matchedNumbers.length === matchCount;
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
   }
 
   halveBet(): void {
@@ -226,8 +272,12 @@ export class KenoComponent implements OnDestroy {
     this.betAmount = this.betLimits.clamp(Number(this.betAmount) * 2, this.limits);
   }
 
-  // typed amount is snapped into the GameEngineConfig min/max when the field is committed
   snapBet(): void {
     this.betAmount = this.betLimits.clamp(Number(this.betAmount), this.limits);
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

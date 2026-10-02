@@ -96,7 +96,7 @@ export class SpaceHuntComponent implements OnInit, AfterViewInit, OnDestroy {
   showWinModal = false;
   showLossModal = false;
   showDevToolsWarningModal = false;
-  securityWarningReason: string = 'Opening Developer Tools or Inspect Element during the game is strictly prohibited.';
+  securityWarningReason: string = 'Unusual activity detected. Please reload and avoid irregular activity.';
   private devToolsCheckInterval?: any;
 
   lastWinAmount = 0;

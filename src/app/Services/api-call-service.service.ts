@@ -7,24 +7,42 @@ import { encryptPayload, forgetPayloadSession, KeyExchange } from './payload-cry
 import { RequestDecoyService } from './request-decoy.service';
 import { DemoEngineService } from './demo/demo-engine.service';
 import { BET_ROUTES, GAME_EP } from './game-endpoints';
-import { DevToolsGuardService } from '../games/shared/devtools-guard/devtools-guard.service';
+import { GlobalSecurityService } from './global-security.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ApiCallService {
-    
-    //  private baseRoute = 'https://154.38.161.3:44364/api/';
-    private baseRoute = 'https://cz.lessonplay.win/api/';
+
+     private baseRoute = 'https://154.38.161.3:44364/api/';
+    // private baseRoute = 'https://cz.lessonplay.win/api/';
       //private baseRoute = 'https://localhost:7251/api/';
 
   constructor(
     private http: HttpClient,
     private crypto: CryptooService, // Injecting the time-based crypto engine
     private decoys: RequestDecoyService,
-    private devToolsGuard: DevToolsGuardService,
     private demoEngine: DemoEngineService,
+    private globalSecurity: GlobalSecurityService,
   ) {}
+
+  /**
+   * Last line of defense: re-checks for an open inspector synchronously, right before a request
+   * would otherwise leave the browser. Covers the case where devtools was already open before this
+   * tab navigated here (e.g. pasted into an already-inspected tab) - the 400ms interval in
+   * GlobalSecurityService may not have ticked yet, but no request should still be allowed to hit
+   * the network tab. On a hit, runs the full lockdown (wipe storage, overlay, redirect, toast) and
+   * returns an observable that errors instead of ever calling HttpClient.
+   */
+  private inspectionBlocked<T>(): Observable<T> | null {
+    if (typeof window === 'undefined') return null;
+    if (this.globalSecurity.canProceed()) return null;
+
+    return throwError(() => new HttpErrorResponse({
+      status: 403,
+      error: { errorMessage: 'Unusual activity detected. Please reload and avoid irregular activity.' },
+    })) as Observable<T>;
+  }
 
   /**
    * Helper to construct headers with dynamic time-based HMAC validation signatures
@@ -53,6 +71,9 @@ export class ApiCallService {
       POST CALLS
      ========================================== */
   PostCallWithoutToken<T = any>(Payload: any, apiroute: string): Observable<T> {
+    const blocked = this.inspectionBlocked<T>();
+    if (blocked) return blocked;
+
     const headers = this.getHeaders(Payload, false);
     const finalroute = this.baseRoute + apiroute;
     return this.http
@@ -66,6 +87,9 @@ export class ApiCallService {
    * device (see demo/demo-engine.service.ts) - nothing is sent to the server for those routes.
    */
   PostCallWithToken<T = any>(Payload: any, apiroute: string, encryptForCustomerId?: string | number): Observable<T> {
+    const blocked = this.inspectionBlocked<T>();
+    if (blocked) return blocked;
+
     if (this.demoEngine.intercepts(apiroute)) {
       return this.demoEngine.handle('POST', apiroute, Payload);
     }
@@ -101,19 +125,15 @@ export class ApiCallService {
   private sendPost<T = any>(Payload: any, apiroute: string): Observable<T> {
     const finalroute = this.baseRoute + apiroute;
 
+    // No calls at all while inspect/devtools is open - covers both plain POSTs and bet routes.
+    const blocked = this.inspectionBlocked<T>();
+    if (blocked) return blocked;
+
     if (!BET_ROUTES.has(apiroute)) {
       const headers = this.getHeaders(Payload, true);
       return this.http
         .post<T>(finalroute, Payload, { headers })
         .pipe(catchError(this.handleError), shareReplay());
-    }
-
-    // No bets while inspect/devtools is open (the game guard has already shown its warning).
-    if (typeof window !== 'undefined' && this.devToolsGuard.isOpenNow()) {
-      return throwError(() => new HttpErrorResponse({
-        status: 403,
-        error: { errorMessage: 'Close Developer Tools to keep playing.' },
-      }));
     }
 
     // Bet calls: observe the request events so the second half of the decoys is released only once
@@ -139,6 +159,9 @@ export class ApiCallService {
       GET CALLS
      ========================================== */
   GetCallWithoutToken<T = any>(apiroute: string): Observable<T> {
+    const blocked = this.inspectionBlocked<T>();
+    if (blocked) return blocked;
+
     const headers = this.getHeaders(null, false);
     const apiurl = this.baseRoute + apiroute;
     return this.http
@@ -147,6 +170,9 @@ export class ApiCallService {
   }
 
   GetCallWithToken<T = any>(apiroute: string): Observable<T> {
+    const blocked = this.inspectionBlocked<T>();
+    if (blocked) return blocked;
+
     if (this.demoEngine.intercepts(apiroute)) {
       return this.demoEngine.handle('GET', apiroute, null);
     }
@@ -161,6 +187,9 @@ export class ApiCallService {
       DELETE CALLS
      ========================================== */
   DeleteCallWithoutToken<T = any>(apiroute: string): Observable<T> {
+    const blocked = this.inspectionBlocked<T>();
+    if (blocked) return blocked;
+
     const headers = this.getHeaders(null, false);
     const apiurl = this.baseRoute + apiroute;
     return this.http
@@ -169,6 +198,9 @@ export class ApiCallService {
   }
 
   DeleteCallWithToken<T = any>(apiroute: string): Observable<T> {
+    const blocked = this.inspectionBlocked<T>();
+    if (blocked) return blocked;
+
     const headers = this.getHeaders(null, true);
     const apiurl = this.baseRoute + apiroute;
     return this.http
@@ -180,6 +212,9 @@ export class ApiCallService {
       PUT CALLS
      ========================================== */
   PutCallWithoutToken<T = any>(Payload: any, apiroute: string): Observable<T> {
+    const blocked = this.inspectionBlocked<T>();
+    if (blocked) return blocked;
+
     const headers = this.getHeaders(Payload, false);
     const finalroute = this.baseRoute + apiroute;
     return this.http
@@ -188,6 +223,9 @@ export class ApiCallService {
   }
 
   PutCallWithToken<T = any>(Payload: any, apiroute: string): Observable<T> {
+    const blocked = this.inspectionBlocked<T>();
+    if (blocked) return blocked;
+
     const headers = this.getHeaders(Payload, true);
     const finalroute = this.baseRoute + apiroute;
     return this.http

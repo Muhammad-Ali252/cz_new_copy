@@ -1,4 +1,4 @@
-import { Component, OnDestroy, ViewChild, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectorRef, NgZone, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { gameLobbyUrl } from '../../shared/game-account/game-account.config';
 import { CommonModule } from '@angular/common';
@@ -14,21 +14,27 @@ import { GameToastService } from '../../../Services/game-toast.service';
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
 import { Subject, takeUntil } from 'rxjs';
 
-// Fixed to match the backend's grid - Sp_GameEngine/GameRoundServices hardcodes a 5x5 (25 tile)
-// Mines board (see GameRoundServices.MinesTotalTiles). Not customer-selectable.
 const GRID_SIZE = 5;
 
 @Component({
   selector: 'app-mines',
+  standalone: true,
   imports: [RouterOutlet, CommonModule, FormsModule, GameHeaderComponent, ControlPanelComponent, GameStatusComponent, GameGridComponent, GameWalletPanelComponent],
   templateUrl: './mines.component.html',
   styleUrl: './mines.component.scss'
 })
-export class MinesComponent implements OnDestroy {
+export class MinesComponent implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
   title = 'Mines';
 
   @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
+
+  // ── Loader States ──
+  isLoadingAssets = true;
+  isLoaderFading = false;
+  isReadyToPlay = false;
+  loadingProgress = 0;
+  loadingStatusText = 'Configuring Minefield...';
 
   // Game settings
   balance = 0;
@@ -40,6 +46,8 @@ export class MinesComponent implements OnDestroy {
   customerId: string = '';
   private roundId: number | null = null;
   private toastr = inject(GameToastService).forGame('mines');
+  private cdr = inject(ChangeDetectorRef);
+  private ngZone = inject(NgZone);
 
   constructor(
     private engine: GameEngineApiService,
@@ -48,6 +56,56 @@ export class MinesComponent implements OnDestroy {
     private betLimits: GameBetLimitsService,
   ) {
     this.customerId = localStorage.getItem('customerId') || '';
+  }
+
+  ngOnInit() {
+    this.startLoaderFlow();
+
+    this.betLimits.load('MINES').then(l => {
+      this.minBet = l.minBet;
+      this.maxBet = l.maxBet;
+      this.betAmount = this.betLimits.clamp(this.betAmount, { minBet: this.minBet, maxBet: this.maxBet });
+    });
+    this.initializeGrid();
+  }
+
+  // ── Loader Flow ──
+  private startLoaderFlow(): void {
+    let progress = 15;
+    this.loadingProgress = progress;
+    this.loadingStatusText = 'Scanning Minefield Grids...';
+
+    const interval = setInterval(() => {
+      progress += Math.floor(Math.random() * 18) + 12;
+
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(interval);
+
+        this.ngZone.run(() => {
+          this.loadingProgress = 100;
+          this.loadingStatusText = 'Minefield Ready!';
+          this.isReadyToPlay = true;
+          this.cdr.detectChanges();
+        });
+      } else {
+        if (progress > 55) {
+          this.loadingStatusText = 'Securing Underground Vaults...';
+        }
+        this.loadingProgress = progress;
+        this.cdr.detectChanges();
+      }
+    }, 110);
+  }
+
+  enterGameFromLoader(): void {
+    this.isLoaderFading = true;
+    this.cdr.detectChanges();
+
+    setTimeout(() => {
+      this.isLoadingAssets = false;
+      this.cdr.detectChanges();
+    }, 450);
   }
 
   goBack() {
@@ -73,19 +131,8 @@ export class MinesComponent implements OnDestroy {
   soundEnabled = true;
   musicEnabled = true;
 
-  // Grid size is fixed to match the backend - only one option shown.
   gridSizes = [GRID_SIZE];
   mineOptions = [1, 2, 3, 5, 10];
-
-  ngOnInit() {
-    // Inspect guard: none here - GameGuardService guards every game page from one place.
-    this.betLimits.load('MINES').then(l => {
-      this.minBet = l.minBet;
-      this.maxBet = l.maxBet;
-      this.betAmount = this.betLimits.clamp(this.betAmount, { minBet: this.minBet, maxBet: this.maxBet });
-    });
-    this.initializeGrid();
-  }
 
   initializeGrid() {
     this.tiles = [];
@@ -171,7 +218,6 @@ export class MinesComponent implements OnDestroy {
           tile.revealed = true;
 
           if (data.status === 'Busted') {
-            // Hit a mine - reveal every mine the backend sealed for this round.
             tile.isMine = true;
             this.gameState.gameOver = true;
             this.gameState.isPlaying = false;
@@ -239,14 +285,12 @@ export class MinesComponent implements OnDestroy {
     this.initializeGrid();
   }
 
-  // Typed amount: any value is accepted and snapped into the GameEngineConfig min/max
   setTypedBet(amount: number) {
     if (this.gameState.isPlaying) return;
     this.betAmount = this.betLimits.clamp(amount, { minBet: this.minBet, maxBet: this.maxBet });
   }
 
   adjustBet(amount: number) {
-    // +/-1 from the panel becomes one step of the config range (0.1 when the min bet is 0.1)
     const limits = { minBet: this.minBet, maxBet: this.maxBet };
     const newBet = this.betAmount + Math.sign(amount) * this.betLimits.step(limits);
     const clamped = this.betLimits.clamp(newBet, limits);
@@ -258,9 +302,7 @@ export class MinesComponent implements OnDestroy {
     this.betAmount = clamped;
   }
 
-  setGridSize(size: number) {
-    // No-op - grid size is fixed to match the backend's 5x5 board.
-  }
+  setGridSize(size: number) {}
 
   setMineCount(count: number) {
     if (!this.gameState.isPlaying) {
@@ -279,10 +321,7 @@ export class MinesComponent implements OnDestroy {
     }
   }
 
-  setSelectionLimit(count: number) {
-    // Selection limit isn't enforced server-side - customers can reveal until they cash out or
-    // hit a mine, so this is left as a client-side no-op for now.
-  }
+  setSelectionLimit(count: number) {}
 
   toggleSound() {
     this.soundEnabled = !this.soundEnabled;
@@ -292,9 +331,6 @@ export class MinesComponent implements OnDestroy {
     this.musicEnabled = !this.musicEnabled;
   }
 
-  // Approximate preview multipliers shown before a round starts - the real multiplier always
-  // comes from the server (RevealTile response), this is just a UI hint using the fair-odds
-  // formula with no house edge applied.
   getMultiplierDisplay(): string[] {
     const totalTiles = this.gridSize * this.gridSize;
     const safeTiles = totalTiles - this.numberOfMines;
@@ -315,4 +351,4 @@ export class MinesComponent implements OnDestroy {
     this.destroy$.next();
     this.destroy$.complete();
   }
-}
+}
