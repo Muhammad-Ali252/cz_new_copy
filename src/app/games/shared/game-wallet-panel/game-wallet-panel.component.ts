@@ -167,11 +167,8 @@ import { UtilsService } from '../../../Services/utils.service';
           </div>
 
           <div class="mt-3 space-y-1" *ngIf="!isLoadingRedeemInfo">
-            <p *ngIf="bonusFundedBalance > 0" class="text-[var(--modal-text-yellow)] font-extrabold text-[11px] tracking-tight">
-              \${{ bonusFundedBalance.toFixed(2) }} will be added to your Bonus Wallet (in full, no cap)
-            </p>
-            <p *ngIf="bonusFundedBalance <= 0" class="text-[var(--modal-text-yellow)] font-extrabold text-[11px] tracking-tight">
-              {{ maxRealRedeemAmount === null ? 'The rest' : ('$' + maxRealRedeemAmount!.toFixed(2)) }} will be added to your Wallet
+            <p class="text-[var(--modal-text-yellow)] font-extrabold text-[11px] tracking-tight">
+              {{ '$' + actualRedeemAmount.toFixed(2) }} will be added to your {{ bonusFundedBalance > 0 ? 'Bonus Wallet' : 'Wallet' }}
             </p>
           </div>
         </div>
@@ -249,6 +246,7 @@ export class GameWalletPanelComponent implements OnInit, AfterViewInit, OnDestro
   bonusFundedBalance = 0;
   redeemMultiplier = 1;
   maxRealRedeemAmount: number | null = null;
+  actualRedeemAmount = 0;
 
   // Add Score bonus set by staff in the game's config (percent); 0 = none.
   bonusPercent = 0;
@@ -272,6 +270,10 @@ export class GameWalletPanelComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   get maxRedeemDisplayText(): string {
+    // Nothing in the game wallet right now - the deposit-based ceiling is still computed off
+    // history, but showing a dollar figure for it would be misleading when there's nothing to
+    // redeem. Just show the level multiplier itself.
+    if (this.balance <= 0) return `${this.redeemMultiplier}X of Deposit`;
     const amount = this.maxRealRedeemAmount === null ? 'No limit' : `$${this.maxRealRedeemAmount.toFixed(2)}`;
     return `${amount} (${this.redeemMultiplier}X of Deposit)`;
   }
@@ -346,6 +348,7 @@ export class GameWalletPanelComponent implements OnInit, AfterViewInit, OnDestro
           this.bonusFundedBalance = r.data.bonusFundedBalance ?? 0;
           this.redeemMultiplier = r.data.redeemMultiplier ?? 1;
           this.maxRealRedeemAmount = r.data.maxRealRedeemAmount ?? null;
+          this.actualRedeemAmount = r.data.actualRedeemAmount ?? this.balance;
           // Redeem is always full-balance, non-editable - keep it in sync with whatever the
           // freshest balance turns out to be (it may have moved since openRedeem() first set it).
           this.redeemAmount = this.balance;
