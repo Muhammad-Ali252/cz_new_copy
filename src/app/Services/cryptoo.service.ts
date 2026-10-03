@@ -7,8 +7,8 @@ import * as CryptoJS from 'crypto-js';
 
 const SERVER_TIME_SYNC_TIMEOUT_MS = 5000;
 
- const BASE_ROUTE = 'https://154.38.161.3:44364/api/';
-// const BASE_ROUTE = 'https://cz.lessonplay.win/api/';
+//  const BASE_ROUTE = 'https://154.38.161.3:44364/api/';
+const BASE_ROUTE = 'https://cz.lessonplay.win/api/';
 //const BASE_ROUTE = 'https://localhost:7251/api/';
 
 @Injectable({
@@ -21,8 +21,9 @@ export class CryptooService {
 
   // 1. Must match C# configuration exactly
   private readonly ROTATION_INTERVAL_SECONDS = 20;
-  private readonly STATIC_CORRELATION_ID = '1zmafdrlmbaqze5b7f9a2c4e609iuhgb';
-  private readonly STATIC_TOKEN_PADDING = 'oiuy65rc4b3a210sft34aft10a493827202122232425262728292alkmn654fg0';
+  private readonly STATIC_CORRELATION_ID = '1zmafdrlmbaqze5b7f9a2csfffdsafdsaf4e609iuhgb';
+  private readonly STATIC_TOKEN_PADDING = 'oiuy65rc4b3a210sft34aft10a49sadfsadsadsfa3827202122232425262728292alkmn654fg0';
+
   private readonly TIME_SYNC_INTERVAL_MS = 10 * 60 * 1000; // re-sync periodically to bound drift over a long session
 
   // Measured delta between this device's clock and the server's clock (server - local).
