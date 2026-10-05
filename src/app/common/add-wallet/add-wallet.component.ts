@@ -1244,23 +1244,13 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.cashAppDropdownOpen = false;
 
     if (this.selectedAccountType === 'CashApp2') {
-      if (amt === 5) {
-        // Square Cash App Pay implementation (kept for reference, not removed)
-        // this.squarecashForm.patchValue({ amount: amt });
-        // this.initializeCashAppPay(amt, 'cash-app-pay-container-2');
-
-        // $5 Cash App deposits now go through Stripe Cash App payment flow
-        this.cashappForm.patchValue({ amount: amt });
-        this.paycashApp();
-      } else {
-        this.cashAppPayInitialized = false;
-        try {
-          if (this.cashAppPay && typeof this.cashAppPay.destroy === 'function') {
-            this.cashAppPay.destroy();
-          }
-        } catch (e) {
-          /* ignore */
+      this.cashAppPayInitialized = false;
+      try {
+        if (this.cashAppPay && typeof this.cashAppPay.destroy === 'function') {
+          this.cashAppPay.destroy();
         }
+      } catch (e) {
+        /* ignore */
       }
     }
   }
@@ -2271,7 +2261,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
   // Apple Pay and Google Pay share the same amount list.
   googleApplePayAmounts: number[] = [
-    10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
+    5, 10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
   ];
 
   // PaymentMethodName values to look up in the PaymentValues table. Update these if the
