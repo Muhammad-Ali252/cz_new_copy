@@ -557,6 +557,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
   redirectToKYCform() {
     this.router.navigate(['dashboard/KYCform']);
   }
+  redirectToComplaints() {
+    this.router.navigate(['dashboard/complaints']);
+  }
 
   RedirectToWallet() {
     // this._errorHandleService.showModalSubject.next(true);

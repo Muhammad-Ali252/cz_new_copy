@@ -234,6 +234,7 @@ export class NotificationsComponent implements OnInit, AfterViewInit {
         this.router.navigate(['/dashboard/credentials']);
         break;
       case 'message': this.openChat.emit(); break;
+      case 'complaint': this.router.navigate(['/dashboard/complaints']); break;
       default: this.router.navigate(['/dashboard/home']); break;
     }
   }

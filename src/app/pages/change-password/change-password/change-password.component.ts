@@ -1,8 +1,10 @@
 import { CommonModule, Location } from '@angular/common';
 import { Component } from '@angular/core';
 import {
+  AbstractControl,
   FormBuilder,
   FormGroup,
+  ValidationErrors,
   Validators,
   ReactiveFormsModule,
 } from '@angular/forms';
@@ -17,7 +19,9 @@ import { ApiCallService } from '../../../Services/api-call-service.service';
 import { subscribe } from 'diagnostics_channel';
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { WebSocketService } from '../../../Services/web-socket.service';
+import { UtilsService } from '../../../Services/utils.service';
 
 @Component({
   selector: 'app-change-password',
@@ -60,6 +64,9 @@ export class ChangePasswordComponent {
     private apicall: ApiCallService,
     private ErrorHandle: ErrorhandlingService,
     private location: Location,
+    private router: Router,
+    private socketService: WebSocketService,
+    private utilService: UtilsService,
   ) {
     this.changePasswordForm = this.fb.group({
       oldPassword: ['', Validators.required],
@@ -74,7 +81,14 @@ export class ChangePasswordComponent {
         ],
       ],
       confirmPassword: ['', Validators.required],
-    });
+    }, { validators: ChangePasswordComponent.notSameAsOld });
+  }
+
+  /** New password may not be the same as the current (old) password. */
+  static notSameAsOld(group: AbstractControl): ValidationErrors | null {
+    const oldPassword = group.get('oldPassword')?.value || '';
+    const newPassword = group.get('newPassword')?.value || '';
+    return oldPassword && newPassword && oldPassword === newPassword ? { sameAsOld: true } : null;
   }
   goBack(): void {
     this.location.back();
@@ -181,7 +195,12 @@ export class ChangePasswordComponent {
       return;
     }
 
-    const { newPassword, confirmPassword } = this.changePasswordForm.value;
+    const { oldPassword, newPassword, confirmPassword } = this.changePasswordForm.value;
+
+    if (oldPassword === newPassword) {
+      this.toastr.error('New password must be different from your current password.', 'Error');
+      return;
+    }
 
     if (newPassword !== confirmPassword) {
       this.toastr.error('Passwords do not match!', 'Error');
@@ -208,6 +227,7 @@ export class ChangePasswordComponent {
       (response: any) => {
         if (response.responseCode == 200) {
           this.toastr.success(response.responseMessage, 'Success');
+          this.logoutAfterPasswordChange();
         } else {
           this.ErrorHandle.handleResponseError(response);
         }
@@ -216,5 +236,19 @@ export class ChangePasswordComponent {
         this.ErrorHandle.handleHttpError(error);
       },
     );
+  }
+
+  /**
+   * After a successful password change the user is signed out on this device and has to
+   * log in again with the new password (same steps as the header Logout).
+   */
+  private logoutAfterPasswordChange(): void {
+    this.toastr.info('Please log in again with your new password.', 'Signed out');
+    setTimeout(() => {
+      localStorage.clear();
+      this.socketService.close();
+      this.utilService.toggleComponentVisibility(false);
+      this.router.navigate(['/login']);
+    }, 1200);
   }
 }
