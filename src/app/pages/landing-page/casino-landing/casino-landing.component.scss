@@ -479,3 +479,155 @@
 .booderr {
   border-right: 1px solid #2ee4e8;
 }
+$theme-bg-main: #0e2b4d;
+$theme-bg-field: #0b0f1a;
+$theme-border: rgba(0, 181, 216, 0.18);
+$theme-border-light: #00b5d8;
+$text-main: #ffffff;
+$text-muted: #94a3b8;
+$accent-color: #00b5d8;
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(5, 7, 10, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+}
+
+.modal-gradient-wrapper {
+  padding: 1px;
+  width: 90%;
+  max-width: 460px;
+}
+
+.modal-card {
+  background: $theme-bg-main;
+  border: 1px solid $theme-border;
+  border-radius: 16px;
+  padding: 30px;
+  color: $text-main;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+
+  @media (max-width: 480px) {
+    padding: 18px;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent 10%, rgba($accent-color, 0.3) 30%, $accent-color 50%, rgba($accent-color, 0.3) 70%, transparent 90%);
+    z-index: 10;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: $text-muted;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: $text-main;
+    }
+  }
+
+  .title {
+    color: $text-main;
+    text-align: left;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    text-align: left;
+    color: $text-muted;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  .link-wrapper {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      background: #090c12;
+      border: 1px solid $theme-border;
+      color: $text-main;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+
+      &:focus {
+        outline: none;
+        border-color: $theme-border-light;
+      }
+    }
+  }
+}
+
+.btn-new {
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: $accent-color;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  width: 100%;
+  max-width: 150px;
+  box-shadow: 0 8px 24px rgba(0, 181, 216, 0.2);
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btn-new-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #023e8a;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 12px 14px;
+  white-space: nowrap;
+}
