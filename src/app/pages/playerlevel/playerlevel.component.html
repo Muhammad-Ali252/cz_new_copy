@@ -51,7 +51,10 @@
 
       <div class="card-header">
         <span class="tier-icon">{{ level.Icon }}</span>
-        <h3 class="tier-name font-barlow">{{ level.LevelName }}</h3>
+        <div class="tier-header-text">
+          <h3 class="tier-name font-barlow">{{ level.LevelName }}</h3>
+          <span class="deposit-range">Deposit Range <span class="deposit-range-value">(${{ level.MinDepositRange | number }} &ndash; ${{ level.MaxDepositRange | number }})</span></span>
+        </div>
       </div>
 
       <hr class="divider" />
