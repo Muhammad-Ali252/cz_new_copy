@@ -111,6 +111,15 @@ export const routes: Routes = [
       { path: 'redeem', component: RedeemComponent },
       { path: 'credentials', component: CredentialsComponent },
       { path: 'changePass', component: ChangePasswordComponent },
+      {
+        path: 'complaints',
+        loadComponent: () => import('./pages/complaints/complaints.component').then((m) => m.ComplaintsComponent),
+      },
+      {
+        path: 'complaints/:id',
+        loadComponent: () =>
+          import('./pages/complaints/complaint-detail/complaint-detail.component').then((m) => m.ComplaintDetailComponent),
+      },
         {
     path: 'ForgotPassword',
     component: ForgotPasswordComponent,

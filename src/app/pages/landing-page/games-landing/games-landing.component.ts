@@ -41,6 +41,7 @@ import { GamePromoBannerComponent } from '../game-promo-banner/game-promo-banner
 import { LandingCaroselComponent } from '../landing-carosel/landing-carosel.component';
 import { ShiningStarsOfGamesComponent } from '../shining-stars-of-games/shining-stars-of-games.component';
 import { CmaxGamesComponent } from '../cmax-games/cmax-games.component';
+import { VideoShowcaseComponent } from '../video-showcase/video-showcase.component';
 import { OnBoardingStepsComponent } from '../on-boarding-steps/on-boarding-steps.component';
 import { SpinComponent } from '../spin/spin.component';
 import { AboutUsComponent } from '../about-us/about-us.component';
@@ -68,6 +69,7 @@ import { GameEngineApiService } from '../../../Services/game-engine-api.service'
     LotteryWinnersComponent,
     LotteryLandingComponent,
     CmaxGamesComponent,
+    VideoShowcaseComponent,
     OnBoardingStepsComponent,
     SpinComponent,
     JoinCommunityComponent,
