@@ -726,6 +726,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   KycValues: any;
   getKYCVerification() {
+    if (!isPlatformBrowser(this.platformId)) return;
     const CustomerID = localStorage.getItem('customerId');
     this.apiCallService
       .GetCallWithToken('KYC/GetCustomerKYCStatus?CustomerId=' + CustomerID)
