@@ -174,9 +174,72 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
     this.checkAndRequest();
     this.getSignupBonus();
     this.getReferalbonus();
+    this.checkDirectCreditPromo();
     this.buildShowcaseGames();
     this.startTaglineRotation();
     // this.getTestimonials();
+  }
+
+  directCreditAvailable = false;
+  showPromoClaimModal = false;
+  promoCodeInput = '';
+  isClaimingPromo = false;
+
+  checkDirectCreditPromo(): void {
+    this._apiCall
+      .GetCallWithToken('PaymentMethod/GetDirectCreditPromoAvailability')
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          if (response.responseCode === 200) {
+            this.directCreditAvailable = !!response.data?.hasDirectCredit;
+            this.cdr.markForCheck();
+          }
+        },
+        error: () => {
+          this.directCreditAvailable = false;
+        },
+      });
+  }
+
+  openPromoClaim(): void {
+    this.promoCodeInput = '';
+    this.showPromoClaimModal = true;
+  }
+
+  closePromoClaim(): void {
+    this.showPromoClaimModal = false;
+  }
+
+  claimPromoCredit(): void {
+    const code = this.promoCodeInput.trim();
+    if (!code) {
+      this.toastr.warning('Please enter a promo code.', 'Promo Code');
+      return;
+    }
+    this.isClaimingPromo = true;
+    this._apiCall
+      .PostCallWithToken({ promocode: code }, 'PaymentMethod/ClaimPromoCredit')
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          this.isClaimingPromo = false;
+          if (response.responseCode === 200) {
+            this.toastr.success(response.responseMessage || 'Promo credit added to your main wallet.', 'Success');
+            this.directCreditAvailable = false;
+            this.showPromoClaimModal = false;
+            this._loaderService.triggerWalletFunction();
+          } else {
+            this.toastr.error(response.errorMessage || 'Could not claim this promo code.', 'Promo Code');
+          }
+          this.cdr.markForCheck();
+        },
+        error: (error) => {
+          this.isClaimingPromo = false;
+          this._apiCall.handleError(error);
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   ngOnDestroy() {
