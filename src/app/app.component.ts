@@ -557,8 +557,8 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
   }
 
   get token(): string | null {
-    const token = localStorage.getItem('token');
-    return token;
+    if (!this.isBrowser) return null;
+    return localStorage.getItem('token');
   }
 
   ngOnChanges() {}

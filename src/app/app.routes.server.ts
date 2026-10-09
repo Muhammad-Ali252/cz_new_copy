@@ -6,11 +6,15 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client
   },
   {
-    path: '**',
-    renderMode: RenderMode.Prerender
+    path: 'dashboard/buy-now/:cardData',
+    renderMode: RenderMode.Server
   },
   {
-    path: 'dashboard/buy-now/:cardData',
+    path: 'dashboard/complaints/:id',
+    renderMode: RenderMode.Client
+  },
+  {
+    path: '**',
     renderMode: RenderMode.Server
   }
 ];

@@ -30,6 +30,8 @@ export class WebSocketService {
   // Aviator's shared house round: AviatorBettingOpen / AviatorFlightStarted / AviatorCrashed,
   // pushed by AviatorRoundEngine (backend) via SendRawSocketToAllUser - see avaitar.component.ts.
   public invokeAviatorState = new EventEmitter<any>();
+  // Customer complaints: support replied / status changed (payload.message_id = complaint id)
+  public invokeComplaintUpdate = new EventEmitter<any>();
 
   private channel!: BroadcastChannel;
   private openTabs: string[] = [];
@@ -90,7 +92,7 @@ export class WebSocketService {
     // Staging Url
     //  const url = `wss://154.38.161.3:44364/api/chat?token=${token}`;
      const url = `wss://cz.lessonplay.win/api/chat?token=${token}`;
-     //const url = `wss://localhost:7251/api/chat?token=${token}`;
+    //  const url = `wss://localhost:7251/api/chat?token=${token}`;
 
     this.socket = new WebSocket(url);
     this.socket.binaryType = 'arraybuffer'; // Set binary type to handle large binary data
@@ -221,6 +223,21 @@ export class WebSocketService {
         this.notificationservice.loadNotifications(true);
       } else if (messageData?.Type == 'Deposit_Approval') {
         this.notificationservice.loadNotifications(true);
+      } else if (messageData?.Type === 'Complaint') {
+        // Customer complaint updates - kept out of the chat stream below.
+        // Only act when the event is addressed to THIS logged-in customer (ids are Guids here).
+        const myUserId = String(localStorage.getItem('userId') || '').trim().toLowerCase();
+        const target = String(messageData?.SenderId || '').trim().toLowerCase();
+        if (messageData?.MessageFrom !== 'Customer' && myUserId && target === myUserId) {
+          this.notificationservice.loadNotifications(true);
+          this.invokeComplaintUpdate.emit(messageData);
+          if (!this._router.url.startsWith('/dashboard/complaints')) {
+            const toast = this.toastr.info(messageData?.Message || 'Your complaint has an update', 'Support');
+            toast?.onTap?.subscribe(() =>
+              this._router.navigate(messageData?.message_id ? ['/dashboard/complaints', messageData.message_id] : ['/dashboard/complaints'])
+            );
+          }
+        }
       } else if (
         messageData?.Type === 'AviatorBettingOpen' ||
         messageData?.Type === 'AviatorFlightStarted' ||

@@ -345,11 +345,28 @@
   box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.6);
 }
 
+.tier-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
 .tier-name {
   font-size: 21px;
   font-weight: 900;
   color: #ffffff;
   line-height: 1.1;
+}
+
+.deposit-range {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.deposit-range-value {
+  color: #f9c846;
+  font-weight: 700;
 }
 
 .divider {

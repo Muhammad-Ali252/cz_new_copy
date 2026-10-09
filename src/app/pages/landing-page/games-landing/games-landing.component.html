@@ -512,6 +512,8 @@
 </div>
 
 <div>
+  (customer video reviews: hidden by itself when there are no active reviews)
+  <app-video-showcase *ngIf="!isDashboardPage" id="reviewsScrollSection"></app-video-showcase>
   <app-join-community *ngIf="!isDashboardPage"></app-join-community>
 
   <app-sectrech-card-list id="scratchScrollSection" [isHomePage]="router.url == '/' ? true : false">

@@ -1,0 +1,203 @@
+<div class="cz-page">
+  <!-- Hero: Casinoze premium look (same family as the Wallet page) -->
+  <section class="cz-hero">
+    <span class="cz-hero-glow" aria-hidden="true"></span>
+    <div class="cz-hero-top">
+      <div class="cz-hero-text">
+        <span class="cz-eyebrow"><i class="fa-solid fa-headset"></i> Support Desk</span>
+        <h1 class="cz-title">My Complaints</h1>
+        <p class="cz-sub">Open a ticket and follow every reply from our support team in one place.</p>
+      </div>
+      <button type="button" class="cz-btn-gold cz-hero-cta" (click)="openForm()">
+        <i class="fa-solid fa-ticket"></i> Open a Ticket
+      </button>
+    </div>
+
+    <div class="cz-kpis">
+      <div class="cz-kpi">
+        <span class="cz-kpi-label">Total tickets</span>
+        <span class="cz-kpi-value">{{ totalCount }}</span>
+      </div>
+      <div class="cz-kpi is-open">
+        <span class="cz-kpi-label">Open</span>
+        <span class="cz-kpi-value">{{ countFor('Pending') + countFor('In Progress') }}</span>
+      </div>
+      <div class="cz-kpi is-done">
+        <span class="cz-kpi-label">Resolved</span>
+        <span class="cz-kpi-value">{{ countFor('Resolved') }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter rail + search -->
+  <section class="cz-toolbar">
+    <div class="cz-rail" role="tablist">
+      <button type="button" role="tab" class="cz-rail-item" [class.active]="activeStatus === ''" (click)="setStatus('')">
+        All <span class="cz-rail-count">{{ totalCount }}</span>
+      </button>
+      <button *ngFor="let s of statuses" type="button" role="tab" class="cz-rail-item" [class.active]="activeStatus === s" (click)="setStatus(s)">
+        {{ s }} <span class="cz-rail-count">{{ countFor(s) }}</span>
+      </button>
+    </div>
+
+    <label class="cz-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search by ticket, subject or text" [value]="searchText" (input)="onSearch($any($event.target).value)" maxlength="100" />
+    </label>
+  </section>
+
+  <!-- Ticket list -->
+  <section class="cz-list">
+    @if (isLoading) {
+      <div class="cz-ticket is-skeleton" *ngFor="let s of skeletons" aria-hidden="true">
+        <span class="cz-stub"><span class="sk sk-circle"></span></span>
+        <span class="cz-body">
+          <span class="sk sk-line w-30"></span>
+          <span class="sk sk-line w-70"></span>
+          <span class="sk sk-line w-90"></span>
+        </span>
+      </div>
+    } @else if (!complaints.length) {
+      <div class="cz-empty">
+        <span class="cz-empty-icon"><i class="fa-solid fa-ticket"></i></span>
+        <h3>{{ activeStatus || searchText ? 'No matching tickets' : 'No tickets yet' }}</h3>
+        <p>
+          {{ activeStatus || searchText
+            ? 'Try another filter or search term.'
+            : 'Something not working as expected? Open a ticket and our team will look into it.' }}
+        </p>
+        <button *ngIf="!activeStatus && !searchText" type="button" class="cz-btn-gold" (click)="openForm()">
+          <i class="fa-solid fa-plus"></i> Open a Ticket
+        </button>
+      </div>
+    } @else {
+      <button type="button" class="cz-ticket" *ngFor="let c of complaints; trackBy: trackById" [ngClass]="statusClass(c.Status)"
+        [class.unread]="c.IsUnread" (click)="openComplaint(c)">
+        <!-- left stub: category + ticket number (perforated edge) -->
+        <span class="cz-stub">
+          <span class="cz-stub-icon"><i [class]="categoryIcon(c.Category)"></i></span>
+          <span class="cz-stub-no">{{ c.TicketNo }}</span>
+        </span>
+
+        <span class="cz-body">
+          <span class="cz-body-top">
+            <span class="cz-cat">{{ c.Category }}</span>
+            <span *ngIf="c.IsUnread" class="cz-new"><i class="fa-solid fa-circle"></i> New reply</span>
+            <span class="cz-status" [ngClass]="statusClass(c.Status)"><i [class]="statusIcon(c.Status)"></i> {{ c.Status }}</span>
+          </span>
+          <span class="cz-subject">{{ c.Subject }}</span>
+          <span class="cz-desc">{{ c.Description }}</span>
+          <span class="cz-meta">
+            <span><i class="fa-regular fa-comment-dots"></i> {{ c.ReplyCount }} {{ c.ReplyCount === 1 ? 'reply' : 'replies' }}</span>
+            <span *ngIf="c.AttachmentCount > 0"><i class="fa-regular fa-image"></i> {{ c.AttachmentCount }}</span>
+            <span><i class="fa-regular fa-clock"></i> {{ timeAgo(c.LastActivityDate) }}</span>
+            <span class="cz-open">View <i class="fa-solid fa-arrow-right"></i></span>
+          </span>
+        </span>
+      </button>
+
+      <div class="cz-more" *ngIf="hasMore">
+        <button type="button" class="cz-btn-ghost" (click)="loadMore()" [disabled]="isLoadingMore">
+          @if (isLoadingMore) {
+            <i class="fa-solid fa-spinner fa-spin"></i> Loading...
+          } @else {
+            Load more tickets
+          }
+        </button>
+      </div>
+    }
+  </section>
+</div>
+
+<!-- Floating button (phone / tablet) -->
+<button type="button" class="cz-fab" aria-label="Open a ticket" (click)="openForm()" *ngIf="!isFormOpen">
+  <i class="fa-solid fa-plus"></i>
+</button>
+
+<!-- New ticket: centred dialog on desktop, full-height sheet on phones -->
+@if (isFormOpen) {
+  <div class="cz-overlay" (click)="closeForm()">
+    <div class="cz-sheet" role="dialog" aria-modal="true" aria-labelledby="czNewTitle" (click)="$event.stopPropagation()">
+      <span class="cz-handle" aria-hidden="true"></span>
+
+      <header class="cz-sheet-head">
+        <div>
+          <span class="cz-eyebrow"><i class="fa-solid fa-ticket"></i> New ticket</span>
+          <h3 id="czNewTitle" class="cz-sheet-title">Tell us what happened</h3>
+          <p class="cz-sheet-sub">Our support team usually replies within 24 hours.</p>
+        </div>
+        <button type="button" class="cz-x" aria-label="Close" (click)="closeForm()"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="cz-form" novalidate>
+        <div class="cz-form-body">
+          <!-- Category -->
+          <div class="cz-group">
+            <span class="cz-label">What is it about? <em>*</em></span>
+            <div class="cz-cats">
+              <button *ngFor="let cat of categories" type="button" class="cz-cat-tile" [class.selected]="form.value.category === cat" (click)="selectCategory(cat)">
+                <i [class]="categoryIcon(cat)"></i>
+                <span>{{ cat }}</span>
+              </button>
+            </div>
+            <small class="cz-error" *ngIf="fieldError('category')">{{ fieldError('category') }}</small>
+          </div>
+
+          <!-- Subject -->
+          <div class="cz-group">
+            <label class="cz-label" for="czSubject">Subject <em>*</em></label>
+            <input id="czSubject" type="text" class="cz-input" [class.invalid]="fieldError('subject')" formControlName="subject" maxlength="200"
+              placeholder="e.g. Deposit not added to my wallet" />
+            <div class="cz-foot">
+              <small class="cz-error">{{ fieldError('subject') }}</small>
+              <small class="cz-counter">{{ length('subject') }}/200</small>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="cz-group">
+            <label class="cz-label" for="czDescription">Details <em>*</em></label>
+            <textarea id="czDescription" rows="5" class="cz-input" [class.invalid]="fieldError('description')" formControlName="description" maxlength="2000"
+              placeholder="Amount, game name, payment method, date and time - anything that helps us check faster."></textarea>
+            <div class="cz-foot">
+              <small class="cz-error">{{ fieldError('description') }}</small>
+              <small class="cz-counter">{{ length('description') }}/2000</small>
+            </div>
+          </div>
+
+          <!-- Screenshots -->
+          <div class="cz-group">
+            <span class="cz-label">Screenshots <span class="cz-opt">optional &middot; {{ images.length }}/{{ maxImages }}</span></span>
+            <div class="cz-thumbs">
+              <div class="cz-thumb" *ngFor="let img of images; let i = index">
+                <img [src]="img.dataUrl" [alt]="img.name" />
+                <button type="button" class="cz-thumb-x" aria-label="Remove image" (click)="removeImage(i)"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+              <label class="cz-thumb-add" *ngIf="images.length < maxImages" [class.busy]="isReadingImages">
+                <input type="file" class="cz-file-overlay" accept="image/png,image/jpeg,image/webp,image/gif" multiple (change)="onImagesSelected($event)" [disabled]="isReadingImages" />
+                @if (isReadingImages) {
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+                } @else {
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Add</span>
+                }
+              </label>
+            </div>
+            <p class="cz-hint">PNG, JPG or WEBP &middot; you can pick several images at once.</p>
+          </div>
+        </div>
+
+        <footer class="cz-sheet-foot">
+          <button type="button" class="cz-btn-ghost" (click)="closeForm()" [disabled]="isSubmitting">Cancel</button>
+          <button type="submit" class="cz-btn-gold" [disabled]="isSubmitting || isReadingImages">
+            @if (isSubmitting) {
+              <i class="fa-solid fa-spinner fa-spin"></i> Submitting...
+            } @else {
+              <i class="fa-solid fa-paper-plane"></i> Submit Ticket
+            }
+          </button>
+        </footer>
+      </form>
+    </div>
+  </div>
+}

@@ -557,6 +557,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
   redirectToKYCform() {
     this.router.navigate(['dashboard/KYCform']);
   }
+  redirectToComplaints() {
+    this.router.navigate(['dashboard/complaints']);
+  }
 
   RedirectToWallet() {
     // this._errorHandleService.showModalSubject.next(true);
@@ -723,6 +726,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   KycValues: any;
   getKYCVerification() {
+    if (!isPlatformBrowser(this.platformId)) return;
     const CustomerID = localStorage.getItem('customerId');
     this.apiCallService
       .GetCallWithToken('KYC/GetCustomerKYCStatus?CustomerId=' + CustomerID)

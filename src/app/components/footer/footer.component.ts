@@ -1,9 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnInit, PLATFORM_ID } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faFacebook, faTwitter } from '@fortawesome/free-brands-svg-icons';
 import { UtilsService } from '../../Services/utils.service';
-import { NgIf } from '@angular/common';
+import { isPlatformBrowser, NgIf } from '@angular/common';
 import { faWallet } from '@fortawesome/free-solid-svg-icons';
 import { ApiCallService } from '../../Services/api-call-service.service';
 import { NotificationService } from '../../Services/notification.service';
@@ -24,13 +24,17 @@ export class FooterComponent implements OnInit {
   notifications: any[] = [];
   notificationCount = 0;
 
+  private isBrowser: boolean;
+
   constructor(
     private router: Router,
     private _utils: UtilsService,
     private apiCallService: ApiCallService,
     private notificationService: NotificationService,
     private errorHandlingService: ErrorhandlingService,
+    @Inject(PLATFORM_ID) private platformId: Object,
   ) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         // Check for token and get chat count on each route change
@@ -52,11 +56,8 @@ export class FooterComponent implements OnInit {
   twitter = faTwitter;
   @Input() chatUnreadCount: number = 0;
   get token(): string | null {
-    // if (this.isBrowser) {
-    const token = localStorage.getItem('token');
-    return token;
-    // }
-    // return '';
+    if (!this.isBrowser) return null;
+    return localStorage.getItem('token');
   }
   activeFooterSection: string = 'dashboard';
   ngOnInit() {

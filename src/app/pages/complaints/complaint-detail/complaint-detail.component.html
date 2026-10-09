@@ -1,0 +1,192 @@
+<div class="czd-page">
+  <button type="button" class="czd-back" (click)="goBack()">
+    <i class="fa-solid fa-arrow-left"></i> My Complaints
+  </button>
+
+  @if (isLoading) {
+    <div class="czd-layout" aria-busy="true">
+      <div class="czd-ticket">
+        <span class="sk sk-line w-30"></span>
+        <span class="sk sk-line w-80 tall"></span>
+        <span class="sk sk-block"></span>
+      </div>
+      <div class="czd-chat">
+        <span class="sk sk-line w-40"></span>
+        <span class="sk sk-bubble"></span>
+        <span class="sk sk-bubble right"></span>
+        <span class="sk sk-bubble"></span>
+      </div>
+    </div>
+  } @else if (notFound || !complaint) {
+    <div class="czd-empty">
+      <span class="czd-empty-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+      <h3>Ticket not found</h3>
+      <p>It may have been removed, or the link is incorrect.</p>
+      <button type="button" class="cz-btn-gold" (click)="goBack()">Back to my complaints</button>
+    </div>
+  } @else {
+    <div class="czd-layout">
+      <!-- Left: the ticket -->
+      <aside class="czd-side">
+        <div class="czd-ticket" [ngClass]="statusClass(complaint.Status)">
+          <div class="czd-ticket-head">
+            <span class="czd-no"><i class="fa-solid fa-ticket"></i> {{ complaint.TicketNo }}</span>
+            <span class="czd-status" [ngClass]="statusClass(complaint.Status)"><i [class]="statusIcon(complaint.Status)"></i> {{ complaint.Status }}</span>
+          </div>
+
+          <h1 class="czd-subject">{{ complaint.Subject }}</h1>
+
+          <div class="czd-perf" aria-hidden="true"></div>
+
+          <dl class="czd-details">
+            <div class="czd-row">
+              <dt><i [class]="categoryIcon(complaint.Category)"></i> Category</dt>
+              <dd>{{ complaint.Category }}</dd>
+            </div>
+            <div class="czd-row">
+              <dt><i class="fa-regular fa-calendar"></i> Submitted</dt>
+              <dd>{{ formatDay(complaint.AddedDate) }}<small>{{ formatClock(complaint.AddedDate) }}</small></dd>
+            </div>
+            <div class="czd-row">
+              <dt><i class="fa-regular fa-clock"></i> Last update</dt>
+              <dd>{{ timeAgo(complaint.LastActivityDate) }}<small>{{ formatClock(complaint.LastActivityDate) }}</small></dd>
+            </div>
+            <div class="czd-row">
+              <dt><i class="fa-solid fa-headset"></i> Support replies</dt>
+              <dd><span class="czd-count" [class.zero]="adminReplyCount === 0">{{ adminReplyCount }}</span></dd>
+            </div>
+          </dl>
+
+          <div class="czd-perf" aria-hidden="true"></div>
+
+          <span class="czd-block-title">Progress</span>
+          <ol class="czd-steps">
+            <li class="done">
+              <span class="czd-dot"><i class="fa-solid fa-check"></i></span>
+              <span class="czd-step-text"><strong>Submitted</strong><small>{{ formatDate(complaint.AddedDate) }}</small></span>
+            </li>
+            <li [class.done]="complaint.Status !== 'Pending'" [class.current]="complaint.Status === 'Pending'">
+              <span class="czd-dot"><i class="fa-solid fa-magnifying-glass"></i></span>
+              <span class="czd-step-text">
+                <strong>In Review</strong>
+                <small>{{ complaint.Status === 'Pending' ? 'Waiting for the support team' : 'Support team is looking into it' }}</small>
+              </span>
+            </li>
+            <li [class.done]="complaint.IsClosed" [class.current]="!complaint.IsClosed && complaint.Status !== 'Pending'" [class.rejected]="complaint.Status === 'Rejected'">
+              <span class="czd-dot"><i [class]="complaint.Status === 'Rejected' ? 'fa-solid fa-xmark' : 'fa-solid fa-flag-checkered'"></i></span>
+              <span class="czd-step-text">
+                <strong>{{ complaint.Status === 'Rejected' ? 'Rejected' : 'Resolved' }}</strong>
+                <small>{{ complaint.IsClosed ? 'Closed ' + timeAgo(complaint.LastActivityDate) : 'Not closed yet' }}</small>
+              </span>
+            </li>
+          </ol>
+        </div>
+      </aside>
+
+      <!-- Right: conversation -->
+      <section class="czd-chat">
+        <div class="czd-chat-head">
+          <span class="cz-eyebrow"><i class="fa-regular fa-comments"></i> Conversation</span>
+          <span class="czd-chat-count">{{ messages.length + 1 }} updates</span>
+        </div>
+
+        <div class="czd-thread">
+          <!-- original complaint -->
+          <div class="czd-msg mine">
+            <div class="czd-bubble">
+              <div class="czd-bubble-head"><span class="czd-sender">You</span><span class="czd-time">{{ formatTime(complaint.AddedDate) }}</span></div>
+              <p class="czd-text">{{ complaint.Description }}</p>
+              <div class="czd-imgs" *ngIf="complaint.Images?.length">
+                <button type="button" class="czd-img" *ngFor="let url of complaint.Images; let i = index" (click)="openGallery(complaint.Images, i)">
+                  <img [src]="url" alt="Attachment" loading="lazy" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <ng-container *ngFor="let m of messages; trackBy: trackById">
+            @if (isSystem(m)) {
+              <div class="czd-system"><span><i class="fa-solid fa-clock-rotate-left"></i> {{ m.Message }} &middot; {{ formatTime(m.AddedDate) }}</span></div>
+            } @else {
+              <div class="czd-msg" [class.mine]="isMine(m)" [class.theirs]="!isMine(m)">
+                <span *ngIf="!isMine(m)" class="czd-avatar"><i class="fa-solid fa-headset"></i></span>
+                <div class="czd-bubble">
+                  <div class="czd-bubble-head">
+                    <span class="czd-sender">{{ isMine(m) ? 'You' : 'Support Team' }}</span>
+                    <span class="czd-time">{{ formatTime(m.AddedDate) }}</span>
+                  </div>
+                  <p class="czd-text">{{ m.Message }}</p>
+                  <div class="czd-imgs" *ngIf="m.Images?.length">
+                    <button type="button" class="czd-img" *ngFor="let url of m.Images; let i = index" (click)="openGallery(m.Images, i)">
+                      <img [src]="url" alt="Attachment" loading="lazy" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          </ng-container>
+
+          <div *ngIf="adminReplyCount === 0 && !complaint.IsClosed" class="czd-waiting">
+            <i class="fa-regular fa-hourglass-half"></i> Our support team will reply here soon. You can add more details below.
+          </div>
+          <div #threadEnd></div>
+        </div>
+
+        <!-- composer -->
+        @if (complaint.IsClosed) {
+          <div class="czd-closed" [ngClass]="statusClass(complaint.Status)">
+            <i [class]="statusIcon(complaint.Status)"></i>
+            <div>
+              <strong>This ticket is {{ complaint.Status | lowercase }}.</strong>
+              <span>If the issue continues, please open a new ticket.</span>
+            </div>
+          </div>
+        } @else {
+          <div class="czd-composer">
+            <div class="czd-imgs czd-pending" *ngIf="replyImages.length">
+              <div class="czd-img" *ngFor="let img of replyImages; let i = index">
+                <img [src]="img.dataUrl" [alt]="img.name" />
+                <button type="button" class="czd-img-x" aria-label="Remove image" (click)="removeImage(i)"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+            </div>
+            <div class="czd-compose-row">
+              <label class="czd-attach" [class.disabled]="replyImages.length >= maxImages || isReadingImages" [title]="'Attach images (max ' + maxImages + ')'">
+                <input type="file" class="czd-file-overlay" accept="image/png,image/jpeg,image/webp,image/gif" multiple (change)="onImagesSelected($event)"
+                  [disabled]="replyImages.length >= maxImages || isReadingImages" />
+                @if (isReadingImages) {
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+                } @else {
+                  <i class="fa-solid fa-paperclip"></i>
+                }
+              </label>
+              <textarea rows="2" [(ngModel)]="replyText" [maxlength]="maxReply" placeholder="Write a message to support..."
+                (keydown)="onComposerKeydown($event)" [disabled]="isSending"></textarea>
+              <button type="button" class="czd-send" (click)="sendReply()" [disabled]="isSending || isReadingImages || !replyText.trim()" aria-label="Send">
+                @if (isSending) {
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+                } @else {
+                  <i class="fa-solid fa-paper-plane"></i>
+                }
+              </button>
+            </div>
+            <div class="czd-compose-foot">
+              <span>{{ replyImages.length }}/{{ maxImages }} images &middot; Ctrl + Enter to send</span>
+              <span>{{ replyText.length }}/{{ maxReply }}</span>
+            </div>
+          </div>
+        }
+      </section>
+    </div>
+  }
+</div>
+
+<!-- image viewer -->
+@if (gallery.length) {
+  <div class="czd-viewer" (click)="closeGallery()">
+    <button type="button" class="czd-vbtn close" aria-label="Close" (click)="closeGallery()"><i class="fa-solid fa-xmark"></i></button>
+    <button *ngIf="gallery.length > 1" type="button" class="czd-vbtn prev" aria-label="Previous image" (click)="$event.stopPropagation(); step(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+    <img [src]="gallery[galleryIndex]" alt="Attachment" (click)="$event.stopPropagation()" />
+    <button *ngIf="gallery.length > 1" type="button" class="czd-vbtn next" aria-label="Next image" (click)="$event.stopPropagation(); step(1)"><i class="fa-solid fa-chevron-right"></i></button>
+    <span *ngIf="gallery.length > 1" class="czd-vcount">{{ galleryIndex + 1 }} / {{ gallery.length }}</span>
+  </div>
+}

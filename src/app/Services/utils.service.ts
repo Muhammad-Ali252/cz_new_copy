@@ -166,7 +166,7 @@ export class UtilsService {
   }
 
   redirectToRoute() {
-    const token = localStorage.getItem('token');
+    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('token') : null;
     if (token) {
       this.router.navigate(['/dashboard/home']);
     } else {

@@ -1,0 +1,924 @@
+@use './cz-support' as *;
+
+:host {
+  display: block;
+}
+
+.cz-page {
+  min-height: 100%;
+  padding: 24px 28px 48px;
+  font-family: $font-body;
+  color: $c-text;
+  background:
+    radial-gradient(900px 420px at 10% -10%, rgba(0, 212, 255, 0.12), transparent 60%),
+    radial-gradient(760px 380px at 100% 0%, rgba(255, 207, 92, 0.08), transparent 55%),
+    $c-bg;
+
+  @media (max-width: 767px) {
+    padding: 14px 12px 110px;
+  }
+}
+
+.cz-eyebrow {
+  @include eyebrow;
+}
+
+.cz-btn-gold {
+  @include btn-gold;
+}
+
+.cz-btn-ghost {
+  @include btn-ghost;
+}
+
+/* ---------------- hero ---------------- */
+.cz-hero {
+  @include glass;
+  position: relative;
+  overflow: hidden;
+  padding: 26px 28px 22px;
+  margin-bottom: 18px;
+
+  @media (max-width: 767px) {
+    padding: 20px 16px 16px;
+    border-radius: 16px;
+  }
+}
+
+.cz-hero-glow {
+  position: absolute;
+  top: -120px;
+  right: -60px;
+  width: 360px;
+  height: 260px;
+  background: radial-gradient(closest-side, rgba(255, 207, 92, 0.18), transparent);
+  pointer-events: none;
+}
+
+.cz-hero-top {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.cz-title {
+  @include gold-text;
+  margin: 6px 0 0;
+  font-family: $font-display;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.cz-sub {
+  margin: 8px 0 0;
+  max-width: 520px;
+  color: $c-dim;
+  font-size: 0.92rem;
+}
+
+.cz-hero-cta {
+  @media (max-width: 767px) {
+    display: none; // phone uses the floating button
+  }
+}
+
+.cz-kpis {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cz-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid $c-border;
+  background: rgba(6, 14, 26, 0.55);
+
+  --k: #{$c-cyan};
+
+  &.is-open {
+    --k: #{$c-gold};
+  }
+
+  &.is-done {
+    --k: #{$c-green};
+  }
+
+  @media (max-width: 767px) {
+    padding: 10px 12px;
+  }
+}
+
+.cz-kpi-label {
+  color: $c-dim;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cz-kpi-value {
+  color: var(--k);
+  font-family: $font-display;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--k) 35%, transparent);
+}
+
+/* ---------------- toolbar ---------------- */
+.cz-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cz-rail {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  border: 1px solid $c-border;
+  background: rgba(13, 26, 46, 0.8);
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.cz-rail-item {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: $c-dim;
+  font-family: $font-display;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    color: $c-text;
+  }
+
+  &.active {
+    color: #1a1206;
+    background: linear-gradient(180deg, #ffe08a, $c-gold 50%, $c-gold-deep);
+    box-shadow: 0 6px 16px rgba(232, 169, 52, 0.25);
+
+    .cz-rail-count {
+      background: rgba(26, 18, 6, 0.18);
+      color: #1a1206;
+    }
+  }
+}
+
+.cz-rail-count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: $c-text;
+  font-family: $font-body;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.cz-search {
+  flex: 1 1 260px;
+  max-width: 380px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid $c-border;
+  background: rgba(13, 26, 46, 0.8);
+  color: $c-muted;
+
+  &:focus-within {
+    border-color: rgba(0, 212, 255, 0.55);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: $c-text;
+    font-size: 0.9rem;
+
+    &::placeholder {
+      color: $c-muted;
+    }
+  }
+
+  @media (max-width: 767px) {
+    max-width: none;
+  }
+}
+
+/* ---------------- ticket stubs ---------------- */
+.cz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cz-ticket {
+  @include status-colors;
+  position: relative;
+  display: flex;
+  width: 100%;
+  padding: 0;
+  border: 1px solid $c-border;
+  border-radius: 16px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--st, #{$c-gold}) 7%, transparent), transparent 40%),
+    $c-card;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  // status strip on the left edge
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    background: var(--st, #{$c-gold});
+    box-shadow: 0 0 14px var(--st, #{$c-gold});
+  }
+
+  &:hover:not(.is-skeleton) {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--st, #{$c-gold}) 45%, #{$c-border});
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+
+    .cz-open {
+      color: $c-gold;
+    }
+  }
+
+  &:active:not(.is-skeleton) {
+    transform: scale(0.99);
+  }
+
+  &.unread {
+    border-color: rgba(255, 207, 92, 0.55);
+    box-shadow: 0 0 0 1px rgba(255, 207, 92, 0.2), 0 10px 26px rgba(255, 207, 92, 0.08);
+  }
+
+  &.is-skeleton {
+    cursor: default;
+
+    &::before {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+    }
+  }
+}
+
+.cz-stub {
+  position: relative;
+  flex: 0 0 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 10px;
+  border-right: 2px dashed rgba(255, 255, 255, 0.09);
+
+  // ticket notches top and bottom of the perforation
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    right: -9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: $c-bg;
+    border: 1px solid $c-border;
+  }
+
+  &::before {
+    top: -9px;
+  }
+
+  &::after {
+    bottom: -9px;
+  }
+
+  @media (max-width: 575px) {
+    flex-basis: 78px;
+    padding: 12px 6px;
+  }
+}
+
+.cz-stub-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--st-bg, rgba(255, 207, 92, 0.12));
+  color: var(--st, #{$c-gold});
+  font-size: 1.05rem;
+
+  @media (max-width: 575px) {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+}
+
+.cz-stub-no {
+  font-family: $font-display;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: $c-text;
+  text-align: center;
+  word-break: break-all;
+
+  @media (max-width: 575px) {
+    font-size: 0.75rem;
+  }
+}
+
+.cz-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 18px 14px 20px;
+
+  @media (max-width: 575px) {
+    padding: 12px 12px 12px 14px;
+  }
+}
+
+.cz-body-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cz-cat {
+  color: $c-cyan;
+  font-family: $font-display;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cz-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: $c-gold;
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  i {
+    font-size: 0.45rem;
+    animation: cz-blink 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes cz-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.cz-status {
+  @include status-pill;
+  margin-left: auto;
+}
+
+.cz-subject {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: $c-text;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cz-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: $c-dim;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.cz-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 2px;
+  color: $c-muted;
+  font-size: 0.76rem;
+
+  i {
+    margin-right: 4px;
+  }
+}
+
+.cz-open {
+  margin-left: auto;
+  color: $c-dim;
+  font-family: $font-display;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.15s ease;
+
+  i {
+    margin: 0 0 0 4px;
+  }
+
+  @media (max-width: 575px) {
+    display: none;
+  }
+}
+
+/* skeleton */
+.sk {
+  @include shimmer;
+  display: block;
+  height: 11px;
+  border-radius: 6px;
+}
+
+.sk-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.sk-line {
+  margin: 4px 0;
+
+  &.w-30 {
+    width: 30%;
+  }
+
+  &.w-70 {
+    width: 70%;
+    height: 14px;
+  }
+
+  &.w-90 {
+    width: 90%;
+  }
+}
+
+/* empty */
+.cz-empty {
+  @include glass;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 20px;
+  text-align: center;
+
+  h3 {
+    margin: 10px 0 0;
+    font-family: $font-display;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $c-text;
+  }
+
+  p {
+    max-width: 420px;
+    margin: 0 0 12px;
+    color: $c-dim;
+    font-size: 0.9rem;
+  }
+}
+
+.cz-empty-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 207, 92, 0.45);
+  background: radial-gradient(circle, rgba(255, 207, 92, 0.16), transparent 70%);
+  color: $c-gold;
+  font-size: 1.8rem;
+  box-shadow: 0 0 30px rgba(255, 207, 92, 0.18);
+}
+
+.cz-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* floating button (phone / tablet) */
+.cz-fab {
+  position: fixed;
+  right: 18px;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: none;
+  width: 58px;
+  height: 58px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe08a, $c-gold 50%, $c-gold-deep);
+  color: #1a1206;
+  font-size: 1.3rem;
+  box-shadow: 0 12px 26px rgba(232, 169, 52, 0.4);
+  cursor: pointer;
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  @media (max-width: 767px) {
+    display: grid;
+    place-items: center;
+  }
+}
+
+/* ---------------- new ticket sheet ---------------- */
+.cz-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 14, 0.72);
+  backdrop-filter: blur(4px);
+  animation: cz-fade 0.18s ease;
+
+  @media (max-width: 767px) {
+    align-items: flex-end;
+    padding: 0;
+  }
+}
+
+@keyframes cz-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.cz-sheet {
+  @include glass;
+  position: relative;
+  width: min(640px, 100%);
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-color: rgba(255, 207, 92, 0.25);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  animation: cz-up 0.22s ease;
+
+  @media (max-width: 767px) {
+    max-height: 94vh;
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+@keyframes cz-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+.cz-handle {
+  display: none;
+
+  @media (max-width: 767px) {
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin: 8px auto 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.cz-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px 14px;
+  border-bottom: 1px solid $c-border;
+}
+
+.cz-sheet-title {
+  margin: 4px 0 0;
+  font-family: $font-display;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: $c-text;
+}
+
+.cz-sheet-sub {
+  margin: 2px 0 0;
+  color: $c-dim;
+  font-size: 0.84rem;
+}
+
+.cz-x {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid $c-border;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: $c-text;
+  cursor: pointer;
+}
+
+.cz-form {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cz-form-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 22px;
+}
+
+.cz-group {
+  margin-bottom: 18px;
+}
+
+.cz-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: $c-text;
+  font-family: $font-display;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  em {
+    color: $c-gold;
+    font-style: normal;
+  }
+}
+
+.cz-opt {
+  margin-left: auto;
+  color: $c-muted;
+  font-family: $font-body;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cz-cats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+
+  @media (max-width: 575px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cz-cat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 6px;
+  border-radius: 12px;
+  border: 1px solid $c-border;
+  background: rgba(6, 14, 26, 0.6);
+  color: $c-dim;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+
+  i {
+    font-size: 1.05rem;
+    color: $c-cyan;
+  }
+
+  &:hover {
+    border-color: rgba(0, 212, 255, 0.4);
+    color: $c-text;
+  }
+
+  &.selected {
+    border-color: $c-gold;
+    background: rgba(255, 207, 92, 0.1);
+    color: $c-gold;
+    box-shadow: 0 0 0 1px rgba(255, 207, 92, 0.35), 0 8px 20px rgba(255, 207, 92, 0.08);
+
+    i {
+      color: $c-gold;
+    }
+  }
+}
+
+.cz-input {
+  @include field;
+  padding: 12px 14px;
+
+  &.invalid {
+    border-color: rgba(255, 77, 106, 0.6);
+  }
+}
+
+textarea.cz-input {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+
+.cz-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cz-error {
+  color: $c-red;
+  font-size: 0.75rem;
+}
+
+.cz-counter {
+  margin-left: auto;
+  color: $c-muted;
+  font-size: 0.72rem;
+}
+
+.cz-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cz-thumb,
+.cz-thumb-add {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cz-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cz-thumb-x {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.cz-thumb-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  border: 1.5px dashed rgba(0, 212, 255, 0.4);
+  background: rgba(0, 212, 255, 0.05);
+  color: $c-cyan;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  i {
+    font-size: 1.1rem;
+  }
+
+  &.busy {
+    cursor: wait;
+  }
+}
+
+// real file input covers the tile so a tap always opens the picker
+.cz-file-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cz-hint {
+  margin: 8px 0 0;
+  color: $c-muted;
+  font-size: 0.74rem;
+}
+
+.cz-sheet-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid $c-border;
+  background: rgba(6, 14, 26, 0.6);
+
+  @media (max-width: 575px) {
+    > button {
+      flex: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk,
+  .cz-new i,
+  .cz-sheet,
+  .cz-overlay {
+    animation: none;
+  }
+}
