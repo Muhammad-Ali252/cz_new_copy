@@ -177,7 +177,24 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
     this.checkDirectCreditPromo();
     this.buildShowcaseGames();
     this.startTaglineRotation();
+    this.checkExistingReview();
     // this.getTestimonials();
+  }
+
+  // Hides the "Write a Review" banner once the customer already has one -
+  // only one review is allowed per customer.
+  hasReviewed = false;
+
+  private checkExistingReview(): void {
+    if (!this.isLoggedIn) return;
+    this._apiCall.PostCallWithToken({ PageNumber: 1, PageSize: 1 }, 'CustomerReview/GetMyReviews').subscribe({
+      next: (res: any) => {
+        if (res?.responseCode === 200) this.hasReviewed = (res.data?.Items ?? []).length > 0;
+      },
+      error: () => {
+        /* keep the banner visible on failure */
+      },
+    });
   }
 
   directCreditAvailable = false;
@@ -354,6 +371,10 @@ export class CasinoLandingComponent implements OnInit, OnDestroy {
     if (this.referalCta) {
       this.referalCta.openrefral();
     }
+  }
+
+  goToWriteReview() {
+    this.router.navigate(['/dashboard/write-review']);
   }
 
   private buildShowcaseGames(): void {

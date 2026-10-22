@@ -1,0 +1,143 @@
+<div class="cz-page">
+ <div class="rv-container">
+  <!-- Hero -->
+  <section class="cz-hero">
+    <span class="cz-hero-glow" aria-hidden="true"></span>
+    <div class="cz-hero-top">
+      <div class="cz-hero-text">
+        <span class="cz-eyebrow"><i class="fa-solid fa-star"></i> Reviews</span>
+        <h1 class="cz-title">Write a Review</h1>
+        <p class="cz-sub">Share your experience - text and/or a short video (max 2 minutes). Approved reviews earn you freeplay!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Already submitted -->
+  @if (hasExistingReview) {
+    <section class="rv-form-card rv-already-submitted">
+      <span class="cz-empty-icon"><i class="fa-solid fa-circle-check"></i></span>
+      <h3>You've already submitted a review</h3>
+      <p>Each customer can submit one review. See it below.</p>
+    </section>
+  }
+
+  <!-- Review form -->
+  @if (!hasExistingReview) {
+  <section class="rv-form-card">
+    <form [formGroup]="form" (ngSubmit)="submit()" class="cz-form" novalidate>
+      <div class="cz-group">
+        <label class="cz-label" for="rvText">Your review <span class="cz-opt">optional if you attach a video</span></label>
+        <textarea id="rvText" rows="5" class="cz-input" formControlName="reviewText" [maxlength]="rules.MaxTextLength"
+          placeholder="Tell other players what you liked, what we could improve..."></textarea>
+        <div class="cz-foot">
+          <small></small>
+          <small class="cz-counter">{{ (form.value.reviewText || '').length }}/{{ rules.MaxTextLength }}</small>
+        </div>
+      </div>
+
+      <!-- Video -->
+      <div class="cz-group">
+        <span class="cz-label">Video <span class="cz-opt">optional &middot; MP4, max {{ formatDuration(rules.MaxDurationSeconds) }}, {{ rules.MaxVideoMB }} MB</span></span>
+
+        @if (!video && !isInspectingVideo) {
+          <label class="rv-video-add">
+            <input type="file" class="cz-file-overlay" accept="video/mp4" (change)="onVideoSelected($event)" />
+            <i class="fa-solid fa-video"></i>
+            <span>Choose a video</span>
+          </label>
+        }
+
+        @if (isInspectingVideo) {
+          <div class="rv-video-checking"><i class="fa-solid fa-spinner fa-spin"></i> Checking video...</div>
+        }
+
+        @if (videoError) {
+          <small class="cz-error">{{ videoError }}</small>
+        }
+
+        @if (video) {
+          <div class="rv-video-preview">
+            <video [src]="video.objectUrl" controls></video>
+            <div class="rv-video-meta">
+              <span><i class="fa-regular fa-clock"></i> {{ formatDuration(video.duration) }}</span>
+              <button type="button" class="cz-btn-ghost" (click)="removeVideo()" [disabled]="isUploadingVideo">
+                <i class="fa-solid fa-trash"></i> Remove
+              </button>
+            </div>
+            @if (isUploadingVideo) {
+              <div class="rv-progress">
+                <div class="rv-progress-bar" [style.width.%]="uploadProgress"></div>
+              </div>
+              <small class="cz-opt">Uploading video... {{ uploadProgress }}%</small>
+            }
+          </div>
+        }
+      </div>
+
+      <footer class="cz-sheet-foot">
+        <button type="submit" class="cz-btn-gold" [disabled]="!canSubmit">
+          @if (isSubmitting) {
+            <i class="fa-solid fa-spinner fa-spin"></i> {{ isUploadingVideo ? 'Uploading video...' : 'Submitting...' }}
+          } @else {
+            <i class="fa-solid fa-paper-plane"></i> Submit Review
+          }
+        </button>
+      </footer>
+    </form>
+  </section>
+  }
+
+  <!-- Past reviews -->
+  <section class="cz-list">
+    <h2 class="rv-list-title">Your Reviews</h2>
+
+    @if (isLoadingReviews) {
+      <div class="cz-ticket is-skeleton" *ngFor="let s of [1, 2]" aria-hidden="true">
+        <span class="cz-stub"><span class="sk sk-circle"></span></span>
+        <span class="cz-body">
+          <span class="sk sk-line w-30"></span>
+          <span class="sk sk-line w-70"></span>
+        </span>
+      </div>
+    } @else if (!myReviews.length) {
+      <div class="cz-empty">
+        <span class="cz-empty-icon"><i class="fa-solid fa-star"></i></span>
+        <h3>No reviews yet</h3>
+        <p>Submit your first review above to get started.</p>
+      </div>
+    } @else {
+      <div class="rv-review" *ngFor="let r of myReviews; trackBy: trackById" [ngClass]="statusClass(r.Status)">
+        <div class="cz-body-top">
+          <span class="cz-status" [ngClass]="statusClass(r.Status)">
+            <i class="fa-solid" [class.fa-hourglass-half]="r.Status === 'Pending'" [class.fa-circle-check]="r.Status === 'Approved'" [class.fa-circle-xmark]="r.Status === 'Rejected'"></i>
+            {{ r.Status }}
+          </span>
+          @if (r.Status === 'Approved' && r.FreeplayAmount > 0) {
+            <span class="rv-freeplay"><i class="fa-solid fa-gift"></i> {{ r.FreeplayAmount | number: '1.0-2' }} freeplay credited</span>
+          }
+        </div>
+
+        @if (r.ReviewText) {
+          <p class="cz-desc">{{ r.ReviewText }}</p>
+        }
+
+        @if (r.ImageUrls.length) {
+          <div class="rv-review-thumbs">
+            <a *ngFor="let url of r.ImageUrls" [href]="url" target="_blank" rel="noopener">
+              <img [src]="url" alt="Review photo" />
+            </a>
+          </div>
+        }
+
+        @if (r.VideoUrl) {
+          <video [src]="r.VideoUrl" controls class="rv-review-video"></video>
+        }
+
+        @if (r.Status === 'Rejected' && r.RejectionReason) {
+          <p class="rv-reject-reason"><i class="fa-solid fa-circle-info"></i> {{ r.RejectionReason }}</p>
+        }
+      </div>
+    }
+  </section>
+ </div>
+</div>
