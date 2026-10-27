@@ -17,16 +17,22 @@
     <section class="rv-form-card rv-already-submitted">
       <span class="cz-empty-icon"><i class="fa-solid fa-circle-check"></i></span>
       <h3>You've already submitted a review</h3>
-      <p>Each customer can submit one review. See it below.</p>
+      <p>Each customer can have one active review. See it below.</p>
     </section>
   }
 
   <!-- Review form -->
   @if (!hasExistingReview) {
   <section class="rv-form-card">
+    @if (myReviews[0]?.Status === 'Rejected') {
+      <div class="rv-resubmit-notice">
+        <i class="fa-solid fa-circle-info"></i>
+        Your last review was rejected. You can submit a new one below.
+      </div>
+    }
     <form [formGroup]="form" (ngSubmit)="submit()" class="cz-form" novalidate>
       <div class="cz-group">
-        <label class="cz-label" for="rvText">Your review <span class="cz-opt">optional if you attach a video</span></label>
+        <label class="cz-label" for="rvText">Your review <span class="cz-opt">optional</span></label>
         <textarea id="rvText" rows="5" class="cz-input" formControlName="reviewText" [maxlength]="rules.MaxTextLength"
           placeholder="Tell other players what you liked, what we could improve..."></textarea>
         <div class="cz-foot">
@@ -37,7 +43,7 @@
 
       <!-- Video -->
       <div class="cz-group">
-        <span class="cz-label">Video <span class="cz-opt">optional &middot; MP4, max {{ formatDuration(rules.MaxDurationSeconds) }}, {{ rules.MaxVideoMB }} MB</span></span>
+        <span class="cz-label">Video <span class="cz-required">required</span> <span class="cz-opt">&middot; MP4, max {{ formatDuration(rules.MaxDurationSeconds) }}, {{ rules.MaxVideoMB }} MB</span></span>
 
         @if (!video && !isInspectingVideo) {
           <label class="rv-video-add">

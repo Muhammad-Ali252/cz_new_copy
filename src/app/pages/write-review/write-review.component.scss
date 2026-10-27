@@ -7,6 +7,26 @@
   display: block;
 }
 
+.cz-required {
+  color: #F0B84E;
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.rv-resubmit-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(240, 184, 78, 0.1);
+  border: 1px solid rgba(240, 184, 78, 0.3);
+  color: #F0B84E;
+  font-size: 0.85rem;
+}
+
 .rv-already-submitted {
   text-align: center;
 
