@@ -1,0 +1,191 @@
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { ApiCallService } from '../../Services/api-call-service.service';
+import { ErrorhandlingService } from '../../Services/error-handling.service';
+import { ReviewVideoUploadService } from './review-video-upload.service';
+import {
+  DEFAULT_RULES,
+  MyReview,
+  PickedVideo,
+  REVIEW_API,
+  UploadRules,
+  formatDuration,
+  statusClass,
+} from './review.models';
+
+@Component({
+  standalone: true,
+  selector: 'app-write-review',
+  imports: [CommonModule, ReactiveFormsModule],
+  templateUrl: './write-review.component.html',
+  styleUrl: './write-review.component.scss',
+})
+export class WriteReviewComponent implements OnInit {
+  private api = inject(ApiCallService);
+  private errors = inject(ErrorhandlingService);
+  private toastr = inject(ToastrService);
+  private router = inject(Router);
+  private fb = inject(FormBuilder);
+  private videoUpload = inject(ReviewVideoUploadService);
+
+  rules: UploadRules = DEFAULT_RULES;
+
+  myReviews: MyReview[] = [];
+  isLoadingReviews = true;
+  // One review per customer, ever - once they have one, the form is replaced
+  // by their existing review in the list below instead of letting them submit again.
+  hasExistingReview = false;
+
+  isSubmitting = false;
+
+  video: PickedVideo | null = null;
+  videoError = '';
+  isInspectingVideo = false;
+  isUploadingVideo = false;
+  uploadProgress = 0;
+
+  form: FormGroup = this.fb.group({
+    reviewText: ['', [Validators.maxLength(1000)]],
+  });
+
+  readonly statusClass = statusClass;
+  readonly formatDuration = formatDuration;
+
+  ngOnInit(): void {
+    this.loadRules();
+    this.loadMyReviews();
+  }
+
+  private loadRules(): void {
+    this.api.GetCallWithToken(REVIEW_API.rules).subscribe({
+      next: (res: any) => {
+        if (res?.responseCode === 200 && res.data) this.rules = { ...DEFAULT_RULES, ...res.data };
+      },
+      error: () => {
+        /* keep defaults */
+      },
+    });
+  }
+
+  loadMyReviews(): void {
+    this.isLoadingReviews = true;
+    this.api.PostCallWithToken({ PageNumber: 1, PageSize: 20 }, REVIEW_API.myReviews).subscribe({
+      next: (res: any) => {
+        this.isLoadingReviews = false;
+        if (res?.responseCode === 200 && res.data) {
+          this.myReviews = res.data.Items ?? [];
+          this.hasExistingReview = this.myReviews.length > 0;
+        }
+      },
+      error: (err: any) => {
+        this.isLoadingReviews = false;
+        this.errors.handleHttpError(err);
+      },
+    });
+  }
+
+  goBack(): void {
+    this.router.navigate(['/dashboard/home']);
+  }
+
+  /* ---------------- video ---------------- */
+
+  async onVideoSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+
+    this.removeVideo();
+    this.videoError = '';
+    this.isInspectingVideo = true;
+    try {
+      this.video = await this.videoUpload.inspect(file, this.rules);
+    } catch (e: any) {
+      this.videoError = e?.message || 'This video could not be used.';
+    } finally {
+      this.isInspectingVideo = false;
+    }
+  }
+
+  removeVideo(): void {
+    if (this.video) URL.revokeObjectURL(this.video.objectUrl);
+    this.video = null;
+    this.videoError = '';
+  }
+
+  /* ---------------- submit ---------------- */
+
+  get canSubmit(): boolean {
+    const text = (this.form.value.reviewText || '').trim();
+    return (text.length > 0 || !!this.video) && !this.isSubmitting && !this.isUploadingVideo;
+  }
+
+  async submit(): Promise<void> {
+    if (!this.canSubmit) {
+      if (!this.form.value.reviewText?.trim() && !this.video) {
+        this.toastr.error('Please add some text or a video.');
+      }
+      return;
+    }
+
+    this.isSubmitting = true;
+    try {
+      let videoKey = '';
+      let videoSizeBytes = 0;
+      let durationSeconds = 0;
+
+      if (this.video) {
+        this.isUploadingVideo = true;
+        this.uploadProgress = 0;
+        const result = await this.videoUpload.upload(this.video, (pct) => (this.uploadProgress = pct));
+        videoKey = result.key;
+        videoSizeBytes = result.sizeBytes;
+        durationSeconds = Math.ceil(this.video.duration);
+        this.isUploadingVideo = false;
+      }
+
+      const payload = {
+        ReviewText: (this.form.value.reviewText || '').trim(),
+        Images: [],
+        VideoKey: videoKey,
+        VideoSizeBytes: videoSizeBytes,
+        DurationSeconds: durationSeconds,
+      };
+
+      this.api.PostCallWithToken(payload, REVIEW_API.submit).subscribe({
+        next: (res: any) => {
+          this.isSubmitting = false;
+          if (res?.responseCode === 200) {
+            this.toastr.success(res.responseMessage || 'Thanks! Your review has been submitted.');
+            this.resetForm();
+            this.loadMyReviews();
+          } else {
+            this.toastr.error(res?.errorMessage || 'Unable to submit your review.');
+          }
+        },
+        error: (err: any) => {
+          this.isSubmitting = false;
+          this.errors.handleHttpError(err);
+        },
+      });
+    } catch (e: any) {
+      this.isSubmitting = false;
+      this.isUploadingVideo = false;
+      this.toastr.error(e?.message || 'The video could not be uploaded. Please try again.');
+    }
+  }
+
+  private resetForm(): void {
+    this.form.reset({ reviewText: '' });
+    this.removeVideo();
+    this.uploadProgress = 0;
+  }
+
+  trackById(_: number, item: MyReview): number {
+    return item.Id;
+  }
+}

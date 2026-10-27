@@ -1,0 +1,203 @@
+// Pulls in the real .cz-hero/.cz-form/.cz-input/.cz-thumb/etc. rules (they live in the
+// component file itself, not in the small cz-support token partial) so this page matches
+// the rest of the dashboard without duplicating ~900 lines of styling.
+@use '../complaints/complaints.component.scss' as *;
+
+:host {
+  display: block;
+}
+
+.rv-already-submitted {
+  text-align: center;
+
+  .cz-empty-icon {
+    font-size: 2rem;
+    color: #2ecc71;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    margin: 0 0 4px;
+    color: #fff;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+  }
+}
+
+// Hero, form and list all share this one column instead of the hero stretching
+// edge-to-edge while the form sits narrow and centered underneath it. Widens on
+// larger screens instead of staying pinned at 760px with big empty gutters.
+.rv-container {
+  max-width: 760px;
+  margin: 0 auto;
+
+  @media (min-width: 1100px) {
+    max-width: 920px;
+  }
+
+  @media (min-width: 1400px) {
+    max-width: 1080px;
+  }
+}
+
+.rv-form-card {
+  margin: 0 0 24px;
+  background: var(--cz-card-bg, #11182a);
+  border: 1px solid var(--cz-border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+  padding: 24px;
+}
+
+// The shared .cz-group spacing (18px) is tuned for a desktop-width modal form;
+// on phones, stacked groups (text / photos / video) read as too spread out.
+@media (max-width: 480px) {
+  .rv-form-card .cz-group {
+    margin-bottom: 12px;
+  }
+}
+
+.rv-list-title {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.rv-video-add,
+.rv-video-checking {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  border: 1.5px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s;
+
+  &:hover {
+    border-color: #d1a100;
+    color: #fff;
+  }
+
+  i {
+    font-size: 1.1rem;
+  }
+}
+
+.rv-video-checking {
+  cursor: default;
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.cz-file-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rv-video-preview {
+  video {
+    width: 100%;
+    max-height: 320px;
+    border-radius: 12px;
+    background: #000;
+  }
+}
+
+.rv-video-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+}
+
+.rv-progress {
+  margin-top: 10px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.rv-progress-bar {
+  height: 100%;
+  background: #d1a100;
+  transition: width 0.2s ease;
+}
+
+.rv-review {
+  margin: 0 0 14px;
+  background: var(--cz-card-bg, #11182a);
+  border: 1px solid var(--cz-border, rgba(255, 255, 255, 0.08));
+  border-left: 4px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 16px;
+
+  &.is-resolved {
+    border-left-color: #2ecc71;
+  }
+  &.is-rejected {
+    border-left-color: #e74c3c;
+  }
+  &.is-pending {
+    border-left-color: #d1a100;
+  }
+}
+
+.rv-freeplay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #2ecc71;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.rv-review-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+
+  img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+}
+
+.rv-review-video {
+  width: 100%;
+  max-height: 260px;
+  border-radius: 10px;
+  margin: 10px 0;
+  background: #000;
+}
+
+.rv-reject-reason {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: #e74c3c;
+}
+
+// The shared .cz-empty is sized for a wide list column; inside our narrower
+// 760px container its default padding left far too much empty space.
+.cz-list .cz-empty {
+  padding: 28px 16px;
+}

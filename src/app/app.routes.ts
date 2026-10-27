@@ -120,6 +120,10 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/complaints/complaint-detail/complaint-detail.component').then((m) => m.ComplaintDetailComponent),
       },
+      {
+        path: 'write-review',
+        loadComponent: () => import('./pages/write-review/write-review.component').then((m) => m.WriteReviewComponent),
+      },
         {
     path: 'ForgotPassword',
     component: ForgotPasswordComponent,
