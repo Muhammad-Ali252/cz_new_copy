@@ -35,8 +35,9 @@ export class WriteReviewComponent implements OnInit {
 
   myReviews: MyReview[] = [];
   isLoadingReviews = true;
-  // One review per customer, ever - once they have one, the form is replaced
-  // by their existing review in the list below instead of letting them submit again.
+  // The form is replaced by the review list below once the customer has a review
+  // that's still Pending or already Approved. A Rejected review frees up the form
+  // again so they can resubmit (GetMyReviews returns newest first).
   hasExistingReview = false;
 
   isSubmitting = false;
@@ -77,7 +78,8 @@ export class WriteReviewComponent implements OnInit {
         this.isLoadingReviews = false;
         if (res?.responseCode === 200 && res.data) {
           this.myReviews = res.data.Items ?? [];
-          this.hasExistingReview = this.myReviews.length > 0;
+          const latest = this.myReviews[0];
+          this.hasExistingReview = this.myReviews.length > 0 && latest?.Status !== 'Rejected';
         }
       },
       error: (err: any) => {
@@ -120,14 +122,13 @@ export class WriteReviewComponent implements OnInit {
   /* ---------------- submit ---------------- */
 
   get canSubmit(): boolean {
-    const text = (this.form.value.reviewText || '').trim();
-    return (text.length > 0 || !!this.video) && !this.isSubmitting && !this.isUploadingVideo;
+    return !!this.video && !this.isSubmitting && !this.isUploadingVideo;
   }
 
   async submit(): Promise<void> {
     if (!this.canSubmit) {
-      if (!this.form.value.reviewText?.trim() && !this.video) {
-        this.toastr.error('Please add some text or a video.');
+      if (!this.video) {
+        this.toastr.error('A video is required to submit your review.');
       }
       return;
     }
