@@ -287,6 +287,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
   cashAppDropdownOpen = false;
   googleApplePayDropdownOpen = false;
+  cardAmountDropdownOpen = false;
+  paypalAmountDropdownOpen = false;
 
   showicon = faEye;
   hideicon = faEyeSlash;
@@ -421,12 +423,46 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   card: any;
   cardSourceId: any;
 
+  // Whether the pre-existing Paypal/CashTap(Card2) buttons should use the automatic TapTapUp
+  // flow or fall back to their original request-base/manual flow - set from the backend so the
+  // modal always matches InfinitePay:IsUsingPaypal/IsUsingCard in appsettings.
+  automaticMethodFlags: { IsUsingCard: boolean; IsUsingPaypal: boolean; IsUsingCashtapp: boolean } = {
+    IsUsingCard: false,
+    IsUsingPaypal: false,
+    IsUsingCashtapp: false,
+  };
+
+  get isAutomaticPaypalActive(): boolean {
+    return this.selectedAccountType === 'Paypal' && this.automaticMethodFlags.IsUsingPaypal;
+  }
+
+  get isAutomaticCard2Active(): boolean {
+    return this.selectedAccountType === 'Card2' && this.automaticMethodFlags.IsUsingCard;
+  }
+
+  private loadAutomaticMethodFlags(): void {
+    this.apiCallService.GetCallWithToken('TapTapup/GetAutomaticMethodFlags').subscribe({
+      next: (response: any) => {
+        if (response?.responseCode === 200 && response.data) {
+          this.automaticMethodFlags = {
+            IsUsingCard: !!(response.data.isUsingCard ?? response.data.IsUsingCard),
+            IsUsingPaypal: !!(response.data.isUsingPaypal ?? response.data.IsUsingPaypal),
+            IsUsingCashtapp: !!(response.data.isUsingCashtapp ?? response.data.IsUsingCashtapp),
+          };
+        }
+      },
+      // API not reachable / not deployed yet -> keep the request-base/manual defaults above.
+      error: () => {},
+    });
+  }
+
   async ngOnInit() {
     // this.openAddBalanceModal();
     this.GetSquareAvilableAccount('Card');
 
     this.getActivePaymentMethods();
     this.loadDynamicPaymentAmounts();
+    this.loadAutomaticMethodFlags();
 
     // const payments = Square.payments(this?.SquareApiToken, this?.SquareProductId);
     // this.card = await payments.card();
@@ -975,6 +1011,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     this.accountDropdownOpen = false;
     this.cashAppDropdownOpen = false;
     this.googleApplePayDropdownOpen = false;
+    this.cardAmountDropdownOpen = false;
+    this.paypalAmountDropdownOpen = false;
   }
 
   toggleManualEntry() {
@@ -1258,6 +1296,16 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   selectGoogleApplePayAmount(amt: number) {
     this.newBalance = amt;
     this.googleApplePayDropdownOpen = false;
+  }
+
+  selectCardAmount(amt: number) {
+    this.newBalance = amt;
+    this.cardAmountDropdownOpen = false;
+  }
+
+  selectPaypalAmount(amt: number) {
+    this.newBalance = amt;
+    this.paypalAmountDropdownOpen = false;
   }
 
   // uploadProfileImage: string = '';
@@ -1735,9 +1783,20 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
         this.loadDropDownValues();
       }
       else if (name == 'Paypal') {
-        this.showChimeZelleForm();
-        this.selectedAccount = 'Paypal';
-        this.loadDropDownValues();
+        if (this.automaticMethodFlags.IsUsingPaypal) {
+          // Automatic TapTapUp flow - same as the new TapTapUpCard/LightningCashApp buttons.
+          this.newBalance = 0;
+          this.email = '';
+          this.showChimeZelle = false;
+          this.showcashApp = false;
+          this.showcard = false;
+          this.selectedAccount = 'Paypal';
+        } else {
+          // Pre-existing request-base/manual flow, unchanged.
+          this.showChimeZelleForm();
+          this.selectedAccount = 'Paypal';
+          this.loadDropDownValues();
+        }
       }
       else if (name == 'Venmo') {
         this.showChimeZelleForm();
@@ -1765,14 +1824,23 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
         this.loadDropDownValues();
       }
       else if (name == 'Card2') {
-        this.showChimeZelleForm();
         this.newBalance = 0;
-        this.email = ''
-        // this.showChimeZelle=false;
-        // this.showcashApp=false;
-        // this.showcard=false
-        this.selectedAccount = 'Card2';
-        this.loadDropDownValues();
+        this.email = '';
+        if (this.automaticMethodFlags.IsUsingCard) {
+          // Automatic TapTapUp flow (source 'cashtap,card'), same as TapTapUpCard.
+          this.showChimeZelle = false;
+          this.showcashApp = false;
+          this.showcard = false;
+          this.selectedAccount = 'Card2';
+        } else {
+          // Pre-existing request-base/manual flow, unchanged.
+          this.showChimeZelleForm();
+          // this.showChimeZelle=false;
+          // this.showcashApp=false;
+          // this.showcard=false
+          this.selectedAccount = 'Card2';
+          this.loadDropDownValues();
+        }
       }
       else if (name == 'CashApp2') {
         // this.showChimeZelleForm();
@@ -1783,6 +1851,16 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
         this.showcard = false
         this.selectedAccount = 'CashApp2';
         this.loadDropDownValues();
+      }
+      else if (name == 'TapTapUpCard' || name == 'TapTapPaypal' || name == 'LightningCashApp') {
+        // New TapTapUp automatic methods (card, paypal, cashtapp) - no manual account-title
+        // picker/receipt-upload needed, same as CashApp2/GooglePay/ApplePay above.
+        this.newBalance = 0;
+        this.email = '';
+        this.showChimeZelle = false;
+        this.showcashApp = false;
+        this.showcard = false;
+        this.selectedAccount = name;
       }
       else {
         return;
@@ -2180,9 +2258,17 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     const localCustomerId = localStorage.getItem('customerId') || '';
 
     // Logic for Source
+    // This function only runs from AddTapTapCashApp(), which is only reachable for Paypal/Card2
+    // when their automaticMethodFlags are already true - so the mapping below is unconditional.
+    const NEW_METHOD_SOURCES: Record<string, string> = {
+      TapTapUpCard: 'taptapup,card',
+      LightningCashApp: 'lightining cashtap,cashapp',
+      Paypal: 'taptap,paypal',
+      Card2: 'cashtap,card',
+    };
     const source = this.selectedAccountType === 'CashApp2'
       ? 'TapTap,CashApp'
-      : this.selectedAccountType;
+      : NEW_METHOD_SOURCES[this.selectedAccountType] ?? this.selectedAccountType;
 
     // Logic for Payment Provider
     let paymentProvider = "";
@@ -2264,19 +2350,40 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     5, 10, 15, 18, 20, 25, 30, 31, 40, 50, 60, 100, 125, 130, 150, 200, 300, 400, 500
   ];
 
+  // TapTapUp card/paypal fallbacks - mirrors InfaStructure/Services/TapTapUpServices/TapTapUpServices.cs
+  // CardAmounts/PaypalAmounts until PaymentValues/GetPaymentValueByMethodName has rows for them.
+  cardAmounts: number[] = [
+    5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 25, 30, 31, 35, 40, 42, 50, 55, 60, 70, 80, 100
+  ];
+  paypalAmounts: number[] = [
+    2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 25, 30, 31, 35, 40, 42, 50, 55, 60, 70, 80, 100
+  ];
+  // Lightning CashTap/CashApp takes any whole dollar amount in this range instead of a fixed list.
+  readonly lightningCashAppMin = 1;
+  readonly lightningCashAppMax = 10000;
+
   // PaymentMethodName values to look up in the PaymentValues table. Update these if the
   // rows are added under different names.
   private readonly CASH_APP_PAYMENT_METHOD_NAME = 'CashApp';
   private readonly GOOGLE_APPLE_PAY_PAYMENT_METHOD_NAME = 'GooglePay';
+  private readonly CARD_PAYMENT_METHOD_NAME = 'Card';
+  private readonly PAYPAL_PAYMENT_METHOD_NAME = 'Paypal';
 
-  // Pulls cashAppAmounts / googleApplePayAmounts from the backend, falling back to the
-  // hardcoded defaults above whenever the API isn't reachable yet or returns nothing usable.
+  // Pulls cashAppAmounts / googleApplePayAmounts / cardAmounts / paypalAmounts from the backend,
+  // falling back to the hardcoded defaults above whenever the API isn't reachable yet or returns
+  // nothing usable.
   private loadDynamicPaymentAmounts() {
     this.fetchPaymentAmounts(this.CASH_APP_PAYMENT_METHOD_NAME, (amounts) => {
       this.cashAppAmounts = amounts;
     });
     this.fetchPaymentAmounts(this.GOOGLE_APPLE_PAY_PAYMENT_METHOD_NAME, (amounts) => {
       this.googleApplePayAmounts = amounts;
+    });
+    this.fetchPaymentAmounts(this.CARD_PAYMENT_METHOD_NAME, (amounts) => {
+      this.cardAmounts = amounts;
+    });
+    this.fetchPaymentAmounts(this.PAYPAL_PAYMENT_METHOD_NAME, (amounts) => {
+      this.paypalAmounts = amounts;
     });
   }
 

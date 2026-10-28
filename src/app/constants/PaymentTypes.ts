@@ -70,4 +70,14 @@ export const paymentTypes: Record<string, PaymentType> = {
     bg_image: 'https://cmax-2.pages.dev/assets/payments/taptap-card.png',
     name: 'Card2',
   },
+  TapTapUpCard: {
+    ApiName: 'taptapup,card',
+    bg_image: 'https://cmax-2.pages.dev/assets/payments/master.png',
+    name: 'TapTapUpCard',
+  },
+  LightningCashApp: {
+    ApiName: 'lightining cashtap,cashapp',
+    bg_image: 'https://cmax-2.pages.dev/assets/payments/cashapp.png',
+    name: 'LightningCashApp',
+  },
 };
