@@ -46,6 +46,11 @@ import { Router } from '@angular/router';
 
 declare var Square: any;
 
+// Backend deposit-Source strings (TapTapUpServices.NewTapTapUpSources) that are never a tile's
+// own ApiName in PaymentTypes.ts - a SupportedPaymentTypes row mistakenly added with one of
+// these as PaymentName must never render as its own tile.
+const BACKEND_ONLY_SOURCE_VALUES = new Set(['taptap,paypal', 'cashtap,card']);
+
 @Component({
   selector: 'app-add-wallet',
   imports: [
@@ -1221,6 +1226,12 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
           if (res && res.responseCode == 200) {
             // 1. Map the data and then Filter immediately
             this.AccountType = res.data
+              // Backend-only deposit Source strings (TapTapUpServices.NewTapTapUpSources) that
+              // are never a tile's own ApiName - 'taptapup,card'/'lightining cashtap,cashapp'
+              // ARE legitimate ApiNames and stay. If a SupportedPaymentTypes row is ever added
+              // with one of these PaymentNames by mistake, it must not render as its own
+              // (unmatched, broken-icon) tile.
+              .filter((accType: any) => !BACKEND_ONLY_SOURCE_VALUES.has((accType.Value || '').toLowerCase()))
               .map((accType: any) => {
                 const matchedType = this.getAccount(accType);
                 return {
