@@ -24,6 +24,7 @@
           <h2 class="text-lg text-white font-bold leading-tight">
             {{ selectedAccountType ? (selectedAccountType === 'Card2' ? 'CashTap' :
             selectedAccountType === 'TapTapUpCard' ? 'Card' :
+            selectedAccountType === 'LightningCashApp' ? 'Lightning CashApp' :
             (selectedAccountType.includes('CashApp') ? 'CashApp' : selectedAccountType)) : 'Add Balance' }}
           </h2>
           <!-- <p class="text-xs text-gray-400">Balance: <span class="text-white font-semibold">$0.00</span></p> -->
@@ -108,12 +109,14 @@
             <div class="flex flex-col">
               <span class="pm-title">
                 {{ account.name === 'Card2' ? 'CashTap' : account.name === 'TapTapUpCard' ? 'Card' :
+                account.name === 'LightningCashApp' ? 'Lightning CashApp' :
                 (account.name.includes('CashApp') ? 'CashApp' : account.name)
                 }}
               </span>
               <span class="pm-subtitle">
                 @if (account.name === 'Card') { Visa · Mastercard }
                 @else if (account.name === 'TapTapUpCard') { Visa · Mastercard }
+                @else if (account.name === 'LightningCashApp') { Pay via Lightning CashApp }
                 @else if (account.name.includes('CashApp')) { Pay via CashApp link }
                 @else if (account.name === 'GooglePay') { Pay with Google Pay }
                 @else if (account.name === 'ApplePay') { Pay with Apple Pay }
