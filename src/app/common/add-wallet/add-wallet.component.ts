@@ -78,6 +78,18 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     if (this.showDisputePopup) {
       excluded.push('GooglePay', 'ApplePay');
     }
+    if (!this.showPaypalTile) {
+      excluded.push('Paypal');
+    }
+    if (!this.showCard2Tile) {
+      excluded.push('Card2');
+    }
+    if (!this.showTapTapUpCardTile) {
+      excluded.push('TapTapUpCard');
+    }
+    if (!this.showLightningCashAppTile) {
+      excluded.push('LightningCashApp');
+    }
     return (this.AccountType ?? [])
       .filter((a: any) => !excluded.includes(a.name))
       .slice()
@@ -424,12 +436,24 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   cardSourceId: any;
 
   // Whether the pre-existing Paypal/CashTap(Card2) buttons should use the automatic TapTapUp
-  // flow or fall back to their original request-base/manual flow - set from the backend so the
-  // modal always matches InfinitePay:IsUsingPaypal/IsUsingCard in appsettings.
-  automaticMethodFlags: { IsUsingCard: boolean; IsUsingPaypal: boolean; IsUsingCashtapp: boolean } = {
-    IsUsingCard: false,
+  // flow or fall back to their original request-base/manual flow (2 mode bits, shared by the
+  // whole "cashtapp" group: Card/TapTapUpCard, Card2, LightningCashApp), plus 4 independent
+  // visibility bits deciding whether each tile appears at all - set from the backend so the
+  // modal always matches InfinitePay:* in appsettings.
+  automaticMethodFlags: {
+    IsUsingPaypal: boolean;
+    IsUsingCashtapp: boolean;
+    EnablePaypal: boolean;
+    EnableCard: boolean;
+    EnableCard2: boolean;
+    EnableCashApp: boolean;
+  } = {
     IsUsingPaypal: false,
     IsUsingCashtapp: false,
+    EnablePaypal: true,
+    EnableCard: true,
+    EnableCard2: true,
+    EnableCashApp: true,
   };
 
   get isAutomaticPaypalActive(): boolean {
@@ -437,17 +461,38 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   }
 
   get isAutomaticCard2Active(): boolean {
-    return this.selectedAccountType === 'Card2' && this.automaticMethodFlags.IsUsingCard;
+    return this.selectedAccountType === 'Card2' && this.automaticMethodFlags.IsUsingCashtapp;
+  }
+
+  // Tile visibility: the 4 Enable bits are independent of mode. TapTapUpCard and
+  // LightningCashApp have no manual flow of their own, so they additionally only show while
+  // the cashtapp group is in automatic mode - when switched to manual, all 3 cashtapp methods
+  // collapse into the one existing Card2/CashTap manual button.
+  get showPaypalTile(): boolean {
+    return this.automaticMethodFlags.EnablePaypal;
+  }
+  get showCard2Tile(): boolean {
+    return this.automaticMethodFlags.EnableCard2;
+  }
+  get showTapTapUpCardTile(): boolean {
+    return this.automaticMethodFlags.EnableCard && this.automaticMethodFlags.IsUsingCashtapp;
+  }
+  get showLightningCashAppTile(): boolean {
+    return this.automaticMethodFlags.EnableCashApp && this.automaticMethodFlags.IsUsingCashtapp;
   }
 
   private loadAutomaticMethodFlags(): void {
     this.apiCallService.GetCallWithToken('TapTapup/GetAutomaticMethodFlags').subscribe({
       next: (response: any) => {
         if (response?.responseCode === 200 && response.data) {
+          const d = response.data;
           this.automaticMethodFlags = {
-            IsUsingCard: !!(response.data.isUsingCard ?? response.data.IsUsingCard),
-            IsUsingPaypal: !!(response.data.isUsingPaypal ?? response.data.IsUsingPaypal),
-            IsUsingCashtapp: !!(response.data.isUsingCashtapp ?? response.data.IsUsingCashtapp),
+            IsUsingPaypal: !!(d.isUsingPaypal ?? d.IsUsingPaypal),
+            IsUsingCashtapp: !!(d.isUsingCashtapp ?? d.IsUsingCashtapp),
+            EnablePaypal: !!(d.enablePaypal ?? d.EnablePaypal ?? true),
+            EnableCard: !!(d.enableCard ?? d.EnableCard ?? true),
+            EnableCard2: !!(d.enableCard2 ?? d.EnableCard2 ?? true),
+            EnableCashApp: !!(d.enableCashApp ?? d.EnableCashApp ?? true),
           };
         }
       },
@@ -1826,7 +1871,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       else if (name == 'Card2') {
         this.newBalance = 0;
         this.email = '';
-        if (this.automaticMethodFlags.IsUsingCard) {
+        if (this.automaticMethodFlags.IsUsingCashtapp) {
           // Automatic TapTapUp flow (source 'cashtap,card'), same as TapTapUpCard.
           this.showChimeZelle = false;
           this.showcashApp = false;
