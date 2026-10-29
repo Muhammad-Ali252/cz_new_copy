@@ -2415,8 +2415,10 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 25, 30, 31, 35, 40, 42, 50, 55, 60, 70, 80, 100
   ];
   // Lightning CashTap/CashApp takes any whole dollar amount in this range instead of a fixed list.
-  readonly lightningCashAppMin = 1;
-  readonly lightningCashAppMax = 10000;
+  // Hardcoded fallback, used until PaymentValues/GetPaymentValueByMethodName returns something
+  // usable for LIGHTNING_CASHAPP_PAYMENT_METHOD_NAME.
+  lightningCashAppMin = 1;
+  lightningCashAppMax = 10000;
 
   // PaymentMethodName values to look up in the PaymentValues table. Update these if the
   // rows are added under different names.
@@ -2424,10 +2426,11 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   private readonly GOOGLE_APPLE_PAY_PAYMENT_METHOD_NAME = 'GooglePay';
   private readonly CARD_PAYMENT_METHOD_NAME = 'Card';
   private readonly PAYPAL_PAYMENT_METHOD_NAME = 'Paypal';
+  private readonly LIGHTNING_CASHAPP_PAYMENT_METHOD_NAME = 'LightningCashApp';
 
-  // Pulls cashAppAmounts / googleApplePayAmounts / cardAmounts / paypalAmounts from the backend,
-  // falling back to the hardcoded defaults above whenever the API isn't reachable yet or returns
-  // nothing usable.
+  // Pulls cashAppAmounts / googleApplePayAmounts / cardAmounts / paypalAmounts /
+  // lightningCashAppMin+Max from the backend, falling back to the hardcoded defaults above
+  // whenever the API isn't reachable yet or returns nothing usable.
   private loadDynamicPaymentAmounts() {
     this.fetchPaymentAmounts(this.CASH_APP_PAYMENT_METHOD_NAME, (amounts) => {
       this.cashAppAmounts = amounts;
@@ -2440,6 +2443,12 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     });
     this.fetchPaymentAmounts(this.PAYPAL_PAYMENT_METHOD_NAME, (amounts) => {
       this.paypalAmounts = amounts;
+    });
+    // Lightning CashApp stores a range, not a fixed list - PaymentValues rows for this name are
+    // treated as [min, max] bounds (lowest and highest seeded value) rather than selectable chips.
+    this.fetchPaymentAmounts(this.LIGHTNING_CASHAPP_PAYMENT_METHOD_NAME, (amounts) => {
+      this.lightningCashAppMin = Math.min(...amounts);
+      this.lightningCashAppMax = Math.max(...amounts);
     });
   }
 
