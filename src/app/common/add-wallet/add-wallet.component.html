@@ -23,7 +23,7 @@
         <div class="flex flex-col">
           <h2 class="text-lg text-white font-bold leading-tight">
             {{ selectedAccountType ? (selectedAccountType === 'Card2' ? 'CashTap' :
-            selectedAccountType === 'TapTapUpCard' ? 'Card' :
+            selectedAccountType === 'TapTapUpCard' ? 'TapTap Card' :
             selectedAccountType === 'LightningCashApp' ? 'Lightning CashApp' :
             (selectedAccountType.includes('CashApp') ? 'CashApp' : selectedAccountType)) : 'Add Balance' }}
           </h2>
@@ -105,10 +105,17 @@
               <img [src]="account.bg_image" [alt]="account.name"
                 [class.apple-pay-icon]="account.name === 'ApplePay'"
                 class="max-w-full max-h-full object-contain" />
+              @if (account.name === 'LightningCashApp') {
+              <span class="pm-icon-bolt-badge" title="Lightning">
+                <svg viewBox="0 0 24 24" fill="#1a1a1a" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z" />
+                </svg>
+              </span>
+              }
             </div>
             <div class="flex flex-col">
               <span class="pm-title">
-                {{ account.name === 'Card2' ? 'CashTap' : account.name === 'TapTapUpCard' ? 'Card' :
+                {{ account.name === 'Card2' ? 'CashTap' : account.name === 'TapTapUpCard' ? 'TapTap Card' :
                 account.name === 'LightningCashApp' ? 'Lightning CashApp' :
                 (account.name.includes('CashApp') ? 'CashApp' : account.name)
                 }}
