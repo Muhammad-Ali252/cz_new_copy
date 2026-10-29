@@ -2344,29 +2344,39 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     };
   }
 
+  // Automatic-mode amount limits for the 4 TapTapUp tiles - NOT the selected AccountType row's
+  // MinDepositLimit/MaxDepositLimit, which belong to the manual/request-base flow (Paypal/Card2
+  // share one AccountType row across both modes, carrying only the manual-flow's limits).
+  private getTapTapAmountLimits(): { min: number; max: number } {
+    switch (this.selectedAccountType) {
+      case 'Paypal':
+        return { min: Math.min(...this.paypalAmounts), max: Math.max(...this.paypalAmounts) };
+      case 'TapTapUpCard':
+      case 'Card2':
+        return { min: Math.min(...this.cardAmounts), max: Math.max(...this.cardAmounts) };
+      case 'LightningCashApp':
+        return { min: this.lightningCashAppMin, max: this.lightningCashAppMax };
+      default:
+        // Shouldn't happen - AddTapTapCashApp() is only reachable for the 4 tiles above.
+        return { min: 0, max: 0 };
+    }
+  }
+
   AddTapTapCashApp() {
     this.loaderService.show();
-    const selectedAccountDetails = this.AccountType.find(
-      (account: any) => account.name === this.selectedAccount
-    );
+    const amount = this.newBalance || 0;
+    const { min, max } = this.getTapTapAmountLimits();
 
-    if (selectedAccountDetails) {
-      const amount = this.newBalance || 0;
-      const min = selectedAccountDetails.MinDepositLimit;
-      const max = selectedAccountDetails.MaxDepositLimit;
+    if (amount < min) {
+      this.toastr.warning(`Error: Min Deposit for ${this.selectedAccount} is ${min}`, 'Invalid Amount');
+      this.loaderService.hide();
+      return
+    }
 
-      // 2. Perform the limit checks
-      if (amount < min) {
-        this.toastr.warning(`Error: Min Deposit for ${this.selectedAccount} is ${min}`, 'Invalid Amount');
-        this.loaderService.hide();
-        return
-      }
-
-      if (max > 0 && amount > max) {
-        this.toastr.warning(`Error: Max Deposit for ${this.selectedAccount} is ${max}`, 'Invalid Amount');
-        this.loaderService.hide();
-        return
-      }
+    if (max > 0 && amount > max) {
+      this.toastr.warning(`Error: Max Deposit for ${this.selectedAccount} is ${max}`, 'Invalid Amount');
+      this.loaderService.hide();
+      return
     }
     const payload = this.createTapTapPayload();
     // Open a new blank tab immediately to prevent browser pop-up blockers
