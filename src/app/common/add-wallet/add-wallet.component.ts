@@ -903,7 +903,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     return localStorage.getItem('userName');
   }
   addBalance() {
-    if (this.newBalance > 0 && this.newBalance >= 5 && this.newBalance <= 300) {
+    if (this.newBalance > 0 && this.newBalance >= 1 && this.newBalance <= 300) {
       if (this.isShowManualEntry) {
         this.addWalletRequest();
       }
@@ -941,7 +941,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
         });
       }
     } else {
-      this.toastr.info('Amount must be within 5 to 300', 'Invalid Amount');
+      this.toastr.info('Amount must be within 1 to 300', 'Invalid Amount');
     }
   }
   showBalance: boolean = false;

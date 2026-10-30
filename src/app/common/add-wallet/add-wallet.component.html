@@ -789,7 +789,7 @@
         @if (selectedAccountType === 'CashApp2') {
         <div class="grid grid-cols-1 gap-4 mb-4">
 
-          @if (newBalance >= 5) {
+          @if (newBalance >= 1) {
           <div class="relative w-full">
             <label class="dw-label">Payment Link</label>
 
@@ -805,7 +805,7 @@
           </div>
           } @else {
           <div class="w-full p-3 bg-green-500/20 border border-green-500 rounded-md text-center">
-            <p class="text-white text-sm">Please enter an amount more than 5 to get payment link</p>
+            <p class="text-white text-sm">Please enter an amount more than 1 to get payment link</p>
           </div>
           }
 

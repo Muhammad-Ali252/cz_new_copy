@@ -31,6 +31,7 @@ import { ForgotPasswordComponent } from '../forgot-password/forgot-password.comp
 import { SideBarComponent } from '../../components/side-bar/side-bar.component';
 import { SidebarService } from '../../Services/sidebar-service.service';
 import { HeaderComponent } from '../../components/header/header.component';
+import { VideoShowcaseComponent } from './video-showcase/video-showcase.component';
 
 @Component({
   selector: 'app-landing-page',
@@ -57,6 +58,7 @@ import { HeaderComponent } from '../../components/header/header.component';
     SignupComponent,
     ForgotPasswordComponent,
     HeaderComponent,
+    VideoShowcaseComponent,
   ],
   templateUrl: './landing-page.component.html',
   styleUrl: './landing-page.component.scss',
