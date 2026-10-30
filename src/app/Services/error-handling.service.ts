@@ -176,9 +176,10 @@ export class ErrorhandlingService {
       return;
     }
     this.spinner.hide();
-    this.toastr.warning(
+    this.toastr.info(
       'Please refresh the page. If the issue persists, try logging in again.'
     );
+    this.refreshtoken();
   }
 
   refreshtoken() {
