@@ -100,6 +100,7 @@ export class WebSocketService {
     this.socket.onopen = () => {
       this.isConnected = true;
       this.reconnectAttempts = 0;
+      this.missedPongCount = 0;
       this.connectionStatusSubject.next(true);
       console.log('WebSocket connection established');
 
@@ -160,9 +161,9 @@ export class WebSocketService {
       if (event?.data instanceof ArrayBuffer) {
         const arrayBuffer = event?.data;
 
-        // Handle empty ArrayBuffer
+        // Handle empty ArrayBuffer - it's a Pong
         if (arrayBuffer.byteLength === 0) {
-          this.startPongTimeout();
+          this.handlePongReceived();
           return;
         }
         return;
@@ -331,6 +332,11 @@ export class WebSocketService {
 
   private pingTimer: any;
   private pongTimeoutTimer: any;
+  // Consecutive missed pongs - only reconnect after 2 in a row, so a single
+  // slow/lost round trip doesn't kill a healthy connection.
+  private missedPongCount = 0;
+  private readonly pongTimeoutMs = 8000;
+  private readonly maxMissedPongs = 2;
 
   // Start ping-pong communication
   private startPing(): void {
@@ -347,7 +353,7 @@ export class WebSocketService {
         const pingMessage = new Uint8Array(0); // Empty message for ping
         this.socket.send(pingMessage);
         // console.log('Ping message sent to the server.');
-        // this.startPongTimeout(); // Start waiting for pong after sending ping
+        this.armPongWatchdog(); // Start waiting for THIS ping's pong specifically
       } else {
         // console.log('Socket is not open, cannot send ping.');
       }
@@ -356,20 +362,38 @@ export class WebSocketService {
     }
   }
 
-  // Start a timer to wait for pong, with a 10-second timeout
-  private startPongTimeout(): void {
-    // console.log('Pong  received.');
+  // Called when an actual Pong (empty ArrayBuffer) arrives - cancels the
+  // pending watchdog and resets the missed-pong streak.
+  private handlePongReceived(): void {
+    // console.log('Pong received.');
+    this.missedPongCount = 0;
     if (this.pongTimeoutTimer) {
-      clearTimeout(this.pongTimeoutTimer); // Cancel any previous pong timeout
+      clearTimeout(this.pongTimeoutTimer);
+      this.pongTimeoutTimer = null;
+    }
+  }
+
+  // Armed right after sending a ping - waits for THAT ping's pong, instead of
+  // measuring the gap between consecutive pongs (which left almost no margin
+  // for normal network/server jitter). Only reconnects after missing two in a
+  // row, so a single slow/lost round trip doesn't tear down a healthy connection.
+  private armPongWatchdog(): void {
+    if (this.pongTimeoutTimer) {
+      clearTimeout(this.pongTimeoutTimer);
     }
     this.pongTimeoutTimer = setTimeout(() => {
-      // console.log('Pong timeout. No Pong received.');
-      if (this.socket && this.socket.readyState === WebSocket.OPEN) {
-        // console.log('Reconnecting due to missed Pong...');
-        // this.close();
+      this.missedPongCount++;
+      // console.log(`Pong timeout. No Pong received. (missed ${this.missedPongCount} in a row)`);
+      if (
+        this.missedPongCount >= this.maxMissedPongs &&
+        this.socket &&
+        this.socket.readyState === WebSocket.OPEN
+      ) {
+        // console.log('Reconnecting due to repeated missed Pong...');
+        this.missedPongCount = 0;
         this.connect();
       }
-    }, 10000); // Wait for 10 seconds for a pong response
+    }, this.pongTimeoutMs);
   }
 
   // sendMessage(message: any): void {
