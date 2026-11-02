@@ -441,13 +441,16 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   cardSourceId: any;
 
   // Whether the pre-existing Paypal/CashTap(Card2) buttons should use the automatic TapTapUp
-  // flow or fall back to their original request-base/manual flow (2 mode bits, shared by the
-  // whole "cashtapp" group: Card/TapTapUpCard, Card2, LightningCashApp), plus 4 independent
-  // visibility bits deciding whether each tile appears at all - set from the backend so the
-  // modal always matches InfinitePay:* in appsettings.
+  // flow or fall back to their original request-base/manual flow. IsUsingCashtapp is Card2's
+  // own bit (kept under its original name for compatibility); TapTapUpCard and LightningCashApp
+  // now have their own independent bits too, plus 4 independent visibility bits deciding
+  // whether each tile appears at all - set from the backend so the modal always matches
+  // InfinitePay:* in appsettings.
   automaticMethodFlags: {
     IsUsingPaypal: boolean;
     IsUsingCashtapp: boolean;
+    IsUsingTapTapUpCard: boolean;
+    IsUsingLightningCashApp: boolean;
     EnablePaypal: boolean;
     EnableCard: boolean;
     EnableCard2: boolean;
@@ -455,6 +458,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   } = {
     IsUsingPaypal: false,
     IsUsingCashtapp: false,
+    IsUsingTapTapUpCard: false,
+    IsUsingLightningCashApp: false,
     EnablePaypal: true,
     EnableCard: true,
     EnableCard2: true,
@@ -470,9 +475,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
   }
 
   // Tile visibility: the 4 Enable bits are independent of mode. TapTapUpCard and
-  // LightningCashApp have no manual flow of their own, so they additionally only show while
-  // the cashtapp group is in automatic mode - when switched to manual, all 3 cashtapp methods
-  // collapse into the one existing Card2/CashTap manual button.
+  // LightningCashApp have no manual flow of their own, so each additionally only shows while
+  // its own mode bit is on - they no longer collapse together with Card2/CashTap.
   get showPaypalTile(): boolean {
     return this.automaticMethodFlags.EnablePaypal;
   }
@@ -480,10 +484,10 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     return this.automaticMethodFlags.EnableCard2;
   }
   get showTapTapUpCardTile(): boolean {
-    return this.automaticMethodFlags.EnableCard && this.automaticMethodFlags.IsUsingCashtapp;
+    return this.automaticMethodFlags.EnableCard && this.automaticMethodFlags.IsUsingTapTapUpCard;
   }
   get showLightningCashAppTile(): boolean {
-    return this.automaticMethodFlags.EnableCashApp && this.automaticMethodFlags.IsUsingCashtapp;
+    return this.automaticMethodFlags.EnableCashApp && this.automaticMethodFlags.IsUsingLightningCashApp;
   }
 
   private loadAutomaticMethodFlags(): void {
@@ -494,6 +498,8 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
           this.automaticMethodFlags = {
             IsUsingPaypal: !!(d.isUsingPaypal ?? d.IsUsingPaypal),
             IsUsingCashtapp: !!(d.isUsingCashtapp ?? d.IsUsingCashtapp),
+            IsUsingTapTapUpCard: !!(d.isUsingTapTapUpCard ?? d.IsUsingTapTapUpCard),
+            IsUsingLightningCashApp: !!(d.isUsingLightningCashApp ?? d.IsUsingLightningCashApp),
             EnablePaypal: !!(d.enablePaypal ?? d.EnablePaypal ?? true),
             EnableCard: !!(d.enableCard ?? d.EnableCard ?? true),
             EnableCard2: !!(d.enableCard2 ?? d.EnableCard2 ?? true),
