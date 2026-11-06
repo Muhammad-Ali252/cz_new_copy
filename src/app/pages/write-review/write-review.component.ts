@@ -15,11 +15,12 @@ import {
   formatDuration,
   statusClass,
 } from './review.models';
+import { VideoShowcaseComponent } from '../landing-page/video-showcase/video-showcase.component';
 
 @Component({
   standalone: true,
   selector: 'app-write-review',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, VideoShowcaseComponent],
   templateUrl: './write-review.component.html',
   styleUrl: './write-review.component.scss',
 })

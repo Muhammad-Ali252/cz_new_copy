@@ -84,8 +84,12 @@ video {
   min-height: 560px;
 
   @media (max-width: 767px) {
-    padding: 8px 44px 18px;
+    padding: 8px 40px 18px;
     min-height: 480px;
+  }
+
+  @media (max-width: 420px) {
+    padding: 8px 34px 18px;
   }
 }
 
@@ -118,6 +122,12 @@ video {
   flex-basis: min(240px, 20vw);
   transform: translateX(var(--flipx));
   transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+
+  @media (max-width: 1023px) {
+    // side cards are hidden below 1024px, so the center card can take most of the width;
+    // flex-shrink:1 lets it narrow further instead of overflowing on very small phones
+    flex: 0 1 min(320px, 80vw);
+  }
 
   &.center {
     opacity: 1;
