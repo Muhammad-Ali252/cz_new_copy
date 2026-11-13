@@ -1,0 +1,38 @@
+// Reuses the global .wallet-modal-backdrop / .wallet-modal-close / .wallet-btn-*
+// classes (see app.component.html's VerifyModal block) for visual consistency
+// with the app's other popups.
+
+.marketing-popup-shell {
+  position: relative;
+  width: 100%;
+  max-width: 34rem; // matches a typical hero-card width (~520px)
+  margin: auto;
+}
+
+.marketing-popup-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+.marketing-popup-frame {
+  // Height is set from TS (onFrameLoad), matching the admin's actual card
+  // content exactly, so the popup shows in full with no internal scrollbar.
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.marketing-popup-actionbar {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.marketing-popup-actionbar .wallet-btn-cancel,
+.marketing-popup-actionbar .wallet-btn-action {
+  flex: 1;
+  min-width: 0;
+}

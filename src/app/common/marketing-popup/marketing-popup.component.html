@@ -1,0 +1,41 @@
+<div
+  *ngIf="isOpen"
+  class="fixed inset-0 wallet-modal-backdrop flex items-center justify-center z-[9999] px-3 sm:px-4 overflow-y-auto"
+  (click)="close()"
+>
+  <div class="marketing-popup-shell" (click)="$event.stopPropagation()">
+    <div class="marketing-popup-header">
+      <button (click)="close()" class="wallet-modal-close">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Admin authors a full HTML page (same editor as email templates), often
+         wrapped in its own position:fixed full-screen overlay - neutralized in
+         withHeightReset() so it renders as a normal, content-sized block instead
+         of taking over the whole screen, and so its true height is measurable. -->
+    <iframe #popupFrame (load)="onFrameLoad()" [srcdoc]="messageHtml"
+      [style.height.px]="frameHeightPx" class="marketing-popup-frame" sandbox="allow-same-origin"></iframe>
+
+    <div class="marketing-popup-actionbar">
+      <button type="button" (click)="suppressAndClose()" class="wallet-btn-cancel">
+        Don't Show Again
+      </button>
+      <button type="button" (click)="close()" class="wallet-btn-action">
+        Okay
+      </button>
+    </div>
+  </div>
+</div>
