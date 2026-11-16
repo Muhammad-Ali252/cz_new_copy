@@ -43,6 +43,7 @@ import { ErrorhandlingService } from '../../Services/error-handling.service';
 import { AuthorizeNetService } from '../../Services/authorize-net.service';
 import { paymentTypes } from '../../constants/PaymentTypes';
 import Swal from 'sweetalert2';
+import { WithdrawTagComponent } from './withdraw-tag/withdraw-tag.component';
 
 @Component({
   selector: 'app-wallet',
@@ -54,6 +55,7 @@ import Swal from 'sweetalert2';
     LoaderComponent,
     FontAwesomeModule,
     LocalTimePipe,
+    WithdrawTagComponent,
   ],
   templateUrl: './wallet.component.html',
   styleUrl: './wallet.component.scss',
@@ -435,6 +437,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     this.tipAmount = 0;
     this.accountInfo = '';
     this.Customertag = '';
+    this.verifiedWithdrawTag = null;
     this.showResetLimitModal = false;
     this.getCustomerLevelLimits();
     this.getTransactionFee();
@@ -635,6 +638,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     this.selectedWithdrawMethod = method;
     this.selectedAccountType = method.name;
     this.withdrawStep = 'form';
+    this.verifiedWithdrawTag = null;
   }
 
   backToWithdrawMethods() {
@@ -1235,6 +1239,22 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.selectedWithdrawMethod?.name === 'Paypal';
   }
 
+  get isTaggedMethod(): boolean {
+    return (
+      this.selectedWithdrawMethod?.name === 'Chime' ||
+      this.selectedWithdrawMethod?.name === 'Paypal'
+    );
+  }
+
+  verifiedWithdrawTag: { tag: string; accountTitle: string } | null = null;
+  onWithdrawTagVerified(tag: { tag: string; accountTitle: string } | null) {
+    this.verifiedWithdrawTag = tag;
+  }
+
+  get currentCustomerId(): string {
+    return localStorage.getItem('customerId') || '';
+  }
+
   get accountTitleHasEmailError(): boolean {
     return !this.isPaypalMethod && this.isEmailFormat(this.accountInfo);
   }
@@ -1293,8 +1313,7 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
       !this.amouttowithdraw ||
       this.amouttowithdraw <= 0 ||
       !this.selectedAccountType ||
-      !this.accountInfo ||
-      !this.Customertag
+      (!this.isTaggedMethod && (!this.accountInfo || !this.Customertag))
     ) {
       this.toastr.info(
         'Please enter a valid amount and provide account details.',
@@ -1303,7 +1322,15 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    if (this.hasWithdrawEmailError) {
+    if (this.isTaggedMethod && !this.verifiedWithdrawTag) {
+      this.toastr.info(
+        `Please save and verify your ${this.selectedWithdrawMethod?.name} tag before withdrawing.`,
+        'Validation',
+      );
+      return;
+    }
+
+    if (!this.isTaggedMethod && this.hasWithdrawEmailError) {
       this.toastr.error(
         'Email address is not allowed in this field.',
         'Validation',
@@ -1315,9 +1342,9 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
       customerId: localStorage.getItem('customerId'),
       balance: this.amouttowithdraw,
       source: this.selectedAccountType,
-      accountTitle: this.accountInfo,
+      accountTitle: this.isTaggedMethod ? '' : this.accountInfo,
       requestType: 'Withdraw',
-      accountInfo: this.Customertag,
+      accountInfo: this.isTaggedMethod ? '' : this.Customertag,
       imageUrl: this.withdrawImage,
       tipAmount: this.tipAmount,
     };
