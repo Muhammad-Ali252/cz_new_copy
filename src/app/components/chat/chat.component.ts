@@ -340,6 +340,20 @@ export class ChatComponent implements OnInit, OnDestroy {
           new Date().toISOString();
       }
 
+      // Handle edited message from agent
+      if (message.MessageType === 'EditedMessage') {
+        const idx = this.messages.findIndex(
+          (m: any) =>
+            (message.message_id && m.message_id === message.message_id) ||
+            (message.Id && m.Id === message.Id)
+        );
+        if (idx !== -1) {
+          this.messages[idx].Message = message.Message;
+          (this.messages[idx] as any).IsEdited = true;
+        }
+        return;
+      }
+
       if (message.MessageFrom != 'Customer') {
         if (message.Message && message.Message.toString() !== '7808') {
           this.musicService.playBell();
