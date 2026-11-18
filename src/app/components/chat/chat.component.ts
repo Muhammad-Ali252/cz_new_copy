@@ -247,7 +247,19 @@ export class ChatComponent implements OnInit, OnDestroy {
         this.newMessage.trim() &&
         this.newMessage != ''
       ) {
-        this.sendMessagePayload.Message = this.newMessage.replace(/\n*$/, '');
+        const cleanMsg = this.newMessage.replace(/\n*$/, '');
+        if (this.replyingTo) {
+          const refParsed = this.parseMsg(this.replyingTo.Message || '');
+          this.sendMessagePayload.Message = JSON.stringify({
+            msg: cleanMsg,
+            rId: this.replyingTo.Id || this.replyingTo.id || 0,
+            rMsg: (refParsed.text || '').substring(0, 80),
+            rFrom: this.replyingTo.SenderName || this.replyingTo.MessageFrom || ''
+          });
+          this.replyingTo = null;
+        } else {
+          this.sendMessagePayload.Message = cleanMsg;
+        }
 
         if (this.sendMessagePayload.MessageType == 'peer_to_peer') {
           this.sendMessagePayload.IsSeen = true;
@@ -328,6 +340,57 @@ export class ChatComponent implements OnInit, OnDestroy {
 
   IsMessageType?: boolean = false;
   swapSendingId?: string = '';
+
+  replyingTo: any = null;
+
+  parseMsg(raw: string): { text: string; rId?: number; rMsg?: string; rFrom?: string } {
+    if (!raw) return { text: '' };
+    try {
+      if (raw.startsWith('{')) {
+        const p = JSON.parse(raw);
+        if (typeof p.msg === 'string') return { text: p.msg, rId: p.rId, rMsg: p.rMsg, rFrom: p.rFrom };
+      }
+    } catch {}
+    return { text: raw };
+  }
+
+  isReplyLoading: boolean = false;
+
+  startReply(message: any): void {
+    this.replyingTo = message;
+    if (message.Id || message.id) return;
+    this.isReplyLoading = true;
+    const payload = { pageNumber: 1, pageSize: 20 };
+    this._apiCall.PostCallWithToken(payload, 'messages/GetSupportChatApp').subscribe(
+      (response: any) => {
+        this.isReplyLoading = false;
+        if (response?.responseCode === 200 && response.data) {
+          const history: any[] = response.data;
+          const matched = history.find((h: any) =>
+            (message.message_id && h.message_id && h.message_id === message.message_id) ||
+            (h.Id && h.Message === message.Message && h.MessageFrom === message.MessageFrom)
+          );
+          if (matched?.Id) {
+            const idx = this.messages.findIndex(
+              (m: any) => m === message || (message.message_id && m.message_id === message.message_id)
+            );
+            if (idx !== -1) {
+              (this.messages[idx] as any).Id = matched.Id;
+              this.replyingTo = this.messages[idx];
+            } else {
+              message.Id = matched.Id;
+            }
+          }
+        }
+      },
+      () => { this.isReplyLoading = false; }
+    );
+  }
+
+  cancelReply(): void {
+    this.replyingTo = null;
+    this.isReplyLoading = false;
+  }
 
   handleIncomingMsg() {
     this._websocketService.invokeMessages.subscribe((message: any) => {
