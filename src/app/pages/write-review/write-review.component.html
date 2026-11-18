@@ -32,7 +32,7 @@
     }
     <form [formGroup]="form" (ngSubmit)="submit()" class="cz-form" novalidate>
       <div class="cz-group">
-        <label class="cz-label" for="rvText">Your review <span class="cz-opt">optional</span></label>
+        <label class="cz-label" for="rvText">Your review <span class="cz-required">required</span></label>
         <textarea id="rvText" rows="5" class="cz-input" formControlName="reviewText" [maxlength]="rules.MaxTextLength"
           placeholder="Tell other players what you liked, what we could improve..."></textarea>
         <div class="cz-foot">

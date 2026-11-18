@@ -50,7 +50,7 @@ export class WriteReviewComponent implements OnInit {
   uploadProgress = 0;
 
   form: FormGroup = this.fb.group({
-    reviewText: ['', [Validators.maxLength(1000)]],
+    reviewText: ['', [Validators.required, Validators.maxLength(1000)]],
   });
 
   readonly statusClass = statusClass;
@@ -79,6 +79,12 @@ export class WriteReviewComponent implements OnInit {
         this.isLoadingReviews = false;
         if (res?.responseCode === 200 && res.data) {
           this.myReviews = res.data.Items ?? [];
+          // Admin banned / hid this customer's review section: don't show this screen
+          const isBanned = res.data?.IsBanned === true || this.myReviews.some((r: any) => r.Status === 'Banned');
+          if (isBanned) {
+            this.router.navigate(['/dashboard/home']);
+            return;
+          }
           const latest = this.myReviews[0];
           this.hasExistingReview = this.myReviews.length > 0 && latest?.Status !== 'Rejected';
         }
@@ -123,12 +129,15 @@ export class WriteReviewComponent implements OnInit {
   /* ---------------- submit ---------------- */
 
   get canSubmit(): boolean {
-    return !!this.video && !this.isSubmitting && !this.isUploadingVideo;
+    const text = (this.form.value.reviewText || '').trim();
+    return !!this.video && text.length > 0 && !this.isSubmitting && !this.isUploadingVideo;
   }
 
   async submit(): Promise<void> {
     if (!this.canSubmit) {
-      if (!this.video) {
+      if (!(this.form.value.reviewText || '').trim()) {
+        this.toastr.error('Review text is required.');
+      } else if (!this.video) {
         this.toastr.error('A video is required to submit your review.');
       }
       return;

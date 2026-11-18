@@ -91,7 +91,8 @@ export class WebSocketService {
     const token = localStorage.getItem('token');
     // Staging Url
     //  const url = `wss://154.38.161.3:44364/api/chat?token=${token}`;
-     const url = `wss://cz.lessonplay.win/api/chat?token=${token}`;
+     // const url = `wss://cz.lessonplay.win/api/chat?token=${token}`;
+     const url = `wss://localhost:44325/api/chat?token=${token}`;
     //  const url = `wss://casinozedev.lessonplay.wins/api/chat?token=${token}`;
 
     this.socket = new WebSocket(url);

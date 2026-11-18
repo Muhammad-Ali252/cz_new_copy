@@ -1607,3 +1607,26 @@
 .ga-tile:hover .ga-play {
   background: rgba(0, 181, 216, 0.18);
 }
+
+/* Referral code input */
+.referral-input {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  outline: none;
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+
+  &:focus {
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
