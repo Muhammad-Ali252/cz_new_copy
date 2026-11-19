@@ -1,5 +1,6 @@
-import { Injectable, Inject, PLATFORM_ID, signal } from '@angular/core';
+import { Injectable, Inject, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { ApiCallService } from './api-call-service.service';
 
 @Injectable({
   providedIn: 'root',
@@ -9,6 +10,9 @@ export class PwaInstallService {
   canInstall = signal<boolean>(false);
   isInstalled = signal<boolean>(false);
 
+  private api = inject(ApiCallService);
+  private installBonusClaimed = false;
+
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     if (isPlatformBrowser(this.platformId)) {
       this.init();
@@ -16,9 +20,10 @@ export class PwaInstallService {
   }
 
  private init(): void {
-  if (window.matchMedia('(display-mode: standalone)').matches || 
+  if (window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as any).standalone) {
     this.isInstalled.set(true);
+    this.maybeClaimInstallBonus();
     return;
   }
 
@@ -43,8 +48,31 @@ export class PwaInstallService {
     (window as any).__pwaInstallPrompt = null;
     this.canInstall.set(false);
     this.isInstalled.set(true);
+    this.maybeClaimInstallBonus();
   });
 }
+
+  // Credits the one-time app-install free-play bonus. Mobile only, and only once the
+  // customer is actually logged in - called both from here (app already running in standalone
+  // mode) and from header.component.ts's constructor (first screen guaranteed to run once
+  // logged in), since whichever happens first may fire before a token exists yet. The
+  // backend (Wallet/ClaimInstallBonus) is the real guard against duplicate credit - this is
+  // just a local cache to skip the network call on every later app launch.
+  maybeClaimInstallBonus(): void {
+    if (this.installBonusClaimed || localStorage.getItem('install_bonus_claimed') === '1') return;
+    if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+    if (!localStorage.getItem('token')) return;
+
+    this.api.PostCallWithToken({}, 'Wallet/ClaimInstallBonus').subscribe({
+      next: (response: any) => {
+        if (response?.responseCode === 200) {
+          this.installBonusClaimed = true;
+          localStorage.setItem('install_bonus_claimed', '1');
+        }
+      },
+      error: () => {},
+    });
+  }
 
   async promptInstall(): Promise<'accepted' | 'dismissed' | 'unavailable'> {
     if (!this.deferredPrompt) {
