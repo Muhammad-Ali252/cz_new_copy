@@ -1,13 +1,18 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { Subject, takeUntil } from 'rxjs';
+import { NavigationEnd, Router } from '@angular/router';
+import { Subject, filter, takeUntil } from 'rxjs';
 import { ApiCallService } from '../../Services/api-call-service.service';
 
 // Self-contained: checks for an unseen active marketing popup once per app
 // session (covers a fresh login and an already-logged-in customer reopening
-// the app, since both land here via AppComponent's ngOnInit) and marks it
-// seen server-side on dismiss, so it only shows once per popup per customer.
+// the app). A plain ngOnInit check alone isn't enough - this component is
+// created once at AppComponent bootstrap, before the customer has logged in,
+// so a one-time check there only ever sees "no token" and never re-fires
+// (login navigates within the same SPA instance, no page reload, so ngOnInit
+// never runs again - it used to only show up after a manual refresh). Also
+// re-checking on every route change, gated by `checked`, catches that.
 @Component({
   selector: 'app-marketing-popup',
   standalone: true,
@@ -26,17 +31,37 @@ export class MarketingPopupComponent implements OnInit, OnDestroy {
   @ViewChild('popupFrame') popupFrame?: ElementRef<HTMLIFrameElement>;
 
   private destroy$ = new Subject<void>();
+  // Set as soon as a check is attempted (not when it succeeds), so a login that
+  // happens to land on multiple NavigationEnd events in quick succession still
+  // only ever fires the API call once.
+  private checked = false;
 
   constructor(
     private apiCallService: ApiCallService,
     private sanitizer: DomSanitizer,
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
+    this.checkForPopup();
+
+    this.router.events
+      .pipe(
+        filter((e) => e instanceof NavigationEnd),
+        takeUntil(this.destroy$),
+      )
+      .subscribe(() => this.checkForPopup());
+  }
+
+  private checkForPopup(): void {
+    if (this.checked) {
+      return;
+    }
     const token = localStorage.getItem('token');
     if (!token) {
       return;
     }
+    this.checked = true;
 
     this.apiCallService
       .PostCallWithToken(null, 'MarketingPopup/GetActivePopup')
