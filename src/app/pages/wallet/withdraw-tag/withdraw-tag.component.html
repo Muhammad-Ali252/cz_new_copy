@@ -1,0 +1,46 @@
+<div class="withdraw-field wt-wrap" *ngIf="loaded">
+  <ng-container *ngIf="!editing && savedTag">
+    <label class="withdraw-label">{{ accountTitleLabel }}</label>
+    <div class="wt-saved-row">
+      <span class="wt-saved-value">{{ savedTag.accountTitle || '—' }}</span>
+      <button type="button" class="wt-edit-btn" (click)="onEditClick()">Edit</button>
+    </div>
+    <label class="withdraw-label wt-title-label">{{ tagLabel }}</label>
+    <div class="wt-saved-row">
+      <span class="wt-saved-value">{{ savedTag.tag }}</span>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="editing">
+    <label class="withdraw-label">{{ accountTitleLabel }}</label>
+    <input
+      type="text"
+      [(ngModel)]="accountTitleInput"
+      [placeholder]="accountTitlePlaceholder"
+      class="withdraw-input"
+    />
+    <label class="withdraw-label wt-title-label">{{ tagLabel }}</label>
+    <input
+      type="text"
+      [(ngModel)]="tagInput"
+      [placeholder]="tagPlaceholder"
+      class="withdraw-input"
+    />
+    <button type="button" class="wt-save-btn" [disabled]="submitting" (click)="onSaveClick()">
+      {{ savedTag ? 'Save New Tag' : 'Save Tag' }}
+    </button>
+    <button type="button" class="wt-cancel-btn" *ngIf="savedTag" (click)="onCancelEdit()">
+      Cancel
+    </button>
+  </ng-container>
+</div>
+
+<app-withdraw-otp-popup
+  *ngIf="showOtpPopup"
+  [tagType]="tagType"
+  [errorMessage]="otpError"
+  [submitting]="submitting"
+  (verify)="onVerifyOtp($event)"
+  (resend)="onResendOtp()"
+  (close)="onClosePopup()"
+></app-withdraw-otp-popup>

@@ -1,0 +1,30 @@
+<div class="otp-overlay" (click)="close.emit()">
+  <div class="otp-box" (click)="$event.stopPropagation()">
+    <h3 class="otp-title">Verify your {{ tagType }} tag</h3>
+    <p class="otp-sub">Enter the 6-digit code we emailed you to confirm this tag.</p>
+
+    <div class="otp-digits" (paste)="onPaste($event)">
+      <input
+        *ngFor="let d of digits; let i = index; trackBy: trackByIndex"
+        type="text"
+        inputmode="numeric"
+        maxlength="1"
+        class="otp-digit"
+        [class.otp-digit--filled]="digits[i]"
+        [value]="digits[i]"
+        (input)="onDigitInput(i, $event)"
+        (keydown)="onKeyDown(i, $event)"
+      />
+    </div>
+
+    <div class="otp-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <button class="otp-btn otp-btn--primary" [disabled]="submitting" (click)="onVerifyClick()">
+      {{ submitting ? 'Verifying...' : 'Verify & Save' }}
+    </button>
+    <button class="otp-btn otp-btn--ghost" [disabled]="submitting" (click)="resend.emit()">
+      Resend code
+    </button>
+    <button class="otp-btn otp-btn--ghost" (click)="close.emit()">Cancel</button>
+  </div>
+</div>

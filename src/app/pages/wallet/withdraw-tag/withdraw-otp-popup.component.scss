@@ -1,0 +1,99 @@
+// Palette matches wallet.component.scss's withdraw-step tokens.
+$c-bg: #060e1a;
+$c-gold: #ffcf5c;
+$c-cyan: #00d4ff;
+$c-green: #22e598;
+$c-red: #ff4d6a;
+$c-text: #f5f8ff;
+$c-dim: #97a7c4;
+
+.otp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.otp-box {
+  background: $c-bg;
+  border: 1px solid rgba($c-gold, 0.35);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.otp-title {
+  color: $c-text;
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.otp-sub {
+  color: $c-dim;
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+.otp-digits {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.otp-digit {
+  width: 44px;
+  height: 52px;
+  text-align: center;
+  font-size: 20px;
+  color: $c-text;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba($c-gold, 0.3);
+  border-radius: 8px;
+
+  &:focus {
+    outline: none;
+    border-color: $c-gold;
+  }
+
+  &--filled {
+    border-color: rgba($c-gold, 0.6);
+  }
+}
+
+.otp-error {
+  color: $c-red;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.otp-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+
+  &--primary {
+    background: linear-gradient(90deg, $c-gold, $c-cyan);
+    color: #06111f;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $c-dim;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}

@@ -1025,43 +1025,42 @@
           </button>
         </div>
 
-        <div class="withdraw-field">
-          <label class="withdraw-label">
-            {{
-              selectedWithdrawMethod?.name === "Paypal"
-                ? "YOUR PAYPAL EMAIL"
-                : "EMAIL / ACCOUNT TITLE"
-            }}
-          </label>
-          <input
-            type="text"
-            [(ngModel)]="accountInfo"
-            [placeholder]="
-              selectedWithdrawMethod?.name === 'Paypal'
-                ? 'yourname@email.com'
-                : 'Enter account title'
-            "
-            class="withdraw-input"
-            [class.input-error]="accountTitleHasEmailError"
-          />
-          <div class="field-err" *ngIf="accountTitleHasEmailError">
-            Email address is not allowed in this field.
-          </div>
-        </div>
+        <app-withdraw-tag
+          *ngIf="isTaggedMethod"
+          [tagType]="selectedWithdrawMethod?.name"
+          [customerId]="currentCustomerId"
+          (verifiedChange)="onWithdrawTagVerified($event)"
+        ></app-withdraw-tag>
 
-        <div class="withdraw-field">
-          <label class="withdraw-label">ACCOUNT NAME</label>
-          <input
-            type="text"
-            [(ngModel)]="Customertag"
-            placeholder="Full Name"
-            class="withdraw-input"
-            [class.input-error]="accountNameHasEmailError"
-          />
-          <div class="field-err" *ngIf="accountNameHasEmailError">
-            Email address is not allowed in this field.
+        <ng-container *ngIf="!isTaggedMethod">
+          <div class="withdraw-field">
+            <label class="withdraw-label"> EMAIL / ACCOUNT TITLE </label>
+            <input
+              type="text"
+              [(ngModel)]="accountInfo"
+              placeholder="Enter account title"
+              class="withdraw-input"
+              [class.input-error]="accountTitleHasEmailError"
+            />
+            <div class="field-err" *ngIf="accountTitleHasEmailError">
+              Email address is not allowed in this field.
+            </div>
           </div>
-        </div>
+
+          <div class="withdraw-field">
+            <label class="withdraw-label">ACCOUNT NAME</label>
+            <input
+              type="text"
+              [(ngModel)]="Customertag"
+              placeholder="Full Name"
+              class="withdraw-input"
+              [class.input-error]="accountNameHasEmailError"
+            />
+            <div class="field-err" *ngIf="accountNameHasEmailError">
+              Email address is not allowed in this field.
+            </div>
+          </div>
+        </ng-container>
 
         <div class="withdraw-field">
           <label class="withdraw-label"

@@ -7,7 +7,7 @@
       <div class="cz-hero-text">
         <span class="cz-eyebrow"><i class="fa-solid fa-star"></i> Reviews</span>
         <h1 class="cz-title">Write a Review</h1>
-        <p class="cz-sub">Share your experience - text and/or a short video (max 2 minutes). Approved reviews earn you freeplay!</p>
+        <p class="cz-sub">Share your experience - text and/or a short video (max 2 minutes).</p>
       </div>
     </div>
   </section>
@@ -118,9 +118,6 @@
             <i class="fa-solid" [class.fa-hourglass-half]="r.Status === 'Pending'" [class.fa-circle-check]="r.Status === 'Approved'" [class.fa-circle-xmark]="r.Status === 'Rejected'"></i>
             {{ r.Status }}
           </span>
-          @if (r.Status === 'Approved' && r.FreeplayAmount > 0) {
-            <span class="rv-freeplay"><i class="fa-solid fa-gift"></i> {{ r.FreeplayAmount | number: '1.0-2' }} freeplay credited</span>
-          }
         </div>
 
         @if (r.ReviewText) {
