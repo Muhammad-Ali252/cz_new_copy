@@ -752,3 +752,107 @@
   0%, 100% { opacity: 0.4; transform: scale(0.9); }
   50% { opacity: 1; transform: scale(1.1); }
 }
+
+/* Reply / bump feature */
+.chat-reply-quote {
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px;
+  padding: 5px 10px;
+  margin-bottom: 7px;
+  overflow: hidden;
+  max-width: 100%;
+
+  .chat-reply-from {
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 1px;
+  }
+
+  .chat-reply-text {
+    font-size: 11px;
+    opacity: 0.72;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.outgoing-quote {
+  border-left: 3px solid rgba(0, 181, 216, 0.6);
+  background: rgba(0, 181, 216, 0.08);
+
+  .chat-reply-from { color: #00b5d8; }
+  .chat-reply-text { color: #cbd5e1; }
+}
+
+.incoming-quote {
+  border-left: 3px solid rgba(0, 181, 216, 0.5);
+  background: rgba(0, 181, 216, 0.06);
+
+  .chat-reply-from { color: #00b5d8; }
+  .chat-reply-text { color: #94a3b8; }
+}
+
+.chat-reply-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 14px;
+  background: rgba(0, 181, 216, 0.05);
+  border-left: 3px solid #00b5d8;
+  border-top: 1px solid rgba(0, 181, 216, 0.2);
+
+  .chat-reply-preview-content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .chat-reply-preview-from {
+    font-size: 11px;
+    font-weight: 600;
+    color: #00b5d8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chat-reply-preview-text {
+    font-size: 11px;
+    opacity: 0.65;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chat-reply-cancel-btn {
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 4px;
+    flex-shrink: 0;
+    line-height: 1;
+
+    &:hover { color: #e2e8f0; }
+  }
+
+  .reply-loading-dots {
+    font-weight: 400;
+    opacity: 0.7;
+    animation: replyLoadingPulse 1s ease-in-out infinite;
+  }
+}
+
+@keyframes replyLoadingPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 0.2; }
+}

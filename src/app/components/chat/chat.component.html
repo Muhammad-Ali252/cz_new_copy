@@ -233,6 +233,15 @@
           "
           class="max-w-[75%] min-w-[32%] md:min-w-[38%] flex flex-col items-end gap-1"
         >
+          <div class="relative group/bubble w-full flex flex-col items-end">
+            <button (click)="startReply(message)"
+              class="absolute -left-7 top-1/2 -translate-y-1/2 opacity-0 group-hover/bubble:opacity-100 transition-opacity bg-transparent border-0 cursor-pointer p-1"
+              style="color: #64748b;" title="Reply" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 17 4 12 9 7"></polyline>
+                <path d="M20 18v-2a4 4 0 0 0-4-4H4"></path>
+              </svg>
+            </button>
           <div
             class="customer-message-bubble text-white shadow-lg break-words max-w-full relative overflow-hidden"
             style="
@@ -242,6 +251,10 @@
               padding: 0.6rem 0.75rem 1.1rem 0.75rem;
             "
           >
+            <div *ngIf="parseMsg(message.Message || '').rFrom" class="chat-reply-quote outgoing-quote">
+              <span class="chat-reply-from">↩ {{ parseMsg(message.Message || '').rFrom }}</span>
+              <span class="chat-reply-text">{{ parseMsg(message.Message || '').rMsg }}</span>
+            </div>
             <div
               *ngIf="message.ImageUrl"
               class="image-container relative mb-2 max-w-full mt-1"
@@ -268,7 +281,7 @@
                 color: #e2e8f0;
               "
             >
-              {{ message?.Message }}
+              {{ parseMsg(message?.Message || '').text }}
             </p>
 
             <div class="w-max absolute right-[8px] bottom-[4px]">
@@ -299,6 +312,7 @@
             </div>
           </div>
 
+          </div><!-- /group/bubble -->
           <span
             class="customer-timestamp"
             style="
@@ -320,6 +334,15 @@
           "
           class="max-w-[75%] min-w-[32%] md:min-w-[38%] flex flex-col items-start gap-1"
         >
+          <div class="relative group/bubble w-full flex flex-col items-start">
+            <button (click)="startReply(message)"
+              class="absolute -right-7 top-1/2 -translate-y-1/2 opacity-0 group-hover/bubble:opacity-100 transition-opacity bg-transparent border-0 cursor-pointer p-1"
+              style="color: #64748b;" title="Reply" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 17 4 12 9 7"></polyline>
+                <path d="M20 18v-2a4 4 0 0 0-4-4H4"></path>
+              </svg>
+            </button>
           <div
             class="support-message-bubble shadow-lg break-words max-w-full overflow-hidden"
             style="
@@ -329,6 +352,10 @@
               padding: 0.6rem 0.75rem;
             "
           >
+            <div *ngIf="parseMsg(message.Message || '').rFrom" class="chat-reply-quote incoming-quote">
+              <span class="chat-reply-from">↩ {{ parseMsg(message.Message || '').rFrom }}</span>
+              <span class="chat-reply-text">{{ parseMsg(message.Message || '').rMsg }}</span>
+            </div>
             <div
               *ngIf="message.ImageUrl"
               class="image-container relative mb-2 max-w-full mt-1"
@@ -355,9 +382,10 @@
                 color: #e2e8f0;
               "
             >
-              {{ message?.Message }}
+              {{ parseMsg(message?.Message || '').text }}
             </p>
           </div>
+          </div><!-- /group/bubble -->
 
           <span
             class="support-timestamp"
@@ -454,6 +482,15 @@
     </div>
 
     <!-- Display Selected Image End-->
+
+    <!-- Reply Preview Bar -->
+    <div *ngIf="replyingTo" class="chat-reply-preview-bar">
+      <div class="chat-reply-preview-content">
+        <span class="chat-reply-preview-from">↩ {{ replyingTo.SenderName || replyingTo.MessageFrom }}<span *ngIf="isReplyLoading" class="reply-loading-dots"> ...</span></span>
+        <span class="chat-reply-preview-text">{{ parseMsg(replyingTo.Message || '').text | slice:0:80 }}</span>
+      </div>
+      <button (click)="cancelReply()" class="chat-reply-cancel-btn" title="Cancel reply" type="button">✕</button>
+    </div>
 
     <!-- Input Area -->
     <div
