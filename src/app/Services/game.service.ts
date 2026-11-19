@@ -311,36 +311,6 @@ export class GameService {
       description: 'A lucky wheel-based slot with clover and horseshoe multipliers, built to run smoothly anywhere.'
     },
     {
-      id: 22,
-      name: 'WinStar',
-      image: 'https://cmax-2.pages.dev/assets/game/win-star.png',
-      coverImage: 'https://cmax-2.pages.dev/assets/game/win-star-old.jpeg',
-      offer: 0,
-      buttonText: 'Add Player',
-      downloadLink: 'http://www.winstar99999.com',
-      provider: 'Master Gaming',
-      isHot: false,
-      bgclr: '#00E5FF',
-      color2: '#00838F',
-      color3: '#0A1F33',
-      description: 'Align star constellations for cinematic bonuses and solar-flare wild multipliers.'
-    },
-    {
-      id: 23,
-      name: 'AceClub',
-      image: 'https://cmax-2.pages.dev/assets/game/ace-club.png',
-      coverImage: 'https://cmax-2.pages.dev/assets/game/ace-club-old.jpeg',
-      offer: 0,
-      buttonText: 'Add Player',
-      downloadLink: 'https://www.ace777.club',
-      provider: 'Master Gaming',
-      isHot: false,
-      bgclr: '#00B5D8',
-      color2: '#023E8A',
-      color3: '#0A1F33',
-      description: 'An elite lounge with high-limit blackjack and premium poker rooms, distraction-free.'
-    },
-    {
       id: 24,
       name: 'LuckyStar',
       image: 'https://cmax-2.pages.dev/assets/game/lucky-star.png',

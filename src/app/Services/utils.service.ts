@@ -260,8 +260,6 @@ export class UtilsService {
     Mafia: 'mf',
     VegasLuck: 'vl',
     Gem: 'gm',
-    WinStar: 'ws',
-    AceClub: 'ac',
     LuckyStar: 'ls',
   };
 

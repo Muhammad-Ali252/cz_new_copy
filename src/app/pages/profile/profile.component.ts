@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, Renderer2, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Route, Router } from '@angular/router';
 import { LoaderService } from '../../Services/loader-service.service';
 import { ApiCallService } from '../../Services/api-call-service.service';
@@ -10,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
   standalone: true,
   selector: 'app-profile',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss',
 })
@@ -81,6 +82,7 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
 
     this.getCustomerLevel();
     this.getWalletBalance();
+    this.loadReferrerStatus();
   }
 
   //* Fetch main + bonus wallet balances for the Balances card
@@ -443,5 +445,56 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
       reader.onerror = (error) => reject(error);
       reader.readAsDataURL(file);
     });
+  }
+
+  // * Referral Code (add after signup)
+  referralCode: string = '';
+  isApplyingReferral: boolean = false;
+  referrerStatus: { hasReferrer: boolean; referrerName: string; myReferralCode: string } = {
+    hasReferrer: false,
+    referrerName: '',
+    myReferralCode: '',
+  };
+
+  loadReferrerStatus(): void {
+    this.apiCallService.GetCallWithToken('User/GetMyReferrerStatus').subscribe({
+      next: (response: any) => {
+        if (response?.responseCode === 200 && response?.data) {
+          this.referrerStatus = {
+            hasReferrer: !!response.data.hasReferrer || !!response.data.HasReferrer,
+            referrerName: response.data.referrerName || response.data.ReferrerName || '',
+            myReferralCode: response.data.myReferralCode || response.data.MyReferralCode || '',
+          };
+        }
+      },
+      error: () => {},
+    });
+  }
+
+  applyReferralCode(): void {
+    const code = (this.referralCode || '').trim();
+    if (!code) {
+      this.toastr.warning('Please enter a referral code.');
+      return;
+    }
+    this.isApplyingReferral = true;
+    this.apiCallService
+      .PostCallWithToken({ ReferralCode: code }, 'User/AddReferralCodeAfterSignup')
+      .subscribe({
+        next: (response: any) => {
+          this.isApplyingReferral = false;
+          if (response?.responseCode === 200) {
+            this.toastr.success(response.responseMessage || 'Referral code applied successfully!');
+            this.referralCode = '';
+            this.loadReferrerStatus();
+          } else {
+            this.toastr.error(response?.errorMessage || 'Invalid referral code. Please try again.');
+          }
+        },
+        error: (err: any) => {
+          this.isApplyingReferral = false;
+          this.handleerror.handleHttpError(err);
+        },
+      });
   }
 }

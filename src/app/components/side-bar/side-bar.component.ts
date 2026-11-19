@@ -11,6 +11,7 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
+import { CustomerReviewStateService } from '../../Services/customer-review-state.service';
 import { SidebarService } from '../../Services/sidebar-service.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { LogoutmodelComponent } from '../header/logoutmodel/logoutmodel.component';
@@ -49,7 +50,12 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
   private sidebarSub?: Subscription;
   private profileIntervalId?: any;
 
+  // Hide the review link when the admin has banned / hidden this customer's review section
+  isReviewBanned = false;
+  private reviewBanSub?: Subscription;
+
   constructor(
+    private reviewState: CustomerReviewStateService,
     private sidebarService: SidebarService,
     private router: Router,
     private utilsService: UtilsService,
@@ -58,6 +64,10 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
   ) {}
 
   ngOnInit() {
+    this.reviewBanSub = this.reviewState.isBanned$.subscribe((banned) => {
+      this.isReviewBanned = banned;
+    });
+    this.reviewState.checkReviewStatus();
     this.checkScreenSize();
 
     this.sidebarSub = this.sidebarService.sidebarOpen$.subscribe((isOpen) => {
@@ -79,6 +89,7 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.reviewBanSub?.unsubscribe();
     if (this.hotSub) {
       this.hotSub.unsubscribe();
     }

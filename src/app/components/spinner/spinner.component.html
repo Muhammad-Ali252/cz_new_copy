@@ -63,9 +63,9 @@
 
       <button
         class="wheel-hub"
-        [disabled]="isSpinning || !isBalanceSufficient || !isSpinAllowed"
+        [disabled]="spinInProgress || isSpinning || !isBalanceSufficient || !isSpinAllowed"
         [attr.aria-disabled]="
-          isSpinning || !isBalanceSufficient || !isSpinAllowed ? true : null
+          spinInProgress || isSpinning || !isBalanceSufficient || !isSpinAllowed ? true : null
         "
         (click)="onCentralHubClick($event)"
       >
@@ -215,10 +215,12 @@
           class="spin-btn-new"
           (click)="freeSpin()"
           [disabled]="
+            spinInProgress ||
             isSpinning ||
             (!freeSpinAvailable && (!isBalanceSufficient || !isSpinAllowed))
           "
           [attr.aria-disabled]="
+            spinInProgress ||
             isSpinning ||
             (!freeSpinAvailable && (!isBalanceSufficient || !isSpinAllowed))
               ? true

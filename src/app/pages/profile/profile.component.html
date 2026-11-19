@@ -235,6 +235,60 @@
     </div>
   </div>
 
+  <!-- ============ REFERRAL CODE ============ -->
+  <div class="profile-card p-5" *ngIf="!referrerStatus.hasReferrer">
+    <div class="flex items-center gap-4 min-w-0 mb-4">
+      <div class="verify-icon shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z" />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <p class="font-barlow text-white font-black uppercase tracking-wide leading-tight">
+          Add Referral Code
+        </p>
+        <p class="text-slate-400 text-sm">
+          Signed up without a referral code? Add your friend's code here.
+        </p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <input
+        type="text"
+        class="referral-input flex-1 min-w-0"
+        placeholder="Enter referral code"
+        maxlength="50"
+        [(ngModel)]="referralCode"
+        [disabled]="isApplyingReferral"
+        (keyup.enter)="applyReferralCode()"
+      />
+      <button
+        type="button"
+        class="btn-gold shrink-0 whitespace-nowrap"
+        (click)="applyReferralCode()"
+        [disabled]="isApplyingReferral || !referralCode.trim()"
+      >
+        {{ isApplyingReferral ? 'Applying...' : 'Apply' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="profile-card p-5 flex items-center gap-4" *ngIf="referrerStatus.hasReferrer">
+    <div class="verify-icon shrink-0">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    </div>
+    <div class="min-w-0">
+      <p class="font-barlow text-white font-black uppercase tracking-wide leading-tight">
+        Referral Code Applied
+      </p>
+      <p class="text-slate-400 text-sm truncate">
+        Referred by: <span class="text-white font-semibold">{{ referrerStatus.referrerName || 'Your Inviter' }}</span>
+      </p>
+    </div>
+  </div>
+
   <!-- ============ VERIFY IDENTITY BANNER ============ -->
   <div class="profile-card p-5 flex items-center justify-between gap-4">
     <div class="flex items-center gap-4 min-w-0">

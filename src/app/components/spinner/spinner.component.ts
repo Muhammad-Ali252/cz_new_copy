@@ -732,6 +732,10 @@ export class SpinnerComponent implements OnInit, OnDestroy {
       return;
     }
 
+    // Block a new spin while the previous one is still running.
+    if (this.spinInProgress || this.isSpinning) return;
+    this.spinInProgress = true;
+
     // If free spin is available, execute free spin instead of paid spin
     if (this.freeSpinAvailable) {
       this.executeFreeSpin();
@@ -754,6 +758,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
             : 'Insufficient balance. Please add funds to your wallet.',
         customClass: { popup: 'swal-compact' },
       });
+      this.releaseSpinLock();
       return;
     }
 
@@ -764,7 +769,11 @@ export class SpinnerComponent implements OnInit, OnDestroy {
 
     this.startSpinAnimation();
 
-    this.customerBetWithoutLoader();
+    await this.customerBetWithoutLoader();
+    // Error before the wheel started: nothing left running, unlock now.
+    if (!this.isSpinning && !this.winModalPending) {
+      this.releaseSpinLock();
+    }
   }
 
   private startSpinAnimation(): void {
@@ -1219,18 +1228,27 @@ export class SpinnerComponent implements OnInit, OnDestroy {
 
   private scheduleWinModal(): void {
     if (this.winModalShowTimeout) clearTimeout(this.winModalShowTimeout);
+    this.winModalPending = true;
     this.winModalShowTimeout = setTimeout(() => {
+      this.winModalPending = false;
       this.openWinModal();
+      this.releaseSpinLock();
     }, this.WIN_MODAL_DELAY_MS);
   }
 
   private openWinModal(): void {
     this.showWinModal = true;
     if (this.winModalTimeout) clearTimeout(this.winModalTimeout);
-    this.winModalTimeout = setTimeout(() => {
-      this.showWinModal = false;
-      this.cdr.markForCheck();
-    }, 4000);
+    // Popup stays open until the user closes it (no auto-close).
+    this.cdr.markForCheck();
+  }
+
+  // True from the Spin click until the spin (and its result popup) is fully done.
+  spinInProgress = false;
+  private winModalPending = false;
+
+  private releaseSpinLock(): void {
+    this.spinInProgress = false;
     this.cdr.markForCheck();
   }
 
@@ -1240,6 +1258,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
   }
 
   private cancelWinModal(): void {
+    this.winModalPending = false;
     if (this.winModalShowTimeout) clearTimeout(this.winModalShowTimeout);
     if (this.winModalTimeout) clearTimeout(this.winModalTimeout);
     this.showWinModal = false;
@@ -1327,7 +1346,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
       return;
     }
 
-    if (this.isSpinning || !this.spinAmount || !this.isSpinAllowed) {
+    if (this.spinInProgress || this.isSpinning || !this.spinAmount || !this.isSpinAllowed) {
       return;
     }
 
@@ -1613,6 +1632,7 @@ export class SpinnerComponent implements OnInit, OnDestroy {
     this.highlightedIndex = null;
     this.rotation = this.rotation % 360;
     this.cdr.detectChanges();
+    this.releaseSpinLock();
   }
 
   customerBetWinningAmount: number = 0;
