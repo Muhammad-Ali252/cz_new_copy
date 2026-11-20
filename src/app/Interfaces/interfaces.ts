@@ -96,6 +96,8 @@ export interface CreateUser {
   panelType: string;
   refferCode: string;
   ad:string;
+  DeviceId?: string;
+  deviceFingerprint?: string;
 }
 export interface LoginUser {
   username: string;

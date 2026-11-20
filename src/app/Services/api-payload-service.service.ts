@@ -23,6 +23,8 @@ export class ApiPayloadService {
       panelType:  'customer',
       refferCode:data.refferCode || '',
       ad:data.ad || '',
+      DeviceId: data.DeviceId || '',
+      deviceFingerprint: data.deviceFingerprint || '',
     };
   }
 

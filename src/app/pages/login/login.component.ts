@@ -27,6 +27,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { ApiCallService } from '../../Services/api-call-service.service';
 import { ApiPayloadService } from '../../Services/api-payload-service.service';
+import { DeviceIdService } from '../../Services/device-id.service';
 import { WebSocketService } from '../../Services/web-socket.service';
 import { register } from 'swiper/element/bundle';
 import { Slide } from '../../Interfaces/interfaces';
@@ -74,6 +75,7 @@ export class LoginComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private apiCallService: ApiCallService,
+    private deviceIdService: DeviceIdService,
     private router: Router,
     private apiPayloadService: ApiPayloadService,
     private toastr: ToastrService,
@@ -385,7 +387,7 @@ export class LoginComponent implements OnInit {
     return Math.random().toString(36).substring(2);
   }
 
-  VerfiyGoogleUser(token: string) {
+  async VerfiyGoogleUser(token: string) {
     this.loaderService.show();
 
     const referralCode = sessionStorage.getItem('referralCode');
@@ -398,6 +400,10 @@ export class LoginComponent implements OnInit {
     if (adCode) {
       apiUrl += `&ad=${adCode}`;
     }
+    const deviceFingerprint = await this.deviceIdService.getDeviceFingerprint();
+    if (deviceFingerprint) {
+      apiUrl += `&deviceFingerprint=${encodeURIComponent(deviceFingerprint)}`;
+    }
 
     console.log('Final API URL:', apiUrl);
     this.apiCallService.PostCallWithoutToken(null, apiUrl).subscribe(
@@ -406,7 +412,7 @@ export class LoginComponent implements OnInit {
         if (response && response.responseCode === 400) {
           this.loaderService.hide();
           this.toastr.warning(
-            'Something went wrong. Please try again after some time.',
+            response?.errorMessage || 'Something went wrong. Please try again after some time.',
           );
           return;
         }
