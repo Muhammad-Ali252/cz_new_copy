@@ -137,6 +137,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
     // this.walletAmount = this.GameService.balance;
     this.getKYCVerification();
+    this.pwaInstall.maybeClaimInstallBonus();
   }
   isNotLoginBtnShown: boolean = false;
 
