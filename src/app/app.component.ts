@@ -55,6 +55,7 @@ import { ComingSoonComponent } from './components/coming-soon/coming-soon.compon
 import { AddWalletComponent } from './common/add-wallet/add-wallet.component';
 import { UserManualComponent } from './common/user-manual/user-manual.component';
 import { CommonModalComponent } from './common/common-modal/common-modal.component';
+import { MarketingPopupComponent } from './common/marketing-popup/marketing-popup.component';
 import { PwaInstallService } from './Services/pwa-install.service';
 import { DemoBadgeComponent } from './games/shared/demo-badge/demo-badge.component';
 import { GameGuardService } from './games/shared/devtools-guard/game-guard.service';
@@ -81,6 +82,7 @@ declare var gtag: Function;
     FooterComponent,
     UserManualComponent,
     CommonModalComponent,
+    MarketingPopupComponent,
     DemoBadgeComponent,
     DevToolsGuardModalComponent,
   ],
