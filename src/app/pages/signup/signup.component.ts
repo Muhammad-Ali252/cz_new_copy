@@ -18,6 +18,7 @@ import {
 } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { ApiPayloadService } from '../../Services/api-payload-service.service';
+import { DeviceIdService } from '../../Services/device-id.service';
 import { ApiCallService } from '../../Services/api-call-service.service';
 import { CreateUser, Slide } from '../../Interfaces/interfaces';
 import {
@@ -116,6 +117,7 @@ export class SignupComponent implements OnInit, AfterViewInit {
     private fb: FormBuilder,
     private apiPayloadService: ApiPayloadService,
     private apiCallService: ApiCallService,
+    private deviceIdService: DeviceIdService,
     private router: Router,
     // @Inject(LoaderService) private loaderService: LoaderService,
     private loaderService: LoaderService,
@@ -260,7 +262,7 @@ export class SignupComponent implements OnInit, AfterViewInit {
     this.Confirmshowpassword = !this.Confirmshowpassword;
   }
 
-  createUser(): void {
+  async createUser(): Promise<void> {
     setTimeout(() => {
       this.scrollToTop();
     }, 500);
@@ -273,8 +275,12 @@ export class SignupComponent implements OnInit, AfterViewInit {
       return;
     }
 
+    const resolvedDeviceId = await this.deviceIdService.getDeviceId();
+    const resolvedFingerprint = await this.deviceIdService.getDeviceFingerprint();
     const userData: Partial<CreateUser> = {
       ...this.signupForm.value,
+      DeviceId: resolvedDeviceId,
+      deviceFingerprint: resolvedFingerprint || '',
       refferCode: this.signupForm.get('referralCode')?.value || '',
       ad: isPlatformBrowser(this.platformId)
         ? sessionStorage.getItem('adCode') || ''
@@ -422,10 +428,12 @@ export class SignupComponent implements OnInit, AfterViewInit {
     return Math.random().toString(36).substring(2);
   }
 
-  VerfiyGoogleUser(token: string) {
+  async VerfiyGoogleUser(token: string) {
     this.loaderService.show();
+    const deviceFingerprint = await this.deviceIdService.getDeviceFingerprint();
+    const fingerprintQuery = deviceFingerprint ? `&deviceFingerprint=${encodeURIComponent(deviceFingerprint)}` : '';
     this.apiCallService
-      .PostCallWithoutToken(null, `User/ContinueWithGoogle?idToken=${token}`)
+      .PostCallWithoutToken(null, `User/ContinueWithGoogle?idToken=${token}${fingerprintQuery}`)
       .subscribe(
         (response) => {
           if (response.responseCode == 200) {
