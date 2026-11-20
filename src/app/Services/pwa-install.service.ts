@@ -52,15 +52,15 @@ export class PwaInstallService {
   });
 }
 
-  // Credits the one-time app-install free-play bonus. Mobile only, and only once the
-  // customer is actually logged in - called both from here (app already running in standalone
-  // mode) and from header.component.ts's constructor (first screen guaranteed to run once
-  // logged in), since whichever happens first may fire before a token exists yet. The
-  // backend (Wallet/ClaimInstallBonus) is the real guard against duplicate credit - this is
-  // just a local cache to skip the network call on every later app launch.
+  // Credits the one-time app-install free-play bonus, for any device (mobile or desktop) that
+  // installs and opens the app - and only once the customer is actually logged in. Called both
+  // from here (app already running in standalone mode) and from header.component.ts's
+  // constructor (first screen guaranteed to run once logged in), since whichever happens first
+  // may fire before a token exists yet. The backend (Wallet/ClaimInstallBonus) is the real guard
+  // against duplicate credit - this is just a local cache to skip the network call on every
+  // later app launch.
   maybeClaimInstallBonus(): void {
     if (this.installBonusClaimed || localStorage.getItem('install_bonus_claimed') === '1') return;
-    if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
     if (!localStorage.getItem('token')) return;
 
     this.api.PostCallWithToken({}, 'Wallet/ClaimInstallBonus').subscribe({
