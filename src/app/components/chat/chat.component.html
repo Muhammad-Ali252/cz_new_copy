@@ -486,7 +486,7 @@
     <!-- Reply Preview Bar -->
     <div *ngIf="replyingTo" class="chat-reply-preview-bar">
       <div class="chat-reply-preview-content">
-        <span class="chat-reply-preview-from">↩ {{ replyingTo.SenderName || replyingTo.MessageFrom }}<span *ngIf="isReplyLoading" class="reply-loading-dots"> ...</span></span>
+        <span class="chat-reply-preview-from">↩ {{ replyingTo.MessageFrom === 'Customer' ? (replyingTo.SenderName || replyingTo.MessageFrom) : 'Support' }}<span *ngIf="isReplyLoading" class="reply-loading-dots"> ...</span></span>
         <span class="chat-reply-preview-text">{{ parseMsg(replyingTo.Message || '').text | slice:0:80 }}</span>
       </div>
       <button (click)="cancelReply()" class="chat-reply-cancel-btn" title="Cancel reply" type="button">✕</button>
