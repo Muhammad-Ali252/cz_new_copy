@@ -1215,6 +1215,9 @@
         your bonus balance in your main wallet upon moving —
         <span class="move-hint-amount">${{ bonusRedeemableAmount }}</span>
       </p>
+      <p class="move-hint" *ngIf="redeemPercentageOnBonusWallet === 0">
+        10% of your bonus wallet amount will be moved to your main wallet.
+      </p>
     </div>
     <div class="move-foot">
       <button (click)="closeMoveToWalletModal()" class="rej-back">
@@ -1247,7 +1250,7 @@
       </button>
     </div>
     <div class="move-body">
-      <p class="move-desc">
+      <p class="move-desc" *ngIf="redeemPercentageOnBonusWallet > 0">
         You are moving your bonus balance of
         <strong>${{ integerBonusBalance }}</strong> to your main wallet.
         With the current
@@ -1257,8 +1260,7 @@
         in your main wallet.
       </p>
       <p class="move-desc">
-        <strong>Are you sure you want to move to wallet? This action cannot
-        be undone.</strong>
+        <strong>Are you sure you want to move your bonus balance to your main wallet? This action cannot be undone.</strong>
       </p>
     </div>
     <div class="move-foot">
