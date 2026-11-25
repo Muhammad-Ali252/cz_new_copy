@@ -718,6 +718,17 @@ export class HeaderComponent implements OnInit, OnDestroy {
       current === '/dashboard/slots' ||
       current === '/dashboard/mines' ||
       current === '/dashboard/plinko' ||
+      current === '/dashboard/diamonds-and-mines' ||
+      current === '/dashboard/european-roulette' ||
+      current === '/dashboard/sugar-plinko' ||
+      current === '/dashboard/rocket-dice' ||
+      current === '/dashboard/dark-castle' ||
+      current === '/dashboard/lucky-duck' ||
+      current === '/dashboard/luxury-slots' ||
+      current === '/dashboard/hexa-keno' ||
+      current === '/dashboard/prism-dash' ||
+      current === '/dashboard/shining-diamond' ||
+      current === '/dashboard/luxury-feast' ||
       current === '/check' ||
       current === '/checkpay'
     );

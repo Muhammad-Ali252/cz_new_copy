@@ -274,6 +274,11 @@
   </div>
 </div>
 
+<!-- Special Promo Wheel - a different, admin-configured wheel from the free-spin
+     one above. Always shown here, locked until an active wheel is found for this
+     customer. -->
+<app-promo-wheel [inline]="true"></app-promo-wheel>
+
 <div
   *ngIf="SpinAgainModal"
   class="fixed spinagian inset-0 bg-black/80 flex items-center justify-center"

@@ -1,0 +1,192 @@
+<!-- Popup mode (inline=false): auto-shown once on login/refresh when an active
+     wheel is found, as a small "you've got a free wheel" announcement - NOT the
+     wheel itself (that only lives on its own page, this same component embedded
+     with [inline]="true" there). Its one button sends the customer there and
+     dismisses the announcement. -->
+<div
+  *ngIf="!inline && isOpen"
+  class="fixed inset-0 promo-wheel-announcement-backdrop flex items-center justify-center z-[9999] px-3 sm:px-4 overflow-y-auto"
+  (click)="close()"
+>
+  <div class="promo-wheel-announcement" (click)="$event.stopPropagation()">
+    <button (click)="close()" class="promo-wheel-announcement-close" aria-label="Close">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    <div class="promo-wheel-announcement-icon">🎉</div>
+    <h3 class="promo-wheel-announcement-title">Congrats! You've got a Special Promo Wheel!</h3>
+    <p class="promo-wheel-announcement-text">
+      You've been selected for an exclusive promo wheel. Spin it now for a chance at a wallet credit,
+      bonus credit, or an extra deposit boost!
+    </p>
+
+    <button type="button" (click)="goToWheel()" class="promo-wheel-announcement-btn">
+      Go to Promo Wheel
+    </button>
+  </div>
+</div>
+
+<!-- Inline mode: embedded directly on its own page as a full section mirroring
+     the existing default Spin wheel's own page layout - left info/Spin Now
+     column, center wheel, right status panel - instead of a small popup card.
+     Always rendered, locked (grey wheel, disabled Spin Now) until an active
+     wheel is found. -->
+<div class="promo-wheel-page-wrapper" *ngIf="inline" [class.is-locked]="!isOpen">
+  <main class="promo-wheel-main-shell">
+    <div class="promo-wheel-content">
+      <!-- LEFT SECTION -->
+      <section class="promo-wheel-left-section">
+        <h1 class="promo-wheel-main-title">
+          Special <span class="promo-wheel-accent">Promo Wheel</span>
+        </h1>
+
+        <div class="promo-wheel-info-box promo-wheel-info-box--locked" *ngIf="!isOpen">
+          <svg class="promo-wheel-info-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <p>This exclusive wheel isn't unlocked for your account yet. Keep playing for a chance to be selected!</p>
+        </div>
+
+        <div class="promo-wheel-info-box promo-wheel-info-box--active" *ngIf="isOpen && !result">
+          <p>Special Promo Wheel Active! Spin the wheel now to claim your prize!</p>
+        </div>
+
+        <div class="promo-wheel-info-box promo-wheel-info-box--active" *ngIf="isOpen && result && !isNoWinResult">
+          <p>You won <span class="promo-wheel-accent">{{ result.label }}</span>!</p>
+        </div>
+
+        <div class="promo-wheel-info-box promo-wheel-info-box--active" *ngIf="isOpen && result && isNoWinResult">
+          <p>Better luck next time! No reward this spin.</p>
+        </div>
+
+        <div class="promo-wheel-section-divider"></div>
+
+        <button
+          class="promo-wheel-spin-now-btn"
+          (click)="spin()"
+          [disabled]="isSpinning || !isOpen || !!result"
+        >
+          {{ isSpinning ? 'Spinning...' : result ? 'Already Spun' : 'Spin Now!' }}
+        </button>
+      </section>
+
+      <!-- CENTER SECTION -->
+      <section class="promo-wheel-center-section">
+        <ng-container *ngTemplateOutlet="wheelVisual"></ng-container>
+      </section>
+
+      <!-- RIGHT SECTION -->
+      <section class="promo-wheel-right-section">
+        <div class="promo-wheel-status-panel">
+          <h2 class="promo-wheel-status-title">
+            Promo Wheel <span class="promo-wheel-status-title-muted">History</span>
+          </h2>
+          <div class="promo-wheel-section-divider promo-wheel-section-divider--centered"></div>
+
+          <div class="promo-wheel-history-table">
+            <div class="promo-wheel-history-header">
+              <span>No</span>
+              <span>Win</span>
+              <span>Date</span>
+            </div>
+            <div class="promo-wheel-history-body">
+              <div class="promo-wheel-history-row" *ngFor="let item of history; trackBy: trackByHistoryNo">
+                <span class="promo-wheel-history-no">{{ item.no }}</span>
+                <span class="promo-wheel-history-win">{{ item.win }}</span>
+                <span class="promo-wheel-history-date">{{ item.date | date: 'short' }}</span>
+              </div>
+              <div *ngIf="!history.length" class="promo-wheel-history-empty">
+                No spins yet
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- Shared wheel visual: outer rings, SVG segments, central hub (the spin
+     trigger itself - same structure as components/spinner/spinner.component),
+     and the top pointer. Used by both the popup and the inline blocks above. -->
+<ng-template #wheelVisual>
+  <div class="promo-wheel-spinner-container">
+    <div class="promo-wheel-rings">
+        <div class="promo-wheel-shell-ring">
+          <div class="promo-wheel-wheel" [style.transform]="'rotate(' + rotationDeg + 'deg)'">
+            <svg viewBox="0 0 360 360" class="promo-wheel-svg" *ngIf="isOpen">
+              <g *ngFor="let svgSeg of svgSegmentsData; let i = index; trackBy: trackBySvgSegmentId"
+                [class.promo-wheel-segment-win]="i === highlightedIndex">
+                <path [attr.d]="svgSeg.pathData"
+                  [attr.fill]="i === highlightedIndex ? '#b8881f' : svgSeg.fill"
+                  [style.filter]="i === highlightedIndex ? 'drop-shadow(0 0 10px rgba(0,181,216,0.85))' : ''"
+                  class="promo-wheel-segment" />
+                <g
+                  [attr.transform]="svgSeg.textTransform"
+                  [attr.fill]="i === highlightedIndex ? '#0a0f1d' : svgSeg.textColor"
+                  text-anchor="middle"
+                  dominant-baseline="middle"
+                  font-family="'Barlow Condensed', sans-serif"
+                  font-weight="800"
+                  [attr.font-size]="svgSeg.textLines.length > 1 ? 13 : 22"
+                  class="promo-wheel-segment-text"
+                >
+                  <text *ngFor="let lineObj of svgSeg.textLines; trackBy: trackByIndex" x="0" [attr.y]="lineObj.yOffset">
+                    {{ lineObj.text }}
+                  </text>
+                </g>
+              </g>
+            </svg>
+            <div class="promo-wheel-locked-fill" *ngIf="!isOpen"></div>
+          </div>
+
+          <!-- Central hub - IS the spin trigger, same as the free-spin wheel. -->
+          <div
+            class="promo-wheel-hub"
+            role="button"
+            tabindex="0"
+            (click)="spin()"
+            (keydown.enter)="spin()"
+            (keydown.space)="spin()"
+            [style.cursor]="isSpinning || !isOpen || result ? 'not-allowed' : 'pointer'"
+            [attr.aria-disabled]="isSpinning || !isOpen || result ? true : null"
+          >
+            <div class="promo-wheel-hub__disc">
+              <svg
+                *ngIf="!isOpen"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="promo-wheel-lock-icon"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span *ngIf="isOpen && isSpinning" class="promo-wheel-hub-text promo-wheel-hub-text--spinning">Please Wait</span>
+              <span *ngIf="isOpen && !isSpinning && !result" class="promo-wheel-hub-text promo-wheel-hub-text--ready">Spin</span>
+              <span *ngIf="isOpen && result" class="promo-wheel-hub-text promo-wheel-hub-text--ready">Spun</span>
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <div class="promo-wheel-pointer" [class.wobble]="isSpinning"></div>
+  </div>
+</ng-template>

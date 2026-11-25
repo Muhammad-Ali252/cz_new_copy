@@ -30,12 +30,27 @@ const INSTANT: Record<string, Record<string, Outcome[]>> = {
     numbers: [o('WIN', 2)], high_rollers: [o('WIN', 6)], low_rollers: [o('WIN', 6)],
     both_even: [o('WIN', 3)], both_odd: [o('WIN', 3)],
   },
+  // Reel/payline slots - mirror of InstantGameCatalog.cs's new entries.
+  DARKCASTLE: { DEFAULT: [o('small', 2, 35), o('medium', 3, 24), o('nice', 5, 15), o('great', 10, 10), o('big', 20, 6), o('huge', 40, 3), o('epic', 100, 1)] },
+  LUCKYDUCK: { DEFAULT: [o('small', 2, 30), o('medium', 4, 20), o('nice', 8, 12), o('great', 15, 6), o('big', 40, 2), o('mega', 100, 1)] },
+  LUXURYSLOTS: { DEFAULT: [o('small', 2, 28), o('medium', 5, 18), o('nice', 10, 10), o('great', 20, 5), o('big', 50, 2), o('mega', 120, 1)] },
+  SHININGDIAMOND: { DEFAULT: [o('small', 2, 32), o('medium', 4, 20), o('nice', 8, 12), o('great', 18, 6), o('big', 45, 2), o('mega', 90, 1)] },
+  LUXURYFEAST: { DEFAULT: [o('small', 2, 30), o('medium', 4, 20), o('nice', 7, 12), o('great', 15, 6), o('big', 35, 2), o('mega', 80, 1)] },
+  // Over/under dice - mirror of InstantGameCatalog.cs's ROCKETDICE fair-odds table.
+  ROCKETDICE: {
+    UNDER_3: [o('WIN', 36)], UNDER_4: [o('WIN', 12)], UNDER_5: [o('WIN', 6)], UNDER_6: [o('WIN', 3.6)],
+    UNDER_7: [o('WIN', 2.4)], UNDER_8: [o('WIN', 1.7143)], UNDER_9: [o('WIN', 1.3846)], UNDER_10: [o('WIN', 1.2)], UNDER_11: [o('WIN', 1.0909)],
+    OVER_3: [o('WIN', 1.0909)], OVER_4: [o('WIN', 1.2)], OVER_5: [o('WIN', 1.3846)], OVER_6: [o('WIN', 1.7143)],
+    OVER_7: [o('WIN', 2.4)], OVER_8: [o('WIN', 3.6)], OVER_9: [o('WIN', 6)], OVER_10: [o('WIN', 12)], OVER_11: [o('WIN', 36)],
+    RISK: [o('WIN', 2)],
+  },
 };
 
 // ---- Round games (mirror of GameRoundServices.cs) -------------------------------------------------
 const MINES_TILES = 25;
 const STACK_LEVELS = 15, STACK_SURVIVAL = 90;
 const SPACE_LEVELS = 100, SPACE_SURVIVAL = 85; // no fixed "max altitude" - matches the real backend
+const PRISMDASH_LEVELS = 20, PRISMDASH_SURVIVAL = 66; // mirror of GameRoundServices.cs's PrismDash constants
 const SHOOTER_BULLETS = 6, SHOOTER_PERFECT_BONUS = 1.5;
 const SHOOTER_MULT = [0, 0.002, 0.005, 0.007, 0.02, 0.2, 0.5, 0.7];
 
@@ -117,6 +132,9 @@ export class DemoEngineService {
       case GAME_EP.roulette: return this.roulette(p);
       case GAME_EP.baccarat: return this.baccarat(p);
       case GAME_EP.treasurePick: return this.treasurePick(p);
+      case GAME_EP.europeanRouletteSpin: return this.europeanRoulette(p);
+      case GAME_EP.sugarPlinkoDrop: return this.sugarPlinko(p);
+      case GAME_EP.hexaKenoPlay: return this.hexaKeno(p);
     }
     return this.fail('This action is not available in demo mode.');
   }
@@ -429,13 +447,129 @@ export class DemoEngineService {
     return 0;
   }
 
+  // ---- European Roulette (mirror of EuropeanRouletteServices.cs) ------------------------------
+  // Same proof as the real service: the spin is genuinely uniform (1/37 per pocket, never
+  // steered), and at fair odds (37 / coveredPockets) the expected payout across all 37 pockets is
+  // exactly the amount staked - so scaling the realized payout by DEMO_RTP/100 lands on the
+  // target return without ever touching which pocket comes up.
+  private europeanRoulette(p: any): any {
+    const bets: { numbers: number[]; amount: number }[] = (p?.bets ?? []).filter(
+      (b: any) => Number(b?.amount) > 0 && Array.isArray(b?.numbers) && b.numbers.length > 0,
+    );
+    if (!bets.length) return this.fail('At least one valid bet is required.');
+    const totalStaked = r2(bets.reduce((s, b) => s + Number(b.amount), 0));
+    const err = this.debit(totalStaked);
+    if (err) return err;
+
+    const winningPocket = rnd(37);
+    const fairPayout = bets
+      .filter((b) => b.numbers.includes(winningPocket))
+      .reduce((s, b) => s + Number(b.amount) * (37 / b.numbers.length), 0);
+    const winAmount = r2(fairPayout * (DEMO_RTP / 100));
+    const balance = this.credit(winAmount);
+    return this.ok({ winningPocket, isWin: winAmount > 0, winAmount, totalStaked, currentBalance: balance },
+      winAmount > 0 ? `You won ${winAmount}!` : 'Better luck next time');
+  }
+
+  // ---- Sugar Plinko (mirror of SugarPlinkoServices.cs) ------------------------------------------
+  private static readonly PLINKO_PAYOUTS: Record<number, number[]> = {
+    8: [5, 2.2, 1.3, 0.2, 0.1, 0.2, 1.3, 2.2, 5],
+    9: [7, 2.6, 1.4, 0.3, 0.1, 0.1, 0.3, 1.4, 2.6, 7],
+    10: [9, 3.2, 1.6, 1.2, 0.2, 0.1, 0.2, 1.2, 1.6, 3.2, 9],
+    11: [11, 3.8, 1.9, 1.2, 0.2, 0.1, 0.1, 0.2, 1.2, 1.9, 3.8, 11],
+    12: [14, 4.5, 2.2, 1.3, 0.3, 0.2, 0.1, 0.2, 0.3, 1.3, 2.2, 4.5, 14],
+    13: [17, 5.5, 2.5, 1.4, 0.3, 0.2, 0.1, 0.1, 0.2, 0.3, 1.4, 2.5, 5.5, 17],
+    14: [21, 6.5, 3, 1.5, 1.2, 0.2, 0.1, 0.1, 0.1, 0.2, 1.2, 1.5, 3, 6.5, 21],
+    15: [26, 8, 3.6, 1.8, 1.2, 0.3, 0.2, 0.1, 0.1, 0.2, 0.3, 1.2, 1.8, 3.6, 8, 26],
+    16: [32, 10, 4.2, 2, 1.3, 0.3, 0.2, 0.1, 0.1, 0.1, 0.2, 0.3, 1.3, 2, 4.2, 10, 32],
+  };
+
+  private static binomialWeights(rows: number): number[] {
+    const w: number[] = new Array(rows + 1);
+    let c = 1;
+    for (let k = 0; k <= rows; k++) {
+      w[k] = c;
+      c = (c * (rows - k)) / (k + 1);
+    }
+    const total = w.reduce((a, b) => a + b, 0);
+    return w.map((x) => x / total);
+  }
+
+  private sugarPlinko(p: any): any {
+    const bet = r2(Number(p?.betAmount));
+    const rows = Number(p?.rows);
+    const payouts = DemoEngineService.PLINKO_PAYOUTS[rows];
+    if (!payouts) return this.fail('Rows must be between 8 and 16.');
+    const err = this.debit(bet);
+    if (err) return err;
+
+    const weights = DemoEngineService.binomialWeights(rows);
+    const naturalRtp = weights.reduce((s, w, k) => s + w * payouts[k], 0);
+    const scale = naturalRtp > 0 ? (DEMO_RTP / 100) / naturalRtp : 0;
+
+    let pick = Math.random();
+    let running = 0, bucket = weights.length - 1;
+    for (let k = 0; k < weights.length; k++) { running += weights[k]; if (pick < running) { bucket = k; break; } }
+
+    const multiplier = r4(payouts[bucket] * scale);
+    const payoutAmount = r2(bet * multiplier);
+    const balance = this.credit(payoutAmount);
+    return this.ok({ bucket, rows, multiplier, isWin: payoutAmount > bet, payoutAmount, currentBalance: balance },
+      payoutAmount >= bet ? `You won ${payoutAmount}!` : 'Better luck next time');
+  }
+
+  // ---- Hexa Keno (mirror of HexaKenoServices.cs) -------------------------------------------------
+  private static readonly KENO_PAYTABLE: Record<number, Record<number, number>> = {
+    1: { 1: 2.6 }, 2: { 2: 10.8 }, 3: { 2: 1, 3: 36.8 }, 4: { 2: 1, 3: 3, 4: 100 },
+    5: { 3: 1, 4: 12, 5: 650 }, 6: { 3: 1, 4: 4.5, 5: 50, 6: 1800 },
+    7: { 3: 1, 4: 2, 5: 12, 6: 110, 7: 7500 }, 8: { 4: 2, 5: 8, 6: 60, 7: 700, 8: 19000 },
+    9: { 4: 1, 5: 4, 6: 30, 7: 220, 8: 2000, 9: 50000 },
+    10: { 5: 2, 6: 20, 7: 100, 8: 900, 9: 5000, 10: 30000 },
+  };
+
+  private static comb(n: number, k: number): number {
+    if (k < 0 || k > n) return 0;
+    k = Math.min(k, n - k);
+    let result = 1;
+    for (let i = 0; i < k; i++) result = (result * (n - i)) / (i + 1);
+    return result;
+  }
+
+  private hexaKeno(p: any): any {
+    const bet = r2(Number(p?.betAmount));
+    const spots = Number(p?.spots);
+    const payouts = DemoEngineService.KENO_PAYTABLE[spots];
+    if (!payouts) return this.fail('Spots must be between 1 and 10.');
+    const err = this.debit(bet);
+    if (err) return err;
+
+    const pool = DemoEngineService.comb(80, 20);
+    const probs: number[] = [];
+    for (let k = 0; k <= spots; k++) {
+      const misses = 20 - k;
+      probs[k] = misses < 0 || misses > 80 - spots ? 0 : (DemoEngineService.comb(spots, k) * DemoEngineService.comb(80 - spots, misses)) / pool;
+    }
+    const naturalRtp = probs.reduce((s, pr, k) => s + pr * (payouts[k] ?? 0), 0);
+    const scale = naturalRtp > 0 ? (DEMO_RTP / 100) / naturalRtp : 0;
+
+    let pick = Math.random();
+    let running = 0, hits = probs.length - 1;
+    for (let k = 0; k < probs.length; k++) { running += probs[k]; if (pick < running) { hits = k; break; } }
+
+    const multiplier = r4((payouts[hits] ?? 0) * scale);
+    const payoutAmount = r2(bet * multiplier);
+    const balance = this.credit(payoutAmount);
+    return this.ok({ spots, hits, multiplier, isWin: payoutAmount > 0, payoutAmount, currentBalance: balance },
+      payoutAmount > 0 ? `You won ${payoutAmount}!` : 'Better luck next time');
+  }
+
   // ==============================================================================================
   // round games: Mines, Stack Builder, Space Hunt, Lucky Trigger
   // ==============================================================================================
   private survivalFor(gameCode: string): { levels: number; survival: number } {
-    return gameCode === 'SPACEHUNT'
-      ? { levels: SPACE_LEVELS, survival: Math.min(99, SPACE_SURVIVAL + DEMO_SURVIVAL_BONUS) }
-      : { levels: STACK_LEVELS, survival: Math.min(99, STACK_SURVIVAL + DEMO_SURVIVAL_BONUS) };
+    if (gameCode === 'SPACEHUNT') return { levels: SPACE_LEVELS, survival: Math.min(99, SPACE_SURVIVAL + DEMO_SURVIVAL_BONUS) };
+    if (gameCode === 'PRISMDASH') return { levels: PRISMDASH_LEVELS, survival: Math.min(99, PRISMDASH_SURVIVAL + DEMO_SURVIVAL_BONUS) };
+    return { levels: STACK_LEVELS, survival: Math.min(99, STACK_SURVIVAL + DEMO_SURVIVAL_BONUS) };
   }
 
   private fairSeq(survival: number, levels: number): number {
@@ -482,8 +616,8 @@ export class DemoEngineService {
   private startRound(p: any): any {
     const gameCode = String(p?.gameCode || '').toUpperCase();
     const bet = r2(Number(p?.betAmount));
-    const kind: RoundKind | null = gameCode === 'MINES' ? 'grid' : gameCode === 'LUCKYTRIGGER' ? 'shooter'
-      : gameCode === 'STACKBUILDER' || gameCode === 'SPACEHUNT' ? 'seq' : null;
+    const kind: RoundKind | null = gameCode === 'MINES' || gameCode === 'DIAMONDSANDMINES' ? 'grid' : gameCode === 'LUCKYTRIGGER' ? 'shooter'
+      : gameCode === 'STACKBUILDER' || gameCode === 'SPACEHUNT' || gameCode === 'PRISMDASH' ? 'seq' : null;
     if (!kind) return this.fail(`${gameCode} is not a round-based game.`);
     const mineCount = Number(p?.mineCount);
     if (kind === 'grid' && !(mineCount >= 1 && mineCount <= MINES_TILES - 1)) return this.fail(`MineCount must be between 1 and ${MINES_TILES - 1}.`);

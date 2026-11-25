@@ -1,0 +1,419 @@
+<div id="wrap" #wrapEl (pointerdown)="onWrapPointerDown($event)" (contextmenu)="$event.preventDefault()">
+  <app-game-back-button gameCode="PRISMDASH"></app-game-back-button>
+  <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="PRISMDASH" gameName="Prism Dash"
+                          [customerId]="customerId" (balanceChanged)="balance.set($event)"></app-game-wallet-panel>
+
+  <!-- Persistent Top HUD Bar -->
+  <header class="topbar">
+    <div class="wallet-group">
+      <div class="pill wallet" aria-label="Wallet balance">
+        <span class="coin-dot" aria-hidden="true"></span>
+        <span class="pill-label">BAL</span>
+        <b class="num">{{ balance().toLocaleString() }}</b>
+      </div>
+      @if (state() === 'play' || state() === 'dying' || state() === 'paused') {
+        <div class="pill stake">
+          <span class="pill-label">BET</span>
+          <b class="num">{{ activeBet().toLocaleString() }}</b>
+        </div>
+      }
+      @if (balance() < minBet && (state() === 'menu' || state() === 'over')) {
+        <span class="pill refill-pill">Insufficient Balance</span>
+      }
+    </div>
+
+    @if (state() === 'play' || state() === 'dying' || state() === 'paused') {
+      <div
+        class="pill live-mult"
+        [class.gate-open]="gateWindowOpen()"
+        [class.hot]="!gateWindowOpen() && nextGateMult() >= 2.2"
+        [class.fire]="!gateWindowOpen() && nextGateMult() >= 5">
+        @if (gateWindowOpen()) {
+          <span class="gate-dot" aria-hidden="true"></span>
+          <span class="pill-label">GATE {{ gatesPassed() }}</span>
+          <b class="num">{{ liveMultiplier().toFixed(2) }}x</b>
+          <span class="gate-time num">{{ gateWindowLeft().toFixed(1) }}s</span>
+        } @else {
+          <span class="pill-label">GATE {{ gatesPassed() + 1 }}</span>
+          <b class="num">{{ nextGateMult().toFixed(2) }}x</b>
+          <span class="gate-prog num">{{ obsClearedInCycle() }}/{{ obstaclesPerGate }}</span>
+        }
+        @if (autoCashoutEnabled()) {
+          <span class="auto-tag">AUTO {{ autoCashoutTarget().toFixed(2) }}x</span>
+        }
+      </div>
+    }
+
+    <div class="hb">
+      <button
+        type="button"
+        class="ib"
+        id="muteBtn"
+        [attr.aria-label]="muted() ? 'Unmute sound' : 'Mute sound'"
+        [attr.aria-pressed]="muted()"
+        (click)="toggleMute()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9z" />
+          @if (!muted()) {
+            <path id="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+          } @else {
+            <path d="M16 9l5 6M21 9l-5 6" />
+          }
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="ib"
+        id="pauseBtn"
+        aria-label="Pause"
+        [disabled]="state() !== 'play' && state() !== 'paused'"
+        (click)="togglePause()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          @if (state() === 'paused') {
+            <path d="M8 5l11 7-11 7z" />
+          } @else {
+            <path d="M9 5v14M15 5v14" />
+          }
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Center Stage -->
+  <div id="stageArea" #stageArea>
+    <div id="stage">
+      <canvas #gameCanvas id="c" width="640" height="360" aria-label="Prism Dash game"></canvas>
+
+      <!-- Floating Cash-Out Gate Button for Desktop & Landscape -->
+      @if (state() === 'play') {
+        <div class="floating-cashout">
+          <button
+            type="button"
+            class="cashout-btn"
+            [class.ready]="canCashOut()"
+            [disabled]="!canCashOut()"
+            (pointerdown)="onCashOutPointerDown($event)"
+            (click)="cashOut(false)">
+            @if (canCashOut()) {
+              <span class="co-fill" [style.transform]="'scaleX(' + gateWindowRatio() + ')'"></span>
+              <span class="co-title">CASH OUT</span>
+              <span class="co-val num">{{ livePayout().toLocaleString() }}</span>
+              <span class="co-mult num">{{ liveMultiplier().toFixed(2) }}x</span>
+              <span class="co-timer num">{{ gateWindowLeft().toFixed(1) }}s</span>
+              <kbd class="co-key">C</kbd>
+            } @else {
+              <span class="co-lock">GATE {{ gatesPassed() + 1 }} LOCKED</span>
+              <span class="co-mult num">{{ nextGateMult().toFixed(2) }}x</span>
+              <span class="co-rem num">{{ obstaclesToNextGate() }} LEFT</span>
+            }
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Portrait Mobile Ergonomic Control Deck -->
+  <div class="mobile-deck" [class.active]="state() === 'play'">
+    <button
+      type="button"
+      class="touch-btn slide-btn"
+      [disabled]="state() !== 'play'"
+      (pointerdown)="onSlideBtnDown($event)"
+      (pointerup)="onSlideBtnUp($event)"
+      (pointercancel)="onSlideBtnUp($event)"
+      (pointerleave)="onSlideBtnUp($event)">
+      <span class="tb-icon">&darr;</span>
+      <span>SLIDE</span>
+    </button>
+
+    <button
+      type="button"
+      class="touch-btn cashout-deck-btn"
+      [class.ready]="canCashOut() && state() === 'play'"
+      [disabled]="state() !== 'play' || !canCashOut()"
+      (pointerdown)="onCashOutPointerDown($event)"
+      (click)="cashOut(false)">
+      @if (state() === 'play' && canCashOut()) {
+        <span class="cd-fill" [style.transform]="'scaleX(' + gateWindowRatio() + ')'"></span>
+        <span class="cd-label">CASH OUT · {{ gateWindowLeft().toFixed(1) }}s</span>
+        <b class="cd-val num">{{ livePayout().toLocaleString() }}</b>
+        <small class="cd-mult num">{{ liveMultiplier().toFixed(2) }}x</small>
+      } @else {
+        <span class="cd-label">GATE {{ gatesPassed() + 1 }} LOCKED</span>
+        <b class="cd-val num locked-val">{{ nextGateMult().toFixed(2) }}x</b>
+        <small class="cd-mult num">{{ obstaclesToNextGate() }} obs left</small>
+      }
+    </button>
+
+    <button
+      type="button"
+      class="touch-btn jump-btn"
+      [disabled]="state() !== 'play'"
+      (pointerdown)="onJumpBtnDown($event)"
+      (pointerup)="onJumpBtnUp($event)"
+      (pointercancel)="onJumpBtnUp($event)">
+      <span class="tb-icon">&uarr;</span>
+      <span>JUMP</span>
+    </button>
+  </div>
+
+  <!-- MENU OVERLAY -->
+  <div id="menu" class="ov" [hidden]="state() !== 'menu'">
+    <div class="ov-card">
+      <h1 id="title" aria-label="Prism Dash">
+        @for (ch of titleChars; track $index) {
+          <span [style.color]="ch.color">{{ ch.char }}</span>
+        }
+      </h1>
+      <p class="sub">
+        Clear {{ obstaclesPerGate }} obstacles to open each <b>Cash-Out Gate</b> (1.5x &rarr; 2.2x &rarr; 3.4x &rarr; 5.2x+).
+        Miss the gate window and survive to the next!
+      </p>
+
+      @if (history().length > 0) {
+        <div class="history-strip" aria-label="Recent rounds">
+          @for (item of history(); track item.id) {
+            <span class="h-pill" [class.win]="item.outcome === 'win'" [class.crash]="item.outcome === 'crash'">
+              {{ item.outcome === 'win' ? '+' + item.mult.toFixed(2) + 'x' : '✕ G' + item.gates }}
+            </span>
+          }
+        </div>
+      }
+
+      <!-- Betting Panel -->
+      <section class="bet-card" aria-label="Bet controls">
+        <div class="bet-head">
+          <span>BET AMOUNT</span>
+          <span class="bet-bal num">Balance: <b>{{ balance().toLocaleString() }}</b></span>
+        </div>
+
+        <div class="bet-input-row">
+          <button type="button" class="mini-btn" (click)="adjustBet(-10)" [disabled]="betAmount() <= minBet">−</button>
+          <input
+            type="number"
+            class="bet-input num"
+            inputmode="numeric"
+            [min]="minBet"
+            [max]="maxAllowedBet()"
+            [value]="betAmount()"
+            (input)="onBetInput($event)"
+            (blur)="normalizeBet()"
+            aria-label="Bet amount" />
+          <button type="button" class="mini-btn" (click)="adjustBet(10)" [disabled]="betAmount() >= maxAllowedBet()">+</button>
+          <button type="button" class="mini-btn" (click)="halveBet()">&frac12;</button>
+          <button type="button" class="mini-btn" (click)="doubleBet()">2&times;</button>
+          <button type="button" class="mini-btn accent" (click)="setMaxBet()">MAX</button>
+        </div>
+
+        <div class="chip-row">
+          @for (chip of quickChips; track chip) {
+            <button
+              type="button"
+              class="chip"
+              [class.selected]="betAmount() === chip"
+              [disabled]="chip > balance()"
+              (click)="setBet(chip)">
+              {{ chip }}
+            </button>
+          }
+        </div>
+
+        <div class="auto-row">
+          <span class="auto-lbl">AUTO GATE CASH-OUT</span>
+          <div class="auto-chips">
+            <button
+              type="button"
+              class="chip sm"
+              [class.selected]="!autoCashoutEnabled()"
+              (click)="setAutoCashout(null)">
+              OFF
+            </button>
+            @for (preset of autoPresets; track preset) {
+              <button
+                type="button"
+                class="chip sm"
+                [class.selected]="autoCashoutEnabled() && autoCashoutTarget() === preset"
+                (click)="setAutoCashout(preset)">
+                {{ preset }}x
+              </button>
+            }
+            @if (autoCashoutEnabled()) {
+              <input
+                type="number"
+                class="auto-input num"
+                inputmode="decimal"
+                step="0.25"
+                min="1.5"
+                max="50"
+                [value]="autoCashoutTarget()"
+                (input)="onAutoInput($event)"
+                (blur)="normalizeAuto()"
+                aria-label="Custom auto cash-out multiplier" />
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Skins -->
+      <div class="skins" id="skins" role="radiogroup" aria-label="Runner colour">
+        @for (s of skins; track s.name; let i = $index) {
+          <button
+            type="button"
+            class="skin"
+            role="radio"
+            [style.--c]="s.c"
+            [disabled]="s.need > totalGems()"
+            [attr.aria-checked]="i === skinIdx()"
+            [attr.aria-label]="s.name + (s.need > totalGems() ? ' (locked, ' + s.need + ' gems)' : '')"
+            (click)="selectSkin(i)">
+            <i></i>
+            @if (s.need > totalGems()) {
+              <small>{{ s.need }} gems</small>
+            }
+          </button>
+        }
+      </div>
+
+      <!-- Primary Action -->
+      <div class="row">
+        @if (balance() < minBet) {
+          <button type="button" class="btn gold" disabled>Insufficient Balance</button>
+        } @else {
+          <button type="button" class="btn" id="play" [disabled]="!canStartBet()" (click)="start()">
+            Bet {{ betAmount().toLocaleString() }} &amp; Play
+          </button>
+        }
+      </div>
+
+      <p class="keys">
+        <b>Space / &uarr;</b> jump (x2) &middot; <b>&darr;</b> slide &middot; <b>C</b> cash out at open gate &middot;
+        Touch: buttons or tap right to jump, hold left to slide
+      </p>
+      <p class="best" id="bestline">
+        Best {{ best() }} &middot; {{ bestDist() }} m &middot; {{ totalGems() }} gems &middot; Best Cash-Out {{ bestMult().toFixed(2) }}x
+      </p>
+    </div>
+  </div>
+
+  <!-- GAME OVER / CASHED OUT OVERLAY -->
+  <div id="over" class="ov" [hidden]="state() !== 'over'">
+    <div class="ov-card" [class.win-card]="lastOutcome() === 'win'" [class.crash-card]="lastOutcome() === 'crash'">
+      @if (lastOutcome() === 'win') {
+        <span class="outcome-badge win">
+          {{ lastAutoTriggered() ? 'Auto Gate ' + lastGates() + ' Cash-Out' : 'Gate ' + lastGates() + ' Cashed Out' }}
+        </span>
+        <h2 class="win-title">You Won!</h2>
+        <div class="big win-num">+{{ lastPayout().toLocaleString() }}</div>
+        <p class="profit-line">
+          Multiplier <b>{{ lastMultiplier().toFixed(2) }}x</b> &middot; Net Profit
+          <b class="pos">+{{ lastProfit().toLocaleString() }}</b>
+        </p>
+      } @else {
+        <span class="outcome-badge crash">Bet Lost</span>
+        <h2>Crashed</h2>
+        <div class="big crash-num">−{{ lastBet().toLocaleString() }}</div>
+        <p class="profit-line">
+          @if (lastGates() > 0) {
+            Passed <b>Gate {{ lastGates() }}</b> ({{ lastMultiplier().toFixed(2) }}x skipped)
+          } @else {
+            Fell before <b>Gate 1</b> (1.50x)
+          }
+        </p>
+      }
+
+      @if (lastIsBest() && lastScore() > 0) {
+        <span class="tag" id="oNew">New best score</span>
+      }
+
+      <div class="stats">
+        <div><b id="oScore">{{ lastScore() }}</b><span>Score</span></div>
+        <div><b id="oDist">{{ lastDist() }}</b><span>Metres</span></div>
+        <div><b id="oGems">{{ lastGems() }}</b><span>Gems</span></div>
+        <div><b id="oBest">{{ best() }}</b><span>Best</span></div>
+      </div>
+
+      @if (lastUnlocked().length > 0) {
+        <p class="note" id="oUnlock">New runner unlocked: {{ lastUnlocked().join(', ') }}</p>
+      }
+
+      @if (history().length > 0) {
+        <div class="history-strip">
+          @for (item of history(); track item.id) {
+            <span class="h-pill" [class.win]="item.outcome === 'win'" [class.crash]="item.outcome === 'crash'">
+              {{ item.outcome === 'win' ? '+' + item.mult.toFixed(2) + 'x' : '✕ G' + item.gates }}
+            </span>
+          }
+        </div>
+      }
+
+      <!-- Quick Re-Bet Strip -->
+      <div class="quick-rebet">
+        <span class="qr-bal num">Bal: <b>{{ balance().toLocaleString() }}</b></span>
+        <div class="qr-controls">
+          <button type="button" class="mini-btn" (click)="halveBet()">&frac12;</button>
+          <input
+            type="number"
+            class="bet-input sm num"
+            inputmode="numeric"
+            [min]="minBet"
+            [max]="maxAllowedBet()"
+            [value]="betAmount()"
+            (input)="onBetInput($event)"
+            (blur)="normalizeBet()"
+            aria-label="Next bet amount" />
+          <button type="button" class="mini-btn" (click)="doubleBet()">2&times;</button>
+          <button type="button" class="mini-btn accent" (click)="setMaxBet()">MAX</button>
+        </div>
+      </div>
+
+      <div class="skins compact" id="skins2" role="radiogroup" aria-label="Runner colour">
+        @for (s of skins; track s.name; let i = $index) {
+          <button
+            type="button"
+            class="skin"
+            role="radio"
+            [style.--c]="s.c"
+            [disabled]="s.need > totalGems()"
+            [attr.aria-checked]="i === skinIdx()"
+            [attr.aria-label]="s.name + (s.need > totalGems() ? ' (locked, ' + s.need + ' gems)' : '')"
+            (click)="selectSkin(i)">
+            <i></i>
+            @if (s.need > totalGems()) {
+              <small>{{ s.need }} gems</small>
+            }
+          </button>
+        }
+      </div>
+
+      <div class="row">
+        @if (balance() < minBet) {
+          <button type="button" class="btn gold" disabled>Insufficient Balance</button>
+        } @else {
+          <button type="button" class="btn" id="again" [disabled]="!canStartBet()" (click)="start()">
+            Bet {{ betAmount().toLocaleString() }} &amp; Run Again
+          </button>
+        }
+        <button type="button" class="btn ghost" id="tomenu" (click)="toMenu()">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSED OVERLAY -->
+  <div id="paused" class="ov" [hidden]="state() !== 'paused'">
+    <div class="ov-card compact-card">
+      <h2>Paused</h2>
+      <p class="sub">
+        Active Bet: <b class="num">{{ activeBet().toLocaleString() }}</b> &middot;
+        @if (gateWindowOpen()) {
+          Gate {{ gatesPassed() }} Open: <b class="num">{{ liveMultiplier().toFixed(2) }}x</b>
+        } @else {
+          Next Gate {{ gatesPassed() + 1 }}: <b class="num">{{ nextGateMult().toFixed(2) }}x</b> ({{ obstaclesToNextGate() }} left)
+        }
+      </p>
+      <div class="row">
+        <button type="button" class="btn" id="resume" (click)="resume()">Resume</button>
+        <button type="button" class="btn ghost danger" id="quit" (click)="quitRun()">Quit (Forfeit Bet)</button>
+      </div>
+    </div>
+  </div>
+</div>

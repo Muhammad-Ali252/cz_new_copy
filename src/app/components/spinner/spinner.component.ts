@@ -31,13 +31,14 @@ import { ionDiamond } from '@ng-icons/ionicons';
 import { hugeMoneyBag02 } from '@ng-icons/huge-icons';
 import { UtilsService } from '../../Services/utils.service';
 import { firstValueFrom } from 'rxjs';
+import { PromoWheelComponent } from '../../common/promo-wheel/promo-wheel.component';
 
 @Component({
   selector: 'app-spinner',
   standalone: true,
   templateUrl: './spinner.component.html',
   styleUrls: ['./spinner.component.scss'],
-  imports: [CommonModule, FontAwesomeModule, NgIcon],
+  imports: [CommonModule, FontAwesomeModule, NgIcon, PromoWheelComponent],
   viewProviders: [
     provideIcons({
       heroUsers,

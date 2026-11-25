@@ -91,6 +91,29 @@ export class GameEngineApiService {
     return this.api.PostCallWithToken({ customerId, gameCode, betAmount, betType }, GAME_EP.instantBet);
   }
 
+  // ---------- European Roulette / Sugar Plinko / Hexa Keno (api/NewCasualGames) ----------
+
+  // bets: each entry is { numbers: number[] (0-36 pockets covered), amount }. Resolves to
+  // { winningPocket, isWin, winAmount, totalStaked, currentBalance } - see EuropeanRouletteServices.Spin.
+  spinEuropeanRoulette(customerId: string, bets: { numbers: number[]; amount: number }[]): Observable<any> {
+    return this.api.PostCallWithToken(
+      { customerId, bets: bets.map((b) => ({ numbers: b.numbers, amount: b.amount })) },
+      GAME_EP.europeanRouletteSpin,
+    );
+  }
+
+  // Resolves to { bucket, rows, multiplier, isWin, payoutAmount, currentBalance } - see SugarPlinkoServices.Drop.
+  dropSugarPlinko(customerId: string, betAmount: number, rows: number): Observable<any> {
+    return this.api.PostCallWithToken({ customerId, betAmount, rows }, GAME_EP.sugarPlinkoDrop);
+  }
+
+  // Resolves to { spots, hits, multiplier, isWin, payoutAmount, currentBalance } - see HexaKenoServices.Play.
+  // Only the spot COUNT is sent - which specific numbers the player picked never leaves the
+  // client, the server only needs to know how many to run the real hypergeometric draw.
+  playHexaKeno(customerId: string, betAmount: number, spots: number): Observable<any> {
+    return this.api.PostCallWithToken({ customerId, betAmount, spots }, GAME_EP.hexaKenoPlay);
+  }
+
   // ---------- Aviator (api/Aviator) ----------
 
   getCurrentAviatorRound(): Observable<any> {

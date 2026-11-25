@@ -1,0 +1,209 @@
+<div class="game flex flex-col text-amber-50 select-none">
+  <app-game-back-button gameCode="HEXAKENO"></app-game-back-button>
+  <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="HEXAKENO" gameName="Hexa Keno"
+                          [customerId]="customerId" (balanceChanged)="balance.set($event)"></app-game-wallet-panel>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1 class="title">HEXA KENO</h1>
+      <button type="button" class="info-btn" aria-label="How to play" (click)="openInfo()">i</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">Balance</span>
+        <span class="stat-value">{{ money(balance()) }}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Bet</span>
+        <span class="stat-value">{{ money(bet()) }}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Spots</span>
+        <span class="stat-value">{{ spots() }}/{{ maxSpots }}</span>
+      </div>
+      <div class="stat" [class.stat-win]="lastWin() > 0">
+        <span class="stat-label">Win</span>
+        <span class="stat-value">{{ money(lastWin()) }}</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="board-stage">
+      <div class="board-wrap">
+        <div class="frame">
+          <div class="side side-left">
+            @for (ch of sideLetters; track $index) {
+              <span>{{ ch }}</span>
+            }
+          </div>
+          <div class="side side-right">
+            @for (ch of sideLetters; track $index) {
+              <span>{{ ch }}</span>
+            }
+          </div>
+
+          <div class="board">
+            @for (l of boardLetters; track $index) {
+              <span class="board-letter" [style.left.%]="l.left" [style.top.%]="l.top">{{ l.ch }}</span>
+            }
+
+            @for (cell of cells; track cell.n) {
+              <button
+                type="button"
+                class="cell"
+                [attr.data-state]="states()[cell.n]"
+                [attr.aria-pressed]="states()[cell.n] === 'picked' || states()[cell.n] === 'hit'"
+                [attr.aria-label]="'Number ' + cell.n"
+                [disabled]="drawing()"
+                [style.left.%]="cell.left"
+                [style.top.%]="cell.top"
+                (click)="toggle(cell.n)"
+              >
+                <span class="cell-edge"></span>
+                <span class="cell-face"></span>
+                <span class="cell-num">{{ cell.n }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="deck">
+      <div class="panel message" [class.message-win]="lastWin() > 0" aria-live="polite">
+        {{ message() }}
+      </div>
+
+      <div class="panel pay-panel">
+        <div class="section-head">
+          <span>Pays @if (spots() > 0) { &middot; {{ spots() }} spot{{ spots() > 1 ? 's' : '' }} }</span>
+          <span class="pay-cols">Odds &middot; Pays</span>
+        </div>
+        @if (payRows().length) {
+          <div class="pay-list">
+            @for (row of payRows(); track row.hits) {
+              <div class="pay-item" [class.pay-active]="roundDone() && row.hits === hits()">
+                <span class="pay-hits">{{ row.hits }}<span class="pay-unit"> hit{{ row.hits > 1 ? 's' : '' }}</span></span>
+                <span class="pay-mult">{{ row.mult }}x</span>
+                <span class="pay-val pay-full">{{ money(row.pay) }}</span>
+                <span class="pay-val pay-short">{{ shortMoney(row.pay) }}</span>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="pay-empty">Select 1–10 numbers to see payouts.</p>
+        }
+      </div>
+
+      <div class="panel drawn-panel">
+        <div class="section-head">
+          <span>Drawn {{ drawn().length }}/20</span>
+          <span>Hits {{ hits() }}</span>
+        </div>
+        <div class="balls">
+          @for (i of ballSlots; track i) {
+            @let n = drawn()[i];
+            <span class="ball" [class.ball-on]="n" [class.ball-hit]="n && picks().has(n)">
+              {{ n ?? '' }}
+            </span>
+          }
+        </div>
+      </div>
+
+      <div class="panel controls">
+        <div class="ctrl-top">
+          <div class="bet-row">
+            <button
+              type="button"
+              class="btn btn-step"
+              aria-label="Lower bet"
+              [disabled]="drawing() || bet() <= minBet"
+              (click)="changeBet(-1)"
+            >
+              &minus;
+            </button>
+            <div class="bet-box">
+              <span class="stat-label">Bet</span>
+              <input
+                type="number"
+                step="1"
+                [min]="minBet"
+                [max]="maxBet"
+                [value]="bet()"
+                [disabled]="drawing()"
+                (change)="setBet($any($event.target).valueAsNumber)"
+                aria-label="Bet amount"
+                class="bet-val bet-input-field" />
+            </div>
+            <button
+              type="button"
+              class="btn btn-step"
+              aria-label="Raise bet"
+              [disabled]="drawing() || bet() >= maxBet"
+              (click)="changeBet(1)"
+            >
+              +
+            </button>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-act" [disabled]="drawing()" (click)="quickPick()">Quick Pick</button>
+            <button type="button" class="btn btn-act" [disabled]="drawing() || spots() === 0" (click)="clear()">Clear</button>
+          </div>
+        </div>
+
+        @if (broke()) {
+          <button type="button" class="btn btn-play" disabled>Insufficient Balance</button>
+        } @else {
+          <button type="button" class="btn btn-play" [disabled]="!canPlay()" (click)="play()">
+            {{ drawing() ? 'Drawing...' : 'Play' }}
+          </button>
+        }
+      </div>
+    </aside>
+  </main>
+
+  @if (showInfo()) {
+    <div class="overlay" (click)="closeInfo()">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="info-title"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="flex items-center justify-between gap-3 border-b border-amber-300/20 pb-2.5">
+          <h2 id="info-title" class="title text-xl sm:text-2xl">How to Play</h2>
+          <button type="button" class="btn btn-close" aria-label="Close" (click)="closeInfo()">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <ol class="steps">
+            <li>Choose your bet with <b>&minus;</b> and <b>+</b>. Bets go from {{ money(minBet) }} to {{ money(maxBet) }} per game.</li>
+            <li>Tap 1 to 10 numbers on the board, or press <b>Quick Pick</b> to get random ones. Tap a number again to remove it.</li>
+            <li>Press <b>Play</b> (or Enter on a keyboard). Your bet is taken from your balance and 20 numbers are drawn out of 80.</li>
+            <li>Every drawn number that matches one of yours is a <b>hit</b>. The more hits you get, the bigger the payout.</li>
+            <li>Your numbers stay on the board, so you can press Play again with the same picks or change them.</li>
+          </ol>
+
+          <h3 class="modal-heading">Board colours</h3>
+          <div class="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
+            <span class="legend"><i class="dot dot-idle"></i>Open</span>
+            <span class="legend"><i class="dot dot-picked"></i>Your pick</span>
+            <span class="legend"><i class="dot dot-drawn"></i>Drawn</span>
+            <span class="legend"><i class="dot dot-hit"></i>Hit</span>
+          </div>
+
+          <h3 class="modal-heading">Payouts</h3>
+          <p>
+            Wins are paid as a multiple of your bet, depending on how many numbers you picked and how many of
+            them were hit. The <b>Pays</b> table updates as you pick, showing what you can win at your current bet.
+            If you don't reach a paying number of hits, the bet is lost.
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+</div>

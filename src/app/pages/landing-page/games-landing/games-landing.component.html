@@ -90,11 +90,14 @@
               </div>
 
               <div class="relative z-20 h-full flex items-center justify-center">
-                <img
-                  [src]="game.image"
-                  [alt]="game.name"
-                  class="max-w-[80%] max-h-[80%] object-contain transition-all duration-500 game-card-logo"
-                />
+                <app-auto-transparent-img *ngIf="isWideLogo(game.image); else gcLogo1" [src]="game.image" [alt]="game.name" imgClass="max-w-[80%] max-h-[80%] object-contain transition-all duration-500 game-card-logo"></app-auto-transparent-img>
+                <ng-template #gcLogo1>
+                  <img
+                    [src]="game.image"
+                    [alt]="game.name"
+                    class="max-w-[80%] max-h-[80%] object-contain transition-all duration-500 game-card-logo"
+                  />
+                </ng-template>
               </div>
             </div>
           </div>
@@ -216,11 +219,14 @@
               class="flex-1 flex items-center justify-center w-full"
               style="height: 0px"
             >
-              <img
-                [src]="game.image"
-                [alt]="game.name"
-                class="max-w-[85%] max-h-[150px] object-contain transition-all duration-500 game-card-logo"
-              />
+              <app-auto-transparent-img *ngIf="isWideLogo(game.image); else gcLogo2" [src]="game.image" [alt]="game.name" imgClass="max-w-[85%] max-h-[150px] object-contain transition-all duration-500 game-card-logo"></app-auto-transparent-img>
+              <ng-template #gcLogo2>
+                <img
+                  [src]="game.image"
+                  [alt]="game.name"
+                  class="max-w-[85%] max-h-[150px] object-contain transition-all duration-500 game-card-logo"
+                />
+              </ng-template>
               <!-- animate-flip-on-hover animate-continuous-flip -->
             </div>
 
@@ -403,12 +409,15 @@
               </div>
 
               <div class="flex-1 flex items-center justify-center w-full">
-                <img [src]="game.image" [alt]="game.name" class="max-w-[80%]
-                       max-h-[120px]
-                       object-contain
-                       transition-all
-                       duration-500
-                       group-hover:scale-110" />
+                <app-auto-transparent-img *ngIf="isWideLogo(game.image); else gcLogo3" [src]="game.image" [alt]="game.name" imgClass="max-w-[80%] max-h-[120px] object-contain transition-all duration-500 group-hover:scale-110"></app-auto-transparent-img>
+                <ng-template #gcLogo3>
+                  <img [src]="game.image" [alt]="game.name" class="max-w-[80%]
+                         max-h-[120px]
+                         object-contain
+                         transition-all
+                         duration-500
+                         group-hover:scale-110" />
+                </ng-template>
               </div>
 
               <div class="relative
@@ -450,7 +459,10 @@
       <div class="quick-game-hover-preview pointer-events-none absolute left-1/2 bottom-[calc(100%+10px)] -translate-x-1/2 w-[150%] opacity-0 scale-90 origin-bottom transition-all duration-300 z-40">
         <div class="relative rounded-[14px] overflow-hidden bg-[#111827] p-[2px]" [ngStyle]="{ background: 'linear-gradient(155deg, rgba(255,255,255,.55) 0%,' + game.bgclr + ' 16%, rgba(10,31,51,.92) 55%,' + game.color3 + ' 86%, rgba(255,255,255,.2) 100%)' }">
           <div class="relative rounded-[12px] overflow-hidden bg-[#111827] aspect-[190/225] flex items-center justify-center" [ngStyle]="{ background: 'linear-gradient(160deg,' + game.bgclr + ' 0%,' + game.color2 + ' 42%,' + game.color3 + ' 88%)' }">
-            <img [src]="game.image" [alt]="game.name" class="max-w-[75%] max-h-[75%] object-contain" />
+            <app-auto-transparent-img *ngIf="isWideLogo(game.image); else gcLogo4" [src]="game.image" [alt]="game.name" imgClass="max-w-[75%] max-h-[75%] object-contain"></app-auto-transparent-img>
+            <ng-template #gcLogo4>
+              <img [src]="game.image" [alt]="game.name" class="max-w-[75%] max-h-[75%] object-contain" />
+            </ng-template>
             <div class="absolute inset-x-0 bottom-0 h-[30%] game-card-fade"></div>
             <span class="absolute bottom-1 inset-x-0 text-center font-bold uppercase text-white text-[10px] tracking-wide">{{ game.name }}</span>
           </div>

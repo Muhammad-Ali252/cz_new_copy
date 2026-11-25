@@ -1,0 +1,180 @@
+:host {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+// ------------------------------------------
+// REALISTIC VERTICAL SLOT ROLLING EFFECT
+// ------------------------------------------
+.reel-strip {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  will-change: transform, filter;
+
+  &.is-spinning {
+    animation: reelRolling 0.14s linear infinite;
+    filter: blur(1.5px);
+  }
+}
+
+.reel-cell {
+  flex: 1;
+  width: 100%;
+  height: 33.333%;
+  position: relative;
+  overflow: hidden;
+  padding: 4px;
+}
+
+// Continuous fast vertical roll downwards
+@keyframes reelRolling {
+  0% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+// Reel Landing Bounce Animation
+@keyframes reelBounce {
+  0% { 
+    transform: translateY(-24px); 
+  }
+  45% { 
+    transform: translateY(10px); 
+  }
+  75% { 
+    transform: translateY(-4px); 
+  }
+  100% { 
+    transform: translateY(0); 
+  }
+}
+
+.animate-reel-bounce {
+  animation: reelBounce 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+// Top Jackpot Badges
+.jackpot-pill {
+  border-radius: 9999px;
+  border: 2px solid #facc15;
+
+  .jackpot-star {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #facc15;
+    color: #000;
+    font-size: 8px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .jackpot-label {
+    font-size: 11px;
+    font-weight: 900;
+    color: #fde047;
+    letter-spacing: 0.05em;
+  }
+
+  .jackpot-value {
+    font-size: 12px;
+    font-weight: 900;
+    font-family: monospace;
+    color: #ffffff;
+  }
+}
+
+.grand-pill { background: linear-gradient(to right, #b91c1c, #dc2626, #b45309); }
+.major-pill { background: linear-gradient(to right, #065f46, #047857, #064e3b); }
+.minor-pill { background: linear-gradient(to right, #0369a1, #0284c7, #1e3a8a); }
+.mini-pill  { background: linear-gradient(to right, #6b21a8, #9333ea, #701a75); }
+
+// Red & White Candy Runner
+.hazard-stripe {
+  background: repeating-linear-gradient(
+    90deg,
+    #dc2626 0px,
+    #dc2626 16px,
+    #ffffff 16px,
+    #ffffff 32px
+  );
+}
+
+// Green Spin Capsule Button
+.spin-capsule-btn {
+  width: 110px;
+  height: 44px;
+  border-radius: 26px;
+  background: linear-gradient(to bottom, #00e676 0%, #00c853 50%, #009624 100%);
+  border: 3px solid #69f0ae;
+  box-shadow: 0 0 14px rgba(0, 230, 118, 0.7), inset 0 2px 3px rgba(255, 255, 255, 0.6);
+
+  .spin-text {
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 19px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    font-style: italic;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  .hold-text {
+    font-size: 8px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+    margin-top: 1px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  }
+}
+
+// Winning Symbol Pulsing
+@keyframes winPulse {
+  0%, 100% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.9));
+  }
+  50% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 16px rgba(250, 204, 21, 1));
+  }
+}
+
+.animate-win-pulse {
+  animation: winPulse 0.85s ease-in-out infinite;
+  z-index: 25;
+}
+
+// SVG Paylines Dash
+@keyframes lineDash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.animate-dash {
+  stroke-dasharray: 12, 6;
+  animation: lineDash 0.8s linear infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}

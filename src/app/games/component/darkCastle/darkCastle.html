@@ -1,0 +1,510 @@
+<div class="relative w-screen h-[100dvh] overflow-hidden bg-black select-none font-casino flex flex-col justify-between items-center text-white">
+
+  <app-game-back-button gameCode="DARKCASTLE"></app-game-back-button>
+  <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="DARKCASTLE" gameName="Dark Castle"
+                          [customerId]="customerId" (balanceChanged)="balance.set($event)"></app-game-wallet-panel>
+
+  <!-- PORTRAIT ORIENTATION TILT OVERLAY (Mobile Portrait Guard) -->
+  <div class="portrait-tilt-guard fixed inset-0 z-50 bg-gradient-to-b from-[#041136] via-[#071a4d] to-[#02081a] flex-col items-center justify-center p-6 text-center">
+    <div class="w-16 h-16 rounded-2xl border-2 border-amber-400 bg-[#0b2463]/90 flex items-center justify-center mb-4 shadow-[0_0_24px_rgba(250,204,21,0.35)] tilt-phone-icon">
+      <svg class="w-9 h-9 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+      </svg>
+    </div>
+    <h2 class="hud-condensed text-2xl text-amber-300 uppercase tracking-wider mb-2">
+      TILT YOUR PHONE FOR LANDSCAPE
+    </h2>
+    <p class="text-xs text-sky-200/90 max-w-xs leading-relaxed mb-5 font-sans">
+      Dark Castle Slot is designed for horizontal (tilt) screen play so the full castle frame and 6x4 reels fit cleanly.
+    </p>
+    <button (click)="requestLandscapeTilt()"
+            class="px-5 py-2.5 rounded-full console-blue-btn text-white font-bold text-xs uppercase tracking-wider active:scale-95 transition">
+      Enable Landscape View
+    </button>
+  </div>
+
+  <!-- User's Custom Castle Background (bg_castle.png) -->
+  <div class="absolute inset-0 bg-cover bg-center pointer-events-none"
+       style="background-image: url('assets/frame/bg_castle.png');">
+  </div>
+
+  <!-- Ambient Blue Fog -->
+  <div class="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-blue-900/30 to-transparent pointer-events-none"></div>
+
+  <!-- ======================================================== -->
+  <!-- 1. TOP BAR: PROGRESSIVE JACKPOTS (Exact Reference Match)   -->
+  <!-- ======================================================== -->
+  <header class="relative z-30 w-full shrink-0 top-jackpot-strip px-1 sm:px-3 py-0.5 sm:py-1 flex items-center justify-between overflow-hidden">
+    <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-1 sm:gap-4 min-w-0">
+
+      <!-- LEFT JACKPOT CAPSULE: GRAND & MAJOR -->
+      <div class="top-bar-wing-left flex items-center gap-0.5 sm:gap-2 px-1 sm:px-3 py-0.5 rounded-r-full shadow-xl min-w-0 max-w-[49.5%] shrink ml-[92px]">
+        <img src="assets/ui/orb_triple.png" alt="Orbs" class="h-3.5 sm:h-5 md:h-6 w-auto shrink-0 object-contain jp-orb-glow select-none pointer-events-none">
+
+        <div class="flex items-center rounded-full overflow-hidden border-[1.5px] sm:border-[2px] border-[#ffd700] shadow-[0_0_16px_rgba(255,215,0,0.55)] min-w-0">
+          <!-- GRAND -->
+          <div class="flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 md:px-4 py-0.5 jp-seg-grand border-r border-[#ffd700]/80 min-w-0">
+            <span class="jp-title-condensed text-[9px] sm:text-sm md:text-base text-[#ffd700] uppercase shrink-0">GRAND</span>
+            <span class="jp-num-condensed text-[11px] sm:text-base md:text-lg text-[#fde047] whitespace-nowrap">${{ grandJackpot() | number:'1.2-2' }}</span>
+          </div>
+          <!-- MAJOR -->
+          <div class="flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 md:px-4 py-0.5 jp-seg-major min-w-0">
+            <span class="jp-title-condensed text-[9px] sm:text-sm md:text-base text-[#4ade80] uppercase shrink-0">MAJOR</span>
+            <span class="jp-num-condensed text-[11px] sm:text-base md:text-lg text-[#86efac] whitespace-nowrap">${{ majorJackpot() | number:'1.2-2' }}</span>
+          </div>
+        </div>
+
+        <img src="assets/ui/orb_triple.png" alt="Orbs" class="h-3.5 sm:h-5 md:h-6 w-auto shrink-0 object-contain jp-orb-glow select-none pointer-events-none">
+      </div>
+
+      <!-- RIGHT JACKPOT CAPSULE: MINOR & MINI -->
+      <div class="top-bar-wing-right flex items-center justify-end gap-0.5 sm:gap-2 px-1 sm:px-3 py-0.5 rounded-l-full shadow-xl min-w-0 max-w-[49.5%] shrink">
+        <img src="assets/ui/orb_triple.png" alt="Orbs" class="h-3.5 sm:h-5 md:h-6 w-auto shrink-0 object-contain jp-orb-glow select-none pointer-events-none">
+
+        <div class="flex items-center rounded-full overflow-hidden border-[1.5px] sm:border-[2px] border-[#facc15] shadow-[0_0_16px_rgba(250,204,21,0.45)] min-w-0">
+          <!-- MINOR -->
+          <div class="flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 md:px-4 py-0.5 jp-seg-minor border-r border-[#facc15]/80 min-w-0">
+            <span class="jp-title-condensed text-[9px] sm:text-sm md:text-base text-[#38bdf8] uppercase shrink-0">MINOR</span>
+            <span class="jp-num-condensed text-[11px] sm:text-base md:text-lg text-[#facc15] whitespace-nowrap">${{ minorJackpot() | number:'1.2-2' }}</span>
+          </div>
+          <!-- MINI -->
+          <div class="flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 md:px-4 py-0.5 jp-seg-mini min-w-0">
+            <span class="jp-title-condensed text-[9px] sm:text-sm md:text-base text-[#f472b6] uppercase shrink-0">MINI</span>
+            <span class="jp-num-condensed text-[11px] sm:text-base md:text-lg text-[#facc15] whitespace-nowrap">${{ miniJackpot() | number:'1.2-2' }}</span>
+          </div>
+        </div>
+
+        <img src="assets/ui/orb_triple.png" alt="Orbs" class="h-3.5 sm:h-5 md:h-6 w-auto shrink-0 object-contain jp-orb-glow select-none pointer-events-none">
+      </div>
+
+    </div>
+  </header>
+
+  <!-- FREE SPINS ACTIVE BANNER -->
+  @if (isFreeSpins()) {
+    <div class="relative z-30 shrink-0 w-full max-w-lg mx-auto my-0.5 bg-gradient-to-r from-purple-950 via-red-900 to-purple-950 border-y-2 border-amber-400 text-center py-0.5 px-3 shadow-[0_0_20px_rgba(220,38,38,0.8)] animate-pulse">
+      <span class="font-gothic font-black text-amber-300 text-xs tracking-widest uppercase">
+        🦇 DARKEST HOUR FREE SPINS: {{ freeSpinsRemaining() }} REMAINING 🦇 (WON: ${{ freeSpinsTotalWon() | number:'1.2-2' }})
+      </span>
+    </div>
+  }
+
+  <!-- ======================================================== -->
+  <!-- 2. MAIN SLOT MACHINE (Large Frame + Scaled Spinner Wheel) -->
+  <!-- ======================================================== -->
+  <main class="relative z-10 w-full flex-1 min-h-0 flex items-center justify-center px-0.5 sm:px-3 py-0">
+    <div class="slot-frame-stage relative flex items-center justify-center select-none shadow-2xl">
+
+      <!-- A. REELS WINDOW -->
+      <div class="absolute inset-[18.4%_10.2%_3.8%_10.2%] bg-[#060307] overflow-hidden z-10">
+
+        <!-- 6 Reel Columns Grid -->
+        <div class="relative w-full h-full grid grid-cols-6 gap-0">
+          @for (colIdx of [0, 1, 2, 3, 4, 5]; track colIdx) {
+            <div class="relative h-full overflow-hidden reel-column"
+                 [class.wild-active]="wildReelSpins()[colIdx] > 0">
+
+              @if (colIdx < 5) {
+                <div class="absolute top-0 bottom-0 right-0 w-[1.5px] bg-gradient-to-b from-[#8c6747] via-[#2c1d10] to-[#8c6747] z-20 pointer-events-none opacity-80"></div>
+              }
+
+              @if (wildReelSpins()[colIdx] > 0) {
+                <div class="absolute inset-0 z-10 bg-gradient-to-b from-amber-500/20 via-red-600/15 to-amber-500/20 border-x border-amber-400/80 pointer-events-none"></div>
+              }
+
+              @if (reelSpinning()[colIdx]) {
+                <div class="absolute inset-x-0 top-0 h-full w-full reel-strip-spinning">
+                  @for (symId of reelStrips()[colIdx]; track $index) {
+                    @let sym = SYMBOLS[symId];
+                    <div class="w-full h-[25%] shrink-0 flex items-center justify-center p-0.5 blur-motion">
+                      <img [src]="sym?.img || 'assets/symbols/vampire_male.png'"
+                           [alt]="sym?.name || symId"
+                           class="w-[92%] h-[92%] object-contain filter drop-shadow">
+                    </div>
+                  }
+                </div>
+              } @else {
+                <div class="w-full h-full flex flex-col justify-between"
+                     [class.reel-settle-bounce]="reelStopping()[colIdx]">
+                  @for (rowIdx of [0, 1, 2, 3]; track rowIdx) {
+                    @let symId = grid()[colIdx][rowIdx];
+                    @let sym = SYMBOLS[symId];
+                    @let isHighlight = winningCellHighlights()[colIdx][rowIdx];
+                    @let hasBat = batSubSymbols()[colIdx][rowIdx];
+
+                    <div class="relative w-full h-[25%] flex items-center justify-center p-0.5 symbol-cell"
+                         [class.winning-symbol]="isHighlight">
+
+                      <img [src]="sym?.img || 'assets/symbols/vampire_male.png'"
+                           [alt]="sym?.name || symId"
+                           class="w-[94%] h-[94%] object-contain rounded-md filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] transition-transform duration-200"
+                           [class.scale-105]="isHighlight"
+                           (error)="$any($event.target).style.display='none'">
+
+                      @if (hasBat) {
+                        <div class="absolute top-0.5 right-0.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-amber-400 border border-yellow-200 shadow-[0_0_8px_#ffd700] flex items-center justify-center z-20 pointer-events-none">
+                          <span class="text-[8px] sm:text-[9px] leading-none">🦇</span>
+                        </div>
+                      }
+
+                      @if (isHighlight) {
+                        <div class="absolute inset-1 border-2 border-fuchsia-500 rounded shadow-[0_0_15px_#ff00ff,inset_0_0_10px_#ffd700] animate-pulse pointer-events-none"></div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+
+            </div>
+          }
+        </div>
+
+        <!-- TWIN REEL ELECTRIC NEON OVERLAY -->
+        @if (isTwinActive() && twinReels().length >= 2) {
+          <div class="absolute top-0 bottom-0 pointer-events-none z-15 twin-feature-frame"
+               [style.left]="(twinReels()[0] / 6 * 100) + '%'"
+               [style.width]="((twinReels().length) / 6 * 100) + '%'">
+            <div class="absolute inset-0 border-2 border-cyan-400 shadow-[0_0_16px_#00e5ff] animate-pulse"></div>
+            <div class="absolute top-0.5 left-1/2 -translate-x-1/2 bg-black/90 border border-cyan-400 px-1.5 py-0.2 rounded text-[7px] sm:text-[8px] font-bold text-cyan-300 uppercase tracking-widest shadow-md whitespace-nowrap">
+              TWIN REELS
+            </div>
+          </div>
+        }
+
+        <!-- SVG WINNING PAYLINES OVERLAY -->
+        @if (winningLines().length > 0 && activeLineIndex() > 0) {
+          <svg class="absolute inset-0 w-full h-full pointer-events-none z-25">
+            <defs>
+              <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.9" />
+                <stop offset="50%" stop-color="#ec4899" stop-opacity="1" />
+                <stop offset="100%" stop-color="#ffd700" stop-opacity="0.9" />
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            @let pattern = PAYLINES[activeLineIndex() - 1];
+            @if (pattern) {
+              <polyline
+                [attr.points]="
+                  (1/12*100) + '%,' + ((pattern[0] * 2 + 1)/8*100) + '% ' +
+                  (3/12*100) + '%,' + ((pattern[1] * 2 + 1)/8*100) + '% ' +
+                  (5/12*100) + '%,' + ((pattern[2] * 2 + 1)/8*100) + '% ' +
+                  (7/12*100) + '%,' + ((pattern[3] * 2 + 1)/8*100) + '% ' +
+                  (9/12*100) + '%,' + ((pattern[4] * 2 + 1)/8*100) + '% ' +
+                  (11/12*100) + '%,' + ((pattern[5] * 2 + 1)/8*100) + '%'
+                "
+                fill="none"
+                stroke="url(#lineGrad)"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                filter="url(#glow)"
+                class="animate-pulse"
+              />
+            }
+          </svg>
+        }
+
+      </div>
+
+      <!-- B. USER'S EXACT SLOT FRAME (slotframe.png) -->
+      <img src="assets/frame/slotframe.png"
+           alt="Dark Castle Slot Frame"
+           class="relative z-20 w-full h-full pointer-events-none object-fill select-none">
+
+    </div>
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- 3. BOTTOM CONTROL CONSOLE (Single-Line & Right-Safe)    -->
+  <!-- ======================================================== -->
+  <footer class="relative z-30 w-full shrink-0 bottom-console-bar px-1.5 sm:px-4 pt-0.5 sm:pt-1 pb-0.5 overflow-hidden">
+    <div class="w-full max-w-[1380px] mx-auto flex items-center justify-between gap-1 sm:gap-2.5 min-w-0">
+
+      <!-- LEFT SECTION: MENU, FULLSCREEN, BALANCE -->
+      <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
+        <button (click)="togglePaytable()"
+                class="w-7 h-7 sm:w-10 sm:h-10 rounded-full console-blue-btn flex items-center justify-center text-white active:scale-95 transition shrink-0"
+                title="Paytable & Rules">
+          <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <button (click)="toggleFullscreen()"
+                class="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl console-blue-btn flex items-center justify-center text-white active:scale-95 transition shrink-0"
+                title="Fullscreen">
+          <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M4 9V4m0 0h5M4 4l5.5 5.5M20 9V4m0 0h-5m5 0l-5.5 5.5M4 15v5m0 0h5m-5 0l5.5-5.5M20 15v5m0 0h-5m5 0l-5.5-5.5"/>
+          </svg>
+        </button>
+
+        <div class="h-7 sm:h-10 balance-well rounded-md sm:rounded-lg px-2 sm:px-4 flex items-center gap-1 sm:gap-2.5 shrink-0">
+          <span class="hud-condensed text-[9px] sm:text-sm md:text-base text-white uppercase tracking-wide whitespace-nowrap">BALANCE :</span>
+          <span class="hud-num-tall text-xs sm:text-lg md:text-xl text-white whitespace-nowrap">
+            {{ balance() | number:'1.2-2' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- CENTER: SOLID ORANGE WIN / GOOD LUCK BANNER (Always 1 Line) -->
+      <div class="flex-1 min-w-0 max-w-[175px] sm:max-w-[320px] md:max-w-[420px] mx-0.5 sm:mx-2">
+        <div class="w-full h-7 sm:h-11 good-luck-banner rounded-md sm:rounded-lg flex flex-col items-center justify-center px-1 sm:px-3 select-none overflow-hidden">
+          @if (lastWin() > 0) {
+            <span class="hud-condensed text-[8px] sm:text-xs tracking-widest text-white uppercase leading-none whitespace-nowrap">
+              WIN
+            </span>
+            <span class="banner-win-text hud-num-tall text-white leading-none whitespace-nowrap">
+              {{ displayWin() | number:'1.2-2' }}
+            </span>
+          } @else {
+            <span class="banner-luck-text hud-condensed text-white uppercase leading-none whitespace-nowrap">
+              GOOD LUCK !
+            </span>
+          }
+        </div>
+      </div>
+
+      <!-- RIGHT SECTION: BET CONTROLS, TURBO + MS, BIG GREEN SPIN -->
+      <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
+
+        <div class="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
+          <button (click)="decreaseBet()"
+                  [disabled]="isSpinning() || currentBet() <= minBet"
+                  class="w-6 h-7 sm:w-10 sm:h-10 rounded-md sm:rounded-lg console-blue-btn text-white flex items-center justify-center disabled:opacity-35 active:scale-95 transition shrink-0">
+            <span class="block w-2.5 sm:w-4 h-1 sm:h-1.5 rounded-sm bg-white shadow"></span>
+          </button>
+
+          <div class="h-7 sm:h-10 bet-well rounded-md sm:rounded-lg px-1.5 sm:px-4 text-center flex flex-col items-center justify-center shrink-0">
+            <div class="hud-condensed text-[7px] sm:text-[10px] text-white uppercase leading-none whitespace-nowrap">TOTAL PAY</div>
+            <input
+              type="number"
+              step="0.01"
+              [min]="minBet"
+              [max]="maxBet"
+              [value]="currentBet()"
+              [disabled]="isSpinning()"
+              (change)="setBet($any($event.target).valueAsNumber)"
+              aria-label="Bet amount"
+              class="hud-num-tall text-[11px] sm:text-lg text-white leading-none my-0.5 whitespace-nowrap bg-transparent text-center outline-none w-full [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+            <div class="hud-condensed text-[7px] sm:text-[10px] text-white uppercase leading-none whitespace-nowrap">80 LINES</div>
+          </div>
+
+          <button (click)="increaseBet()"
+                  [disabled]="isSpinning() || currentBet() >= maxBet"
+                  class="w-6 h-7 sm:w-10 sm:h-10 rounded-md sm:rounded-lg console-blue-btn text-white font-black text-sm sm:text-xl flex items-center justify-center disabled:opacity-35 active:scale-95 transition leading-none shrink-0">
+            +
+          </button>
+        </div>
+
+        <div class="relative flex flex-col items-center justify-center shrink-0">
+          <button (click)="toggleTurbo()"
+                  [class.turbo-active]="isTurbo()"
+                  class="w-6 h-7 sm:w-10 sm:h-10 rounded-md sm:rounded-lg console-blue-btn flex items-center justify-center active:scale-95 transition text-white shrink-0"
+                  title="Turbo Spin">
+            <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+            </svg>
+          </button>
+          <span class="text-[7px] sm:text-[10px] font-extrabold text-[#22ff66] leading-none mt-0.5 select-none font-mono drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] whitespace-nowrap">
+            {{ latency() }} ms
+          </span>
+        </div>
+
+        <button (click)="spin()"
+                (contextmenu)="$event.preventDefault(); toggleAutoSpin()"
+                [disabled]="isSpinning()"
+                class="relative spin-button px-2.5 sm:px-7 h-7 sm:h-11 rounded-full border-[2px] sm:border-[2.5px] border-[#4ade80] text-white hover:brightness-110 active:scale-95 disabled:opacity-50 transition flex flex-col items-center justify-center shrink-0">
+          <span class="spin-label-tall text-xs sm:text-2xl italic uppercase leading-none whitespace-nowrap">
+            {{ isSpinning() ? 'SPINNING' : (isAutoSpin() ? 'STOP AUTO' : 'SPIN') }}
+          </span>
+          <span class="hud-condensed text-[6px] sm:text-[9px] text-white tracking-wider uppercase leading-none mt-0.5 whitespace-nowrap">
+            {{ isAutoSpin() ? ('AUTO: ' + autoSpinCount()) : 'HOLD FOR AUTO' }}
+          </span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- TRANSACTION ID -->
+    <div class="w-full max-w-[1380px] mx-auto flex items-center justify-between text-[7px] sm:text-[10px] text-white/95 font-mono px-1 leading-tight">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="tracking-tight drop-shadow">{{ transactionId() }}</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- MODALS (Paytable, Bonus Game, Big Win, Profit Ledger)    -->
+  <!-- ======================================================== -->
+
+  <!-- PAYTABLE MODAL -->
+  @if (showPaytableModal()) {
+    <div class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 animate-fadeIn">
+      <div class="relative w-full max-w-4xl max-h-[92vh] bg-stone-950 border-2 border-amber-600/80 rounded-xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="flex items-center justify-between bg-gradient-to-r from-red-950 via-stone-900 to-red-950 px-4 py-2 border-b border-amber-600/60">
+          <h2 class="font-gothic font-bold text-amber-400 text-sm sm:text-lg tracking-wider flex items-center gap-2">
+            <span>🦇</span> DARK CASTLE PAYTABLE & RULES
+          </h2>
+          <button (click)="togglePaytable()" class="w-7 h-7 rounded-full bg-stone-800 text-gray-300 hover:text-white hover:bg-stone-700 flex items-center justify-center text-xs">✕</button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-3 sm:p-5 space-y-5 text-gray-200 text-xs">
+          <div>
+            <h3 class="font-gothic text-amber-300 font-bold text-xs sm:text-sm border-b border-stone-800 pb-1 mb-2">SPECIAL SYMBOLS</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="bg-stone-900/80 border border-stone-700 rounded-lg p-2.5 flex flex-col items-center text-center">
+                <img src="assets/symbols/wild.png" alt="Wild" class="w-14 h-14 object-contain mb-1">
+                <h4 class="font-bold text-rose-400">WILD</h4>
+                <div class="text-[10px] text-amber-300 my-0.5 font-mono">6: 500 | 5: 200 | 4: 50 | 3: 20</div>
+                <p class="text-[9px] text-gray-400">Appears on all reels and substitutes for all symbols except Scatter.</p>
+              </div>
+              <div class="bg-stone-900/80 border border-stone-700 rounded-lg p-2.5 flex flex-col items-center text-center">
+                <img src="assets/symbols/bonus.png" alt="Bonus" class="w-14 h-14 object-contain mb-1">
+                <h4 class="font-bold text-amber-400">BONUS CHEST</h4>
+                <div class="text-[10px] text-amber-300 my-0.5 font-mono">6: 50 | 5: 10 | 4: 5 | 3: 1</div>
+                <p class="text-[9px] text-gray-400">3 Bonus Symbols anywhere triggers Vampire's Secret Bonus Game.</p>
+              </div>
+              <div class="bg-stone-900/80 border border-stone-700 rounded-lg p-2.5 flex flex-col items-center text-center">
+                <img src="assets/symbols/scatter.png" alt="Scatter" class="w-14 h-14 object-contain mb-1">
+                <h4 class="font-bold text-cyan-400">SCATTER CASTLE</h4>
+                <div class="text-[10px] text-amber-300 my-0.5 font-mono">6: 200 | 5: 50 | 4: 10 | 3: 2</div>
+                <p class="text-[9px] text-gray-400">3 Scatters anywhere triggers Darkest Hour Free Game (10 Free Spins).</p>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-stone-900/90 border border-cyan-800 rounded-lg p-3">
+              <h4 class="font-gothic text-cyan-400 font-bold mb-1">⚡ TWIN FEATURE</h4>
+              <p class="text-[10px] text-gray-300 leading-relaxed">Each Spin starts with 2 adjacent Twin Reels whose reel strips are identical. Twin Reels can be any 2 adjacent reels out of 6.</p>
+            </div>
+            <div class="bg-stone-900/90 border border-amber-800 rounded-lg p-3">
+              <h4 class="font-gothic text-amber-400 font-bold mb-1">🦇 BAT PROGRESSION FEATURE</h4>
+              <p class="text-[10px] text-gray-300 leading-relaxed">When a bat lands on a reel, it flies and fills one of two sockets above that reel. Filling both turns the reel into a Wild Reel for random spins!</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-gothic text-amber-300 font-bold text-xs sm:text-sm border-b border-stone-800 pb-1 mb-2">REGULAR SYMBOLS</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              @for (sym of SYMBOL_LIST; track sym.id) {
+                @if (!sym.isSpecial) {
+                  <div class="bg-stone-900/60 border border-stone-800 rounded p-2 flex items-center gap-2">
+                    <img [src]="sym.img" [alt]="sym.name" class="w-9 h-9 object-contain">
+                    <div>
+                      <div class="text-[9px] font-bold text-gray-200 truncate">{{ sym.name }}</div>
+                      <div class="text-[8px] text-amber-400 font-mono">6: {{ sym.payouts[6] }} | 5: {{ sym.payouts[5] }}</div>
+                      <div class="text-[8px] text-gray-400 font-mono">4: {{ sym.payouts[4] }} | 3: {{ sym.payouts[3] }}</div>
+                    </div>
+                  </div>
+                }
+              }
+            </div>
+          </div>
+        </div>
+        <div class="bg-stone-900 px-3 py-1.5 border-t border-stone-800 flex justify-end">
+          <button (click)="togglePaytable()" class="px-3 py-1 rounded bg-amber-600 hover:bg-amber-500 text-black font-bold text-xs">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- VAMPIRE'S SECRET BONUS GAME -->
+  @if (isBonusGameActive()) {
+    <div class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 animate-fadeIn">
+      <div class="relative w-full max-w-xl bg-stone-950 border-2 border-amber-500 rounded-xl p-4 flex flex-col items-center text-center shadow-[0_0_30px_rgba(245,158,11,0.5)]">
+        <h2 class="font-gothic font-black text-lg sm:text-xl text-amber-400 tracking-wider mb-1">
+          ⚰️ VAMPIRE'S SECRET BONUS GAME ⚰️
+        </h2>
+        <p class="text-xs text-gray-300 mb-3">
+          Pick an item on the active row. Win cash or CLIMB to higher tiers!
+        </p>
+        <div class="bg-amber-950/70 border border-amber-500/80 rounded-full px-5 py-0.5 mb-4">
+          <span class="text-xs text-amber-200 font-bold mr-2">BONUS WIN:</span>
+          <span class="text-base font-digits font-black text-amber-400">${{ bonusGameTotalWon() | number:'1.2-2' }}</span>
+        </div>
+        <div class="w-full space-y-2 mb-4">
+          @for (row of bonusRows().slice().reverse(); track row.tier) {
+            <div class="p-2 rounded-lg border transition-all"
+                 [ngClass]="{
+                   'bg-amber-950/30 border-amber-400': row.tier === bonusGameCurrentTier(),
+                   'bg-stone-900/30 border-stone-800': row.tier !== bonusGameCurrentTier(),
+                   'opacity-40': row.tier > bonusGameCurrentTier()
+                 }">
+              <div class="text-[9px] font-bold text-amber-300/80 mb-1 uppercase tracking-wider flex justify-between px-1">
+                <span>{{ row.title }}</span>
+                <span>{{ row.tier === bonusGameCurrentTier() ? '👉 PICK HERE' : (row.tier < bonusGameCurrentTier() ? '✓ CLEARED' : '🔒 LOCKED') }}</span>
+              </div>
+              <div class="flex items-center justify-center gap-2 flex-wrap">
+                @for (item of row.items; track item.id) {
+                  <button (click)="pickBonusItem(row.tier, item)"
+                          [disabled]="item.revealed || row.tier !== bonusGameCurrentTier() || bonusGameOver()"
+                          class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg border flex flex-col items-center justify-center transition-all shadow active:scale-95 disabled:cursor-not-allowed"
+                          [class.bg-stone-800]="!item.revealed"
+                          [class.border-amber-600]="!item.revealed && row.tier === bonusGameCurrentTier()"
+                          [class.border-stone-700]="!item.revealed && row.tier !== bonusGameCurrentTier()"
+                          [class.bg-amber-500]="item.revealed && item.type === 'cash'"
+                          [class.bg-cyan-700]="item.revealed && item.type === 'climb'">
+                    @if (item.revealed) {
+                      <span class="text-base">{{ item.icon }}</span>
+                      <span class="text-[8px] font-bold text-white uppercase">{{ item.label }}</span>
+                    } @else {
+                      <span class="text-lg filter drop-shadow">{{ item.icon }}</span>
+                    }
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+        @if (bonusGameOver() || bonusGameTotalWon() > 0) {
+          <button (click)="collectBonusPrize()"
+                  class="px-6 py-2 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 border border-yellow-200 text-black font-black text-xs uppercase tracking-widest shadow-[0_0_20px_#ffd700] hover:brightness-110 active:scale-95 transition">
+            COLLECT PRIZE (${{ bonusGameTotalWon() | number:'1.2-2' }})
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- BIG WIN CELEBRATION -->
+  @if (showBigWinModal()) {
+    <div class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn"
+         (click)="closeBigWin()">
+      <div class="relative max-w-md w-full casino-win-modal rounded-2xl p-6 sm:p-7 text-center overflow-hidden">
+        <div class="casino-win-rays pointer-events-none"></div>
+
+        <div class="relative z-10 inline-flex items-center gap-2 px-4 py-1 rounded-full casino-win-ribbon mb-3">
+          <span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_#ffd700]"></span>
+          <span class="text-[10px] sm:text-xs font-black tracking-[0.2em] text-amber-200 uppercase font-sans">
+            DARK CASTLE PAYOUT
+          </span>
+          <span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_#ffd700]"></span>
+        </div>
+
+        <h2 class="relative z-10 casino-win-title text-3xl sm:text-4xl uppercase mb-3">
+          {{ bigWinTitle() }}
+        </h2>
+
+        <div class="relative z-10 mx-auto max-w-[270px] rounded-xl casino-win-amount-box px-5 py-3 mb-4">
+          <div class="casino-win-amount text-3xl sm:text-5xl leading-none">
+            ${{ bigWinAmount() | number:'1.2-2' }}
+          </div>
+        </div>
+
+        <div class="relative z-10 text-[10px] sm:text-xs font-bold tracking-[0.14em] text-sky-200/90 uppercase font-sans">
+          TAP ANYWHERE TO CONTINUE
+        </div>
+      </div>
+    </div>
+  }
+
+
+</div>

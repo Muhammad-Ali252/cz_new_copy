@@ -9,6 +9,8 @@ import { DemoModeService } from '../../../Services/demo/demo-mode.service';
 import { LocalTimePipe } from '../../../Pipes/local-time.pipe';
 import { GameWalletPanelComponent } from '../game-wallet-panel/game-wallet-panel.component';
 import { GAME_ACCOUNT_BY_ROUTE, GameAccountInfo } from './game-account.config';
+import { AutoTransparentImgComponent } from '../../../shared/auto-transparent-img/auto-transparent-img.component';
+import { isWideLogo } from '../../../shared/auto-transparent-img/wide-logo-urls';
 
 interface HistoryRow {
   ActionType: string;
@@ -26,11 +28,12 @@ type HistoryFilter = '24h' | '7d' | '30d' | '12m';
 @Component({
   selector: 'app-game-account',
   standalone: true,
-  imports: [CommonModule, FontAwesomeModule, LocalTimePipe, GameWalletPanelComponent],
+  imports: [CommonModule, FontAwesomeModule, LocalTimePipe, GameWalletPanelComponent, AutoTransparentImgComponent],
   templateUrl: './game-account.component.html',
   styleUrls: ['./game-account.component.scss'],
 })
 export class GameAccountComponent implements OnInit, OnDestroy {
+  readonly isWideLogo = isWideLogo;
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private engine = inject(GameEngineApiService);

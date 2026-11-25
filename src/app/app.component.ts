@@ -56,6 +56,7 @@ import { AddWalletComponent } from './common/add-wallet/add-wallet.component';
 import { UserManualComponent } from './common/user-manual/user-manual.component';
 import { CommonModalComponent } from './common/common-modal/common-modal.component';
 import { MarketingPopupComponent } from './common/marketing-popup/marketing-popup.component';
+import { PromoWheelComponent } from './common/promo-wheel/promo-wheel.component';
 import { PwaInstallService } from './Services/pwa-install.service';
 import { DemoBadgeComponent } from './games/shared/demo-badge/demo-badge.component';
 import { GameGuardService } from './games/shared/devtools-guard/game-guard.service';
@@ -83,6 +84,7 @@ declare var gtag: Function;
     UserManualComponent,
     CommonModalComponent,
     MarketingPopupComponent,
+    PromoWheelComponent,
     DemoBadgeComponent,
     DevToolsGuardModalComponent,
   ],
@@ -526,6 +528,17 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
       currentUrl.includes('dashboard/StackBuilder') ||
       currentUrl.includes('dashboard/Keno') ||
       currentUrl.includes('dashboard/Plinko') ||
+      currentUrl.includes('dashboard/diamonds-and-mines') ||
+      currentUrl.includes('dashboard/european-roulette') ||
+      currentUrl.includes('dashboard/sugar-plinko') ||
+      currentUrl.includes('dashboard/rocket-dice') ||
+      currentUrl.includes('dashboard/dark-castle') ||
+      currentUrl.includes('dashboard/lucky-duck') ||
+      currentUrl.includes('dashboard/luxury-slots') ||
+      currentUrl.includes('dashboard/hexa-keno') ||
+      currentUrl.includes('dashboard/prism-dash') ||
+      currentUrl.includes('dashboard/shining-diamond') ||
+      currentUrl.includes('dashboard/luxury-feast') ||
       currentUrl === '/' ||
       this.isHiddenLayoutRoute(currentUrl) ||
       this.showSplashScreen
@@ -807,7 +820,18 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
       current === '/dashboard/toss' ||
       current === '/dashboard/slots' ||
       current === '/dashboard/mines' ||
-      current === '/dashboard/plinko'
+      current === '/dashboard/plinko' ||
+      current === '/dashboard/diamonds-and-mines' ||
+      current === '/dashboard/european-roulette' ||
+      current === '/dashboard/sugar-plinko' ||
+      current === '/dashboard/rocket-dice' ||
+      current === '/dashboard/dark-castle' ||
+      current === '/dashboard/lucky-duck' ||
+      current === '/dashboard/luxury-slots' ||
+      current === '/dashboard/hexa-keno' ||
+      current === '/dashboard/prism-dash' ||
+      current === '/dashboard/shining-diamond' ||
+      current === '/dashboard/luxury-feast'
     );
   }
 
