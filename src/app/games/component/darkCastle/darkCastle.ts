@@ -7,6 +7,7 @@ import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wa
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
+import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
 
 const GAME_CODE = 'DARKCASTLE';
 
@@ -46,12 +47,13 @@ export interface BonusRow {
 @Component({
   selector: 'app-dark-castle',
   standalone: true,
-  imports: [CommonModule, FormsModule, GameWalletPanelComponent, GameBackButtonComponent],
+  imports: [CommonModule, FormsModule, GameWalletPanelComponent, GameBackButtonComponent, GameLoadingScreenComponent],
   templateUrl: './darkCastle.html',
   styleUrl: './darkCastle.css',
 })
 export class DarkCastleComponent implements OnInit, OnDestroy {
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
+  isLoading = signal(true);
   private readonly destroy$ = new Subject<void>();
   private toastr = inject(GameToastService).forGame('dark-castle');
   customerId = '';

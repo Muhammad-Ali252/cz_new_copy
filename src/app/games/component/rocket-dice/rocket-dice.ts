@@ -7,6 +7,7 @@ import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wa
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
+import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
 
 export interface RollHistory {
   id: number;
@@ -23,12 +24,13 @@ const GAME_CODE = 'ROCKETDICE';
 @Component({
   selector: 'app-rocket-dice',
   standalone: true,
-  imports: [CommonModule, FormsModule, GameWalletPanelComponent, GameBackButtonComponent],
+  imports: [CommonModule, FormsModule, GameWalletPanelComponent, GameBackButtonComponent, GameLoadingScreenComponent],
   templateUrl: './rocket-dice.html',
   styleUrl: './rocket-dice.css'
 })
 export class RocketDiceComponent implements OnInit, OnDestroy {
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
+  isLoading = signal(true);
   private readonly destroy$ = new Subject<void>();
   private toastr = inject(GameToastService).forGame('rocket-dice');
   customerId = '';

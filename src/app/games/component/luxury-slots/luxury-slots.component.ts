@@ -6,6 +6,7 @@ import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wa
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
+import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
 
 const GAME_CODE = 'LUXURYSLOTS';
 
@@ -54,7 +55,7 @@ export interface WinningLineResult {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, GameWalletPanelComponent, GameBackButtonComponent],
+  imports: [CommonModule, GameWalletPanelComponent, GameBackButtonComponent, GameLoadingScreenComponent],
   templateUrl: './luxury-slots.component.html',
   styleUrls: ['./luxury-slots.component.scss']
 })
@@ -69,24 +70,24 @@ export class AppComponent implements OnInit, OnDestroy {
   private pendingBalance = 0;
 
   readonly SYMBOL_IMAGES: Record<SymbolId, string> = {
-    wild: 'wild.png',
-    coin: 'coin.png',
-    jet: 'jet.png',
-    yacht: 'yacht.png',
-    car: 'car.png',
-    ring: 'ring.png',
-    cash: 'cash.png',
-    watch: 'watch.png',
-    goldbars: 'goldbars.png',
-    silver: 'silver.png',
-    goldingot: 'goldingot.png'
+    wild: '/assets/luxury-slots/wild.png',
+    coin: '/assets/luxury-slots/coin.png',
+    jet: '/assets/luxury-slots/jet.png',
+    yacht: '/assets/luxury-slots/yacht.png',
+    car: '/assets/luxury-slots/car.png',
+    ring: '/assets/luxury-slots/ring.png',
+    cash: '/assets/luxury-slots/cash.png',
+    watch: '/assets/luxury-slots/watch.png',
+    goldbars: '/assets/luxury-slots/goldbars.png',
+    silver: '/assets/luxury-slots/silver.png',
+    goldingot: '/assets/luxury-slots/goldingot.png'
   };
 
   readonly SYMBOLS_CATALOG: SymbolMeta[] = [
     {
       id: 'wild',
       name: 'Double Diamond WILD',
-      image: 'wild.png',
+      image: '/assets/luxury-slots/wild.png',
       payouts: [],
       isSpecial: true,
       description: 'Appears on reels 2, 3, 4 only. Substitutes & Doubles Pay (2x)!'
@@ -94,7 +95,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'coin',
       name: 'Liberty Medallion SCATTER',
-      image: 'coin.png',
+      image: '/assets/luxury-slots/coin.png',
       payouts: [
         { count: 5, mult: 100 },
         { count: 4, mult: 15 },
@@ -106,7 +107,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'jet',
       name: 'Luxury Jetliner',
-      image: 'jet.png',
+      image: '/assets/luxury-slots/jet.png',
       payouts: [
         { count: 5, mult: 5000 },
         { count: 4, mult: 500 },
@@ -117,7 +118,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'yacht',
       name: 'Luxury Yacht',
-      image: 'yacht.png',
+      image: '/assets/luxury-slots/yacht.png',
       payouts: [
         { count: 5, mult: 1000 },
         { count: 4, mult: 200 },
@@ -128,7 +129,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'car',
       name: 'Luxury Sedan',
-      image: 'car.png',
+      image: '/assets/luxury-slots/car.png',
       payouts: [
         { count: 5, mult: 500 },
         { count: 4, mult: 100 },
@@ -138,7 +139,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'ring',
       name: 'Diamond Ring',
-      image: 'ring.png',
+      image: '/assets/luxury-slots/ring.png',
       payouts: [
         { count: 5, mult: 200 },
         { count: 4, mult: 75 },
@@ -148,7 +149,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'cash',
       name: 'Dollar Bundle',
-      image: 'cash.png',
+      image: '/assets/luxury-slots/cash.png',
       payouts: [
         { count: 5, mult: 200 },
         { count: 4, mult: 50 },
@@ -158,7 +159,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'watch',
       name: 'Golden Chronograph',
-      image: 'watch.png',
+      image: '/assets/luxury-slots/watch.png',
       payouts: [
         { count: 5, mult: 150 },
         { count: 4, mult: 30 },
@@ -168,7 +169,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'goldbars',
       name: 'Stacked Gold Bars',
-      image: 'goldbars.png',
+      image: '/assets/luxury-slots/goldbars.png',
       payouts: [
         { count: 5, mult: 150 },
         { count: 4, mult: 30 },
@@ -178,7 +179,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'silver',
       name: 'Silver Bullion Bars',
-      image: 'silver.png',
+      image: '/assets/luxury-slots/silver.png',
       payouts: [
         { count: 5, mult: 120 },
         { count: 4, mult: 25 },
@@ -188,7 +189,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'goldingot',
       name: 'Gold Ingot',
-      image: 'goldingot.png',
+      image: '/assets/luxury-slots/goldingot.png',
       payouts: [
         { count: 5, mult: 100 },
         { count: 4, mult: 20 },
@@ -227,8 +228,6 @@ export class AppComponent implements OnInit, OnDestroy {
 
   // --- LOADER STATE ---
   isLoading: boolean = true;
-  loadingProgress: number = 0;
-  private loaderInterval: any = null;
 
   // --- GAME STATE ---
   balance: number = 1000.00;
@@ -295,8 +294,6 @@ export class AppComponent implements OnInit, OnDestroy {
       this.currentBet = this.clampBet(this.currentBet);
     });
     this.initReelsState();
-    this.startLoadingSequence();
-
     setInterval(() => {
       this.pingMs = Math.floor(25 + Math.random() * 5);
       this.cdr.detectChanges();
@@ -306,9 +303,6 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.stopWinCycle();
     this.clearAllRollingIntervals();
-    if (this.loaderInterval) {
-      clearInterval(this.loaderInterval);
-    }
     if (this.audioCtx) {
       this.audioCtx.close().catch(() => {});
     }
@@ -871,19 +865,6 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   // --- LOADER METHODS ---
-  startLoadingSequence(): void {
-    this.loadingProgress = 0;
-    this.loaderInterval = setInterval(() => {
-      if (this.loadingProgress < 100) {
-        this.loadingProgress += Math.floor(Math.random() * 8) + 4;
-        if (this.loadingProgress > 100) this.loadingProgress = 100;
-        this.cdr.detectChanges();
-      } else {
-        clearInterval(this.loaderInterval);
-      }
-    }, 90);
-  }
-
   startGame(): void {
     this.playClickSound();
     this.isLoading = false;

@@ -5,57 +5,15 @@
                           [customerId]="customerId" (balanceChanged)="balance = $event"></app-game-wallet-panel>
 
   <!-- ======================================================== -->
-  <!-- 0. INTRO LOADER SCREEN                                   -->
+  <!-- 0. INTRO LOADER SCREEN - blurred backdrop over the live game -->
   <!-- ======================================================== -->
-  <div *ngIf="isLoading" class="fixed inset-0 z-[120] flex flex-col items-center justify-center overflow-hidden select-none">
-    <!-- Loader Background -->
-    <img 
-      src="loaderbg.png" 
-      alt="Loader Background" 
-      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-0" />
-
-    <!-- Dark Soft Tint Overlay -->
-    <div class="absolute inset-0 bg-slate-950/40 backdrop-blur-[2px] z-10"></div>
-
-    <!-- Center Content Card -->
-    <div class="relative z-20 flex flex-col items-center justify-center px-6 py-4 max-w-lg w-full text-center">
-      
-      <!-- Logo -->
-      <img
-        src="https://gamelogoo.pages.dev/LuxurySlots_logo.png"
-        alt="Luxury Slots"
-        class="w-36 h-36 sm:w-48 sm:h-48 md:w-56 md:h-56 object-contain filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.9)] drop-shadow-[0_0_30px_rgba(250,204,21,0.7)] mb-1 pointer-events-none select-none" />
-
-      <!-- Game Name -->
-      <h1 
-        class="text-3xl sm:text-5xl font-black italic tracking-wider uppercase font-sans text-[#ffdf00] mb-6"
-        style="text-shadow: 0 2px 0 #d97706, 0 4px 0 #b45309, 0 6px 0 #92400e, 0 8px 12px rgba(0, 0, 0, 0.95), 0 0 16px rgba(251, 191, 36, 0.6);">
-        LUXURY SLOTS
-      </h1>
-
-      <!-- Progress Bar -->
-      <div *ngIf="loadingProgress < 100" class="w-full max-w-xs flex flex-col items-center gap-2">
-        <div class="w-full h-4 bg-slate-900/90 rounded-full p-0.5 border-2 border-yellow-400/80 shadow-[0_0_15px_rgba(250,204,21,0.4)] overflow-hidden">
-          <div 
-            class="h-full rounded-full bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-300 transition-all duration-150 ease-out shadow-inner"
-            [style.width.%]="loadingProgress">
-          </div>
-        </div>
-        <span class="text-xs sm:text-sm font-black font-mono text-yellow-300 tracking-wider">
-          LOADING {{ loadingProgress }}%
-        </span>
-      </div>
-
-      <!-- PLAY NOW Button -->
-      <button 
-        *ngIf="loadingProgress >= 100"
-        (click)="startGame()"
-        class="px-8 py-3.5 rounded-full bg-gradient-to-b from-[#00e676] via-[#00c853] to-[#009624] border-4 border-[#b9f6ca] text-white font-black text-xl sm:text-2xl italic tracking-wider uppercase shadow-[0_0_25px_rgba(0,230,118,0.85)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer animate-pulse">
-        PLAY NOW
-      </button>
-
-    </div>
-  </div>
+  <app-game-loading-screen
+    *ngIf="isLoading"
+    gameName="Luxury Slots"
+    logoSrc="https://gamelogoo.pages.dev/LuxurySlots_logo.png"
+    tagline="High Roller Reels"
+    (ready)="startGame()">
+  </app-game-loading-screen>
 
   <!-- ======================================================== -->
   <!-- 0.1 MOBILE PORTRAIT ROTATE BLOCKER OVERLAY               -->
@@ -81,7 +39,7 @@
   <!-- 1. CITY SCENIC BACKGROUND (citybg)                       -->
   <!-- ======================================================== -->
   <img 
-    src="citybg.png" 
+    src="/assets/luxury-slots/citybg.png"
     alt="City Background" 
     class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-0" />
 
@@ -118,11 +76,11 @@
     <div class="relative h-[94%] sm:h-[95%] md:h-[96%] max-h-full max-w-[98vw] aspect-[678/368] mx-auto flex items-center justify-center my-auto">
 
       <!-- INNER REELS GRID: Exact cutout matching frame.png -->
-      <div class="absolute left-[15.2%] right-[15.4%] top-[17.4%] bottom-[9.3%] z-10 overflow-hidden shadow-inner">
+      <div class="absolute left-[10.4%] right-[10.4%] top-[13.6%] bottom-[11.1%] z-10 overflow-hidden shadow-inner">
         
         <!-- White background inside reels -->
         <img 
-          src="itembg.png" 
+          src="/assets/luxury-slots/itembg.png"
           alt="Items Background" 
           class="absolute inset-0 w-full h-full object-fill pointer-events-none select-none z-0" />
 
@@ -130,17 +88,19 @@
         <div class="absolute inset-0 z-10 flex flex-row">
           
           <!-- 5 REEL COLUMNS -->
-          <div 
-            *ngFor="let reel of grid; let reelIdx = index" 
-            class="flex-1 h-full flex flex-col min-w-0">
-            
+          <div
+            *ngFor="let reel of grid; let reelIdx = index"
+            class="flex-1 h-full flex flex-col min-w-0"
+            [ngClass]="{ 'border-r-2 border-white/70 shadow-[1px_0_2px_rgba(0,0,0,0.8)]': reelIdx < grid.length - 1 }">
+
             <!-- 3 ROWS (min-h-0 prevents image intrinsic blowout, guaranteeing exact 1/3 height) -->
             <div
               *ngFor="let symId of reel; let rowIdx = index"
               class="flex-1 w-full min-h-0 flex items-center justify-center p-0.5 sm:p-1 md:p-1.5 overflow-hidden transition-all duration-150 relative"
               [ngClass]="{
                 'filter blur-[2px] -translate-y-1': reelsState[reelIdx]?.blur,
-                'animate-reel-bounce': reelsState[reelIdx]?.landing
+                'animate-reel-bounce': reelsState[reelIdx]?.landing,
+                'border-b-2 border-white/70 shadow-[0_1px_2px_rgba(0,0,0,0.8)]': rowIdx < reel.length - 1
               }">
 
               <!-- Slot Item (Strictly contained within cell) -->
@@ -201,12 +161,12 @@
 
       <!-- CASINO FRAME ON TOP -->
       <img
-        src="frame.png"
+        src="/assets/luxury-slots/frame.png"
         alt="Arcade Frame"
         class="absolute inset-0 w-full h-full object-fill pointer-events-none z-20 drop-shadow-[0_12px_35px_rgba(0,0,0,0.85)]" />
 
       <!-- LEFT PILLAR HOTSPOTS -->
-      <div class="absolute left-[9.0%] top-[17.4%] bottom-[9.3%] w-[5.5%] flex flex-col justify-between z-30 pointer-events-auto">
+      <div class="absolute left-[5.4%] top-[13.6%] bottom-[11.1%] w-[5.5%] flex flex-col justify-between z-30 pointer-events-auto">
         <button
           *ngFor="let id of PILLAR_LINE_IDS"
           (mouseenter)="hoveredLineId = id"
@@ -218,7 +178,7 @@
       </div>
 
       <!-- RIGHT PILLAR HOTSPOTS -->
-      <div class="absolute right-[9.0%] top-[17.4%] bottom-[9.3%] w-[5.5%] flex flex-col justify-between z-30 pointer-events-auto">
+      <div class="absolute right-[5.4%] top-[13.6%] bottom-[11.1%] w-[5.5%] flex flex-col justify-between z-30 pointer-events-auto">
         <button
           *ngFor="let id of PILLAR_LINE_IDS"
           (mouseenter)="hoveredLineId = id"
@@ -361,7 +321,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <!-- Wild Feature Card -->
           <div class="bg-gradient-to-r from-blue-950/60 to-slate-900/80 border border-cyan-500/40 rounded-2xl p-3.5 flex items-center gap-3 shadow-lg">
-            <img src="wild.png" alt="Double Diamond Wild" class="w-14 h-14 object-contain filter drop-shadow-[0_0_8px_rgba(56,189,248,0.6)]" />
+            <img src="/assets/luxury-slots/wild.png" alt="Double Diamond Wild" class="w-14 h-14 object-contain filter drop-shadow-[0_0_8px_rgba(56,189,248,0.6)]" />
             <div class="text-xs">
               <div class="font-black text-cyan-300 uppercase tracking-wider text-sm flex items-center gap-1">
                 <span>DOUBLE DIAMOND WILD</span>
@@ -374,7 +334,7 @@
 
           <!-- Scatter Feature Card -->
           <div class="bg-gradient-to-r from-amber-950/60 to-slate-900/80 border border-yellow-500/40 rounded-2xl p-3.5 flex items-center gap-3 shadow-lg">
-            <img src="coin.png" alt="Liberty Medallion Scatter" class="w-14 h-14 object-contain filter drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]" />
+            <img src="/assets/luxury-slots/coin.png" alt="Liberty Medallion Scatter" class="w-14 h-14 object-contain filter drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]" />
             <div class="text-xs">
               <div class="font-black text-yellow-300 uppercase tracking-wider text-sm flex items-center gap-1">
                 <span>LIBERTY MEDALLION SCATTER</span>
@@ -435,7 +395,7 @@
   <!-- FREE SPINS TRIGGER MODAL -->
   <div *ngIf="showFreeSpinsTriggerModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in">
     <div class="w-full max-w-md bg-gradient-to-b from-sky-950 via-slate-900 to-amber-950 border-4 border-yellow-400 rounded-3xl p-6 text-center shadow-2xl flex flex-col items-center gap-4">
-      <img src="coin.png" alt="Liberty Medallion" class="w-24 h-24 object-contain animate-bounce filter drop-shadow-[0_0_20px_rgba(250,204,21,0.8)]" />
+      <img src="/assets/luxury-slots/coin.png" alt="Liberty Medallion" class="w-24 h-24 object-contain animate-bounce filter drop-shadow-[0_0_20px_rgba(250,204,21,0.8)]" />
       <h2 class="text-3xl font-black bg-gradient-to-r from-yellow-200 to-yellow-500 bg-clip-text text-transparent">
         LUXURY BONUS!
       </h2>

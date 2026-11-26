@@ -6,6 +6,7 @@ import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wa
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
+import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
 
 const GAME_CODE = 'LUCKYDUCK';
 
@@ -52,7 +53,7 @@ export interface WinningLineResult {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, GameWalletPanelComponent, GameBackButtonComponent],
+  imports: [CommonModule, GameWalletPanelComponent, GameBackButtonComponent, GameLoadingScreenComponent],
   templateUrl: './lucky-duck.component.html',
   styleUrls: ['./lucky-duck.component.scss']
 })
@@ -67,23 +68,23 @@ export class AppComponent implements OnInit, OnDestroy {
   private pendingBalance = 0;
 
   readonly SYMBOL_IMAGES: Record<SymbolId, string> = {
-    wild: 'wild.png',
-    bonus: 'duck.png',
-    umbrella: 'umbrella.png',
-    jetski: 'jet.png',
-    watergun: 'watergun.png',
-    unicorn: 'unicorn.png',
-    mask: 'mask.png',
-    surfboard: 'surfboard.png',
-    bikini: 'bikini.png',
-    cocktail: 'cocktail.png'
+    wild: '/assets/lucky-duck/wild.png',
+    bonus: '/assets/lucky-duck/duck.png',
+    umbrella: '/assets/lucky-duck/umbrella.png',
+    jetski: '/assets/lucky-duck/jet.png',
+    watergun: '/assets/lucky-duck/watergun.png',
+    unicorn: '/assets/lucky-duck/unicorn.png',
+    mask: '/assets/lucky-duck/mask.png',
+    surfboard: '/assets/lucky-duck/surfboard.png',
+    bikini: '/assets/lucky-duck/bikini.png',
+    cocktail: '/assets/lucky-duck/cocktail.png'
   };
 
   readonly SYMBOLS_CATALOG: SymbolMeta[] = [
     {
       id: 'wild',
       name: 'Water Slide WILD',
-      image: 'wild.png',
+      image: '/assets/lucky-duck/wild.png',
       payouts: [{ count: 5, mult: 3000 }],
       allMultiplier: 6000,
       isSpecial: true
@@ -91,7 +92,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'bonus',
       name: 'Lucky Duck BONUS',
-      image: 'duck.png',
+      image: '/assets/lucky-duck/duck.png',
       payouts: [
         { count: 5, mult: 20 },
         { count: 4, mult: 10 },
@@ -102,7 +103,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'umbrella',
       name: 'Beach Lounge',
-      image: 'umbrella.png',
+      image: '/assets/lucky-duck/umbrella.png',
       payouts: [
         { count: 5, mult: 1000 },
         { count: 4, mult: 200 },
@@ -113,7 +114,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'jetski',
       name: 'Speed Jetski',
-      image: 'jet.png',
+      image: '/assets/lucky-duck/jet.png',
       payouts: [
         { count: 5, mult: 400 },
         { count: 4, mult: 80 },
@@ -124,7 +125,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'watergun',
       name: 'Water Blaster',
-      image: 'watergun.png',
+      image: '/assets/lucky-duck/watergun.png',
       payouts: [
         { count: 5, mult: 200 },
         { count: 4, mult: 40 },
@@ -135,7 +136,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'unicorn',
       name: 'Unicorn Float',
-      image: 'unicorn.png',
+      image: '/assets/lucky-duck/unicorn.png',
       payouts: [
         { count: 5, mult: 160 },
         { count: 4, mult: 30 },
@@ -146,7 +147,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'mask',
       name: 'Diving Mask',
-      image: 'mask.png',
+      image: '/assets/lucky-duck/mask.png',
       payouts: [
         { count: 5, mult: 100 },
         { count: 4, mult: 20 },
@@ -157,7 +158,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'surfboard',
       name: 'Surfboard',
-      image: 'surfboard.png',
+      image: '/assets/lucky-duck/surfboard.png',
       payouts: [
         { count: 5, mult: 60 },
         { count: 4, mult: 15 },
@@ -168,7 +169,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'bikini',
       name: 'Turquoise Bikini',
-      image: 'bikini.png',
+      image: '/assets/lucky-duck/bikini.png',
       payouts: [
         { count: 5, mult: 40 },
         { count: 4, mult: 10 },
@@ -179,7 +180,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'cocktail',
       name: 'Tropical Cocktail',
-      image: 'cocktail.png',
+      image: '/assets/lucky-duck/cocktail.png',
       payouts: [
         { count: 5, mult: 20 },
         { count: 4, mult: 5 },
@@ -211,8 +212,6 @@ export class AppComponent implements OnInit, OnDestroy {
 
   // --- LOADER STATE ---
   isLoading: boolean = true;
-  loadingProgress: number = 0;
-  private loaderInterval: any = null;
 
   // --- GAME STATE ---
   balance: number = 1000.00;
@@ -287,8 +286,6 @@ export class AppComponent implements OnInit, OnDestroy {
       this.currentBet = this.clampBet(this.currentBet);
     });
     this.initReelsState();
-    this.startLoadingSequence();
-
     setInterval(() => {
       this.pingMs = Math.floor(25 + Math.random() * 5);
       this.cdr.detectChanges();
@@ -298,9 +295,6 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.stopWinCycle();
     this.clearAllRollingIntervals();
-    if (this.loaderInterval) {
-      clearInterval(this.loaderInterval);
-    }
     if (this.audioCtx) {
       this.audioCtx.close().catch(() => {});
     }
@@ -778,20 +772,6 @@ export class AppComponent implements OnInit, OnDestroy {
 
   openPaytable(tab: string = 'symbols'): void {
     this.showPaytableModal = true;
-  }
-
-  // --- LOADER METHODS ---
-  startLoadingSequence(): void {
-    this.loadingProgress = 0;
-    this.loaderInterval = setInterval(() => {
-      if (this.loadingProgress < 100) {
-        this.loadingProgress += Math.floor(Math.random() * 8) + 4;
-        if (this.loadingProgress > 100) this.loadingProgress = 100;
-        this.cdr.detectChanges();
-      } else {
-        clearInterval(this.loaderInterval);
-      }
-    }, 90);
   }
 
   startGame(): void {

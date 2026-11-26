@@ -8,6 +8,7 @@ import { GameBackButtonComponent } from '../../shared/game-back-button/game-back
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
 import { AutoTransparentImgComponent } from '../../../shared/auto-transparent-img/auto-transparent-img.component';
+import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
 
 export type FruitType = 'watermelon' | 'dragonfruit' | 'lemon' | 'orange' | 'cherries';
 
@@ -47,12 +48,13 @@ const TOTAL_TILES = 25;
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule, GameWalletPanelComponent, GameBackButtonComponent, AutoTransparentImgComponent],
+  imports: [CommonModule, FormsModule, GameWalletPanelComponent, GameBackButtonComponent, AutoTransparentImgComponent, GameLoadingScreenComponent],
   templateUrl: './diamonds-and-mines.html',
   styleUrl: './diamonds-and-mines.scss'
 })
 export class DiamondsAndMinesComponent implements OnInit, OnDestroy {
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
+  isLoading = signal(true);
   private readonly destroy$ = new Subject<void>();
   private toastr = inject(GameToastService).forGame('diamonds-and-mines');
 

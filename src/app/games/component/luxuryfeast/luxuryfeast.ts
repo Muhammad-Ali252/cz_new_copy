@@ -6,6 +6,7 @@ import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wa
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
+import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
 
 const GAME_CODE = 'LUXURYFEAST';
 
@@ -35,12 +36,13 @@ export interface FlyingSparkle {
 @Component({
   selector: 'app-luxuryfeast',
   standalone: true,
-  imports: [CommonModule, GameWalletPanelComponent, GameBackButtonComponent],
+  imports: [CommonModule, GameWalletPanelComponent, GameBackButtonComponent, GameLoadingScreenComponent],
   templateUrl: './luxuryfeast.html',
   styleUrl: './luxuryfeast.css'
 })
 export class LuxuryfeastComponent implements OnInit, OnDestroy {
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
+  isLoading = true;
   private readonly destroy$ = new Subject<void>();
   private toastr = inject(GameToastService).forGame('luxuryfeast');
   customerId = '';

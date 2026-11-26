@@ -15,6 +15,7 @@ import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wa
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
+import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
 
 // ============================================================================
 // Prism Dash - redesigned from a real-time canvas collision/skill game into a
@@ -73,11 +74,12 @@ const TITLE_HUES = ['#ff4f6d', '#ff9a3d', '#ffd23f', '#3dffb5', '#35e0ff', '#7f8
 @Component({
   selector: 'app-prismdash',
   standalone: true,
-  imports: [GameWalletPanelComponent, GameBackButtonComponent],
+  imports: [GameWalletPanelComponent, GameBackButtonComponent, GameLoadingScreenComponent],
   templateUrl: './prismdash.html',
   styleUrl: './prismdash.css',
 })
 export class PrismdashComponent implements OnInit, AfterViewInit, OnDestroy {
+  isLoading = signal(true);
   @ViewChild('gameCanvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
   @ViewChild('stageArea', { static: true }) stageAreaRef!: ElementRef<HTMLDivElement>;
   @ViewChild('wrapEl', { static: true }) wrapRef!: ElementRef<HTMLDivElement>;
@@ -177,6 +179,8 @@ export class PrismdashComponent implements OnInit, AfterViewInit, OnDestroy {
   private obstacles: RunnerObstacle[] = [];
   private obstacleTimer = 0;
   private running = false;
+  private stars: { x: number; y: number; r: number; seed: number }[] = [];
+  private runCycle = 0;
 
   ngOnInit(): void {
     // Must run here, not in ngAfterViewInit: the wallet panel child component reads
@@ -201,6 +205,14 @@ export class PrismdashComponent implements OnInit, AfterViewInit, OnDestroy {
     this.ctx = canvas.getContext('2d');
     this.runnerY = GROUND_Y;
     this.lastFrameTs = performance.now();
+    for (let i = 0; i < 46; i++) {
+      this.stars.push({
+        x: Math.random() * W,
+        y: Math.random() * (GROUND_Y - 70),
+        r: 0.6 + Math.random() * 1.4,
+        seed: Math.random() * Math.PI * 2,
+      });
+    }
     this.rafId = requestAnimationFrame(this.frame);
   }
 
@@ -575,6 +587,7 @@ export class PrismdashComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.state() === 'play' && this.running) {
       this.dist += dt * 14;
       this.groundOffset = (this.groundOffset + dt * 220) % 40;
+      this.runCycle += dt * 9;
 
       this.runnerVy += 900 * dt;
       this.runnerY += this.runnerVy * dt;
@@ -605,14 +618,95 @@ export class PrismdashComponent implements OnInit, AfterViewInit, OnDestroy {
     const skin = this.skins[this.skinIdx()] ?? this.skins[0];
 
     ctx.clearRect(0, 0, W, H);
+    this.drawSky(ctx);
+    this.drawStars(ctx);
+    this.drawMoon(ctx);
+    this.drawHills(ctx, 0.22, GROUND_Y - 58, '#2a1550', 70);
+    this.drawHills(ctx, 0.4, GROUND_Y - 30, '#3a1d66', 46);
+    this.drawGround(ctx);
 
-    const sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#120a2e');
-    sky.addColorStop(1, '#2a1550');
+    for (const o of this.obstacles) this.drawObstacle(ctx, o);
+
+    this.drawRunner(ctx, skin);
+
+    // gate marker when a window is open
+    if (this.gateWindowOpen()) {
+      ctx.strokeStyle = '#3dffb5';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(136, GROUND_Y - 60);
+      ctx.lineTo(136, GROUND_Y + 4);
+      ctx.stroke();
+    }
+  }
+
+  private drawSky(ctx: CanvasRenderingContext2D): void {
+    const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y + 18);
+    sky.addColorStop(0, '#150a30');
+    sky.addColorStop(0.55, '#3a1a55');
+    sky.addColorStop(0.85, '#a8356e');
+    sky.addColorStop(1, '#ff8a5c');
     ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(0, 0, W, GROUND_Y + 18);
+  }
 
-    // scrolling ground
+  private drawStars(ctx: CanvasRenderingContext2D): void {
+    const t = this.lastFrameTs / 1000;
+    for (const s of this.stars) {
+      const tw = 0.5 + 0.5 * Math.sin(t * 1.6 + s.seed);
+      ctx.globalAlpha = 0.25 + tw * 0.65;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  private drawMoon(ctx: CanvasRenderingContext2D): void {
+    const mx = W - 110;
+    const my = 70;
+    const r = 30;
+    const glow = ctx.createRadialGradient(mx, my, r * 0.4, mx, my, r * 3.2);
+    glow.addColorStop(0, 'rgba(255,230,180,0.45)');
+    glow.addColorStop(1, 'rgba(255,230,180,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(mx, my, r * 3.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#ffe9c2';
+    ctx.beginPath();
+    ctx.arc(mx, my, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(200,150,110,0.25)';
+    ctx.beginPath();
+    ctx.arc(mx - 9, my - 6, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(mx + 7, my + 9, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Soft rolling hill silhouette, drawn as a row of overlapping humps that scroll with
+  // the ground at a fraction of its speed (parallax) - purely decorative backdrop.
+  private drawHills(ctx: CanvasRenderingContext2D, speedFactor: number, baseY: number, color: string, humpW: number): void {
+    const offset = (this.groundOffset * speedFactor) % humpW;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(-humpW, GROUND_Y + 18);
+    for (let x = -humpW - offset; x < W + humpW; x += humpW) {
+      ctx.quadraticCurveTo(x + humpW / 2, baseY, x + humpW, GROUND_Y + 18);
+    }
+    ctx.lineTo(W + humpW, GROUND_Y + 18);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  private drawGround(ctx: CanvasRenderingContext2D): void {
+    // Bright horizon line, then the hazard-striped ground band below it.
+    ctx.fillStyle = '#ff6fae';
+    ctx.fillRect(0, GROUND_Y + 14, W, 4);
     ctx.fillStyle = '#1b0f3d';
     ctx.fillRect(0, GROUND_Y + 18, W, H - GROUND_Y - 18);
     ctx.strokeStyle = 'rgba(255,255,255,0.12)';
@@ -623,37 +717,87 @@ export class PrismdashComponent implements OnInit, AfterViewInit, OnDestroy {
       ctx.lineTo(x + 20, H);
       ctx.stroke();
     }
+  }
 
-    // obstacles
-    ctx.fillStyle = '#ff5e8a';
-    for (const o of this.obstacles) {
-      if (o.kind === 0) ctx.fillRect(o.x, GROUND_Y - 18, 16, 18);
-      else if (o.kind === 1) ctx.fillRect(o.x, GROUND_Y - 30, 20, 30);
-      else {
-        ctx.beginPath();
-        ctx.arc(o.x + 8, GROUND_Y - 24, 10, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // runner
-    const rx = 90;
-    const ry = this.sliding && this.runnerY >= GROUND_Y - 1 ? this.runnerY - 12 : this.runnerY - 28;
-    const rh = this.sliding && this.runnerY >= GROUND_Y - 1 ? 16 : 28;
-    ctx.fillStyle = this.crashFlash > 0 ? `rgba(255,70,70,${0.5 + this.crashFlash * 0.5})` : skin.c;
-    this.rr(ctx, rx - 11, ry, 22, rh, 7);
-    ctx.fill();
-    ctx.fillStyle = skin.d;
-    ctx.fillRect(rx - 11, ry + rh - 6, 22, 6);
-
-    // gate marker when a window is open
-    if (this.gateWindowOpen()) {
-      ctx.strokeStyle = '#3dffb5';
-      ctx.lineWidth = 4;
+  private drawObstacle(ctx: CanvasRenderingContext2D, o: RunnerObstacle): void {
+    if (o.kind === 0 || o.kind === 1) {
+      // Ground spike - a jagged little pyramid, taller variant for kind 1.
+      const h = o.kind === 0 ? 20 : 32;
+      const w = o.kind === 0 ? 18 : 24;
+      ctx.fillStyle = '#ff5e8a';
       ctx.beginPath();
-      ctx.moveTo(rx + 46, GROUND_Y - 60);
-      ctx.lineTo(rx + 46, GROUND_Y + 4);
+      ctx.moveTo(o.x, GROUND_Y);
+      ctx.lineTo(o.x + w / 2, GROUND_Y - h);
+      ctx.lineTo(o.x + w, GROUND_Y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 1.5;
       ctx.stroke();
+    } else if (o.kind === 2) {
+      // Floating diamond gem.
+      const cx = o.x + 8;
+      const cy = GROUND_Y - 68;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(Math.PI / 4);
+      const g = ctx.createLinearGradient(-9, -9, 9, 9);
+      g.addColorStop(0, '#eafcff');
+      g.addColorStop(1, '#35e0ff');
+      ctx.fillStyle = g;
+      ctx.fillRect(-9, -9, 18, 18);
+      ctx.restore();
+    } else {
+      // Floating glowing orb.
+      const cx = o.x + 8;
+      const cy = GROUND_Y - 50;
+      const glow = ctx.createRadialGradient(cx, cy, 1, cx, cy, 14);
+      glow.addColorStop(0, 'rgba(255,120,190,0.9)');
+      glow.addColorStop(1, 'rgba(255,120,190,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ff7fc0';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  private drawRunner(ctx: CanvasRenderingContext2D, skin: SkinDef): void {
+    const rx = 90;
+    const isSliding = this.sliding && this.runnerY >= GROUND_Y - 1;
+    const bob = this.running && !this.jumping && !isSliding ? Math.sin(this.runCycle) * 2.5 : 0;
+    const ry = isSliding ? this.runnerY - 14 : this.runnerY - 30 - bob;
+    const rh = isSliding ? 18 : 30;
+    const rw = isSliding ? 30 : 24;
+
+    const bodyColor = this.crashFlash > 0 ? `rgba(255,70,70,${0.5 + this.crashFlash * 0.5})` : skin.c;
+
+    // Soft ground shadow under the runner, scales down a touch while airborne.
+    const airborne = this.runnerY < GROUND_Y - 2;
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath();
+    ctx.ellipse(rx, GROUND_Y + 10, airborne ? 11 : 14, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cute rounded blob body.
+    ctx.fillStyle = bodyColor;
+    this.rr(ctx, rx - rw / 2, ry, rw, rh, Math.min(10, rh / 2));
+    ctx.fill();
+
+    // Belly stripe accent.
+    ctx.fillStyle = skin.d;
+    this.rr(ctx, rx - rw / 2, ry + rh - 7, rw, 7, 3);
+    ctx.fill();
+
+    // A little eye to make it read as a character, not just a pill.
+    if (!isSliding) {
+      ctx.fillStyle = '#0b0b16';
+      ctx.beginPath();
+      ctx.arc(rx + rw / 2 - 6, ry + rh / 2 - 4, 2.4, 0, Math.PI * 2);
+      ctx.fill();
     }
   }
 }

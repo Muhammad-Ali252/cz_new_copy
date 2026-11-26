@@ -17,6 +17,7 @@ import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wa
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
+import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
 
 interface Peg {
   x: number;
@@ -110,13 +111,14 @@ const TRAIL_LEN = 7;
 @Component({
   selector: 'app-sugarplinko',
   standalone: true,
-  imports: [CommonModule, GameWalletPanelComponent, GameBackButtonComponent],
+  imports: [CommonModule, GameWalletPanelComponent, GameBackButtonComponent, GameLoadingScreenComponent],
   templateUrl: './sugarplinko.html',
   styleUrl: './sugarplinko.css',
 })
 export class SugarplinkoComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('stageCanvas') private canvasRef?: ElementRef<HTMLCanvasElement>;
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
+  isLoading = signal(true);
   private readonly destroy$ = new Subject<void>();
   private toastr = inject(GameToastService).forGame('sugarplinko');
   customerId = '';

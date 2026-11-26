@@ -5,6 +5,7 @@ import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wa
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
+import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
 
 /* ------------------------------------------------------------------ */
 /*  Types & constants                                                  */
@@ -239,12 +240,13 @@ function load<T>(key: string, fallback: T): T {
 @Component({
   selector: 'app-european-roulette',
   standalone: true,
-  imports: [GameWalletPanelComponent, GameBackButtonComponent],
+  imports: [GameWalletPanelComponent, GameBackButtonComponent, GameLoadingScreenComponent],
   templateUrl: './european-roulette.html',
   styleUrl: './european-roulette.css',
 })
 export class EuropeanRouletteComponent implements OnInit, OnDestroy {
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
+  isLoading = signal(true);
   private readonly destroy$ = new Subject<void>();
   private engine = inject(GameEngineApiService);
   private betLimits = inject(GameBetLimitsService);

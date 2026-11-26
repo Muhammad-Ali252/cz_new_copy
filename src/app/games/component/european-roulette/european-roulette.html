@@ -5,6 +5,16 @@
   <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="EUROPEANROULETTE" gameName="European Roulette"
                           [customerId]="customerId" (balanceChanged)="balance.set($event)"></app-game-wallet-panel>
 
+  <!-- INTRO LOADER SCREEN - blurred backdrop over the live game -->
+  @if (isLoading()) {
+    <app-game-loading-screen
+      gameName="European Roulette"
+      logoSrc="https://gamelogoo.pages.dev/europeanRoulette_logo.png"
+      tagline="Classic Single Zero"
+      (ready)="isLoading.set(false)">
+    </app-game-loading-screen>
+  }
+
   <!-- ============================ HEADER ============================ -->
   <header class="hdr relative z-30 flex shrink-0 items-center justify-end gap-2 px-3 sm:px-5">
     @if (results().length > 0) {

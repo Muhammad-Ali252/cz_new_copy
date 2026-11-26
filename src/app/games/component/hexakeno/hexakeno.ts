@@ -5,6 +5,7 @@ import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wa
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
+import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
 
 const GAME_CODE = 'HEXAKENO';
 
@@ -113,12 +114,13 @@ function loadBalance() {
 @Component({
   selector: 'app-hexakeno',
   standalone: true,
-  imports: [GameWalletPanelComponent, GameBackButtonComponent],
+  imports: [GameWalletPanelComponent, GameBackButtonComponent, GameLoadingScreenComponent],
   templateUrl: './hexakeno.html',
   styleUrl: './hexakeno.css',
 })
 export class HexakenoComponent implements OnInit, OnDestroy {
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
+  isLoading = signal(true);
   private readonly destroy$ = new Subject<void>();
   private toastr = inject(GameToastService).forGame('hexakeno');
   private engine = inject(GameEngineApiService);

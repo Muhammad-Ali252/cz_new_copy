@@ -3,6 +3,16 @@
   <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="PRISMDASH" gameName="Prism Dash"
                           [customerId]="customerId" (balanceChanged)="balance.set($event)"></app-game-wallet-panel>
 
+  <!-- INTRO LOADER SCREEN - blurred backdrop over the live game -->
+  @if (isLoading()) {
+    <app-game-loading-screen
+      gameName="Prism Dash"
+      logoSrc="https://gamelogoo.pages.dev/prismDash_logo.png"
+      tagline="Run the Gates"
+      (ready)="isLoading.set(false)">
+    </app-game-loading-screen>
+  }
+
   <!-- Persistent Top HUD Bar -->
   <header class="topbar">
     <div class="wallet-group">
