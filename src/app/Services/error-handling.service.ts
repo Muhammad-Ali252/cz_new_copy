@@ -185,7 +185,7 @@ export class ErrorhandlingService {
   refreshtoken() {
     const id = localStorage.getItem('userId');
     this.apicalling
-      .GetCallWithoutToken('User/RefreshToken?UserId=' + id)
+      .GetCallWithToken('User/RefreshToken?UserId=' + id)
       .subscribe(
         (response: any) => {
           if (response.responseCode === 200) {
