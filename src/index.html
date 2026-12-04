@@ -3,6 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <title>Casinoze</title>
+    <meta
+      name="description"
+      content="Casinoze - play social casino games, spin the wheel, scratch cards and win rewards online."
+    />
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="Logo/icon-72x72.png" />
@@ -16,26 +20,24 @@
     />
     <meta name="apple-mobile-web-app-title" content="Casinoze" />
     <link rel="apple-touch-icon" href="Logo/icon-72x72.png" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://temp-nr1.pages.dev" crossorigin />
     <link rel="dns-prefetch" href="https://temp-nr1.pages.dev" />
+    <!-- First game card image (largest element on the home page): start it early -->
+    <link rel="preload" as="image" type="image/webp" href="/remote/gameslogos.pages.dev/assets/estar.webp" fetchpriority="high" />
+    <!-- Google Fonts: loaded without blocking the first paint -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;700;900&family=Luckiest+Guy&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1"
-    />
+    <noscript
+      ><link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;700;900&family=Luckiest+Guy&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+    /></noscript>
     <!-- <script type="text/javascript" src="https://sandbox.web.squarecdn.com/v1/square.js"></script> -->
     <!-- <script type="text/javascript" src="https://js.authorize.net/v3/Accept.js" charset="utf-8"></script> -->
     <!-- <script
@@ -46,11 +48,12 @@
     <!-- <script type="text/javascript" src="https://jstest.authorize.net/v1/Accept.js"></script> -->
     <!-- <script src="https://js.stripe.com/v3/"></script> -->
     <!-- <script src="https://sandbox.web.squarecdn.com/v1/square.js"></script> -->
+    <!-- Square: defer keeps it ready before the app starts, without blocking the first paint -->
     <script
       type="text/javascript"
+      defer
       src="https://web.squarecdn.com/v1/square.js"
     ></script>
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
     <script>
       window.__pwaInstallPrompt = null;
       window.addEventListener("beforeinstallprompt", function (e) {
@@ -58,6 +61,54 @@
         window.__pwaInstallPrompt = e;
         // console.log('✅ PWA prompt captured early in index.html');
       });
+    </script>
+    <!-- Third-party scripts (model-viewer, pixels, analytics) download after the
+         first interaction or 15s after load. Their queue functions (fbq, gtag,
+         ttq, snaptr) exist right away, so every call made before that is kept. -->
+    <script>
+      (function () {
+        var queued = [];
+        var started = false;
+        window.__czLater = function (src, type) {
+          if (started) return add(src, type);
+          queued.push([src, type]);
+        };
+        function add(src, type) {
+          var s = document.createElement("script");
+          if (type) s.type = type;
+          s.async = true;
+          s.src = src;
+          document.head.appendChild(s);
+        }
+        function loadTracking() {
+          if (started) return;
+          started = true;
+          ["scroll", "pointerdown", "keydown", "touchstart", "wheel"].forEach(
+            function (ev) {
+              window.removeEventListener(ev, loadTracking, true);
+            },
+          );
+          queued.forEach(function (q) {
+            add(q[0], q[1]);
+          });
+          queued = [];
+        }
+        ["scroll", "pointerdown", "keydown", "touchstart", "wheel"].forEach(
+          function (ev) {
+            window.addEventListener(ev, loadTracking, {
+              capture: true,
+              passive: true,
+            });
+          },
+        );
+        window.addEventListener("load", function () {
+          setTimeout(loadTracking, 15000);
+        });
+      })();
+      window.__czLater(
+        "https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js",
+        "module",
+      );
     </script>
     <!-- Meta Pixel Code -->
     <script>
@@ -73,11 +124,7 @@
         n.loaded = !0;
         n.version = "2.0";
         n.queue = [];
-        t = b.createElement(e);
-        t.async = !0;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s);
+        f.__czLater(v);
       })(
         window,
         document,
@@ -86,18 +133,17 @@
       );
       fbq("init", "3055347714810810");
       fbq("init", "2268338847046775");
-fbq("init", "2232475080817040"); // New Pixel 3
+      fbq("init", "2232475080817040"); // New Pixel 3
       // fbq('track', 'PageView');
     </script>
 
     <!-- End Meta Pixel Code -->
 
     <!-- Google analytics code start -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-TZ82X0Q91D"
-    ></script>
     <script>
+      window.__czLater(
+        "https://www.googletagmanager.com/gtag/js?id=G-TZ82X0Q91D",
+      );
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
@@ -152,12 +198,7 @@ fbq("init", "2232475080817040"); // New Pixel 3
               (ttq._t[e] = +new Date()),
               (ttq._o = ttq._o || {}),
               (ttq._o[e] = n || {}));
-            n = document.createElement("script");
-            ((n.type = "text/javascript"),
-              (n.async = !0),
-              (n.src = r + "?sdkid=" + e + "&lib=" + t));
-            e = document.getElementsByTagName("script")[0];
-            e.parentNode.insertBefore(n, e);
+            w.__czLater(r + "?sdkid=" + e + "&lib=" + t);
           }));
 
         ttq.load("D82NE6RC77U4051PKAI0");
@@ -176,12 +217,7 @@ fbq("init", "2232475080817040"); // New Pixel 3
             : a.queue.push(arguments);
         });
         a.queue = [];
-        var s = "script";
-        r = t.createElement(s);
-        r.async = !0;
-        r.src = n;
-        var u = t.getElementsByTagName(s)[0];
-        u.parentNode.insertBefore(r, u);
+        e.__czLater(n);
       })(window, document, "https://sc-static.net/scevent.min.js");
 
       // Initialize with your Pixel ID
@@ -196,6 +232,7 @@ fbq("init", "2232475080817040"); // New Pixel 3
         height="1"
         width="1"
         style="display: none"
+        alt=""
         src="https://www.facebook.com/tr?id=3055347714810810&ev=PageView&noscript=1"
     /></noscript>
     <noscript
@@ -203,16 +240,18 @@ fbq("init", "2232475080817040"); // New Pixel 3
         height="1"
         width="1"
         style="display: none"
+        alt=""
         src="https://www.facebook.com/tr?id=2268338847046775&ev=PageView&noscript=1"
     /></noscript>
     <noscript>
-  <img
-    height="1"
-    width="1"
-    style="display: none"
-    src="https://www.facebook.com/tr?id=2232475080817040&ev=PageView&noscript=1"
-  />
-</noscript>
+      <img
+        height="1"
+        width="1"
+        style="display: none"
+        alt=""
+        src="https://www.facebook.com/tr?id=2232475080817040&ev=PageView&noscript=1"
+      />
+    </noscript>
     <app-root></app-root>
   </body>
 </html>

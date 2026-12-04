@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -16,14 +16,13 @@ import { faInfoCircle, faCircleInfo, faRefresh } from '@fortawesome/free-solid-s
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { takeUntil } from 'rxjs';
 
-
 @Component({
   selector: 'app-lottery-history',
   standalone: true,
   imports: [
     CommonModule,
     FormsModule,
-    RouterLink,
+
     MatSelectModule,
     MatFormFieldModule,
     MatInputModule,
@@ -71,7 +70,6 @@ export class LotteryHistoryComponent implements OnInit {
       .subscribe(() => {
         this.resetAndLoad();
       });
-
 
     const storedId = localStorage.getItem('customerId');
     this.customerId = storedId ?? '';
@@ -197,7 +195,6 @@ export class LotteryHistoryComponent implements OnInit {
     this.lotteryRecords = filtered;
   }
 
-
   onLotteryScroll() {
     const element = this.lotteryTable?.nativeElement;
     if (!element) return;
@@ -259,9 +256,7 @@ export class LotteryHistoryComponent implements OnInit {
     this.isModalShown = false;
   }
 
-
   /////////////////// Customer Claim Request
-
 
   claimRequest(record: any) {
 
@@ -291,7 +286,6 @@ export class LotteryHistoryComponent implements OnInit {
         }
       });
   }
-
 
   back() {
     window.history.back();

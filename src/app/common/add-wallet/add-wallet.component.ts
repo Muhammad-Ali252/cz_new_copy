@@ -29,7 +29,9 @@ import { ToastrService } from 'ngx-toastr';
 import { GameService } from '../../Services/game.service';
 import { UtilsService } from '../../Services/utils.service';
 import { LocalTimePipe } from '../../Pipes/local-time.pipe';
-import { loadStripe, Stripe, StripeElements, StripeCardElement } from '@stripe/stripe-js';
+
+import { loadStripe } from '@stripe/stripe-js/pure'; // 'pure' loads Stripe.js only when loadStripe() is called
+import type { Stripe, StripeElements } from '@stripe/stripe-js';
 import {
   faCheck,
   faCircleInfo,

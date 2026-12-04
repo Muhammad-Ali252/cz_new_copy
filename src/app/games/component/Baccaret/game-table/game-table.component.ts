@@ -5,7 +5,7 @@ import { BaccaratGameService } from '../../../services/baccarat-game.service';
 import { DeckService } from '../../../services/deck.service';
 import { Hand, GameResult, BetType, GameStats, Card } from '../models/card.model';
 import { CardComponent } from '../card/card.component';
-import { ScoreBoardComponent } from '../score-board/score-board.component';
+
 import { ToastrModule } from 'ngx-toastr';
 import { ApiCallService } from '../../../../Services/api-call-service.service';
 import { GAME_EP } from '../../../../Services/game-endpoints';
@@ -19,7 +19,7 @@ import { Subject, takeUntil } from 'rxjs';
 @Component({
   selector: 'app-game-table',
   standalone: true,
-  imports: [CommonModule, CardComponent, ScoreBoardComponent, ToastrModule, GameWalletPanelComponent],
+  imports: [CommonModule, CardComponent,  ToastrModule, GameWalletPanelComponent],
   templateUrl: './game-table.component.html',
   styleUrls: ['./game-table.component.scss'],
   providers: [ApiCallService]
@@ -165,8 +165,6 @@ trackByIndex(index: number): number {
   }
 
 private suitCounter = 0;
-
-
 
 mapNumberToCard(num: number): Card {
   // num: 1-13 (1=Ace, 13=King)

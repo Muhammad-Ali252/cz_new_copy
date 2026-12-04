@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { LoaderComponent } from '../loader/loader.component';
+
 import { ApiCallService } from '../../Services/api-call-service.service';
 import { UtilsService } from '../../Services/utils.service';
 import { LoaderService } from '../../Services/loader-service.service';
@@ -12,7 +12,7 @@ import { LoaderService } from '../../Services/loader-service.service';
   selector: 'app-lottery-cards',
   standalone: true,
   imports: [CommonModule,
-    LoaderComponent,
+
     FormsModule, RouterModule],
   templateUrl: './lottery-cards.component.html',
   styleUrl: './lottery-cards.component.scss',
@@ -135,7 +135,6 @@ export class LotteryCardsComponent implements OnInit, OnDestroy {
     );
   }
 
-
   trackByFn(index: number, card: any): any {
     return card.SrNumber ?? index;
   }
@@ -220,6 +219,5 @@ export class LotteryCardsComponent implements OnInit, OnDestroy {
   toggleShowAllLottery() {
     this.router.navigate(['/dashboard/lottery']);
   }
-
 
 }

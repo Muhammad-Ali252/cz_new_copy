@@ -5,23 +5,16 @@ import { RouterModule } from '@angular/router';
 import { CasinoLandingComponent } from './casino-landing/casino-landing.component';
 import { GamesLandingComponent } from './games-landing/games-landing.component';
 import { TopWinnersComponent } from './top-winners/top-winners.component';
-import { AboutUsComponent } from './about-us/about-us.component';
-import { CustomerReviewsComponent } from './customer-reviews/customer-reviews.component';
-import { GamePromoBannerComponent } from './game-promo-banner/game-promo-banner.component';
-import { OnBoardingStepsComponent } from './on-boarding-steps/on-boarding-steps.component';
-import { FooterComponent } from '../../components/footer/footer.component';
-import { ContactUsComponent } from './contact-us/contact-us.component';
-import { SubscribeNewslettergeComponent } from './subscribe-newsletterge/subscribe-newsletterge.component';
+
 import { Router } from '@angular/router';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { MusicService } from '../../Services/music.service';
 import { LotteryCardsComponent } from './lottery-cards/lottery-cards.component';
 import { LotteryWinnersComponent } from './lottery-winners/lottery-winners.component';
-import { ShiningStarsOfGamesComponent } from './shining-stars-of-games/shining-stars-of-games.component';
+
 import { HowItWorkComponent } from './how-it-work/how-it-work.component';
 import { LandingPageService } from './landing-page.service';
-import { HeroSectionComponent } from './hero-section/hero-section.component';
-import { HighlightCardComponent } from './highlight-card/highlight-card.component';
+
 import { GameService } from '../../Services/game.service';
 import { PwaInstallService } from '../../Services/pwa-install.service';
 import { ToastrService } from 'ngx-toastr';
@@ -44,16 +37,7 @@ import { VideoShowcaseComponent } from './video-showcase/video-showcase.componen
     CasinoLandingComponent,
     GamesLandingComponent,
     TopWinnersComponent,
-    AboutUsComponent,
-    CustomerReviewsComponent,
-    GamePromoBannerComponent,
-    OnBoardingStepsComponent,
-    ContactUsComponent,
-    SubscribeNewslettergeComponent,
-    ShiningStarsOfGamesComponent,
-    HeroSectionComponent,
-    FooterComponent,
-    HighlightCardComponent,
+
     LoginComponent,
     SignupComponent,
     ForgotPasswordComponent,
@@ -107,7 +91,12 @@ export class LandingPageComponent implements OnInit {
       });
 
     setTimeout(() => {
-      this.startMusic();
+      // Browsers block sound until the visitor has interacted; trying earlier
+      // only downloads the 2.4 MB track for nothing.
+      const activation = (navigator as any).userActivation;
+      if (!activation || activation.hasBeenActive) {
+        this.startMusic();
+      }
     }, 3000);
 
     //? Add interaction listeners

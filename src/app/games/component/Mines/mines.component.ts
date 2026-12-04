@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectorRef, NgZone, inject } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { Router } from '@angular/router';
 import { gameLobbyUrl } from '../../shared/game-account/game-account.config';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,7 +19,7 @@ const GRID_SIZE = 5;
 @Component({
   selector: 'app-mines',
   standalone: true,
-  imports: [RouterOutlet, CommonModule, FormsModule, GameHeaderComponent, ControlPanelComponent, GameStatusComponent, GameGridComponent, GameWalletPanelComponent],
+  imports: [ CommonModule, FormsModule, GameHeaderComponent, ControlPanelComponent, GameStatusComponent, GameGridComponent, GameWalletPanelComponent],
   templateUrl: './mines.component.html',
   styleUrl: './mines.component.scss'
 })

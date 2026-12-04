@@ -31,7 +31,7 @@ import {
   passwordValidator,
 } from '../../Services/password-match.service';
 import { ToastrService } from 'ngx-toastr';
-import { LoaderComponent } from '../../components/loader/loader.component';
+
 import { LoaderService } from '../../Services/loader-service.service';
 import {
   faEye,
@@ -53,7 +53,7 @@ import { ActivatedRoute } from '@angular/router';
   selector: 'app-signup',
   standalone: true,
   imports: [
-    LoaderComponent,
+
     ReactiveFormsModule,
     RouterModule,
     CommonModule,

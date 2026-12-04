@@ -14,6 +14,9 @@ export class MusicService {
     if (isPlatformBrowser(this.platformId)) {
       this.audio = new Audio();
       this.audioBell = new Audio();
+      // Don't download the sound files until they are first played.
+      this.audio.preload = 'none';
+      this.audioBell.preload = 'none';
       this.audio.src = 'Audio/music.mp3';
       this.audioBell.src = 'Audio/bell.wav';
       this.audio.loop = false;

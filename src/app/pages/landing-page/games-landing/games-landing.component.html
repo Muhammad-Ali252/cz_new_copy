@@ -118,7 +118,7 @@
   </div>
 </section> -->
 
-<ng-template #gameCardTpl let-game>
+<ng-template #gameCardTpl let-game let-pos="pos">
   <div class="game-card-wrapper game-card-3d">
     <div
       (click)="playGame(game)"
@@ -222,8 +222,11 @@
               <app-auto-transparent-img *ngIf="isWideLogo(game.image); else gcLogo2" [src]="game.image" [alt]="game.name" imgClass="max-w-[85%] max-h-[150px] object-contain transition-all duration-500 game-card-logo"></app-auto-transparent-img>
               <ng-template #gcLogo2>
                 <img
+                  [attr.loading]="pos !== undefined && pos < 6 ? null : 'lazy'"
+                  [attr.fetchpriority]="pos !== undefined && pos < 3 ? 'high' : null"
                   [src]="game.image"
                   [alt]="game.name"
+                  decoding="async"
                   class="max-w-[85%] max-h-[150px] object-contain transition-all duration-500 game-card-logo"
                 />
               </ng-template>
@@ -309,9 +312,9 @@
   id="games-scroll-id"
   class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4"
 >
-  <ng-container *ngFor="let game of displayedGames">
+  <ng-container *ngFor="let game of displayedGames; let i = index">
     <ng-container
-      *ngTemplateOutlet="gameCardTpl; context: { $implicit: game }"
+      *ngTemplateOutlet="gameCardTpl; context: { $implicit: game, pos: i }"
     ></ng-container>
   </ng-container>
 </div>
@@ -411,7 +414,7 @@
               <div class="flex-1 flex items-center justify-center w-full">
                 <app-auto-transparent-img *ngIf="isWideLogo(game.image); else gcLogo3" [src]="game.image" [alt]="game.name" imgClass="max-w-[80%] max-h-[120px] object-contain transition-all duration-500 group-hover:scale-110"></app-auto-transparent-img>
                 <ng-template #gcLogo3>
-                  <img [src]="game.image" [alt]="game.name" class="max-w-[80%]
+                  <img [src]="game.image" [alt]="game.name" loading="lazy" decoding="async" class="max-w-[80%]
                          max-h-[120px]
                          object-contain
                          transition-all
@@ -461,7 +464,7 @@
           <div class="relative rounded-[12px] overflow-hidden bg-[#111827] aspect-[190/225] flex items-center justify-center" [ngStyle]="{ background: 'linear-gradient(160deg,' + game.bgclr + ' 0%,' + game.color2 + ' 42%,' + game.color3 + ' 88%)' }">
             <app-auto-transparent-img *ngIf="isWideLogo(game.image); else gcLogo4" [src]="game.image" [alt]="game.name" imgClass="max-w-[75%] max-h-[75%] object-contain"></app-auto-transparent-img>
             <ng-template #gcLogo4>
-              <img [src]="game.image" [alt]="game.name" class="max-w-[75%] max-h-[75%] object-contain" />
+              <img [src]="game.image" [alt]="game.name" loading="lazy" decoding="async" class="max-w-[75%] max-h-[75%] object-contain" />
             </ng-template>
             <div class="absolute inset-x-0 bottom-0 h-[30%] game-card-fade"></div>
             <span class="absolute bottom-1 inset-x-0 text-center font-bold uppercase text-white text-[10px] tracking-wide">{{ game.name }}</span>

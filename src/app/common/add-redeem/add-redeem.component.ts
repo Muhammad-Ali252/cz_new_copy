@@ -25,7 +25,7 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
 import { GameCard, Transaction } from '../../Interfaces/interfaces';
 import { CommonModule } from '@angular/common';
 import { ApiCallService } from '../../Services/api-call-service.service';
-import { LoaderComponent } from '../../components/loader/loader.component';
+
 import { LoaderService } from '../../Services/loader-service.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ToastrService } from 'ngx-toastr';
@@ -49,7 +49,7 @@ import { ErrorhandlingService } from '../../Services/error-handling.service';
     FormsModule,
     CommonModule,
     ReactiveFormsModule,
-    LoaderComponent,
+
     FontAwesomeModule,
   ],
   templateUrl: './add-redeem.component.html',
@@ -188,7 +188,6 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
   isAccountSelected: boolean = false;
   isShowManualEntry: boolean = true;
   isAcountDropDownSelected: boolean = false;
-
 
   submitRedeem(isBonus: boolean = false) {
       if (
@@ -515,7 +514,6 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
     navigator.clipboard.writeText(text);
   }
 
-
     addRedeemBonusPayload() {
     const gameData = this.loaderService.getArrayInLocalStorage();
     var selectedGameData = gameData.find(
@@ -566,7 +564,6 @@ export class AddRedeemComponent implements OnInit, AfterViewInit {
     };
   }
 
-  
     addRedeemRequestBonus() {
     this.loaderService.show();
     const payload = this.addRedeemBonusPayload();

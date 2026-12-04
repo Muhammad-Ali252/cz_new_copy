@@ -28,7 +28,7 @@ import {
   Router,
   RouterOutlet,
 } from '@angular/router';
-import { SplashScreenComponent } from './components/splash-screen/splash-screen.component';
+
 import { CommonModule } from '@angular/common';
 import { HeaderComponent } from './components/header/header.component';
 import { NgxSpinnerModule } from 'ngx-spinner';
@@ -76,7 +76,7 @@ declare var gtag: Function;
     RouterOutlet,
     CommonModule,
     HeaderComponent,
-    SplashScreenComponent,
+
     ChatComponent,
     NgxSpinnerModule,
     AddWalletComponent,
@@ -92,7 +92,9 @@ declare var gtag: Function;
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements OnInit, AfterViewInit, OnChanges {
-  showSplashScreen = true;
+  // The splash screen markup is commented out in the template, so waiting here
+  // only left the page blank for 5s. Show the app straight away.
+  showSplashScreen = false;
   isChatOpen = false;
   addBalance = false;
   showCharacterImage = false;
@@ -269,10 +271,6 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     this.ErroHandling.showModalSubject.subscribe(
       (value: boolean) => (this.addBalance = value),
     );
-
-    setTimeout(() => {
-      this.showSplashScreen = false;
-    }, 5000);
 
     this.subscription = this._utils.showComponent$.subscribe((show) => {
       this.isChatOpen = show;

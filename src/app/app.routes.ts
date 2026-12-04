@@ -1,47 +1,15 @@
 import { Routes } from '@angular/router';
 import { devToolsEntryGuard } from './Guards/devtools-entry.guard';
 import { LandingPageComponent } from './pages/landing-page/landing-page.component';
-import { DashboardComponent } from './dashboard/dashboard.component';
-import { HomeComponent } from './pages/home/home.component';
-import { SpinnerComponent } from './components/spinner/spinner.component';
-import { AccountComponent } from './pages/account/account.component';
-import { LoginComponent } from './pages/login/login.component';
 import { dashBoardGuard } from './Guards/dash-board.guard';
 import { authGuardGuard } from './Guards/auth-guard.guard';
-import { WalletComponent } from './pages/wallet/wallet.component';
-import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
-import { NewPasswordComponent } from './pages/new-password/new-password.component';
-import { RedeemComponent } from './pages/redeem/redeem.component';
-import { SignupComponent } from './pages/signup/signup.component';
-import { CredentialsComponent } from './components/credentials/credentials.component';
-import { ChangePasswordComponent } from './pages/change-password/change-password/change-password.component';
-import { TermsAndConditionsComponent } from './pages/landing-page/terms-and-conditions/terms-and-conditions.component';
-import { Guidelines } from './pages/GuideLines/Guidelines.component';
-import { EditUserprofileComponent } from './pages/edit-userprofile/edit-userprofile.component';
-import { ProfileComponent } from './pages/profile/profile.component';
-import { VerificationEmailComponent } from './pages/verification-email/verification-email.component';
-import { ForgotChangePasswordComponent } from './forgot-change-password/forgot-change-password.component';
-import { WildCardRedirectComponent } from './wild-card-redirect/wild-card-redirect.component';
-import { VerifyPaymentComponent } from './pages/verify-payment/verify-payment.component';
 // import { LotteryTicketsComponent } from './pages/lottery-tickets/lottery-tickets.component';
 // import { LotteryMainComponent } from './pages/lottery/lottery-main/lottery-main.component';
 import { RefundComponent } from './pages/refund/refund.component';
-import { LotteryListComponent } from './pages/Lottery-Module/lottery-list/lottery-list.component';
 import { LotteryHistoryComponent } from './pages/Lottery-Module/lottery-history/lottery-history.component';
-import { LotteryNumbersComponent } from './pages/Lottery-Module/lottery-numbers/lottery-numbers.component';
-import { SectrechCardListComponent } from './dashboard/Sectrech Cards/sectrech-card-list/sectrech-card-list.component';
 import { BuyNowComponent } from './dashboard/Sectrech Cards/buy-now/buy-now.component';
 import { SpinnerNewDesignComponent } from './components/spinner-new-design/spinner-new-design.component';
 import { SpinnerNewComponent } from './components/spinner-new/spinner-new.component';
-import { kycformComponent } from './pages/landing-page/kyc-form/kyc-form.component';
-import { VerifypaymentstripeComponent } from './pages/verifypaymentstripe/verifypaymentstripe.component';
-import { ViewReferalComponent } from './pages/view-referal/view-referal.component';
-import { VerifyPaymentTaptapComponent } from './pages/verify-payment-taptap/verify-payment-taptap.component';
-import { PrivacyPolicyComponent } from './pages/landing-page/privacy-policy/privacy-policy.component';
-import { QuickGamesComponent } from './pages/quick-games/quick-games.component';
-import { PlayerlevelComponent } from './pages/playerlevel/playerlevel.component';
-import { AccountNewPasswordComponent } from './pages/account-new-password/account-new-password.component';
-import { UnsubmailComponent } from './pages/unsubmail/unsubmail.component';
 export const routes: Routes = [
   // {
   //   path: '',
@@ -56,61 +24,61 @@ export const routes: Routes = [
   },
   {
     path: 'ForgotPassword',
-    component: ForgotPasswordComponent,
+    loadComponent: () => import('./pages/forgot-password/forgot-password.component').then((m) => m.ForgotPasswordComponent),
   },
   {
     path: 'reset-pass',
-    component: ForgotChangePasswordComponent,
+    loadComponent: () => import('./forgot-change-password/forgot-change-password.component').then((m) => m.ForgotChangePasswordComponent),
   },
   {
     path: 'new',
-    component: NewPasswordComponent,
+    loadComponent: () => import('./pages/new-password/new-password.component').then((m) => m.NewPasswordComponent),
   },
   {
     path: 'SignUp',
-    component: SignupComponent,
+    loadComponent: () => import('./pages/signup/signup.component').then((m) => m.SignupComponent),
   },
   {
     path: 'VerifyEmail',
-    component: VerificationEmailComponent,
+    loadComponent: () => import('./pages/verification-email/verification-email.component').then((m) => m.VerificationEmailComponent),
   },
   {
     path: 'Help',
-    component: TermsAndConditionsComponent,
+    loadComponent: () => import('./pages/landing-page/terms-and-conditions/terms-and-conditions.component').then((m) => m.TermsAndConditionsComponent),
   },
   {
     path: 'check',
-    component: VerifyPaymentComponent,
+    loadComponent: () => import('./pages/verify-payment/verify-payment.component').then((m) => m.VerifyPaymentComponent),
   },
   {
     path: 'checkpay',
-    component: VerifypaymentstripeComponent,
+    loadComponent: () => import('./pages/verifypaymentstripe/verifypaymentstripe.component').then((m) => m.VerifypaymentstripeComponent),
   },
   {
     path: 'checkstatus',
-    component: VerifyPaymentTaptapComponent,
+    loadComponent: () => import('./pages/verify-payment-taptap/verify-payment-taptap.component').then((m) => m.VerifyPaymentTaptapComponent),
   },
-  { path: 'Terms&Condition', component: TermsAndConditionsComponent },
-  { path: 'Terms&Conditions', component: TermsAndConditionsComponent },
-  { path: 'PrivacyPolicy', component: PrivacyPolicyComponent },
+  { path: 'Terms&Condition', loadComponent: () => import('./pages/landing-page/terms-and-conditions/terms-and-conditions.component').then((m) => m.TermsAndConditionsComponent) },
+  { path: 'Terms&Conditions', loadComponent: () => import('./pages/landing-page/terms-and-conditions/terms-and-conditions.component').then((m) => m.TermsAndConditionsComponent) },
+  { path: 'PrivacyPolicy', loadComponent: () => import('./pages/landing-page/privacy-policy/privacy-policy.component').then((m) => m.PrivacyPolicyComponent) },
 
   // { path: 'Refund&Cancellation', component: RefundComponent },
 
   {
     path: 'dashboard',
-    component: DashboardComponent,
+    loadComponent: () => import('./dashboard/dashboard.component').then((m) => m.DashboardComponent),
     canActivate: [dashBoardGuard, authGuardGuard],
     children: [
-      { path: 'home', component: HomeComponent },
-      { path: 'spinner', component: SpinnerComponent },
-      { path: 'player-lvl', component: PlayerlevelComponent },
+      { path: 'home', loadComponent: () => import('./pages/home/home.component').then((m) => m.HomeComponent) },
+      { path: 'spinner', loadComponent: () => import('./components/spinner/spinner.component').then((m) => m.SpinnerComponent) },
+      { path: 'player-lvl', loadComponent: () => import('./pages/playerlevel/playerlevel.component').then((m) => m.PlayerlevelComponent) },
       // { path: 'spinner', component: SpinnerNewComponent },
       // { path: 'spinner', component: SpinnerNewDesignComponent },
-      { path: 'account', component: AccountComponent },
-      { path: 'wallet', component: WalletComponent },
-      { path: 'redeem', component: RedeemComponent },
-      { path: 'credentials', component: CredentialsComponent },
-      { path: 'changePass', component: ChangePasswordComponent },
+      { path: 'account', loadComponent: () => import('./pages/account/account.component').then((m) => m.AccountComponent) },
+      { path: 'wallet', loadComponent: () => import('./pages/wallet/wallet.component').then((m) => m.WalletComponent) },
+      { path: 'redeem', loadComponent: () => import('./pages/redeem/redeem.component').then((m) => m.RedeemComponent) },
+      { path: 'credentials', loadComponent: () => import('./components/credentials/credentials.component').then((m) => m.CredentialsComponent) },
+      { path: 'changePass', loadComponent: () => import('./pages/change-password/change-password/change-password.component').then((m) => m.ChangePasswordComponent) },
       {
         path: 'complaints',
         loadComponent: () => import('./pages/complaints/complaints.component').then((m) => m.ComplaintsComponent),
@@ -126,20 +94,20 @@ export const routes: Routes = [
       },
         {
     path: 'ForgotPassword',
-    component: ForgotPasswordComponent,
+    loadComponent: () => import('./pages/forgot-password/forgot-password.component').then((m) => m.ForgotPasswordComponent),
   },
-      { path: 'Terms&Conditions', component: TermsAndConditionsComponent },
-      { path: 'PrivacyPolicy', component: PrivacyPolicyComponent },
-      { path: 'GuideLines', component: Guidelines },
-      { path: 'edit-profile', component: EditUserprofileComponent },
-      { path: 'profile', component: ProfileComponent },
-      { path: 'help-support', component: TermsAndConditionsComponent },
-      { path: 'lottery', component: LotteryListComponent },
-      { path: 'lottery-number', component: LotteryNumbersComponent },
-      { path: 'SectrechCards', component: SectrechCardListComponent },
-      { path: 'quick-games', component: QuickGamesComponent },
-      { path: 'KYCform', component: kycformComponent },
-      { path: 'referallist', component: ViewReferalComponent },
+      { path: 'Terms&Conditions', loadComponent: () => import('./pages/landing-page/terms-and-conditions/terms-and-conditions.component').then((m) => m.TermsAndConditionsComponent) },
+      { path: 'PrivacyPolicy', loadComponent: () => import('./pages/landing-page/privacy-policy/privacy-policy.component').then((m) => m.PrivacyPolicyComponent) },
+      { path: 'GuideLines', loadComponent: () => import('./pages/GuideLines/Guidelines.component').then((m) => m.Guidelines) },
+      { path: 'edit-profile', loadComponent: () => import('./pages/edit-userprofile/edit-userprofile.component').then((m) => m.EditUserprofileComponent) },
+      { path: 'profile', loadComponent: () => import('./pages/profile/profile.component').then((m) => m.ProfileComponent) },
+      { path: 'help-support', loadComponent: () => import('./pages/landing-page/terms-and-conditions/terms-and-conditions.component').then((m) => m.TermsAndConditionsComponent) },
+      { path: 'lottery', loadComponent: () => import('./pages/Lottery-Module/lottery-list/lottery-list.component').then((m) => m.LotteryListComponent) },
+      { path: 'lottery-number', loadComponent: () => import('./pages/Lottery-Module/lottery-numbers/lottery-numbers.component').then((m) => m.LotteryNumbersComponent) },
+      { path: 'SectrechCards', loadComponent: () => import('./dashboard/Sectrech Cards/sectrech-card-list/sectrech-card-list.component').then((m) => m.SectrechCardListComponent) },
+      { path: 'quick-games', loadComponent: () => import('./pages/quick-games/quick-games.component').then((m) => m.QuickGamesComponent) },
+      { path: 'KYCform', loadComponent: () => import('./pages/landing-page/kyc-form/kyc-form.component').then((m) => m.kycformComponent) },
+      { path: 'referallist', loadComponent: () => import('./pages/view-referal/view-referal.component').then((m) => m.ViewReferalComponent) },
 
       // Old game URLs (before the games were renamed/canonicalized) - kept so bookmarks and shared links still open the game.
       { path: 'royalmatch', redirectTo: 'ace-win', pathMatch: 'full' },
@@ -299,19 +267,19 @@ export const routes: Routes = [
   },
   {
     path: 'login',
-    component: LoginComponent,
+    loadComponent: () => import('./pages/login/login.component').then((m) => m.LoginComponent),
   },
   {
     path: 'account-new-password',
-    component: AccountNewPasswordComponent,
+    loadComponent: () => import('./pages/account-new-password/account-new-password.component').then((m) => m.AccountNewPasswordComponent),
   },
   {
     path: 'checkunsub',
-    component: UnsubmailComponent,
+    loadComponent: () => import('./pages/unsubmail/unsubmail.component').then((m) => m.UnsubmailComponent),
   },
 
   {
     path: '**',
-    component: WildCardRedirectComponent,
+    loadComponent: () => import('./wild-card-redirect/wild-card-redirect.component').then((m) => m.WildCardRedirectComponent),
   },
 ];

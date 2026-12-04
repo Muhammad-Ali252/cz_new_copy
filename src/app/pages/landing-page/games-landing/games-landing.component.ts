@@ -28,30 +28,19 @@ import {
 import { LoaderService } from '../../../Services/loader-service.service';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
-import {
-  TabNavigationComponent,
-  TabItem,
-} from '../../../components/tab-navigation/tab-navigation.component';
+import { TabItem } from '../../../components/tab-navigation/tab-navigation.component';
 import { UtilsService } from '../../../Services/utils.service';
 import { HotGamesService } from '../../../Services/hot-games.service';
 import { LotteryCardComponent } from '../../lottery/lottery-card/lottery-card.component';
-import { LotteryCardsComponent } from '../../../components/lottery-cards/lottery-cards.component';
-import { SectrechCardListComponent } from '../../../dashboard/Sectrech Cards/sectrech-card-list/sectrech-card-list.component';
-import { LotteryWinnersComponent } from '../lottery-winners/lottery-winners.component';
-import { LotteryLandingComponent } from '../lottery-landing/lottery-landing.component';
+
 import { GamePromoBannerComponent } from '../game-promo-banner/game-promo-banner.component';
 import { LandingCaroselComponent } from '../landing-carosel/landing-carosel.component';
 import { ShiningStarsOfGamesComponent } from '../shining-stars-of-games/shining-stars-of-games.component';
-import { CmaxGamesComponent } from '../cmax-games/cmax-games.component';
-import { VideoShowcaseComponent } from '../video-showcase/video-showcase.component';
-import { OnBoardingStepsComponent } from '../on-boarding-steps/on-boarding-steps.component';
-import { SpinComponent } from '../spin/spin.component';
-import { AboutUsComponent } from '../about-us/about-us.component';
-import { JoinCommunityComponent } from '../join-community/join-community.component';
+
 import { filter, Subscription } from 'rxjs';
 import { SpinnerComponent } from '../../../components/spinner/spinner.component';
 import { GameService } from '../../../Services/game.service';
-import { LotteryListComponent } from '../../Lottery-Module/lottery-list/lottery-list.component';
+
 import { gameAccountRoute, GAME_ACCOUNT_BY_ROUTE } from '../../../games/shared/game-account/game-account.config';
 import { GameEngineApiService } from '../../../Services/game-engine-api.service';
 
@@ -66,19 +55,9 @@ import { GameEngineApiService } from '../../../Services/game-engine-api.service'
     FontAwesomeModule,
     RouterModule,
     AutoTransparentImgComponent,
-    TabNavigationComponent,
-    LotteryCardsComponent,
-    SectrechCardListComponent,
-    LotteryWinnersComponent,
-    LotteryLandingComponent,
-    CmaxGamesComponent,
-    VideoShowcaseComponent,
-    OnBoardingStepsComponent,
-    SpinComponent,
-    JoinCommunityComponent,
-    AboutUsComponent,
+
     SpinnerComponent,
-    LotteryListComponent,
+
   ],
   templateUrl: './games-landing.component.html',
   styleUrl: './games-landing.component.scss',

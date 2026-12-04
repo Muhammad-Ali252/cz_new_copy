@@ -19,7 +19,7 @@ import { GameService } from '../../Services/game.service';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
 import { LoaderService } from '../../Services/loader-service.service';
 import { Router } from '@angular/router';
-import { NgIcon, provideIcons } from '@ng-icons/core';
+import { provideIcons } from '@ng-icons/core';
 
 import {
   heroCurrencyDollar,
@@ -38,7 +38,7 @@ import { PromoWheelComponent } from '../../common/promo-wheel/promo-wheel.compon
   standalone: true,
   templateUrl: './spinner.component.html',
   styleUrls: ['./spinner.component.scss'],
-  imports: [CommonModule, FontAwesomeModule, NgIcon, PromoWheelComponent],
+  imports: [CommonModule, FontAwesomeModule, PromoWheelComponent],
   viewProviders: [
     provideIcons({
       heroUsers,

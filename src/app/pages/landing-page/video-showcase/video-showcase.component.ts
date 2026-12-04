@@ -72,11 +72,31 @@ export class VideoShowcaseComponent implements AfterViewInit, OnDestroy {
     });
   }
 
+  private startEvents = ['scroll', 'wheel', 'pointerdown', 'touchstart', 'keydown'];
+  private startTimer?: ReturnType<typeof setTimeout>;
+  private watching = false;
+
   ngAfterViewInit(): void {
     if (typeof window === 'undefined') return;
 
+    // The review videos are large (tens of MB). Start watching for the section only after
+    // the visitor first scrolls/taps/types (or after 15s), so the first page load stays light
+    // and the section doesn't pop in and push the games list down while the page is loading.
+    this.zone.runOutsideAngular(() => {
+      this.startEvents.forEach((ev) =>
+        window.addEventListener(ev, this.startWatching, { passive: true, once: true }),
+      );
+      this.startTimer = setTimeout(this.startWatching, 15000);
+    });
+  }
+
+  private startWatching = (): void => {
+    if (this.watching) return;
+    this.watching = true;
+    this.removeStartListeners();
+
     if (!('IntersectionObserver' in window)) {
-      this.load();
+      this.zone.run(() => this.load());
       return;
     }
     this.zone.runOutsideAngular(() => {
@@ -94,9 +114,16 @@ export class VideoShowcaseComponent implements AfterViewInit, OnDestroy {
       );
       this.observer.observe(this.host.nativeElement);
     });
+  };
+
+  private removeStartListeners(): void {
+    if (this.startTimer) { clearTimeout(this.startTimer); this.startTimer = undefined; }
+    if (typeof window === 'undefined') return;
+    this.startEvents.forEach((ev) => window.removeEventListener(ev, this.startWatching));
   }
 
   ngOnDestroy(): void {
+    this.removeStartListeners();
     this.observer?.disconnect();
     this.stopAutoSlide();
   }
