@@ -527,6 +527,22 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
     // await this.card.attach('#card-container');
   }
   // Square integration Start
+  // square.js is no longer in index.html (it slowed the first page load); load it here,
+  // once, the first time a Square payment needs it.
+  private static squareJsPromise: Promise<void> | null = null;
+  private loadSquareJs(): Promise<void> {
+    if (typeof window === 'undefined' || (window as any).Square) return Promise.resolve();
+    if (!AddWalletComponent.squareJsPromise) {
+      AddWalletComponent.squareJsPromise = new Promise<void>((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://web.squarecdn.com/v1/square.js';
+        s.onload = () => resolve();
+        s.onerror = () => { AddWalletComponent.squareJsPromise = null; reject(new Error('square.js failed to load')); };
+        document.head.appendChild(s);
+      });
+    }
+    return AddWalletComponent.squareJsPromise;
+  }
   async initializeSquareCard() {
     if (!this.SquareApiToken || !this.SquareProductId) {
       console.error('Square keys missing');
@@ -540,6 +556,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
       return;
     }
 
+    await this.loadSquareJs();
     const payments = Square.payments(this.SquareApiToken, this.SquareProductId);
 
     this.card = await payments.card();
@@ -751,6 +768,7 @@ export class AddWalletComponent implements OnInit, AfterViewInit {
 
     try {
       // make sure SDK loaded
+      try { await this.loadSquareJs(); } catch { /* handled by the check below */ }
       if (!(window as any).Square) {
         throw new Error(
           'Square.js library not loaded. Use sandbox or production script in index.html'

@@ -1,20 +1,14 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
+// The home page ("/") is pre-rendered at build time, so it shows instantly before the
+// app's JavaScript runs. Every other page renders in the browser, as before.
 export const serverRoutes: ServerRoute[] = [
   {
-    path: 'dashboard/game-account/:gameCode',
-    renderMode: RenderMode.Client
-  },
-  {
-    path: 'dashboard/buy-now/:cardData',
-    renderMode: RenderMode.Server
-  },
-  {
-    path: 'dashboard/complaints/:id',
-    renderMode: RenderMode.Client
+    path: '',
+    renderMode: RenderMode.Prerender
   },
   {
     path: '**',
-    renderMode: RenderMode.Server
+    renderMode: RenderMode.Client
   }
 ];

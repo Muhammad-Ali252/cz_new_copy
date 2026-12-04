@@ -60,6 +60,7 @@ export class PwaInstallService {
   // against duplicate credit - this is just a local cache to skip the network call on every
   // later app launch.
   maybeClaimInstallBonus(): void {
+    if (typeof localStorage === 'undefined') return; // server pre-render: no storage
     if (this.installBonusClaimed || localStorage.getItem('install_bonus_claimed') === '1') return;
     if (!localStorage.getItem('token')) return;
 

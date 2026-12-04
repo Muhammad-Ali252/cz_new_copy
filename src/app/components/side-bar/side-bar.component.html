@@ -11,7 +11,7 @@
       <div class="sidebar-section">
         <span class="section-label">MAIN</span>
         <nav class="sidebar-nav">
-          <a
+          <a role="button"
             class="sidebar-item"
             [class.active]="isLandingSectionActive('dashboard')"
             (click)="goToLandingDashboard()"
@@ -34,7 +34,7 @@
             <span class="item-text">Dashboard</span>
           </a>
 
-          <a
+          <a role="button"
             class="sidebar-item"
             [class.active]="isLandingSectionActive('trending')"
             (click)="goToTrendingGames()"
@@ -64,14 +64,14 @@
       <div class="sidebar-section">
         <span class="section-label">LEGAL</span>
         <nav class="sidebar-nav legal-nav">
-          <a
+          <a role="button"
             class="sidebar-item legal-item"
             [class.active]="isLandingSectionActive('privacy')"
             (click)="goToPrivacyPolicy()"
           >
             <span class="item-text">Privacy Policy</span>
           </a>
-          <a
+          <a role="button"
             class="sidebar-item legal-item"
             [class.active]="isLandingSectionActive('terms')"
             (click)="goToTermsAndConditions()"
@@ -118,7 +118,7 @@
             <span class="item-text">Dashboard</span>
           </a>
 
-          <a
+          <a role="button"
             *ngIf="hotCount > 0"
             class="sidebar-item"
             (click)="goToHotGames(); closeSidebar()"
@@ -498,7 +498,7 @@
       <div class="sidebar-section">
         <span class="section-label">MAIN</span>
         <nav class="sidebar-nav">
-          <a
+          <a role="button"
             class="sidebar-item"
             [class.active]="isLandingSectionActive('dashboard')"
             (click)="goToLandingDashboard()"
@@ -521,7 +521,7 @@
             <span class="item-text">Dashboard</span>
           </a>
 
-          <a
+          <a role="button"
             class="sidebar-item"
             [class.active]="isLandingSectionActive('trending')"
             (click)="goToTrendingGames()"
@@ -551,14 +551,14 @@
       <div class="sidebar-section">
         <span class="section-label">LEGAL</span>
         <nav class="sidebar-nav legal-nav">
-          <a
+          <a role="button"
             class="sidebar-item legal-item"
             [class.active]="isLandingSectionActive('privacy')"
             (click)="goToPrivacyPolicy()"
           >
             <span class="item-text">Privacy Policy</span>
           </a>
-          <a
+          <a role="button"
             class="sidebar-item legal-item"
             [class.active]="isLandingSectionActive('terms')"
             (click)="goToTermsAndConditions()"
@@ -618,7 +618,7 @@
             <span class="item-text">Dashboard</span>
           </a>
 
-          <a
+          <a role="button"
             *ngIf="hotCount > 0"
             class="sidebar-item"
             (click)="goToHotGames(); closeSidebarMobile()"
@@ -926,7 +926,7 @@
 
       <div class="sidebar-divider"></div>
 
-      <a
+      <a role="button"
         class="sidebar-item logout-item"
         (click)="showLogoutModal(); closeSidebarMobile()"
       >

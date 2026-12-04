@@ -31,7 +31,6 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ToastrService } from 'ngx-toastr';
 import { GameService } from '../../Services/game.service';
 import { UtilsService } from '../../Services/utils.service';
-import { LocalTimePipe } from '../../Pipes/local-time.pipe';
 
 import {
   faCircleInfo,

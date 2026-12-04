@@ -10,7 +10,6 @@ import { ApiCallService } from '../../../Services/api-call-service.service';
 import { ToastrService } from 'ngx-toastr';
 import { LoaderService } from '../../../Services/loader-service.service';
 import { UtilsService } from '../../../Services/utils.service';
-import { LoaderComponent } from '../../../components/loader/loader.component';
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
 import { faInfoCircle, faCircleInfo, faRefresh } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';

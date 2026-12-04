@@ -29,6 +29,7 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideClientHydration(
+      withEventReplay(),
       withHttpTransferCacheOptions({
         includePostRequests: true,
       }),

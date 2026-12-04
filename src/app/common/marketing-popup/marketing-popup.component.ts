@@ -54,6 +54,7 @@ export class MarketingPopupComponent implements OnInit, OnDestroy {
   }
 
   private checkForPopup(): void {
+    if (typeof localStorage === 'undefined') return; // server pre-render: no storage
     if (this.checked) {
       return;
     }

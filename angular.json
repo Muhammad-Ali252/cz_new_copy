@@ -20,7 +20,9 @@
             "outputPath": "dist/social-casino",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "polyfills": ["zone.js"],
+            "polyfills": [
+              "zone.js"
+            ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -29,7 +31,10 @@
                 "input": "public"
               }
             ],
-            "allowedCommonJsDependencies": ["ngx-toastr", "ngx-owl-carousel-o"],
+            "allowedCommonJsDependencies": [
+              "ngx-toastr",
+              "ngx-owl-carousel-o"
+            ],
             "styles": [
               "src/styles.scss",
               "node_modules/ngx-owl-carousel-o/lib/styles/prebuilt-themes/owl.carousel.min.css",
@@ -39,6 +44,7 @@
               "node_modules/ngx-spinner/animations/ball-clip-rotate-pulse.css"
             ],
             "scripts": [],
+            "server": "src/main.server.ts",
             "outputMode": "static"
           },
           "configurations": {
@@ -55,7 +61,15 @@
                   "maximumError": "12MB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "fonts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                }
+              }
             },
             "development": {
               "optimization": false,
@@ -83,7 +97,10 @@
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "polyfills": ["zone.js", "zone.js/testing"],
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -92,7 +109,9 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"],
+            "styles": [
+              "src/styles.scss"
+            ],
             "scripts": []
           }
         }

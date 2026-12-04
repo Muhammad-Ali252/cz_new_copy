@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { GameToastService } from '../../../../Services/game-toast.service';
 import { CommonModule } from '@angular/common';
 import { BaccaratGameService } from '../../../services/baccarat-game.service';
-import { DeckService } from '../../../services/deck.service';
 import { Hand, GameResult, BetType, GameStats, Card } from '../models/card.model';
 import { CardComponent } from '../card/card.component';
 

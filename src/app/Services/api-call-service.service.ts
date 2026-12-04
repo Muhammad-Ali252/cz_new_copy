@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable, firstValueFrom, from, throwError } from 'rxjs';
+import { EMPTY, Observable, firstValueFrom, from, throwError } from 'rxjs';
 import { catchError, filter, finalize, map, shareReplay, switchMap, tap } from 'rxjs/operators';
 import { HttpClient, HttpErrorResponse, HttpEventType, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { CryptooService } from './cryptoo.service'; // Ensure this path matches your file structure
@@ -43,6 +43,29 @@ export class ApiCallService {
       status: 403,
       error: { errorMessage: 'Unusual activity detected. Please reload and avoid irregular activity.' },
     })) as Observable<T>;
+  }
+
+  /**
+   * The home page calls these account-only routes even for visitors who are not logged in.
+   * Without a login token the server can only answer 401/500, which shows up as errors in
+   * the browser console, so they are skipped until the visitor has a token.
+   */
+  private static readonly LOGIN_ONLY_ROUTES = [
+    'PromoWheel/GetMyPromoWheelHistory',
+    'PromoWheel/GetMyActiveWheel',
+    'PaymentMethod/GetDirectCreditPromoAvailability',
+    'KYC/GetCustomerKYCStatus',
+  ];
+
+  private noToken<T>(apiroute: string): Observable<T> | null {
+    if (!ApiCallService.LOGIN_ONLY_ROUTES.some((r) => apiroute.startsWith(r))) return null;
+    let token: string | null = null;
+    try {
+      token = typeof localStorage === 'undefined' ? null : localStorage.getItem('token');
+    } catch {
+      token = null;
+    }
+    return token ? null : (EMPTY as Observable<T>);
   }
 
   /**
@@ -94,6 +117,9 @@ export class ApiCallService {
     if (this.demoEngine.intercepts(apiroute)) {
       return this.demoEngine.handle('POST', apiroute, Payload);
     }
+
+    const skip = this.noToken<T>(apiroute);
+    if (skip) return skip;
 
     if (encryptForCustomerId !== undefined && encryptForCustomerId !== null) {
       const attempt = () =>
@@ -177,6 +203,9 @@ export class ApiCallService {
     if (this.demoEngine.intercepts(apiroute)) {
       return this.demoEngine.handle('GET', apiroute, null);
     }
+
+    const skip = this.noToken<T>(apiroute);
+    if (skip) return skip;
     const headers = this.getHeaders(null, true);
     const apiurl = this.baseRoute + apiroute;
     return this.http
@@ -202,6 +231,9 @@ export class ApiCallService {
     const blocked = this.inspectionBlocked<T>();
     if (blocked) return blocked;
 
+    const skip = this.noToken<T>(apiroute);
+    if (skip) return skip;
+
     const headers = this.getHeaders(null, true);
     const apiurl = this.baseRoute + apiroute;
     return this.http
@@ -226,6 +258,9 @@ export class ApiCallService {
   PutCallWithToken<T = any>(Payload: any, apiroute: string): Observable<T> {
     const blocked = this.inspectionBlocked<T>();
     if (blocked) return blocked;
+
+    const skip = this.noToken<T>(apiroute);
+    if (skip) return skip;
 
     const headers = this.getHeaders(Payload, true);
     const finalroute = this.baseRoute + apiroute;

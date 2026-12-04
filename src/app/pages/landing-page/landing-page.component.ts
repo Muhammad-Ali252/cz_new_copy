@@ -9,10 +9,7 @@ import { TopWinnersComponent } from './top-winners/top-winners.component';
 import { Router } from '@angular/router';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { MusicService } from '../../Services/music.service';
-import { LotteryCardsComponent } from './lottery-cards/lottery-cards.component';
-import { LotteryWinnersComponent } from './lottery-winners/lottery-winners.component';
 
-import { HowItWorkComponent } from './how-it-work/how-it-work.component';
 import { LandingPageService } from './landing-page.service';
 
 import { GameService } from '../../Services/game.service';
@@ -93,6 +90,7 @@ export class LandingPageComponent implements OnInit {
     setTimeout(() => {
       // Browsers block sound until the visitor has interacted; trying earlier
       // only downloads the 2.4 MB track for nothing.
+      if (typeof navigator === 'undefined') return; // server pre-render
       const activation = (navigator as any).userActivation;
       if (!activation || activation.hasBeenActive) {
         this.startMusic();
@@ -164,6 +162,7 @@ export class LandingPageComponent implements OnInit {
   }
 
   addInteractionListeners() {
+    if (typeof document === 'undefined') return; // server pre-render
     if (!this.interactionStarted) {
       document.addEventListener('click', this.startMusicOnce, { once: true });
       document.addEventListener('mousemove', this.startMusicOnce, {
@@ -180,6 +179,7 @@ export class LandingPageComponent implements OnInit {
   };
 
   removeInteractionListeners() {
+    if (typeof document === 'undefined') return; // server pre-render
     document.removeEventListener('mousemove', this.startMusicOnce);
     document.removeEventListener('scroll', this.startMusicOnce);
     document.removeEventListener('click', this.startMusicOnce);

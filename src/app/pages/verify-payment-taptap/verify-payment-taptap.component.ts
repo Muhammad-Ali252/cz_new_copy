@@ -5,7 +5,6 @@ import { CommonModule, DecimalPipe } from '@angular/common';
 import { ApiCallService } from '../../Services/api-call-service.service';
 import { ToastrModule, ToastrService } from 'ngx-toastr';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
-import { PaymentResponse } from '../../Interfaces/interfaces';
 @Component({
   selector: 'app-verify-payment-taptap',
  imports: [CommonModule, ToastrModule],

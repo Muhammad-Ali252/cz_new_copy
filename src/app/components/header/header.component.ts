@@ -38,7 +38,6 @@ import { ErrorhandlingService } from '../../Services/error-handling.service';
 import { NotificationService } from '../../Services/notification.service';
 import { EventEmitter } from '@angular/core';
 import { GameService } from '../../Services/game.service';
-import { kycformComponent } from '../../pages/landing-page/kyc-form/kyc-form.component';
 import { KycPopupComponent } from '../../common/kyc-popup/kyc-popup.component';
 import { PwaInstallService } from '../../Services/pwa-install.service';
 import { ToastrService } from 'ngx-toastr';

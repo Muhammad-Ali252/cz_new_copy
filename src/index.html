@@ -48,12 +48,7 @@
     <!-- <script type="text/javascript" src="https://jstest.authorize.net/v1/Accept.js"></script> -->
     <!-- <script src="https://js.stripe.com/v3/"></script> -->
     <!-- <script src="https://sandbox.web.squarecdn.com/v1/square.js"></script> -->
-    <!-- Square: defer keeps it ready before the app starts, without blocking the first paint -->
-    <script
-      type="text/javascript"
-      defer
-      src="https://web.squarecdn.com/v1/square.js"
-    ></script>
+    <!-- Square (square.js) is loaded by the wallet screen only when a Square payment opens -->
     <script>
       window.__pwaInstallPrompt = null;
       window.addEventListener("beforeinstallprompt", function (e) {

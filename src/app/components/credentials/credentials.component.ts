@@ -20,7 +20,6 @@ import {
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GameService } from '../../Services/game.service';
-import { GameCard } from '../../Interfaces/interfaces';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ApiCallService } from '../../Services/api-call-service.service';
 import { ErrorhandlingService } from '../../Services/error-handling.service';

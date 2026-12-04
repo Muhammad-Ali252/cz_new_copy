@@ -5,11 +5,8 @@ import { dashBoardGuard } from './Guards/dash-board.guard';
 import { authGuardGuard } from './Guards/auth-guard.guard';
 // import { LotteryTicketsComponent } from './pages/lottery-tickets/lottery-tickets.component';
 // import { LotteryMainComponent } from './pages/lottery/lottery-main/lottery-main.component';
-import { RefundComponent } from './pages/refund/refund.component';
 import { LotteryHistoryComponent } from './pages/Lottery-Module/lottery-history/lottery-history.component';
 import { BuyNowComponent } from './dashboard/Sectrech Cards/buy-now/buy-now.component';
-import { SpinnerNewDesignComponent } from './components/spinner-new-design/spinner-new-design.component';
-import { SpinnerNewComponent } from './components/spinner-new/spinner-new.component';
 export const routes: Routes = [
   // {
   //   path: '',

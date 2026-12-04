@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { GameAccount } from '../../Interfaces/interfaces';
 import {
   Component,
   ElementRef,
@@ -7,7 +8,6 @@ import {
   Signal,
   ViewChild,
 } from '@angular/core';
-import { GameAccount } from '../../Interfaces/interfaces';
 import {
   AbstractControl,
   FormBuilder,
@@ -34,7 +34,6 @@ import {
 import { ApiCallService } from '../../Services/api-call-service.service';
 import { LoaderService } from '../../Services/loader-service.service';
 import { LoaderComponent } from '../../components/loader/loader.component';
-import { GameCard } from '../../Interfaces/interfaces';
 import { ToastrService } from 'ngx-toastr';
 import { ErrorhandlingService } from '../../Services/error-handling.service';
 import { GameService } from '../../Services/game.service';

@@ -7,11 +7,9 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ChatComponent } from '../../components/chat/chat.component';
-import { GameCard } from '../../Interfaces/interfaces';
 import { Router, RouterModule } from '@angular/router';
 import { ApiCallService } from '../../Services/api-call-service.service';
 import { ToastrService } from 'ngx-toastr';
-import { GameService } from '../../Services/game.service';
 import {
   FormBuilder,
   FormGroup,
@@ -30,12 +28,10 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { UtilsService } from '../../Services/utils.service';
 import { Subject, takeUntil } from 'rxjs';
-import { LotteryListComponent } from '../Lottery-Module/lottery-list/lottery-list.component';
 import { GamesLandingComponent } from '../landing-page/games-landing/games-landing.component';
 import { CasinoLandingComponent } from '../landing-page/casino-landing/casino-landing.component';
 
 import { TopWinnersComponent } from '../landing-page/top-winners/top-winners.component';
-import { SectrechCardListComponent } from '../../dashboard/Sectrech Cards/sectrech-card-list/sectrech-card-list.component';
 
 @Component({
   selector: 'app-home',

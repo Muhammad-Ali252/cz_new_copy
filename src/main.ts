@@ -26,7 +26,7 @@ bootstrapApplication(AppComponent, {
     ),
     provideHttpClient(withFetch()),
     provideAnimations(),
-    provideClientHydration(),
+    // Hydration is set up once, in app.config.ts.
   ],
 }).catch((err) => console.error(err));
 

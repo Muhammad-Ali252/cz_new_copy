@@ -17,7 +17,6 @@ import {
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ApiCallService } from '../../../Services/api-call-service.service';
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
-import { GameCard } from '../../../Interfaces/interfaces';
 import {
   FormBuilder,
   FormGroup,
@@ -31,11 +30,7 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { TabItem } from '../../../components/tab-navigation/tab-navigation.component';
 import { UtilsService } from '../../../Services/utils.service';
 import { HotGamesService } from '../../../Services/hot-games.service';
-import { LotteryCardComponent } from '../../lottery/lottery-card/lottery-card.component';
 
-import { GamePromoBannerComponent } from '../game-promo-banner/game-promo-banner.component';
-import { LandingCaroselComponent } from '../landing-carosel/landing-carosel.component';
-import { ShiningStarsOfGamesComponent } from '../shining-stars-of-games/shining-stars-of-games.component';
 
 import { filter, Subscription } from 'rxjs';
 import { SpinnerComponent } from '../../../components/spinner/spinner.component';
@@ -873,6 +868,7 @@ export class GamesLandingComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
+    if (typeof requestAnimationFrame === 'undefined') return; // server pre-render
     this.autoSlideRafId = requestAnimationFrame(this.autoSlideStep);
   }
 
@@ -938,7 +934,7 @@ export class GamesLandingComponent implements AfterViewInit {
 
   ngOnDestroy() {
     if (this.routeSub) this.routeSub.unsubscribe();
-    if (this.autoSlideRafId) cancelAnimationFrame(this.autoSlideRafId);
+    if (this.autoSlideRafId && typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(this.autoSlideRafId);
   }
   getGameOffers() {
     this.apiCallService

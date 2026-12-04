@@ -62,14 +62,14 @@
     </div>
 
     <nav class="footer-nav">
-      <a
+      <a role="button"
         class="footer-nav-item"
         [class.active]="activeFooterSection === 'home'"
         (click)="scrollTo('games-section'); activeFooterSection = 'home'"
       >
         Home
       </a>
-      <!-- <a
+      <!-- <a role="button"
         class="footer-nav-item"
         [class.active]="activeFooterSection === 'wallet'"
         (click)="scrollTo('wallet-section'); activeFooterSection = 'wallet'"

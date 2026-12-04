@@ -123,6 +123,7 @@ export class PromoWheelComponent implements OnInit, OnDestroy {
   }
 
   private checkForWheel(): void {
+    if (typeof localStorage === 'undefined') return; // server pre-render: no storage
     if (this.checked) {
       return;
     }

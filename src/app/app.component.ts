@@ -1,6 +1,5 @@
 ﻿import { isPlatformBrowser } from '@angular/common';
 
-import { ChangePasswordComponent } from './pages/change-password/change-password/change-password.component';
 import {
   FormGroup,
   NgForm,
@@ -37,21 +36,12 @@ import { ChatComponent } from '../app/components/chat/chat.component';
 import { GameService } from './Services/game.service';
 import { filter, Subject, Subscription, takeUntil } from 'rxjs';
 import { FooterComponent } from './components/footer/footer.component';
-import { CustomerReviewsComponent } from './pages/landing-page/customer-reviews/customer-reviews.component';
-import { AboutUsComponent } from './pages/landing-page/about-us/about-us.component';
-import { GamePromoBannerComponent } from './pages/landing-page/game-promo-banner/game-promo-banner.component';
-import { OnBoardingStepsComponent } from './pages/landing-page/on-boarding-steps/on-boarding-steps.component';
-import { GamesLandingComponent } from './pages/landing-page/games-landing/games-landing.component';
-import { SubscribeNewslettergeComponent } from './pages/landing-page/subscribe-newsletterge/subscribe-newsletterge.component';
-import { SignUpPopUpComponent } from './pages/signup/sign-up-pop-up/sign-up-pop-up.component';
 import { UtilsService } from './Services/utils.service';
 import { ToastrService } from 'ngx-toastr';
 import { ForgotChangePasswordComponent } from './forgot-change-password/forgot-change-password.component';
 import { ApiCallService } from './Services/api-call-service.service';
 import { ErrorhandlingService } from './Services/error-handling.service';
 import { LoaderService } from './Services/loader-service.service';
-import { ActivityTrackService } from './Services/activity-track.service';
-import { ComingSoonComponent } from './components/coming-soon/coming-soon.component';
 import { AddWalletComponent } from './common/add-wallet/add-wallet.component';
 import { UserManualComponent } from './common/user-manual/user-manual.component';
 import { CommonModalComponent } from './common/common-modal/common-modal.component';
