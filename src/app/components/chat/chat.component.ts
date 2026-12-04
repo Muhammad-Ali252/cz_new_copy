@@ -216,7 +216,8 @@ export class ChatComponent implements OnInit, OnDestroy {
         this.sendMessagePayload.Message = this.newMessage;
         this.sendMessagePayload.ImageUrl = this.imageurl;
         this.sendMessagePayload.Time = new Date().toISOString();
-        this._websocketService.sendMessage(this.sendMessagePayload);
+        const msgToSend = { ...this.sendMessagePayload };
+        this.sendWithEngagementCheck(msgToSend);
         this.newMessage = '';
         this.imageurl = '';
         this.loading = false;
@@ -265,9 +266,10 @@ export class ChatComponent implements OnInit, OnDestroy {
           this.sendMessagePayload.IsSeen = true;
         }
         this.sendMessagePayload.ImageUrl = '';
-        this._websocketService.sendMessage(this.sendMessagePayload);
+        const msgToSend = { ...this.sendMessagePayload };
         this.newMessage = '';
         this.scrollToBottom();
+        this.sendWithEngagementCheck(msgToSend);
       }
 
       const textarea = document.querySelector(
@@ -708,6 +710,44 @@ export class ChatComponent implements OnInit, OnDestroy {
       },
       error: (error) => {
         console.error('API call error:', error);
+      },
+    });
+  }
+
+  sendWithEngagementCheck(payload: any): void {
+    const customerId = localStorage.getItem('customerId');
+    if (!customerId) {
+      this._websocketService.sendMessage(payload);
+      return;
+    }
+    this._apiCall.PostCallWithToken(null, `Customer/GetCustomerEngage?Customerid=${customerId}`).subscribe({
+      next: (response) => {
+        if (response?.responseCode === 200) {
+          if (response.data) {
+            this.IsMessageType = true;
+            this.swapSendingId = response.data.UserId;
+            payload.UserId = this.swapSendingId;
+            payload.MessageType = 'peer_to_peer';
+            payload.IsSeen = true;
+            this.sendMessagePayload.UserId = this.swapSendingId;
+            this.sendMessagePayload.MessageType = 'peer_to_peer';
+            this.sendMessagePayload.IsSeen = true;
+          } else {
+            this.IsMessageType = false;
+            this.swapSendingId = '';
+            payload.UserId = '';
+            payload.MessageType = 'Agent';
+            payload.IsSeen = false;
+            this.sendMessagePayload.UserId = '';
+            this.sendMessagePayload.MessageType = 'Agent';
+            this.sendMessagePayload.IsSeen = false;
+          }
+        }
+        payload.Token = localStorage.getItem('token');
+        this._websocketService.sendMessage(payload);
+      },
+      error: () => {
+        this._websocketService.sendMessage(payload);
       },
     });
   }

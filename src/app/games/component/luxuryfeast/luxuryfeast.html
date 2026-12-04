@@ -1,0 +1,773 @@
+<!-- MAIN GAME CONTAINER -->
+<div class="luxury-feast-root relative w-screen h-dvh max-h-dvh overflow-hidden flex flex-col justify-between select-none">
+
+  <app-game-back-button gameCode="LUXURYFEAST"></app-game-back-button>
+  <app-game-wallet-panel #walletPanel gameCode="LUXURYFEAST" gameName="Luxury Feast"
+                          [customerId]="customerId" (balanceChanged)="balance = $event"></app-game-wallet-panel>
+
+  <!-- INTRO LOADER SCREEN - blurred backdrop over the live game -->
+  <app-game-loading-screen
+    *ngIf="isLoading"
+    gameName="Luxury Feast"
+    logoSrc="https://gamelogoo.pages.dev/LuxuryFeast_logo.png"
+    tagline="Hold & Win Banquet"
+    (ready)="isLoading=false">
+  </app-game-loading-screen>
+
+  <!-- ==================== AUTHENTIC BACKGROUND SCENE ==================== -->
+  <div class="inset-0 absolute pointer-events-none z-0 overflow-hidden">
+    <!-- Real extracted luxury dining room wall, curtains & autumn tablecloth -->
+    <img src="/assets/bg_room.jpg"
+         alt=""
+         class="w-full h-full object-cover object-center scale-[1.01] brightness-95" />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/35"></div>
+
+    <!-- Vertical Side Watermark Text (Desktop Right Edge) -->
+    <div class="hidden lg:block absolute right-1.5 top-10 text-[10px] tracking-[0.22em] text-amber-100/60 font-semibold uppercase"
+         style="writing-mode: vertical-rl;">
+      LUXURY FEAST HOLD AND WIN
+    </div>
+  </div>
+
+  <!-- ==================== TOP BAR (Sound/Clock) ==================== -->
+  <div class="relative z-30 flex items-center justify-end px-3 lg:px-14 pt-1.5 pb-0.5 shrink-0">
+    <!-- Sound icon & Clock -->
+    <div class="flex items-center gap-2 text-white/95 text-xs lg:text-sm font-medium drop-shadow">
+      <button (click)="toggleSound()" class="hover:text-amber-300 transition-colors focus:outline-none cursor-pointer" title="Toggle Audio">
+        <svg *ngIf="soundEnabled" class="w-4 h-4 lg:w-5 lg:h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <svg *ngIf="!soundEnabled" class="w-4 h-4 lg:w-5 lg:h-5 fill-current text-red-400" viewBox="0 0 24 24">
+          <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+        </svg>
+      </button>
+      <span class="tracking-wider font-mono text-xs lg:text-sm">{{ currentTime }}</span>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE TOP HEADER: JACKPOTS + TURKEY CLOCHE + LOGO ==================== -->
+  <div class="lg:hidden relative z-20 flex items-end justify-between px-2.5 pt-0.5 pb-1.5 shrink-0">
+    <!-- Left Stack: MINOR & MINI -->
+    <div class="flex flex-col gap-1 w-[29%] ml-[80px]">
+      <div class="text-center">
+        <div class="text-[#5cd65c] font-black text-[11px] tracking-wider drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]" style="font-family: 'Cinzel', serif;">MINOR</div>
+        <div class="jackpot-box-minor py-0.5 px-1.5 rounded border border-amber-400/80 text-white font-bold text-xs shadow-inner">
+          {{ formatCurrency(minorJackpot) }}
+        </div>
+      </div>
+      <div class="text-center">
+        <div class="text-[#f6c343] font-black text-[11px] tracking-wider drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]" style="font-family: 'Cinzel', serif;">MINI</div>
+        <div class="jackpot-box-mini py-0.5 px-1.5 rounded border border-amber-400/80 text-white font-bold text-xs shadow-inner">
+          {{ formatCurrency(miniJackpot) }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Turkey Cloche with Overlaid Luxury Feast Logo -->
+    <div class="relative flex flex-col items-center w-[40%] -mb-1 z-20" [class.cloche-shake]="turkeyExcited">
+      <img src="/assets/cloche.png" alt="Roasted Turkey Cloche" class="w-24 h-20 sm:w-28 sm:h-24 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.8)]" />
+      <img src="https://gamelogoo.pages.dev/LuxuryFeast_logo.png" alt="Luxury Feast Hold and Win" class="w-28 sm:w-32 -mt-7 sm:-mt-8 object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.85)]" />
+    </div>
+
+    <!-- Right Stack: GRAND & MAJOR -->
+    <div class="flex flex-col gap-1 w-[29%]">
+      <div class="text-center">
+        <div class="text-[#ff4d4d] font-black text-[11px] tracking-wider drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]" style="font-family: 'Cinzel', serif;">GRAND</div>
+        <div class="jackpot-box-grand py-0.5 px-1.5 rounded border border-amber-400/80 text-white font-bold text-xs shadow-inner">
+          {{ formatCurrency(grandJackpot) }}
+        </div>
+      </div>
+      <div class="text-center">
+        <div class="text-[#d966ff] font-black text-[11px] tracking-wider drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]" style="font-family: 'Cinzel', serif;">MAJOR</div>
+        <div class="jackpot-box-major py-0.5 px-1.5 rounded border border-amber-400/80 text-white font-bold text-xs shadow-inner">
+          {{ formatCurrency(majorJackpot) }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN STAGE: LEFT PANEL (Desktop) + 5x4 REEL GRID + RIGHT LINES (Desktop) ==================== -->
+  <div class="relative z-20 flex-1 min-h-0 flex items-center justify-center px-2 lg:px-8 xl:px-14 py-1 lg:py-0">
+    <div class="w-full max-w-[1280px] h-full max-h-[650px] min-h-0 flex items-center justify-center gap-3 lg:gap-5">
+
+      <!-- DESKTOP LEFT COLUMN: Real Logo + Real Roasted Turkey Cloche -->
+      <div class="hidden lg:flex flex-col items-center justify-around h-[92%] w-48 xl:w-52 shrink-0 py-2">
+        <!-- Ornate Luxury Feast Hold and Win Crest -->
+        <div class="w-44 xl:w-48 drop-shadow-[0_10px_16px_rgba(0,0,0,0.8)] hover:scale-105 transition-transform">
+          <img src="https://gamelogoo.pages.dev/LuxuryFeast_logo.png" alt="Luxury Feast Hold and Win" class="w-full h-auto object-contain" />
+        </div>
+
+        <!-- Roasted Turkey in Glass Cloche -->
+        <div class="w-44 xl:w-48 h-40 xl:h-44 relative flex items-center justify-center"
+             [class.cloche-shake]="turkeyExcited">
+          <img src="/assets/cloche.png" alt="Roasted Turkey Cloche" class="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]" />
+        </div>
+      </div>
+
+      <!-- CENTER COLUMN: Desktop Jackpot Bar + 5x4 Ornate Gold Reel Frame -->
+      <div class="flex-1 flex flex-col items-center justify-center h-full min-h-0 max-w-[820px] min-w-0">
+
+        <!-- DESKTOP JACKPOT HEADER (MINI, MINOR, MAJOR, GRAND) -->
+        <div class="hidden lg:grid grid-cols-4 gap-3 w-[94%] -mb-1.5 z-20">
+          <!-- MINI -->
+          <div class="flex flex-col items-center">
+            <span class="text-[#f5c242] font-black text-base xl:text-lg tracking-wider drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]" style="font-family: 'Cinzel', serif;">MINI</span>
+            <div class="jackpot-plaque jackpot-box-mini w-full py-1 px-2 text-center">
+              <span class="text-white font-extrabold text-base xl:text-lg tracking-wide drop-shadow">{{ formatCurrency(miniJackpot) }}</span>
+            </div>
+          </div>
+
+          <!-- MINOR -->
+          <div class="flex flex-col items-center">
+            <span class="text-[#5cd65c] font-black text-base xl:text-lg tracking-wider drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]" style="font-family: 'Cinzel', serif;">MINOR</span>
+            <div class="jackpot-plaque jackpot-box-minor w-full py-1 px-2 text-center">
+              <span class="text-white font-extrabold text-base xl:text-lg tracking-wide drop-shadow">{{ formatCurrency(minorJackpot) }}</span>
+            </div>
+          </div>
+
+          <!-- MAJOR -->
+          <div class="flex flex-col items-center">
+            <span class="text-[#d966ff] font-black text-base xl:text-lg tracking-wider drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]" style="font-family: 'Cinzel', serif;">MAJOR</span>
+            <div class="jackpot-plaque jackpot-box-major w-full py-1 px-2 text-center">
+              <span class="text-white font-extrabold text-base xl:text-lg tracking-wide drop-shadow">{{ formatCurrency(majorJackpot) }}</span>
+            </div>
+          </div>
+
+          <!-- GRAND -->
+          <div class="flex flex-col items-center">
+            <span class="text-[#ff4747] font-black text-base xl:text-lg tracking-wider drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]" style="font-family: 'Cinzel', serif;">GRAND</span>
+            <div class="jackpot-plaque jackpot-box-grand w-full py-1 px-2 text-center">
+              <span class="text-white font-extrabold text-base xl:text-lg tracking-wide drop-shadow">{{ formatCurrency(grandJackpot) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOLD & WIN ACTIVE RESPIN BANNER (When in Hold & Win mode) -->
+        <div *ngIf="inHoldAndWin"
+             class="w-[94%] mb-1 py-1 px-4 rounded-lg bg-gradient-to-r from-amber-900/90 via-red-900/95 to-amber-900/90 border-2 border-amber-300 flex items-center justify-between text-amber-200 font-black text-xs lg:text-base shadow-lg z-30 animate-pulse">
+          <span>HOLD &amp; WIN BONUS</span>
+          <span class="text-white bg-red-700 px-3 py-0.5 rounded-full border border-amber-300">RESPINS: {{ respinsLeft }}</span>
+          <span>COLLECTED: {{ formatCurrency(bonusTotalWin) }}</span>
+        </div>
+
+        <!-- ORNATE GOLD BAROQUE REEL FRAME (5x4 Grid - Fills available flex height on Mobile without ever overflowing!) -->
+        <div class="reel-outer-frame relative w-full h-full max-h-full lg:h-auto lg:aspect-[5/3.65] lg:max-h-[500px] p-1.5 lg:p-2.5 rounded-xl shadow-[0_15px_40px_rgba(0,0,0,0.85)]">
+
+          <!-- Ornate Baroque Gold Filigree Corners -->
+          <svg class="corner-ornament top-0 left-0 -translate-x-2 -translate-y-2 w-8 h-8 lg:w-11 lg:h-11" viewBox="0 0 50 50">
+            <path d="M2,48 C2,20 12,10 48,2 C32,12 22,22 14,48 Z" fill="#e5ad3b" stroke="#5c3304" stroke-width="1.5"/>
+            <circle cx="14" cy="14" r="5" fill="#ffd966"/>
+          </svg>
+          <svg class="corner-ornament top-0 right-0 translate-x-2 -translate-y-2 w-8 h-8 lg:w-11 lg:h-11 scale-x-[-1]" viewBox="0 0 50 50">
+            <path d="M2,48 C2,20 12,10 48,2 C32,12 22,22 14,48 Z" fill="#e5ad3b" stroke="#5c3304" stroke-width="1.5"/>
+            <circle cx="14" cy="14" r="5" fill="#ffd966"/>
+          </svg>
+          <svg class="corner-ornament bottom-0 left-0 -translate-x-2 translate-y-2 w-8 h-8 lg:w-11 lg:h-11 scale-y-[-1]" viewBox="0 0 50 50">
+            <path d="M2,48 C2,20 12,10 48,2 C32,12 22,22 14,48 Z" fill="#e5ad3b" stroke="#5c3304" stroke-width="1.5"/>
+            <circle cx="14" cy="14" r="5" fill="#ffd966"/>
+          </svg>
+          <svg class="corner-ornament bottom-0 right-0 translate-x-2 translate-y-2 w-8 h-8 lg:w-11 lg:h-11 scale-[-1]" viewBox="0 0 50 50">
+            <path d="M2,48 C2,20 12,10 48,2 C32,12 22,22 14,48 Z" fill="#e5ad3b" stroke="#5c3304" stroke-width="1.5"/>
+            <circle cx="14" cy="14" r="5" fill="#ffd966"/>
+          </svg>
+
+          <!-- 5 REEL COLUMNS CONTAINER -->
+          <div class="reel-grid-inner relative w-full h-full grid grid-cols-5 overflow-hidden rounded-md">
+            <div *ngFor="let col of colIndices"
+                 class="reel-column relative h-full overflow-hidden"
+                 [class.reel-divider]="col < 4">
+
+              <!-- FINITE SPINNING REEL STRIP (12 rows = 300% height; runs 1 time and stops automatically on top 4 target rows!) -->
+              <div *ngIf="reelSpinning[col]"
+                   class="reel-strip-finite w-full grid"
+                   style="grid-template-rows: repeat(12, minmax(0, 1fr));"
+                   [style.--spin-dur]="(quickSpin ? (240 + col * 55) : (360 + col * 80)) + 'ms'">
+                <div *ngFor="let item of reelStrips[col]"
+                     class="w-full h-full flex items-center justify-center p-0.5 lg:p-1">
+                  <ng-container *ngTemplateOutlet="symbolArtwork; context: { id: item.id, bellValue: item.bellValue, bellTier: item.bellTier }"></ng-container>
+                </div>
+              </div>
+
+              <!-- STATIC / STOPPED 4 ROWS IN REEL -->
+              <div *ngIf="!reelSpinning[col]"
+                   class="w-full h-full grid grid-rows-4">
+                <div *ngFor="let row of rowIndices"
+                     class="reel-cell relative w-full h-full flex items-center justify-center p-0.5 lg:p-1 transition-transform duration-200"
+                     [class.win-cell-pulse]="winningCellMap[col] && winningCellMap[col][row]"
+                     [class.bell-land-pop]="newBellLandedCells[col] && newBellLandedCells[col][row]"
+                     [class.cell-dimmed]="inHoldAndWin && !(lockedBells[col] && lockedBells[col][row]) && !(cellSpinning[col] && cellSpinning[col][row])">
+
+                  <!-- Individual cell respin blur during Hold & Win -->
+                  <div *ngIf="inHoldAndWin && cellSpinning[col] && cellSpinning[col][row]"
+                       class="w-full h-full flex items-center justify-center animate-spin-fast opacity-65">
+                    <ng-container *ngTemplateOutlet="symbolArtwork; context: { id: 'bell', bellValue: totalBet * 2, bellTier: 'NORMAL' }"></ng-container>
+                  </div>
+
+                  <!-- Render Actual Symbol -->
+                  <div *ngIf="!inHoldAndWin || !cellSpinning[col]?.[row]" class="w-full h-full flex items-center justify-center">
+                    <ng-container *ngTemplateOutlet="symbolArtwork; context: {
+                      id: grid[col][row].id,
+                      bellValue: grid[col][row].bellValue,
+                      bellTier: grid[col][row].bellTier
+                    }"></ng-container>
+                  </div>
+
+                  <!-- Golden Frame highlight when cell is part of a winning line -->
+                  <div *ngIf="winningCellMap[col]?.[row]"
+                       class="absolute inset-0.5 border-2 border-amber-300 rounded-md shadow-[0_0_15px_#ffd700] pointer-events-none animate-pulse"></div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- WINNING PAYLINE SVG OVERLAY -->
+            <svg *ngIf="winningLines.length > 0 && !isSpinning"
+                 class="absolute inset-0 w-full h-full pointer-events-none z-20"
+                 viewBox="0 0 500 400" preserveAspectRatio="none">
+              <ng-container *ngFor="let wl of winningLines; let idx = index">
+                <polyline *ngIf="wl.lineIndex >= 0"
+                          [attr.points]="
+                            '50,' + (wl.cells[0][1]*100 + 50) + ' ' +
+                            (wl.cells.length > 1 ? '150,' + (wl.cells[1][1]*100 + 50) + ' ' : '') +
+                            (wl.cells.length > 2 ? '250,' + (wl.cells[2][1]*100 + 50) + ' ' : '') +
+                            (wl.cells.length > 3 ? '350,' + (wl.cells[3][1]*100 + 50) + ' ' : '') +
+                            (wl.cells.length > 4 ? '450,' + (wl.cells[4][1]*100 + 50) : '')
+                          "
+                          fill="none"
+                          stroke="#ffe66d"
+                          stroke-width="6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="drop-shadow-[0_0_10px_#ffae00]"/>
+              </ng-container>
+            </svg>
+
+            <!-- FLOATING WIN BADGE ON REELS WHEN PLAYER WINS -->
+            <div *ngIf="lastWin > 0 && !isSpinning"
+                 class="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 pointer-events-none animate-fade-in">
+              <div class="px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-600 via-yellow-400 to-amber-600 border-2 border-white shadow-[0_0_25px_rgba(255,215,0,0.95)] text-black font-black text-base lg:text-xl tracking-wide whitespace-nowrap">
+                WIN +{{ formatCurrency(lastWin) }}
+              </div>
+            </div>
+
+            <!-- PAYLINE SELECTION PREVIEW OVERLAY (When user clicks 20, 40, 60, 80, 100) -->
+            <div *ngIf="previewLinesCount"
+                 class="absolute inset-0 bg-black/45 flex items-center justify-center pointer-events-none z-20 animate-fade-in">
+              <div class="px-6 py-3 rounded-xl bg-gradient-to-b from-amber-600 to-red-950 border-2 border-amber-300 shadow-2xl text-center">
+                <div class="text-amber-200 text-xs tracking-widest uppercase font-bold">Active Paylines</div>
+                <div class="text-white text-3xl lg:text-4xl font-black drop-shadow">{{ previewLinesCount }} LINES</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESKTOP RIGHT COLUMN: LINES Selector (100, 80, 60, 40, 20 vertical stack) -->
+      <div class="hidden lg:flex flex-col items-center justify-center gap-2.5 w-20 xl:w-24 shrink-0">
+        <span class="text-[#f7dba7] font-bold text-sm xl:text-base tracking-widest drop-shadow" style="font-family: 'Montserrat', sans-serif;">LINES</span>
+        <ng-container *ngFor="let l of [100, 80, 60, 40, 20]">
+          <button (click)="selectLines(l)"
+                  [disabled]="isSpinning || inHoldAndWin"
+                  class="line-circle-btn w-14 h-14 xl:w-16 xl:h-16 rounded-full flex items-center justify-center cursor-pointer transition-all duration-200"
+                  [class.line-circle-active]="selectedLines === l">
+            <span class="font-black text-xl xl:text-2xl tracking-tight"
+                  [ngClass]="{ 'text-white': selectedLines === l, 'text-[#e2b887]': selectedLines !== l }">{{ l }}</span>
+          </button>
+        </ng-container>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE CONTROLS BELOW REELS (Matches 2nd image!) ==================== -->
+  <div class="lg:hidden relative z-30 flex flex-col px-3 pt-1 pb-2 gap-1.5 bg-gradient-to-t from-black via-[#1f0704]/95 to-transparent shrink-0">
+
+    <!-- Row 1: LINES label + 20, 40, 60, 80, 100 horizontal buttons -->
+    <div class="flex items-center justify-center">
+      <div class="flex flex-col items-center">
+        <span class="text-[#f7dba7] font-bold text-[10px] tracking-wider -mb-0.5">LINES</span>
+        <div class="flex items-center gap-2">
+          <button *ngFor="let l of linesOptions"
+                  (click)="selectLines(l)"
+                  [disabled]="isSpinning || inHoldAndWin"
+                  class="line-circle-btn w-11 h-11 rounded-full flex items-center justify-center transition-all"
+                  [class.line-circle-active]="selectedLines === l">
+            <span class="font-black text-sm sm:text-base"
+                  [ngClass]="{ 'text-white': selectedLines === l, 'text-[#e2b887]': selectedLines !== l }">{{ l }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Tap "spin" button to play -->
+    <div class="text-center text-white/90 text-xs font-medium py-0.5 min-h-[20px]">
+      <span [class.text-amber-300]="lastWin > 0" [class.font-bold]="lastWin > 0">{{ mobileStatusText }}</span>
+    </div>
+
+    <!-- Row 3: Balance (Left) & Total Bet with Up/Down triangles (Right) -->
+    <div class="flex items-center justify-between text-xs px-1">
+      <div>
+        <div class="text-white/70 text-[11px]">Balance</div>
+        <div class="text-white font-bold text-sm">{{ formatCurrency(balance) }}</div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="text-right">
+          <div class="text-white/70 text-[11px]">Total bet</div>
+          <input
+            type="number"
+            step="0.01"
+            [min]="minBet"
+            [max]="maxBet"
+            [value]="totalBet"
+            [disabled]="isSpinning || inHoldAndWin"
+            (change)="setBet($any($event.target).valueAsNumber)"
+            aria-label="Bet amount"
+            class="text-white font-bold text-sm bg-transparent text-right outline-none w-16 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <button (click)="increaseBet()" class="text-white hover:text-amber-300 leading-none text-[10px] p-0.5">▲</button>
+          <button (click)="decreaseBet()" class="text-white hover:text-amber-300 leading-none text-[10px] p-0.5">▼</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 4: Mobile Bottom 5-Icon Bar (Menu, Auto, Big Spin, Coins/Bet, Info) -->
+    <div class="flex items-center justify-between px-3 pt-1">
+      <!-- Hamburger Menu -->
+      <button (click)="showSettingsModal = true" class="text-white/90 hover:text-white p-2 cursor-pointer">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- Auto Spin Button (A) -->
+      <button (click)="toggleAutoModal()"
+              class="relative text-white/90 hover:text-white p-2 cursor-pointer"
+              [class.text-amber-400]="isAutoPlaying">
+        <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+          <path d="M18 4 A14 14 0 1 1 6 25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="4,20 4,27 10,25" fill="currentColor"/>
+          <text x="18" y="22.5" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800" font-family="Montserrat, sans-serif">
+            {{ isAutoPlaying ? autoSpinsRemaining : 'A' }}
+          </text>
+        </svg>
+      </button>
+
+      <!-- Large Center Spin Button -->
+      <button (click)="onSpinButtonClick()"
+              class="w-16 h-16 rounded-full border-2 border-white/90 bg-black/50 flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.25)] active:scale-95 transition-transform cursor-pointer">
+        <svg class="w-10 h-10 text-white transition-transform duration-300" [class.rotate-180]="isSpinning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+          <path d="M16 16h5v5"/>
+        </svg>
+      </button>
+
+      <!-- Coin Stack Bet Selector Button -->
+      <button (click)="showBetModal = true" class="text-white/90 hover:text-white p-2 cursor-pointer">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <ellipse cx="12" cy="7" rx="8" ry="3.5"/>
+          <path d="M4 7v5c0 1.93 3.58 3.5 8 3.5s8-1.57 8-3.5V7"/>
+          <path d="M4 12v5c0 1.93 3.58 3.5 8 3.5s8-1.57 8-3.5v-5"/>
+        </svg>
+      </button>
+
+      <!-- Italic Info 'i' Button -->
+      <button (click)="showInfoModal = true" class="text-white/90 hover:text-white p-2 cursor-pointer">
+        <span class="font-serif italic font-black text-2xl leading-none">i</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== DESKTOP BOTTOM CONTROL BAR (Matches 1st image!) ==================== -->
+  <div class="hidden lg:flex relative z-30 h-14 bg-black/55 backdrop-blur-sm border-t border-amber-500/20 items-center justify-between px-16 xl:px-28 shrink-0">
+
+    <!-- Left: Info & Settings + Balance & Total Bet -->
+    <div class="flex items-center gap-6">
+      <div class="flex flex-col justify-center">
+        <div class="flex items-center gap-2 mb-0.5">
+          <!-- Info circle icon -->
+          <button (click)="showInfoModal = true"
+                  class="w-5 h-5 rounded-full bg-white/85 hover:bg-white text-black flex items-center justify-center font-serif italic font-black text-xs cursor-pointer"
+                  title="Paytable & Info">i</button>
+          <!-- Gear settings icon -->
+          <button (click)="showSettingsModal = true"
+                  class="text-white/85 hover:text-white cursor-pointer"
+                  title="Settings">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62-0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="text-white/90 text-xs font-medium tracking-wide">
+          Balance <span class="font-bold text-white">{{ formatCurrency(balance) }}</span>
+        </div>
+      </div>
+
+      <!-- Total Bet Box with Up/Down Arrows -->
+      <div class="flex items-center bg-black/45 px-4 py-1.5 rounded border border-white/10 gap-4">
+        <div class="text-center">
+          <div class="text-white/75 text-xs">Total bet</div>
+          <input
+            type="number"
+            step="0.01"
+            [min]="minBet"
+            [max]="maxBet"
+            [value]="totalBet"
+            [disabled]="isSpinning || inHoldAndWin"
+            (change)="setBet($any($event.target).valueAsNumber)"
+            aria-label="Bet amount"
+            class="text-white font-bold text-sm bg-transparent text-center outline-none w-16 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <button (click)="increaseBet()"
+                  [disabled]="isSpinning || inHoldAndWin"
+                  class="text-white/85 hover:text-amber-300 text-xs leading-none cursor-pointer disabled:opacity-40">▲</button>
+          <button (click)="decreaseBet()"
+                  [disabled]="isSpinning || inHoldAndWin"
+                  class="text-white/85 hover:text-amber-300 text-xs leading-none cursor-pointer disabled:opacity-40">▼</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Status / Quick Spin Message -->
+    <div class="text-white/95 text-base font-medium tracking-wide text-center">
+      <span [class.text-amber-300]="lastWin > 0" [class.font-extrabold]="lastWin > 0" [class.text-lg]="lastWin > 0">
+        {{ statusText }}
+      </span>
+    </div>
+
+    <!-- Right: Autoplay (A) & Spin Button -->
+    <div class="flex items-center gap-3">
+      <!-- Auto Spin Button -->
+      <button (click)="toggleAutoModal()"
+              class="text-white/90 hover:text-amber-300 transition-transform active:scale-95 cursor-pointer"
+              [class.text-amber-400]="isAutoPlaying"
+              title="Autoplay">
+        <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+          <path d="M18 4 A14 14 0 1 1 6 25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <polygon points="4,20 4,27 10,25" fill="currentColor"/>
+          <text x="18" y="22.5" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800" font-family="Montserrat, sans-serif">
+            {{ isAutoPlaying ? autoSpinsRemaining : 'A' }}
+          </text>
+        </svg>
+      </button>
+
+      <!-- Spin Button -->
+      <button (click)="onSpinButtonClick()"
+              class="w-12 h-12 rounded-full flex items-center justify-center text-white hover:text-amber-200 active:scale-90 transition-transform cursor-pointer"
+              title="Spin">
+        <svg class="w-11 h-11 transition-transform duration-300" [class.rotate-180]="isSpinning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+          <path d="M16 16h5v5"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FLYING GOLDEN SPARKLES (From landed Bells to Turkey Cloche) ==================== -->
+  <div class="pointer-events-none fixed inset-0 z-40 overflow-hidden">
+    <div *ngFor="let sp of flyingSparkles"
+         class="flying-sparkle absolute w-4 h-4 rounded-full bg-amber-300 shadow-[0_0_16px_#ffd700]"
+         [style.left.%]="sp.startX"
+         [style.top.%]="sp.startY">
+    </div>
+  </div>
+
+  <!-- ==================== MODALS & OVERLAYS ==================== -->
+
+  <!-- 1. HOLD & WIN INTRO / SUMMARY MODAL -->
+  <div *ngIf="holdAndWinIntro || holdAndWinSummary"
+       class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+    <div class="max-w-md w-full rounded-2xl bg-gradient-to-b from-[#5e0b0b] via-[#380404] to-[#1c0202] border-4 border-amber-400 p-6 text-center shadow-[0_0_50px_rgba(255,190,0,0.5)]">
+      <div class="w-32 h-28 mx-auto -mt-14 mb-2 flex items-center justify-center">
+        <img src="/assets/cloche.png" alt="Roasted Turkey Cloche" class="w-full h-full object-contain drop-shadow-xl" />
+      </div>
+      <h2 class="text-2xl lg:text-3xl font-black text-amber-300 tracking-wider mb-2" style="font-family: 'Cinzel', serif;">
+        {{ holdAndWinIntro ? 'HOLD AND WIN BONUS!' : 'BONUS COMPLETE!' }}
+      </h2>
+      <p *ngIf="holdAndWinIntro" class="text-amber-100/90 text-sm mb-5">
+        6+ Golden Bells unlocked the Luxury Feast Hold &amp; Win Bonus! You start with <strong class="text-amber-300">3 Respins</strong>. Every new Golden Bell locks in place and resets Respins to 3. Fill all 20 cells for the <strong class="text-red-400">GRAND JACKPOT ({{ formatCurrency(grandJackpot) }})</strong>!
+      </p>
+      <div *ngIf="holdAndWinSummary" class="my-4">
+        <div class="text-amber-200 text-sm uppercase tracking-widest mb-1">Total Feast Prize</div>
+        <div class="text-4xl font-black text-white drop-shadow-[0_2px_10px_#ffd700]">
+          {{ formatCurrency(bonusTotalWin) }}
+        </div>
+      </div>
+      <button (click)="holdAndWinIntro ? beginHoldAndWinRespins() : closeHoldAndWinSummary()"
+              class="px-8 py-3 rounded-xl bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 text-black font-black text-lg tracking-wider shadow-lg hover:brightness-110 active:scale-95 cursor-pointer">
+        {{ holdAndWinIntro ? 'START BONUS' : 'COLLECT WIN' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. AUTOPLAY MODAL -->
+  <div *ngIf="showAutoModal"
+       class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+       (click)="showAutoModal = false">
+    <div class="max-w-xs w-full rounded-2xl bg-gradient-to-b from-[#4a0909] to-[#1f0303] border-2 border-amber-400 p-5 text-center shadow-2xl"
+         (click)="$event.stopPropagation()">
+      <h3 class="text-lg font-black text-amber-300 mb-3" style="font-family: 'Cinzel', serif;">AUTOPLAY SPINS</h3>
+      <div class="grid grid-cols-2 gap-2.5 mb-4">
+        <button *ngFor="let count of [10, 25, 50, 100]"
+                (click)="startAutoPlay(count)"
+                class="py-3 rounded-xl bg-amber-900/60 hover:bg-amber-600 border border-amber-400/60 text-white font-black text-lg cursor-pointer transition-colors">
+          {{ count }}
+        </button>
+      </div>
+      <button (click)="showAutoModal = false"
+              class="w-full py-2 rounded-lg bg-white/10 text-white/80 text-xs font-bold cursor-pointer">
+        CLOSE
+      </button>
+    </div>
+  </div>
+
+  <!-- 4. MOBILE BET SELECTOR MODAL -->
+  <div *ngIf="showBetModal"
+       class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+       (click)="showBetModal = false">
+    <div class="max-w-xs w-full rounded-2xl bg-gradient-to-b from-[#4a0909] to-[#1f0303] border-2 border-amber-400 p-5 text-center shadow-2xl"
+         (click)="$event.stopPropagation()">
+      <h3 class="text-lg font-black text-amber-300 mb-3" style="font-family: 'Cinzel', serif;">SELECT TOTAL BET</h3>
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <button *ngFor="let b of betOptions; let idx = index"
+                (click)="selectBetOption(idx)"
+                class="py-2.5 rounded-xl border text-white font-bold text-sm cursor-pointer"
+                [ngClass]="{
+                  'bg-amber-500 text-black border-amber-200': totalBet === b,
+                  'bg-black/40 border-amber-500/40': totalBet !== b
+                }">
+          {{ formatCurrency(b) }}
+        </button>
+      </div>
+      <button (click)="showBetModal = false"
+              class="w-full py-2 rounded-lg bg-white/10 text-white/80 text-xs font-bold cursor-pointer">
+        CLOSE
+      </button>
+    </div>
+  </div>
+
+  <!-- 5. SETTINGS MODAL -->
+  <div *ngIf="showSettingsModal"
+       class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+       (click)="showSettingsModal = false">
+    <div class="max-w-xs w-full rounded-2xl bg-gradient-to-b from-[#4a0909] to-[#1f0303] border-2 border-amber-400 p-5 shadow-2xl"
+         (click)="$event.stopPropagation()">
+      <h3 class="text-lg font-black text-amber-300 text-center mb-4" style="font-family: 'Cinzel', serif;">GAME SETTINGS</h3>
+      <div class="space-y-3 text-sm text-white">
+        <div class="flex items-center justify-between bg-black/35 p-3 rounded-xl border border-amber-500/20">
+          <span>Sound Effects</span>
+          <button (click)="toggleSound()"
+                  class="px-3 py-1 rounded-lg font-bold text-xs cursor-pointer"
+                  [ngClass]="{ 'bg-green-600': soundEnabled, 'bg-white/20': !soundEnabled }">
+            {{ soundEnabled ? 'ON' : 'OFF' }}
+          </button>
+        </div>
+        <div class="flex items-center justify-between bg-black/35 p-3 rounded-xl border border-amber-500/20">
+          <span>Quick Spin</span>
+          <button (click)="quickSpin = !quickSpin"
+                  class="px-3 py-1 rounded-lg font-bold text-xs cursor-pointer"
+                  [ngClass]="{ 'bg-green-600': quickSpin, 'bg-white/20': !quickSpin }">
+            {{ quickSpin ? 'ON' : 'OFF' }}
+          </button>
+        </div>
+      </div>
+      <button (click)="showSettingsModal = false"
+              class="mt-5 w-full py-2.5 rounded-xl bg-amber-500 text-black font-black text-xs cursor-pointer">
+        DONE
+      </button>
+    </div>
+  </div>
+
+  <!-- 6. PAYTABLE & GAME RULES MODAL ('i' button) -->
+  <div *ngIf="showInfoModal"
+       class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 lg:p-6"
+       (click)="showInfoModal = false">
+    <div class="max-w-3xl w-full max-h-[88vh] overflow-y-auto rounded-2xl bg-gradient-to-b from-[#450707] via-[#2b0404] to-[#170202] border-2 border-amber-400 p-5 lg:p-6 text-white shadow-2xl"
+         (click)="$event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-amber-500/30 pb-3 mb-4">
+        <h2 class="text-xl lg:text-2xl font-black text-amber-300" style="font-family: 'Cinzel', serif;">
+          LUXURY FEAST HOLD &amp; WIN — PAYTABLE
+        </h2>
+        <button (click)="showInfoModal = false"
+                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Jackpots Summary -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5">
+        <div class="jackpot-box-mini p-2.5 rounded-xl border border-amber-400 text-center">
+          <div class="text-amber-300 font-black text-xs">MINI JACKPOT</div>
+          <div class="text-white font-extrabold text-base">{{ formatCurrency(miniJackpot) }}</div>
+        </div>
+        <div class="jackpot-box-minor p-2.5 rounded-xl border border-amber-400 text-center">
+          <div class="text-green-300 font-black text-xs">MINOR JACKPOT</div>
+          <div class="text-white font-extrabold text-base">{{ formatCurrency(minorJackpot) }}</div>
+        </div>
+        <div class="jackpot-box-major p-2.5 rounded-xl border border-amber-400 text-center">
+          <div class="text-purple-300 font-black text-xs">MAJOR JACKPOT</div>
+          <div class="text-white font-extrabold text-base">{{ formatCurrency(majorJackpot) }}</div>
+        </div>
+        <div class="jackpot-box-grand p-2.5 rounded-xl border border-amber-400 text-center">
+          <div class="text-red-300 font-black text-xs">GRAND JACKPOT</div>
+          <div class="text-white font-extrabold text-base">{{ formatCurrency(grandJackpot) }}</div>
+        </div>
+      </div>
+
+      <!-- Symbol Payout Cards (Dynamically scaled to current Total Bet) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
+        <div class="bg-black/40 p-3 rounded-xl border border-amber-500/30 flex items-center gap-3">
+          <div class="w-16 h-16 shrink-0"><ng-container *ngTemplateOutlet="symbolArtwork; context: { id: 'scatter' }"></ng-container></div>
+          <div class="text-xs space-y-0.5">
+            <div class="text-amber-300 font-black">SCATTER</div>
+            <div>5x: <strong>{{ formatCurrency(getPayValue(100)) }}</strong></div>
+            <div>4x: <strong>{{ formatCurrency(getPayValue(20)) }}</strong></div>
+            <div>3x: <strong>{{ formatCurrency(getPayValue(3)) }}</strong></div>
+          </div>
+        </div>
+
+        <div class="bg-black/40 p-3 rounded-xl border border-amber-500/30 flex items-center gap-3">
+          <div class="w-16 h-16 shrink-0"><ng-container *ngTemplateOutlet="symbolArtwork; context: { id: 'cornucopia' }"></ng-container></div>
+          <div class="text-xs space-y-0.5">
+            <div class="text-amber-300 font-black">CORNUCOPIA</div>
+            <div>5x: <strong>{{ formatCurrency(getPayValue(1000)) }}</strong></div>
+            <div>4x: <strong>{{ formatCurrency(getPayValue(100)) }}</strong></div>
+            <div>3x: <strong>{{ formatCurrency(getPayValue(25)) }}</strong></div>
+            <div>2x: <strong>{{ formatCurrency(getPayValue(10)) }}</strong></div>
+          </div>
+        </div>
+
+        <div class="bg-black/40 p-3 rounded-xl border border-amber-500/30 flex items-center gap-3">
+          <div class="w-16 h-16 shrink-0"><ng-container *ngTemplateOutlet="symbolArtwork; context: { id: 'pie' }"></ng-container></div>
+          <div class="text-xs space-y-0.5">
+            <div class="text-amber-300 font-black">PIE / CRANBERRY</div>
+            <div>5x: <strong>{{ formatCurrency(getPayValue(500)) }}</strong></div>
+            <div>4x: <strong>{{ formatCurrency(getPayValue(75)) }}</strong></div>
+            <div>3x: <strong>{{ formatCurrency(getPayValue(15)) }}</strong></div>
+          </div>
+        </div>
+
+        <div class="bg-black/40 p-3 rounded-xl border border-amber-500/30 flex items-center gap-3">
+          <div class="w-16 h-16 shrink-0"><ng-container *ngTemplateOutlet="symbolArtwork; context: { id: 'brandy' }"></ng-container></div>
+          <div class="text-xs space-y-0.5">
+            <div class="text-amber-300 font-black">COGNAC GLASS</div>
+            <div>5x: <strong>{{ formatCurrency(getPayValue(200)) }}</strong></div>
+            <div>4x: <strong>{{ formatCurrency(getPayValue(50)) }}</strong></div>
+            <div>3x: <strong>{{ formatCurrency(getPayValue(10)) }}</strong></div>
+          </div>
+        </div>
+
+        <div class="bg-black/40 p-3 rounded-xl border border-amber-500/30 flex items-center gap-3">
+          <div class="w-16 h-16 shrink-0"><ng-container *ngTemplateOutlet="symbolArtwork; context: { id: 'A' }"></ng-container></div>
+          <div class="text-xs space-y-0.5">
+            <div class="text-amber-300 font-black">ACE &amp; KING</div>
+            <div>5x: <strong>{{ formatCurrency(getPayValue(150)) }}</strong></div>
+            <div>4x: <strong>{{ formatCurrency(getPayValue(25)) }}</strong></div>
+            <div>3x: <strong>{{ formatCurrency(getPayValue(5)) }}</strong></div>
+          </div>
+        </div>
+
+        <div class="bg-black/40 p-3 rounded-xl border border-amber-500/30 flex items-center gap-3">
+          <div class="w-16 h-16 shrink-0"><ng-container *ngTemplateOutlet="symbolArtwork; context: { id: 'Q' }"></ng-container></div>
+          <div class="text-xs space-y-0.5">
+            <div class="text-amber-300 font-black">QUEEN &amp; JACK</div>
+            <div>5x: <strong>{{ formatCurrency(getPayValue(100)) }}</strong></div>
+            <div>4x: <strong>{{ formatCurrency(getPayValue(25)) }}</strong></div>
+            <div>3x: <strong>{{ formatCurrency(getPayValue(5)) }}</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-black/35 p-4 rounded-xl border border-amber-400/30 text-xs text-amber-100/90 space-y-1.5">
+        <div class="text-amber-300 font-black text-sm">HOLD AND WIN BONUS RULES</div>
+        <p>• Landing 6 or more <strong>Golden Bell</strong> symbols anywhere on the 5×4 grid triggers the Hold and Win Bonus Game (or the Roasted Turkey Cloche can randomly award extra Bells!).</p>
+        <p>• Choose between <strong>20, 40, 60, 80, or 100 Paylines</strong> using the circular Line buttons.</p>
+        <p>• All line wins pay from left to right on adjacent reels starting from Reel 1, except Scatter which pays anywhere.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. BIG WIN CELEBRATION OVERLAY -->
+  <div *ngIf="showWinCelebration"
+       (click)="closeWinCelebration()"
+       class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex flex-col items-center justify-center p-4 cursor-pointer animate-fade-in">
+    <div class="w-40 h-36 mb-2 cloche-shake flex items-center justify-center">
+      <img src="/assets/cloche.png" alt="Roasted Turkey Cloche" class="w-full h-full object-contain drop-shadow-2xl" />
+    </div>
+    <div class="text-3xl lg:text-5xl font-black text-amber-300 tracking-wider drop-shadow-[0_4px_20px_rgba(255,215,0,0.8)] mb-2"
+         style="font-family: 'Cinzel', serif;">
+      {{ celebrationTitle }}
+    </div>
+    <div class="text-4xl lg:text-6xl font-black text-white drop-shadow-[0_4px_25px_#ff9900]">
+      {{ formatCurrency(celebrationAmount) }}
+    </div>
+    <div class="mt-6 text-amber-200/80 text-xs uppercase tracking-widest">Tap anywhere to continue</div>
+  </div>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- AUTHENTIC EXTRACTED GAME SPRITE TEMPLATE FOR ALL SLOT SYMBOLS             -->
+<!-- ========================================================================= -->
+<ng-template #symbolArtwork let-id="id" let-bellValue="bellValue" let-bellTier="bellTier">
+  <ng-container [ngSwitch]="id">
+
+    <!-- GOLDEN BELL BONUS SYMBOL (Uses exact original bell images for 6, 12, 18, 30, 600, or clean bell + value overlay) -->
+    <div *ngSwitchCase="'bell'" class="relative w-full h-full flex items-center justify-center p-0.5">
+      <ng-container [ngSwitch]="bellValue">
+        <img *ngSwitchCase="6" src="/assets/bell_6.png" alt="Bell 6.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
+        <img *ngSwitchCase="12" src="/assets/bell_12.png" alt="Bell 12.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
+        <img *ngSwitchCase="18" src="/assets/bell_18.png" alt="Bell 18.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
+        <img *ngSwitchCase="30" src="/assets/bell_30.png" alt="Bell 30.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
+        <img *ngSwitchCase="600" src="/assets/bell_600.png" alt="Bell 600.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
+        <div *ngSwitchDefault class="relative w-full h-full flex items-center justify-center">
+          <img src="/assets/bell_clean.png" alt="Bell" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
+          <span class="bell-value-text absolute inset-x-0 text-center font-black text-white tracking-tight leading-none pointer-events-none"
+                [class.text-sm]="(bellValue || 0) >= 1000"
+                [class.lg:text-lg]="(bellValue || 0) >= 1000"
+                [class.text-base]="(bellValue || 0) < 1000"
+                [class.lg:text-xl]="(bellValue || 0) < 1000">
+            {{ formatCurrency(bellValue || totalBet * 2) }}
+          </span>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- BRANDY / COGNAC GLASS WITH ACORN & OAK LEAF -->
+    <div *ngSwitchCase="'brandy'" class="w-full h-full flex items-center justify-center p-1">
+      <img src="/assets/brandy.png" alt="Brandy" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
+    </div>
+
+    <!-- PUMPKIN PIE SLICE WITH CRANBERRIES -->
+    <div *ngSwitchCase="'pie'" class="w-full h-full flex items-center justify-center p-1">
+      <img src="/assets/pie.png" alt="Pumpkin Pie" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
+    </div>
+
+    <!-- CRANBERRY JAM JAR -->
+    <div *ngSwitchCase="'jam'" class="w-full h-full flex items-center justify-center p-1">
+      <img src="/assets/jam.png" alt="Cranberry Jam" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
+    </div>
+
+    <!-- CORNUCOPIA (HORN OF PLENTY) -->
+    <div *ngSwitchCase="'cornucopia'" class="w-full h-full flex items-center justify-center p-1">
+      <img src="/assets/cornucopia.png" alt="Cornucopia" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
+    </div>
+
+    <!-- SCATTER PILGRIM TURKEY -->
+    <div *ngSwitchCase="'scatter'" class="w-full h-full flex items-center justify-center p-0.5">
+      <img src="/assets/scatter.png" alt="Scatter" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
+    </div>
+
+    <!-- ROYAL LETTERS: A, K, Q, J -->
+    <div *ngSwitchDefault class="w-full h-full flex items-center justify-center p-2">
+      <img [src]="'/assets/' + id + '.png'" [alt]="id" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
+    </div>
+
+  </ng-container>
+</ng-template>

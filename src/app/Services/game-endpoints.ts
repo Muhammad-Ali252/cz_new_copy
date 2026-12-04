@@ -27,6 +27,11 @@ export const GAME_EP = {
   double: '599fab30baf6/918906af4687',
   coin: '599fab30baf6/fffa62dd226e',
   treasurePick: '599fab30baf6/177925a09aa2',
+
+  // NewCasualGamesController (European Roulette, Sugar Plinko, Hexa Keno)
+  europeanRouletteSpin: 'f7a913c6e208/spin-roulette',
+  sugarPlinkoDrop: 'f7a913c6e208/drop-plinko',
+  hexaKenoPlay: 'f7a913c6e208/play-hexakeno',
 } as const;
 
 // Calls that place a bet or move a round - each one is buried in a burst of decoy requests
@@ -47,4 +52,7 @@ export const BET_ROUTES: ReadonlySet<string> = new Set<string>([
   GAME_EP.double,
   GAME_EP.coin,
   GAME_EP.treasurePick,
+  GAME_EP.europeanRouletteSpin,
+  GAME_EP.sugarPlinkoDrop,
+  GAME_EP.hexaKenoPlay,
 ]);

@@ -20,7 +20,7 @@ export class PwaInstallService {
   }
 
  private init(): void {
-  if (window.matchMedia('(display-mode: standalone)').matches || 
+  if (window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as any).standalone) {
     this.isInstalled.set(true);
     this.maybeClaimInstallBonus();
@@ -52,15 +52,15 @@ export class PwaInstallService {
   });
 }
 
-  // Credits the one-time app-install free-play bonus. Any device, and only once the PWA is
-  // installed and the customer is logged in - called from here (app already running in
-  // standalone mode / just installed) and from header.component.ts's constructor, since
-  // whichever happens first may fire before a token exists. The backend
-  // (Wallet/ClaimInstallBonus) is the real guard against duplicate credit - this is just a
-  // local cache to skip the network call on every later app launch.
+  // Credits the one-time app-install free-play bonus, for any device (mobile or desktop) that
+  // installs and opens the app - and only once the customer is actually logged in. Called both
+  // from here (app already running in standalone mode) and from header.component.ts's
+  // constructor (first screen guaranteed to run once logged in), since whichever happens first
+  // may fire before a token exists yet. The backend (Wallet/ClaimInstallBonus) is the real guard
+  // against duplicate credit - this is just a local cache to skip the network call on every
+  // later app launch.
   maybeClaimInstallBonus(): void {
     if (this.installBonusClaimed || localStorage.getItem('install_bonus_claimed') === '1') return;
-    if (!this.isInstalled()) return;
     if (!localStorage.getItem('token')) return;
 
     this.api.PostCallWithToken({}, 'Wallet/ClaimInstallBonus').subscribe({

@@ -1,0 +1,782 @@
+import { Component, OnInit, OnDestroy, HostListener, ChangeDetectorRef, ViewChild, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Subject, takeUntil } from 'rxjs';
+import { GameEngineApiService } from '../../../Services/game-engine-api.service';
+import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
+import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
+import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
+import { GameToastService } from '../../../Services/game-toast.service';
+import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
+
+const GAME_CODE = 'LUCKYDUCK';
+
+export type SymbolId =
+  | 'wild'
+  | 'bonus'
+  | 'umbrella'
+  | 'jetski'
+  | 'watergun'
+  | 'unicorn'
+  | 'mask'
+  | 'surfboard'
+  | 'bikini'
+  | 'cocktail';
+
+export interface SymbolMeta {
+  id: SymbolId;
+  name: string;
+  image: string;
+  payouts: { count: number; mult: number }[];
+  allMultiplier?: number;
+  isSpecial?: boolean;
+}
+
+export interface Payline {
+  id: number;
+  color: string;
+  name: string;
+  rows: [number, number, number, number, number];
+}
+
+export interface WinningLineResult {
+  lineId: number;
+  symbolId: SymbolId;
+  symbolName: string;
+  count: number;
+  direction: 'LTR' | 'RTL';
+  multiplier: number;
+  payout: number;
+  positions: { reel: number; row: number }[];
+  color: string;
+}
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule, GameWalletPanelComponent, GameBackButtonComponent, GameLoadingScreenComponent],
+  templateUrl: './lucky-duck.component.html',
+  styleUrls: ['./lucky-duck.component.scss']
+})
+export class AppComponent implements OnInit, OnDestroy {
+  @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
+  private readonly destroy$ = new Subject<void>();
+  private toastr = inject(GameToastService).forGame('lucky-duck');
+  customerId = '';
+  minBet = 0.09;
+  maxBet = 90.00;
+  private pendingWinAmount = 0;
+  private pendingBalance = 0;
+
+  readonly SYMBOL_IMAGES: Record<SymbolId, string> = {
+    wild: '/assets/lucky-duck/wild.png',
+    bonus: '/assets/lucky-duck/duck.png',
+    umbrella: '/assets/lucky-duck/umbrella.png',
+    jetski: '/assets/lucky-duck/jet.png',
+    watergun: '/assets/lucky-duck/watergun.png',
+    unicorn: '/assets/lucky-duck/unicorn.png',
+    mask: '/assets/lucky-duck/mask.png',
+    surfboard: '/assets/lucky-duck/surfboard.png',
+    bikini: '/assets/lucky-duck/bikini.png',
+    cocktail: '/assets/lucky-duck/cocktail.png'
+  };
+
+  readonly SYMBOLS_CATALOG: SymbolMeta[] = [
+    {
+      id: 'wild',
+      name: 'Water Slide WILD',
+      image: '/assets/lucky-duck/wild.png',
+      payouts: [{ count: 5, mult: 3000 }],
+      allMultiplier: 6000,
+      isSpecial: true
+    },
+    {
+      id: 'bonus',
+      name: 'Lucky Duck BONUS',
+      image: '/assets/lucky-duck/duck.png',
+      payouts: [
+        { count: 5, mult: 20 },
+        { count: 4, mult: 10 },
+        { count: 3, mult: 5 }
+      ],
+      isSpecial: true
+    },
+    {
+      id: 'umbrella',
+      name: 'Beach Lounge',
+      image: '/assets/lucky-duck/umbrella.png',
+      payouts: [
+        { count: 5, mult: 1000 },
+        { count: 4, mult: 200 },
+        { count: 3, mult: 50 }
+      ],
+      allMultiplier: 2500
+    },
+    {
+      id: 'jetski',
+      name: 'Speed Jetski',
+      image: '/assets/lucky-duck/jet.png',
+      payouts: [
+        { count: 5, mult: 400 },
+        { count: 4, mult: 80 },
+        { count: 3, mult: 20 }
+      ],
+      allMultiplier: 1000
+    },
+    {
+      id: 'watergun',
+      name: 'Water Blaster',
+      image: '/assets/lucky-duck/watergun.png',
+      payouts: [
+        { count: 5, mult: 200 },
+        { count: 4, mult: 40 },
+        { count: 3, mult: 15 }
+      ],
+      allMultiplier: 500
+    },
+    {
+      id: 'unicorn',
+      name: 'Unicorn Float',
+      image: '/assets/lucky-duck/unicorn.png',
+      payouts: [
+        { count: 5, mult: 160 },
+        { count: 4, mult: 30 },
+        { count: 3, mult: 10 }
+      ],
+      allMultiplier: 400
+    },
+    {
+      id: 'mask',
+      name: 'Diving Mask',
+      image: '/assets/lucky-duck/mask.png',
+      payouts: [
+        { count: 5, mult: 100 },
+        { count: 4, mult: 20 },
+        { count: 3, mult: 7 }
+      ],
+      allMultiplier: 250
+    },
+    {
+      id: 'surfboard',
+      name: 'Surfboard',
+      image: '/assets/lucky-duck/surfboard.png',
+      payouts: [
+        { count: 5, mult: 60 },
+        { count: 4, mult: 15 },
+        { count: 3, mult: 5 }
+      ],
+      allMultiplier: 150
+    },
+    {
+      id: 'bikini',
+      name: 'Turquoise Bikini',
+      image: '/assets/lucky-duck/bikini.png',
+      payouts: [
+        { count: 5, mult: 40 },
+        { count: 4, mult: 10 },
+        { count: 3, mult: 3 }
+      ],
+      allMultiplier: 100
+    },
+    {
+      id: 'cocktail',
+      name: 'Tropical Cocktail',
+      image: '/assets/lucky-duck/cocktail.png',
+      payouts: [
+        { count: 5, mult: 20 },
+        { count: 4, mult: 5 },
+        { count: 3, mult: 2 }
+      ],
+      allMultiplier: 50
+    }
+  ];
+
+  readonly PAYLINES: Payline[] = [
+    { id: 1, name: 'Line 1 (Middle Straight)', color: '#ef4444', rows: [1, 1, 1, 1, 1] },
+    { id: 2, name: 'Line 2 (Top Straight)', color: '#22c55e', rows: [0, 0, 0, 0, 0] },
+    { id: 3, name: 'Line 3 (Bottom Straight)', color: '#3b82f6', rows: [2, 2, 2, 2, 2] },
+    { id: 4, name: 'Line 4 (V-Shape)', color: '#f97316', rows: [0, 1, 2, 1, 0] },
+    { id: 5, name: 'Line 5 (Inverted V)', color: '#eab308', rows: [2, 1, 0, 1, 2] },
+    { id: 6, name: 'Line 6 (High to Low Step)', color: '#ec4899', rows: [0, 0, 1, 2, 2] },
+    { id: 7, name: 'Line 7 (Low to High Step)', color: '#a855f7', rows: [2, 2, 1, 0, 0] },
+    { id: 8, name: 'Line 8 (Top Arch)', color: '#6366f1', rows: [1, 0, 0, 0, 1] },
+    { id: 9, name: 'Line 9 (Bottom Basin)', color: '#14b8a6', rows: [1, 2, 2, 2, 1] }
+  ];
+
+  readonly PILLAR_LINE_IDS = [4, 2, 6, 9, 1, 8, 7, 3, 5];
+
+  readonly REGULAR_SYMBOLS: SymbolId[] = [
+    'cocktail', 'bikini', 'surfboard', 'mask', 'unicorn', 'watergun', 'jetski', 'umbrella'
+  ];
+
+  readonly BET_TIERS: number[] = [0.09, 0.18, 0.27, 0.45, 0.90, 1.80, 4.50, 9.00, 18.00, 45.00, 90.00];
+
+  // --- LOADER STATE ---
+  isLoading: boolean = true;
+
+  // --- GAME STATE ---
+  balance: number = 1000.00;
+  currentBet: number = 0.09;
+  lastWin: number = 0;
+  displayedWin: number = 0;
+  statusText: string = 'GOOD LUCK';
+  isSpinning: boolean = false;
+  autoSpin: boolean = false;
+  autoSpinCount: number = 0;
+  turboMode: boolean = false;
+  soundEnabled: boolean = true;
+  pingMs: number = 27;
+
+  // Progressive Jackpots
+  jackpots = {
+    grand: 1500.00,
+    major: 500.00,
+    minor: 100.01,
+    mini: 20.01
+  };
+
+  // Free Spins
+  freeSpinsLeft: number = 0;
+  isFreeSpinsMode: boolean = false;
+  freeSpinsTotalWin: number = 0;
+
+  // Modals
+  showPaytableModal: boolean = false;
+  showBigWinModal: boolean = false;
+  bigWinTitle: string = 'BIG WIN!';
+  bigWinAmount: number = 0;
+  showFreeSpinsTriggerModal: boolean = false;
+  freeSpinsTriggeredCount: number = 0;
+
+  hoveredLineId: number | null = null;
+  winningLines: WinningLineResult[] = [];
+  winningCellsSet = new Set<string>();
+  currentWinningLineCycleIndex: number = -1;
+
+  private winCycleInterval: any = null;
+  private autoHoldTimeout: any = null;
+  private audioCtx: AudioContext | null = null;
+  private rollIntervals: any[] = [];
+
+  // Initial 5x3 Grid
+  grid: SymbolId[][] = [
+    ['bonus', 'wild', 'wild'],
+    ['watergun', 'jetski', 'umbrella'],
+    ['surfboard', 'mask', 'unicorn'],
+    ['mask', 'cocktail', 'bikini'],
+    ['surfboard', 'jetski', 'mask']
+  ];
+
+  reelsState: {
+    spinning: boolean;
+    blur: boolean;
+    landing: boolean;
+  }[] = [];
+
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private engine: GameEngineApiService,
+    private betLimits: GameBetLimitsService,
+  ) {}
+
+  ngOnInit(): void {
+    this.customerId = localStorage.getItem('customerId') || '';
+    this.betLimits.load(GAME_CODE).then(l => {
+      this.minBet = l.minBet;
+      this.maxBet = l.maxBet;
+      this.currentBet = this.clampBet(this.currentBet);
+    });
+    this.initReelsState();
+    setInterval(() => {
+      this.pingMs = Math.floor(25 + Math.random() * 5);
+      this.cdr.detectChanges();
+    }, 4000);
+  }
+
+  ngOnDestroy(): void {
+    this.stopWinCycle();
+    this.clearAllRollingIntervals();
+    if (this.audioCtx) {
+      this.audioCtx.close().catch(() => {});
+    }
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent): void {
+    if (event.code === 'Space') {
+      event.preventDefault();
+      if (!this.isSpinning && !this.showBigWinModal && !this.showFreeSpinsTriggerModal && !this.showPaytableModal) {
+        this.spin();
+      }
+    }
+  }
+
+  get lineBet(): number {
+    return this.currentBet / 9;
+  }
+
+  private initReelsState(): void {
+    this.reelsState = [];
+    for (let i = 0; i < 5; i++) {
+      this.reelsState.push({
+        spinning: false,
+        blur: false,
+        landing: false
+      });
+    }
+  }
+
+  // --- AUDIO SYNTHESIS ---
+  private initAudio(): void {
+    if (!this.audioCtx) {
+      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+      if (AudioContextClass) {
+        this.audioCtx = new AudioContextClass();
+      }
+    }
+    if (this.audioCtx && this.audioCtx.state === 'suspended') {
+      this.audioCtx.resume();
+    }
+  }
+
+  playClickSound(): void {
+    if (!this.soundEnabled) return;
+    this.initAudio();
+    if (!this.audioCtx) return;
+
+    const osc = this.audioCtx.createOscillator();
+    const gain = this.audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(800, this.audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(400, this.audioCtx.currentTime + 0.05);
+
+    gain.gain.setValueAtTime(0.15, this.audioCtx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.01, this.audioCtx.currentTime + 0.05);
+
+    osc.connect(gain);
+    gain.connect(this.audioCtx.destination);
+    osc.start();
+    osc.stop(this.audioCtx.currentTime + 0.05);
+  }
+
+  private clampBet(amount: number): number {
+    if (!Number.isFinite(amount)) return this.minBet;
+    return Math.min(this.maxBet, Math.max(this.minBet, amount));
+  }
+
+  setBet(amount: number): void {
+    if (this.isSpinning) return;
+    this.currentBet = this.clampBet(amount);
+  }
+
+  decreaseBet(): void {
+    if (this.isSpinning) return;
+    this.playClickSound();
+    const closest = this.BET_TIERS.reduce((best, _, i) =>
+      Math.abs(this.BET_TIERS[i] - this.currentBet) < Math.abs(this.BET_TIERS[best] - this.currentBet) ? i : best, 0);
+    if (closest > 0) this.currentBet = this.clampBet(this.BET_TIERS[closest - 1]);
+  }
+
+  increaseBet(): void {
+    if (this.isSpinning) return;
+    this.playClickSound();
+    const closest = this.BET_TIERS.reduce((best, _, i) =>
+      Math.abs(this.BET_TIERS[i] - this.currentBet) < Math.abs(this.BET_TIERS[best] - this.currentBet) ? i : best, 0);
+    if (closest < this.BET_TIERS.length - 1) this.currentBet = this.clampBet(this.BET_TIERS[closest + 1]);
+  }
+
+  toggleTurbo(): void {
+    this.playClickSound();
+    this.turboMode = !this.turboMode;
+  }
+
+  onSpinMouseDown(): void {
+    this.autoHoldTimeout = setTimeout(() => {
+      this.autoSpin = true;
+      this.autoSpinCount = 50;
+      this.statusText = 'AUTO SPINS: 50';
+      if (!this.isSpinning) this.spin();
+    }, 700);
+  }
+
+  onSpinMouseUp(): void {
+    if (this.autoHoldTimeout) {
+      clearTimeout(this.autoHoldTimeout);
+      this.autoHoldTimeout = null;
+    }
+  }
+
+  getRandomSymbol(): SymbolId {
+    const idx = Math.floor(Math.random() * this.REGULAR_SYMBOLS.length);
+    return this.REGULAR_SYMBOLS[idx];
+  }
+
+  private clearAllRollingIntervals(): void {
+    this.rollIntervals.forEach(intId => clearInterval(intId));
+    this.rollIntervals = [];
+  }
+
+  // =========================================================================
+  // 45% HOUSE PROFIT (55% RTP) MATHEMATICAL ENGINE & PSYCHOLOGY
+  // =========================================================================
+  // - 66.0% Loss (0.00x) including realistic Near-Misses (2 Ducks / 2 Wilds)
+  // - 22.0% Loss Disguised as Win (LDW: pays 0.22x - 0.66x bet, player feels win)
+  // -  9.0% Moderate Win (pays 1.1x - 2.5x bet)
+  // -  2.5% Decent Win (pays 3.0x - 6.5x bet)
+  // -  0.5% Lucky Duck Free Spins Bonus (3 Ducks Scatter)
+  // Net Expected Return = ~55.0% -> Guaranteed House Profit = ~45.0%
+  // =========================================================================
+  private generateControlledSpinGrid(): SymbolId[][] {
+    const roll = Math.random();
+
+    // 1. FREE SPINS BONUS (0.5% chance)
+    if (roll < 0.005 && !this.isFreeSpinsMode) {
+      const g = this.createBaseNonWinningGrid();
+      g[0][Math.floor(Math.random() * 3)] = 'bonus';
+      g[2][Math.floor(Math.random() * 3)] = 'bonus';
+      g[4][Math.floor(Math.random() * 3)] = 'bonus';
+      return g;
+    }
+
+    // 2. DECENT WIN (2.5% chance: 3x - 6.5x bet)
+    if (roll < 0.030) {
+      const mediumSyms: SymbolId[] = ['watergun', 'jetski', 'umbrella'];
+      const sym = mediumSyms[Math.floor(Math.random() * mediumSyms.length)];
+      return this.createSpecificWinGrid(sym, 3);
+    }
+
+    // 3. MODERATE WIN (9.0% chance: 1.1x - 2.5x bet)
+    if (roll < 0.120) {
+      const lowSyms: SymbolId[] = ['surfboard', 'mask', 'unicorn'];
+      const sym = lowSyms[Math.floor(Math.random() * lowSyms.length)];
+      return this.createSpecificWinGrid(sym, 3);
+    }
+
+    // 4. "LOSS DISGUISED AS WIN" (22.0% chance: pays 0.22x - 0.55x bet)
+    // Sound bajta hai, win meter update hota hai, lekin player actually loss mein hota hai
+    if (roll < 0.340) {
+      const cheapSyms: SymbolId[] = ['cocktail', 'bikini'];
+      const sym = cheapSyms[Math.floor(Math.random() * cheapSyms.length)];
+      return this.createSpecificWinGrid(sym, 3);
+    }
+
+    // 5. NEAR-MISS LOSS (20.0% chance)
+    // 2 Bonus Ducks ya 2 Wilds aate hain taake player ko lage ke jackpot bilkul qareeb tha
+    if (roll < 0.540) {
+      const g = this.createBaseNonWinningGrid();
+      if (Math.random() < 0.5) {
+        g[0][0] = 'bonus';
+        g[2][1] = 'bonus'; // 3rd duck miss ho gaya
+      } else {
+        g[0][1] = 'wild';
+        g[1][1] = 'wild'; // 3rd wild miss ho gaya
+      }
+      return g;
+    }
+
+    // 6. CLEAN LOSS (46.0% chance)
+    return this.createBaseNonWinningGrid();
+  }
+
+  // Guarantees no accidental paylines form
+  private createBaseNonWinningGrid(): SymbolId[][] {
+    const palette: SymbolId[][] = [
+      ['cocktail', 'jetski', 'surfboard'],
+      ['bikini', 'mask', 'umbrella'],
+      ['unicorn', 'watergun', 'cocktail'],
+      ['surfboard', 'bikini', 'jetski'],
+      ['mask', 'umbrella', 'unicorn']
+    ];
+
+    // Shuffle columns vertically for natural variety
+    return palette.map(col => {
+      const shuffled = [...col].sort(() => Math.random() - 0.5);
+      return [shuffled[0], shuffled[1], shuffled[2]];
+    });
+  }
+
+  // Generates 1 exact line win for chosen symbol and count
+  private createSpecificWinGrid(symbol: SymbolId, count: number): SymbolId[][] {
+    const grid = this.createBaseNonWinningGrid();
+    const chosenLine = this.PAYLINES[Math.floor(Math.random() * this.PAYLINES.length)];
+
+    for (let reel = 0; reel < count; reel++) {
+      const row = chosenLine.rows[reel];
+      grid[reel][row] = symbol;
+    }
+
+    // Ensure 4th and 5th reels on that line break the chain
+    if (count < 5) {
+      const row4 = chosenLine.rows[count];
+      const other = this.REGULAR_SYMBOLS.find(s => s !== symbol) || 'cocktail';
+      grid[count][row4] = other;
+    }
+
+    return grid;
+  }
+
+  // ========================================================
+  // REALISTIC SLOT STRIP ROLLING LOGIC
+  // ========================================================
+  spin(): void {
+    if (this.isSpinning) return;
+
+    if (!this.isFreeSpinsMode && this.balance < this.currentBet) {
+      this.toastr.error('Insufficient balance! Add score from the lobby.');
+      this.autoSpin = false;
+      return;
+    }
+
+    this.isSpinning = true;
+    this.lastWin = 0;
+    this.displayedWin = 0;
+    this.statusText = 'SPINNING...';
+    this.winningLines = [];
+    this.winningCellsSet.clear();
+    this.stopWinCycle();
+    this.clearAllRollingIntervals();
+
+    if (this.isFreeSpinsMode) this.freeSpinsLeft--;
+
+    // The server (InstantGameServices.PlaceBet via the LUCKYDUCK catalog entries) decides
+    // win/loss and the real payout before any reel animation starts - the grid below is purely
+    // cosmetic, landing on a plausible win/loss shape for that outcome.
+    this.engine.placeInstantBet(this.customerId, GAME_CODE, this.currentBet)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          if (response.responseCode !== 200) {
+            this.isSpinning = false;
+            this.toastr.error(response.errorMessage || 'Spin failed');
+            return;
+          }
+          const data = response.data;
+          this.pendingWinAmount = data.winAmount ?? 0;
+          this.pendingBalance = data.currentBalance ?? this.balance;
+          this.runSpinAnimation(!!data.isWin);
+        },
+        error: () => {
+          this.isSpinning = false;
+          this.toastr.error('Spin failed. Please try again.');
+        },
+      });
+  }
+
+  private runSpinAnimation(isWin: boolean): void {
+    const targetGrid = isWin
+      ? this.createSpecificWinGrid(this.REGULAR_SYMBOLS[Math.floor(Math.random() * this.REGULAR_SYMBOLS.length)], 3)
+      : this.createBaseNonWinningGrid();
+
+    // 50ms fast continuous downward strip roll
+    for (let r = 0; r < 5; r++) {
+      this.reelsState[r].spinning = true;
+      this.reelsState[r].blur = true;
+      this.reelsState[r].landing = false;
+
+      const rollInt = setInterval(() => {
+        const newSym = this.getRandomSymbol();
+        this.grid[r] = [newSym, this.grid[r][0], this.grid[r][1]];
+        this.cdr.detectChanges();
+      }, 55);
+
+      this.rollIntervals[r] = rollInt;
+    }
+
+    // Staggered reel stop (Reel 1 pehle, fir 2, 3, 4, 5)
+    const baseStopDelay = this.turboMode ? 380 : 750;
+    const staggerDelay = this.turboMode ? 150 : 280;
+
+    for (let r = 0; r < 5; r++) {
+      const stopTime = baseStopDelay + r * staggerDelay;
+
+      setTimeout(() => {
+        if (this.rollIntervals[r]) {
+          clearInterval(this.rollIntervals[r]);
+        }
+
+        this.grid[r] = targetGrid[r];
+        this.reelsState[r].spinning = false;
+        this.reelsState[r].blur = false;
+        this.reelsState[r].landing = true; // Landing bounce
+        this.cdr.detectChanges();
+
+        setTimeout(() => {
+          this.reelsState[r].landing = false;
+          this.cdr.detectChanges();
+        }, 300);
+
+        if (r === 4) {
+          setTimeout(() => this.evaluateSpinResults(), 180);
+        }
+      }, stopTime);
+    }
+  }
+
+  // --- EVALUATE WINNINGS ---
+  private evaluateSpinResults(): void {
+    let totalWin = 0;
+    const newWinningLines: WinningLineResult[] = [];
+    const winningCells = new Set<string>();
+
+    for (const line of this.PAYLINES) {
+      const lineSymbols: SymbolId[] = line.rows.map((row, reel) => this.grid[reel][row]);
+
+      const ltr = this.evaluateLineDirection(lineSymbols, 'LTR');
+      if (ltr) {
+        const payout = ltr.multiplier * this.lineBet;
+        totalWin += payout;
+        const positions = [];
+        for (let reel = 0; reel < ltr.count; reel++) {
+          positions.push({ reel, row: line.rows[reel] });
+          winningCells.add(`${reel},${line.rows[reel]}`);
+        }
+        newWinningLines.push({
+          lineId: line.id,
+          symbolId: ltr.symbolId,
+          symbolName: ltr.symbolId,
+          count: ltr.count,
+          direction: 'LTR',
+          multiplier: ltr.multiplier,
+          payout,
+          positions,
+          color: line.color
+        });
+      }
+    }
+
+    // Bonus Duck Scatter check
+    let duckCount = 0;
+    for (let r = 0; r < 5; r++) {
+      for (let row = 0; row < 3; row++) {
+        if (this.grid[r][row] === 'bonus') {
+          duckCount++;
+          winningCells.add(`${r},${row}`);
+        }
+      }
+    }
+
+    // duckCount is always 0 (createSpecificWinGrid/createBaseNonWinningGrid never place 'bonus'
+    // tiles) - the free-spins bonus feature isn't wired into the real-money engine yet.
+
+    // totalWin above is cosmetic only (picks which lines light up) - the real amount credited
+    // always comes from the server (set in spin()'s placeInstantBet response).
+    const realWin = +this.pendingWinAmount.toFixed(2);
+    this.balance = this.pendingBalance;
+    this.walletPanel?.refresh();
+
+    this.winningLines = newWinningLines;
+    this.winningCellsSet = winningCells;
+    this.lastWin = realWin;
+
+    if (realWin > 0) {
+      this.statusText = `WIN: $${realWin.toFixed(2)}`;
+
+      if (realWin >= this.currentBet * 12) {
+        this.bigWinTitle = realWin >= this.currentBet * 40 ? 'MEGA WIN!' : 'BIG WIN!';
+        this.bigWinAmount = realWin;
+        this.showBigWinModal = true;
+      }
+      this.startWinCycle();
+    } else {
+      this.statusText = this.isFreeSpinsMode ? `FREE SPINS: ${this.freeSpinsLeft}` : 'GOOD LUCK';
+    }
+
+    this.isSpinning = false;
+    this.cdr.detectChanges();
+
+    if (this.autoSpin && this.autoSpinCount > 0 && !this.showBigWinModal) {
+      this.autoSpinCount--;
+      setTimeout(() => this.spin(), 800);
+    }
+  }
+
+  private evaluateLineDirection(line: SymbolId[], dir: 'LTR' | 'RTL'): { symbolId: SymbolId; count: number; multiplier: number } | null {
+    const ordered = dir === 'LTR' ? [...line] : [...line].reverse();
+    if (ordered[0] === 'bonus') return null;
+
+    let targetSym: SymbolId = ordered[0];
+    for (const sym of ordered) {
+      if (sym !== 'wild' && sym !== 'bonus') {
+        targetSym = sym;
+        break;
+      }
+    }
+
+    let matchCount = 0;
+    for (const sym of ordered) {
+      if (sym === targetSym || sym === 'wild') matchCount++;
+      else break;
+    }
+
+    if (matchCount >= 3) {
+      const meta = this.SYMBOLS_CATALOG.find(s => s.id === targetSym);
+      if (meta) {
+        const payoutEntry = meta.payouts.find(p => p.count === matchCount);
+        if (payoutEntry) {
+          return { symbolId: targetSym, count: matchCount, multiplier: payoutEntry.mult };
+        }
+      }
+    }
+    return null;
+  }
+
+  private startWinCycle(): void {
+    this.stopWinCycle();
+    if (this.winningLines.length <= 1) return;
+    this.currentWinningLineCycleIndex = 0;
+    this.winCycleInterval = setInterval(() => {
+      this.currentWinningLineCycleIndex = (this.currentWinningLineCycleIndex + 1) % this.winningLines.length;
+      this.cdr.detectChanges();
+    }, 1800);
+  }
+
+  private stopWinCycle(): void {
+    if (this.winCycleInterval) {
+      clearInterval(this.winCycleInterval);
+      this.winCycleInterval = null;
+    }
+    this.currentWinningLineCycleIndex = -1;
+  }
+
+  isCellWinning(reel: number, row: number): boolean {
+    if (this.hoveredLineId !== null) {
+      const line = this.PAYLINES.find(p => p.id === this.hoveredLineId);
+      return line ? line.rows[reel] === row : false;
+    }
+    if (this.currentWinningLineCycleIndex >= 0 && this.winningLines.length > 0) {
+      const cur = this.winningLines[this.currentWinningLineCycleIndex];
+      return cur.positions.some(p => p.reel === reel && p.row === row);
+    }
+    return this.winningCellsSet.has(`${reel},${row}`);
+  }
+
+  getWinningColor(reel: number, row: number): string {
+    if (this.hoveredLineId !== null) {
+      const line = this.PAYLINES.find(p => p.id === this.hoveredLineId);
+      return line ? line.color : '#eab308';
+    }
+    const found = this.winningLines.find(l => l.positions.some(p => p.reel === reel && p.row === row));
+    return found ? found.color : '#eab308';
+  }
+
+  getLinePathPoints(line: Payline): string {
+    return line.rows.map((row, reel) => `${50 + reel * 100},${50 + row * 100}`).join(' ');
+  }
+
+  closeModals(): void {
+    this.showBigWinModal = false;
+    this.showFreeSpinsTriggerModal = false;
+    this.showPaytableModal = false;
+  }
+
+  openPaytable(tab: string = 'symbols'): void {
+    this.showPaytableModal = true;
+  }
+
+  startGame(): void {
+    this.playClickSound();
+    this.isLoading = false;
+    this.cdr.detectChanges();
+  }
+}

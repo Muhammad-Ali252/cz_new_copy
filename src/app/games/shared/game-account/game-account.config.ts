@@ -30,6 +30,17 @@ const games: GameAccountInfo[] = [
   { gameCode: 'CASHBULL', gameName: 'CashBull', image: 'https://iideployed.pages.dev/assets/cashbull.png', route: 'cashbull', bgclr: '#86EFAC', description: 'A high-energy slot with a real chance at a big multiplier.' },
   { gameCode: 'JOKER777', gameName: 'Joker 777', image: 'https://iideployed.pages.dev/assets/joker777.png', route: 'joker-777', bgclr: '#C4B5FD', description: 'Wild jokers, classic reels - spin for a winning line.' },
   { gameCode: 'SUMDICE', gameName: 'Sum Dice', image: 'https://iideployed.pages.dev/assets/dice-roll.png', route: 'sum-dice', bgclr: '#93C5FD', description: 'Roll the dice and bet on the sum - simple, fast, instant.' },
+  { gameCode: 'DARKCASTLE', gameName: 'Dark Castle', image: 'https://gamelogoo.pages.dev/DarkCastle_logo.png', route: 'dark-castle', bgclr: '#8B5CF6', description: 'Spin the reels of a haunted castle for a run of escalating prizes.' },
+  { gameCode: 'DIAMONDSANDMINES', gameName: 'Diamonds & Mines', image: 'https://gamelogoo.pages.dev/diamond%20and%20mines_logo.png', route: 'diamonds-and-mines', bgclr: '#22D3EE', description: 'Clear tiles for a growing multiplier - cash out before you hit a mine.' },
+  { gameCode: 'EUROPEANROULETTE', gameName: 'European Roulette', image: 'https://gamelogoo.pages.dev/europeanRoulette_logo.png', route: 'european-roulette', bgclr: '#22C55E', description: 'A single-zero wheel, genuinely random every spin - place your bets.' },
+  { gameCode: 'HEXAKENO', gameName: 'Hexa Keno', image: 'https://gamelogoo.pages.dev/HexaKeno_logo.png', route: 'hexa-keno', bgclr: '#818CF8', description: 'Pick your numbers and see how many match the real draw.' },
+  { gameCode: 'PRISMDASH', gameName: 'Prism Dash', image: 'https://gamelogoo.pages.dev/prismDash_logo.png', route: 'prism-dash', bgclr: '#F472B6', description: 'Clear checkpoints for an escalating multiplier - cash out before you bust.' },
+  { gameCode: 'ROCKETDICE', gameName: 'Rocket Dice', image: 'https://gamelogoo.pages.dev/RocketDice_logo.png', route: 'rocket-dice', bgclr: '#FB923C', description: 'Bet over or under on the roll, then risk it for double or nothing.' },
+  { gameCode: 'SHININGDIAMOND', gameName: 'Shining Diamond', image: 'https://gamelogoo.pages.dev/shiningdiamondlogo.png', route: 'shining-diamond', bgclr: '#38BDF8', description: 'Line up the gems for a shining payout.' },
+  { gameCode: 'LUXURYFEAST', gameName: 'Luxury Feast', image: 'https://gamelogoo.pages.dev/LuxuryFeast_logo.png', route: 'luxury-feast', bgclr: '#FBBF24', description: 'A lavish feast of reels - spin for a Hold & Win-style jackpot.' },
+  { gameCode: 'SUGARPLINKO', gameName: 'Sugar Plinko', image: 'https://gamelogoo.pages.dev/sugar_plinko_logo.png', route: 'sugar-plinko', bgclr: '#FB7185', description: 'Drop the ball through the pegs and watch it bounce to a multiplier.' },
+  { gameCode: 'LUCKYDUCK', gameName: 'Lucky Duck', image: 'https://gamelogoo.pages.dev/LuckyDuck_logo.png', route: 'lucky-duck', bgclr: '#FDE047', description: 'A sunny poolside slot - spin the reels for a lucky payout.' },
+  { gameCode: 'LUXURYSLOTS', gameName: 'Luxury Slots', image: 'https://gamelogoo.pages.dev/LuxurySlots_logo.png', route: 'luxury-slots', bgclr: '#D4AF37', description: 'High-roller symbols on the reels - spin for the luxury jackpot.' },
 ];
 
 export const GAME_ACCOUNT_BY_ROUTE: Record<string, GameAccountInfo> = Object.fromEntries(

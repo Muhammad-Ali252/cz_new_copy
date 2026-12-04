@@ -7,7 +7,10 @@
   <div class="game-banner" [style.background]="cardBackground">
     <div class="banner-content">
       <div class="banner-logo-card">
-        <img [src]="info.image" [alt]="info.gameName" />
+        <app-auto-transparent-img *ngIf="isWideLogo(info.image); else infoLogo" [src]="info.image" [alt]="info.gameName"></app-auto-transparent-img>
+        <ng-template #infoLogo>
+          <img [src]="info.image" [alt]="info.gameName" />
+        </ng-template>
       </div>
       <div class="banner-info">
         <span class="premium-badge">INSTANT PLAY</span>

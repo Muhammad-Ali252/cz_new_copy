@@ -185,6 +185,94 @@ export const routes: Routes = [
       { path: 'toss', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/coin-flip/coin-flip.component').then(m => m.CoinFlipComponent) },
       { path: 'slots', canActivate: [devToolsEntryGuard], loadComponent: () => import('../app/games/component/slots/slots.component').then(m => m.SlotsComponent) },
       {
+        path: 'dark-castle',
+        canActivate: [devToolsEntryGuard],
+        loadComponent: () =>
+          import('../app/games/component/darkCastle/darkCastle').then(
+            (m) => m.DarkCastleComponent,
+          ),
+      },
+      {
+        path: 'diamonds-and-mines',
+        canActivate: [devToolsEntryGuard],
+        loadComponent: () =>
+          import('../app/games/component/diamonds-and-mines/diamonds-and-mines').then(
+            (m) => m.DiamondsAndMinesComponent,
+          ),
+      },
+      {
+        path: 'european-roulette',
+        canActivate: [devToolsEntryGuard],
+        loadComponent: () =>
+          import('../app/games/component/european-roulette/european-roulette').then(
+            (m) => m.EuropeanRouletteComponent,
+          ),
+      },
+      {
+        path: 'lucky-duck',
+        canActivate: [devToolsEntryGuard],
+        loadComponent: () =>
+          import('../app/games/component/lucky-duck/lucky-duck.component').then(
+            (m) => m.AppComponent,
+          ),
+      },
+      {
+        path: 'luxury-slots',
+        canActivate: [devToolsEntryGuard],
+        loadComponent: () =>
+          import('../app/games/component/luxury-slots/luxury-slots.component').then(
+            (m) => m.AppComponent,
+          ),
+      },
+      {
+        path: 'hexa-keno',
+        canActivate: [devToolsEntryGuard],
+        loadComponent: () =>
+          import('../app/games/component/hexakeno/hexakeno').then(
+            (m) => m.HexakenoComponent,
+          ),
+      },
+      {
+        path: 'prism-dash',
+        canActivate: [devToolsEntryGuard],
+        loadComponent: () =>
+          import('../app/games/component/prismdash/prismdash').then(
+            (m) => m.PrismdashComponent,
+          ),
+      },
+      {
+        path: 'rocket-dice',
+        canActivate: [devToolsEntryGuard],
+        loadComponent: () =>
+          import('../app/games/component/rocket-dice/rocket-dice').then(
+            (m) => m.RocketDiceComponent,
+          ),
+      },
+      {
+        path: 'shining-diamond',
+        canActivate: [devToolsEntryGuard],
+        loadComponent: () =>
+          import('../app/games/component/shining-diamond/shining-diamond').then(
+            (m) => m.ShiningDiamondComponent,
+          ),
+      },
+      {
+        path: 'luxury-feast',
+        canActivate: [devToolsEntryGuard],
+        loadComponent: () =>
+          import('../app/games/component/luxuryfeast/luxuryfeast').then(
+            (m) => m.LuxuryfeastComponent,
+          ),
+      },
+      {
+        path: 'sugar-plinko',
+        canActivate: [devToolsEntryGuard],
+        loadComponent: () =>
+          import('../app/games/component/sugarplinko/sugarplinko').then(
+            (m) => m.SugarplinkoComponent,
+          ),
+      },
+      {
         path: 'buy-now/:cardData',
         loadComponent: () =>
           import('./dashboard/Sectrech Cards/buy-now/buy-now.component').then(
@@ -199,6 +287,13 @@ export const routes: Routes = [
           import(
             './pages/Lottery-Module/lottery-history/lottery-history.component'
           ).then((m) => m.LotteryHistoryComponent),
+      },
+      {
+        path: 'promo-wheel',
+        loadComponent: () =>
+          import('./pages/promo-wheel-page/promo-wheel-page.component').then(
+            (m) => m.PromoWheelPageComponent,
+          ),
       },
     ],
   },

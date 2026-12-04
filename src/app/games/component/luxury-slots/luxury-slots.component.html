@@ -1,0 +1,411 @@
+<div class="relative w-screen h-screen overflow-hidden flex flex-col justify-between font-sans select-none bg-slate-950">
+
+  <app-game-back-button gameCode="LUXURYSLOTS"></app-game-back-button>
+  <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="LUXURYSLOTS" gameName="Luxury Slots"
+                          [customerId]="customerId" (balanceChanged)="balance = $event"></app-game-wallet-panel>
+
+  <!-- ======================================================== -->
+  <!-- 0. INTRO LOADER SCREEN - blurred backdrop over the live game -->
+  <!-- ======================================================== -->
+  <app-game-loading-screen
+    *ngIf="isLoading"
+    gameName="Luxury Slots"
+    logoSrc="https://gamelogoo.pages.dev/LuxurySlots_logo.png"
+    tagline="High Roller Reels"
+    (ready)="startGame()">
+  </app-game-loading-screen>
+
+  <!-- ======================================================== -->
+  <!-- 0.1 MOBILE PORTRAIT ROTATE BLOCKER OVERLAY               -->
+  <!-- ======================================================== -->
+  <div class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-lg flex flex-col items-center justify-center p-6 text-center portrait:flex landscape:hidden">
+    <div class="relative w-20 h-20 mb-6 flex items-center justify-center">
+      <div class="w-12 h-20 border-4 border-amber-400 rounded-2xl animate-spin duration-1000 flex items-center justify-center">
+        <div class="w-2 h-2 bg-amber-400 rounded-full mb-1"></div>
+      </div>
+      <svg class="absolute -top-1 -right-1 w-8 h-8 text-yellow-300 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+      </svg>
+    </div>
+    <h2 class="text-2xl font-black text-amber-300 uppercase tracking-widest mb-2 font-sans">
+      Please Rotate Your Device
+    </h2>
+    <p class="text-sm font-semibold text-slate-300 max-w-xs font-sans">
+      Luxury Slots ko behtareen experience ke liye Landscape Mode mein kheleiny!
+    </p>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 1. CITY SCENIC BACKGROUND (citybg)                       -->
+  <!-- ======================================================== -->
+  <img 
+    src="/assets/luxury-slots/citybg.png"
+    alt="City Background" 
+    class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-0" />
+
+  <!-- ======================================================== -->
+  <!-- 2. TOP-LEFT BRANDING: LOGO ONLY ON MOBILE                -->
+  <!-- ======================================================== -->
+  <header class="absolute top-1 sm:top-2 left-[92px] sm:left-24 z-30 flex items-center gap-2 pointer-events-none select-none">
+    <img
+      src="https://gamelogoo.pages.dev/LuxurySlots_logo.png"
+      alt="Luxury Slots Logo"
+      class="w-6 h-6 sm:w-10 sm:h-10 md:w-12 md:h-12 object-contain filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.85)] drop-shadow-[0_0_12px_rgba(250,204,21,0.55)] transform -rotate-2" />
+
+    <h1 
+      class="hidden md:block text-2xl lg:text-3xl font-black italic tracking-wide uppercase font-sans text-[#ffdf00]"
+      style="text-shadow: 0 1px 0 #d97706, 0 2px 0 #b45309, 0 3px 0 #92400e, 0 4px 6px rgba(0, 0, 0, 0.9), 0 0 10px rgba(251, 191, 36, 0.5);">
+      LUXURY SLOTS
+    </h1>
+  </header>
+
+  <!-- FREE SPINS NOTIFICATION BADGE -->
+  <div *ngIf="isFreeSpinsMode" class="absolute top-1 sm:top-2 right-2 sm:right-4 z-30 flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-black text-[10px] sm:text-xs animate-pulse shadow-xl pointer-events-auto">
+    <span>💎 FREE SPINS: {{ freeSpinsLeft }}</span>
+    <span class="bg-slate-900 text-yellow-300 px-1.5 py-0.5 rounded-full font-mono text-[9px] sm:text-[10px]">
+      Won: ${{ freeSpinsTotalWin.toFixed(2) }}
+    </span>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 3. MAIN STAGE: PERFECT FIT ACROSS ALL DEVICES            -->
+  <!-- ======================================================== -->
+  <main class="relative z-20 flex-1 w-full h-full flex items-center justify-center p-0 overflow-hidden">
+    
+    <!-- Proportional cabinet box strictly matching frame.png (678 / 368 = 1.842) -->
+    <div class="relative h-[94%] sm:h-[95%] md:h-[96%] max-h-full max-w-[98vw] aspect-[678/368] mx-auto flex items-center justify-center my-auto">
+
+      <!-- INNER REELS GRID: Exact cutout matching frame.png -->
+      <div class="absolute left-[10.4%] right-[10.4%] top-[13.6%] bottom-[11.1%] z-10 overflow-hidden shadow-inner">
+        
+        <!-- White background inside reels -->
+        <img 
+          src="/assets/luxury-slots/itembg.png"
+          alt="Items Background" 
+          class="absolute inset-0 w-full h-full object-fill pointer-events-none select-none z-0" />
+
+        <!-- 5 REEL COLUMNS CONTAINER (Flex row ensures strict 1/5 width per reel) -->
+        <div class="absolute inset-0 z-10 flex flex-row">
+          
+          <!-- 5 REEL COLUMNS -->
+          <div
+            *ngFor="let reel of grid; let reelIdx = index"
+            class="flex-1 h-full flex flex-col min-w-0"
+            [ngClass]="{ 'border-r-2 border-white/70 shadow-[1px_0_2px_rgba(0,0,0,0.8)]': reelIdx < grid.length - 1 }">
+
+            <!-- 3 ROWS (min-h-0 prevents image intrinsic blowout, guaranteeing exact 1/3 height) -->
+            <div
+              *ngFor="let symId of reel; let rowIdx = index"
+              class="flex-1 w-full min-h-0 flex items-center justify-center p-0.5 sm:p-1 md:p-1.5 overflow-hidden transition-all duration-150 relative"
+              [ngClass]="{
+                'filter blur-[2px] -translate-y-1': reelsState[reelIdx]?.blur,
+                'animate-reel-bounce': reelsState[reelIdx]?.landing,
+                'border-b-2 border-white/70 shadow-[0_1px_2px_rgba(0,0,0,0.8)]': rowIdx < reel.length - 1
+              }">
+
+              <!-- Slot Item (Strictly contained within cell) -->
+              <img
+                [src]="SYMBOL_IMAGES[symId]"
+                [alt]="symId"
+                class="w-full h-full max-w-full max-h-full object-contain filter drop-shadow select-none pointer-events-none transition-transform duration-300"
+                [ngClass]="{ 'scale-105 animate-win-pulse': isCellWinning(reelIdx, rowIdx) }" />
+
+              <!-- Winning Glowing Ring -->
+              <div
+                *ngIf="isCellWinning(reelIdx, rowIdx)"
+                class="absolute inset-0.5 sm:inset-1 rounded-lg border-2 pointer-events-none animate-pulse"
+                [style.borderColor]="getWinningColor(reelIdx, rowIdx)"
+                [style.boxShadow]="'0 0 10px ' + getWinningColor(reelIdx, rowIdx)">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SVG PAYLINES OVERLAY -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none z-30" viewBox="0 0 500 300" preserveAspectRatio="none">
+          <ng-container *ngIf="hoveredLineId !== null">
+            <ng-container *ngFor="let line of PAYLINES">
+              <polyline
+                *ngIf="line.id === hoveredLineId"
+                [attr.points]="getLinePathPoints(line)"
+                [attr.stroke]="line.color"
+                stroke-width="7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+                class="filter drop-shadow-[0_0_8px_rgba(255,255,255,0.9)] opacity-95 animate-pulse" />
+            </ng-container>
+          </ng-container>
+
+          <ng-container *ngIf="hoveredLineId === null && winningLines.length > 0">
+            <ng-container *ngFor="let wLine of winningLines; let i = index">
+              <ng-container *ngIf="currentWinningLineCycleIndex === -1 || currentWinningLineCycleIndex === i">
+                <ng-container *ngFor="let pLine of PAYLINES">
+                  <polyline
+                    *ngIf="pLine.id === wLine.lineId"
+                    [attr.points]="getLinePathPoints(pLine)"
+                    [attr.stroke]="wLine.color"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                    class="filter drop-shadow-[0_0_10px_currentColor] opacity-95 animate-dash" />
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </svg>
+
+      </div>
+
+      <!-- CASINO FRAME ON TOP -->
+      <img
+        src="/assets/luxury-slots/frame.png"
+        alt="Arcade Frame"
+        class="absolute inset-0 w-full h-full object-fill pointer-events-none z-20 drop-shadow-[0_12px_35px_rgba(0,0,0,0.85)]" />
+
+      <!-- LEFT PILLAR HOTSPOTS -->
+      <div class="absolute left-[5.4%] top-[13.6%] bottom-[11.1%] w-[5.5%] flex flex-col justify-between z-30 pointer-events-auto">
+        <button
+          *ngFor="let id of PILLAR_LINE_IDS"
+          (mouseenter)="hoveredLineId = id"
+          (mouseleave)="hoveredLineId = null"
+          (click)="hoveredLineId = (hoveredLineId === id ? null : id)"
+          class="w-full flex-1 rounded-full opacity-0 hover:opacity-25 bg-yellow-300 transition cursor-pointer"
+          title="Line {{ id }}">
+        </button>
+      </div>
+
+      <!-- RIGHT PILLAR HOTSPOTS -->
+      <div class="absolute right-[5.4%] top-[13.6%] bottom-[11.1%] w-[5.5%] flex flex-col justify-between z-30 pointer-events-auto">
+        <button
+          *ngFor="let id of PILLAR_LINE_IDS"
+          (mouseenter)="hoveredLineId = id"
+          (mouseleave)="hoveredLineId = null"
+          (click)="hoveredLineId = (hoveredLineId === id ? null : id)"
+          class="w-full flex-1 rounded-full opacity-0 hover:opacity-25 bg-yellow-300 transition cursor-pointer"
+          title="Line {{ id }}">
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- 4. RED & WHITE CANDY RUNNER BAR                          -->
+  <!-- ======================================================== -->
+  <div class="w-full h-1 sm:h-1.5 md:h-2 z-30 hazard-stripe border-y border-black/40 flex-shrink-0"></div>
+
+  <!-- ======================================================== -->
+  <!-- 5. BOTTOM ARCADE FOOTER CONSOLE                          -->
+  <!-- ======================================================== -->
+  <footer class="relative z-30 w-full bg-[#00223b] border-t sm:border-t-2 border-[#0091ea] px-1 sm:px-3 py-0.5 md:py-1 shadow-2xl flex items-center justify-between gap-1 sm:gap-2 flex-shrink-0 select-none min-h-[30px] sm:min-h-[36px] md:min-h-[44px]">
+    
+    <!-- LEFT: MENU, PAYLINES, 9 LINES, BALANCE -->
+    <div class="flex items-center gap-1 sm:gap-1.5 scale-[0.75] sm:scale-85 md:scale-100 origin-left">
+      <div class="flex items-center bg-[#007cc2] p-0.5 md:p-1 rounded-lg md:rounded-xl shadow-[inset_0_2px_4px_rgba(255,255,255,0.4)] border border-[#38bdf8] gap-1">
+        <button
+          (click)="openPaytable('symbols')"
+          class="w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full bg-gradient-to-b from-[#29b6f6] to-[#0288d1] border border-[#b3e5fc] text-white flex items-center justify-center shadow active:scale-95 transition cursor-pointer"
+          title="Paytable">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+        </button>
+
+        <button
+          (click)="openPaytable('paylines')"
+          class="w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-md md:rounded-xl bg-gradient-to-b from-[#0288d1] to-[#01579b] border border-[#81d4fa] text-white flex items-center justify-center shadow active:scale-95 transition cursor-pointer"
+          title="Paylines">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24"><path d="M19 7v4H5.83l3.58-3.59L8 6l-6 6 6 6 1.41-1.41L5.83 13H21V7h-2z"/></svg>
+        </button>
+
+        <div class="flex flex-col items-start pl-0.5 pr-1 leading-tight">
+          <div class="bg-[#021729] px-1.5 py-0.5 rounded-full border border-sky-900 shadow-inner flex items-center justify-center w-full">
+            <span class="text-[8px] sm:text-[9px] md:text-[11px] font-black tracking-wider text-white whitespace-nowrap">9 LINES</span>
+          </div>
+          <span class="text-[9px] sm:text-[10px] md:text-[12px] font-black text-white font-mono tracking-tight mt-0.5 whitespace-nowrap">
+            BAL: {{ balance.toFixed(2) }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER: ORANGE STATUS BANNER -->
+    <div class="flex-1 max-w-[150px] sm:max-w-[240px] md:max-w-[420px] mx-1">
+      <div class="w-full py-0.5 sm:py-1 px-1.5 sm:px-3 rounded-md md:rounded-lg bg-gradient-to-b from-[#ff8c00] via-[#ff6a00] to-[#e65100] border border-amber-300 md:border-2 md:border-[#ffa726] shadow-[0_0_12px_rgba(255,140,0,0.6)] text-center transition-all truncate">
+        <span class="text-[10px] sm:text-sm md:text-xl font-black text-white tracking-wider uppercase drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] truncate block leading-tight">
+          {{ statusText }}
+        </span>
+      </div>
+    </div>
+
+    <!-- RIGHT: TOTAL PAY, TURBO & CAPSULE SPIN -->
+    <div class="flex items-center gap-1 sm:gap-1.5 scale-[0.75] sm:scale-85 md:scale-100 origin-right">
+      <div class="bg-[#02182b] border border-[#0091ea] rounded-md md:rounded-xl px-1 py-0.5 flex flex-col items-center">
+        <span class="text-[7px] sm:text-[8px] font-bold text-sky-200 tracking-wider uppercase -mt-0.5 whitespace-nowrap">TOTAL PAY</span>
+        <div class="flex items-center gap-0.5">
+          <button
+            (click)="decreaseBet()"
+            [disabled]="isSpinning || currentBet <= minBet"
+            class="w-5 h-5 sm:w-6 sm:h-6 rounded bg-gradient-to-b from-[#29b6f6] to-[#0288d1] border border-cyan-200 text-white font-black text-xs flex items-center justify-center active:scale-90 disabled:opacity-40 shadow cursor-pointer">
+            −
+          </button>
+          <input
+            type="number"
+            step="0.01"
+            [min]="minBet"
+            [max]="maxBet"
+            [value]="currentBet"
+            [disabled]="isSpinning"
+            (change)="setBet($any($event.target).valueAsNumber)"
+            aria-label="Bet amount"
+            class="min-w-[28px] sm:min-w-[40px] text-center font-black text-[10px] sm:text-xs text-white font-mono leading-none bg-transparent outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+          <button
+            (click)="increaseBet()"
+            [disabled]="isSpinning || currentBet >= maxBet"
+            class="w-5 h-5 sm:w-6 sm:h-6 rounded bg-gradient-to-b from-[#29b6f6] to-[#0288d1] border border-cyan-200 text-white font-black text-xs flex items-center justify-center active:scale-90 disabled:opacity-40 shadow cursor-pointer">
+            +
+          </button>
+        </div>
+      </div>
+
+      <!-- Turbo Mode -->
+      <div class="flex flex-col items-center justify-center">
+        <button
+          (click)="toggleTurbo()"
+          [class.ring-2]="turboMode"
+          [class.ring-yellow-300]="turboMode"
+          class="w-6 h-6 sm:w-8 sm:h-8 rounded-md md:rounded-xl bg-gradient-to-b from-[#00b0ff] to-[#0081cb] border border-[#80d8ff] text-white flex items-center justify-center shadow active:scale-95 transition cursor-pointer"
+          title="Turbo Mode">
+          <svg class="w-3 h-3 sm:w-4 sm:h-4 fill-current text-white" viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+        </button>
+        <span class="text-[6px] sm:text-[7px] font-bold text-[#00e676] font-mono tracking-tight mt-0.5 leading-none">
+          {{ pingMs }}ms
+        </span>
+      </div>
+
+      <!-- Spin Capsule -->
+      <button
+        (mousedown)="onSpinMouseDown()"
+        (mouseup)="onSpinMouseUp()"
+        (mouseleave)="onSpinMouseUp()"
+        (click)="spin()"
+        [disabled]="isSpinning"
+        class="spin-capsule-btn !w-[62px] sm:!w-[80px] md:!w-[100px] !h-7 sm:!h-8 md:!h-10 flex flex-col items-center justify-center active:scale-95 disabled:opacity-60 transition group cursor-pointer">
+        <span class="spin-text !text-[11px] sm:!text-sm md:!text-base leading-tight">SPIN</span>
+        <span class="hold-text !text-[5px] sm:!text-[7px] leading-none">
+          {{ autoSpin ? 'AUTO: ' + autoSpinCount : 'HOLD AUTO' }}
+        </span>
+      </button>
+    </div>
+
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- MODALS                                                   -->
+  <!-- ======================================================== -->
+  
+  <!-- PAYTABLE & RULES MODAL -->
+  <div *ngIf="showPaytableModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-3 animate-fade-in">
+    <div class="w-full max-w-4xl max-h-[92vh] bg-slate-900 border-2 border-yellow-500/50 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/80">
+        <h2 class="text-xl font-black text-yellow-300 tracking-wide flex items-center gap-2">
+          <span>💎</span> LUXURY SLOTS • PAYTABLE & RULES
+        </h2>
+        <button (click)="closeModals()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 font-bold flex items-center justify-center hover:bg-slate-700 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 text-slate-200 space-y-4">
+        
+        <!-- SPECIAL RULES HIGHLIGHT CARDS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Wild Feature Card -->
+          <div class="bg-gradient-to-r from-blue-950/60 to-slate-900/80 border border-cyan-500/40 rounded-2xl p-3.5 flex items-center gap-3 shadow-lg">
+            <img src="/assets/luxury-slots/wild.png" alt="Double Diamond Wild" class="w-14 h-14 object-contain filter drop-shadow-[0_0_8px_rgba(56,189,248,0.6)]" />
+            <div class="text-xs">
+              <div class="font-black text-cyan-300 uppercase tracking-wider text-sm flex items-center gap-1">
+                <span>DOUBLE DIAMOND WILD</span>
+              </div>
+              <p class="text-slate-300 mt-1 leading-snug">
+                Appears on <strong class="text-yellow-300">reels 2, 3, and 4 only</strong>. Wild for all symbols (except Scatter). If one or more substitutes in a pay, that pay is <strong class="text-emerald-400 font-black">DOUBLED (2x)</strong>!
+              </p>
+            </div>
+          </div>
+
+          <!-- Scatter Feature Card -->
+          <div class="bg-gradient-to-r from-amber-950/60 to-slate-900/80 border border-yellow-500/40 rounded-2xl p-3.5 flex items-center gap-3 shadow-lg">
+            <img src="/assets/luxury-slots/coin.png" alt="Liberty Medallion Scatter" class="w-14 h-14 object-contain filter drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]" />
+            <div class="text-xs">
+              <div class="font-black text-yellow-300 uppercase tracking-wider text-sm flex items-center gap-1">
+                <span>LIBERTY MEDALLION SCATTER</span>
+              </div>
+              <p class="text-slate-300 mt-1 leading-snug">
+                Scatter symbols trigger bonuses at <strong class="text-yellow-300">any position</strong> on the reels! 3+ Medallions award scatter prize + <strong class="text-emerald-400 font-black">FREE SPINS</strong>!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOW TO PLAY SUMMARY -->
+        <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-300 leading-relaxed">
+          <div class="font-black text-yellow-300 uppercase tracking-wider mb-1 flex items-center gap-1">
+            <span>ℹ️</span> HOW TO PLAY
+          </div>
+          <p>
+            All prizes are for combinations of a kind left to right, except scatters. Highest win only paid on each selected line. Line wins and bonus winnings are added together.
+          </p>
+        </div>
+
+        <!-- SYMBOLS GRID -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          <div *ngFor="let sym of SYMBOLS_CATALOG" class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex items-center gap-3">
+            <img [src]="sym.image" [alt]="sym.name" class="w-12 h-12 object-contain" />
+            <div>
+              <div class="font-bold text-xs text-yellow-300">{{ sym.name }}</div>
+              <div *ngFor="let p of sym.payouts" class="text-[11px] text-slate-400">
+                {{ p.count }}x: <span class="text-yellow-400 font-bold">{{ p.mult }}x</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="p-4 bg-slate-950/80 border-t border-slate-800 flex justify-end">
+        <button (click)="closeModals()" class="px-6 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-xs uppercase cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIG WIN MODAL -->
+  <div *ngIf="showBigWinModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in">
+    <div class="w-full max-w-lg bg-gradient-to-b from-amber-900 via-slate-900 to-yellow-950 border-4 border-yellow-400 rounded-3xl p-8 text-center shadow-2xl flex flex-col items-center gap-4">
+      <div class="text-3xl sm:text-5xl font-black bg-gradient-to-r from-yellow-200 via-amber-300 to-yellow-500 bg-clip-text text-transparent tracking-widest animate-pulse">
+        {{ bigWinTitle }}
+      </div>
+      <div class="text-4xl sm:text-6xl font-black text-yellow-300 font-mono tracking-tight my-2">
+        ${{ bigWinAmount.toFixed(2) }}
+      </div>
+      <button (click)="closeModals()" class="px-8 py-3 rounded-2xl bg-yellow-400 text-slate-950 font-black text-base uppercase tracking-wider transition active:scale-95 shadow-xl cursor-pointer">
+        COLLECT WIN
+      </button>
+    </div>
+  </div>
+
+  <!-- FREE SPINS TRIGGER MODAL -->
+  <div *ngIf="showFreeSpinsTriggerModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in">
+    <div class="w-full max-w-md bg-gradient-to-b from-sky-950 via-slate-900 to-amber-950 border-4 border-yellow-400 rounded-3xl p-6 text-center shadow-2xl flex flex-col items-center gap-4">
+      <img src="/assets/luxury-slots/coin.png" alt="Liberty Medallion" class="w-24 h-24 object-contain animate-bounce filter drop-shadow-[0_0_20px_rgba(250,204,21,0.8)]" />
+      <h2 class="text-3xl font-black bg-gradient-to-r from-yellow-200 to-yellow-500 bg-clip-text text-transparent">
+        LUXURY BONUS!
+      </h2>
+      <p class="text-lg text-sky-200 font-bold">YOU WON</p>
+      <div class="text-5xl font-black text-yellow-300 font-mono">{{ freeSpinsTriggeredCount }}</div>
+      <p class="text-xl text-yellow-200 font-black tracking-widest uppercase">FREE SPINS!</p>
+      <button (click)="closeModals()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-400 text-slate-950 font-black text-lg uppercase transition shadow-xl mt-2 cursor-pointer">
+        START FREE SPINS
+      </button>
+    </div>
+  </div>
+
+</div>

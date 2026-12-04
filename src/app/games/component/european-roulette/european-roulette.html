@@ -1,0 +1,708 @@
+<div class="game fixed inset-0 flex flex-col overflow-hidden text-white select-none"
+     [class.portrait]="portrait()" [class.landscape]="!portrait()">
+
+  <app-game-back-button gameCode="EUROPEANROULETTE"></app-game-back-button>
+  <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="EUROPEANROULETTE" gameName="European Roulette"
+                          [customerId]="customerId" (balanceChanged)="balance.set($event)"></app-game-wallet-panel>
+
+  <!-- INTRO LOADER SCREEN - blurred backdrop over the live game -->
+  @if (isLoading()) {
+    <app-game-loading-screen
+      gameName="European Roulette"
+      logoSrc="https://gamelogoo.pages.dev/europeanRoulette_logo.png"
+      tagline="Classic Single Zero"
+      (ready)="isLoading.set(false)">
+    </app-game-loading-screen>
+  }
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="hdr relative z-30 flex shrink-0 items-center justify-end gap-2 px-3 sm:px-5">
+    @if (results().length > 0) {
+      @let topN = results()[0];
+      <div class="top-win-pill pop-in" [class]="'top-win-pill pop-in c-' + colorOf(topN)">
+        <span class="tw-num">{{ topN }}</span>
+        <span class="tw-sub">{{ topN === 0 ? 'ZERO' : topN % 2 === 0 ? 'EVEN' : 'ODD' }}</span>
+      </div>
+    }
+    <div class="flex flex-col items-end gap-0.5">
+      <span class="text-[11px] font-semibold tracking-wider text-white/90 tabular-nums">{{ clock() }}</span>
+      <div class="flex items-center gap-2">
+        <button type="button" class="icon-btn" (click)="showInfo.set(true)" aria-label="Rules and payouts">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" /><path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5-1.5-7.5" /></svg>
+        </button>
+        <button type="button" class="icon-btn" (click)="toggleSound()" [attr.aria-label]="sound() ? 'Mute' : 'Unmute'">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 9h4l5-4v14l-5-4H4z" />
+            @if (sound()) {
+              <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" />
+            } @else {
+              <path d="m16 9 5 6m0-6-5 6" />
+            }
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" (click)="toggleFullscreen()" aria-label="Fullscreen">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================= MAIN ============================= -->
+  <main class="relative min-h-0 flex-1">
+    @if (view() === 'table') {
+      <!-- ---------------------- BETTING TABLE ---------------------- -->
+      <section class="view-in table-scene absolute inset-0 overflow-hidden">
+        <!-- Mahogany casino table rails & chrome ashtrays -->
+        <div class="wood-rail rail-right" aria-hidden="true">
+          <span class="cup cup-1"></span>
+          <span class="cup cup-2"></span>
+        </div>
+        <div class="wood-rail rail-bottom" aria-hidden="true">
+          <span class="cup cup-b"></span>
+        </div>
+        <!-- Partial roulette wheel rim peeking from left edge -->
+        <div class="wheel-peek" aria-hidden="true"></div>
+
+        <!-- Watermark emblem bottom-left of felt -->
+        <div class="felt-watermark" aria-hidden="true">
+          <div class="wm-stars">★ ★ ★ ★ ★ ★</div>
+          <div class="wm-title">European Roulette</div>
+          <div class="wm-stars">★ ★ ★ ★ ★ ★</div>
+        </div>
+
+        <!-- Tilted brown Max/Min limits plaque top-left -->
+        <div class="limits-card" (click)="showInfo.set(true)" title="Table Limits &amp; Rules">
+          <div class="lim-lbl">Max</div>
+          <div class="lim-val">{{ maxBet }}</div>
+          <div class="lim-lbl mt-1">Min</div>
+          <div class="lim-val">{{ minBet }}</div>
+          <span class="lim-info">i</span>
+        </div>
+
+        <div class="board-area relative flex h-full w-full items-center justify-center p-2 sm:p-5">
+          <div class="board">
+            <!-- Racetrack -->
+            <div class="track-bg" [style]="trackBg()"></div>
+            @for (t of trackLayout(); track t.c.n) {
+              <button type="button" class="tcell" [class]="'tcell c-' + colorOf(t.c.n)" [class.cap]="t.c.cap"
+                      [class.hl]="hl().has(t.c.n)" [style]="t.st" [disabled]="busy()"
+                      (click)="betNeighbours(t.c.n)" (pointerenter)="onHover(neighbours(t.c.n))"
+                      (pointerleave)="onHover(null)" [attr.aria-label]="'Neighbours of ' + t.c.n">
+                <span>{{ t.c.n }}</span>
+              </button>
+            }
+            @for (x of announcedLayout(); track x.a.id) {
+              <button type="button" class="ann" [class]="'ann ann-' + x.a.id" [style]="x.st" [disabled]="busy()"
+                      (click)="betAnnounced(x.a)"
+                      (pointerenter)="onHover(announcedNums(x.a))" (pointerleave)="onHover(null)">
+                <span>{{ x.a.label }}</span>
+              </button>
+            }
+
+            <!-- Betting grid -->
+            @for (x of spotLayout(); track x.s.key) {
+              <button type="button" [class]="'spot k-' + x.s.kind" [style]="x.st" [disabled]="busy()"
+                      [class.hl]="x.s.n >= 0 && hl().has(x.s.n)"
+                      [class.win]="x.s.n >= 0 && lastWin() === x.s.n"
+                      (click)="bet(x.s)" (pointerenter)="onHover(x.s.nums)" (pointerleave)="onHover(null)"
+                      [attr.aria-label]="'Bet on ' + (x.s.label || x.s.nums.join(', '))">
+                @switch (x.s.kind) {
+                  @case ('num') {
+                    <span [class]="'oval c-' + colorOf(x.s.n)">{{ x.s.n }}</span>
+                  }
+                  @case ('zero') {
+                    <span class="zero-emblem">
+                      <span class="z-ring">• ZERO • ZERO • ZERO • ZERO </span>
+                      <b class="z-digit">0</b>
+                    </span>
+                  }
+                  @case ('red') {
+                    <span class="diamond d-red"></span>
+                  }
+                  @case ('black') {
+                    <span class="diamond d-black"></span>
+                  }
+                  @case ('dozen') {
+                    @let dp = dozenParts(x.s.label);
+                    <span class="lbl">{{ dp[0] }}<sup>{{ dp[1] }}</sup> {{ dp[2] }}</span>
+                  }
+                  @case ('col') {
+                    <span class="lbl">2<i class="to-it">to</i>1</span>
+                  }
+                  @case ('hot') {}
+                  @default {
+                    @let rp = rangeParts(x.s.label);
+                    @if (rp) {
+                      <span class="lbl">{{ rp[0] }}<i class="to-it">to</i>{{ rp[1] }}</span>
+                    } @else {
+                      <span class="lbl">{{ x.s.label }}</span>
+                    }
+                  }
+                }
+              </button>
+            }
+
+            <!-- Chips on table -->
+            <div class="pointer-events-none absolute inset-0">
+              @for (c of chipLayout(); track c.k) {
+                <div [class]="'chip tchip v-' + c.c" [style.left]="c.left" [style.top]="c.top">
+                  <span>{{ chipLabel(c.a) }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Right-edge docked circular actions (REBET / NEW BETS after spin, or SPIN / CLEAR when bets placed) -->
+        @if (postRound() && totalBet() === 0 && hasLast()) {
+          <button type="button" class="dock-btn dock-top" (click)="rebetAndSpin()" aria-label="Rebet and spin">
+            <span class="dock-chip-ring">
+              <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" /></svg>
+            </span>
+            <span class="dock-lbl">REBET</span>
+          </button>
+          <button type="button" class="dock-btn dock-bot" (click)="newBets()" aria-label="New bets">
+            <span class="dock-chip-sm"></span>
+            <span class="dock-lbl">NEW BETS</span>
+          </button>
+        } @else if (totalBet() > 0 && !busy()) {
+          <button type="button" class="dock-btn dock-top" (click)="spin()" aria-label="Spin">
+            <span class="dock-chip-ring">
+              <svg viewBox="0 0 24 24"><path d="M8 6l10 6-10 6z" fill="#fff" stroke="none" /></svg>
+            </span>
+            <span class="dock-lbl">SPIN</span>
+          </button>
+          <button type="button" class="dock-btn dock-bot" (click)="clear()" aria-label="Clear bets">
+            <span class="dock-chip-sm">✕</span>
+            <span class="dock-lbl">CLEAR</span>
+          </button>
+        }
+      </section>
+    } @else {
+      <!-- ----------------------------- WHEEL ----------------------------- -->
+      <section class="view-in wheel-view absolute inset-0 overflow-hidden">
+        <!-- Full 3D scene SVG (matches BGaming oblique perspective camera, burl wood, chip rack, glass guards, turret) -->
+        <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full" aria-hidden="true">
+          <defs>
+            <!-- Burl walnut wood grain filter -->
+            <filter id="fBurl" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.028 0.036" numOctaves="4" seed="14" result="noise" />
+              <feColorMatrix type="matrix" in="noise" result="wood"
+                values="0.35 0    0    0 0.16
+                        0.16 0.06 0    0 0.06
+                        0.06 0.02 0    0 0.02
+                        0    0    0    1 0" />
+              <feComposite in="wood" in2="SourceGraphic" operator="in" result="clipped" />
+              <feBlend mode="multiply" in="clipped" in2="SourceGraphic" />
+            </filter>
+
+            <!-- Soft drop shadow -->
+            <filter id="fShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity="0.75" />
+            </filter>
+
+            <!-- Ball 3D shadow -->
+            <filter id="fBallShadow" x="-100%" y="-100%" width="300%" height="300%">
+              <feDropShadow dx="2" dy="5" stdDeviation="2.8" flood-color="#000000" flood-opacity="0.88" />
+            </filter>
+
+            <!-- Green felt table surface -->
+            <radialGradient id="gFelt" cx="62%" cy="48%" r="65%">
+              <stop offset="0%" stop-color="#5d7e4d" />
+              <stop offset="55%" stop-color="#456139" />
+              <stop offset="100%" stop-color="#283b20" />
+            </radialGradient>
+
+            <!-- Deep crimson carpet on top-left -->
+            <radialGradient id="gCarpet" cx="18%" cy="15%" r="55%">
+              <stop offset="0%" stop-color="#4e0707" />
+              <stop offset="60%" stop-color="#220202" />
+              <stop offset="100%" stop-color="#0d0101" />
+            </radialGradient>
+
+            <!-- Outer mahogany rim lighting -->
+            <linearGradient id="gMahoganyRim" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+              <stop offset="0%" stop-color="#6b3b24" />
+              <stop offset="22%" stop-color="#3c1b0d" />
+              <stop offset="48%" stop-color="#5a2e19" />
+              <stop offset="74%" stop-color="#230e06" />
+              <stop offset="100%" stop-color="#120602" />
+            </linearGradient>
+
+            <!-- Top bevel highlight of outer rim -->
+            <radialGradient id="gRimTop" cx="44%" cy="34%" r="58%">
+              <stop offset="68%" stop-color="#261007" />
+              <stop offset="81%" stop-color="#6f3f26" />
+              <stop offset="87%" stop-color="#8b5538" />
+              <stop offset="93%" stop-color="#3a190b" />
+              <stop offset="100%" stop-color="#170803" />
+            </radialGradient>
+
+            <!-- Silver-grey inner wall visible on the upper half of the bowl -->
+            <linearGradient id="gInnerWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e3dcd0" />
+              <stop offset="45%" stop-color="#b7afa2" />
+              <stop offset="100%" stop-color="#3b2214" />
+            </linearGradient>
+
+            <!-- Rich burl-walnut ball track -->
+            <radialGradient id="gBurlBase" cx="48%" cy="44%" r="54%">
+              <stop offset="56%" stop-color="#4a2411" />
+              <stop offset="72%" stop-color="#7a4324" />
+              <stop offset="84%" stop-color="#5c2e16" />
+              <stop offset="94%" stop-color="#864b2a" />
+              <stop offset="100%" stop-color="#2b1207" />
+            </radialGradient>
+
+            <!-- Cream / ivory ring around number pockets -->
+            <radialGradient id="gCreamRing" cx="48%" cy="45%" r="54%">
+              <stop offset="74%" stop-color="#cbbba0" />
+              <stop offset="84%" stop-color="#f5ecd8" />
+              <stop offset="95%" stop-color="#e7dbc2" />
+              <stop offset="100%" stop-color="#9e8b67" />
+            </radialGradient>
+
+            <!-- Glossy white/silver window-lit inner dish -->
+            <radialGradient id="gSilverDish" cx="44%" cy="38%" r="60%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="42%" stop-color="#f2f4f7" />
+              <stop offset="74%" stop-color="#cbd1d8" />
+              <stop offset="93%" stop-color="#9fa6af" />
+              <stop offset="100%" stop-color="#747b84" />
+            </radialGradient>
+
+            <!-- 3D turned brass horizontal shading -->
+            <linearGradient id="gBrassH" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4e3409" />
+              <stop offset="16%" stop-color="#a87c28" />
+              <stop offset="34%" stop-color="#fff4c2" />
+              <stop offset="48%" stop-color="#f3d278" />
+              <stop offset="68%" stop-color="#c39231" />
+              <stop offset="86%" stop-color="#6e4b10" />
+              <stop offset="100%" stop-color="#3b2605" />
+            </linearGradient>
+
+            <!-- Brass vertical sheen for top cap -->
+            <radialGradient id="gBrassCap" cx="38%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="28%" stop-color="#fff3bc" />
+              <stop offset="62%" stop-color="#d8a63d" />
+              <stop offset="100%" stop-color="#65430b" />
+            </radialGradient>
+
+            <!-- Gold deflector gradient -->
+            <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff5be" />
+              <stop offset="48%" stop-color="#d8a63a" />
+              <stop offset="100%" stop-color="#6d470b" />
+            </linearGradient>
+
+            <!-- 3D white roulette ball -->
+            <radialGradient id="gBall" cx="32%" cy="28%" r="68%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="48%" stop-color="#fafafa" />
+              <stop offset="80%" stop-color="#dcdcdc" />
+              <stop offset="100%" stop-color="#8c8c8c" />
+            </radialGradient>
+
+            <!-- Glass plate gradients -->
+            <linearGradient id="gGlassBack" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
+              <stop offset="45%" stop-color="#7c5648" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1" />
+            </linearGradient>
+            <linearGradient id="gGlassFront" x1="0" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#e8f1f5" stop-opacity="0.34" />
+              <stop offset="35%" stop-color="#9fb4be" stop-opacity="0.14" />
+              <stop offset="75%" stop-color="#ccdce4" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.38" />
+            </linearGradient>
+          </defs>
+
+          <!-- ==================== BACKGROUND: CARPET & GREEN FELT TABLE ==================== -->
+          <rect width="1280" height="720" fill="url(#gCarpet)" />
+
+          <!-- Angled green felt table bed on the right & bottom -->
+          <polygon points="410,0 1280,0 1280,720 120,720" fill="url(#gFelt)" />
+
+          <!-- Subtle diagonal wooden trim separating carpet and felt -->
+          <line x1="970" y1="0" x2="1280" y2="82" stroke="#4b2412" stroke-width="10" />
+          <line x1="970" y1="0" x2="1280" y2="82" stroke="#b9935a" stroke-width="1.5" opacity="0.6" />
+
+          <!-- ==================== TOP WOODEN CHIP TRAY & 3D CHIP STACKS ==================== -->
+          <g transform="translate(415,-12) rotate(13)">
+            <!-- Mahogany tray box -->
+            <polygon points="0,0 560,0 545,148 0,148" fill="#3a190c" stroke="#5e2e18" stroke-width="4" filter="url(#fShadow)" />
+            <polygon points="14,8 544,8 532,136 14,136" fill="#230e05" stroke="#7a4428" stroke-width="1.5" />
+            <!-- Left angled wooden wall of tray -->
+            <polygon points="-14,6 14,8 14,148 -14,132" fill="#4f2513" stroke="#220c04" stroke-width="1.5" />
+
+            <!-- Helper macro-like stacks of 3D casino chips in columns -->
+            <!-- White stack (far right) -->
+            @for (k of [0,1,2,3,4,5,6,7,8]; track k) {
+              <g [attr.transform]="'translate(495,' + (92 - k * 9) + ')'">
+                <ellipse rx="27" ry="11" fill="#d9d9d9" stroke="#777" stroke-width="1" />
+                <ellipse cy="-3" rx="27" ry="11" fill="#f3f3f3" stroke="#999" stroke-width="0.8" stroke-dasharray="7 5" />
+              </g>
+            }
+            <!-- Red stack -->
+            @for (k of [0,1,2,3,4,5,6,7,8,9]; track k) {
+              <g [attr.transform]="'translate(445,' + (104 - k * 9) + ')'">
+                <ellipse rx="27" ry="11" fill="#9e191e" stroke="#4d080b" stroke-width="1" />
+                <ellipse cy="-3" rx="27" ry="11" fill="#d4262c" stroke="#fff" stroke-width="2" stroke-dasharray="6 7" />
+                <ellipse cy="-3" rx="16" ry="6.5" fill="#b81d22" stroke="#f5dada" stroke-width="0.8" />
+              </g>
+            }
+            <!-- Yellow stack -->
+            @for (k of [0,1,2,3,4,5,6,7,8]; track k) {
+              <g [attr.transform]="'translate(392,' + (100 - k * 9) + ')'">
+                <ellipse rx="27" ry="11" fill="#c79c14" stroke="#6b5105" stroke-width="1" />
+                <ellipse cy="-3" rx="27" ry="11" fill="#f1c432" stroke="#fff" stroke-width="2" stroke-dasharray="6 7" />
+                <ellipse cy="-3" rx="16" ry="6.5" fill="#d9ad22" stroke="#fff8d6" stroke-width="0.8" />
+              </g>
+            }
+            <!-- Green stack 1 -->
+            @for (k of [0,1,2,3,4,5,6]; track k) {
+              <g [attr.transform]="'translate(340,' + (115 - k * 9) + ')'">
+                <ellipse rx="27" ry="11" fill="#136e31" stroke="#083817" stroke-width="1" />
+                <ellipse cy="-3" rx="27" ry="11" fill="#1fa049" stroke="#fff" stroke-width="2" stroke-dasharray="6 7" />
+                <ellipse cy="-3" rx="16" ry="6.5" fill="#168339" stroke="#d8f3e0" stroke-width="0.8" />
+              </g>
+            }
+            <!-- Green stack 2 -->
+            @for (k of [0,1,2,3,4,5,6,7]; track k) {
+              <g [attr.transform]="'translate(286,' + (102 - k * 9) + ')'">
+                <ellipse rx="27" ry="11" fill="#136e31" stroke="#083817" stroke-width="1" />
+                <ellipse cy="-3" rx="27" ry="11" fill="#1fa049" stroke="#fff" stroke-width="2" stroke-dasharray="6 7" />
+                <ellipse cy="-3" rx="16" ry="6.5" fill="#168339" stroke="#d8f3e0" stroke-width="0.8" />
+              </g>
+            }
+            <!-- Green stack 3 -->
+            @for (k of [0,1,2,3,4,5,6,7,8]; track k) {
+              <g [attr.transform]="'translate(232,' + (92 - k * 9) + ')'">
+                <ellipse rx="27" ry="11" fill="#136e31" stroke="#083817" stroke-width="1" />
+                <ellipse cy="-3" rx="27" ry="11" fill="#1fa049" stroke="#fff" stroke-width="2" stroke-dasharray="6 7" />
+                <ellipse cy="-3" rx="16" ry="6.5" fill="#168339" stroke="#d8f3e0" stroke-width="0.8" />
+              </g>
+            }
+            <!-- Dark grey stacks (left 4 columns) -->
+            @for (col of [178, 124, 70]; track col; let ci = $index) {
+              @for (k of [0,1,2,3,4,5,6]; track k) {
+                <g [attr.transform]="'translate(' + col + ',' + (108 - k * 9 - ci * 4) + ')'">
+                  <ellipse rx="27" ry="11" fill="#32373b" stroke="#16181a" stroke-width="1" />
+                  <ellipse cy="-3" rx="27" ry="11" fill="#4c5359" stroke="#e4e7ea" stroke-width="2" stroke-dasharray="6 7" />
+                  <ellipse cy="-3" rx="16" ry="6.5" fill="#3b4146" stroke="#cfd4d8" stroke-width="0.8" />
+                </g>
+              }
+            }
+          </g>
+
+          <!-- ==================== WOODEN SURROUND CRADLE & BACK GLASS SIGN ==================== -->
+          <!-- Wooden table cutout cradle wrapping around the left & bottom of the wheel -->
+          <path d="M 38,310 C 18,465 180,655 595,675 C 885,688 1060,575 1085,435 L 1045,420 C 1015,548 845,642 595,632 C 235,615 80,455 96,315 Z"
+                fill="#3b1b0e" stroke="#1a0a04" stroke-width="3" filter="url(#fShadow)" />
+          <path d="M 55,315 C 42,458 195,635 595,652 C 875,664 1042,562 1068,428"
+                fill="none" stroke="#7c482c" stroke-width="3" opacity="0.65" />
+
+          <!-- Brass post behind back glass plate -->
+          <g transform="translate(336,162)">
+            <ellipse cy="16" rx="12" ry="6" fill="#3c2505" />
+            <rect x="-10" y="0" width="20" height="16" rx="3" fill="url(#gBrassH)" />
+            <ellipse cy="0" rx="10" ry="4.5" fill="url(#gBrassCap)" />
+          </g>
+
+          <!-- Back-left upright angled glass signboard ("European Roulette" + stars circle) -->
+          <g>
+            <path d="M 4,352 L 4,226 Q 4,202 26,186 L 348,24 Q 372,14 376,38 L 380,166 L 18,364 Z"
+                  fill="url(#gGlassBack)" stroke="rgba(255,255,255,0.42)" stroke-width="2.2" />
+            <!-- Bevel top-edge highlight -->
+            <path d="M 10,208 L 354,26" stroke="rgba(255,255,255,0.65)" stroke-width="3.5" stroke-linecap="round" />
+
+            <!-- Etched "European Roulette" emblem with 12-star ring -->
+            <g transform="translate(186,184) rotate(-27) skewX(-10)" fill="rgba(255,255,255,0.42)">
+              <text x="0" y="6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+                    font-style="italic" font-size="25" letter-spacing="0.8">European Roulette</text>
+              <!-- Upper & lower arc of stars -->
+              <text x="0" y="-22" text-anchor="middle" font-size="11.5" letter-spacing="8">★ ★ ★ ★ ★</text>
+              <text x="0" y="29" text-anchor="middle" font-size="11.5" letter-spacing="8">★ ★ ★ ★ ★</text>
+            </g>
+          </g>
+
+          <!-- Brass mount post at base of back glass -->
+          <g transform="translate(132,300)">
+            <ellipse cy="26" rx="22" ry="10" fill="#1a0d02" opacity="0.7" />
+            <ellipse cy="22" rx="19" ry="8.5" fill="url(#gBrassH)" stroke="#4a2e05" />
+            <rect x="-15" y="6" width="30" height="16" rx="4" fill="url(#gBrassH)" />
+            <ellipse cy="6" rx="15" ry="6.5" fill="url(#gBrassCap)" />
+            <rect x="-8" y="-12" width="16" height="18" rx="4" fill="url(#gBrassH)" />
+            <ellipse cy="-12" rx="8" ry="3.5" fill="url(#gBrassCap)" />
+          </g>
+
+          <!-- ==================== 3D OBLIQUE ROULETTE WHEEL BOWL ==================== -->
+          <!-- Center of wheel is at (625, 365), foreshortened vertically by scale(1, 0.64) -->
+          <g transform="translate(625, 365)">
+            <!-- Deep base cylinder wall below the tilted rim -->
+            <ellipse cy="44" rx="442" ry="285" fill="#0b0301" filter="url(#fShadow)" />
+            <path d="M -436,0 A 436,279 0 0,0 436,0 L 436,42 A 436,279 0 0,1 -436,42 Z"
+                  fill="url(#gMahoganyRim)" stroke="#120602" stroke-width="2" />
+            <!-- Molded wooden step rings on the front cylinder wall -->
+            <path d="M -428,16 A 428,274 0 0,0 428,16" fill="none" stroke="#7d482b" stroke-width="2.5" opacity="0.65" />
+            <path d="M -434,30 A 434,278 0 0,0 434,30" fill="none" stroke="#090200" stroke-width="4" opacity="0.85" />
+
+            <!-- Tilted circular wheel plane -->
+            <g transform="scale(1, 0.64)">
+              <!-- Outer polished burl-mahogany rim -->
+              <circle r="436" fill="url(#gRimTop)" stroke="#120602" stroke-width="3" />
+              <!-- Burl texture overlay on the outer rim -->
+              <circle r="415" fill="none" stroke="#7a4224" stroke-width="38" opacity="0.45" filter="url(#fBurl)" />
+              <!-- Specular wooden rim sheen arcs -->
+              <circle r="414" fill="none" stroke="rgba(255,225,195,0.22)" stroke-width="10" stroke-dasharray="280 620" stroke-dashoffset="160" />
+              <circle r="392" fill="none" stroke="#140602" stroke-width="5" />
+
+              <!-- Silver/cream inner bowl wall crescent (visible along the top because of 3D depth) -->
+              <circle r="388" fill="url(#gInnerWall)" />
+
+              <!-- Sloped burl-walnut ball track shifted slightly downward (+14px) to expose the upper inner wall -->
+              <g transform="translate(0, 14)">
+                <circle r="374" fill="url(#gBurlBase)" stroke="#1b0a04" stroke-width="4" />
+                <circle r="332" fill="none" stroke="#8c502d" stroke-width="76" opacity="0.58" filter="url(#fBurl)" />
+                <!-- Concentric wood turning rings & ball groove -->
+                <circle r="356" fill="none" stroke="rgba(255,215,175,0.16)" stroke-width="3" />
+                <circle r="312" fill="none" stroke="#220d05" stroke-width="3.5" opacity="0.7" />
+                <circle r="290" fill="none" stroke="rgba(255,220,180,0.22)" stroke-width="2" />
+
+                <!-- 8 slim elongated brass diamond deflectors on the burl track -->
+                @for (d of deflectors; track d) {
+                  <g [attr.transform]="'rotate(' + d + ') translate(0,-322)'">
+                    <path d="M -24,0 L 0,-5.5 L 24,0 L 0,5.5 Z" fill="url(#gGold)" stroke="#3b2305" stroke-width="1.1" />
+                    <path d="M -18,0 L 0,-2.5 L 18,0 Z" fill="#fff6c8" opacity="0.65" />
+                  </g>
+                }
+
+                <!-- Cream / ivory collar framing the rotor pockets -->
+                <circle r="274" fill="url(#gCreamRing)" stroke="#6c5122" stroke-width="2.5" />
+                <circle r="259" fill="none" stroke="#b99a5b" stroke-width="2" />
+
+                <!-- ==================== ROTATING WHEEL ROTOR (2x scale of 130-radius pocket paths) ==================== -->
+                <g [attr.transform]="'scale(1.98) rotate(' + wheelAngle() + ')'">
+                  <circle r="131.5" fill="#d8b25a" />
+                  @for (p of pockets; track p.n) {
+                    <path [attr.d]="p.d" [attr.fill]="p.fill" stroke="#e5c472" stroke-width="0.9" />
+                    <path [attr.d]="p.inner" [attr.fill]="p.innerFill" stroke="#f0d58c" stroke-width="1.35" />
+                    <text [attr.transform]="'rotate(' + p.a + ') translate(0,-118.5)'" text-anchor="middle"
+                          dominant-baseline="central" class="pocket-num">{{ p.n }}</text>
+                  }
+
+                  <!-- Glossy white/silver inner cone with soft window reflection crosses -->
+                  <circle r="88" fill="url(#gSilverDish)" stroke="#d8b25a" stroke-width="2.4" />
+                </g>
+
+                <!-- Stationary soft window-pane reflection on the glossy white inner cone -->
+                <g pointer-events="none">
+                  <ellipse cx="-24" cy="18" rx="115" ry="78" fill="#ffffff" opacity="0.52" transform="rotate(-18 -24 18)" />
+                  <path d="M -125,-20 L 95,55 M -45,-85 L 25,115" stroke="#b8c0ca" stroke-width="14" opacity="0.28" stroke-linecap="round" />
+                </g>
+
+                <!-- ==================== BRIGHT 3D WHITE BALL ==================== -->
+                @if (ballOn()) {
+                  <g [attr.transform]="'translate(' + (ballX() * 1.98) + ',' + (ballY() * 1.98) + ')'" filter="url(#fBallShadow)">
+                    <!-- Un-squash the ball vertically (1 / 0.64 = 1.5625) so it renders as a true round sphere! -->
+                    <g transform="scale(1, 1.5625)">
+                      <circle r="13.5" fill="url(#gBall)" stroke="#ffffff" stroke-width="0.8" />
+                      <circle cx="-4.2" cy="-4.5" r="4" fill="#ffffff" />
+                    </g>
+                  </g>
+                }
+              </g>
+            </g>
+
+            <!-- ==================== UPRIGHT 3D TURNED-BRASS SPINDLE TURRET ==================== -->
+            <g transform="translate(0, 8)" filter="url(#fShadow)">
+              <!-- Fluted gold drum base sitting on the center of the dish -->
+              <ellipse cy="12" rx="76" ry="48" fill="#4a2f05" />
+              <path d="M -74,-8 L -74,12 A 74,46 0 0,0 74,12 L 74,-8 Z" fill="url(#gBrassH)" stroke="#4e3206" stroke-width="1.2" />
+              <!-- Vertical fluting ribs around the base drum -->
+              <path d="M -70,10 A 70,44 0 0,0 70,10" fill="none" stroke="#3b2404" stroke-width="22" stroke-dasharray="3.6 3.6" opacity="0.72" />
+              <ellipse cy="-8" rx="74" ry="45" fill="url(#gBrassH)" stroke="#fff0b0" stroke-width="1.2" />
+              <ellipse cy="-11" rx="62" ry="37" fill="#b98724" stroke="#5a3b08" stroke-width="1" />
+
+              <!-- Lower conical skirt tapering upward -->
+              <path d="M -56,-14 L -32,-92 A 32,16 0 0,1 32,-92 L 56,-14 A 56,33 0 0,1 -56,-14 Z"
+                    fill="url(#gBrassH)" stroke="#5a3b08" stroke-width="1" />
+
+              <!-- Mid waist ring & wide saucer collar -->
+              <ellipse cy="-94" rx="36" ry="18" fill="url(#gBrassH)" stroke="#4e3206" stroke-width="1" />
+              <ellipse cy="-108" rx="52" ry="24" fill="#5e3d08" />
+              <path d="M -52,-114 L -52,-106 A 52,24 0 0,0 52,-106 L 52,-114 Z" fill="url(#gBrassH)" />
+              <ellipse cy="-114" rx="52" ry="23" fill="url(#gBrassCap)" stroke="#6a460b" stroke-width="1" />
+              <ellipse cy="-118" rx="34" ry="15" fill="url(#gBrassH)" stroke="#5a3b08" stroke-width="0.9" />
+
+              <!-- Upper concave neck -->
+              <path d="M -24,-120 C -18,-142 -18,-158 -24,-172 L 24,-172 C 18,-158 18,-142 24,-120 Z"
+                    fill="url(#gBrassH)" stroke="#5a3b08" stroke-width="0.9" />
+
+              <!-- Top crown finial knob -->
+              <ellipse cy="-174" rx="33" ry="14" fill="#5e3d08" />
+              <path d="M -33,-184 L -33,-174 A 33,14 0 0,0 33,-174 L 33,-184 Z" fill="url(#gBrassH)" />
+              <ellipse cy="-185" rx="33" ry="14" fill="url(#gBrassCap)" stroke="#6a460b" stroke-width="1" />
+              <ellipse cx="-8" cy="-188" rx="14" ry="5" fill="#ffffff" opacity="0.65" />
+            </g>
+          </g>
+
+          <!-- ==================== FOREGROUND CURVED ACRYLIC SPLASH GUARD (BOTTOM-LEFT) ==================== -->
+          <!-- Brass support posts at bottom-left -->
+          <g transform="translate(115,595)">
+            <ellipse cy="28" rx="24" ry="11" fill="#0d0501" opacity="0.75" />
+            <ellipse cy="22" rx="21" ry="9.5" fill="url(#gBrassH)" stroke="#4a2e05" />
+            <rect x="-17" y="4" width="34" height="18" rx="4" fill="url(#gBrassH)" />
+            <ellipse cy="4" rx="17" ry="7.5" fill="url(#gBrassCap)" />
+            <rect x="-9" y="-16" width="18" height="20" rx="4" fill="url(#gBrassH)" />
+            <ellipse cy="-16" rx="9" ry="4" fill="url(#gBrassCap)" />
+          </g>
+          <g transform="translate(612,690)">
+            <ellipse cy="24" rx="21" ry="9.5" fill="url(#gBrassH)" stroke="#4a2e05" />
+            <rect x="-16" y="6" width="32" height="18" rx="4" fill="url(#gBrassH)" />
+            <ellipse cy="6" rx="16" ry="7" fill="url(#gBrassCap)" />
+            <rect x="-8" y="-12" width="16" height="18" rx="4" fill="url(#gBrassH)" />
+            <ellipse cy="-12" rx="8" ry="3.5" fill="url(#gBrassCap)" />
+          </g>
+
+          <!-- Transparent curved front-left glass wall -->
+          <path d="M 3,345 C 12,485 245,595 678,638 L 678,720 C 235,682 8,568 3,435 Z"
+                fill="url(#gGlassFront)" stroke="rgba(255,255,255,0.48)" stroke-width="2.5" />
+          <!-- Thick bright refractive top edge of the curved glass wall -->
+          <path d="M 5,345 C 16,485 248,593 676,636"
+                fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M 5,351 C 16,491 248,599 676,642"
+                fill="none" stroke="rgba(180,220,240,0.45)" stroke-width="2" />
+        </svg>
+
+        <!-- Result badge -->
+        @if (phase() === 'result' && lastWin() !== null) {
+          <div class="result pop-in">
+            <div [class]="'result-num c-' + colorOf(lastWin()!)">{{ lastWin() }}</div>
+            @if (winAmount() > 0) {
+              <div class="result-txt text-amber-300">WIN {{ fmt(winAmount()) }}</div>
+            } @else {
+              <div class="result-txt text-white/80">NO WIN</div>
+            }
+          </div>
+        }
+
+        <!-- Skip -->
+        <button type="button" class="skip-btn" (click)="skip()" aria-label="Skip">
+          <svg viewBox="0 0 24 24"><path d="M3 5l9 7-9 7zM12 5l9 7-9 7z" /></svg>
+          <span>SKIP</span>
+        </button>
+      </section>
+    }
+
+    <!-- Overlays -->
+    @if (banner() > 0) {
+      <div class="banner pop-in pointer-events-none">
+        <div class="text-sm tracking-[0.3em] text-amber-200">YOU WIN</div>
+        <div class="text-3xl font-extrabold sm:text-5xl">{{ fmt(banner()) }}</div>
+      </div>
+    }
+    @if (toast()) {
+      <div class="toast pop-in pointer-events-none">{{ toast() }}</div>
+    }
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="ftr relative z-30 shrink-0" [class.wheel-mode]="view() === 'wheel'"
+          [class.post-mode]="postRound() && totalBet() === 0">
+    <div class="panel panel-l">
+      <svg viewBox="0 0 24 24" class="panel-ico"><path d="M12 3c-3 0-5 1.5-5 3l1.5 2C6 9.5 4 12.5 4 16c0 3 3 5 8 5s8-2 8-5c0-3.5-2-6.5-4.5-8L17 6c0-1.5-2-3-5-3z" /></svg>
+      <div class="min-w-0">
+        <div class="panel-lbl">Balance</div>
+        <div class="panel-val">{{ fmt(balance()) }}</div>
+      </div>
+    </div>
+
+    <div class="ctrl">
+      @if (totalBet() > 0) {
+        <div class="btn-group">
+          <button type="button" class="act" (click)="undo()" [disabled]="busy() || !canUndo()" aria-label="Undo">
+            <svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-3" /></svg>
+            <span>Undo</span>
+          </button>
+          <button type="button" class="act" (click)="clear()" [disabled]="busy() || totalBet() === 0" aria-label="Clear bets">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            <span>Clear</span>
+          </button>
+        </div>
+      }
+
+      <div class="chips-arc">
+        @for (c of chips; track c; let i = $index) {
+          <button type="button" [class]="'chip pick v-' + c + ' pos-' + i" [class.sel]="chip() === c"
+                  (click)="chip.set(c)" [attr.aria-label]="'Chip ' + c" [attr.aria-pressed]="chip() === c">
+            <span>{{ c }}</span>
+          </button>
+        }
+        <input
+          type="number"
+          step="1"
+          [min]="minBet"
+          [max]="maxBet"
+          [value]="chip()"
+          (change)="setChip($any($event.target).valueAsNumber)"
+          aria-label="Custom chip amount"
+          class="custom-chip-input" />
+      </div>
+
+      @if (totalBet() > 0) {
+        <div class="btn-group">
+          <button type="button" class="act" (click)="double()" [disabled]="busy() || totalBet() === 0" aria-label="Double bets">
+            <b class="text-[13px] leading-none">x2</b>
+            <span>Double</span>
+          </button>
+          <button type="button" class="act" (click)="spin()" [disabled]="busy()" aria-label="Spin">
+            <svg viewBox="0 0 24 24"><path d="M8 6l10 6-10 6z" fill="#fff" stroke="none" /></svg>
+            <span>Spin</span>
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="panel panel-r">
+      <svg viewBox="0 0 24 24" class="panel-ico"><ellipse cx="12" cy="6" rx="7" ry="2.5" /><path d="M5 6v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 10v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4M5 14v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4" /></svg>
+      <div class="min-w-0">
+        <div class="panel-lbl">Total Bet</div>
+        <div class="panel-val">{{ shownBet() }}</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================ RULES ============================ -->
+  @if (showInfo()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3" (click)="showInfo.set(false)">
+      <div class="modal pop-in max-h-full w-full max-w-md overflow-y-auto rounded-2xl p-5" (click)="$event.stopPropagation()">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-lg font-bold tracking-wide">European Roulette</h2>
+          <button type="button" class="icon-btn" (click)="showInfo.set(false)" aria-label="Close">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <p class="mb-3 text-sm text-white/75">
+          Single-zero wheel (0–36). Pick a chip, tap the table to bet, then press <b>SPIN</b>.
+          Tap racetrack numbers to bet a number with its 2 neighbours on each side, or tap an announced bet.
+          Bets per position: {{ minBet }}–{{ maxBet }}.
+        </p>
+        <table class="w-full text-sm">
+          <tbody>
+            <tr><td>Straight (1 number)</td><td class="text-right">35 : 1</td></tr>
+            <tr><td>Split (2)</td><td class="text-right">17 : 1</td></tr>
+            <tr><td>Street / Trio (3)</td><td class="text-right">11 : 1</td></tr>
+            <tr><td>Corner / First Four (4)</td><td class="text-right">8 : 1</td></tr>
+            <tr><td>Six Line (6)</td><td class="text-right">5 : 1</td></tr>
+            <tr><td>Column / Dozen (12)</td><td class="text-right">2 : 1</td></tr>
+            <tr><td>Red/Black, Even/Odd, 1–18/19–36</td><td class="text-right">1 : 1</td></tr>
+          </tbody>
+        </table>
+        <p class="mt-3 text-xs text-white/60">Keys: Space / Enter = Spin, Rebet or Skip, Ctrl+Z = Undo.</p>
+      </div>
+    </div>
+  }
+</div>

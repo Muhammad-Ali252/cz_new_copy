@@ -1,0 +1,718 @@
+<div class="stage-root relative flex h-[100dvh] w-full flex-col overflow-hidden">
+  <app-game-back-button gameCode="SUGARPLINKO"></app-game-back-button>
+  <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="SUGARPLINKO" gameName="Sugar Plinko"
+                          [customerId]="customerId" (balanceChanged)="balance.set($event)"></app-game-wallet-panel>
+
+  <!-- INTRO LOADER SCREEN - blurred backdrop over the live game -->
+  <app-game-loading-screen
+    *ngIf="isLoading()"
+    gameName="Sugar Plinko"
+    logoSrc="https://gamelogoo.pages.dev/sugar_plinko_logo.png"
+    tagline="Sweet Drop Multipliers"
+    (ready)="isLoading.set(false)">
+  </app-game-loading-screen>
+
+  <!-- Illustrated & Animated Candy Carnival Backdrop (Full Scene on Mobile & Desktop) -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+    <svg
+      class="absolute left-0 top-[108px] aspect-[1440/810] w-full overflow-visible sm:top-[116px] lg:inset-0 lg:top-0 lg:aspect-auto lg:h-full lg:w-full"
+      viewBox="0 0 1440 810"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1966d2" />
+          <stop offset="44%" stop-color="#45b2f8" />
+          <stop offset="76%" stop-color="#a8e4ff" />
+          <stop offset="100%" stop-color="#fde4c8" />
+        </linearGradient>
+        <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f29b5c" />
+          <stop offset="52%" stop-color="#d46635" />
+          <stop offset="100%" stop-color="#9e3c24" />
+        </linearGradient>
+        <linearGradient id="floorExtGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9e3c24" />
+          <stop offset="100%" stop-color="#5e1b1d" />
+        </linearGradient>
+      <linearGradient id="chocoGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#9c6644" />
+        <stop offset="100%" stop-color="#4b2817" />
+      </linearGradient>
+      <linearGradient id="goldPole" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#b45309" />
+        <stop offset="45%" stop-color="#fef08a" />
+        <stop offset="100%" stop-color="#d97706" />
+      </linearGradient>
+      <linearGradient id="tentShade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="rgba(120,40,10,0.35)" />
+        <stop offset="100%" stop-color="rgba(120,40,10,0)" />
+      </linearGradient>
+      <radialGradient id="purpleBear" cx="34%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#f0abfc" />
+        <stop offset="45%" stop-color="#a855f7" />
+        <stop offset="85%" stop-color="#7e22ce" />
+        <stop offset="100%" stop-color="#4c1d95" />
+      </radialGradient>
+      <radialGradient id="yellowBear" cx="34%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#fef9c3" />
+        <stop offset="45%" stop-color="#fbbf24" />
+        <stop offset="85%" stop-color="#d97706" />
+        <stop offset="100%" stop-color="#92400e" />
+      </radialGradient>
+
+      <!-- Coaster Main Track Curve -->
+      <path id="coasterPath" d="M168 575 C 240 280, 315 24, 382 28 C 446 32, 495 280, 598 575" />
+    </defs>
+
+    <!-- Extended Sky for Portrait Mobile -->
+    <rect x="-240" y="-1400" width="1920" height="1405" fill="#1966d2" />
+    <!-- Sky -->
+    <rect x="-240" y="0" width="1920" height="585" fill="url(#skyGrad)" />
+
+    <!-- Clouds -->
+    <g fill="#ffffff" opacity="0.78">
+      <ellipse cx="145" cy="118" rx="120" ry="42" />
+      <ellipse cx="230" cy="102" rx="88" ry="46" />
+      <ellipse cx="520" cy="158" rx="125" ry="38" />
+      <ellipse cx="615" cy="148" rx="75" ry="32" />
+      <ellipse cx="1165" cy="128" rx="150" ry="48" />
+      <ellipse cx="1310" cy="148" rx="115" ry="42" />
+      <ellipse cx="940" cy="205" rx="95" ry="28" opacity="0.6" />
+    </g>
+
+    <!-- Attractive Roller Coaster Track & Animated Train -->
+    <g>
+      <!-- Tapered Steel Support Towers & Cross Bracing -->
+      <g stroke="#e05858" stroke-linecap="round" opacity="0.75">
+        <line x1="252" y1="304" x2="225" y2="570" stroke-width="5.5" />
+        <line x1="252" y1="304" x2="275" y2="570" stroke-width="4.5" />
+        <line x1="242" y1="390" x2="262" y2="390" stroke-width="3" />
+        <line x1="234" y1="468" x2="268" y2="468" stroke-width="3" />
+
+        <line x1="340" y1="86" x2="318" y2="570" stroke-width="6" />
+        <line x1="340" y1="86" x2="364" y2="570" stroke-width="5" />
+        <line x1="333" y1="195" x2="350" y2="195" stroke-width="3" />
+        <line x1="328" y1="305" x2="355" y2="305" stroke-width="3" />
+        <line x1="323" y1="420" x2="360" y2="420" stroke-width="3" />
+
+        <line x1="424" y1="92" x2="404" y2="570" stroke-width="5.5" />
+        <line x1="424" y1="92" x2="448" y2="570" stroke-width="4.5" />
+        <line x1="416" y1="220" x2="434" y2="220" stroke-width="3" />
+        <line x1="411" y1="350" x2="440" y2="350" stroke-width="3" />
+
+        <line x1="504" y1="316" x2="486" y2="570" stroke-width="5" />
+        <line x1="504" y1="316" x2="528" y2="570" stroke-width="4" />
+        <line x1="496" y1="435" x2="518" y2="435" stroke-width="3" />
+      </g>
+
+      <!-- Background Return Track Loop -->
+      <path
+        d="M210 570 C 295 340, 395 270, 480 355 C 538 412, 576 490, 622 570"
+        fill="none"
+        stroke="#f87171"
+        stroke-width="6"
+        opacity="0.58"
+      />
+
+      <!-- Main 3D Steel Coaster Rails + Cross-Ties Truss -->
+      <use href="#coasterPath" fill="none" stroke="#991b1b" stroke-width="18" stroke-linecap="round" />
+      <use
+        href="#coasterPath"
+        fill="none"
+        stroke="#fecaca"
+        stroke-width="12"
+        stroke-dasharray="4 10"
+      />
+      <use href="#coasterPath" fill="none" stroke="#ef4444" stroke-width="9" />
+      <use
+        href="#coasterPath"
+        fill="none"
+        stroke="#fff5f5"
+        stroke-width="2.2"
+        opacity="0.72"
+      />
+
+      <!-- Animated 3-Car Roller Coaster Train -->
+      <g>
+        <animateMotion dur="5.8s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#coasterPath" />
+        </animateMotion>
+        <!-- Rear Car -->
+        <rect x="-46" y="-17" width="24" height="13" rx="5" fill="#dc2626" stroke="#fde047" stroke-width="2" />
+        <circle cx="-39" cy="-4" r="3" fill="#1e293b" />
+        <circle cx="-27" cy="-4" r="3" fill="#1e293b" />
+        <!-- Mid Car -->
+        <rect x="-18" y="-18" width="25" height="14" rx="5" fill="#ef4444" stroke="#fde047" stroke-width="2" />
+        <rect x="-12" y="-15" width="13" height="5" rx="2" fill="#bae6fd" />
+        <circle cx="-11" cy="-4" r="3" fill="#1e293b" />
+        <circle cx="1" cy="-4" r="3" fill="#1e293b" />
+        <!-- Lead Car -->
+        <path d="M11 -18 H30 Q39 -18 40 -9 Q40 -4 33 -4 H11 Z" fill="#f43f5e" stroke="#fef08a" stroke-width="2" />
+        <path d="M22 -15 H31 Q35 -15 35 -10 H22 Z" fill="#e0f2fe" />
+        <circle cx="17" cy="-4" r="3" fill="#1e293b" />
+        <circle cx="31" cy="-4" r="3" fill="#1e293b" />
+      </g>
+    </g>
+
+    <!-- Animated Ferris Wheel -->
+    <g transform="translate(690 385)">
+      <!-- Static A-Frame Base Legs -->
+      <line x1="0" y1="0" x2="-66" y2="205" stroke="#be185d" stroke-width="11" stroke-linecap="round" />
+      <line x1="0" y1="0" x2="66" y2="205" stroke="#be185d" stroke-width="11" stroke-linecap="round" />
+      <line x1="-42" y1="130" x2="42" y2="130" stroke="#f472b6" stroke-width="6" />
+
+      <!-- Rotating Wheel Assembly -->
+      <g class="ferris-rotor">
+        <circle r="134" fill="none" stroke="#f472b6" stroke-width="8" />
+        <circle r="134" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-dasharray="6 14" />
+        <circle r="92" fill="none" stroke="#fbcfe8" stroke-width="4" />
+
+        <!-- Spokes -->
+        <g stroke="#fce7f3" stroke-width="2.8" opacity="0.9">
+          <line x1="-134" y1="0" x2="134" y2="0" />
+          <line x1="0" y1="-134" x2="0" y2="134" />
+          <line x1="-95" y1="-95" x2="95" y2="95" />
+          <line x1="95" y1="-95" x2="-95" y2="95" />
+        </g>
+
+        <!-- 8 Counter-Rotating Colorful Gondolas -->
+        <g transform="translate(0 -134)">
+          <g class="gondola-cabin">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#fde047" stroke-width="2.5" />
+            <rect x="-15" y="10" width="30" height="22" rx="8" fill="#38bdf8" stroke="#fff" stroke-width="2.2" />
+            <rect x="-10" y="13" width="20" height="8" rx="3" fill="#e0f2fe" />
+          </g>
+        </g>
+        <g transform="translate(95 -95)">
+          <g class="gondola-cabin">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#fde047" stroke-width="2.5" />
+            <rect x="-15" y="10" width="30" height="22" rx="8" fill="#fb7185" stroke="#fff" stroke-width="2.2" />
+            <rect x="-10" y="13" width="20" height="8" rx="3" fill="#ffe4e6" />
+          </g>
+        </g>
+        <g transform="translate(134 0)">
+          <g class="gondola-cabin">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#fde047" stroke-width="2.5" />
+            <rect x="-15" y="10" width="30" height="22" rx="8" fill="#fbbf24" stroke="#fff" stroke-width="2.2" />
+            <rect x="-10" y="13" width="20" height="8" rx="3" fill="#fef9c3" />
+          </g>
+        </g>
+        <g transform="translate(95 95)">
+          <g class="gondola-cabin">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#fde047" stroke-width="2.5" />
+            <rect x="-15" y="10" width="30" height="22" rx="8" fill="#4ade80" stroke="#fff" stroke-width="2.2" />
+            <rect x="-10" y="13" width="20" height="8" rx="3" fill="#dcfce7" />
+          </g>
+        </g>
+        <g transform="translate(0 134)">
+          <g class="gondola-cabin">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#fde047" stroke-width="2.5" />
+            <rect x="-15" y="10" width="30" height="22" rx="8" fill="#a78bfa" stroke="#fff" stroke-width="2.2" />
+            <rect x="-10" y="13" width="20" height="8" rx="3" fill="#ede9fe" />
+          </g>
+        </g>
+        <g transform="translate(-95 95)">
+          <g class="gondola-cabin">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#fde047" stroke-width="2.5" />
+            <rect x="-15" y="10" width="30" height="22" rx="8" fill="#f97316" stroke="#fff" stroke-width="2.2" />
+            <rect x="-10" y="13" width="20" height="8" rx="3" fill="#ffedd5" />
+          </g>
+        </g>
+        <g transform="translate(-134 0)">
+          <g class="gondola-cabin">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#fde047" stroke-width="2.5" />
+            <rect x="-15" y="10" width="30" height="22" rx="8" fill="#2dd4bf" stroke="#fff" stroke-width="2.2" />
+            <rect x="-10" y="13" width="20" height="8" rx="3" fill="#ccfbf1" />
+          </g>
+        </g>
+        <g transform="translate(-95 -95)">
+          <g class="gondola-cabin">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#fde047" stroke-width="2.5" />
+            <rect x="-15" y="10" width="30" height="22" rx="8" fill="#ec4899" stroke="#fff" stroke-width="2.2" />
+            <rect x="-10" y="13" width="20" height="8" rx="3" fill="#fce7f3" />
+          </g>
+        </g>
+      </g>
+
+      <!-- Center Hub -->
+      <circle r="18" fill="#ec4899" stroke="#fde047" stroke-width="4" />
+      <circle r="7" fill="#fef08a" />
+    </g>
+
+    <!-- Giant Chocolate Bar & Swirl Lollipop -->
+    <g transform="translate(275 362) rotate(-7)" opacity="0.88">
+      <rect width="165" height="195" rx="12" fill="url(#chocoGrad)" stroke="#c08457" stroke-width="4" />
+      <g fill="#693d24" stroke="#a66c49" stroke-width="2">
+        <rect x="14" y="14" width="62" height="48" rx="5" />
+        <rect x="88" y="14" width="62" height="48" rx="5" />
+        <rect x="14" y="74" width="62" height="48" rx="5" />
+        <rect x="88" y="74" width="62" height="48" rx="5" />
+      </g>
+    </g>
+
+    <g transform="translate(555 450)">
+      <rect x="-5" y="34" width="10" height="115" fill="#fff7ed" />
+      <circle r="44" fill="#a3e635" stroke="#ecfccb" stroke-width="5" />
+      <path d="M0 0 m-26 0 a26 26 0 1 0 52 0 a18 18 0 1 0 -36 0 a10 10 0 1 0 20 0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+    </g>
+
+    <!-- Tiled Terracotta Floor + Extended Portrait Floor -->
+    <rect x="-240" y="560" width="1920" height="255" fill="url(#floorGrad)" />
+    <rect x="-240" y="808" width="1920" height="1900" fill="url(#floorExtGrad)" />
+    <g stroke="rgba(255, 224, 178, 0.16)" stroke-width="2">
+      <line x1="-240" y1="600" x2="1680" y2="600" />
+      <line x1="-240" y1="650" x2="1680" y2="650" />
+      <line x1="-240" y1="710" x2="1680" y2="710" />
+      <line x1="-240" y1="860" x2="1680" y2="860" />
+      <line x1="-240" y1="1040" x2="1680" y2="1040" />
+      <line x1="-240" y1="1260" x2="1680" y2="1260" />
+      <line x1="-240" y1="1520" x2="1680" y2="1520" />
+      <line x1="180" y1="560" x2="-400" y2="2100" />
+      <line x1="380" y1="560" x2="-40" y2="2100" />
+      <line x1="580" y1="560" x2="360" y2="2100" />
+      <line x1="860" y1="560" x2="1080" y2="2100" />
+      <line x1="1060" y1="560" x2="1480" y2="2100" />
+      <line x1="1260" y1="560" x2="1840" y2="2100" />
+    </g>
+
+    <!-- Background Small Red Circus Tent (Far Left) -->
+    <g transform="translate(-32 280)" opacity="0.9">
+      <line x1="105" y1="0" x2="105" y2="44" stroke="url(#goldPole)" stroke-width="5" />
+      <path class="flag-wave" d="M107 4 Q130 10 148 16 Q128 24 107 28 Z" fill="#dc2626" />
+      <path d="M105 38 Q78 130 10 175 L105 175 Z" fill="#dc2626" />
+      <path d="M105 38 Q88 130 58 175 L105 175 Z" fill="#fef3c7" />
+      <path d="M105 38 Q122 130 152 175 L105 175 Z" fill="#dc2626" />
+      <path d="M105 38 Q132 130 200 175 L105 175 Z" fill="#fef3c7" />
+      <circle cx="105" cy="38" r="8" fill="#fde047" />
+      <rect x="20" y="175" width="170" height="125" fill="#991b1b" />
+    </g>
+
+    <!-- Attractive Main Left Circus Tent (Curved Striped Canopy + Scallops + Draped Entrance) -->
+    <g transform="translate(18 202)">
+      <!-- Ground Shadow -->
+      <ellipse cx="170" cy="396" rx="168" ry="18" fill="rgba(58, 16, 12, 0.36)" />
+
+      <!-- Golden Spire & Fluttering Flag -->
+      <line x1="170" y1="0" x2="170" y2="58" stroke="url(#goldPole)" stroke-width="7" stroke-linecap="round" />
+      <path class="flag-wave" d="M173 6 Q204 12 232 18 Q206 32 173 36 Z" fill="#f97316" stroke="#fde047" stroke-width="1.5" />
+
+      <!-- Curved Concave Canopy Panels (Alternating Warm Orange & Cream) -->
+      <path d="M170 52 Q122 162 12 228 L68 228 Q136 164 170 52 Z" fill="#ea580c" />
+      <path d="M170 52 Q136 164 68 228 L120 228 Q152 165 170 52 Z" fill="#fef3c7" />
+      <path d="M170 52 Q152 165 120 228 L170 228 Q170 165 170 52 Z" fill="#f97316" />
+      <path d="M170 52 Q170 165 170 228 L220 228 Q188 165 170 52 Z" fill="#fffbeb" />
+      <path d="M170 52 Q188 165 220 228 L272 228 Q204 164 170 52 Z" fill="#f97316" />
+      <path d="M170 52 Q204 164 272 228 L328 228 Q218 162 170 52 Z" fill="#fde68a" />
+      <!-- Subtle Roof Rim Outline -->
+      <path d="M12 228 Q122 162 170 52 Q218 162 328 228" fill="none" stroke="#fed7aa" stroke-width="2.5" />
+
+      <!-- Finial Gold Sphere -->
+      <circle cx="170" cy="52" r="11" fill="#fbbf24" stroke="#fef9c3" stroke-width="2" />
+
+      <!-- Striped Tent Lower Walls -->
+      <rect x="26" y="232" width="288" height="162" fill="#ea580c" />
+      <rect x="68" y="232" width="48" height="162" fill="#fde68a" />
+      <rect x="166" y="232" width="52" height="162" fill="#fffbeb" />
+      <rect x="266" y="232" width="48" height="162" fill="#fde68a" />
+      <rect x="26" y="232" width="288" height="44" fill="url(#tentShade)" />
+
+      <!-- Warm Dark Tent Interior Opening -->
+      <path d="M170 236 L246 394 L94 394 Z" fill="#521d0c" />
+
+      <!-- Parted Curved Curtain Flaps & Gold Tie-Backs -->
+      <path d="M170 236 Q136 318 82 355 L94 394 Q142 342 170 236 Z" fill="#fb923c" stroke="#fed7aa" stroke-width="2" />
+      <path d="M170 236 Q204 318 258 355 L246 394 Q198 342 170 236 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="2" />
+      <circle cx="102" cy="340" r="6" fill="#fde047" />
+      <circle cx="238" cy="340" r="6" fill="#fde047" />
+
+      <!-- Scalloped Canopy Eaves Valance -->
+      <path
+        d="M12 228 Q38 252 65 228 Q91 252 118 228 Q144 252 170 228 Q196 252 222 228 Q249 252 275 228 Q302 252 328 228 L328 224 L12 224 Z"
+        fill="#fef3c7"
+        stroke="#f97316"
+        stroke-width="2.5"
+      />
+      <circle cx="65" cy="233" r="4" fill="#fbbf24" />
+      <circle cx="118" cy="233" r="4" fill="#fbbf24" />
+      <circle cx="170" cy="233" r="4" fill="#fbbf24" />
+      <circle cx="222" cy="233" r="4" fill="#fbbf24" />
+      <circle cx="275" cy="233" r="4" fill="#fbbf24" />
+    </g>
+
+    <!-- Attractive Right Circus Tent (Curved Gold & Cream Canopy) -->
+    <g transform="translate(1178 168)">
+      <line x1="168" y1="0" x2="168" y2="56" stroke="url(#goldPole)" stroke-width="7" />
+      <path class="flag-wave" d="M171 6 Q205 12 232 18 Q204 32 171 36 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5" />
+      <path d="M168 50 Q120 165 6 242 L68 242 Q132 168 168 50 Z" fill="#d97706" />
+      <path d="M168 50 Q132 168 68 242 L124 242 Q152 168 168 50 Z" fill="#fffbeb" />
+      <path d="M168 50 Q152 168 124 242 L176 242 Q172 168 168 50 Z" fill="#f59e0b" />
+      <path d="M168 50 Q172 168 176 242 L236 242 Q196 168 168 50 Z" fill="#fef3c7" />
+      <path d="M168 50 Q196 168 236 242 L310 242 Q216 165 168 50 Z" fill="#d97706" />
+      <circle cx="168" cy="50" r="11" fill="#fde047" stroke="#fffbeb" stroke-width="2" />
+      <rect x="20" y="244" width="276" height="176" fill="#d97706" />
+      <rect x="70" y="244" width="54" height="176" fill="#fef3c7" />
+      <rect x="176" y="244" width="56" height="176" fill="#fffbeb" />
+      <path
+        d="M6 242 Q38 266 68 242 Q98 266 128 242 Q158 266 188 242 Q218 266 248 242 Q278 266 310 242 Z"
+        fill="#fffbeb"
+        stroke="#d97706"
+        stroke-width="2.5"
+      />
+    </g>
+
+    <!-- Marshmallows & Candy Spheres -->
+    <g opacity="0.96">
+      <rect x="366" y="508" width="112" height="82" rx="22" fill="#e0f2fe" stroke="#bae6fd" stroke-width="4" />
+      <rect x="446" y="524" width="112" height="86" rx="24" fill="#fef9c3" stroke="#fde68a" stroke-width="4" />
+      <circle cx="418" cy="610" r="24" fill="#f472b6" />
+      <circle cx="468" cy="624" r="19" fill="#38bdf8" />
+      <circle cx="508" cy="615" r="21" fill="#a3e635" />
+    </g>
+
+    <!-- Animated Glossy Purple & Yellow Teddy Bears (Foreground Left) -->
+    <g transform="translate(200 618)">
+      <ellipse cx="52" cy="148" rx="46" ry="12" fill="rgba(50,12,18,0.36)" />
+      <g class="bear-bob-a">
+        <!-- Ears -->
+        <circle cx="24" cy="20" r="16" fill="url(#purpleBear)" />
+        <circle cx="24" cy="20" r="8" fill="#f0abfc" opacity="0.55" />
+        <circle cx="80" cy="20" r="16" fill="url(#purpleBear)" />
+        <circle cx="80" cy="20" r="8" fill="#f0abfc" opacity="0.55" />
+        <!-- Torso & Belly -->
+        <ellipse cx="52" cy="102" rx="40" ry="44" fill="url(#purpleBear)" />
+        <ellipse cx="52" cy="106" rx="22" ry="26" fill="#e879f9" opacity="0.4" />
+        <!-- Waving Left Arm & Static Right Arm -->
+        <g class="bear-wave">
+          <ellipse cx="14" cy="86" rx="14" ry="22" transform="rotate(32 14 86)" fill="url(#purpleBear)" />
+        </g>
+        <ellipse cx="90" cy="96" rx="14" ry="22" transform="rotate(-24 90 96)" fill="url(#purpleBear)" />
+        <!-- Feet -->
+        <ellipse cx="30" cy="138" rx="18" ry="13" fill="url(#purpleBear)" />
+        <ellipse cx="74" cy="138" rx="18" ry="13" fill="url(#purpleBear)" />
+        <!-- Head -->
+        <circle cx="52" cy="46" r="35" fill="url(#purpleBear)" />
+        <!-- Glossy Candy Shine -->
+        <ellipse cx="38" cy="28" rx="12" ry="6" transform="rotate(-24 38 28)" fill="#ffffff" opacity="0.45" />
+        <!-- Eyes (Blinking) -->
+        <g class="bear-blink">
+          <circle cx="40" cy="42" r="4.8" fill="#1e1b4b" />
+          <circle cx="64" cy="42" r="4.8" fill="#1e1b4b" />
+          <circle cx="38.5" cy="40.5" r="1.6" fill="#ffffff" />
+          <circle cx="62.5" cy="40.5" r="1.6" fill="#ffffff" />
+        </g>
+        <!-- Cute Muzzle & Smile -->
+        <ellipse cx="52" cy="56" rx="14" ry="10" fill="#f5d0fe" opacity="0.88" />
+        <ellipse cx="52" cy="52" rx="5.5" ry="3.8" fill="#3b0764" />
+        <path d="M46 58 Q52 63 58 58" fill="none" stroke="#3b0764" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <g transform="translate(310 624)">
+      <ellipse cx="52" cy="146" rx="46" ry="12" fill="rgba(50,12,18,0.36)" />
+      <g class="bear-bob-b">
+        <!-- Ears -->
+        <circle cx="24" cy="20" r="16" fill="url(#yellowBear)" />
+        <circle cx="24" cy="20" r="8" fill="#fef08a" opacity="0.65" />
+        <circle cx="80" cy="20" r="16" fill="url(#yellowBear)" />
+        <circle cx="80" cy="20" r="8" fill="#fef08a" opacity="0.65" />
+        <!-- Torso & Belly -->
+        <ellipse cx="52" cy="102" rx="40" ry="44" fill="url(#yellowBear)" />
+        <ellipse cx="52" cy="106" rx="22" ry="26" fill="#fef08a" opacity="0.48" />
+        <!-- Arms -->
+        <ellipse cx="14" cy="96" rx="14" ry="22" transform="rotate(24 14 96)" fill="url(#yellowBear)" />
+        <g class="bear-wave-r">
+          <ellipse cx="90" cy="86" rx="14" ry="22" transform="rotate(-32 90 86)" fill="url(#yellowBear)" />
+        </g>
+        <!-- Feet -->
+        <ellipse cx="30" cy="138" rx="18" ry="13" fill="url(#yellowBear)" />
+        <ellipse cx="74" cy="138" rx="18" ry="13" fill="url(#yellowBear)" />
+        <!-- Head -->
+        <circle cx="52" cy="46" r="35" fill="url(#yellowBear)" />
+        <ellipse cx="38" cy="28" rx="12" ry="6" transform="rotate(-24 38 28)" fill="#ffffff" opacity="0.5" />
+        <!-- Eyes (Blinking) -->
+        <g class="bear-blink">
+          <circle cx="40" cy="42" r="4.8" fill="#451a03" />
+          <circle cx="64" cy="42" r="4.8" fill="#451a03" />
+          <circle cx="38.5" cy="40.5" r="1.6" fill="#ffffff" />
+          <circle cx="62.5" cy="40.5" r="1.6" fill="#ffffff" />
+        </g>
+        <!-- Cute Muzzle & Smile -->
+        <ellipse cx="52" cy="56" rx="14" ry="10" fill="#fef9c3" opacity="0.92" />
+        <ellipse cx="52" cy="52" rx="5.5" ry="3.8" fill="#78350f" />
+        <path d="M46 58 Q52 63 58 58" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+    </g>
+  </svg>
+  </div>
+
+  <!-- Top Header -->
+  <header class="safe-top relative z-20 flex items-center justify-between px-3 pt-2 sm:px-6 sm:pt-3">
+    <div class="flex items-center gap-2 ml-[92px]">
+      <div
+        class="flex h-7 w-7 items-center justify-center rounded-md bg-amber-400 text-sm font-black text-slate-950 shadow-md"
+      >
+        H
+      </div>
+      <span class="text-xs font-extrabold tracking-wide text-white drop-shadow sm:text-sm">
+        {{ clock() }}
+      </span>
+    </div>
+
+    <div class="logo-wrap flex flex-col items-center">
+      <span class="logo-title">Hexa Sugar</span>
+      <span class="logo-sub">PLINKO</span>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button
+        type="button"
+        (click)="toggleTurbo()"
+        [class.chip-on]="turbo()"
+        title="Turbo Speed"
+        class="hdr-btn px-2.5 text-[11px] font-black"
+      >
+        &#9889;
+      </button>
+
+      <button
+        type="button"
+        (click)="toggleMute()"
+        [attr.aria-label]="muted() ? 'Unmute' : 'Mute'"
+        class="hdr-btn"
+      >
+        @if (muted()) {
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+        } @else {
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M19 5a10 10 0 0 1 0 14" />
+          </svg>
+        }
+      </button>
+
+      <button
+        type="button"
+        (click)="menuOpen.set(!menuOpen())"
+        aria-label="Info"
+        class="hdr-btn"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile History Table + Lines Row (Matches Desktop Info) -->
+  <div class="relative z-20 flex w-full items-start justify-between gap-2 px-2.5 pt-1 lg:hidden">
+    <div class="min-w-0 flex-1 max-w-[260px]">
+      <div class="mb-0.5 grid grid-cols-4 px-2 text-center text-[8px] font-black tracking-wider text-white/95 drop-shadow">
+        <span>TIME</span>
+        <span>BET</span>
+        <span>PAYOUT</span>
+        <span>PROFIT</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        @for (row of history().slice(0, 3); track row.id) {
+          <div
+            class="grid grid-cols-4 items-center rounded-full px-1.5 py-0.5 text-center text-[9px] font-extrabold shadow"
+            [ngClass]="row.profit >= 0 ? 'bg-sky-500/90 text-white' : 'bg-pink-500/90 text-white'"
+          >
+            <span>{{ row.time.slice(3) }}</span>
+            <span>{{ row.bet.toFixed(1) }}</span>
+            <span>{{ row.multiplier }}x</span>
+            <span>{{ row.profit >= 0 ? '+' : '' }}{{ row.profit.toFixed(1) }}</span>
+          </div>
+        } @empty {
+          <div class="rounded-full bg-purple-950/50 px-2 py-0.5 text-center text-[9px] font-bold text-pink-100">
+            Tap PLAY to drop
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="pill mt-2 flex shrink-0 items-center gap-1.5 px-2.5 py-1">
+      <span class="text-[9px] font-extrabold uppercase text-pink-100">Lines</span>
+      <button type="button" (click)="changeLines(-1)" class="step-btn">&#9664;</button>
+      <span class="min-w-[16px] text-center text-xs font-black">{{ lines() }}</span>
+      <button type="button" (click)="changeLines(1)" class="step-btn">&#9654;</button>
+    </div>
+  </div>
+
+  <!-- Main Stage (Desktop: History Left, Plinko Board & Controls Right) -->
+  <main
+    class="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-end px-2 pb-2 sm:px-3 sm:pb-4 lg:grid lg:grid-cols-[40%_60%] lg:items-center lg:justify-normal lg:px-6 lg:pb-0"
+  >
+    <!-- Desktop History Table (Left Side Over Scenery) -->
+    <aside class="hidden lg:flex lg:flex-col lg:items-center lg:self-start lg:pt-8">
+      <div class="w-full max-w-[390px]">
+        <div
+          class="mb-1.5 grid grid-cols-4 px-3 text-center text-[11px] font-black tracking-wider text-white drop-shadow"
+        >
+          <span>TIME</span>
+          <span>TOTAL BET</span>
+          <span>PAYOUT</span>
+          <span>PROFIT</span>
+        </div>
+
+        <div class="flex max-h-[245px] flex-col gap-1.5 overflow-y-auto pr-1">
+          @for (row of history(); track row.id) {
+            <div
+              class="grid grid-cols-4 items-center rounded-full px-3 py-1 text-center text-xs font-extrabold shadow"
+              [ngClass]="
+                row.profit >= 0
+                  ? 'bg-sky-500/90 text-white'
+                  : 'bg-pink-500/90 text-white'
+              "
+            >
+              <span>{{ row.time }}</span>
+              <span>{{ row.bet.toFixed(2) }}</span>
+              <span>{{ row.multiplier }}x</span>
+              <span>{{ row.profit >= 0 ? '+' : '' }}{{ row.profit.toFixed(2) }}</span>
+            </div>
+          } @empty {
+            <div class="rounded-full bg-purple-950/55 px-4 py-1.5 text-center text-xs font-bold text-pink-100">
+              Press PLAY or Spacebar to drop balls
+            </div>
+          }
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right-Aligned Plinko Board + Side Lines -->
+    <section class="relative flex w-full items-end justify-center lg:h-full lg:items-center lg:justify-end lg:pr-4">
+      <div class="relative flex max-h-[46dvh] w-full max-w-[440px] items-center justify-center lg:h-full lg:max-h-full lg:max-w-[660px]">
+        <canvas
+          #stageCanvas
+          class="max-h-full w-auto max-w-full aspect-[680/560] touch-manipulation"
+        ></canvas>
+
+        @if (bannerMsg()) {
+          <div
+            class="pointer-events-none absolute top-2 rounded-full border border-amber-200 bg-gradient-to-r from-amber-400 to-yellow-300 px-4 py-1 text-xs font-black text-slate-950 shadow-xl sm:text-sm"
+          >
+            {{ bannerMsg() }}
+          </div>
+        }
+      </div>
+
+      <!-- Desktop Lines Control (Right Edge Beside Board) -->
+      <div class="hidden lg:ml-2 lg:flex lg:flex-col lg:items-center lg:self-start lg:pt-8">
+        <div class="flex flex-col items-center gap-1">
+          <span class="text-[11px] font-black tracking-wider text-white drop-shadow">LINES</span>
+          <div class="pill flex items-center gap-2.5 px-3 py-1">
+            <button type="button" (click)="changeLines(-1)" class="step-btn text-xs">&#9664;</button>
+            <span class="min-w-[22px] text-center text-sm font-black">{{ lines() }}</span>
+            <button type="button" (click)="changeLines(1)" class="step-btn text-xs">&#9654;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Control Deck (Aligned Under Plinko Table on Desktop, Centered on Mobile) -->
+  <section class="relative z-20 w-full px-3 pb-1.5 sm:px-6 sm:pb-2.5 lg:grid lg:grid-cols-[40%_60%]">
+    <div class="hidden lg:block"></div>
+
+    <div class="flex items-center justify-center gap-2.5 sm:gap-7 lg:pr-24">
+      <!-- Bet Amount -->
+      <div class="flex flex-col items-center">
+        <span class="lbl">BET AMOUNT FUN</span>
+        <div class="pill flex items-center gap-2.5 px-3 py-1.5 sm:gap-3.5">
+          <button type="button" (click)="changeBet(-1)" class="step-btn">&#9664;</button>
+          <input
+            type="number"
+            step="0.01"
+            [min]="minBet"
+            [max]="maxBet"
+            [value]="betValue()"
+            (change)="setBet($any($event.target).valueAsNumber)"
+            aria-label="Bet amount"
+            class="min-w-[42px] max-w-[64px] bg-transparent text-center text-xs font-black sm:text-sm outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+          <button type="button" (click)="changeBet(1)" class="step-btn">&#9654;</button>
+        </div>
+      </div>
+
+      <!-- Center Gold PLAY Orb -->
+      <button
+        type="button"
+        (click)="play()"
+        [disabled]="playDisabled()"
+        class="play-orb touch-manipulation"
+      >
+        @if (autoLeft() > 0) {
+          <span class="text-sm font-black leading-tight sm:text-base">
+            STOP<br />{{ autoLeft() }}
+          </span>
+        } @else {
+          <span>PLAY</span>
+        }
+      </button>
+
+      <!-- Auto Drops -->
+      <div class="flex flex-col items-center">
+        <span class="lbl">AUTO</span>
+        <div class="pill flex items-center gap-2.5 px-3 py-1.5 sm:gap-3.5">
+          <button type="button" (click)="changeAuto(-1)" class="step-btn">&#9664;</button>
+          <span class="min-w-[26px] text-center text-xs font-black sm:text-sm">
+            {{ autoCount() }}
+          </span>
+          <button type="button" (click)="changeAuto(1)" class="step-btn">&#9654;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Status Bar -->
+  <footer
+    class="safe-bottom relative z-20 flex items-center justify-between bg-black/90 px-3 py-1.5 text-xs font-bold sm:px-8 sm:text-sm"
+  >
+    <div class="flex items-center gap-2">
+      <span class="text-white/75">Balance</span>
+      <span class="font-black text-white">{{ balance().toFixed(2) }} FUN</span>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <span class="text-white/75">Bet Amount</span>
+      <span class="font-black text-white">{{ betValue().toFixed(2) }} FUN</span>
+    </div>
+  </footer>
+
+  <!-- Game Info Modal -->
+  @if (menuOpen()) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      (click)="menuOpen.set(false)"
+    >
+      <div
+        class="w-full max-w-md rounded-2xl border border-pink-400/40 bg-[#2a0838] p-5 text-white shadow-2xl"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="font-['Fredoka'] text-xl font-bold text-amber-300">Hexa Sugar Plinko</h2>
+          <button
+            type="button"
+            (click)="menuOpen.set(false)"
+            class="rounded-full bg-white/15 px-3 py-1 text-xs font-bold hover:bg-white/25"
+          >
+            Close
+          </button>
+        </div>
+        <ul class="space-y-1.5 text-xs text-pink-100">
+          <li><strong>Controls:</strong> Tap PLAY or press Spacebar to rapid-drop sugar balls.</li>
+          <li><strong>Lines (8–16):</strong> Choose the number of hexagonal peg rows.</li>
+          <li><strong>Turbo (&#9889;):</strong> Speeds up ball physics and Auto drops.</li>
+        </ul>
+      </div>
+    </div>
+  }
+</div>

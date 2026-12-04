@@ -213,7 +213,18 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
       current === '/dashboard/keno' ||
       current === '/dashboard/double' ||
       current === '/dashboard/toss' ||
-      current === '/dashboard/slots'
+      current === '/dashboard/slots' ||
+      current === '/dashboard/diamonds-and-mines' ||
+      current === '/dashboard/european-roulette' ||
+      current === '/dashboard/sugar-plinko' ||
+      current === '/dashboard/rocket-dice' ||
+      current === '/dashboard/dark-castle' ||
+      current === '/dashboard/lucky-duck' ||
+      current === '/dashboard/luxury-slots' ||
+      current === '/dashboard/hexa-keno' ||
+      current === '/dashboard/prism-dash' ||
+      current === '/dashboard/shining-diamond' ||
+      current === '/dashboard/luxury-feast'
     );
   }
 

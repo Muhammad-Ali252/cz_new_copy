@@ -25,7 +25,7 @@ export class TokenRefreshService {
     const userId = typeof localStorage !== 'undefined' ? localStorage.getItem('userId') : null;
     if (!userId) return throwError(() => new Error('No userId - cannot refresh token'));
 
-    this.inFlight$ = this.api.GetCallWithoutToken('User/RefreshToken?UserId=' + userId).pipe(
+    this.inFlight$ = this.api.GetCallWithToken('User/RefreshToken?UserId=' + userId).pipe(
       switchMap((refreshResponse: any) => {
         const refreshedToken = refreshResponse?.data?.token;
         if (refreshResponse?.responseCode !== 200 || !refreshedToken) {
