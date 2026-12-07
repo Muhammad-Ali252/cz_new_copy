@@ -133,22 +133,22 @@
 
 /* Map chip classes to images - update paths if your files live in /assets */
 .chip-01 {
-  background-image: url('https://imagesdeployed.pages.dev/assets/fiche_0.png');
+  background-image: url('/remote/imagesdeployed.pages.dev/assets/fiche_0.webp');
 } /* smallest chip */
 .chip-1 {
-  background-image: url('https://imagesdeployed.pages.dev/assets/fiche_1.png');
+  background-image: url('/remote/imagesdeployed.pages.dev/assets/fiche_1.webp');
 }
 .chip-5 {
-  background-image: url('https://imagesdeployed.pages.dev/assets/fiche_2.png');
+  background-image: url('/remote/imagesdeployed.pages.dev/assets/fiche_2.webp');
 }
 .chip-10 {
-  background-image: url('https://imagesdeployed.pages.dev/assets/fiche_3.png');
+  background-image: url('/remote/imagesdeployed.pages.dev/assets/fiche_3.webp');
 }
 .chip-25 {
-  background-image: url('https://imagesdeployed.pages.dev/assets/fiche_4.png');
+  background-image: url('/remote/imagesdeployed.pages.dev/assets/fiche_4.webp');
 }
 .chip-100 {
-  background-image: url('https://imagesdeployed.pages.dev/assets/fiche_5.png');
+  background-image: url('/remote/imagesdeployed.pages.dev/assets/fiche_5.webp');
 }
 
 /* Ensure chip value text remains readable on top of image */

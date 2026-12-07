@@ -161,7 +161,7 @@ export class SignUpPopUpComponent implements OnInit {
               this.modalService.showPopup({
                 title: 'Password Updated!',
                 message: 'Your account has been secured. Please log in with your new password.',
-                image: '/Images/welcome.png',
+                image: '/Images/welcome.webp',
                 buttonText: 'Login Now',
                 path: '/login',
               });
@@ -231,7 +231,7 @@ export class SignUpPopUpComponent implements OnInit {
       title: 'Verification Successful!',
       message:
         'Your account is now verified. Congratulations',
-      image: '/Images/welcome.png',
+      image: '/Images/welcome.webp',
       buttonText: 'Login Now',
       // buttonText2: 'Later',
       path: '/login',

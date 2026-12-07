@@ -55,10 +55,10 @@
     
     <div class="machine-stage-wrapper">
       
-     <img src="https://ideploy.pages.dev/assets/frame.png" 
+     <img src="/remote/ideploy.pages.dev/assets/frame.webp" 
      alt="Slot Frame" 
      class="frame-bg-image" 
-     (error)="$any($event.target).src = 'https://ideploy.pages.dev/assets/reel.png'" />
+     (error)="$any($event.target).src = '/remote/ideploy.pages.dev/assets/reel.webp'" />
 
       <!-- EXACT 3-ROW VIEWPORT -->
       <div class="reels-stage-window" #reelsContainer>
@@ -215,7 +215,7 @@
           <!-- WILD -->
           <div class="paytable-row-card wild-card">
             <div class="sym-thumb">
-              <img src="https://ideploy.pages.dev/assets/wild.png" alt="WILD" />
+              <img src="/remote/ideploy.pages.dev/assets/wild.webp" alt="WILD" />
             </div>
             <div class="sym-details">
               <div class="sym-name">3x WILD</div>
@@ -230,7 +230,7 @@
           <!-- 7 BAR -->
           <div class="paytable-row-card">
             <div class="sym-thumb">
-              <img src="https://ideploy.pages.dev/assets/7bar.png" alt="7 BAR" />
+              <img src="/remote/ideploy.pages.dev/assets/7bar.webp" alt="7 BAR" />
             </div>
             <div class="sym-details">
               <div class="sym-name">3x 7-BAR</div>
@@ -245,7 +245,7 @@
           <!-- BAR 2 -->
           <div class="paytable-row-card">
             <div class="sym-thumb">
-              <img src="https://ideploy.pages.dev/assets/bar2.png" alt="BAR 2" />
+              <img src="/remote/ideploy.pages.dev/assets/bar2.webp" alt="BAR 2" />
             </div>
             <div class="sym-details">
               <div class="sym-name">3x DOUBLE BAR</div>
@@ -260,7 +260,7 @@
           <!-- BAR 1 -->
           <div class="paytable-row-card">
             <div class="sym-thumb">
-              <img src="https://ideploy.pages.dev/assets/bar1.png" alt="BAR 1" />
+              <img src="/remote/ideploy.pages.dev/assets/bar1.webp" alt="BAR 1" />
             </div>
             <div class="sym-details">
               <div class="sym-name">3x SINGLE BAR</div>
@@ -275,9 +275,9 @@
           <!-- ANY BAR -->
           <div class="paytable-row-card anybar-card">
             <div class="sym-thumb-combo">
-              <img src="https://ideploy.pages.dev/assets/bar1.png" alt="BAR1" />
-              <img src="https://ideploy.pages.dev/assets/bar2.png" alt="BAR2" />
-              <img src="https://ideploy.pages.dev/assets/7bar.png" alt="7BAR" />
+              <img src="/remote/ideploy.pages.dev/assets/bar1.webp" alt="BAR1" />
+              <img src="/remote/ideploy.pages.dev/assets/bar2.webp" alt="BAR2" />
+              <img src="/remote/ideploy.pages.dev/assets/7bar.webp" alt="7BAR" />
             </div>
             <div class="sym-details">
               <div class="sym-name">ANY 3 BARS</div>
@@ -292,7 +292,7 @@
           <!-- JOKER NOTE -->
           <div class="paytable-row-card joker-card">
             <div class="sym-thumb">
-              <img src="https://ideploy.pages.dev/assets/joker.png" alt="JOKER" />
+              <img src="/remote/ideploy.pages.dev/assets/joker.webp" alt="JOKER" />
             </div>
             <div class="sym-details">
               <div class="sym-name">JOKER (BLOCKER)</div>
@@ -337,22 +337,22 @@
 
 <ng-template #symRenderer let-item="item" let-isWin="isWin">
   <div *ngIf="item === 'bar1'" class="sym-png-container" [class.symbol-winning-glow]="isWin">
-    <img src="https://ideploy.pages.dev/assets/bar1.png" alt="BAR 1" class="sym-png-img" />
+    <img src="/remote/ideploy.pages.dev/assets/bar1.webp" alt="BAR 1" class="sym-png-img" />
   </div>
 
   <div *ngIf="item === 'bar2'" class="sym-png-container" [class.symbol-winning-glow]="isWin">
-    <img src="https://ideploy.pages.dev/assets/bar2.png" alt="BAR 2" class="sym-png-img" />
+    <img src="/remote/ideploy.pages.dev/assets/bar2.webp" alt="BAR 2" class="sym-png-img" />
   </div>
 
   <div *ngIf="item === '7bar'" class="sym-png-container" [class.symbol-winning-glow]="isWin">
-    <img src="https://ideploy.pages.dev/assets/7bar.png" alt="7 BAR" class="sym-png-img" />
+    <img src="/remote/ideploy.pages.dev/assets/7bar.webp" alt="7 BAR" class="sym-png-img" />
   </div>
 
   <div *ngIf="item === 'wild'" class="sym-png-container" [class.symbol-winning-glow]="isWin">
-    <img src="https://ideploy.pages.dev/assets/wild.png" alt="WILD" class="sym-png-img" />
+    <img src="/remote/ideploy.pages.dev/assets/wild.webp" alt="WILD" class="sym-png-img" />
   </div>
 
   <div *ngIf="item === 'joker'" class="sym-png-container">
-    <img src="https://ideploy.pages.dev/assets/joker.png" alt="JOKER" class="sym-png-img joker-sym-img" />
+    <img src="/remote/ideploy.pages.dev/assets/joker.webp" alt="JOKER" class="sym-png-img joker-sym-img" />
   </div>
 </ng-template>

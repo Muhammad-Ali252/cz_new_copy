@@ -100,7 +100,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   closeAuthModal(): void {
     this.activeAuthModal = null;
   }
-  profileImage = 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
+  profileImage = '/remote/cmax-2.pages.dev/assets/icons/profileimage.webp';
   notifications: any[] = []; // Ensure notifications is an array
   showAlert: boolean = true; // Flag to control alert visibility
   @Output() openChatFromHeader = new EventEmitter<void>();
@@ -417,7 +417,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
           // this.profileImage = response.data.profileImage || '';
           this.profileImage = response.data.profileImage
             ? response.data.profileImage
-            : 'https://cmax-2.pages.dev/assets/icons/profileimage.png';
+            : '/remote/cmax-2.pages.dev/assets/icons/profileimage.webp';
 
           //? Set Profile Image For Dynamic Update
           this.utilService.setProfileImage(this.profileImage);

@@ -1,5 +1,5 @@
 <div class="fixed inset-0 w-full h-full h-[100dvh] text-neutral-100 flex flex-col justify-between items-center font-sans select-none antialiased p-2 overflow-hidden touch-none overscroll-none"
-     style="background: url('https://iideployed.pages.dev/assets/shootbg.jpg') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw; image-rendering: -webkit-optimize-contrast; image-rendering: high-quality;">
+     style="background: url('/remote/iideployed.pages.dev/assets/shootbg.webp') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw; image-rendering: -webkit-optimize-contrast; image-rendering: high-quality;">
 
   <!-- Top level on purpose: position:fixed is unreliable inside the game's own containers (filters/overflow). -->
   <div style="position:fixed; top:6px; right:8px; z-index:100; transform:scale(0.75); transform-origin:top right;">
@@ -13,7 +13,7 @@
   <!-- ========================================================= -->
   <div *ngIf="isLoading()" 
        class="fixed inset-0 w-screen h-screen h-dvh z-[99999999] flex flex-col items-center justify-between p-6 sm:p-10 select-none overflow-hidden"
-       style="background: url('https://iideployed.pages.dev/assets/shootbg.jpg') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw; image-rendering: -webkit-optimize-contrast; image-rendering: high-quality;">
+       style="background: url('/remote/iideployed.pages.dev/assets/shootbg.webp') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw; image-rendering: -webkit-optimize-contrast; image-rendering: high-quality;">
 
     <!-- Subtle Ambient Vignette -->
     <div class="absolute inset-0 bg-radial from-transparent via-black/10 to-black/60 pointer-events-none"></div>
@@ -30,7 +30,7 @@
 
         <div class="relative w-[85vw] max-w-lg sm:max-w-xl md:max-w-2xl h-auto flex items-center justify-center transform hover:scale-105 transition-all duration-300"
              style="transform: rotateX(5deg); transform-style: preserve-3d;">
-          <img src="https://iideployed.pages.dev/assets/lucky-trigger.png" 
+          <img src="/remote/iideployed.pages.dev/assets/lucky-trigger.webp" 
                alt="LUCKY TRIGGER Logo" 
                class="w-full h-auto max-h-[38vh] sm:max-h-[46vh] object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.95)] drop-shadow-[0_0_40px_rgba(245,158,11,0.6)]" 
                style="transform: translateZ(40px);" 
@@ -94,7 +94,7 @@
     <div class="flex items-center gap-2">
       <app-game-back-button gameCode="LUCKYTRIGGER" [inline]="true"></app-game-back-button>
       <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-black border border-[#d4af37]/40 p-0.5 flex items-center justify-center overflow-hidden">
-        <img src="https://iideployed.pages.dev/assets/lucky-trigger.png" 
+        <img src="/remote/iideployed.pages.dev/assets/lucky-trigger.webp" 
              alt="LUCKY TRIGGER" 
              class="w-full h-full object-contain" 
              (error)="$any($event.target).style.display='none'">

@@ -5,7 +5,7 @@
   <!-- ========================================================= -->
   <div *ngIf="isLoading()" 
        class="fixed inset-0 w-screen h-screen h-dvh z-[9999999] flex flex-col items-center justify-between p-6 sm:p-10 select-none overflow-hidden"
-       style="background: url('https://iideployed.pages.dev/assets/slotgamebg.jpg') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw;">
+       style="background: url('/remote/iideployed.pages.dev/assets/slotgamebg.webp') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw;">
 
     <!-- Soft Golden Ambient Glow In Center -->
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[560px] h-[380px] sm:h-[560px] bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -19,7 +19,7 @@
       <!-- Big Logo Container -->
       <div class="relative mb-5 flex items-center justify-center">
         <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-slate-950/80 backdrop-blur-md border-2 border-amber-500/50 shadow-[0_15px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(245,158,11,0.35)] flex items-center justify-center p-3.5">
-          <img src="https://iideployed.pages.dev/assets/slot777.png" 
+          <img src="/remote/iideployed.pages.dev/assets/slot777.webp" 
      alt="SLOT 777 Logo" 
      class="w-full h-full object-contain filter drop-shadow-[0_6px_20px_rgba(245,158,11,0.7)]"
      (error)="$any($event.target).style.display='none'">
@@ -86,7 +86,7 @@
       <div class="flex items-center gap-2 sm:gap-2.5">
         <app-game-back-button gameCode="SLOT777" [inline]="true"></app-game-back-button>
         <div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-800 p-0.5 shadow-[0_0_12px_rgba(245,158,11,0.5)] flex items-center justify-center overflow-hidden">
-          <img src="https://iideployed.pages.dev/assets/slot777.png" 
+          <img src="/remote/iideployed.pages.dev/assets/slot777.webp" 
      alt="SLOT 777 Logo" 
      class="w-full h-full object-contain filter drop-shadow-[0_6px_20px_rgba(245,158,11,0.7)]"
      (error)="$any($event.target).style.display='none'">

@@ -306,7 +306,7 @@ export class LoginComponent implements OnInit {
       title: 'Free Spin Available!',
       message:
         'You have a free spin waiting for you. Spin the wheel now to win exciting prizes!',
-      image: '/Images/spinner.png',
+      image: '/Images/spinner.webp',
       buttonText: 'Spin Now',
       // buttonText2: 'Later',
       path: '/dashboard/spinner',
@@ -317,21 +317,21 @@ export class LoginComponent implements OnInit {
     {
       id: 1,
       uniqueId: 'slide-1',
-      src: '/Images/landing_1.png',
+      src: '/Images/landing_1.webp',
       heading: 'Welcome Back!',
       content: 'Log in to continue your journey with Casinoze.',
     },
     {
       id: 2,
       uniqueId: 'slide-2',
-      src: '/Images/landing_2.png',
+      src: '/Images/landing_2.webp',
       heading: 'Exciting Games!',
       content: 'Enjoy a variety of exciting casino games and win big!',
     },
     {
       id: 3,
       uniqueId: 'slide-3',
-      src: '/Images/landing_3.png',
+      src: '/Images/landing_3.webp',
       heading: 'Secure Transactions!',
       content:
         'Experience fast and secure transactions for a seamless gaming experience.',

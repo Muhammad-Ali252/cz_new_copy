@@ -5,7 +5,7 @@
   <!-- ========================================================= -->
   <div *ngIf="isLoading()" 
        class="fixed inset-0 w-screen h-screen h-dvh z-[99999999] flex flex-col items-center justify-between p-4 sm:p-10 select-none overflow-hidden"
-       style="background-image: url('https://iideployed.pages.dev/assets/dicebg.png'); background-position: center 50%; background-size: cover; background-repeat: no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw;" >
+       style="background-image: url('/remote/iideployed.pages.dev/assets/dicebg.webp'); background-position: center 50%; background-size: cover; background-repeat: no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw;" >
 
     <!-- Subtle Depth Overlay -->
     <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
@@ -24,7 +24,7 @@
         <!-- Big Logo Container -->
         <div class="relative w-[80vw] max-w-sm sm:max-w-xl md:max-w-2xl h-auto flex items-center justify-center transform hover:scale-105 transition-all duration-300"
              style="transform: rotateX(4deg); transform-style: preserve-3d;">
-          <img src="https://iideployed.pages.dev/assets/dice-roll.png" 
+          <img src="/remote/iideployed.pages.dev/assets/dice-roll.webp" 
      alt="SUM DICE Logo" 
      class="w-full h-auto max-h-[30vh] sm:max-h-[42vh] object-contain filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.95)] drop-shadow-[0_0_35px_rgba(16,185,129,0.55)]" 
      style="transform: translateZ(35px);" 
@@ -88,7 +88,7 @@
     <div class="flex items-center gap-2.5">
       <app-game-back-button gameCode="SUMDICE" [inline]="true"></app-game-back-button>
       <div class="w-8 h-8 rounded-lg bg-black border border-emerald-500/40 p-0.5 flex items-center justify-center overflow-hidden shadow-md">
-        <img src="https://iideployed.pages.dev/assets/dice-roll.png" 
+        <img src="/remote/iideployed.pages.dev/assets/dice-roll.webp" 
      alt="SUM DICE" 
      class="w-full h-full object-contain" 
      (error)="$any($event.target).style.display='none'">

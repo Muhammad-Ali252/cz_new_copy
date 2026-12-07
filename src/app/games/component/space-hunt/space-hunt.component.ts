@@ -350,7 +350,7 @@ export class SpaceHuntComponent implements OnInit, AfterViewInit, OnDestroy {
       scene: {
         preload(this: Phaser.Scene) {
           this.load.crossOrigin = 'anonymous';
-          this.load.image('space_bg', 'https://ideploy.pages.dev/assets/space.png');
+          this.load.image('space_bg', '/remote/ideploy.pages.dev/assets/space.webp');
         },
         create(this: Phaser.Scene) {
           self.phaserScene = this;

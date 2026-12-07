@@ -161,7 +161,7 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
   profileImage: string = '';
 
   //* Default assets (placed in public/Images/profile/)
-  defaultAvatar: string = 'Images/profile/default-male.jpg';
+  defaultAvatar: string = 'Images/profile/default-male.webp';
 
   //* Placeholder data for the visual shell (wire to real APIs later)
   country: string = 'United States';
@@ -201,9 +201,9 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
     img?: string;
     icon: string;
   }> = [
-    { name: 'Bronze', level: 0, state: 'current', xp: 0, scoreLimit: '100', withdraw: '100', img: 'Images/profile/bronze.png', icon: '🥉' },
+    { name: 'Bronze', level: 0, state: 'current', xp: 0, scoreLimit: '100', withdraw: '100', img: 'Images/profile/bronze.webp', icon: '🥉' },
     { name: 'Silver', level: 1, state: 'locked', unlockXp: 2000, scoreLimit: '200', withdraw: '200', img: 'Images/profile/silver.webp', icon: '🥈' },
-    { name: 'Gold', level: 2, state: 'locked', unlockXp: 10000, scoreLimit: '500', withdraw: '500', img: 'Images/profile/golden.png', icon: '🥇' },
+    { name: 'Gold', level: 2, state: 'locked', unlockXp: 10000, scoreLimit: '500', withdraw: '500', img: 'Images/profile/golden.webp', icon: '🥇' },
     { name: 'Crown', level: 3, state: 'locked', unlockXp: 30000, scoreLimit: '800', withdraw: '800', img: 'Images/profile/crown1.webp', icon: '👑' },
     { name: 'Diamond', level: 4, state: 'locked', unlockXp: 66000, scoreLimit: '5,000', withdraw: '5,000', img: 'Images/profile/diamond-icon.webp', icon: '💎' },
     { name: 'Ace', level: 5, state: 'locked', unlockXp: 122000, scoreLimit: '10,000', withdraw: '10,000', img: 'Images/profile/level_image_8bb88b7f076e472cb56aad618cbd21fa.webp', icon: '🃏' },
@@ -242,7 +242,7 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
       lead: 'bolt',
       methods: [
         { title: 'Card', subtitle: 'Visa · Mastercard', bonus: 60, status: 'INSTANT', tone: 'green', icon: 'card-gold' },
-        { title: 'CashApp', subtitle: 'Pay via CashApp link', bonus: 50, status: 'INSTANT', tone: 'green', img: 'https://cmax-2.pages.dev/assets/payments/cashapp.png' },
+        { title: 'CashApp', subtitle: 'Pay via CashApp link', bonus: 50, status: 'INSTANT', tone: 'green', img: '/remote/cmax-2.pages.dev/assets/payments/cashapp.webp' },
         { title: 'Google Pay', subtitle: 'Pay with Google Pay', bonus: 50, status: 'INSTANT', tone: 'green', img: 'https://cmax-2.pages.dev/assets/payments/google-pay.webp' },
         { title: 'Apple Pay', subtitle: 'Pay with Apple Pay', bonus: 50, status: 'INSTANT', tone: 'green', icon: 'apple' },
         { title: 'PayPal (Instant)', subtitle: 'Pay instantly with PayPal', bonus: 50, status: 'INSTANT', tone: 'green', img: 'https://cmax-2.pages.dev/assets/payments/paypal.svg' },
@@ -260,7 +260,7 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
       label: 'Manual · Approved Within Minutes',
       lead: null,
       methods: [
-        { title: 'Chime', subtitle: 'Send to our Chime tag', bonus: 70, status: 'MANUAL', tone: 'gold', img: 'https://cmax-2.pages.dev/assets/payments/chime.png' },
+        { title: 'Chime', subtitle: 'Send to our Chime tag', bonus: 70, status: 'MANUAL', tone: 'gold', img: '/remote/cmax-2.pages.dev/assets/payments/chime.webp' },
       ],
     },
   ];
@@ -281,7 +281,7 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
   //* Dummy withdrawal methods for the Withdraw popup (visual shell)
   withdrawMethods: Array<{ title: string; sub: string; img: string }> = [
     { title: 'PayPal', sub: 'Withdraw to your PayPal', img: 'https://cmax-2.pages.dev/assets/payments/paypal.svg' },
-    { title: 'Chime', sub: 'Withdraw to your Chime', img: 'https://cmax-2.pages.dev/assets/payments/chime.png' },
+    { title: 'Chime', sub: 'Withdraw to your Chime', img: '/remote/cmax-2.pages.dev/assets/payments/chime.webp' },
   ];
 
   //* Bulleted info lines shown at the bottom of the Withdraw popup
@@ -295,14 +295,14 @@ export class ProfileComponent implements AfterViewInit, OnDestroy {
   //* Dummy data for now — sourced from the Dashboard games (games-landing quickGames).
   //* Replace `username` with real linked-account handles when the API is wired.
   gameAccounts: Array<{ name: string; username: string; image: string; route: string }> = [
-    { name: 'Aviator', username: '@aviator_8821', image: 'https://imagesdeployed.pages.dev/assets/Avaitar.png', route: '/dashboard/Avaitar' },
-    { name: 'Baccarat', username: '@vip_baccarat', image: 'https://imagesdeployed.pages.dev/assets/Baccarat.png', route: '/dashboard/Baccaret' },
-    { name: 'Treasure', username: '@treasure_hunt', image: 'Images/treasure-vault.png', route: '/dashboard/TreasurePick' },
-    { name: 'Mines', username: '@miner_4471', image: 'https://imagesdeployed.pages.dev/assets/bomb.png', route: '/dashboard/Mines' },
-    { name: 'Plinko', username: '@plinko_pro', image: 'https://imagesdeployed.pages.dev/assets/plinko.png', route: '/dashboard/Plinko' },
-    { name: 'Roulette', username: '@roulette_king', image: 'Rouleet.png', route: '/dashboard/Roulette' },
-    { name: 'Keno', username: '@keno_player', image: 'https://imagesdeployed.pages.dev/assets/keno.png', route: '/dashboard/Keno' },
-    { name: 'Scratch', username: '@lucky_scratch', image: 'https://imagesdeployed.pages.dev/assets/sactrach.png', route: '/dashboard/SectrechCards' },
+    { name: 'Aviator', username: '@aviator_8821', image: '/remote/imagesdeployed.pages.dev/assets/Avaitar.webp', route: '/dashboard/Avaitar' },
+    { name: 'Baccarat', username: '@vip_baccarat', image: '/remote/imagesdeployed.pages.dev/assets/Baccarat.webp', route: '/dashboard/Baccaret' },
+    { name: 'Treasure', username: '@treasure_hunt', image: 'Images/treasure-vault.webp', route: '/dashboard/TreasurePick' },
+    { name: 'Mines', username: '@miner_4471', image: '/remote/imagesdeployed.pages.dev/assets/bomb.webp', route: '/dashboard/Mines' },
+    { name: 'Plinko', username: '@plinko_pro', image: '/remote/imagesdeployed.pages.dev/assets/plinko.webp', route: '/dashboard/Plinko' },
+    { name: 'Roulette', username: '@roulette_king', image: 'Rouleet.webp', route: '/dashboard/Roulette' },
+    { name: 'Keno', username: '@keno_player', image: '/remote/imagesdeployed.pages.dev/assets/keno.webp', route: '/dashboard/Keno' },
+    { name: 'Scratch', username: '@lucky_scratch', image: '/remote/imagesdeployed.pages.dev/assets/sactrach.webp', route: '/dashboard/SectrechCards' },
   ];
 
   //* Launch a game account

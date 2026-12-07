@@ -262,7 +262,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     });
 
-    this.bgImg.src = 'https://iideployed.pages.dev/assets/background.png';
+    this.bgImg.src = '/remote/iideployed.pages.dev/assets/background.webp';
     this.bgImg.onload = () => {
       this.bgLoaded = true;
       this.resetGame();

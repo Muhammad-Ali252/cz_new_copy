@@ -3,7 +3,7 @@
 <!-- ========================================================= -->
 <div *ngIf="isLoading"
      class="fixed inset-0 w-screen h-screen h-dvh z-[99999999] flex flex-col items-center justify-between p-6 sm:p-10 select-none overflow-hidden"
-     style="background: url('https://iideployed.pages.dev/assets/spacebg.jpg') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw; image-rendering: -webkit-optimize-contrast; image-rendering: high-quality;">
+     style="background: url('/remote/iideployed.pages.dev/assets/spacebg.webp') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw; image-rendering: -webkit-optimize-contrast; image-rendering: high-quality;">
 
   <!-- Subtle Ambient Glow -->
   <div class="absolute inset-0 bg-radial from-transparent via-black/10 to-black/60 pointer-events-none"></div>
@@ -23,7 +23,7 @@
       <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center transform hover:scale-105 transition-all duration-300"
            style="transform: rotateX(6deg) rotateY(-4deg); transform-style: preserve-3d;">
         
-       <img src="https://iideployed.pages.dev/assets/space-hunt.png" 
+       <img src="/remote/iideployed.pages.dev/assets/space-hunt.webp" 
      alt="SPACE HUNT Logo" 
      class="w-full h-full object-contain filter drop-shadow-[0_20px_30px_rgba(0,0,0,0.95)] drop-shadow-[0_0_35px_rgba(34,211,238,0.7)]"
      style="transform: translateZ(35px);"
@@ -99,7 +99,7 @@
       <!-- LOGO -->
       <div class="logo">
         <div class="logo-icon-wrap overflow-hidden p-1 flex items-center justify-center">
-          <img src="https://iideployed.pages.dev/assets/space-hunt.png" 
+          <img src="/remote/iideployed.pages.dev/assets/space-hunt.webp" 
      alt="SPACE HUNT" 
      class="w-full h-full object-contain" 
      (error)="$any($event.target).style.display='none'">

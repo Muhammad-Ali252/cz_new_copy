@@ -17,7 +17,7 @@
   width: 100vw;
   height: 100dvh;
   z-index: 99999;
-  background: url('https://newimages.pages.dev/kenobg.png') no-repeat center center;
+  background: url('/remote/newimages.pages.dev/kenobg.webp') no-repeat center center;
   background-size: cover;
   display: flex;
   align-items: center;
@@ -339,4 +339,4 @@
   .btn-game-secondary, .btn-game-danger { @apply px-2 py-1 text-[9px]; }
   .tile-3d { @apply text-[10px]; }
   .pay-row-3d-active { @apply translate-x-0; }
-}
+}

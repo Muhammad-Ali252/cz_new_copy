@@ -204,7 +204,7 @@ mapNumberToCard(num: number): Card {
     suit: suitShort,
     rank: rank.short,
     value: rankIndex === 0 ? 1 : rankIndex > 9 ? 0 : rankIndex + 1,
-    imagePath: `/DeckCards/${rank.long}_of_${suit}.png`,
+    imagePath: `/DeckCards/${rank.long}_of_${suit}.webp`,
     isRevealed: true
   };
 }
@@ -231,12 +231,12 @@ mapNumberToCard(num: number): Card {
   }
 
 preloadCardImages(): void {
-  const suits: Array<'S' | 'H' | 'C' | 'D'> = ['S', 'H', 'C', 'D'];
-  const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const suits = ['spades', 'hearts', 'clubs', 'diamonds'];
+  const ranks = ['ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'jack', 'queen', 'king'];
   for (const suit of suits) {
     for (const rank of ranks) {
       const img = new Image();
-      img.src = `/DeckCards/${rank}${suit}.png`;
+      img.src = `/DeckCards/${rank}_of_${suit}.webp`;
     }
   }
 }

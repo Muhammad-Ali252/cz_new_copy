@@ -92,7 +92,7 @@ html, body {
 .loading-bg-art {
   position: absolute;
   inset: 0;
-  background-image: url('https://ideploy.pages.dev/assets/loading.jpg');
+  background-image: url('/remote/ideploy.pages.dev/assets/loading.webp');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -244,7 +244,7 @@ html, body {
 .bull-main-bg-art {
   position: absolute;
   inset: 0;
-  background-image: url('https://ideploy.pages.dev/assets/bull.jpg');
+  background-image: url('/remote/ideploy.pages.dev/assets/bull.webp');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;

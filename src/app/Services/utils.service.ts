@@ -83,7 +83,7 @@ export class UtilsService {
     return this.chatUnReadCountFunctionEmitter.asObservable();
   }
   private profileImageSubject = new BehaviorSubject<string>(
-    'https://cmax-2.pages.dev/assets/icons/profileimage.png',
+    '/remote/cmax-2.pages.dev/assets/icons/profileimage.webp',
   );
   profileImage$ = this.profileImageSubject.asObservable();
 

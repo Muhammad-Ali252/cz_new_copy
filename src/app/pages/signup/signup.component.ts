@@ -90,21 +90,21 @@ export class SignupComponent implements OnInit, AfterViewInit {
   // slides: Slide[] = [
   //   {
   //     id: 2,
-  //     src: '/Images/landing_1.png',
+  //     src: '/Images/landing_1.webp',
   //     heading: 'Spin and Win Big!',
   //     content:
   //       'Take a spin and grab your chance to win exciting prizes instantly!',
   //   },
   //   {
   //     id: 3,
-  //     src: '/Images/landing_2.png',
+  //     src: '/Images/landing_2.webp',
   //     heading: 'Explore Games!',
   //     content:
   //       'Choose from a variety of exciting casino games and start your winning streak today!',
   //   },
   //   {
   //     id: 4,
-  //     src: '/Images/landing_3.png',
+  //     src: '/Images/landing_3.webp',
   //     heading: 'Fast and Secure Transactions!',
   //     content:
   //       'Deposit and withdraw your funds with ease, ensuring a seamless gaming experience!',

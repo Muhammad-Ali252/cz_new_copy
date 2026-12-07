@@ -142,7 +142,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
     }
 
     // Jet image initialization
-    this.jetImage.src = 'https://imagesdeployed.pages.dev/assets/jet.png';
+    this.jetImage.src = '/remote/imagesdeployed.pages.dev/assets/jet.webp';
     this.jetImage.onload = () => {
       this.isJetLoaded = true;
     };

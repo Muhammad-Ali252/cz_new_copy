@@ -104,7 +104,7 @@ export class SideBarComponent implements OnInit, AfterViewInit, OnDestroy {
   private updateUserProfile() {
     this.profileImage =
       localStorage.getItem('profileImage') ??
-      'https://cmax-2.pages.dev/assets/icons/profileimage.png';
+      '/remote/cmax-2.pages.dev/assets/icons/profileimage.webp';
     this.userName = localStorage.getItem('userName') ?? '';
     this.email = localStorage.getItem('email') ?? '';
   }

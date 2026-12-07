@@ -27,7 +27,7 @@ export class VerificationEmailComponent implements OnInit {
     status: 'loading',
     progress: 0,
     message: 'Initiating verification...',
-    image: '/Images/https://cmax-2.pages.dev/assets/icons/EmailVerified.png',
+    image: '/Images//remote/cmax-2.pages.dev/assets/icons/EmailVerified.webp',
   };
   isApiRequestCompleted: boolean = false;
 
@@ -50,7 +50,7 @@ export class VerificationEmailComponent implements OnInit {
         status: 'error',
         progress: 100,
         message: 'Invalid or missing token. Please try again.',
-        image: 'https://cmax-2.pages.dev/assets/icons/EmailError.png',
+        image: '/remote/cmax-2.pages.dev/assets/icons/EmailError.webp',
       };
       this.isApiRequestCompleted = true;
     }
@@ -76,7 +76,7 @@ export class VerificationEmailComponent implements OnInit {
               progress: 100,
               message:
                 'Thank you for verifying your email address. Your verification is in progress and will be completed shortly. Please do not refresh or close this page.',
-              image: 'https://cmax-2.pages.dev/assets/icons/EmailVerified.png',
+              image: '/remote/cmax-2.pages.dev/assets/icons/EmailVerified.webp',
             };
             this.toastr.success(
               'Thank you for verifying your email address. Your verification is in progress and will be completed shortly. Please do not refresh or close this page.',
@@ -88,7 +88,7 @@ export class VerificationEmailComponent implements OnInit {
               progress: 100,
               message:
                 "We're sorry, but we couldn't verify your email address. This may be due to an invalid link or an expired verification request. Please try again by requesting a new verification email.",
-              image: 'https://cmax-2.pages.dev/assets/icons/EmailError.png',
+              image: '/remote/cmax-2.pages.dev/assets/icons/EmailError.webp',
             };
             this.handleError.handleResponseError(response);
           }
@@ -99,7 +99,7 @@ export class VerificationEmailComponent implements OnInit {
             status: 'error',
             progress: 100,
             message: 'An error occurred during verification. Please try again.',
-            image: 'https://cmax-2.pages.dev/assets/icons/EmailError.png',
+            image: '/remote/cmax-2.pages.dev/assets/icons/EmailError.webp',
           };
           this.isApiRequestCompleted = true;
           this.handleError.handleHttpError(error);
@@ -110,7 +110,7 @@ export class VerificationEmailComponent implements OnInit {
         status: 'error',
         progress: 100,
         message: 'An error occurred during verification. Please try again.',
-        image: 'https://cmax-2.pages.dev/assets/icons/EmailError.png',
+        image: '/remote/cmax-2.pages.dev/assets/icons/EmailError.webp',
       };
       this.toastr.error(
         'An error occurred during verification. Please try again.',

@@ -9,7 +9,7 @@
   <app-game-loading-screen
     *ngIf="isLoading()"
     gameName="Diamonds & Mines"
-    logoSrc="https://gamelogoo.pages.dev/diamond%20and%20mines_logo.png"
+    logoSrc="/remote/gamelogoo.pages.dev/diamond%20and%20mines_logo.webp"
     tagline="Dig Deep, Cash Out"
     (ready)="isLoading.set(false)">
   </app-game-loading-screen>
@@ -315,7 +315,7 @@
       
       <!-- 3D Logo (Only shown on Desktop, hidden on mobile to keep BET button right in view!) -->
       <div class="hidden lg:flex items-center justify-center py-1 select-none">
-        <app-auto-transparent-img src="https://gamelogoo.pages.dev/diamond%20and%20mines_logo.png" alt="Diamonds & Mines" imgClass="h-24 w-auto object-contain drop-shadow-[0_2px_8px_rgba(6,182,212,0.5)]" loading="eager"></app-auto-transparent-img>
+        <app-auto-transparent-img src="/remote/gamelogoo.pages.dev/diamond%20and%20mines_logo.webp" alt="Diamonds & Mines" imgClass="h-24 w-auto object-contain drop-shadow-[0_2px_8px_rgba(6,182,212,0.5)]" loading="eager"></app-auto-transparent-img>
       </div>
 
       <!-- Bet Amount Box -->

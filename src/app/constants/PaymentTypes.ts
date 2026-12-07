@@ -6,37 +6,37 @@ export interface PaymentType {
 export const paymentTypes: Record<string, PaymentType> = {
   // Stripe: {
   //   ApiName: 'Stripe',
-  //   bg_image: '/stripe.png',
+  //   bg_image: '/stripe.webp',
   //   name: 'Stripe',
   // },
   // CashApp: {
   //   ApiName: 'Stripe',
-  //   bg_image: 'https://cmax-2.pages.dev/assets/payments/cashapp.png',
+  //   bg_image: '/remote/cmax-2.pages.dev/assets/payments/cashapp.webp',
   //   name: 'CashApp',
   // },
   Square: {
     ApiName: 'stripe,card',
-    bg_image: 'https://cmax-2.pages.dev/assets/payments/master.png',
+    bg_image: '/remote/cmax-2.pages.dev/assets/payments/master.webp',
     name: 'Card',
   },
   CashApp1: {
     ApiName: 'square,cashapp',
-    bg_image: 'https://cmax-2.pages.dev/assets/payments/cashapp.png',
+    bg_image: '/remote/cmax-2.pages.dev/assets/payments/cashapp.webp',
     name: 'CashApp1',
   },
   // Square: {
   //   ApiName: 'square,card',
-  //   bg_image: 'https://cmax-2.pages.dev/assets/payments/master.png',
+  //   bg_image: '/remote/cmax-2.pages.dev/assets/payments/master.webp',
   //   name: 'Card',
   // },
   Chime: {
     ApiName: 'Chime',
-    bg_image: 'https://cmax-2.pages.dev/assets/payments/chime.png',
+    bg_image: '/remote/cmax-2.pages.dev/assets/payments/chime.webp',
     name: 'Chime',
   },
   Zelle: {
     ApiName: 'Zelle',
-    bg_image: 'https://cmax-2.pages.dev/assets/payments/zelle.png',
+    bg_image: '/remote/cmax-2.pages.dev/assets/payments/zelle.webp',
     name: 'Zelle',
   },
   Paypal: {
@@ -46,7 +46,7 @@ export const paymentTypes: Record<string, PaymentType> = {
   },
   Venmo: {
     ApiName: 'Venmo',
-    bg_image: '/venmo-logo.png',
+    bg_image: '/venmo-logo.webp',
     name: 'Venmo',
   },
 
@@ -57,27 +57,27 @@ export const paymentTypes: Record<string, PaymentType> = {
   },
   ApplePay: {
     ApiName: 'ApplePay',
-    bg_image: '/apple-logo.png',
+    bg_image: '/apple-logo.webp',
     name: 'ApplePay',
   },
   CashApp2: {
     ApiName: 'TapTap,CashApp',
-    bg_image: 'https://cmax-2.pages.dev/assets/payments/cashapp.png',
+    bg_image: '/remote/cmax-2.pages.dev/assets/payments/cashapp.webp',
     name: 'CashApp2',
   },
   TapTapCard: {
     ApiName: 'CashTap',
-    bg_image: 'https://cmax-2.pages.dev/assets/payments/taptap-card.png',
+    bg_image: '/remote/cmax-2.pages.dev/assets/payments/taptap-card.webp',
     name: 'Card2',
   },
   TapTapUpCard: {
     ApiName: 'taptapup,card',
-    bg_image: 'https://cmax-2.pages.dev/assets/payments/master.png',
+    bg_image: '/remote/cmax-2.pages.dev/assets/payments/master.webp',
     name: 'TapTapUpCard',
   },
   LightningCashApp: {
     ApiName: 'lightining cashtap,cashapp',
-    bg_image: 'https://cmax-2.pages.dev/assets/payments/cashapp.png',
+    bg_image: '/remote/cmax-2.pages.dev/assets/payments/cashapp.webp',
     name: 'LightningCashApp',
   },
 };

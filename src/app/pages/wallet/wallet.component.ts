@@ -1006,22 +1006,22 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       id: 3,
       name: 'Card',
-      bg_image: 'https://cmax-2.pages.dev/assets/payments/master.png',
+      bg_image: '/remote/cmax-2.pages.dev/assets/payments/master.webp',
     },
     {
       id: 1,
       name: 'CashApp',
-      bg_image: 'https://cmax-2.pages.dev/assets/payments/cashapp.png',
+      bg_image: '/remote/cmax-2.pages.dev/assets/payments/cashapp.webp',
     },
     {
       id: 2,
       name: 'Chime',
-      bg_image: 'https://cmax-2.pages.dev/assets/payments/chime.png',
+      bg_image: '/remote/cmax-2.pages.dev/assets/payments/chime.webp',
     },
     {
       id: 3,
       name: 'Zelle',
-      bg_image: 'https://cmax-2.pages.dev/assets/payments/zelle.png',
+      bg_image: '/remote/cmax-2.pages.dev/assets/payments/zelle.webp',
     },
     {
       id: 3,
@@ -1034,24 +1034,24 @@ export class WalletComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       id: 1,
       name: 'Chime',
-      bg_image: 'https://cmax-2.pages.dev/assets/payments/chime.png',
+      bg_image: '/remote/cmax-2.pages.dev/assets/payments/chime.webp',
       isActive: true,
     },
     {
       id: 2,
       name: 'Zelle',
-      bg_image: 'https://cmax-2.pages.dev/assets/payments/zelle.png',
+      bg_image: '/remote/cmax-2.pages.dev/assets/payments/zelle.webp',
       isActive: true,
     },
     {
       id: 3,
       name: 'CashApp',
-      bg_image: 'https://cmax-2.pages.dev/assets/payments/cashapp.png',
+      bg_image: '/remote/cmax-2.pages.dev/assets/payments/cashapp.webp',
       isActive: true,
     },
     {
       id: 6,
-      bg_image: '/venmo-logo.png',
+      bg_image: '/venmo-logo.webp',
       name: 'Venmo',
       isActive: true,
     },

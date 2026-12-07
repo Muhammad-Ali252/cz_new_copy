@@ -108,9 +108,9 @@ export class GameNewComponent implements OnInit, OnDestroy {
   isBalanceSufficient: boolean = false;
   isGameAllowed: boolean = false;
 
-  gameHost = 'https://treasure-box.pages.dev/houseOfLuck/host.png';
-  treasureChest = 'https://treasure-box.pages.dev/houseOfLuck/treasure1.png';
-  goldCoins = 'https://treasure-box.pages.dev/houseOfLuck/coin1.png';
+  gameHost = '/remote/treasure-box.pages.dev/houseOfLuck/host.webp';
+  treasureChest = '/remote/treasure-box.pages.dev/houseOfLuck/treasure1.webp';
+  goldCoins = '/remote/treasure-box.pages.dev/houseOfLuck/coin1.webp';
   currency = 0;
   displayedCurrency = 0;
 

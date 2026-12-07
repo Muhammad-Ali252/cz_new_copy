@@ -203,7 +203,7 @@ export class LandingPageComponent implements OnInit {
       title: 'Rome Treasury',
       subtitle: '$116 Million Win',
       amount: '$20',
-      image: '/Images/lottery.png',
+      image: '/Images/lottery.webp',
       time: { hh: '03', mm: '03', ss: '03' },
     },
     {
@@ -211,7 +211,7 @@ export class LandingPageComponent implements OnInit {
       title: 'Paris Vault',
       subtitle: '$90 Million Win',
       amount: '$15',
-      image: '/Images/lottery.png',
+      image: '/Images/lottery.webp',
       time: { hh: '01', mm: '15', ss: '42' },
     },
     {
@@ -219,7 +219,7 @@ export class LandingPageComponent implements OnInit {
       title: 'London Luck',
       subtitle: '$75 Million Win',
       amount: '$10',
-      image: '/Images/lottery.png',
+      image: '/Images/lottery.webp',
       time: { hh: '05', mm: '45', ss: '22' },
     },
     {
@@ -227,7 +227,7 @@ export class LandingPageComponent implements OnInit {
       title: 'Tokyo Draw',
       subtitle: '$110 Million Win',
       amount: '$25',
-      image: '/Images/lottery.png',
+      image: '/Images/lottery.webp',
       time: { hh: '02', mm: '25', ss: '08' },
     },
     {
@@ -235,7 +235,7 @@ export class LandingPageComponent implements OnInit {
       title: 'Dubai Jackpot',
       subtitle: '$98 Million Win',
       amount: '$30',
-      image: '/Images/lottery.png',
+      image: '/Images/lottery.webp',
       time: { hh: '04', mm: '12', ss: '33' },
     },
     {
@@ -243,7 +243,7 @@ export class LandingPageComponent implements OnInit {
       title: 'Vegas Vault',
       subtitle: '$120 Million Win',
       amount: '$40',
-      image: '/Images/lottery.png',
+      image: '/Images/lottery.webp',
       time: { hh: '06', mm: '05', ss: '18' },
     },
   ];

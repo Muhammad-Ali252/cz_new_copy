@@ -170,7 +170,7 @@ let localCount = 0;
 const touched = [];
 
 for (const file of walk(browserDir)) {
-  if (!/\.(js|mjs|html|css)$/i.test(file)) continue;
+  if (!/\.(js|mjs|html|css|json|webmanifest)$/i.test(file)) continue;
   const original = fs.readFileSync(file, 'utf8');
 
   let text = original.replace(remoteRe, (match, host, p) => {
@@ -202,7 +202,7 @@ console.log(touched.length ? `Updated: ${touched.length} files` : 'Updated: none
 // List outside image links that are still .png/.jpg, so new ones from a pull are easy to spot.
 const leftover = new Set();
 for (const file of walk(browserDir)) {
-  if (!/\.(js|mjs|html|css)$/i.test(file)) continue;
+  if (!/\.(js|mjs|html|css|json|webmanifest)$/i.test(file)) continue;
   const text = fs.readFileSync(file, 'utf8');
   for (const m of text.matchAll(/https?:\/\/[a-z0-9.-]+\.[a-z]{2,}\/[^"'`()\s?#]+?\.(?:png|jpe?g)(?=[?#"'`)\s\\]|$)/gi)) leftover.add(m[0]);
 }
@@ -223,8 +223,17 @@ const corpus = textFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 
 function folderBuiltAtRuntime(relDir) {
   if (!relDir) return false;
-  const re = new RegExp(relDir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/(\\$\\{|["\'`]\\s*\\+)');
+  const escapedDir = relDir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`${escapedDir}/[^\\s"'\\x60]{0,256}\\.(?:png|jpe?g)(?=[?#"'\\x60\\s)]|$)`, 'i');
   return re.test(corpus);
+}
+
+function pathIsReferenced(rel) {
+  return [rel, encodeURI(rel)].some((value) => {
+    const escaped = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`(?:^|["'\\x60(])(?:\\./|/)?${escaped}(?=[?#"'\\x60)]|$)`);
+    return re.test(corpus);
+  });
 }
 
 let removed = 0;
@@ -240,8 +249,7 @@ for (const file of walk(browserDir)) {
   const relDir = path.posix.dirname(rel) === '.' ? '' : path.posix.dirname(rel);
   // Look for the file's path (folder + name), so a same-named file in another folder
   // (e.g. two different frame.png) doesn't keep this one alive.
-  const ref = rel;
-  if (corpus.includes(ref) || corpus.includes(encodeURI(ref))) continue;
+  if (pathIsReferenced(rel)) continue;
   if (folderBuiltAtRuntime(relDir)) { keptDynamic.add(relDir); continue; }
 
   freed += fs.statSync(file).size;

@@ -17,7 +17,7 @@
   width: 100vw;
   height: 100dvh;
   z-index: 99999;
-  background: url('https://newimages.pages.dev/minesbg.png') no-repeat center center;
+  background: url('/remote/newimages.pages.dev/minesbg.webp') no-repeat center center;
   background-size: cover;
   display: flex;
   align-items: center;
@@ -230,7 +230,7 @@
     radial-gradient(circle at 15% 20%, rgba(34, 197, 94, 0.15), transparent 28%),
     radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.16), transparent 24%),
     radial-gradient(circle at 50% 80%, rgba(99, 102, 241, 0.2), transparent 30%),
-    url('https://imagesdeployed.pages.dev/assets/minesbg.png') center/cover no-repeat;
+    url('/remote/imagesdeployed.pages.dev/assets/minesbg.webp') center/cover no-repeat;
 }
 
 .mines-shell::before {
@@ -285,4 +285,4 @@
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   position: relative !important;
   z-index: 10 !important;
-}
+}

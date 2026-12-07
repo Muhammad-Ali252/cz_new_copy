@@ -31,8 +31,19 @@ export class DeckService {
   }
 
   private getImagePath(rank: string, suit: 'H' | 'D' | 'C' | 'S'): string {
-    // Try multiple possible paths for card images
-    return `DeckCards/${rank}${suit}.png`;
+    const rankName: Record<string, string> = {
+      A: 'ace',
+      J: 'jack',
+      Q: 'queen',
+      K: 'king',
+    };
+    const suitName: Record<'H' | 'D' | 'C' | 'S', string> = {
+      H: 'hearts',
+      D: 'diamonds',
+      C: 'clubs',
+      S: 'spades',
+    };
+    return `DeckCards/${rankName[rank] ?? rank}_of_${suitName[suit]}.webp`;
   }
 
   private getCardValue(rank: string): number {
