@@ -113,7 +113,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
   Lock = faLock;
   faCheck = faCheck;
   refresh = faRefresh;
-  captchaImage = '/assets/captcha.png';
+  captchaImage = '';
 
   history = [
     { date: '25th April 20204', time: '08:30 PM', score: '2.2' },
@@ -126,7 +126,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
       gameName: 'Overwatch 2',
       username: 'OverwatchPro111',
       password: 'OverwatchPass111!',
-      iconUrl: '/Images/game/Dragon.png',
+      iconUrl: '/remote/cmax-2.pages.dev/assets/game/blue-dragon.webp',
       isPasswordVisible: false,
       isUsernameVisible: false,
     },

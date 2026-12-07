@@ -265,7 +265,7 @@
     </div>
     <form [formGroup]="captchaForm" (ngSubmit)="onCaptchaSubmit()">
       <div class="mb-4">
-        <img [src]="captchaImage" alt="CAPTCHA" class="w-full mb-4 rounded-lg" />
+        <img *ngIf="captchaImage" [src]="captchaImage" alt="CAPTCHA" class="w-full mb-4 rounded-lg" />
         <input type="text" formControlName="captcha" placeholder="Write the text you see on the image"
           class="w-full bg-[#2a2438] border border-gray-700 rounded-lg px-4 py-2 text-white" />
       </div>

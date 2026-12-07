@@ -64,7 +64,7 @@ export class QuickGamesComponent implements OnInit {
     return {
       id: game.id ?? 0,
       name: game.name,
-      image: game.image || game.coverImage || '/Images/placeholder.png',
+      image: game.image || game.coverImage || '/Images/slots.webp',
       redirectLink: game.downloadLink || '#',
       bgclr: game.bgclr || '#00B5D8',
       color2: game.color2 || '#023E8A',

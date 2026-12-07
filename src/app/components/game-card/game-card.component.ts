@@ -21,7 +21,7 @@ export class GameCardComponent {
   }
 
   get cardImage(): string {
-    return this.game?.image || this.game?.coverImage || '/Images/placeholder.png';
+    return this.game?.image || this.game?.coverImage || '/Images/slots.webp';
   }
 
   /* Each game gets its own jewel-tone accent (set in game.service.ts), spotlighting

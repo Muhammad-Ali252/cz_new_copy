@@ -79,7 +79,7 @@ export class AccountComponent {
   Lock = faLock;
   faCheck = faCheck;
   refresh = faRefresh;
-  captchaImage = '/assets/captcha.png';
+  captchaImage = '';
   constructor(
     private apiCallService: ApiCallService,
     private ErrorHandle: ErrorhandlingService,

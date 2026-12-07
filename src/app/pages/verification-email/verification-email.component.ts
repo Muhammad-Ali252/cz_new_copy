@@ -27,7 +27,7 @@ export class VerificationEmailComponent implements OnInit {
     status: 'loading',
     progress: 0,
     message: 'Initiating verification...',
-    image: '/Images//remote/cmax-2.pages.dev/assets/icons/EmailVerified.webp',
+    image: '/remote/cmax-2.pages.dev/assets/icons/EmailVerified.webp',
   };
   isApiRequestCompleted: boolean = false;
 

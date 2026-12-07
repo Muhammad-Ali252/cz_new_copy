@@ -127,8 +127,8 @@ export class SectrechCardListComponent implements OnInit {
       maxWinText: '$200',
       upToText: 'Up to',
       chanceText: 'Chance to Win',
-      cardImage: '/scratchcard/scratch1.png',
-      iconImage: '/scratchcard/scratch1.png',
+      cardImage: '/scratch-neww.webp',
+      iconImage: '/scratch-neww.webp',
     },
     {
       ticketprice: 10,
@@ -143,8 +143,8 @@ export class SectrechCardListComponent implements OnInit {
       maxWinText: '$500',
       upToText: 'Up to',
       chanceText: 'Chance to Win',
-      cardImage: '/scratchcard/scratch2.png',
-      iconImage: '/scratchcard/scratch2.png',
+      cardImage: '/Images/scratch.webp',
+      iconImage: '/Images/scratch.webp',
     },
     {
       ticketprice: 15,
@@ -159,8 +159,8 @@ export class SectrechCardListComponent implements OnInit {
       maxWinText: '$1000',
       upToText: 'Up to',
       chanceText: 'Chance to Win',
-      cardImage: '/scratchcard/scratch3.png',
-      iconImage: '/scratchcard/scratch3.png',
+      cardImage: '/Scratch-tresure.webp',
+      iconImage: '/Scratch-tresure.webp',
     },
     // Add more cards as needed
   ];
@@ -176,8 +176,8 @@ export class SectrechCardListComponent implements OnInit {
     maxWinText: '$200',
     upToText: 'Up to',
     chanceText: 'Chance to Win',
-    cardImage: '/scratchcard/scratch1.png',
-    iconImage: '/scratchcard/scratch1.png',
+    cardImage: '/scratch-neww.webp',
+    iconImage: '/scratch-neww.webp',
   };
 
   scratchCards = [

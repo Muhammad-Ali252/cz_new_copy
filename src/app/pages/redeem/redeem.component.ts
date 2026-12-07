@@ -361,21 +361,21 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 2,
       name: 'GameVault',
-      image: 'Images/game/GameVault.png',
+      image: '/remote/cmax-2.pages.dev/assets/game/GameVault-game.webp',
       provider: 'Game Vault',
       offer: 0,
     },
     {
       id: 4,
       name: 'Juwa',
-      image: 'Images/game/Juwa.png',
+      image: '/remote/cmax-2.pages.dev/assets/game/Juwa-game.webp',
       offer: 0,
       provider: 'Juwa',
     },
     {
       id: 7,
       name: 'Vegas',
-      image: 'Images/game/Sweeps.png',
+      image: '/remote/cmax-2.pages.dev/assets/game/Sweeps.webp',
 
       offer: 0,
       provider: 'Master Gaming',
@@ -383,7 +383,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 8,
       name: 'GameRoom',
-      image: 'Images/game/GamerRoom.png',
+      image: '/remote/cmax-2.pages.dev/assets/game/GamerRoom-game.webp',
 
       offer: 0,
       provider: 'Game Vault',
@@ -391,7 +391,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 0,
       name: 'Dragon',
-      image: 'Images/game/Dragon.png',
+      image: '/remote/cmax-2.pages.dev/assets/game/blue-dragon.webp',
 
       offer: 0,
       provider: 'Dragon Gaming',
@@ -399,7 +399,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 1,
       name: 'EGame',
-      image: 'Images/game/Egame.png',
+      image: '/Images/slots.webp',
 
       offer: 0,
       provider: 'Dragon Gaming',
@@ -407,7 +407,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 10,
       name: 'FireKirin',
-      image: 'Images/game/Fire.png',
+      image: '/remote/cmax-2.pages.dev/assets/game/Fire.webp',
 
       offer: 0,
       provider: 'Fire Kirin',
@@ -415,7 +415,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 3,
       name: 'GoldenTreasure',
-      image: 'Images/game/GoldenTreasure.png',
+      image: '/remote/gameslogos.pages.dev/assets/royaltreasure.webp',
 
       offer: 0,
       provider: 'Golden',
@@ -423,7 +423,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 9,
       name: 'MilkyWay',
-      image: 'Images/game/MilkyWays.png',
+      image: '/remote/cmax-2.pages.dev/assets/game/MilkyWays.webp',
 
       offer: 0,
       provider: 'Milky',
@@ -431,7 +431,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 11,
       name: 'OrionStar',
-      image: 'Images/game/OrionStars.png',
+      image: '/remote/cmax-2.pages.dev/assets/game/OrionStars.webp',
 
       offer: 0,
       provider: 'Orion',
@@ -439,7 +439,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 0,
       name: 'Panda Master',
-      image: 'Images/game/PandaMaster.png',
+      image: '/Images/slots.webp',
 
       offer: 0,
       provider: 'Master Gaming',
@@ -447,7 +447,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 5,
       name: 'UltraPanda',
-      image: 'Images/game/UltraPanda.png',
+      image: '/remote/gameslogos.pages.dev/assets/ultrathunder.webp',
 
       offer: 0,
       provider: 'Master Gaming',
@@ -455,7 +455,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 6,
       name: 'VBLink',
-      image: 'Images/game/Vblink.png',
+      image: '/Images/slots.webp',
 
       offer: 0,
       provider: 'Master Gaming',
@@ -463,7 +463,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 12,
       name: 'Yolo',
-      image: 'Images/game/yolo.jpeg',
+      image: '/remote/cmax-2.pages.dev/assets/game/yolo.webp',
 
       offer: 0,
       provider: 'Master Gaming',
@@ -471,7 +471,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 13,
       name: 'CashMachine',
-      image: 'Images/game/cash-machine-jackpots.jpg',
+      image: '/remote/cmax-2.pages.dev/assets/game/cash-machine-jackpots.webp',
 
       offer: 0,
       provider: 'Master Gaming',
@@ -479,7 +479,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 0,
       name: 'Cards',
-      image: 'Images/game/CardBrag.png',
+      image: '/remote/iideployed.pages.dev/assets/3cardbrag.webp',
 
       offer: 0,
       provider: 'Master Gaming',
@@ -487,7 +487,7 @@ export class RedeemComponent implements OnInit, OnDestroy {
     {
       id: 0,
       name: 'Super Roulett',
-      image: 'Images/game/SuperRoulett.png',
+      image: '/Rouleet.webp',
 
       offer: 0,
       provider: 'Master Gaming',
