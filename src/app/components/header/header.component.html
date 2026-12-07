@@ -2,7 +2,7 @@
 
 <!-- Mobile Header -->
 <header
-  *ngIf="isScreenWidthLessThan800() && !isTreasurePickRoute()"
+  *ngIf="!isTreasurePickRoute()"
   class="mobile-header sticky z-[997] w-full top-0"
 >
   <div class="mobile-header-inner">
@@ -204,7 +204,7 @@
 
 <!-- Desktop Header dashboard page -->
 <header
-  *ngIf="!isScreenWidthLessThan800() && !isTreasurePickRoute()"
+  *ngIf="!isTreasurePickRoute()"
   class="desktop-header sticky z-[999] w-full top-0"
 >
   <div *ngIf="isDashboardRoute()" class="header-bg">
@@ -379,7 +379,7 @@
 
 <!-- Desktop Header landing page -->
 <header
-  *ngIf="!isDashboardRoute() && !isScreenWidthLessThan800()"
+  *ngIf="!isDashboardRoute()"
   class="landing-header-3d fixed top-0 left-0 right-0 z-[9999] h-[70px] text-white transition-all duration-300"
 >
   <div

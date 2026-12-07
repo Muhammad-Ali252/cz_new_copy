@@ -854,3 +854,17 @@
   margin-top: 25px;
   font-size: 1rem;
 }
+
+/* Mobile vs desktop header is chosen by screen width in CSS (not in the template), so the
+   pre-rendered page already shows the right header and nothing jumps when the app starts. */
+@media (min-width: 800px) {
+  .mobile-header {
+    display: none !important;
+  }
+}
+@media (max-width: 799.98px) {
+  .desktop-header,
+  .landing-header-3d {
+    display: none !important;
+  }
+}

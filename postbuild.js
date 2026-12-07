@@ -84,6 +84,7 @@ if (!fs.existsSync(browserDir)) {
     });
     import('/${polyfills}').then(function () { return import('/${main}'); });
   }
+  if (document.documentElement.classList.contains('auth-boot')) { go(); return; }
   var later = function () { requestAnimationFrame(function () { setTimeout(go, 0); }); };
   if (document.readyState === 'complete') later();
   else window.addEventListener('load', later, { once: true });
@@ -116,6 +117,26 @@ if (!fs.existsSync(browserDir)) {
           fs.writeFileSync(homePath, page);
         }
         console.log(`✓ Home page: preloaded ${links.length} web font file(s)`);
+      }
+    }
+    // Game pictures lower down the home page: in the saved HTML they all started downloading
+    // together (~1.4 MB) before the first screen was finished, which PageSpeed counts against LCP.
+    // Drop src from the lazy ones inside <app-games-landing>; Angular puts [src] back when the app starts.
+    {
+      let page = fs.readFileSync(homePath, 'utf8');
+      const start = page.indexOf('<app-games-landing');
+      const end = start === -1 ? -1 : page.indexOf('</app-games-landing>', start);
+      if (end !== -1 && !page.includes('data-cz-lazy-games')) {
+        let n = 0;
+        const part = page.slice(start, end).replace(/<img\b[^>]*>/g, (tag) => {
+          if (!/\sloading="lazy"/.test(tag) || !/\ssrc="/.test(tag)) return tag;
+          n++;
+          return tag.replace(/\ssrc="[^"]*"/, '');
+        });
+        page = page.slice(0, start) + part + page.slice(end);
+        page = page.replace('</head>', '<style data-cz-lazy-games>app-games-landing img:not([src]){visibility:hidden}</style></head>');
+        fs.writeFileSync(homePath, page);
+        console.log(`✓ Home page: ${n} lower game pictures load when the app starts`);
       }
     }
     console.log('✓ Home page: app scripts start after the page has loaded');
