@@ -162,7 +162,7 @@ function existsInBuild(rel) {
   return fs.existsSync(path.join(browserDir, clean));
 }
 
-const remoteRe = /https?:\/\/([a-z0-9.-]+\.[a-z]{2,})\/([^"'`()\s?#]+?)\.(png|jpe?g)(?=[?#"'`)\s\\]|$)/gi;
+const remoteRe = /https?:\/\/([a-z0-9.-]+\.[a-z]{2,})\/([^"'`()\s?#]+?)\.(png|jpe?g)(?=[?#"'`)\s\\&]|$)/gi;
 const localRe = /(["'`(]\s*)((?:\.?\/)?[A-Za-z0-9_\-./ %]+?)\.(png|jpe?g)(?=["'`)?#])/gi;
 
 let remoteCount = 0;
