@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, OnDestroy, ViewChild, signal, inject } from '@angular/core';
+﻿import { Component, HostListener, OnInit, OnDestroy, ViewChild, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
@@ -82,7 +82,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'wild',
       payouts: { 3: 25, 4: 100, 5: 500 },
       color: '#f59e0b',
-      image: 'wild.png',
+      image: 'wild.webp',
     },
     SCATTER: {
       id: 'SCATTER',
@@ -90,7 +90,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'high',
       payouts: { 3: 25, 4: 75, 5: 300 },
       color: '#38bdf8',
-      image: 'diamond.png',
+      image: 'diamond.webp',
     },
     BONUS: {
       id: 'BONUS',
@@ -98,7 +98,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'high',
       payouts: { 3: 25, 4: 75, 5: 300 },
       color: '#dc2626',
-      image: 'bonus.png',
+      image: 'bonus.webp',
     },
     WOMAN: {
       id: 'WOMAN',
@@ -106,7 +106,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'high',
       payouts: { 3: 20, 4: 50, 5: 250 },
       color: '#ec4899',
-      image: 'girl.png',
+      image: 'girl.webp',
     },
     MAN: {
       id: 'MAN',
@@ -114,7 +114,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'high',
       payouts: { 3: 20, 4: 40, 5: 200 },
       color: '#3b82f6',
-      image: 'men.png',
+      image: 'men.webp',
     },
     CRUISE: {
       id: 'CRUISE',
@@ -122,7 +122,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'high',
       payouts: { 3: 10, 4: 25, 5: 150 },
       color: '#06b6d4',
-      image: 'ship.png',
+      image: 'ship.webp',
     },
     CAR: {
       id: 'CAR',
@@ -130,7 +130,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'high',
       payouts: { 3: 10, 4: 25, 5: 150 },
       color: '#f97316',
-      image: 'car.png',
+      image: 'car.webp',
     },
     WATCH: {
       id: 'WATCH',
@@ -138,7 +138,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'high',
       payouts: { 3: 10, 4: 20, 5: 100 },
       color: '#eab308',
-      image: 'watch.png',
+      image: 'watch.webp',
     },
     RING: {
       id: 'RING',
@@ -146,7 +146,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'high',
       payouts: { 3: 10, 4: 20, 5: 100 },
       color: '#a855f7',
-      image: 'ring.png',
+      image: 'ring.webp',
     },
     SPADE: {
       id: 'SPADE',
@@ -154,7 +154,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'low',
       payouts: { 3: 5, 4: 15, 5: 50 },
       color: '#9333ea',
-      image: 'spade.png',
+      image: 'spade.webp',
     },
     DIAMOND: {
       id: 'DIAMOND',
@@ -162,7 +162,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'low',
       payouts: { 3: 5, 4: 15, 5: 50 },
       color: '#2563eb',
-      image: 'blue.png',
+      image: 'blue.webp',
     },
     HEART: {
       id: 'HEART',
@@ -170,7 +170,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'low',
       payouts: { 3: 5, 4: 15, 5: 50 },
       color: '#ef4444',
-      image: 'red.png',
+      image: 'red.webp',
     },
     CLUB: {
       id: 'CLUB',
@@ -178,7 +178,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       type: 'low',
       payouts: { 3: 5, 4: 15, 5: 50 },
       color: '#22c55e',
-      image: 'green.png',
+      image: 'green.webp',
     },
   };
 

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, HostListener, ChangeDetectorRef, ViewChild, inject } from '@angular/core';
+﻿import { Component, OnInit, OnDestroy, HostListener, ChangeDetectorRef, ViewChild, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Subject, takeUntil } from 'rxjs';
 import { GameEngineApiService } from '../../../Services/game-engine-api.service';
@@ -68,23 +68,23 @@ export class AppComponent implements OnInit, OnDestroy {
   private pendingBalance = 0;
 
   readonly SYMBOL_IMAGES: Record<SymbolId, string> = {
-    wild: '/assets/lucky-duck/wild.png',
-    bonus: '/assets/lucky-duck/duck.png',
-    umbrella: '/assets/lucky-duck/umbrella.png',
-    jetski: '/assets/lucky-duck/jet.png',
-    watergun: '/assets/lucky-duck/watergun.png',
-    unicorn: '/assets/lucky-duck/unicorn.png',
-    mask: '/assets/lucky-duck/mask.png',
-    surfboard: '/assets/lucky-duck/surfboard.png',
-    bikini: '/assets/lucky-duck/bikini.png',
-    cocktail: '/assets/lucky-duck/cocktail.png'
+    wild: '/assets/lucky-duck/wild.webp',
+    bonus: '/assets/lucky-duck/duck.webp',
+    umbrella: '/assets/lucky-duck/umbrella.webp',
+    jetski: '/assets/lucky-duck/jet.webp',
+    watergun: '/assets/lucky-duck/watergun.webp',
+    unicorn: '/assets/lucky-duck/unicorn.webp',
+    mask: '/assets/lucky-duck/mask.webp',
+    surfboard: '/assets/lucky-duck/surfboard.webp',
+    bikini: '/assets/lucky-duck/bikini.webp',
+    cocktail: '/assets/lucky-duck/cocktail.webp'
   };
 
   readonly SYMBOLS_CATALOG: SymbolMeta[] = [
     {
       id: 'wild',
       name: 'Water Slide WILD',
-      image: '/assets/lucky-duck/wild.png',
+      image: '/assets/lucky-duck/wild.webp',
       payouts: [{ count: 5, mult: 3000 }],
       allMultiplier: 6000,
       isSpecial: true
@@ -92,7 +92,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'bonus',
       name: 'Lucky Duck BONUS',
-      image: '/assets/lucky-duck/duck.png',
+      image: '/assets/lucky-duck/duck.webp',
       payouts: [
         { count: 5, mult: 20 },
         { count: 4, mult: 10 },
@@ -103,7 +103,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'umbrella',
       name: 'Beach Lounge',
-      image: '/assets/lucky-duck/umbrella.png',
+      image: '/assets/lucky-duck/umbrella.webp',
       payouts: [
         { count: 5, mult: 1000 },
         { count: 4, mult: 200 },
@@ -114,7 +114,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'jetski',
       name: 'Speed Jetski',
-      image: '/assets/lucky-duck/jet.png',
+      image: '/assets/lucky-duck/jet.webp',
       payouts: [
         { count: 5, mult: 400 },
         { count: 4, mult: 80 },
@@ -125,7 +125,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'watergun',
       name: 'Water Blaster',
-      image: '/assets/lucky-duck/watergun.png',
+      image: '/assets/lucky-duck/watergun.webp',
       payouts: [
         { count: 5, mult: 200 },
         { count: 4, mult: 40 },
@@ -136,7 +136,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'unicorn',
       name: 'Unicorn Float',
-      image: '/assets/lucky-duck/unicorn.png',
+      image: '/assets/lucky-duck/unicorn.webp',
       payouts: [
         { count: 5, mult: 160 },
         { count: 4, mult: 30 },
@@ -147,7 +147,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'mask',
       name: 'Diving Mask',
-      image: '/assets/lucky-duck/mask.png',
+      image: '/assets/lucky-duck/mask.webp',
       payouts: [
         { count: 5, mult: 100 },
         { count: 4, mult: 20 },
@@ -158,7 +158,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'surfboard',
       name: 'Surfboard',
-      image: '/assets/lucky-duck/surfboard.png',
+      image: '/assets/lucky-duck/surfboard.webp',
       payouts: [
         { count: 5, mult: 60 },
         { count: 4, mult: 15 },
@@ -169,7 +169,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'bikini',
       name: 'Turquoise Bikini',
-      image: '/assets/lucky-duck/bikini.png',
+      image: '/assets/lucky-duck/bikini.webp',
       payouts: [
         { count: 5, mult: 40 },
         { count: 4, mult: 10 },
@@ -180,7 +180,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'cocktail',
       name: 'Tropical Cocktail',
-      image: '/assets/lucky-duck/cocktail.png',
+      image: '/assets/lucky-duck/cocktail.webp',
       payouts: [
         { count: 5, mult: 20 },
         { count: 4, mult: 5 },

@@ -1,4 +1,4 @@
-<div class="relative w-screen h-[100dvh] overflow-hidden bg-black select-none font-casino flex flex-col justify-between items-center text-white">
+﻿<div class="relative w-screen h-[100dvh] overflow-hidden bg-black select-none font-casino flex flex-col justify-between items-center text-white">
 
   <app-game-back-button gameCode="DARKCASTLE"></app-game-back-button>
   <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="DARKCASTLE" gameName="Dark Castle"
@@ -34,7 +34,7 @@
 
   <!-- User's Custom Castle Background (bg_castle.png) -->
   <div class="absolute inset-0 bg-cover bg-center pointer-events-none"
-       style="background-image: url('assets/frame/bg_castle.png');">
+       style="background-image: url('assets/frame/bg_castle.webp');">
   </div>
 
   <!-- Ambient Blue Fog -->
@@ -48,7 +48,7 @@
 
       <!-- LEFT JACKPOT CAPSULE: GRAND & MAJOR -->
       <div class="top-bar-wing-left flex items-center gap-0.5 sm:gap-2 px-1 sm:px-3 py-0.5 rounded-r-full shadow-xl min-w-0 max-w-[49.5%] shrink ml-[92px]">
-        <img src="assets/ui/orb_triple.png" alt="Orbs" class="h-3.5 sm:h-5 md:h-6 w-auto shrink-0 object-contain jp-orb-glow select-none pointer-events-none">
+        <img src="assets/ui/orb_triple.webp" alt="Orbs" class="h-3.5 sm:h-5 md:h-6 w-auto shrink-0 object-contain jp-orb-glow select-none pointer-events-none">
 
         <div class="flex items-center rounded-full overflow-hidden border-[1.5px] sm:border-[2px] border-[#ffd700] shadow-[0_0_16px_rgba(255,215,0,0.55)] min-w-0">
           <!-- GRAND -->
@@ -63,12 +63,12 @@
           </div>
         </div>
 
-        <img src="assets/ui/orb_triple.png" alt="Orbs" class="h-3.5 sm:h-5 md:h-6 w-auto shrink-0 object-contain jp-orb-glow select-none pointer-events-none">
+        <img src="assets/ui/orb_triple.webp" alt="Orbs" class="h-3.5 sm:h-5 md:h-6 w-auto shrink-0 object-contain jp-orb-glow select-none pointer-events-none">
       </div>
 
       <!-- RIGHT JACKPOT CAPSULE: MINOR & MINI -->
       <div class="top-bar-wing-right flex items-center justify-end gap-0.5 sm:gap-2 px-1 sm:px-3 py-0.5 rounded-l-full shadow-xl min-w-0 max-w-[49.5%] shrink">
-        <img src="assets/ui/orb_triple.png" alt="Orbs" class="h-3.5 sm:h-5 md:h-6 w-auto shrink-0 object-contain jp-orb-glow select-none pointer-events-none">
+        <img src="assets/ui/orb_triple.webp" alt="Orbs" class="h-3.5 sm:h-5 md:h-6 w-auto shrink-0 object-contain jp-orb-glow select-none pointer-events-none">
 
         <div class="flex items-center rounded-full overflow-hidden border-[1.5px] sm:border-[2px] border-[#facc15] shadow-[0_0_16px_rgba(250,204,21,0.45)] min-w-0">
           <!-- MINOR -->
@@ -83,7 +83,7 @@
           </div>
         </div>
 
-        <img src="assets/ui/orb_triple.png" alt="Orbs" class="h-3.5 sm:h-5 md:h-6 w-auto shrink-0 object-contain jp-orb-glow select-none pointer-events-none">
+        <img src="assets/ui/orb_triple.webp" alt="Orbs" class="h-3.5 sm:h-5 md:h-6 w-auto shrink-0 object-contain jp-orb-glow select-none pointer-events-none">
       </div>
 
     </div>
@@ -126,7 +126,7 @@
                   @for (symId of reelStrips()[colIdx]; track $index) {
                     @let sym = SYMBOLS[symId];
                     <div class="w-full h-[25%] shrink-0 flex items-center justify-center p-0.5 blur-motion">
-                      <img [src]="sym?.img || 'assets/symbols/vampire_male.png'"
+                      <img [src]="sym?.img || 'assets/symbols/vampire_male.webp'"
                            [alt]="sym?.name || symId"
                            class="w-[92%] h-[92%] object-contain filter drop-shadow">
                     </div>
@@ -144,7 +144,7 @@
                     <div class="relative w-full h-[25%] flex items-center justify-center p-0.5 symbol-cell"
                          [class.winning-symbol]="isHighlight">
 
-                      <img [src]="sym?.img || 'assets/symbols/vampire_male.png'"
+                      <img [src]="sym?.img || 'assets/symbols/vampire_male.webp'"
                            [alt]="sym?.name || symId"
                            class="w-[94%] h-[94%] object-contain rounded-md filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] transition-transform duration-200"
                            [class.scale-105]="isHighlight"
@@ -223,7 +223,7 @@
       </div>
 
       <!-- B. USER'S EXACT SLOT FRAME (slotframe.png) -->
-      <img src="assets/frame/slotframe.png"
+      <img src="assets/frame/slotframe.webp"
            alt="Dark Castle Slot Frame"
            class="relative z-20 w-full h-full pointer-events-none object-fill select-none">
 
@@ -369,19 +369,19 @@
             <h3 class="font-gothic text-amber-300 font-bold text-xs sm:text-sm border-b border-stone-800 pb-1 mb-2">SPECIAL SYMBOLS</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div class="bg-stone-900/80 border border-stone-700 rounded-lg p-2.5 flex flex-col items-center text-center">
-                <img src="assets/symbols/wild.png" alt="Wild" class="w-14 h-14 object-contain mb-1">
+                <img src="assets/symbols/wild.webp" alt="Wild" class="w-14 h-14 object-contain mb-1">
                 <h4 class="font-bold text-rose-400">WILD</h4>
                 <div class="text-[10px] text-amber-300 my-0.5 font-mono">6: 500 | 5: 200 | 4: 50 | 3: 20</div>
                 <p class="text-[9px] text-gray-400">Appears on all reels and substitutes for all symbols except Scatter.</p>
               </div>
               <div class="bg-stone-900/80 border border-stone-700 rounded-lg p-2.5 flex flex-col items-center text-center">
-                <img src="assets/symbols/bonus.png" alt="Bonus" class="w-14 h-14 object-contain mb-1">
+                <img src="assets/symbols/bonus.webp" alt="Bonus" class="w-14 h-14 object-contain mb-1">
                 <h4 class="font-bold text-amber-400">BONUS CHEST</h4>
                 <div class="text-[10px] text-amber-300 my-0.5 font-mono">6: 50 | 5: 10 | 4: 5 | 3: 1</div>
                 <p class="text-[9px] text-gray-400">3 Bonus Symbols anywhere triggers Vampire's Secret Bonus Game.</p>
               </div>
               <div class="bg-stone-900/80 border border-stone-700 rounded-lg p-2.5 flex flex-col items-center text-center">
-                <img src="assets/symbols/scatter.png" alt="Scatter" class="w-14 h-14 object-contain mb-1">
+                <img src="assets/symbols/scatter.webp" alt="Scatter" class="w-14 h-14 object-contain mb-1">
                 <h4 class="font-bold text-cyan-400">SCATTER CASTLE</h4>
                 <div class="text-[10px] text-amber-300 my-0.5 font-mono">6: 200 | 5: 50 | 4: 10 | 3: 2</div>
                 <p class="text-[9px] text-gray-400">3 Scatters anywhere triggers Darkest Hour Free Game (10 Free Spins).</p>

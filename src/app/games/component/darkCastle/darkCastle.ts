@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild, signal, computed, inject } from '@angular/core';
+﻿import { Component, OnInit, OnDestroy, ViewChild, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
@@ -157,7 +157,7 @@ export class DarkCastleComponent implements OnInit, OnDestroy {
     wild: {
       id: 'wild',
       name: 'Wild Lips',
-      img: 'assets/symbols/wild.png',
+      img: 'assets/symbols/wild.webp',
       color: '#ff0055',
       isSpecial: true,
       payouts: [0, 0, 0, 20, 50, 200, 500]
@@ -165,7 +165,7 @@ export class DarkCastleComponent implements OnInit, OnDestroy {
     bonus: {
       id: 'bonus',
       name: 'Secret Bonus',
-      img: 'assets/symbols/bonus.png',
+      img: 'assets/symbols/bonus.webp',
       color: '#eab308',
       isSpecial: true,
       payouts: [0, 0, 0, 1, 5, 10, 50]
@@ -173,7 +173,7 @@ export class DarkCastleComponent implements OnInit, OnDestroy {
     scatter: {
       id: 'scatter',
       name: 'Dark Castle Scatter',
-      img: 'assets/symbols/scatter.png',
+      img: 'assets/symbols/scatter.webp',
       color: '#38bdf8',
       isSpecial: true,
       payouts: [0, 0, 0, 2, 10, 50, 200]
@@ -181,77 +181,77 @@ export class DarkCastleComponent implements OnInit, OnDestroy {
     vampire_female: {
       id: 'vampire_female',
       name: 'Vampire Countess',
-      img: 'assets/symbols/vampire_female.png',
+      img: 'assets/symbols/vampire_female.webp',
       color: '#e11d48',
       payouts: [0, 0, 0, 15, 40, 100, 400]
     },
     vampire_male: {
       id: 'vampire_male',
       name: 'Vampire Count',
-      img: 'assets/symbols/vampire_male.png',
+      img: 'assets/symbols/vampire_male.webp',
       color: '#8b5cf6',
       payouts: [0, 0, 0, 15, 40, 80, 300]
     },
     werewolf: {
       id: 'werewolf',
       name: 'Snarling Werewolf',
-      img: 'assets/symbols/werewolf.png',
+      img: 'assets/symbols/werewolf.webp',
       color: '#64748b',
       payouts: [0, 0, 0, 10, 20, 60, 250]
     },
     raven: {
       id: 'raven',
       name: 'Night Raven',
-      img: 'assets/symbols/raven.png',
+      img: 'assets/symbols/raven.webp',
       color: '#0284c7',
       payouts: [0, 0, 0, 10, 20, 60, 250]
     },
     rat: {
       id: 'rat',
       name: 'Demon Rat',
-      img: 'assets/symbols/rat.png',
+      img: 'assets/symbols/rat.webp',
       color: '#d97706',
       payouts: [0, 0, 0, 10, 20, 60, 250]
     },
     chalice: {
       id: 'chalice',
       name: 'Blood Chalice',
-      img: 'assets/symbols/chalice.png',
+      img: 'assets/symbols/chalice.webp',
       color: '#dc2626',
       payouts: [0, 0, 0, 5, 10, 40, 200]
     },
     dagger: {
       id: 'dagger',
       name: 'Athame Dagger',
-      img: 'assets/symbols/dagger.png',
+      img: 'assets/symbols/dagger.webp',
       color: '#06b6d4',
       payouts: [0, 0, 0, 5, 10, 40, 200]
     },
     demon: {
       id: 'demon',
       name: 'Demon Horned Mask',
-      img: 'assets/symbols/demon.png',
+      img: 'assets/symbols/demon.webp',
       color: '#9333ea',
       payouts: [0, 0, 0, 5, 10, 40, 200]
     },
     heart: {
       id: 'heart',
       name: 'Amber Heart Locket',
-      img: 'assets/symbols/heart.png',
+      img: 'assets/symbols/heart.webp',
       color: '#f59e0b',
       payouts: [0, 0, 0, 5, 10, 30, 150]
     },
     candles: {
       id: 'candles',
       name: 'Silver Candelabra',
-      img: 'assets/symbols/candles.png',
+      img: 'assets/symbols/candles.webp',
       color: '#cbd5e1',
       payouts: [0, 0, 0, 5, 10, 30, 150]
     },
     ring: {
       id: 'ring',
       name: 'Emerald Ring',
-      img: 'assets/symbols/ring.png',
+      img: 'assets/symbols/ring.webp',
       color: '#10b981',
       payouts: [0, 0, 0, 5, 10, 30, 150]
     }

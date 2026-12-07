@@ -1,4 +1,4 @@
-<!-- MAIN GAME CONTAINER -->
+﻿<!-- MAIN GAME CONTAINER -->
 <div class="luxury-feast-root relative w-screen h-dvh max-h-dvh overflow-hidden flex flex-col justify-between select-none">
 
   <app-game-back-button gameCode="LUXURYFEAST"></app-game-back-button>
@@ -17,7 +17,7 @@
   <!-- ==================== AUTHENTIC BACKGROUND SCENE ==================== -->
   <div class="inset-0 absolute pointer-events-none z-0 overflow-hidden">
     <!-- Real extracted luxury dining room wall, curtains & autumn tablecloth -->
-    <img src="/assets/bg_room.jpg"
+    <img src="/assets/bg_room.webp"
          alt=""
          class="w-full h-full object-cover object-center scale-[1.01] brightness-95" />
     <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/35"></div>
@@ -65,7 +65,7 @@
 
     <!-- Center Turkey Cloche with Overlaid Luxury Feast Logo -->
     <div class="relative flex flex-col items-center w-[40%] -mb-1 z-20" [class.cloche-shake]="turkeyExcited">
-      <img src="/assets/cloche.png" alt="Roasted Turkey Cloche" class="w-24 h-20 sm:w-28 sm:h-24 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.8)]" />
+      <img src="/assets/cloche.webp" alt="Roasted Turkey Cloche" class="w-24 h-20 sm:w-28 sm:h-24 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.8)]" />
       <img src="https://gamelogoo.pages.dev/LuxuryFeast_logo.png" alt="Luxury Feast Hold and Win" class="w-28 sm:w-32 -mt-7 sm:-mt-8 object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.85)]" />
     </div>
 
@@ -100,7 +100,7 @@
         <!-- Roasted Turkey in Glass Cloche -->
         <div class="w-44 xl:w-48 h-40 xl:h-44 relative flex items-center justify-center"
              [class.cloche-shake]="turkeyExcited">
-          <img src="/assets/cloche.png" alt="Roasted Turkey Cloche" class="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]" />
+          <img src="/assets/cloche.webp" alt="Roasted Turkey Cloche" class="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]" />
         </div>
       </div>
 
@@ -326,8 +326,8 @@
             class="text-white font-bold text-sm bg-transparent text-right outline-none w-16 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
         </div>
         <div class="flex flex-col gap-1">
-          <button (click)="increaseBet()" class="text-white hover:text-amber-300 leading-none text-[10px] p-0.5">▲</button>
-          <button (click)="decreaseBet()" class="text-white hover:text-amber-300 leading-none text-[10px] p-0.5">▼</button>
+          <button (click)="increaseBet()" class="text-white hover:text-amber-300 leading-none text-[10px] p-0.5">â–²</button>
+          <button (click)="decreaseBet()" class="text-white hover:text-amber-300 leading-none text-[10px] p-0.5">â–¼</button>
         </div>
       </div>
     </div>
@@ -426,10 +426,10 @@
         <div class="flex flex-col gap-1">
           <button (click)="increaseBet()"
                   [disabled]="isSpinning || inHoldAndWin"
-                  class="text-white/85 hover:text-amber-300 text-xs leading-none cursor-pointer disabled:opacity-40">▲</button>
+                  class="text-white/85 hover:text-amber-300 text-xs leading-none cursor-pointer disabled:opacity-40">â–²</button>
           <button (click)="decreaseBet()"
                   [disabled]="isSpinning || inHoldAndWin"
-                  class="text-white/85 hover:text-amber-300 text-xs leading-none cursor-pointer disabled:opacity-40">▼</button>
+                  class="text-white/85 hover:text-amber-300 text-xs leading-none cursor-pointer disabled:opacity-40">â–¼</button>
         </div>
       </div>
     </div>
@@ -487,7 +487,7 @@
        class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
     <div class="max-w-md w-full rounded-2xl bg-gradient-to-b from-[#5e0b0b] via-[#380404] to-[#1c0202] border-4 border-amber-400 p-6 text-center shadow-[0_0_50px_rgba(255,190,0,0.5)]">
       <div class="w-32 h-28 mx-auto -mt-14 mb-2 flex items-center justify-center">
-        <img src="/assets/cloche.png" alt="Roasted Turkey Cloche" class="w-full h-full object-contain drop-shadow-xl" />
+        <img src="/assets/cloche.webp" alt="Roasted Turkey Cloche" class="w-full h-full object-contain drop-shadow-xl" />
       </div>
       <h2 class="text-2xl lg:text-3xl font-black text-amber-300 tracking-wider mb-2" style="font-family: 'Cinzel', serif;">
         {{ holdAndWinIntro ? 'HOLD AND WIN BONUS!' : 'BONUS COMPLETE!' }}
@@ -594,10 +594,10 @@
          (click)="$event.stopPropagation()">
       <div class="flex items-center justify-between border-b border-amber-500/30 pb-3 mb-4">
         <h2 class="text-xl lg:text-2xl font-black text-amber-300" style="font-family: 'Cinzel', serif;">
-          LUXURY FEAST HOLD &amp; WIN — PAYTABLE
+          LUXURY FEAST HOLD &amp; WIN â€” PAYTABLE
         </h2>
         <button (click)="showInfoModal = false"
-                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold cursor-pointer">✕</button>
+                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold cursor-pointer">âœ•</button>
       </div>
 
       <!-- Jackpots Summary -->
@@ -686,9 +686,9 @@
 
       <div class="bg-black/35 p-4 rounded-xl border border-amber-400/30 text-xs text-amber-100/90 space-y-1.5">
         <div class="text-amber-300 font-black text-sm">HOLD AND WIN BONUS RULES</div>
-        <p>• Landing 6 or more <strong>Golden Bell</strong> symbols anywhere on the 5×4 grid triggers the Hold and Win Bonus Game (or the Roasted Turkey Cloche can randomly award extra Bells!).</p>
-        <p>• Choose between <strong>20, 40, 60, 80, or 100 Paylines</strong> using the circular Line buttons.</p>
-        <p>• All line wins pay from left to right on adjacent reels starting from Reel 1, except Scatter which pays anywhere.</p>
+        <p>â€¢ Landing 6 or more <strong>Golden Bell</strong> symbols anywhere on the 5Ã—4 grid triggers the Hold and Win Bonus Game (or the Roasted Turkey Cloche can randomly award extra Bells!).</p>
+        <p>â€¢ Choose between <strong>20, 40, 60, 80, or 100 Paylines</strong> using the circular Line buttons.</p>
+        <p>â€¢ All line wins pay from left to right on adjacent reels starting from Reel 1, except Scatter which pays anywhere.</p>
       </div>
     </div>
   </div>
@@ -698,7 +698,7 @@
        (click)="closeWinCelebration()"
        class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex flex-col items-center justify-center p-4 cursor-pointer animate-fade-in">
     <div class="w-40 h-36 mb-2 cloche-shake flex items-center justify-center">
-      <img src="/assets/cloche.png" alt="Roasted Turkey Cloche" class="w-full h-full object-contain drop-shadow-2xl" />
+      <img src="/assets/cloche.webp" alt="Roasted Turkey Cloche" class="w-full h-full object-contain drop-shadow-2xl" />
     </div>
     <div class="text-3xl lg:text-5xl font-black text-amber-300 tracking-wider drop-shadow-[0_4px_20px_rgba(255,215,0,0.8)] mb-2"
          style="font-family: 'Cinzel', serif;">
@@ -721,13 +721,13 @@
     <!-- GOLDEN BELL BONUS SYMBOL (Uses exact original bell images for 6, 12, 18, 30, 600, or clean bell + value overlay) -->
     <div *ngSwitchCase="'bell'" class="relative w-full h-full flex items-center justify-center p-0.5">
       <ng-container [ngSwitch]="bellValue">
-        <img *ngSwitchCase="6" src="/assets/bell_6.png" alt="Bell 6.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
-        <img *ngSwitchCase="12" src="/assets/bell_12.png" alt="Bell 12.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
-        <img *ngSwitchCase="18" src="/assets/bell_18.png" alt="Bell 18.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
-        <img *ngSwitchCase="30" src="/assets/bell_30.png" alt="Bell 30.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
-        <img *ngSwitchCase="600" src="/assets/bell_600.png" alt="Bell 600.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
+        <img *ngSwitchCase="6" src="/assets/bell_6.webp" alt="Bell 6.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
+        <img *ngSwitchCase="12" src="/assets/bell_12.webp" alt="Bell 12.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
+        <img *ngSwitchCase="18" src="/assets/bell_18.webp" alt="Bell 18.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
+        <img *ngSwitchCase="30" src="/assets/bell_30.webp" alt="Bell 30.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
+        <img *ngSwitchCase="600" src="/assets/bell_600.webp" alt="Bell 600.00" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
         <div *ngSwitchDefault class="relative w-full h-full flex items-center justify-center">
-          <img src="/assets/bell_clean.png" alt="Bell" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
+          <img src="/assets/bell_clean.webp" alt="Bell" class="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]" />
           <span class="bell-value-text absolute inset-x-0 text-center font-black text-white tracking-tight leading-none pointer-events-none"
                 [class.text-sm]="(bellValue || 0) >= 1000"
                 [class.lg:text-lg]="(bellValue || 0) >= 1000"
@@ -741,33 +741,35 @@
 
     <!-- BRANDY / COGNAC GLASS WITH ACORN & OAK LEAF -->
     <div *ngSwitchCase="'brandy'" class="w-full h-full flex items-center justify-center p-1">
-      <img src="/assets/brandy.png" alt="Brandy" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
+      <img src="/assets/brandy.webp" alt="Brandy" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
     </div>
 
     <!-- PUMPKIN PIE SLICE WITH CRANBERRIES -->
     <div *ngSwitchCase="'pie'" class="w-full h-full flex items-center justify-center p-1">
-      <img src="/assets/pie.png" alt="Pumpkin Pie" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
+      <img src="/assets/pie.webp" alt="Pumpkin Pie" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
     </div>
 
     <!-- CRANBERRY JAM JAR -->
     <div *ngSwitchCase="'jam'" class="w-full h-full flex items-center justify-center p-1">
-      <img src="/assets/jam.png" alt="Cranberry Jam" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
+      <img src="/assets/jam.webp" alt="Cranberry Jam" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
     </div>
 
     <!-- CORNUCOPIA (HORN OF PLENTY) -->
     <div *ngSwitchCase="'cornucopia'" class="w-full h-full flex items-center justify-center p-1">
-      <img src="/assets/cornucopia.png" alt="Cornucopia" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
+      <img src="/assets/cornucopia.webp" alt="Cornucopia" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
     </div>
 
     <!-- SCATTER PILGRIM TURKEY -->
     <div *ngSwitchCase="'scatter'" class="w-full h-full flex items-center justify-center p-0.5">
-      <img src="/assets/scatter.png" alt="Scatter" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
+      <img src="/assets/scatter.webp" alt="Scatter" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
     </div>
 
     <!-- ROYAL LETTERS: A, K, Q, J -->
     <div *ngSwitchDefault class="w-full h-full flex items-center justify-center p-2">
-      <img [src]="'/assets/' + id + '.png'" [alt]="id" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
+      <img [src]="'/assets/' + id + '.webp'" [alt]="id" class="w-full h-full object-contain drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)]" />
     </div>
 
   </ng-container>
 </ng-template>
+
+

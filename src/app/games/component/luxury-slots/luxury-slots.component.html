@@ -1,4 +1,4 @@
-<div class="relative w-screen h-screen overflow-hidden flex flex-col justify-between font-sans select-none bg-slate-950">
+﻿<div class="relative w-screen h-screen overflow-hidden flex flex-col justify-between font-sans select-none bg-slate-950">
 
   <app-game-back-button gameCode="LUXURYSLOTS"></app-game-back-button>
   <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="LUXURYSLOTS" gameName="Luxury Slots"
@@ -18,7 +18,7 @@
   <!-- ======================================================== -->
   <!-- 0.1 MOBILE PORTRAIT ROTATE BLOCKER OVERLAY               -->
   <!-- ======================================================== -->
-  <div class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-lg flex flex-col items-center justify-center p-6 text-center portrait:flex landscape:hidden">
+  <div class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-lg hidden portrait:flex flex-col items-center justify-center p-6 text-center">
     <div class="relative w-20 h-20 mb-6 flex items-center justify-center">
       <div class="w-12 h-20 border-4 border-amber-400 rounded-2xl animate-spin duration-1000 flex items-center justify-center">
         <div class="w-2 h-2 bg-amber-400 rounded-full mb-1"></div>
@@ -39,7 +39,7 @@
   <!-- 1. CITY SCENIC BACKGROUND (citybg)                       -->
   <!-- ======================================================== -->
   <img 
-    src="/assets/luxury-slots/citybg.png"
+    src="/assets/luxury-slots/citybg.webp"
     alt="City Background" 
     class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-0" />
 
@@ -80,7 +80,7 @@
         
         <!-- White background inside reels -->
         <img 
-          src="/assets/luxury-slots/itembg.png"
+          src="/assets/luxury-slots/itembg.webp"
           alt="Items Background" 
           class="absolute inset-0 w-full h-full object-fill pointer-events-none select-none z-0" />
 
@@ -161,7 +161,7 @@
 
       <!-- CASINO FRAME ON TOP -->
       <img
-        src="/assets/luxury-slots/frame.png"
+        src="/assets/luxury-slots/frame.webp"
         alt="Arcade Frame"
         class="absolute inset-0 w-full h-full object-fill pointer-events-none z-20 drop-shadow-[0_12px_35px_rgba(0,0,0,0.85)]" />
 
@@ -321,7 +321,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <!-- Wild Feature Card -->
           <div class="bg-gradient-to-r from-blue-950/60 to-slate-900/80 border border-cyan-500/40 rounded-2xl p-3.5 flex items-center gap-3 shadow-lg">
-            <img src="/assets/luxury-slots/wild.png" alt="Double Diamond Wild" class="w-14 h-14 object-contain filter drop-shadow-[0_0_8px_rgba(56,189,248,0.6)]" />
+            <img src="/assets/luxury-slots/wild.webp" alt="Double Diamond Wild" class="w-14 h-14 object-contain filter drop-shadow-[0_0_8px_rgba(56,189,248,0.6)]" />
             <div class="text-xs">
               <div class="font-black text-cyan-300 uppercase tracking-wider text-sm flex items-center gap-1">
                 <span>DOUBLE DIAMOND WILD</span>
@@ -334,7 +334,7 @@
 
           <!-- Scatter Feature Card -->
           <div class="bg-gradient-to-r from-amber-950/60 to-slate-900/80 border border-yellow-500/40 rounded-2xl p-3.5 flex items-center gap-3 shadow-lg">
-            <img src="/assets/luxury-slots/coin.png" alt="Liberty Medallion Scatter" class="w-14 h-14 object-contain filter drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]" />
+            <img src="/assets/luxury-slots/coin.webp" alt="Liberty Medallion Scatter" class="w-14 h-14 object-contain filter drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]" />
             <div class="text-xs">
               <div class="font-black text-yellow-300 uppercase tracking-wider text-sm flex items-center gap-1">
                 <span>LIBERTY MEDALLION SCATTER</span>
@@ -395,7 +395,7 @@
   <!-- FREE SPINS TRIGGER MODAL -->
   <div *ngIf="showFreeSpinsTriggerModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in">
     <div class="w-full max-w-md bg-gradient-to-b from-sky-950 via-slate-900 to-amber-950 border-4 border-yellow-400 rounded-3xl p-6 text-center shadow-2xl flex flex-col items-center gap-4">
-      <img src="/assets/luxury-slots/coin.png" alt="Liberty Medallion" class="w-24 h-24 object-contain animate-bounce filter drop-shadow-[0_0_20px_rgba(250,204,21,0.8)]" />
+      <img src="/assets/luxury-slots/coin.webp" alt="Liberty Medallion" class="w-24 h-24 object-contain animate-bounce filter drop-shadow-[0_0_20px_rgba(250,204,21,0.8)]" />
       <h2 class="text-3xl font-black bg-gradient-to-r from-yellow-200 to-yellow-500 bg-clip-text text-transparent">
         LUXURY BONUS!
       </h2>

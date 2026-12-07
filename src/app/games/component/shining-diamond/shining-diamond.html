@@ -1,4 +1,4 @@
-<!-- Mobile Portrait / Tilt Device Guard -->
+﻿<!-- Mobile Portrait / Tilt Device Guard -->
 @if (isPortrait() && !forceLandscapePreview()) {
   <div class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#050716] via-[#10072b] to-[#04010d] text-white p-6 text-center select-none overflow-hidden">
     <div class="absolute -top-20 -left-20 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -9,7 +9,7 @@
       <div class="phone-tilt-anim w-20 h-36 border-4 border-amber-400 rounded-2xl bg-indigo-950/80 shadow-[0_0_30px_rgba(245,158,11,0.5)] flex items-center justify-center relative">
         <div class="absolute top-1.5 w-6 h-1 bg-amber-400/60 rounded-full"></div>
         <div class="absolute bottom-1.5 w-8 h-1 bg-amber-400/60 rounded-full"></div>
-        <img src="/assets/shining-diamond/diamond.png" alt="Diamond" class="w-10 h-10 object-contain animate-bounce" />
+        <img src="/assets/shining-diamond/diamond.webp" alt="Diamond" class="w-10 h-10 object-contain animate-bounce" />
       </div>
       <svg class="absolute -right-2 -bottom-2 w-14 h-14 text-amber-400 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -409,19 +409,19 @@
           <div class="space-y-4">
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
               @for (entry of [
-                { name: 'WILD', img: '/assets/shining-diamond/wild.png', p5: 500, p4: 100, p3: 25 },
-                { name: 'Brilliant Diamond', img: '/assets/shining-diamond/diamond.png', p5: 300, p4: 75, p3: 25 },
-                { name: 'Ruby Heart', img: '/assets/shining-diamond/bonus.png', p5: 300, p4: 75, p3: 25 },
-                { name: 'Pink Lady', img: '/assets/shining-diamond/girl.png', p5: 250, p4: 50, p3: 20 },
-                { name: 'Gentleman', img: '/assets/shining-diamond/men.png', p5: 200, p4: 40, p3: 20 },
-                { name: 'Cruise Ship', img: '/assets/shining-diamond/ship.png', p5: 150, p4: 25, p3: 10 },
-                { name: 'Luxury Car', img: '/assets/shining-diamond/car.png', p5: 150, p4: 25, p3: 10 },
-                { name: 'Gold Watch', img: '/assets/shining-diamond/watch.png', p5: 100, p4: 20, p3: 10 },
-                { name: 'Diamond Ring', img: '/assets/shining-diamond/ring.png', p5: 100, p4: 20, p3: 10 },
-                { name: 'Spade Suit', img: '/assets/shining-diamond/spade.png', p5: 50, p4: 15, p3: 5 },
-                { name: 'Diamond Suit', img: '/assets/shining-diamond/blue.png', p5: 50, p4: 15, p3: 5 },
-                { name: 'Heart Suit', img: '/assets/shining-diamond/red.png', p5: 50, p4: 15, p3: 5 },
-                { name: 'Club Suit', img: '/assets/shining-diamond/green.png', p5: 50, p4: 15, p3: 5 }
+                { name: 'WILD', img: '/assets/shining-diamond/wild.webp', p5: 500, p4: 100, p3: 25 },
+                { name: 'Brilliant Diamond', img: '/assets/shining-diamond/diamond.webp', p5: 300, p4: 75, p3: 25 },
+                { name: 'Ruby Heart', img: '/assets/shining-diamond/bonus.webp', p5: 300, p4: 75, p3: 25 },
+                { name: 'Pink Lady', img: '/assets/shining-diamond/girl.webp', p5: 250, p4: 50, p3: 20 },
+                { name: 'Gentleman', img: '/assets/shining-diamond/men.webp', p5: 200, p4: 40, p3: 20 },
+                { name: 'Cruise Ship', img: '/assets/shining-diamond/ship.webp', p5: 150, p4: 25, p3: 10 },
+                { name: 'Luxury Car', img: '/assets/shining-diamond/car.webp', p5: 150, p4: 25, p3: 10 },
+                { name: 'Gold Watch', img: '/assets/shining-diamond/watch.webp', p5: 100, p4: 20, p3: 10 },
+                { name: 'Diamond Ring', img: '/assets/shining-diamond/ring.webp', p5: 100, p4: 20, p3: 10 },
+                { name: 'Spade Suit', img: '/assets/shining-diamond/spade.webp', p5: 50, p4: 15, p3: 5 },
+                { name: 'Diamond Suit', img: '/assets/shining-diamond/blue.webp', p5: 50, p4: 15, p3: 5 },
+                { name: 'Heart Suit', img: '/assets/shining-diamond/red.webp', p5: 50, p4: 15, p3: 5 },
+                { name: 'Club Suit', img: '/assets/shining-diamond/green.webp', p5: 50, p4: 15, p3: 5 }
               ]; track entry.name) {
                 <div class="p-2 rounded bg-black/40 border border-indigo-900/60 flex items-center justify-between">
                   <div class="flex items-center gap-1.5">

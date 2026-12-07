@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, HostListener, ChangeDetectorRef, ViewChild, inject } from '@angular/core';
+﻿import { Component, OnInit, OnDestroy, HostListener, ChangeDetectorRef, ViewChild, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Subject, takeUntil } from 'rxjs';
 import { GameEngineApiService } from '../../../Services/game-engine-api.service';
@@ -70,24 +70,24 @@ export class AppComponent implements OnInit, OnDestroy {
   private pendingBalance = 0;
 
   readonly SYMBOL_IMAGES: Record<SymbolId, string> = {
-    wild: '/assets/luxury-slots/wild.png',
-    coin: '/assets/luxury-slots/coin.png',
-    jet: '/assets/luxury-slots/jet.png',
-    yacht: '/assets/luxury-slots/yacht.png',
-    car: '/assets/luxury-slots/car.png',
-    ring: '/assets/luxury-slots/ring.png',
-    cash: '/assets/luxury-slots/cash.png',
-    watch: '/assets/luxury-slots/watch.png',
-    goldbars: '/assets/luxury-slots/goldbars.png',
-    silver: '/assets/luxury-slots/silver.png',
-    goldingot: '/assets/luxury-slots/goldingot.png'
+    wild: '/assets/luxury-slots/wild.webp',
+    coin: '/assets/luxury-slots/coin.webp',
+    jet: '/assets/luxury-slots/jet.webp',
+    yacht: '/assets/luxury-slots/yacht.webp',
+    car: '/assets/luxury-slots/car.webp',
+    ring: '/assets/luxury-slots/ring.webp',
+    cash: '/assets/luxury-slots/cash.webp',
+    watch: '/assets/luxury-slots/watch.webp',
+    goldbars: '/assets/luxury-slots/goldbars.webp',
+    silver: '/assets/luxury-slots/silver.webp',
+    goldingot: '/assets/luxury-slots/goldingot.webp'
   };
 
   readonly SYMBOLS_CATALOG: SymbolMeta[] = [
     {
       id: 'wild',
       name: 'Double Diamond WILD',
-      image: '/assets/luxury-slots/wild.png',
+      image: '/assets/luxury-slots/wild.webp',
       payouts: [],
       isSpecial: true,
       description: 'Appears on reels 2, 3, 4 only. Substitutes & Doubles Pay (2x)!'
@@ -95,7 +95,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'coin',
       name: 'Liberty Medallion SCATTER',
-      image: '/assets/luxury-slots/coin.png',
+      image: '/assets/luxury-slots/coin.webp',
       payouts: [
         { count: 5, mult: 100 },
         { count: 4, mult: 15 },
@@ -107,7 +107,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'jet',
       name: 'Luxury Jetliner',
-      image: '/assets/luxury-slots/jet.png',
+      image: '/assets/luxury-slots/jet.webp',
       payouts: [
         { count: 5, mult: 5000 },
         { count: 4, mult: 500 },
@@ -118,7 +118,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'yacht',
       name: 'Luxury Yacht',
-      image: '/assets/luxury-slots/yacht.png',
+      image: '/assets/luxury-slots/yacht.webp',
       payouts: [
         { count: 5, mult: 1000 },
         { count: 4, mult: 200 },
@@ -129,7 +129,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'car',
       name: 'Luxury Sedan',
-      image: '/assets/luxury-slots/car.png',
+      image: '/assets/luxury-slots/car.webp',
       payouts: [
         { count: 5, mult: 500 },
         { count: 4, mult: 100 },
@@ -139,7 +139,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'ring',
       name: 'Diamond Ring',
-      image: '/assets/luxury-slots/ring.png',
+      image: '/assets/luxury-slots/ring.webp',
       payouts: [
         { count: 5, mult: 200 },
         { count: 4, mult: 75 },
@@ -149,7 +149,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'cash',
       name: 'Dollar Bundle',
-      image: '/assets/luxury-slots/cash.png',
+      image: '/assets/luxury-slots/cash.webp',
       payouts: [
         { count: 5, mult: 200 },
         { count: 4, mult: 50 },
@@ -159,7 +159,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'watch',
       name: 'Golden Chronograph',
-      image: '/assets/luxury-slots/watch.png',
+      image: '/assets/luxury-slots/watch.webp',
       payouts: [
         { count: 5, mult: 150 },
         { count: 4, mult: 30 },
@@ -169,7 +169,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'goldbars',
       name: 'Stacked Gold Bars',
-      image: '/assets/luxury-slots/goldbars.png',
+      image: '/assets/luxury-slots/goldbars.webp',
       payouts: [
         { count: 5, mult: 150 },
         { count: 4, mult: 30 },
@@ -179,7 +179,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'silver',
       name: 'Silver Bullion Bars',
-      image: '/assets/luxury-slots/silver.png',
+      image: '/assets/luxury-slots/silver.webp',
       payouts: [
         { count: 5, mult: 120 },
         { count: 4, mult: 25 },
@@ -189,7 +189,7 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       id: 'goldingot',
       name: 'Gold Ingot',
-      image: '/assets/luxury-slots/goldingot.png',
+      image: '/assets/luxury-slots/goldingot.webp',
       payouts: [
         { count: 5, mult: 100 },
         { count: 4, mult: 20 },
