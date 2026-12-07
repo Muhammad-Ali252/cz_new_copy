@@ -28,6 +28,9 @@ export class ErrorhandlingService {
     compact = true,
     autoCloseMs?: number
   ) {
+    // Never show toasts while the home page is pre-rendered at build time: a toast made
+    // there is saved into home.html and stays on screen forever (it is not a live toast).
+    if (!isPlatformBrowser(this.platformId)) return;
     this.spinner.hide();
 
     const config = {
@@ -170,6 +173,8 @@ export class ErrorhandlingService {
   }
 
   handleHttpError(error: HttpErrorResponse): void {
+    // Same as above: no toasts / token refresh during the build-time pre-render.
+    if (!isPlatformBrowser(this.platformId)) return;
     if (error.status === 401) {
       this.spinner.hide();
       this.refreshtoken();
@@ -184,6 +189,8 @@ export class ErrorhandlingService {
 
   refreshtoken() {
     const id = localStorage.getItem('userId');
+    // Not logged in: there is no token to refresh (this used to call RefreshToken?UserId=null).
+    if (!id) return;
     this.apicalling
       .GetCallWithToken('User/RefreshToken?UserId=' + id)
       .subscribe(
