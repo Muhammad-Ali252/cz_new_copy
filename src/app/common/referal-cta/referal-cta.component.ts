@@ -24,15 +24,25 @@ export class ReferalCtaComponent {
       }
  showRefralModal:boolean=false;
   buttonText = "COPY LINK";
+  codeButtonText = "COPY CODE";
 private readonly baseUrl = "https://casinoze.com/SignUp?refral=";
 get referralLink(): string {
     const code = localStorage.getItem('code') || '';
     return `${this.baseUrl}${encodeURIComponent(code)}`;
   }
+  get referralCode(): string {
+    return localStorage.getItem('code') || '';
+  }
   copyToClipboard() {
     navigator.clipboard.writeText(this.referralLink).then(() => {
       this.buttonText = "COPIED!";
       setTimeout(() => this.buttonText = "COPY LINK", 2000);
+    });
+  }
+  copyCodeToClipboard() {
+    navigator.clipboard.writeText(this.referralCode).then(() => {
+      this.codeButtonText = "COPIED!";
+      setTimeout(() => this.codeButtonText = "COPY CODE", 2000);
     });
   }
 

@@ -56,6 +56,16 @@
         </button>
       </div>
 
+      <div class="link-wrapper">
+        <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;">
+          <span style="color:var(--modal-text-muted,#94a3b8);font-size:11px;white-space:nowrap;flex-shrink:0;">Code:</span>
+          <input type="text" [value]="referralCode" readonly style="font-weight:700;letter-spacing:0.08em;font-family:monospace;" />
+        </div>
+        <button class="btn-new copy-btn-wrapper" (click)="copyCodeToClipboard()">
+          <div class="btn-new-inner">{{ codeButtonText }}</div>
+        </button>
+      </div>
+
       <div class="rules-box">
         <h3>Referral Bonus Rules:</h3>
         <p class="subtitle">Earn on Their First <span class="text-accent-color">{{refCount}} Deposits!</span></p>
