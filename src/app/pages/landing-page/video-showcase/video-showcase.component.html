@@ -13,7 +13,7 @@
       <article *ngFor="let c of cards; trackBy: trackByRole" role="listitem" class="vsc-card" [ngClass]="c.role" [attr.data-cid]="c.r.Id" (click)="c.role !== 'center' && goTo(c.idx)">
         <div class="vsc-media">
           <video #vid [attr.data-id]="c.r.Id" [attr.data-role]="c.role" [src]="c.r.VideoUrl" [muted]="isMuted(c.r.Id)"
-            playsinline loop preload="metadata" (click)="onCardClick(c, vid); $event.stopPropagation()"
+            playsinline preload="metadata" (click)="onCardClick(c, vid); $event.stopPropagation()"
             (play)="onPlay(c.r.Id)" (pause)="onPause(c.r.Id)" (ended)="onEnded(c.idx)"></video>
 
           <button *ngIf="c.role === 'center'" type="button" class="vsc-mute" (click)="toggleMute(c.r.Id, vid, $event)"

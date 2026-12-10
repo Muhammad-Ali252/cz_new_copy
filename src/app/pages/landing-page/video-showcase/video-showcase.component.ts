@@ -106,8 +106,8 @@ export class VideoShowcaseComponent implements AfterViewInit, OnDestroy {
           this.zone.run(() => {
             this.inView = inView;
             if (inView && this.state === 'idle') this.load();
-            else if (inView && this.state === 'ready') { this.playCenter(); this.startAutoSlide(); }
-            else if (!inView) { this.pauseAll(); this.stopAutoSlide(); }
+            else if (inView && this.state === 'ready') { this.playCenter(); }
+            else if (!inView) { this.pauseAll(); }
           });
         },
         { rootMargin: '150px 0px', threshold: 0.25 },
@@ -147,7 +147,7 @@ export class VideoShowcaseComponent implements AfterViewInit, OnDestroy {
     this.state = this.reviews.length ? 'ready' : 'empty';
     this.currentIndex = 0;
     this.cdr.detectChanges();
-    if (this.inView) { this.playCenter(); this.startAutoSlide(); }
+    if (this.inView) { this.playCenter(); }
   }
 
   /* ---------------- carousel ---------------- */
@@ -174,7 +174,6 @@ export class VideoShowcaseComponent implements AfterViewInit, OnDestroy {
     const before = this.captureRects();
     this.cdr.detectChanges();
     this.playCenter();
-    this.startAutoSlide();
     requestAnimationFrame(() => this.playFlip(before));
   }
 
@@ -238,10 +237,9 @@ export class VideoShowcaseComponent implements AfterViewInit, OnDestroy {
     return Number(v.dataset['id']);
   }
 
-  /// The center video finished - move on right away instead of waiting out the timer.
+  /// The center video finished - advance to the next one automatically.
   onEnded(_idx: number): void {
-    // no-op: the video loops (see template); the auto-slide timer alone decides pacing,
-    // so a short clip doesn't jump the carousel ahead of the full 7s dwell time.
+    if (this.reviews.length > 1) this.next();
   }
 
   /* ---------------- per-card controls ---------------- */
