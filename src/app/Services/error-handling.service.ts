@@ -201,9 +201,15 @@ export class ErrorhandlingService {
               location.reload();
             }
           } else {
+            // RefreshToken definitively rejected this token (e.g. JWT:Secret was rotated) -
+            // the session is dead, not a transient hiccup. Previously this branch did nothing,
+            // leaving the user stuck on a generic toast with no way back to login.
+            this.logout();
           }
         },
-        (error) => {}
+        (error) => {
+          this.logout();
+        }
       );
   }
 
