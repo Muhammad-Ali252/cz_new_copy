@@ -54,6 +54,7 @@ import { GameAvailabilityService } from './games/shared/game-availability.servic
 import { DevToolsGuardModalComponent } from './games/shared/devtools-guard/devtools-guard-modal.component';
 import { DevToolsWarningStateService } from './games/shared/devtools-guard/devtools-warning-state.service';
 import { GlobalSecurityService } from './Services/global-security.service';
+import { VersionCheckService } from './Services/version-check.service';
 import Swal from 'sweetalert2';
 
 declare let fbq: Function;
@@ -92,6 +93,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
   public pwaInstall = inject(PwaInstallService);
   private toastr = inject(ToastrService);
   private globalSecurity = inject(GlobalSecurityService);
+  private versionCheck = inject(VersionCheckService);
   public showInstallFloating: boolean = true;
 
   private isBrowser: boolean;
@@ -231,6 +233,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
   }
 
   ngOnInit(): void {
+    this.versionCheck.startChecking();
     if (this.isBrowser) {
       // Activate global developer tools block and anti-inspection protection
       this.globalSecurity.initSecurity();

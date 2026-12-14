@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "prebuild": "node scripts/increment-version.js",
     "build": "ng build",
     "postbuild": "node postbuild.js",
     "watch": "ng build --watch --configuration development",
