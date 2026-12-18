@@ -43,7 +43,7 @@
      column, center wheel, right status panel - instead of a small popup card.
      Always rendered, locked (grey wheel, disabled Spin Now) until an active
      wheel is found. -->
-<div class="promo-wheel-page-wrapper" *ngIf="inline" [class.is-locked]="!isOpen">
+<div class="promo-wheel-page-wrapper" *ngIf="inline && isOpen">
   <main class="promo-wheel-main-shell">
     <div class="promo-wheel-content">
       <!-- LEFT SECTION -->

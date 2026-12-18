@@ -187,14 +187,19 @@ export class ErrorhandlingService {
     this.refreshtoken();
   }
 
+  private isRefreshing = false;
+
   refreshtoken() {
+    if (this.isRefreshing) return;
     const id = localStorage.getItem('userId');
     // Not logged in: there is no token to refresh (this used to call RefreshToken?UserId=null).
     if (!id) return;
+    this.isRefreshing = true;
     this.apicalling
       .GetCallWithToken('User/RefreshToken?UserId=' + id)
       .subscribe(
         (response: any) => {
+          this.isRefreshing = false;
           if (response.responseCode === 200) {
             localStorage.setItem('token', response.data.token);
             if (isPlatformBrowser(this.platformId)) {
@@ -208,6 +213,7 @@ export class ErrorhandlingService {
           }
         },
         (error) => {
+          this.isRefreshing = false;
           this.logout();
         }
       );
