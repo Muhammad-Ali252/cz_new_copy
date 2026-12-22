@@ -339,6 +339,21 @@ export class GameService {
       color2: '#1E3A8A',
       color3: '#0A1F33',
       description: 'The HD sequel to classic fish hunting, with smarter creatures and epic kraken boss events.'
+    },
+    {
+      id: 10016,
+      name: 'PandaMaster',
+      image: '/Images/PandaMaster.webp',
+      coverImage: '/Images/PandaMaster.webp',
+      offer: 0,
+      buttonText: 'Add Player',
+      downloadLink: 'https://pandamaster.vip:8888/index.html',
+      provider: 'PandaMaster',
+      isHot: false,
+      bgclr: '#00dbde',
+      color2: '#00c853',
+      color3: '#0A1F33',
+      description: 'Join the Panda Master and play exciting sweepstakes games.'
     }
   ];
   constructor(

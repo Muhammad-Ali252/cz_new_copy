@@ -261,6 +261,7 @@ export class UtilsService {
     VegasLuck: 'vl',
     Gem: 'gm',
     LuckyStar: 'ls',
+    PandaMaster: 'pm',
   };
 
   removeLeadingZero(event: any) {
