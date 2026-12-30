@@ -1,228 +1,84 @@
-<div class="banner-layout-wrapper">
-  <!-- Referral Bonus Banner -->
-  <div class="px-2 sm:px-4 lg:px-0 my-3 w-full">
-    <div
-      class="referral-banner-3d relative overflow-hidden px-3 sm:px-5 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 rounded-2xl w-full"
-    >
-      <!-- Background Pattern -->
-      <div class="absolute inset-0 opacity-10 pointer-events-none">
-        <div
-          class="w-full h-full bg-[repeating-linear-gradient(-45deg,transparent_0px,transparent_18px,rgba(255,255,255,.12)_19px,transparent_20px)]"
-        ></div>
-      </div>
-
-      <!-- Left Content -->
-      <div class="relative flex items-center gap-2.5 sm:gap-4 min-w-0 w-full sm:flex-1">
-        <div
-          class="referral-icon-3d flex shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-xl border border-[#7f0d20]/50 items-center justify-center"
-        >
-          <span class="text-base sm:text-xl leading-none">🎁</span>
-        </div>
-
-        <div class="leading-tight min-w-0">
-          <ng-container *ngIf="isLoggedIn; else guestBanner">
-            <h3
-              class="font-bold uppercase tracking-wide text-[#efc090] text-xs sm:text-sm"
-            >
-              Claim Referral Bonus
-            </h3>
-            <div class="block">
-              <p class="text-[#d7d7d7] text-[11px] sm:text-sm leading-snug">
-                Invite friends and
-                <span class="text-[#ff5f2e] font-semibold"
-                  >Earn a {{ refPercentage }}% bonus</span
-                >
-                on each of their
-                <span class="text-[#ff5f2e] font-semibold"
-                  >first {{ refCount }} deposits!</span
-                >
-              </p>
-            </div>
-          </ng-container>
-          <ng-template #guestBanner>
-            <h3
-              class="font-bold uppercase tracking-wide text-[#efc090] text-xs sm:text-sm"
-            >
-              Limited Offer
-            </h3>
-            <div class="block">
-              <p class="text-[#d7d7d7] text-[11px] sm:text-sm leading-snug">
-                Sign up now and get a
-                <span class="text-[#ff5f2e] font-semibold"
-                  >{{ signupBonus > 0 ? signupBonus + "%" : "120%" }} welcome
-                  bonus</span
-                >
-                on your
-                <span class="text-[#ff5f2e] font-semibold">first deposit!</span>
-              </p>
-            </div>
-          </ng-template>
-        </div>
-      </div>
-
-      <!-- Button -->
-      <ng-container *ngIf="isLoggedIn; else guestButton">
-        <button
-          #referalButton
-          class="referral-btn-3d relative z-10 shrink-0 self-center flex items-center justify-center gap-1 whitespace-nowrap text-black font-extrabold uppercase text-[11px] sm:text-xs md:text-sm rounded-xl px-4 sm:px-5 py-1.5 sm:py-2"
-          (click)="triggerReferalModal()"
-        >
-          Claim Bonus <span class="font-bold">→</span>
-        </button>
+<div class="ev-landing">
+  <!-- ===== Gift voucher (referral / welcome) ===== -->
+  <section class="ev-gift">
+    <div class="ev-gift__stub" aria-hidden="true"><span>🎁</span></div>
+    <div class="ev-gift__body">
+      <ng-container *ngIf="isLoggedIn; else guestCopy">
+        <p class="ev-gift__kicker">Referral bonus</p>
+        <p class="ev-gift__text">
+          Invite friends and earn a <b>{{ refPercentage }}%</b> bonus on each of their first <b>{{ refCount }}</b> deposits.
+        </p>
       </ng-container>
-      <ng-template #guestButton>
-        <button
-          #referalButton
-          class="referral-btn-3d relative z-10 shrink-0 self-center flex items-center justify-center gap-1 whitespace-nowrap text-black font-extrabold uppercase text-[11px] sm:text-xs md:text-sm rounded-xl px-4 sm:px-5 py-1.5 sm:py-2"
-          (click)="openAuthModal('signup')"
-        >
-          Sign Up Now <span class="font-bold">→</span>
-        </button>
+      <ng-template #guestCopy>
+        <p class="ev-gift__kicker">Welcome offer</p>
+        <p class="ev-gift__text">
+          Sign up now and get a <b>{{ signupBonus > 0 ? signupBonus + "%" : "120%" }}</b> welcome bonus on your first deposit.
+        </p>
       </ng-template>
     </div>
-  </div>
+    <ng-container *ngIf="isLoggedIn; else guestCta">
+      <button #referalButton type="button" class="ev-gift__cta" (click)="triggerReferalModal()">Claim bonus <i>→</i></button>
+    </ng-container>
+    <ng-template #guestCta>
+      <button #referalButton type="button" class="ev-gift__cta" (click)="openAuthModal('signup')">Sign up now <i>→</i></button>
+    </ng-template>
+  </section>
 
-  <!-- Promo Credit Banner -->
-  <div *ngIf="directCreditAvailable" class="px-2 sm:px-4 lg:px-0 my-3 w-full">
-    <div
-      class="referral-banner-3d relative overflow-hidden px-3 sm:px-5 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 rounded-2xl w-full"
-    >
-      <div class="absolute inset-0 opacity-10 pointer-events-none">
-        <div
-          class="w-full h-full bg-[repeating-linear-gradient(-45deg,transparent_0px,transparent_18px,rgba(255,255,255,.12)_19px,transparent_20px)]"
-        ></div>
-      </div>
-
-      <div class="relative flex items-center gap-2.5 sm:gap-4 min-w-0 w-full sm:flex-1">
-        <div
-          class="referral-icon-3d flex shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-xl border border-[#7f0d20]/50 items-center justify-center"
-        >
-          <span class="text-base sm:text-xl leading-none">💰</span>
-        </div>
-
-        <div class="leading-tight min-w-0">
-          <h3 class="font-bold uppercase tracking-wide text-[#efc090] text-xs sm:text-sm">
-            Promo Credit
-          </h3>
-          <div class="block">
-            <p class="text-[#d7d7d7] text-[11px] sm:text-sm leading-snug">
-              Enter your
-              <span class="text-[#ff5f2e] font-semibold">promo code</span>
-              to add credit directly to your wallet.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <button
-        class="referral-btn-3d relative z-10 shrink-0 self-center flex items-center justify-center gap-1 whitespace-nowrap text-black font-extrabold uppercase text-[11px] sm:text-xs md:text-sm rounded-xl px-4 sm:px-5 py-1.5 sm:py-2"
-        (click)="openPromoClaim()"
-      >
-        Claim Credit <span class="font-bold">→</span>
-      </button>
+  <section *ngIf="directCreditAvailable" class="ev-gift ev-gift--alt">
+    <div class="ev-gift__stub" aria-hidden="true"><span>💰</span></div>
+    <div class="ev-gift__body">
+      <p class="ev-gift__kicker">Promo credit</p>
+      <p class="ev-gift__text">Enter your <b>promo code</b> to add credit directly to your wallet.</p>
     </div>
-  </div>
+    <button type="button" class="ev-gift__cta" (click)="openPromoClaim()">Claim credit <i>→</i></button>
+  </section>
 
   <div *ngIf="activeAuthModal === 'signup'" class="fixed inset-0 z-[99999]">
-    <app-signup
-      [isPopup]="true"
-      (closed)="closeAuthModal()"
-      (switchToLogin)="openAuthModal('login')"
-    ></app-signup>
+    <app-signup [isPopup]="true" (closed)="closeAuthModal()" (switchToLogin)="openAuthModal('login')"></app-signup>
   </div>
-  <!-- Games Showcase Hero -->
-  <div class="w-full my-2">
-    <div class="games-hero-3d relative overflow-hidden rounded-2xl w-full">
-      <!-- Ambient glow blobs -->
-      <div class="hero-glow hero-glow--cyan"></div>
-      <div class="hero-glow hero-glow--purple"></div>
 
-      <div class="relative z-10 px-4 sm:px-6 lg:px-8 pt-3.5 sm:pt-4 pb-2">
-        <!-- Hero copy -->
-        <div class="text-center">
-          <span
-            class="hero-fade-in inline-block text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#efc090] mb-1"
-            style="animation-delay: 0.05s"
-          >
-            Embervault Games
-          </span>
-          <div class="tagline-stage mb-1.5" [ngSwitch]="currentTaglineIndex">
-            <ng-container *ngFor="let tagline of taglines; let i = index">
-              <h2
-                *ngSwitchCase="i"
-                class="tagline-anim text-xl sm:text-2xl lg:text-3xl font-extrabold uppercase leading-tight"
-              >
-                <span
-                  class="text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]"
-                  >{{ tagline.top }}
-                </span>
-                <span class="hero-gradient-text bg-clip-text text-transparent"
-                  >{{ tagline.bottom }}</span
-                >
-              </h2>
-            </ng-container>
-          </div>
-
-          <!-- Trust badges -->
-          <div
-            class="hero-fade-in flex flex-nowrap items-center justify-center gap-1.5 sm:gap-3"
-            style="animation-delay: 0.3s"
-          >
-            <div class="trust-badge-3d">
-              <span class="text-sm">🛡️</span>
-              <span>Safe &amp; Secure</span>
-            </div>
-            <div class="trust-badge-3d">
-              <span class="text-sm">🏆</span>
-              <span>Big Wins</span>
-            </div>
-            <div class="trust-badge-3d">
-              <span class="text-sm">⚡</span>
-              <span>Fast &amp; Fair</span>
-            </div>
-          </div>
-        </div>
+  <!-- ===== Showcase stage ===== -->
+  <section class="ev-stage">
+    <div class="ev-stage__copy">
+      <span class="ev-stage__tag">Embervault games</span>
+      <div class="ev-stage__title" [ngSwitch]="currentTaglineIndex">
+        <ng-container *ngFor="let tagline of taglines; let i = index">
+          <h2 *ngSwitchCase="i" class="tagline-anim">
+            <span class="ev-stage__t1">{{ tagline.top }}</span>
+            <span class="ev-stage__t2">{{ tagline.bottom }}</span>
+          </h2>
+        </ng-container>
       </div>
+      <ol class="ev-stage__points">
+        <li><em>01</em><span>Safe &amp; secure</span></li>
+        <li><em>02</em><span>Big wins</span></li>
+        <li><em>03</em><span>Fast &amp; fair</span></li>
+      </ol>
+    </div>
 
-      <!-- Auto-scrolling games marquee -->
-      <div
-        class="games-marquee-viewport"
-        aria-label="Embervault games showcase"
-      >
-        <div class="games-marquee-track">
-          <button
-            *ngFor="let game of marqueeGames; trackBy: trackByIndex"
-            type="button"
-            class="game-tile-3d"
-            [style.--tile-c1]="game.bgclr || '#ff5f2e'"
-            [style.--tile-c2]="game.color2 || '#7f0d20'"
-            [attr.title]="game.name"
-            (click)="onGameCardClick(game)"
-          >
-            <span class="game-tile-icon-wrap">
-              <img
-                loading="lazy"
-                [src]="game.image || game.coverImage"
-                [alt]="game.name"
-                class="game-tile-icon"
-              />
-            </span>
+    <div class="ev-stage__reels" aria-label="Embervault games showcase">
+      <div class="ev-reel ev-reel--a">
+        <div class="ev-reel__track">
+          <button *ngFor="let game of marqueeGames; trackBy: trackByIndex" type="button" class="ev-chip"
+            [style.--tile-c1]="game.bgclr || '#e11d37'" [style.--tile-c2]="game.color2 || '#200d7f'"
+            [attr.title]="game.name" (click)="onGameCardClick(game)">
+            <img loading="lazy" [src]="game.image || game.coverImage" [alt]="game.name" />
           </button>
         </div>
       </div>
-
-      <!-- Bottom ticker strip -->
-      <div class="games-hero-ticker">
-        <span
-          >Endless Games. Non-Stop Thrills. Real Rewards.
-          <span class="mx-2 text-[#ff5f2e]">♦</span>
-          <span class="mx-2 text-[#ff5f2e]">♥</span>
-          <span class="mx-2 text-[#ff5f2e]">♣</span>
-          <span class="mx-2 text-[#ff5f2e]">♠</span>
-        </span>
+      <div class="ev-reel ev-reel--b">
+        <div class="ev-reel__track">
+          <button *ngFor="let game of marqueeGames; trackBy: trackByIndex" type="button" class="ev-chip"
+            [style.--tile-c1]="game.color2 || '#200d7f'" [style.--tile-c2]="game.bgclr || '#e11d37'"
+            [attr.title]="game.name" (click)="onGameCardClick(game)">
+            <img loading="lazy" [src]="game.image || game.coverImage" [alt]="game.name" />
+          </button>
+        </div>
       </div>
     </div>
-    <app-referal-cta #referalCta></app-referal-cta>
+  </section>
+</div>
+<app-referal-cta #referalCta></app-referal-cta>
 
     <div class="modal-overlay z-[999]" *ngIf="showPromoClaimModal">
       <div class="modal-gradient-wrapper">
@@ -250,5 +106,3 @@
         </div>
       </div>
     </div>
-  </div>
-</div>

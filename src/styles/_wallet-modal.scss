@@ -6,23 +6,23 @@
 // product as the panel games', not a different theme bolted on.
 
 :root {
-  --modal-bg-secondary: #0c0c10;
-  --modal-text-purple: #ff5f2e; // kept for compat with the class names already used in the template
+  --modal-bg-secondary: #090814;
+  --modal-text-purple: #ff2e4a; // kept for compat with the class names already used in the template
   --modal-text-muted: #94a3b8;
-  --modal-text-yellow: #f0b84e;
+  --modal-text-yellow: #f04e64;
 }
 
 .wallet-modal-backdrop {
-  background: rgba(6, 6, 8, 0.75);
+  background: rgba(4,4,10, 0.75);
   backdrop-filter: blur(3px);
 }
 
 .wallet-modal-shell {
-  background: #15161e;
-  border: 1px solid rgba(240, 184, 78, 0.15);
-  border-radius: 20px;
+  background: #100f24;
+  border: 1px solid rgba(240,78,100, 0.15);
+  border-radius: 31px 6px;
   padding: 24px;
-  color: #f9f5f1;
+  color: #f9f1f2;
   max-height: 90vh;
   overflow-y: auto;
 }
@@ -61,11 +61,11 @@
 
 .wallet-form-input {
   width: 100%;
-  background: rgba(9, 9, 12, 0.6);
-  border: 1px solid rgba(124, 12, 31, 0.6);
-  border-radius: 12px;
+  background: rgba(7,6,15, 0.6);
+  border: 1px solid rgba(31,12,124, 0.6);
+  border-radius: 19px 4px;
   padding: 14px;
-  color: #f9f5f1;
+  color: #f9f1f2;
   font-size: 14px;
   box-sizing: border-box;
   outline: none;
@@ -84,9 +84,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(9, 9, 12, 0.6);
-  border: 1px solid rgba(124, 12, 31, 0.5);
-  border-radius: 12px;
+  background: rgba(7,6,15, 0.6);
+  border: 1px solid rgba(31,12,124, 0.5);
+  border-radius: 19px 4px;
   padding: 12px 14px;
   font-size: 12px;
   color: var(--modal-text-muted);
@@ -105,8 +105,8 @@
 .wallet-btn-cancel {
   flex: 1;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(124, 12, 31, 0.6);
-  border-radius: 12px;
+  border: 1px solid rgba(31,12,124, 0.6);
+  border-radius: 19px 4px;
   padding: 14px;
   color: #f0e9e2;
   font-size: 13px;
@@ -127,16 +127,16 @@
   justify-content: center;
   gap: 8px;
   background: var(--modal-text-purple);
-  color: #7f0d20;
+  color: #200d7f;
   border: none;
-  border-radius: 12px;
+  border-radius: 19px 4px;
   padding: 14px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: all 0.2s;
-  box-shadow: 0 8px 24px rgba(255, 95, 46, 0.25);
+  box-shadow: 0 8px 24px rgba(255,46,74, 0.25);
 
   &:hover:not(:disabled) {
     filter: brightness(1.1);
@@ -152,8 +152,8 @@
   display: inline-block;
   width: 14px;
   height: 14px;
-  border: 2px solid rgba(127, 13, 32, 0.35);
-  border-top-color: #7f0d20;
+  border: 2px solid rgba(32,13,127, 0.35);
+  border-top-color: #200d7f;
   border-radius: 50%;
   animation: wallet-spin 0.7s linear infinite;
 }
@@ -169,9 +169,9 @@
   flex-direction: column;
   align-items: center;
   line-height: 1.15;
-  background: rgba(255, 95, 46, 0.1);
-  border: 1px solid rgba(255, 95, 46, 0.3);
-  border-radius: 10px;
+  background: rgba(255,46,74, 0.1);
+  border: 1px solid rgba(255,46,74, 0.3);
+  border-radius: 16px 3px;
   padding: 6px 10px;
   cursor: pointer;
   transition: all 0.2s;
@@ -190,6 +190,6 @@
 
   &:hover {
     border-color: var(--modal-text-purple);
-    background: rgba(255, 95, 46, 0.16);
+    background: rgba(255,46,74, 0.16);
   }
 }

@@ -74,7 +74,7 @@
 
     <div *ngIf="shouldShowChat()" class="fixed bottom-4 right-4 z-[999]">
       <button
-        class="bg-gradient-to-r from-[#FF5F2E] to-[#FF5F2E] rounded-full p-4 shadow-lg hidden md:block relative"
+        class="bg-gradient-to-r from-[#ff2e4a] to-[#ff2e4a] rounded-full p-4 shadow-lg hidden md:block relative"
         (click)="toggleChat()"
       >
         <!-- Black SVG chat bubble -->
@@ -170,8 +170,8 @@
       *ngIf="
         showInstallFloating && shouldShowInstallButton() && shouldShowChat()
       "
-      class="fixed bottom-4 left-4 right-4 max-w-[440px] mx-auto z-[19999901] border border-[rgba(255,95,46,0.25)] rounded-[14px] px-4 py-3 shadow-[0_8px_28px_rgba(0,0,0,0.55)] flex items-center gap-3 animate-slideUp font-jakarta"
-      style="background: linear-gradient(165deg, #171820 0%, #0e0f14 45%, #09090c 100%);"
+      class="fixed bottom-4 left-4 right-4 max-w-[440px] mx-auto z-[19999901] border border-[rgba(255,46,74,0.25)] rounded-[14px] px-4 py-3 shadow-[0_8px_28px_rgba(0,0,0,0.55)] flex items-center gap-3 animate-slideUp font-jakarta"
+      style="background: linear-gradient(165deg, #111126 0%, #0b0a18 45%, #07060f 100%);"
     >
       <!-- Logo -->
       <img src="/icon-72x72.webp" class="w-10 h-10 rounded" alt="Embervault" />
@@ -186,7 +186,7 @@
 
       <!-- Install Button -->
       <button
-        class="bg-gradient-to-r from-[#FF5F2E] to-[#FF5F2E] text-[#090a0d] px-[18px] py-[9px] rounded-full text-[13px] font-bold cursor-pointer whitespace-nowrap border-none"
+        class="bg-gradient-to-r from-[#ff2e4a] to-[#ff2e4a] text-[#07070f] px-[18px] py-[9px] rounded-full text-[13px] font-bold cursor-pointer whitespace-nowrap border-none"
         (click)="installFloating()"
       >
         Install

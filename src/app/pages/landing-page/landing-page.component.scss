@@ -1,10 +1,10 @@
 ﻿:root {
-  background-color: #0e0f14;
+  background-color: #0b0a18;
 }
 
 .download-btn {
-  background: #ff5f2e;
-  color: #0E0F14;
+  background: #ff2e4a;
+  color: #0b0a18;
   font-weight: 600;
   padding: 6px 13px;
   border-radius: 9999px;
@@ -24,15 +24,15 @@
 .card-border {
   position: absolute;
   inset: 0;
-  border-radius: 25px;
+  border-radius: 39px 8px;
   padding: 2.5px;
   background:
-    linear-gradient(to right, transparent, rgb(0, 219, 222), transparent),
+    linear-gradient(to right, transparent, rgb(81,0,222), transparent),
     linear-gradient(
       to bottom,
-      rgba(0, 219, 222, 0.25),
-      rgba(0, 219, 222, 0.06),
-      rgba(0, 219, 222, 0.25)
+      rgba(81,0,222, 0.25),
+      rgba(81,0,222, 0.06),
+      rgba(81,0,222, 0.25)
     );
 
   mask:
@@ -154,7 +154,7 @@
 }
 
 .landing-nav-link:hover {
-  color: #7de7e5;
+  color: #a47de7;
   transform: translateY(-1px);
 }
 
@@ -166,22 +166,22 @@
 }
 
 .header-icon-btn:hover {
-  color: #7de7e5;
-  border-color: rgba(125, 231, 229, 0.45);
-  background: rgba(125, 231, 229, 0.12);
+  color: #a47de7;
+  border-color: rgba(164,125,231, 0.45);
+  background: rgba(164,125,231, 0.12);
 }
 
 .mobile-menu-panel {
-  background: rgba(10, 10, 13, 0.98);
+  background: rgba(7,7,16, 0.98);
   backdrop-filter: blur(20px);
 }
 
 .login-button {
   height: 40px;
   width: 120px;
-  background: #7de7e5;
+  background: #a47de7;
   color: black;
-  border-radius: 8px;
+  border-radius: 12px 3px;
   font-size: 14px;
   border: none !important;
 }
@@ -196,27 +196,27 @@
 .play-button {
   height: 40px;
   width: 251px;
-  border-radius: 8px;
-  // background: #19E4E0;
+  border-radius: 12px 3px;
+  // background: #6319e4;
   font-size: 14px;
   font-weight: 400;
   // color: black;
 }
 
 header {
-  background-color: #0e0f14 !important;
+  background-color: #0b0a18 !important;
   opacity: 1 !important;
-  border-bottom-color: color-mix(in oklab, #ff5f2e 15%, transparent) !important;
-  border-bottom-color: #a07824 !important;
+  border-bottom-color: color-mix(in oklab, #ff2e4a 15%, transparent) !important;
+  border-bottom-color: #a02435 !important;
   /* fallback */
 }
 
 .sticky-shadow {
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: 0 6px 24px rgba(0,0,0, 0.35) !important;
 }
 
 .bottom-rounded-circle {
-  box-shadow: 0 0 40px #ff5f2e !important;
+  box-shadow: 0 0 40px #ff2e4a !important;
 }
 
 .main-banner-container {
@@ -227,7 +227,7 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #0e0f14;
+  background: #0b0a18;
   // padding: 48px 15px;
   opacity: 1;
   overflow: hidden;
@@ -286,15 +286,15 @@ header {
   .card-inner {
     transform-style: preserve-3d;
     backface-visibility: hidden;
-    background: #0e0f14;
-    border: 2px solid rgba(125, 231, 229, 0.2);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    background: #0b0a18;
+    border: 2px solid rgba(164,125,231, 0.2);
+    box-shadow: 0 4px 15px rgba(0,0,0, 0.5);
   }
 
   &:hover {
     .card-inner {
-      border-color: #7de7e5;
-      box-shadow: 0 0 25px rgba(125, 231, 229, 0.4);
+      border-color: #a47de7;
+      box-shadow: 0 0 25px rgba(164,125,231, 0.4);
     }
   }
 }
@@ -317,8 +317,8 @@ header {
   left: 240px;
   /* Sidebar offset */
   width: calc(100% - 240px);
-  background: linear-gradient(180deg, #171820 0%, #0e0f14 55%, #09090c 100%);
-  border-top: 1px solid rgba(255, 95, 46, 0.22);
+  background: linear-gradient(180deg, #111126 0%, #0b0a18 55%, #07060f 100%);
+  border-top: 1px solid rgba(255,46,74, 0.22);
   padding: 0 1.5rem;
   box-sizing: border-box;
   z-index: 39;
@@ -348,8 +348,8 @@ header {
   /* Left side ko space occupy karne dega */
 
   .logo-hexagon {
-    border: 1.5px solid #ff5f2e;
-    color: #ff5f2e;
+    border: 1.5px solid #ff2e4a;
+    color: #ff2e4a;
     font-weight: 800;
     font-size: 0.65rem;
     width: 16px;
@@ -367,7 +367,7 @@ header {
     letter-spacing: 0.5px;
 
     .brand-highlight {
-      color: #ff5f2e;
+      color: #ff2e4a;
     }
   }
 }
@@ -399,7 +399,7 @@ header {
   }
 
   &.active {
-    color: #ff5f2e;
+    color: #ff2e4a;
   }
 }
 
@@ -456,7 +456,7 @@ header {
   .copyright-dot {
     width: 5px;
     height: 5px;
-    background-color: #10b981;
+    background-color: #4e10b9;
     /* Neon green color */
     border-radius: 50%;
 
@@ -470,19 +470,19 @@ header {
   0% {
     transform: scale(0.9);
     opacity: 0.4;
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    box-shadow: 0 0 0 0 rgba(78,16,185, 0.7);
   }
 
   50% {
     transform: scale(1.1);
     opacity: 1;
     /* Soft glowing effect jab poora visible ho */
-    box-shadow: 0 0 8px 2px rgba(16, 185, 129, 0.8);
+    box-shadow: 0 0 8px 2px rgba(78,16,185, 0.8);
   }
 
   100% {
     transform: scale(0.9);
     opacity: 0.4;
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 0 rgba(78,16,185, 0);
   }
 }

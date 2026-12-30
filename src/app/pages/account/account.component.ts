@@ -522,8 +522,8 @@ export class AccountComponent {
     return {
       name: gameName,
       image: this.getGameImage(gameName),
-      bgclr: '#FF5F2E',
-      color2: '#7F0D20',
+      bgclr: '#ff2e4a',
+      color2: '#200d7f',
     };
   }
 

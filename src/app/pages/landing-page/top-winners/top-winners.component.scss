@@ -9,9 +9,9 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(90deg, #0e0f14 0%, #15161e 50%, #0e0f14 100%);
-  border-top: 1px solid rgba(255, 95, 46, 0.25);
-  border-bottom: 1px solid rgba(255, 95, 46, 0.25);
+  background: linear-gradient(90deg, #0b0a18 0%, #100f24 50%, #0b0a18 100%);
+  border-top: 1px solid rgba(255,46,74, 0.25);
+  border-bottom: 1px solid rgba(255,46,74, 0.25);
   user-select: none;
 }
 
@@ -47,7 +47,7 @@
   align-items: center;
   gap: 0.5rem;
   margin: 0 1.5rem;
-  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+  font-family: "Sora", -apple-system, sans-serif;
 }
 
 .winners-scroll-icon {
@@ -56,7 +56,7 @@
 }
 
 .winners-scroll-highlight {
-  color: #ff5f2e;
+  color: #ff2e4a;
   font-weight: 800;
   text-transform: uppercase;
   font-size: 0.8rem;

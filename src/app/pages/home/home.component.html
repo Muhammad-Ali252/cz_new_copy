@@ -1,4 +1,20 @@
 <div class="bg-game-purple">
+<section class="ev-hero">
+  <div class="ev-hero__copy">
+    <span class="ev-hero__eyebrow">Embervault</span>
+    <h1 class="ev-hero__title">Play. <em>Spin.</em> Collect.</h1>
+    <p class="ev-hero__sub">Slots, table games and quick plays in one glowing vault.</p>
+    <button type="button" class="ev-hero__cta" (click)="scrollToGames()">Browse games</button>
+  </div>
+  <div class="ev-hero__stage" aria-hidden="true">
+    <div class="ev-orb"></div>
+    <div class="ev-ring ev-ring--a"></div>
+    <div class="ev-ring ev-ring--b"></div>
+    <div class="ev-ring ev-ring--c"></div>
+    <span class="ev-spark ev-spark--1"></span><span class="ev-spark ev-spark--2"></span><span class="ev-spark ev-spark--3"></span>
+  </div>
+</section>
+
   <div class="z-10 absolute md:flex bottom-[3rem] left-20 group hidden">
     <img src="
       /remote/cmax.pages.dev/assets/Spinner/spinner-home.webp" alt="Spin Now" class="floating-icon" />
@@ -6,6 +22,14 @@
       Spin Now
     </button>
   </div>
+
+
+<section class="ev-steps" aria-label="How it works">
+  <div class="ev-step"><i>1</i><b>Create account</b><span>Sign up in under a minute.</span></div>
+  <div class="ev-step"><i>2</i><b>Add funds</b><span>Top up your wallet when you are ready.</span></div>
+  <div class="ev-step"><i>3</i><b>Pick a game</b><span>Slots, tables and instant plays.</span></div>
+  <div class="ev-step"><i>4</i><b>Redeem</b><span>Submit a redeem request from your wallet.</span></div>
+</section>
 
   <app-top-winners></app-top-winners>
   <app-casino-landing></app-casino-landing>

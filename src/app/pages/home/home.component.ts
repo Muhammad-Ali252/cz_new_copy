@@ -55,6 +55,12 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   private router = inject(Router);
 
   ngOnInit(): void {}
+
+  scrollToGames(): void {
+    document
+      .getElementById('games-section')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   ngOnDestroy() {}
 
   ngAfterViewInit() {}

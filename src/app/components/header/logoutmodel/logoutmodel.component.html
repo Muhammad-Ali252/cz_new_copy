@@ -5,7 +5,7 @@
   <!-- Main Modal Container with dark slate borders -->
   <div
     class="relative overflow-hidden rounded-3xl w-full max-w-[calc(100%-2rem)] sm:max-w-sm p-6 text-center shadow-2xl transition-all duration-300"
-    style="background: #060608; border: 1px solid #191a23"
+    style="background: #04040a; border: 1px solid #13122a"
   >
     <!-- Premium Gold Top Reflection Line -->
     <div
@@ -14,9 +14,9 @@
         background: linear-gradient(
           90deg,
           transparent 15%,
-          rgba(244, 194, 59, 0.3) 35%,
-          #f4c23b 50%,
-          rgba(244, 194, 59, 0.3) 65%,
+          rgba(244,59,84, 0.3) 35%,
+          #f43b54 50%,
+          rgba(244,59,84, 0.3) 65%,
           transparent 85%
         );
         z-index: 10;
@@ -29,7 +29,7 @@
         [src]="profileImage"
         alt="Profile"
         class="w-20 h-20 rounded-[20px] object-cover shadow-lg"
-        style="border: 2px solid #191a23"
+        style="border: 2px solid #13122a"
       />
     </div>
 
@@ -69,17 +69,17 @@
         (click)="onConfirm.emit()"
         class="logout-btn px-6 py-2 rounded-xl transition-all font-bold text-xs tracking-wider uppercase flex-1"
         style="
-          background: #ff5f2e;
+          background: #ff2e4a;
           border: none;
-          color: #090a0d;
+          color: #07070f;
           cursor: pointer;
         "
         onmouseover="
-          this.style.background = '#FF5F2E';
+          this.style.background = '#ff2e4a';
           this.style.transform = 'scale(1.02)';
         "
         onmouseout="
-          this.style.background = '#FF5F2E';
+          this.style.background = '#ff2e4a';
           this.style.transform = 'scale(1)';
         "
       >

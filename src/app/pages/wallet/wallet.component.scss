@@ -1,34 +1,34 @@
 // ============================================================
 // WALLET — PREMIUM CASINO EDITION
 // ============================================================
-$c-bg: #07080a;
-$c-bg2: #0b0c10;
-$c-card: #0e0f13;
-$c-card2: #101117;
-$c-border: #16171f;
-$c-gold: #ffcf5c;
-$c-gold-deep: #e8a934;
-$c-cyan: #ff5f2e;
-$c-cyan-deep: #ff5f2e;
-$c-green: #22e598;
+$c-bg: #05050c;
+$c-bg2: #080813;
+$c-card: #0a0a17;
+$c-card2: #0c0c1b;
+$c-border: #111025;
+$c-gold: #ff5c72;
+$c-gold-deep: #e8344c;
+$c-cyan: #ff2e4a;
+$c-cyan-deep: #ff2e4a;
+$c-green: #6a22e5;
 $c-green-bg: #14532d;
-$c-red: #ff4d6a;
-$c-red-bg: #7f1d1d;
-$c-orange: #f97316;
-$c-orange-bg: #7c2d12;
-$c-blue: #ff5f2e;
-$c-blue-bg: rgba(255, 95, 46, 0.12);
-$c-text: #fffaf5;
-$c-dim: #ff5f2e;
+$c-red: #6b4dff;
+$c-red-bg: #2d1d7f;
+$c-orange: #f91634;
+$c-orange-bg: #7c1220;
+$c-blue: #ff2e4a;
+$c-blue-bg: rgba(255,46,74, 0.12);
+$c-text: #fff5f6;
+$c-dim: #ff2e4a;
 $c-muted: #5b6c8a;
-$c-border2: #171820;
+$c-border2: #111126;
 
-$font-display: "Barlow Condensed", "Plus Jakarta Sans", sans-serif;
-$font-body: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
-$font-mono: "Barlow Condensed", "Courier New", monospace;
+$font-display: "Space Grotesk", "Sora", sans-serif;
+$font-body: "Sora", "Helvetica Neue", sans-serif;
+$font-mono: "Space Grotesk", "Courier New", monospace;
 
 @mixin gold-gradient-text {
-  background: linear-gradient(120deg, #fff3d1 0%, $c-gold 35%, $c-gold-deep 60%, #fff3d1 100%);
+  background: linear-gradient(120deg, #ffd1d7 0%, $c-gold 35%, $c-gold-deep 60%, #ffd1d7 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -85,9 +85,9 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   position: relative;
   font-family: $font-body;
   background:
-    radial-gradient(1100px 520px at 12% -8%, rgba(255, 95, 46, 0.14), transparent 60%),
-    radial-gradient(900px 460px at 100% 0%, rgba(255, 207, 92, 0.1), transparent 55%),
-    radial-gradient(800px 500px at 50% 110%, rgba(34, 229, 152, 0.06), transparent 60%),
+    radial-gradient(1100px 520px at 12% -8%, rgba(255,46,74, 0.14), transparent 60%),
+    radial-gradient(900px 460px at 100% 0%, rgba(255,92,114, 0.1), transparent 55%),
+    radial-gradient(800px 500px at 50% 110%, rgba(106,34,229, 0.06), transparent 60%),
     linear-gradient(180deg, $c-bg 0%, $c-bg2 100%);
   min-height: 100vh;
   padding: 30px 34px 48px;
@@ -133,7 +133,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   color: $c-text;
   letter-spacing: 1px;
   text-transform: uppercase;
-  text-shadow: 0 0 24px rgba(255, 95, 46, 0.25);
+  text-shadow: 0 0 24px rgba(255,46,74, 0.25);
 }
 
 .title-italic {
@@ -142,7 +142,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   font-weight: 800;
   @include gold-gradient-text;
   animation: goldFlow 4s linear infinite;
-  filter: drop-shadow(0 0 18px rgba(255, 207, 92, 0.35));
+  filter: drop-shadow(0 0 18px rgba(255,92,114, 0.35));
 }
 
 .page-subtitle {
@@ -166,10 +166,10 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .wallet-card {
   position: relative;
   @include glass-panel;
-  border-radius: 20px;
+  border-radius: 31px 6px;
   padding: 26px 28px 26px;
   box-shadow:
-    0 22px 46px -18px rgba(0, 0, 0, 0.7),
+    0 22px 46px -18px rgba(0,0,0, 0.7),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
   overflow: hidden;
   transition:
@@ -206,32 +206,32 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .wallet-card:hover {
   transform: translateY(-4px);
   box-shadow:
-    0 30px 58px -18px rgba(0, 0, 0, 0.8),
+    0 30px 58px -18px rgba(0,0,0, 0.8),
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .card-main {
   --card-accent: #{$c-cyan};
-  border-color: rgba(255, 95, 46, 0.22);
+  border-color: rgba(255,46,74, 0.22);
   background:
-    radial-gradient(460px 220px at 100% 0%, rgba(255, 95, 46, 0.16), transparent 65%),
+    radial-gradient(460px 220px at 100% 0%, rgba(255,46,74, 0.16), transparent 65%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 40%),
     $c-card;
 }
 
 .card-bonus {
   --card-accent: #{$c-gold};
-  border-color: rgba(255, 207, 92, 0.24);
+  border-color: rgba(255,92,114, 0.24);
   background:
-    radial-gradient(460px 220px at 100% 0%, rgba(255, 207, 92, 0.16), transparent 65%),
-    linear-gradient(180deg, rgba(34, 229, 152, 0.06), rgba(13, 14, 18, 0) 40%),
+    radial-gradient(460px 220px at 100% 0%, rgba(255,92,114, 0.16), transparent 65%),
+    linear-gradient(180deg, rgba(106,34,229, 0.06), rgba(10,9,22, 0) 40%),
     $c-card;
 }
 
 .bonus-icon {
   font-size: 15px;
   line-height: 1;
-  filter: drop-shadow(0 0 6px rgba(255, 207, 92, 0.6));
+  filter: drop-shadow(0 0 6px rgba(255,92,114, 0.6));
 }
 
 .balance-bonus {
@@ -240,10 +240,10 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .badge-bonus {
-  background: rgba(255, 207, 92, 0.12);
+  background: rgba(255,92,114, 0.12);
   color: $c-gold;
-  border: 1px solid rgba(255, 207, 92, 0.3);
-  box-shadow: 0 0 14px rgba(255, 207, 92, 0.15);
+  border: 1px solid rgba(255,92,114, 0.3);
+  box-shadow: 0 0 14px rgba(255,92,114, 0.15);
 }
 
 .card-bonus-footer {
@@ -274,7 +274,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   font-size: 12px;
   font-weight: 800;
   color: $c-green;
-  text-shadow: 0 0 12px rgba(34, 229, 152, 0.35);
+  text-shadow: 0 0 12px rgba(106,34,229, 0.35);
 }
 
 .card-top-row {
@@ -301,12 +301,12 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .dot-green {
   background: $c-green;
-  color: rgba(34, 229, 152, 0.35);
+  color: rgba(106,34,229, 0.35);
 }
 
 .dot-red {
   background: $c-red;
-  color: rgba(255, 77, 106, 0.35);
+  color: rgba(107,77,255, 0.35);
 }
 
 .label-text {
@@ -322,7 +322,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .badge {
   font-family: $font-display;
   padding: 4px 13px;
-  border-radius: 20px;
+  border-radius: 31px 6px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -330,10 +330,10 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .badge-green {
-  background: rgba(34, 229, 152, 0.12);
+  background: rgba(106,34,229, 0.12);
   color: $c-green;
-  border: 1px solid rgba(34, 229, 152, 0.3);
-  box-shadow: 0 0 14px rgba(34, 229, 152, 0.15);
+  border: 1px solid rgba(106,34,229, 0.3);
+  box-shadow: 0 0 14px rgba(106,34,229, 0.15);
 }
 
 // BALANCE
@@ -352,7 +352,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   line-height: 1;
   letter-spacing: 0.5px;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 26px rgba(255, 95, 46, 0.28);
+  text-shadow: 0 0 26px rgba(255,46,74, 0.28);
 }
 
 .balance-gold {
@@ -385,7 +385,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   gap: 7px;
   padding: 13px 0;
   border: none;
-  border-radius: 12px;
+  border-radius: 19px 4px;
   font-family: $font-display;
   font-size: 14px;
   font-weight: 700;
@@ -419,13 +419,13 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .btn-deposit {
   background: linear-gradient(135deg, $c-cyan 0%, $c-cyan-deep 100%);
-  color: #08080b;
-  box-shadow: 0 8px 22px -6px rgba(255, 95, 46, 0.55);
+  color: #06060d;
+  box-shadow: 0 8px 22px -6px rgba(255,46,74, 0.55);
 }
 
 .btn-deposit:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px -6px rgba(255, 95, 46, 0.7);
+  box-shadow: 0 12px 28px -6px rgba(255,46,74, 0.7);
 }
 
 .btn-withdraw {
@@ -436,7 +436,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .btn-withdraw:hover {
   background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 207, 92, 0.4);
+  border-color: rgba(255,92,114, 0.4);
   transform: translateY(-1px);
 }
 
@@ -479,11 +479,11 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .transactions-panel {
   @include glass-panel;
   font-family: $font-body;
-  border-radius: 16px;
+  border-radius: 25px 5px;
   margin-bottom: 26px;
   overflow: hidden;
   box-shadow:
-    0 18px 40px -20px rgba(0, 0, 0, 0.65),
+    0 18px 40px -20px rgba(0,0,0, 0.65),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
@@ -500,7 +500,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .tab-btn {
   padding: 10px 24px;
   border: none;
-  border-radius: 10px;
+  border-radius: 16px 3px;
   font-family: $font-display;
   font-size: 15px;
   font-weight: 700;
@@ -521,8 +521,8 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .tab-selected {
   background: linear-gradient(135deg, $c-cyan 0%, $c-cyan-deep 100%);
-  color: #08080b !important;
-  box-shadow: 0 8px 20px -6px rgba(255, 95, 46, 0.55);
+  color: #06060d !important;
+  box-shadow: 0 8px 20px -6px rgba(255,46,74, 0.55);
 }
 
 .tab-filters {
@@ -573,7 +573,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 8px 12px 8px 32px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid $c-border2;
-  border-radius: 8px;
+  border-radius: 12px 3px;
   color: $c-text;
   font-size: 12px;
   min-width: 190px;
@@ -586,7 +586,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .search-input:focus {
   outline: none;
   border-color: $c-gold;
-  box-shadow: 0 0 0 3px rgba(255, 207, 92, 0.12);
+  box-shadow: 0 0 0 3px rgba(255,92,114, 0.12);
 }
 
 .search-input::placeholder {
@@ -606,7 +606,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 6px 10px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid $c-border2;
-  border-radius: 8px;
+  border-radius: 12px 3px;
   box-sizing: border-box;
   min-width: 0;
 }
@@ -649,7 +649,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 8px 15px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid $c-border2;
-  border-radius: 8px;
+  border-radius: 12px 3px;
   color: $c-dim;
   font-size: 12px;
   font-weight: 600;
@@ -663,7 +663,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .dropdown-trigger:hover {
   border-color: $c-gold;
-  background: rgba(255, 207, 92, 0.06);
+  background: rgba(255,92,114, 0.06);
 }
 
 .caret {
@@ -675,14 +675,14 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  background: #101117;
+  background: #0c0c1b;
   border: 1px solid $c-border2;
-  border-radius: 10px;
+  border-radius: 16px 3px;
   list-style: none;
   padding: 6px 0;
   min-width: 140px;
   z-index: 60;
-  box-shadow: 0 16px 34px -10px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 16px 34px -10px rgba(0,0,0, 0.6);
 }
 
 .dropdown-list li {
@@ -696,7 +696,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .dropdown-list li:hover {
-  background: rgba(255, 207, 92, 0.08);
+  background: rgba(255,92,114, 0.08);
   color: $c-gold;
 }
 
@@ -704,7 +704,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 8px 20px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid $c-border2;
-  border-radius: 8px;
+  border-radius: 12px 3px;
   color: $c-dim;
   font-size: 11px;
   font-weight: 700;
@@ -725,7 +725,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   justify-content: center;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid $c-border2;
-  border-radius: 8px;
+  border-radius: 12px 3px;
   color: $c-dim;
   font-size: 12px;
   cursor: pointer;
@@ -735,7 +735,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .btn-reset:hover {
   border-color: $c-gold;
   color: $c-gold;
-  box-shadow: 0 0 14px rgba(255, 207, 92, 0.18);
+  box-shadow: 0 0 14px rgba(255,92,114, 0.18);
   transform: rotate(90deg);
 }
 
@@ -779,7 +779,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .table-body::-webkit-scrollbar-thumb {
-  background: rgba(255, 207, 92, 0.25);
+  background: rgba(255,92,114, 0.25);
   border-radius: 4px;
 }
 
@@ -795,13 +795,13 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
     1.7fr;
   align-items: center;
   padding: 15px 22px;
-  border-bottom: 1px solid rgba(21, 22, 29, 0.4);
+  border-bottom: 1px solid rgba(16,15,35, 0.4);
 
   transition: background 0.15s;
 }
 
 .table-row:hover {
-  background: linear-gradient(90deg, rgba(255, 207, 92, 0.05), rgba(255, 95, 46, 0.04));
+  background: linear-gradient(90deg, rgba(255,92,114, 0.05), rgba(255,46,74, 0.04));
 }
 
 .col-date .date-main {
@@ -823,8 +823,8 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: rgba(255, 207, 92, 0.1);
-  border: 1px solid rgba(255, 207, 92, 0.3);
+  background: rgba(255,92,114, 0.1);
+  border: 1px solid rgba(255,92,114, 0.3);
   color: $c-gold;
   font-size: 10px;
   font-weight: 800;
@@ -840,13 +840,13 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .wallet-tag {
   display: inline-block;
   padding: 3px 10px;
-  border-radius: 6px;
+  border-radius: 9px 3px;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.4px;
   background: $c-blue-bg;
   color: $c-blue;
-  border: 1px solid rgba(255, 95, 46, 0.25);
+  border: 1px solid rgba(255,46,74, 0.25);
 }
 
 .col-request {
@@ -858,7 +858,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   display: inline-block;
   font-family: $font-display;
   padding: 4px 12px;
-  border-radius: 6px;
+  border-radius: 9px 3px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.7px;
@@ -876,9 +876,9 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .req-bonus {
-  background: rgba(255, 207, 92, 0.12);
+  background: rgba(255,92,114, 0.12);
   color: $c-gold;
-  border-color: rgba(255, 207, 92, 0.3);
+  border-color: rgba(255,92,114, 0.3);
 }
 
 .req-tag--mobile {
@@ -904,7 +904,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   gap: 6px;
   font-family: $font-display;
   padding: 4px 12px;
-  border-radius: 6px;
+  border-radius: 9px 3px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.7px;
@@ -921,9 +921,9 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .sts-pending {
-  background: rgba(255, 207, 92, 0.12);
+  background: rgba(255,92,114, 0.12);
   color: $c-gold;
-  border: 1px solid rgba(255, 207, 92, 0.3);
+  border: 1px solid rgba(255,92,114, 0.3);
 }
 
 .sts-pending .sts-dot {
@@ -931,9 +931,9 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .sts-approved {
-  background: rgba(34, 229, 152, 0.12);
+  background: rgba(106,34,229, 0.12);
   color: $c-green;
-  border: 1px solid rgba(34, 229, 152, 0.3);
+  border: 1px solid rgba(106,34,229, 0.3);
 }
 
 .sts-approved .sts-dot {
@@ -941,9 +941,9 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .sts-decline {
-  background: rgba(255, 77, 106, 0.12);
+  background: rgba(107,77,255, 0.12);
   color: $c-red;
-  border: 1px solid rgba(255, 77, 106, 0.3);
+  border: 1px solid rgba(107,77,255, 0.3);
 }
 
 .sts-decline .sts-dot {
@@ -952,9 +952,9 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .btn-cancel-row {
   padding: 4px 9px;
-  background: rgba(255, 77, 106, 0.12);
-  border: 1px solid rgba(255, 77, 106, 0.35);
-  border-radius: 6px;
+  background: rgba(107,77,255, 0.12);
+  border: 1px solid rgba(107,77,255, 0.35);
+  border-radius: 9px 3px;
   color: $c-red;
   font-size: 9px;
   font-weight: 700;
@@ -979,9 +979,9 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   flex-shrink: 0;
   margin-top: 2px;
   padding: 4px 10px;
-  background: rgba(255, 207, 92, 0.12);
-  border: 1px solid rgba(255, 207, 92, 0.35);
-  border-radius: 6px;
+  background: rgba(255,92,114, 0.12);
+  border: 1px solid rgba(255,92,114, 0.35);
+  border-radius: 9px 3px;
   color: $c-gold;
   font-size: 9px;
   font-weight: 700;
@@ -1020,12 +1020,12 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .amt-green {
   color: $c-green;
-  text-shadow: 0 0 10px rgba(34, 229, 152, 0.25);
+  text-shadow: 0 0 10px rgba(106,34,229, 0.25);
 }
 
 .amt-red {
   color: $c-red;
-  text-shadow: 0 0 10px rgba(255, 77, 106, 0.2);
+  text-shadow: 0 0 10px rgba(107,77,255, 0.2);
 }
 
 .amt-paid {
@@ -1040,15 +1040,15 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   position: absolute;
   bottom: calc(100% + 6px);
   right: 0;
-  background: #101117;
+  background: #0c0c1b;
   border: 1px solid $c-border2;
   color: #fff;
   padding: 8px 11px;
-  border-radius: 8px;
+  border-radius: 12px 3px;
   font-size: 12px;
   white-space: nowrap;
   z-index: 10;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 26px rgba(0,0,0, 0.4);
 }
 
 .hover-icon:hover + .tooltip {
@@ -1080,8 +1080,8 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   justify-content: center;
   background: linear-gradient(135deg, $c-cyan, $c-cyan-deep);
   border: none;
-  border-radius: 8px;
-  color: #08080b;
+  border-radius: 12px 3px;
+  color: #06060d;
   cursor: pointer;
   transition: filter 0.15s;
 }
@@ -1117,7 +1117,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .chart-card {
   @include glass-panel;
-  border-radius: 14px;
+  border-radius: 22px 4px;
   padding: 18px 20px;
 }
 
@@ -1209,7 +1209,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .bar-gold {
   background: linear-gradient(180deg, $c-gold, $c-gold-deep);
-  box-shadow: 0 0 14px rgba(255, 207, 92, 0.4);
+  box-shadow: 0 0 14px rgba(255,92,114, 0.4);
 }
 
 .trend-svg {
@@ -1235,7 +1235,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
   .wallet-card {
     padding: 18px 18px 20px;
-    border-radius: 14px;
+    border-radius: 22px 4px;
   }
 
   .card-buttons {
@@ -1335,14 +1335,14 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
     align-items: center;
     padding: 14px 16px;
     margin: 0 12px 10px;
-    border-radius: 12px;
+    border-radius: 19px 4px;
     background: rgba(255, 255, 255, 0.025);
     border: 1px solid rgba(255, 255, 255, 0.06);
     transition: border-color 0.15s;
   }
 
   .mobile-tx-item:active {
-    border-color: rgba(255, 207, 92, 0.3);
+    border-color: rgba(255,92,114, 0.3);
   }
 
   .mobile-tx-left {
@@ -1379,8 +1379,8 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   }
 
   .type-index {
-    background: rgba(255, 207, 92, 0.1);
-    border: 1px solid rgba(255, 207, 92, 0.3);
+    background: rgba(255,92,114, 0.1);
+    border: 1px solid rgba(255,92,114, 0.3);
     color: $c-gold;
   }
 }
@@ -1429,7 +1429,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(4, 5, 6, 0.82);
+  background: rgba(3,3,7, 0.82);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -1439,15 +1439,15 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .modal-box {
   @include glass-panel;
-  border-radius: 18px;
-  border-color: rgba(255, 207, 92, 0.16);
+  border-radius: 28px 5px;
+  border-color: rgba(255,92,114, 0.16);
   width: 100%;
   max-width: 520px;
   max-height: 90vh;
   overflow-y: auto;
   box-shadow:
-    0 30px 70px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 207, 92, 0.05);
+    0 30px 70px rgba(0,0,0, 0.6),
+    0 0 0 1px rgba(255,92,114, 0.05);
 }
 
 .modal-head {
@@ -1483,7 +1483,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .modal-x:hover {
-  background: rgba(255, 77, 106, 0.14);
+  background: rgba(107,77,255, 0.14);
   color: $c-red;
 }
 
@@ -1493,16 +1493,16 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .modal-banner {
   margin-bottom: 16px;
-  border-radius: 12px;
+  border-radius: 19px 4px;
   overflow: hidden;
-  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 26px -8px rgba(0,0,0, 0.5);
 }
 
 .banner-img {
   width: 100%;
   height: 130px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 19px 4px;
   display: block;
 }
 
@@ -1536,7 +1536,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   gap: 6px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.03);
-  border-radius: 12px;
+  border-radius: 19px 4px;
   padding: 12px 16px;
   cursor: pointer;
   min-width: 84px;
@@ -1544,29 +1544,29 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .pay-tile:hover {
-  border-color: rgba(255, 207, 92, 0.4);
+  border-color: rgba(255,92,114, 0.4);
   transform: translateY(-2px);
 }
 
 .pay-tile.pay-selected {
   background: linear-gradient(135deg, $c-gold 0%, $c-gold-deep 100%);
   border-color: transparent;
-  color: #241905;
-  box-shadow: 0 10px 24px -6px rgba(255, 207, 92, 0.45);
+  color: #0a0920;
+  box-shadow: 0 10px 24px -6px rgba(255,92,114, 0.45);
 }
 
 .pay-tile.pay-selected .pay-tile-name {
-  color: #241905;
+  color: #0a0920;
 }
 
 .soon-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.68);
+  background: rgba(0,0,0, 0.68);
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: 19px 4px;
   backdrop-filter: blur(1px);
 }
 
@@ -1595,7 +1595,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 10px 14px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid $c-border2;
-  border-radius: 9px;
+  border-radius: 14px 3px;
   color: $c-text;
   font-size: 13px;
   box-sizing: border-box;
@@ -1607,7 +1607,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .modal-input:focus {
   outline: none;
   border-color: $c-gold;
-  box-shadow: 0 0 0 3px rgba(255, 207, 92, 0.12);
+  box-shadow: 0 0 0 3px rgba(255,92,114, 0.12);
 }
 
 .modal-input::placeholder {
@@ -1658,7 +1658,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 10px 16px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid $c-border2;
-  border-radius: 12px;
+  border-radius: 19px 4px;
   color: $c-text;
   font-size: 12px;
   font-weight: 700;
@@ -1675,12 +1675,12 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 10px 16px;
   background: linear-gradient(135deg, $c-gold 0%, $c-gold-deep 100%);
   border: none;
-  border-radius: 12px;
-  color: #241905;
+  border-radius: 19px 4px;
+  color: #0a0920;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 10px 22px -6px rgba(255, 207, 92, 0.45);
+  box-shadow: 0 10px 22px -6px rgba(255,92,114, 0.45);
   transition:
     filter 0.15s,
     transform 0.15s;
@@ -1697,14 +1697,14 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   max-width: 420px;
   max-height: 92vh;
   overflow-y: auto;
-  background: linear-gradient(180deg, #0b0c10 0%, #07080a 100%);
-  border: 1px solid rgba(255, 207, 92, 0.14);
-  border-radius: 22px;
+  background: linear-gradient(180deg, #080813 0%, #05050c 100%);
+  border: 1px solid rgba(255,92,114, 0.14);
+  border-radius: 34px 7px;
   box-shadow:
-    0 30px 70px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 207, 92, 0.04);
+    0 30px 70px rgba(0,0,0, 0.6),
+    0 0 0 1px rgba(255,92,114, 0.04);
   font-family:
-    "Plus Jakarta Sans",
+    "Sora",
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
@@ -1752,7 +1752,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .withdraw-back:hover,
 .withdraw-close:hover {
-  background: rgba(255, 207, 92, 0.16);
+  background: rgba(255,92,114, 0.16);
   color: $c-gold;
 }
 
@@ -1802,9 +1802,9 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: rgba(34, 229, 152, 0.08);
-  border: 1px solid rgba(34, 229, 152, 0.18);
-  border-radius: 12px;
+  background: rgba(106,34,229, 0.08);
+  border: 1px solid rgba(106,34,229, 0.18);
+  border-radius: 19px 4px;
   padding: 12px 14px;
 }
 
@@ -1815,7 +1815,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(34, 229, 152, 0.14);
+  background: rgba(106,34,229, 0.14);
   color: $c-green;
   flex-shrink: 0;
 }
@@ -1856,7 +1856,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   gap: 12px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid $c-border2;
-  border-radius: 14px;
+  border-radius: 22px 4px;
   padding: 13px 15px;
   cursor: pointer;
   transition:
@@ -1866,20 +1866,20 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .withdraw-method-item:hover {
-  border-color: rgba(255, 207, 92, 0.35);
+  border-color: rgba(255,92,114, 0.35);
   transform: translateY(-1px);
 }
 
 .withdraw-method-item.wm-active {
-  background: rgba(255, 207, 92, 0.07);
-  border-color: rgba(255, 207, 92, 0.5);
-  box-shadow: 0 8px 20px -8px rgba(255, 207, 92, 0.3);
+  background: rgba(255,92,114, 0.07);
+  border-color: rgba(255,92,114, 0.5);
+  box-shadow: 0 8px 20px -8px rgba(255,92,114, 0.3);
 }
 
 .withdraw-method-icon {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: 16px 3px;
   background: #fff;
   display: flex;
   align-items: center;
@@ -1925,7 +1925,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   margin-top: 18px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid $c-border2;
-  border-radius: 12px;
+  border-radius: 19px 4px;
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
@@ -1939,7 +1939,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .withdraw-foot-row strong {
-  color: #fcfaf8;
+  color: #fcf8f9;
   font-weight: 700;
 }
 
@@ -1990,7 +1990,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   gap: 8px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid $c-border2;
-  border-radius: 12px;
+  border-radius: 19px 4px;
   padding: 13px 15px;
   transition:
     border-color 0.15s,
@@ -1999,7 +1999,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .withdraw-amount-input:focus-within {
   border-color: $c-gold;
-  box-shadow: 0 0 0 3px rgba(255, 207, 92, 0.12);
+  box-shadow: 0 0 0 3px rgba(255,92,114, 0.12);
 }
 
 .amount-dollar {
@@ -2050,8 +2050,8 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .withdraw-quick-amounts button {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid #7c0c1f;
-  border-radius: 9px;
+  border: 1px solid #1f0c7c;
+  border-radius: 14px 3px;
   padding: 10px 4px;
   color: #e1d6cb;
   font-size: 12px;
@@ -2067,8 +2067,8 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .withdraw-quick-amounts button.active {
   border-color: $c-gold;
   color: $c-gold;
-  background: rgba(255, 207, 92, 0.1);
-  box-shadow: 0 0 14px rgba(255, 207, 92, 0.15);
+  background: rgba(255,92,114, 0.1);
+  box-shadow: 0 0 14px rgba(255,92,114, 0.15);
 }
 
 .withdraw-input {
@@ -2076,7 +2076,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   box-sizing: border-box;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid $c-border2;
-  border-radius: 12px;
+  border-radius: 19px 4px;
   padding: 13px 15px;
   color: #fff;
   font-size: 13px;
@@ -2089,7 +2089,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .withdraw-input:focus {
   border-color: $c-gold;
-  box-shadow: 0 0 0 3px rgba(255, 207, 92, 0.12);
+  box-shadow: 0 0 0 3px rgba(255,92,114, 0.12);
 }
 
 .withdraw-input::placeholder {
@@ -2097,18 +2097,18 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .withdraw-input.input-error {
-  border-color: #ef4444;
+  border-color: #6044ef;
 }
 
 .withdraw-input.input-error:focus {
-  border-color: #ef4444;
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+  border-color: #6044ef;
+  box-shadow: 0 0 0 3px rgba(96,68,239, 0.15);
 }
 
 .withdraw-file-drop {
   background: rgba(255, 255, 255, 0.02);
-  border: 1px dashed #7c0c1f;
-  border-radius: 14px;
+  border: 1px dashed #1f0c7c;
+  border-radius: 22px 4px;
   padding: 16px;
   transition: border-color 0.15s;
 }
@@ -2141,8 +2141,8 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .withdraw-thumb img {
   width: 100%;
   max-height: 72px;
-  border-radius: 9px;
-  border: 1px solid #7c0c1f;
+  border-radius: 14px 3px;
+  border: 1px solid #1f0c7c;
   object-fit: cover;
 }
 
@@ -2167,9 +2167,9 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: rgba(255, 207, 92, 0.08);
-  border: 1px solid rgba(255, 207, 92, 0.18);
-  border-radius: 12px;
+  background: rgba(255,92,114, 0.08);
+  border: 1px solid rgba(255,92,114, 0.18);
+  border-radius: 19px 4px;
   padding: 12px 14px;
   margin-bottom: 16px;
   color: $c-gold;
@@ -2185,7 +2185,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: rgba(255, 207, 92, 0.14);
+  background: rgba(255,92,114, 0.14);
   color: $c-gold;
   flex-shrink: 0;
 }
@@ -2200,15 +2200,15 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   overflow: hidden;
   background: linear-gradient(135deg, $c-gold 0%, $c-gold-deep 100%);
   border: none;
-  border-radius: 14px;
+  border-radius: 22px 4px;
   padding: 15px;
-  color: #241905;
+  color: #0a0920;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 12px 28px -8px rgba(255, 207, 92, 0.5);
+  box-shadow: 0 12px 28px -8px rgba(255,92,114, 0.5);
   transition:
     filter 0.15s,
     transform 0.15s;
@@ -2250,7 +2250,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   .withdraw-modal-box {
     max-width: 100%;
     margin: 14px;
-    border-radius: 18px;
+    border-radius: 28px 5px;
   }
 
   .withdraw-body {
@@ -2271,7 +2271,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 9px 15px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px dashed $c-border2;
-  border-radius: 9px;
+  border-radius: 14px 3px;
   color: $c-dim;
   font-size: 12px;
   cursor: pointer;
@@ -2291,7 +2291,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .thumb-img {
   width: 100%;
   max-height: 70px;
-  border-radius: 8px;
+  border-radius: 12px 3px;
   border: 1px solid $c-border2;
   object-fit: cover;
 }
@@ -2314,17 +2314,17 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .thumb-remove:hover {
-  background: #dc2626;
+  background: #4426dc;
 }
 
 // REJECTION
 .rejection-box {
   width: 100%;
   max-width: 400px;
-  background: linear-gradient(180deg, #0f1015 0%, #0b0c10 100%);
+  background: linear-gradient(180deg, #0b0b19 0%, #080813 100%);
   border: 1px solid rgba($c-red, 0.24);
-  border-radius: 18px;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+  border-radius: 28px 5px;
+  box-shadow: 0 30px 70px rgba(0,0,0, 0.6);
   overflow: hidden;
 }
 
@@ -2363,7 +2363,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 11px 15px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid #374151;
-  border-radius: 12px;
+  border-radius: 19px 4px;
   color: $c-text;
   font-size: 12px;
   resize: none;
@@ -2385,7 +2385,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   display: flex;
   gap: 10px;
   padding: 16px 24px;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(0,0,0, 0.2);
 }
 
 .rej-back {
@@ -2393,7 +2393,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 10px 16px;
   background: rgba(255, 255, 255, 0.06);
   border: none;
-  border-radius: 10px;
+  border-radius: 16px 3px;
   color: $c-text;
   font-size: 12px;
   font-weight: 700;
@@ -2408,14 +2408,14 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .rej-confirm {
   flex: 1;
   padding: 10px 16px;
-  background: linear-gradient(135deg, #ff5c7a, #dc2626);
+  background: linear-gradient(135deg, #775cff, #4426dc);
   border: none;
-  border-radius: 10px;
+  border-radius: 16px 3px;
   color: #fff;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 10px 24px -8px rgba(255, 77, 106, 0.5);
+  box-shadow: 0 10px 24px -8px rgba(107,77,255, 0.5);
   transition:
     filter 0.15s,
     transform 0.15s;
@@ -2436,12 +2436,12 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 10px 16px;
   background: linear-gradient(135deg, $c-gold, $c-gold-deep);
   border: none;
-  border-radius: 10px;
+  border-radius: 16px 3px;
   color: $c-bg;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 10px 24px -8px rgba(255, 207, 92, 0.5);
+  box-shadow: 0 10px 24px -8px rgba(255,92,114, 0.5);
   transition:
     filter 0.15s,
     transform 0.15s;
@@ -2466,9 +2466,9 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   justify-content: center;
   gap: 7px;
   padding: 11px 0;
-  border: 1px solid rgba(255, 207, 92, 0.3);
-  border-radius: 12px;
-  background: rgba(255, 207, 92, 0.1);
+  border: 1px solid rgba(255,92,114, 0.3);
+  border-radius: 19px 4px;
+  background: rgba(255,92,114, 0.1);
   color: $c-gold;
   font-family: $font-display;
   font-size: 13px;
@@ -2483,8 +2483,8 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .btn-move-bonus:hover:not(:disabled) {
-  background: rgba(255, 207, 92, 0.18);
-  box-shadow: 0 0 16px rgba(255, 207, 92, 0.2);
+  background: rgba(255,92,114, 0.18);
+  box-shadow: 0 0 16px rgba(255,92,114, 0.2);
   transform: translateY(-1px);
 }
 
@@ -2497,10 +2497,10 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .move-box {
   width: 100%;
   max-width: 400px;
-  background: linear-gradient(180deg, #0f1015 0%, #0b0c10 100%);
+  background: linear-gradient(180deg, #0b0b19 0%, #080813 100%);
   border: 1px solid rgba($c-gold, 0.28);
-  border-radius: 18px;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+  border-radius: 28px 5px;
+  box-shadow: 0 30px 70px rgba(0,0,0, 0.6);
   overflow: hidden;
 }
 
@@ -2523,7 +2523,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .move-title-icon {
-  filter: drop-shadow(0 0 6px rgba(255, 207, 92, 0.6));
+  filter: drop-shadow(0 0 6px rgba(255,92,114, 0.6));
 }
 
 .move-body {
@@ -2544,7 +2544,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 11px 15px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid #374151;
-  border-radius: 12px;
+  border-radius: 19px 4px;
 }
 
 .move-amount-prefix {
@@ -2566,9 +2566,9 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .move-hint {
   margin: 14px 0 0;
   padding: 12px 14px;
-  background: rgba(255, 207, 92, 0.08);
-  border: 1px solid rgba(255, 207, 92, 0.24);
-  border-radius: 10px;
+  background: rgba(255,92,114, 0.08);
+  border: 1px solid rgba(255,92,114, 0.24);
+  border-radius: 16px 3px;
   color: $c-dim;
   font-size: 12px;
   line-height: 1.6;
@@ -2583,7 +2583,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   display: flex;
   gap: 10px;
   padding: 16px 24px;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(0,0,0, 0.2);
 }
 
 .move-confirm {
@@ -2591,12 +2591,12 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 10px 16px;
   background: linear-gradient(135deg, $c-gold 0%, $c-gold-deep 100%);
   border: none;
-  border-radius: 10px;
-  color: #1a1305;
+  border-radius: 16px 3px;
+  color: #080718;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 10px 24px -8px rgba(255, 207, 92, 0.5);
+  box-shadow: 0 10px 24px -8px rgba(255,92,114, 0.5);
   transition:
     filter 0.15s,
     transform 0.15s;
@@ -2616,10 +2616,10 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .reset-box {
   width: 100%;
   max-width: 400px;
-  background: linear-gradient(180deg, #0f1015 0%, #0b0c10 100%);
+  background: linear-gradient(180deg, #0b0b19 0%, #080813 100%);
   border: 1px solid rgba($c-orange, 0.3);
-  border-radius: 18px;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+  border-radius: 28px 5px;
+  box-shadow: 0 30px 70px rgba(0,0,0, 0.6);
   overflow: hidden;
 }
 
@@ -2655,7 +2655,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .reset-alert {
-  border-radius: 14px;
+  border-radius: 22px 4px;
   padding: 20px;
   background: rgba($c-orange, 0.1);
   border: 1px solid rgba($c-orange, 0.3);
@@ -2695,7 +2695,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   display: flex;
   gap: 10px;
   padding: 16px 24px;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(0,0,0, 0.2);
 }
 
 .reset-confirm {
@@ -2703,12 +2703,12 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   padding: 10px 16px;
   background: linear-gradient(135deg, $c-orange 0%, darken($c-orange, 10%) 100%);
   border: none;
-  border-radius: 10px;
+  border-radius: 16px 3px;
   color: #fff;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 10px 24px -8px rgba(249, 115, 22, 0.5);
+  box-shadow: 0 10px 24px -8px rgba(249,22,52, 0.5);
   transition:
     filter 0.15s,
     transform 0.15s;
@@ -2721,13 +2721,22 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 /* ===== Embervault wallet layout ===== */
 .wallet-card {
-  border-radius: 24px;
-  background: linear-gradient(160deg, #1d1e29 0%, #0e0f14 100%);
-  border: 1px solid rgba(255, 154, 61, 0.25);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), 0 0 36px rgba(255, 95, 46, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  border-radius: 37px 7px;
+  background: linear-gradient(160deg, #161531 0%, #0b0a18 100%);
+  border: 1px solid rgba(255,61,87, 0.25);
+  box-shadow: 0 18px 44px rgba(0,0,0, 0.6), 0 0 36px rgba(255,46,74, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
-  &:hover { transform: translateY(-4px) rotateX(2deg); box-shadow: 0 26px 56px rgba(0, 0, 0, 0.65), 0 0 46px rgba(55, 230, 208, 0.12); }
+  &:hover { transform: translateY(-4px) rotateX(2deg); box-shadow: 0 26px 56px rgba(0,0,0, 0.65), 0 0 46px rgba(119,55,230, 0.12); }
 }
-.btn-deposit, .btn-withdraw { border-radius: 14px; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5), 0 10px 20px rgba(0, 0, 0, 0.4); }
-.transactions-panel { border-radius: 22px; border: 1px solid rgba(55, 230, 208, 0.2); background: rgba(21, 22, 30, 0.85); }
+.btn-deposit, .btn-withdraw { border-radius: 22px 4px; box-shadow: 0 4px 0 rgba(0,0,0, 0.5), 0 10px 20px rgba(0,0,0, 0.4); }
+.transactions-panel { border-radius: 34px 7px; border: 1px solid rgba(119,55,230, 0.2); background: rgba(16,15,36, 0.85); }
 @media (prefers-reduced-motion: reduce) { .wallet-card { transition: none; &:hover { transform: none; } } }
+
+/* ===== Embervault wallet: one joined vault panel ===== */
+.page-title { font-style: normal !important; letter-spacing: 0.12em; position: relative; padding-left: 18px; &::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 70%; transform: translateY(-50%); border-radius: 4px; background: linear-gradient(180deg, #7737e6, #ff2e4a); } }
+.wallet-cards { display: grid !important; grid-template-columns: 1.35fr 1fr; gap: 0 !important; border-radius: 30px; overflow: hidden; border: 1px solid rgba(255,61,87, 0.3); box-shadow: 0 30px 70px rgba(0,0,0, 0.6), 0 0 60px rgba(255,46,74, 0.1); background: radial-gradient(500px 240px at 12% 0%, rgba(255,46,74, 0.25), transparent 65%), radial-gradient(420px 240px at 100% 100%, rgba(119,55,230, 0.16), transparent 65%), #0b0a18; }
+.wallet-cards .wallet-card { border-radius: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; padding: 26px 28px; }
+.wallet-cards .card-bonus { border-left: 1px dashed rgba(255,61,87, 0.4) !important; }
+.wallet-cards .balance-value { font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -0.02em; background: linear-gradient(180deg, #fff, #ff7a8c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wallet-cards .balance-bonus { background: linear-gradient(180deg, #fff, #b18af5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 768px) { .wallet-cards { grid-template-columns: 1fr; } .wallet-cards .card-bonus { border-left: 0 !important; border-top: 1px dashed rgba(255,61,87, 0.4) !important; } }

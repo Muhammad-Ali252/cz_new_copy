@@ -28,19 +28,19 @@ export class GameCardComponent {
      down into the site's Deep Ocean navy so every card still reads as "part of
      the site" while staying visually distinct from its neighbours. */
   private get bgclr(): string {
-    return this.game?.bgclr || '#FF5F2E';
+    return this.game?.bgclr || '#ff2e4a';
   }
 
   private get color2(): string {
-    return this.game?.color2 || '#7F0D20';
+    return this.game?.color2 || '#200d7f';
   }
 
   get frameBackground(): string {
-    return `linear-gradient(155deg, rgba(255,255,255,.55) 0%, ${this.bgclr} 16%, rgba(14,15,20,.92) 55%, ${this.color2} 86%, rgba(255,255,255,.2) 100%)`;
+    return `linear-gradient(155deg, rgba(255,255,255,.55) 0%, ${this.bgclr} 16%, rgba(11,10,24,.92) 55%, ${this.color2} 86%, rgba(255,255,255,.2) 100%)`;
   }
 
   get cardBackground(): string {
-    return `linear-gradient(160deg, ${this.bgclr} 0%, ${this.color2} 42%, #0E0F14 88%)`;
+    return `linear-gradient(160deg, ${this.bgclr} 0%, ${this.color2} 42%, #0b0a18 88%)`;
   }
 
   get glowBackground(): string {
@@ -48,7 +48,7 @@ export class GameCardComponent {
   }
 
   get footerBackground(): string {
-    return `linear-gradient(180deg, ${this.bgclr}33 0%, #10152488 40%, #040406 100%)`;
+    return `linear-gradient(180deg, ${this.bgclr}33 0%, #10102488 40%, #030307 100%)`;
   }
 
   get dividerBackground(): string {

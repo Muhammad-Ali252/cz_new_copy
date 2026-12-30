@@ -20,13 +20,13 @@
     router.url.startsWith('dashboard/buy-now') -->
   <div
     *ngIf="!isHiddenSidebarRoute() && !isTreasurePickRoute()"
-    class="md:w-[240px] w-[0%] flex-shrink-0"
+    class="w-[0%] flex-shrink-0"
   >
     <app-side-bar></app-side-bar>
   </div>
   <div
     [ngClass]="[
-      isHiddenSidebarRoute() || isTreasurePickRoute() ? 'w-[100%]' : 'md:w-[calc(100%-240px)] w-[100%]',
+      isHiddenSidebarRoute() || isTreasurePickRoute() ? 'w-[100%]' : 'w-[100%]',
       'min-w-0',
       isSpinnerModule() ? 'lg:mb-0' : '',
     ]"
@@ -40,3 +40,15 @@
 <!-- <div>
   <app-footer></app-footer>
 </div> -->
+
+<!-- Radial navigation (desktop) -->
+<nav class="ev-radial" *ngIf="!isTreasurePickRoute() && !isHiddenSidebarRoute()" aria-label="Main menu">
+  <input type="checkbox" id="evRadial" class="ev-radial__chk" />
+  <label for="evRadial" class="ev-radial__fab" aria-label="Open menu"><span></span></label>
+  <a class="ev-radial__item" routerLink="/dashboard/home" routerLinkActive="is-active" style="--a:0deg;--d:0ms" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><em>Home</em></a>
+  <a class="ev-radial__item" routerLink="/dashboard/credentials" routerLinkActive="is-active" style="--a:18deg;--d:40ms" title="My games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5 2l-1-1H8l-1 1a3 3 0 0 1-5-2v-3a4 4 0 0 1 4-4zM8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01"/></svg><em>My games</em></a>
+  <a class="ev-radial__item" routerLink="/dashboard/spinner" routerLinkActive="is-active" style="--a:36deg;--d:80ms" title="Spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9M12 3v9l6 3"/></svg><em>Spin</em></a>
+  <a class="ev-radial__item" routerLink="/dashboard/wallet" routerLinkActive="is-active" style="--a:54deg;--d:120ms" title="Wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14h.01"/></svg><em>Wallet</em></a>
+  <a class="ev-radial__item" routerLink="/dashboard/redeem" routerLinkActive="is-active" style="--a:72deg;--d:160ms" title="Redeem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H8a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><em>Redeem</em></a>
+  <a class="ev-radial__item" routerLink="/dashboard/profile" routerLinkActive="is-active" style="--a:90deg;--d:200ms" title="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><em>Profile</em></a>
+</nav>

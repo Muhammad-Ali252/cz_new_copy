@@ -1,165 +1,38 @@
 <app-loader></app-loader>
 <!-- ✅ Desktop & Large Screens  -->
-<div class="hidden md:flex flex-col">
-  <div class="flex justify-end header p-6">
-    <!-- <h1>Redeem</h1> -->
-    <div class="flex mr-auto">
-      <button (click)="openRulesModal()" class="flex btn-primary">
-        Redeem Rules
+<div class="hidden md:block rd-toolbar">
+  <div class="rd-top">
+    <button type="button" (click)="openRulesModal()" class="rd-ghost">Redeem Rules</button>
+    <div class="rd-actions">
+      <button type="button" class="rd-icon" (click)="toggleView()" title="Toggle View" aria-label="Toggle view">
+        <i class="fa" [ngClass]="viewMode === 'grid' ? 'fa-th-large' : 'fa-list-ul'"></i>
       </button>
-    </div>
-    <div class="flex ml-auto">
-      <span
-        class="view-toggle-btn hidden md:block mr-4 mt-2 cursor-pointer"
-        (click)="toggleView()"
-        title="Toggle View"
-      >
-        <i
-          class="fa text-2xl"
-          [ngClass]="viewMode === 'grid' ? 'fa-th-large' : 'fa-list-ul'"
-        ></i>
-      </span>
-
-      <button (click)="openModal()" class="flex btn-primary">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="currentColor"
-          class="w-6 h-6"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M12 4.5v15m7.5-7.5h-15"
-          />
-        </svg>
-
-        Redeem Request
-      </button>
+      <button type="button" (click)="openModal()" class="rd-primary">+ Redeem Request</button>
     </div>
   </div>
-
-  <div class="mb-8 lg:mt-[10px] px-6 flex flex-col">
-    <!-- Dropdown for all screens -->
-    <div
-      class="reset-btn h-12 flex flex-col sm:flex-row items-center justify-end"
-    >
-      <div
-        class="flex sm:flex-row items-center space-y-1 sm:space-y-0 sm:space-x-3 transition-opacity duration-300 ease-in-out"
-        [class.opacity-0]="!showDateFilter"
-        [class.pointer-events-none]="!showDateFilter"
-      >
-        <div
-          class="relative flex items-center border border-[#2ee4e8] rounded-tl-lg rounded-bl-lg overflow-hidden cursor-pointer w-full sm:w-auto"
-        >
-          <input
-            type="date"
-            [(ngModel)]="startDate"
-            (ngModelChange)="onStartDateChange($event)"
-            class="text-[#2ee4e8] bg-transparent focus:ring-[#2ee4e8] focus:border-[#2ee4e8] py-1 pl-6 pr-2 outline-none cursor-pointer"
-          />
-        </div>
-
-        <div
-          class="relative flex items-center border border-[#2ee4e8] rounded-none overflow-hidden cursor-pointer w-full sm:w-auto"
-        >
-          <input
-            type="date"
-            [(ngModel)]="endDate"
-            [min]="startDate || null"
-            class="text-[#2ee4e8] bg-transparent focus:ring-[#2ee4e8] focus:border-[#2ee4e8] py-1 pl-6 pr-2 outline-none cursor-pointer"
-          />
-        </div>
-
-        <button
-          (click)="resetDates()"
-          class="sm:w-auto border border-[#2ee4e8] text-[#2ee4e8] hover:bg-[#2ee4e8] hover:text-white rounded-tr-lg rounded-br-lg py-1 px-5"
-        >
-          Reset
-        </button>
-      </div>
+  <div class="rd-filters">
+    <div class="rd-chips" role="tablist">
+      <button
+        type="button"
+        *ngFor="let tab of tabs"
+        class="rd-chip"
+        [class.on]="tab === activeTab"
+        (click)="selectFilter(tab, $event)"
+      >{{ tab }}</button>
     </div>
-    <div
-      class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-2 w-full"
-    >
-      <div class="flex items-center gap-4 w-full mt-2 sm:w-auto">
-        <!-- Dropdown -->
-        <div
-          class="relative inline-block text-left w-full sm:w-48 md:w-56 lg:w-[10rem]"
-        >
-          <div class="flex w-full">
-            <button
-              type="button"
-              class="bg-transparent border border-[#2ee4e8] text-[#2ee4e8] text-sm px-3 py-2 rounded-tl-lg rounded-bl-lg"
-              (click)="dropdownOpen = !dropdownOpen"
-            >
-              ▼
-            </button>
-            <button
-              type="button"
-              class="bg-transparent text-white text-left border border-[#2ee4e8] text-sm px-4 py-2 w-full rounded-none"
-              (click)="dropdownOpen = !dropdownOpen"
-            >
-              {{ activeTab }}
-            </button>
-          </div>
-
-          <ul
-            *ngIf="dropdownOpen"
-            class="absolute mt-1 bg-gray-800 text-white border border-[#2ee4e8] shadow-lg rounded-md w-full z-10"
-          >
-            <li *ngFor="let tab of tabs">
-              <a
-                href="#"
-                class="block px-4 py-2 hover:bg-cyan-600 cursor-pointer capitalize"
-                (click)="selectFilter(tab, $event)"
-              >
-                {{ tab }}
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Right side (Search) -->
-      <div class="flex sm:flex-row items-center gap-2 w-full lg:w-[30rem]">
-        <span (click)="showDateFilter = !showDateFilter" class="cursor-pointer">
-          <img
-            src="/remote/cmax.pages.dev/assets/icons/date.webp"
-            alt="Calendar-icon"
-          />
-        </span>
-        <div class="relative flex-1">
-          <input
-            type="text"
-            placeholder="Search..."
-            [(ngModel)]="searchTerm"
-            class="w-full bg-transparent text-white border border-[#2ee4e8] text-sm rounded-tl-lg rounded-bl-lg rounded-tr-none rounded-br-none py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400"
-          />
-          <svg
-            class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-            />
-          </svg>
-        </div>
-        <button
-          (click)="GetAllGames(true)"
-          class="text-black px-4 py-2 rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none font-semibold [background:linear-gradient(0deg,#19E4E0_0%,#0E7E7C_100%)]"
-        >
-          Search
-        </button>
-      </div>
+    <div class="rd-search">
+      <input type="text" placeholder="Search..." [(ngModel)]="searchTerm" aria-label="Search" />
+      <button type="button" (click)="GetAllGames(true)">Search</button>
     </div>
+    <button type="button" class="rd-icon" (click)="showDateFilter = !showDateFilter" [class.on]="showDateFilter" aria-label="Filter by date">
+      <img src="/remote/cmax.pages.dev/assets/icons/date.webp" alt="" width="22" height="22" />
+    </button>
+  </div>
+  <div class="rd-dates" *ngIf="showDateFilter">
+    <input type="date" [(ngModel)]="startDate" (ngModelChange)="onStartDateChange($event)" aria-label="From" />
+    <span>→</span>
+    <input type="date" [(ngModel)]="endDate" [min]="startDate || null" aria-label="To" />
+    <button type="button" (click)="resetDates()" class="rd-ghost">Reset</button>
   </div>
 </div>
 
@@ -296,131 +169,56 @@
   </div>
 </div>
 
-<div class="rounded-xl p-4 md:block hidden -mt-[5rem] header-box">
-  <!-- Header box -->
-  <div class="flex justify-center -mb-[14px]">
-    <div class="relative inline-block">
-      <!-- Background Image -->
-      <img
-        src="Edge.webp"
-        alt="History Background"
-        class="w-full max-w-md mx-auto h-auto rounded-t-xl"
-      />
-
-      <!-- Text Overlay -->
-      <div
-        class="absolute inset-0 flex items-center justify-center text-white font-bold text-lg"
-      >
-        History
-      </div>
-    </div>
-  </div>
-
-  <div class="flex flex-col w-full mt-2">
-    <!-- Table header -->
-    <div
-      class="grid text-gray-400 text-sm mb-2 bg-[#15161e] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]"
-    ></div>
-  </div>
+<div class="rd-history hidden md:flex">
+  <span class="rd-history__dot"></span>
+  <h2>History</h2>
+  <span class="rd-history__line"></span>
 </div>
 <div *ngIf="viewMode == 'grid'">
-  <!-- Wrapper Grid -->
   <div
-    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16 pb-10 md:pb-0 my-20"
+    class="rd-list"
     (scroll)="onGridViewScroll()"
     #gamesGrid
     *ngIf="filteredGames.length > 0; else noRecord"
   >
-    <!-- Card -->
-    <!-- Card -->
-    <div
+    <article
       *ngFor="let game of filteredGames"
-      class="relative bg-[#15161e] text-white rounded-2xl shadow-lg w-[90%] mx-auto"
+      class="rd-ticket"
+      [ngClass]="{
+        'is-approved': game.StatusDescription === 'Approved',
+        'is-pending': game.StatusDescription === 'Pending',
+        'is-declined': game.StatusDescription === 'Declined'
+      }"
     >
-      <!-- Image + Name + Payment Method -->
-      <div class="flex items-center absolute -top-11 left-6">
-        <div
-          class="w-24 h-24 rounded-2xl overflow-hidden shadow-md border-2 border-[#7de7e5]"
-        >
-          <img
-            [src]="getGameImage(game.Name)"
-            alt="{{ game.Name }}"
-            class="w-full h-full object-cover"
-          />
+      <div class="rd-ticket__main">
+        <img class="rd-ticket__img" [src]="getGameImage(game.Name)" alt="{{ game.Name }}" />
+        <div class="rd-ticket__who">
+          <h3>{{ game.Name }}</h3>
+          <small>{{ game?.PaymentMethod }}</small>
         </div>
-        <div class="ml-4">
-          <h3 class="font-bold text-xl">{{ game.Name }}</h3>
-          <small class="block mt-4 text-lg">{{ game?.PaymentMethod }}</small>
-        </div>
+        <strong class="rd-ticket__amt">${{ game.NetPaidAmount }}</strong>
       </div>
-
-      <!-- Amount (Top Right Corner) -->
-      <p
-        class="absolute top-4 right-4 font-bold text-lg"
-        [ngClass]="{
-          'text-green-400': game.StatusDescription === 'Approved',
-          'text-cyan-400': game.StatusDescription === 'Pending',
-          'text-red-400': game.StatusDescription === 'Declined'
-        }"
-      >
-        ${{ game.NetPaidAmount }}
-      </p>
-
-      <!-- Card Body -->
-      <div class="pt-12 px-4 pb-16">
-        <div class="mt-4 flex text-sm font-bold text-center">
-          <p class="w-1/4">Score</p>
-          <p class="w-1/4">Reg No:</p>
-          <p class="w-1/2">Date & Time</p>
-        </div>
-        <div class="flex text-sm mt-4 text-center">
-          <p class="w-1/4">{{ game.RequestAmount }}</p>
-          <p class="w-1/4">{{ game.Id }}</p>
-          <p class="w-1/2">
-            {{ game.AddedDate | date : "d MMM, y • h:mm a" }}
-          </p>
-        </div>
-      </div>
-
-      <!-- Status Button -->
-      <div class="absolute bottom-0 left-0 right-0">
+      <dl class="rd-ticket__meta">
+        <div><dt>Score</dt><dd>{{ game.RequestAmount }}</dd></div>
+        <div><dt>Reg No</dt><dd>{{ game.Id }}</dd></div>
+        <div><dt>Date &amp; Time</dt><dd>{{ game.AddedDate | date : "d MMM, y • h:mm a" }}</dd></div>
+      </dl>
+      <div class="rd-ticket__status">
+        <span class="rd-pill">{{ game.StatusDescription }}</span>
         <button
-          class="w-full h-12 font-semibold rounded-b-2xl relative flex items-center justify-center"
-          [ngClass]="{
-            'bg-green-600': game.StatusDescription === 'Approved',
-            'bg-sky-600': game.StatusDescription === 'Pending',
-            'bg-red-600': game.StatusDescription === 'Declined'
-          }"
-        >
-          <!-- Centered text -->
-          <span>{{ game.StatusDescription }}</span>
-          <!-- Pending: Retry button (placed to the right) -->
-          <button
-            *ngIf="game.StatusDescription === 'Pending'"
-            type="button"
-            (click)="onRetry(game)"
-            class="absolute right-4 px-3 py-1 --button text-sm font-semibold rounded hover:opacity-90"
-          >
-            Retry
-          </button>
-          <!-- Declined info icon -->
-          <div
-            class="absolute right-4"
-            *ngIf="game.StatusDescription === 'Declined'"
-          >
-            <fa-icon
-              [icon]="infoIcon"
-              class="hover-icon cursor-pointer"
-            ></fa-icon>
-            <div
-              class="tooltip absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2"
-            >
-              Reason: {{ game.StatusReason }}
-            </div>
+          *ngIf="game.StatusDescription === 'Pending'"
+          type="button"
+          (click)="onRetry(game)"
+          class="rd-retry"
+        >Retry</button>
+        <span class="relative" *ngIf="game.StatusDescription === 'Declined'">
+          <fa-icon [icon]="infoIcon" class="hover-icon cursor-pointer"></fa-icon>
+          <div class="tooltip absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2">
+            Reason: {{ game.StatusReason }}
           </div>
-        </button>
+        </span>
       </div>
-    </div>
+    </article>
   </div>
 </div>
 

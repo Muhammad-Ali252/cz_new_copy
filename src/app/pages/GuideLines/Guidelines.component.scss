@@ -56,7 +56,7 @@
       bottom: 0;
       border-radius: 2rem;
       padding: 1px;
-      background: #ff5f2e;
+      background: #ff2e4a;
       mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask: linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
@@ -85,8 +85,8 @@
     outline: none;
 
     &:focus {
-      border-color: #c71432;
-      box-shadow: 0 0 0 3px rgba(255, 95, 46, 0.4);
+      border-color: #3214c7;
+      box-shadow: 0 0 0 3px rgba(255,46,74, 0.4);
     }
   }
 
@@ -99,7 +99,7 @@
     transition: all 0.3s;
 
     &:hover {
-      color: #c71432;
+      color: #3214c7;
     }
   }
 }
@@ -111,14 +111,14 @@
 }
 
 .game-card {
-  background: #3b2349;
+  background: #292349;
   border-radius: 1rem;
   padding: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   opacity: 0.7;
-  border-bottom: 8px solid #3b2349;
+  border-bottom: 8px solid #292349;
 
   .game-header {
     // display: flex;
@@ -128,7 +128,7 @@
     .game-icon {
       width: 3rem;
       height: 3rem;
-      background: #1e1425;
+      background: #121128;
       border-radius: 0.5rem;
       display: flex;
       align-items: center;
@@ -148,12 +148,12 @@
   }
 
   .amount {
-    color: #10b981;
+    color: #4e10b9;
     font-size: 1.5rem;
   }
 
   .decline {
-    color: #ff0000;
+    color: #2a00ff;
   }
 
   .details {
@@ -182,7 +182,7 @@
     }
 
     &.Declined {
-      background: #992a2a;
+      background: #3c2a99;
     }
   }
 }
@@ -198,7 +198,7 @@
   /* Tooltip upar dikhane ke liye */
   right: -100px;
   transform: translateX(-50%);
-  background-color: #7e3491;
+  background-color: #433491;
   /* Tooltip ka background color */
   color: #fff;
   /* Text ka color */
@@ -209,7 +209,7 @@
   text-align: center;
   font-size: 14px;
   z-index: 1;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(0,0,0, 0.2);
   min-width: 200px;
   max-width: 400px;
   // z-index: 1;
@@ -228,7 +228,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0,0,0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -236,7 +236,7 @@
   opacity: 1;
 
   .modal {
-    background: #3b2349;
+    background: #292349;
     border-radius: 1rem;
     padding: 1.5rem;
     width: 100%;
@@ -277,7 +277,7 @@
       input {
         width: 100%;
         padding: 0.5rem;
-        background: #1e1425;
+        background: #121128;
         border: 1px solid #4b5563;
         border-radius: 0.5rem;
         color: white;
@@ -313,7 +313,7 @@
       width: 100%;
       padding: 0.5rem;
       border-radius: 0.5rem;
-      color: #0E0F14;
+      color: #0b0a18;
       font-weight: 600;
       margin-top: 1rem;
       transition: opacity 0.2s;
@@ -359,13 +359,13 @@
   -ms-transition: all 0.4s ease;
   -o-transition: all 0.4s ease;
   transition: all 0.4s ease;
-  border-color: #f1fcfa;
+  border-color: #f5f1fc;
 }
 
 .mbp_pagination .page-item:hover {
-  background-color: #f1fcfa;
-  color: #1e1425;
-  border-color: #1e1425;
+  background-color: #f5f1fc;
+  color: #121128;
+  border-color: #121128;
 }
 
 .mbp_pagination .page-item:first-child {
@@ -378,7 +378,7 @@
 
 .mbp_pagination .page-item.active .page-link {
   background: var(--gradient);
-  color: #0E0F14;
+  color: #0b0a18;
   font-weight: 600;
   width: 39px;
   display: flex;

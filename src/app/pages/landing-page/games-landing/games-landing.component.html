@@ -1,4 +1,4 @@
-﻿<!-- Tab Navigation Component -->
+<!-- Tab Navigation Component -->
 <!-- <app-tab-navigation *ngIf="isToken && isDashboardPage" [activeTab]="selectedMainTab" [tabs]="displayMainTabs"
   (tabChange)="onTabChange($event)">
 </app-tab-navigation> -->
@@ -7,7 +7,7 @@
   <div class="flex w-full max-w-xs">
     <div class="relative flex-1">
       <input type="text" placeholder="Search..." [(ngModel)]="searchTerm" (input)="onSearch()"
-        class="w-full bg-transparent text-white border border-[#2ee4e8] rounded-lg py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+        class="w-full bg-transparent text-white border border-[#722ee8] rounded-lg py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
       <svg class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none"
         stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -53,13 +53,13 @@
               background:
                 'linear-gradient(155deg, rgba(255,255,255,.55) 0%,' +
                 game.bgclr +
-                ' 16%, rgba(14,15,20,.92) 55%,' +
+                ' 16%, rgba(11,10,24,.92) 55%,' +
                 game.color3 +
                 ' 86%, rgba(255,255,255,.2) 100%)',
             }"
           >
             <div
-              class="relative w-full h-full rounded-[12px] overflow-hidden bg-[#0d0e12] game-card-inner"
+              class="relative w-full h-full rounded-[12px] overflow-hidden bg-[#0a0916] game-card-inner"
             >
               <div
                 class="absolute inset-0"
@@ -83,7 +83,7 @@
                 class="absolute top-0 left-0 z-30 w-[42px] h-[42px] overflow-hidden"
               >
                 <div
-                  class="absolute -left-[17px] top-[4px] w-[58px] text-center -rotate-45 bg-[#ED314E] text-white text-[7px] font-extrabold py-[1px] border-y border-white/30 tracking-wide"
+                  class="absolute -left-[17px] top-[4px] w-[58px] text-center -rotate-45 bg-[#5031ed] text-white text-[7px] font-extrabold py-[1px] border-y border-white/30 tracking-wide"
                 >
                   HOT
                 </div>
@@ -119,195 +119,62 @@
 </section> -->
 
 <ng-template #gameCardTpl let-game let-pos="pos">
-  <div class="game-card-wrapper game-card-3d">
+  <div class="game-card-wrapper ev-card">
     <div
+      class="ev-card__body"
+      role="button"
+      tabindex="0"
+      [attr.aria-label]="'Play ' + game.name"
       (click)="playGame(game)"
-      class="group mt-3 relative w-full max-w-[115px] sm:max-w-[140px] md:max-w-[190px] aspect-[115/165] sm:aspect-[140/210] md:aspect-[190/225] mx-auto rounded-[15px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] game-card-tilt"
+      (keydown.enter)="playGame(game)"
+      [ngStyle]="{ background: 'linear-gradient(160deg,' + game.bgclr + ' 0%,' + game.color2 + ' 45%,' + game.color3 + ' 100%)' }"
     >
-      <!-- Card Border -->
-      <div
-        class="absolute inset-0 rounded-[15px] p-[2px] game-card-frame"
-        [ngStyle]="{
-          background:
-            'linear-gradient(155deg, rgba(255,255,255,.55) 0%,' +
-            game.bgclr +
-            ' 16%, rgba(14,15,20,.92) 55%,' +
-            game.color3 +
-            ' 86%, rgba(255,255,255,.2) 100%)',
-        }"
-      >
-        <div
-          class="relative w-full h-full rounded-[13px] overflow-hidden bg-[#0d0e12] game-card-inner"
+      <div class="ev-card__aura" [ngStyle]="{ background: 'radial-gradient(circle at 50% 35%,' + game.bgclr + '88, transparent 70%)' }"></div>
+      <div class="ev-card__grain"></div>
+      <span *ngIf="game.isHot" class="ev-card__hot">HOT</span>
+      <span *ngIf="game?.bonus" class="ev-card__bonus">+{{ game.bonus }}%</span>
+      <div class="ev-card__stage">
+        <app-auto-transparent-img *ngIf="isWideLogo(game.image); else evLogoMain" [src]="game.image" [alt]="game.name" imgClass="ev-card__art"></app-auto-transparent-img>
+        <ng-template #evLogoMain>
+          <img
+            [attr.loading]="pos !== undefined && pos < 6 ? null : 'lazy'"
+            [attr.fetchpriority]="pos !== undefined && pos < 3 ? 'high' : null"
+            [src]="game.image"
+            [alt]="game.name"
+            decoding="async"
+            class="ev-card__art"
+          />
+        </ng-template>
+      </div>
+      <div class="ev-card__bar">
+        <span class="ev-card__name">{{ game.name === "Juwa2" ? "Juwa2.0" : game.name }}</span>
+        <button
+          *ngIf="game.buttonText != ''"
+          type="button"
+          class="ev-card__play"
+          [class.is-live]="game.buttonText === 'Play Now'"
+          [attr.aria-label]="'Play ' + game.name"
+          (click)="playGame(game); $event.stopPropagation()"
         >
-          <!-- TOP GRADIENT -->
-          <div
-            class="absolute inset-x-0 top-0 h-[84%]"
-            [ngStyle]="{
-              background:
-                'linear-gradient(160deg,' +
-                game.bgclr +
-                ' 0%,' +
-                game.color2 +
-                ' 42%,' +
-                game.color3 +
-                ' 88%)',
-            }"
-          ></div>
-
-          <!-- Fade into footer -->
-          <div class="absolute inset-x-0 bottom-0 h-[30%] game-card-fade"></div>
-
-          <!-- Glare / emboss -->
-          <div class="absolute inset-0 game-card-glare"></div>
-
-          <!-- Shine sweep -->
-          <div class="absolute inset-0 game-card-shine"></div>
-
-          <!-- Glow -->
-          <div
-            class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500"
-            [ngStyle]="{
-              background:
-                'radial-gradient(circle at center,' +
-                game.color2 +
-                '55,transparent 70%)',
-            }"
-          ></div>
-
-          <!-- CONTENT -->
-          <div class="relative z-20 h-full flex flex-col">
-            <!-- TOP BADGES -->
-            <div class="relative px-3 pt-3">
-              <!-- HOT Ribbon FIXED -->
-              <!-- HOT Ribbon -->
-              <div
-                *ngIf="game.isHot"
-                class="absolute top-0 left-0 z-30 w-[58px] h-[58px] overflow-hidden"
-              >
-                <div
-                  class="absolute -left-[24px] top-[5px] w-[78px] text-center -rotate-45 bg-[#ED314E] text-white text-[10px] font-extrabold py-[2px] shadow-[0_2px_6px_rgba(0,0,0,.5)] border-y border-white/30 tracking-wide"
-                >
-                  HOT
-                </div>
-              </div>
-
-              <!-- BONUS (unchanged but stable) -->
-              <!-- BONUS Badge -->
-              <div
-                *ngIf="game?.bonus"
-                class="absolute -top-0.5 -right-0.5 z-30"
-              >
-                <div
-                  class="relative min-w-[42px] h-[22px] rounded-bl-[10px] bg-[#ED314E] border border-white/30 shadow-[0_3px_8px_rgba(0,0,0,.45)] flex items-center justify-center px-2"
-                >
-                  <span
-                    class="text-white text-[11px] font-extrabold leading-none"
-                  >
-                    {{ game.bonus }}%
-                  </span>
-
-                  <!-- Shine -->
-                  <div
-                    class="absolute top-[2px] left-[4px] right-[4px] h-[5px] rounded-full bg-white/30"
-                  ></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- IMAGE -->
-            <div
-              class="flex-1 flex items-center justify-center w-full"
-              style="height: 0px"
-            >
-              <app-auto-transparent-img *ngIf="isWideLogo(game.image); else gcLogo2" [src]="game.image" [alt]="game.name" imgClass="max-w-[85%] max-h-[150px] object-contain transition-all duration-500 game-card-logo"></app-auto-transparent-img>
-              <ng-template #gcLogo2>
-                <img
-                  [attr.loading]="pos !== undefined && pos < 6 ? null : 'lazy'"
-                  [attr.fetchpriority]="pos !== undefined && pos < 3 ? 'high' : null"
-                  [src]="game.image"
-                  [alt]="game.name"
-                  decoding="async"
-                  class="max-w-[85%] max-h-[150px] object-contain transition-all duration-500 game-card-logo"
-                />
-              </ng-template>
-              <!-- animate-flip-on-hover animate-continuous-flip -->
-            </div>
-
-            <!-- FOOTER -->
-            <div
-              class="relative h-[44px] px-3 flex flex-col justify-center game-card-footer"
-              [ngStyle]="{
-                background:
-                  'linear-gradient(180deg,' +
-                  game.bgclr +
-                  '33 0%, #10152488 40%, #040406 100%)',
-              }"
-            >
-              <div
-                class="game-card-footer-divider"
-                [ngStyle]="{
-                  background:
-                    'linear-gradient(90deg, transparent,' +
-                    game.color3 +
-                    ',' +
-                    game.bgclr +
-                    ', transparent)',
-                }"
-              ></div>
-
-              <button
-                *ngIf="game.buttonText != ''"
-                (click)="playGame(game); $event.stopPropagation()"
-                class="flex items-center gap-1.5 w-full transition-colors duration-300"
-                [ngClass]="
-                  game.buttonText === 'Play Now'
-                    ? 'text-emerald-400 hover:text-emerald-200'
-                    : 'text-[#5D6783] hover:text-[#FF5F2E]'
-                "
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-3.5 h-3.5 text-current transition-colors duration-300 shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-
-                <span
-                  class="font-bold uppercase truncate text-white text-[11px] tracking-wide"
-                >
-                  {{ game.name === "Juwa2" ? "Juwa2.0" : game.name }}
-                </span>
-              </button>
-
-              <span
-                *ngIf="game.buttonText == ''"
-                class="flex items-center gap-1.5 w-full"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-3.5 h-3.5 text-[#5D6783] shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-
-                <span
-                  class="font-bold uppercase truncate text-white text-[11px] tracking-wide"
-                >
-                  {{ game.name === "Juwa2" ? "Juwa2.0" : game.name }}
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
+          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M8 5v14l11-7z" /></svg>
+        </button>
       </div>
     </div>
   </div>
 </ng-template>
 
+<div class="ev-chapter"><i>01</i><span>Spotlight</span></div>
+<section class="ev-spot">
+  <button type="button" class="ev-spot__nav ev-spot__nav--l" aria-label="Previous" (click)="spotTrack.scrollBy({ left: -280, behavior: 'smooth' })">‹</button>
+  <div class="ev-spot__track" #spotTrack>
+    <div class="ev-spot__item" *ngFor="let game of (hotGames.length ? hotGames : displayedGames).slice(0, 10); let i = index">
+      <ng-container *ngTemplateOutlet="gameCardTpl; context: { $implicit: game, pos: i }"></ng-container>
+    </div>
+  </div>
+  <button type="button" class="ev-spot__nav ev-spot__nav--r" aria-label="Next" (click)="spotTrack.scrollBy({ left: 280, behavior: 'smooth' })">›</button>
+</section>
+
+<div class="ev-chapter"><i>02</i><span>All games</span></div>
 <div
   id="games-scroll-id"
   class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4"
@@ -322,174 +189,38 @@
 <!-- instant games cards  -->
 
 <div class="mb-2 " id="quick-scrolling-id">
-  <h2 class="text-[20px] mt-6 pl-4 font-extrabold italic uppercase leading-none">
-    <span class="text-white drop-shadow-[1px_1px_0px_rgba(0,0,0,0.5)]">
-      INSTANT
-    </span>
-    <span class="bg-gradient-to-b from-[#FF5F2E] via-[#FFD970] to-[#FF5F2E]
-           bg-clip-text text-transparent
-           drop-shadow-[1px_1px_0px_rgba(0,0,0,0.4)]">
-      GAMES
-    </span>
-  </h2>
+  <div class="ev-chapter"><i>03</i><span>Instant</span><b>stories</b></div>
   <div
     class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4">
     <div *ngFor="let game of displayedQuickGames; let i = index" class="quick-game-card-wrapper relative">
-      <div (click)="redirectTo(game)" class="group mt-3 relative
-          w-[115px] h-[165px]
-           sm:w-[140px] sm:h-[210px]
-           md:w-[190px] md:h-[225px]
-           rounded-[15px]
-           overflow-hidden
-           cursor-pointer
-           transition-all
-           duration-300
-           hover:-translate-y-2
-           hover:scale-[1.02]">
-
-        <div class="absolute inset-0 rounded-[15px] p-[1px]" [ngStyle]="{
-  background:
-    'linear-gradient(180deg,' +
-    game.bgclr +
-    ',rgba(255,255,255,.15),#13141a)'
-}">
-
-          <div class="relative w-full h-full rounded-[15px] overflow-hidden bg-[#0d0e12]">
-
-            <div class="absolute inset-x-0 top-0 h-[84%]" [ngStyle]="{
-  background:
-    'linear-gradient(180deg,' +
-    game.bgclr +
-    ' 0%,' +
-    game.color2 +
-    ' 55%,' +
-    game.color3 +
-    ' 100%)'
-}"></div>
-
-            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500" [ngStyle]="{
-  background:
-    'radial-gradient(circle at center,' +
-    game.color2 +
-    '55,transparent 70%)'
-}"></div>
-
-            <div class="relative z-20 h-full flex flex-col">
-
-              <div class="relative px-3 pt-3">
-
-                <div *ngIf="game.isHot" class="absolute top-0 left-0 z-30 w-[58px] h-[58px] overflow-hidden">
-                  <div class="absolute -left-[24px] top-[5px]
-             w-[78px] text-center
-             -rotate-45
-             bg-[#ED314E]
-             text-white text-[10px] font-extrabold
-             py-[2px]
-             shadow-[0_2px_6px_rgba(0,0,0,.5)]
-             border-y border-white/30 tracking-wide">
-                    HOT
-                  </div>
-                </div>
-
-                <div *ngIf="game?.bonus" class="absolute -top-0.5 -right-0.5 z-30">
-                  <div class="relative
-               min-w-[42px] h-[22px]
-               rounded-bl-[10px]
-               bg-[#ED314E]
-               border border-white/30
-               shadow-[0_3px_8px_rgba(0,0,0,.45)]
-               flex items-center justify-center
-               px-2">
-                    <span class="text-white text-[11px] font-extrabold leading-none">
-                      {{ game.bonus }}%
-                    </span>
-                    <div class="absolute top-[2px] left-[4px] right-[4px]
-                   h-[5px] rounded-full
-                   bg-white/30">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex-1 flex items-center justify-center w-full">
-                <app-auto-transparent-img *ngIf="isWideLogo(game.image); else gcLogo3" [src]="game.image" [alt]="game.name" imgClass="max-w-[80%] max-h-[120px] object-contain transition-all duration-500 group-hover:scale-110"></app-auto-transparent-img>
-                <ng-template #gcLogo3>
-                  <img [src]="game.image" [alt]="game.name" loading="lazy" decoding="async" class="max-w-[80%]
-                         max-h-[120px]
-                         object-contain
-                         transition-all
-                         duration-500
-                         group-hover:scale-110" />
-                </ng-template>
-              </div>
-
-              <div class="relative
-                     bg-[#0d0e12]
-                     h-[40px]
-                     border-t
-                     border-white/10
-                     px-3
-                     flex
-                     flex-col
-                     justify-center">
-                <div class="mt-1">
-                  <div class="flex items-start">
-                    <span class="font-semibold ml-1 uppercase truncate text-white text-[11px]">
-                      {{ game.name }}
-                    </span>
-                  </div>
-
-                  <div class="flex items-start mt-1">
-                    <!-- Card-wide click (added to the outer .group div) already navigates - this button
-                         is now just the visual "Play" label, so it doesn't fire redirectTo twice. -->
-                    <button *ngIf="!isMobile() && game.buttonText != ''"
-                      class="flex items-start text-[9px] font-bold text-[#5D6783] transition-colors duration-300 hover:text-[#FF5F2E]">
-                      <svg xmlns="http://www.w3.org/2000/svg"
-                        class="w-3 h-3 text-[#5D6783] transition-colors duration-300 group-hover:text-[#FF5F2E]"
-                        viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                      {{ game.buttonText }}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="quick-game-hover-preview pointer-events-none absolute left-1/2 bottom-[calc(100%+10px)] -translate-x-1/2 w-[150%] opacity-0 scale-90 origin-bottom transition-all duration-300 z-40">
-        <div class="relative rounded-[14px] overflow-hidden bg-[#0d0e12] p-[2px]" [ngStyle]="{ background: 'linear-gradient(155deg, rgba(255,255,255,.55) 0%,' + game.bgclr + ' 16%, rgba(14,15,20,.92) 55%,' + game.color3 + ' 86%, rgba(255,255,255,.2) 100%)' }">
-          <div class="relative rounded-[12px] overflow-hidden bg-[#0d0e12] aspect-[190/225] flex items-center justify-center" [ngStyle]="{ background: 'linear-gradient(160deg,' + game.bgclr + ' 0%,' + game.color2 + ' 42%,' + game.color3 + ' 88%)' }">
-            <app-auto-transparent-img *ngIf="isWideLogo(game.image); else gcLogo4" [src]="game.image" [alt]="game.name" imgClass="max-w-[75%] max-h-[75%] object-contain"></app-auto-transparent-img>
-            <ng-template #gcLogo4>
-              <img [src]="game.image" [alt]="game.name" loading="lazy" decoding="async" class="max-w-[75%] max-h-[75%] object-contain" />
+        <div
+          class="ev-quick"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="'Play ' + game.name"
+          (click)="redirectTo(game)"
+          (keydown.enter)="redirectTo(game)"
+        >
+          <div class="ev-quick__tile" [ngStyle]="{ background: 'radial-gradient(circle at 30% 20%,' + game.bgclr + ',' + game.color2 + ' 55%,' + game.color3 + ')' }">
+            <span *ngIf="game.isHot" class="ev-quick__hot">HOT</span>
+            <span *ngIf="game?.bonus" class="ev-quick__bonus">{{ game.bonus }}%</span>
+            <app-auto-transparent-img *ngIf="isWideLogo(game.image); else evLogoQuick" [src]="game.image" [alt]="game.name" imgClass="ev-quick__art"></app-auto-transparent-img>
+            <ng-template #evLogoQuick>
+              <img [src]="game.image" [alt]="game.name" loading="lazy" decoding="async" class="ev-quick__art" />
             </ng-template>
-            <div class="absolute inset-x-0 bottom-0 h-[30%] game-card-fade"></div>
-            <span class="absolute bottom-1 inset-x-0 text-center font-bold uppercase text-white text-[10px] tracking-wide">{{ game.name }}</span>
+          </div>
+          <div class="ev-quick__meta">
+            <span class="ev-quick__name">{{ game.name }}</span>
+            <span *ngIf="!isMobile() && game.buttonText != ''" class="ev-quick__cta">{{ game.buttonText }} →</span>
           </div>
         </div>
       </div>
-    </div>
   </div>
 </div>
 
 <!-- HOT GAMES: every HOT-tagged game from Games + Instant Games (they also stay in their own sections) -->
 <div *ngIf="hotGames.length" id="hot-games-section" class="scroll-mt-24 mt-6">
-  <h2
-    class="text-[20px] pl-4 font-extrabold italic uppercase leading-none flex items-center gap-2"
-  >
-    <span class="text-white drop-shadow-[1px_1px_0px_rgba(0,0,0,0.5)]">
-      HOT
-    </span>
-    <span
-      class="bg-gradient-to-b from-[#ED314E] via-[#FFD970] to-[#ED314E] bg-clip-text text-transparent drop-shadow-[1px_1px_0px_rgba(0,0,0,0.4)]"
-    >
-      GAMES
-    </span>
-    <span class="text-lg not-italic">🔥</span>
-  </h2>
+  <div class="ev-chapter"><i>04</i><span>Hot</span><b>right now</b></div>
   <div
     class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4"
   >

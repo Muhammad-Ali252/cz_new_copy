@@ -1,7 +1,7 @@
 <!-- Header -->
 <div class="flex items-center mt-4">
-  <button (click)="back()" class="flex items-center gap-2 text-[#2ee4e8] px-4 py-2 rounded-xl shadow-md">
-    <svg fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="#2ee4e8" class="w-6 h-6">
+  <button (click)="back()" class="flex items-center gap-2 text-[#722ee8] px-4 py-2 rounded-xl shadow-md">
+    <svg fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="#722ee8" class="w-6 h-6">
       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
     </svg>
     Back
@@ -18,19 +18,19 @@
       <div class="relative inline-block text-left w-full sm:w-48 md:w-56 lg:w-[10rem]">
         <div class="flex w-full">
           <button type="button"
-            class="bg-transparent border border-[#2ee4e8] text-[#2ee4e8] text-sm px-3 py-2 rounded-tl-lg rounded-bl-lg"
+            class="bg-transparent border border-[#722ee8] text-[#722ee8] text-sm px-3 py-2 rounded-tl-lg rounded-bl-lg"
             (click)="dropdownOpen = !dropdownOpen">
             ▼
           </button>
           <button type="button"
-            class="bg-transparent text-white text-left border border-[#2ee4e8] text-sm px-4 py-2 w-full rounded-none"
+            class="bg-transparent text-white text-left border border-[#722ee8] text-sm px-4 py-2 w-full rounded-none"
             (click)="dropdownOpen = !dropdownOpen">
             {{ selectedFilter }}
           </button>
         </div>
 
         <ul *ngIf="dropdownOpen"
-          class="absolute mt-1 bg-gray-800 text-white border border-[#2ee4e8] shadow-lg rounded-md w-full z-50">
+          class="absolute mt-1 bg-gray-800 text-white border border-[#722ee8] shadow-lg rounded-md w-full z-50">
           <li *ngFor="let tab of filterOptions">
             <a class="block px-4 py-2 hover:bg-cyan-600 cursor-pointer capitalize" (click)="selectOption(tab)">
               {{ tab }}
@@ -45,7 +45,7 @@
 
       <div class="relative flex-1">
         <input type="text" placeholder="Search..." [(ngModel)]="searchTerm" (input)="onSearchChange()"
-          class="w-full bg-transparent text-white border border-[#2ee4e8] text-sm rounded-tl-lg rounded-bl-lg rounded-tr-none rounded-br-none py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+          class="w-full bg-transparent text-white border border-[#722ee8] text-sm rounded-tl-lg rounded-bl-lg rounded-tr-none rounded-br-none py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
         <svg class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none"
           stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -53,7 +53,7 @@
         </svg>
       </div>
       <button (click)="onSearchChange()"
-        class="bg-[#2ee4e8] hover:bg-[#26c0c3] text-black px-4 py-2 rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none">
+        class="bg-[#722ee8] hover:bg-[#6026c3] text-black px-4 py-2 rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none">
         Search
       </button>
     </div>
@@ -83,7 +83,7 @@
 
 <div class="flex flex-col w-full mt-2">
   <!-- Table header -->
-  <div class="grid text-gray-400 text-sm mb-2 bg-[#15161e] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
+  <div class="grid text-gray-400 text-sm mb-2 bg-[#100f24] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
   </div>
 </div>
 
@@ -91,12 +91,12 @@
 <div class="p-6 pt-2 h-[45vh]">
 
   <!-- Table Scrollable Container -->
-  <div #lotteryTable class="hidden md:block bg-[#0c0d11] rounded-2xl overflow-x-auto h-[65vh] shadow-xl show-scrollbar"
+  <div #lotteryTable class="hidden md:block bg-[#090914] rounded-2xl overflow-x-auto h-[65vh] shadow-xl show-scrollbar"
     (scroll)="onLotteryScroll()" (click)="$event.stopPropagation()">
 
     <table class="w-full text-sm text-left text-white border-collapse min-w-[900px]">
       <!-- Table Header -->
-      <thead class="bg-[#13141a] sticky top-0 z-10">
+      <thead class="bg-[#0e0e1f] sticky top-0 z-10">
         <tr>
           <th class="py-4 px-6 font-semibold text-gray-300">Sr</th>
           <th class="py-4 px-6 font-semibold text-gray-300">Lottery</th>
@@ -113,13 +113,13 @@
       <!-- Table Body -->
       <tbody>
         <tr *ngFor="let record of lotteryRecords; let i = index"
-          class="border-b border-[#2ee4e8]/20 hover:bg-[#13141a]/60 transition">
+          class="border-b border-[#722ee8]/20 hover:bg-[#0e0e1f]/60 transition">
           <td class="py-3 px-6">{{ record.SR }}</td>
           <td class="py-3 px-6">{{ record.Lottery }}</td>
           <td class="py-3 px-6">{{ record.PurchasedDate | date : "short" }}</td>
           <td class="py-3 px-6">{{ record.DrawTime | date : "short" }}</td>
           <td class="py-3 px-6">{{ record.Numbers }}</td>
-          <td class="py-3 px-6 font-semibold text-[#ff5f2e]">{{ record.Prize }}</td>
+          <td class="py-3 px-6 font-semibold text-[#ff2e4a]">{{ record.Prize }}</td>
           <td class="py-3 px-6 font-semibold" [ngClass]="{
             'text-cyan-400': record.Status === 'Pending',
             'text-green-400': record.Status === 'Complete',
@@ -137,7 +137,7 @@
           <td class="py-3 px-6">
             <!-- Claim button only if IsWinner is true AND no status -->
             <button type="button" (click)="claimRequest(record)"
-              class="bg-[#2ee4e8] hover:bg-[#27cfd3] text-black font-semibold px-4 py-1 rounded-lg shadow"
+              class="bg-[#722ee8] hover:bg-[#6627d3] text-black font-semibold px-4 py-1 rounded-lg shadow"
               *ngIf="record.IsWinner && !record.LotteryClaimRequestStatus">
               Claim
             </button>
@@ -172,7 +172,7 @@
     <div class="space-y-4 h-[50dvh] overflow-y-auto" (scroll)="onMobileScroll($event)"
       *ngIf="lotteryRecords.length > 0; else noMobileRecord">
       <div *ngFor="let record of lotteryRecords; let i = index"
-        class="bg-[#730B1D] rounded-2xl p-4 shadow-lg flex flex-col gap-2">
+        class="bg-[#1c0b73] rounded-2xl p-4 shadow-lg flex flex-col gap-2">
         <!-- Header -->
         <div class="flex justify-between items-center">
           <span class="font-semibold text-white">#{{ record.SR }}</span>
@@ -270,7 +270,7 @@
   <!-- View Modal -->
   <div *ngIf="isModalShown"
     class="fixed inset-0 bg-[#D3D3D31F] z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-    <div class="bg-[#4C2A70] border-[#3A2A5D] rounded-xl w-full max-w-md text-white p-5 shadow-xl">
+    <div class="bg-[#362a70] border-[#3A2A5D] rounded-xl w-full max-w-md text-white p-5 shadow-xl">
       <h3 class="text-xl font-bold mb-1 text-center">Ticket Details</h3>
       <h4 class="text-lg font-semibold text-center text-cyan-400 mb-4">
         {{ selectedRecord.name || "" }}

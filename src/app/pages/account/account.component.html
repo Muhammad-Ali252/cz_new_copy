@@ -21,8 +21,8 @@
         class="acct-card"
         *ngFor="let account of filteredAccounts()"
         [ngStyle]="{
-          '--acct-clr1': resolveGame(account.GameName)?.bgclr || '#FF5F2E',
-          '--acct-clr2': resolveGame(account.GameName)?.color2 || '#7F0D20'
+          '--acct-clr1': resolveGame(account.GameName)?.bgclr || '#ff2e4a',
+          '--acct-clr2': resolveGame(account.GameName)?.color2 || '#200d7f'
         }"
       >
         <div class="acct-card-header">
@@ -256,7 +256,7 @@
 <div *ngIf="showCaptchaModal"
   class="fixed inset-0 bg-black/80 flex items-center justify-center opacity-95 modal-overlay"
   (click)="closeCaptchaModal()">
-  <div class="bg-[#2A2A2A] rounded-xl p-6 w-96 modal slide-up" (click)="$event.stopPropagation()">
+  <div class="bg-[#1a193b] rounded-xl p-6 w-96 modal slide-up" (click)="$event.stopPropagation()">
     <div class="flex justify-between items-center mb-6">
       <h2 class="text-xl font-bold">CAPTCHA Security Check</h2>
       <button (click)="closeCaptchaModal()" class="text-gray-400 hover:text-white">
@@ -267,7 +267,7 @@
       <div class="mb-4">
         <img *ngIf="captchaImage" [src]="captchaImage" alt="CAPTCHA" class="w-full mb-4 rounded-lg" />
         <input type="text" formControlName="captcha" placeholder="Write the text you see on the image"
-          class="w-full bg-[#2a2438] border border-gray-700 rounded-lg px-4 py-2 text-white" />
+          class="w-full bg-[#1d1c40] border border-gray-700 rounded-lg px-4 py-2 text-white" />
       </div>
       <button type="submit" class="w-full back hover:bg-purple-700 py-2 rounded-lg">
         Submit
@@ -284,7 +284,7 @@
 <!-- <ng-template> -->
 @if (isCopied()) {
 <div
-  class="fixed bottom-[15%] left-1/2 transform -translate-x-1/2 bg-[#2C2C2C] text-white px-5 py-3 rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.2)] transition-opacity duration-300 z-50 flex items-center gap-3 border border-[#3A3A3A]">
+  class="fixed bottom-[15%] left-1/2 transform -translate-x-1/2 bg-[#1c1a3e] text-white px-5 py-3 rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.2)] transition-opacity duration-300 z-50 flex items-center gap-3 border border-[#3A3A3A]">
   <fa-icon [icon]="faCheck" class="text-[#4CAF50] text-lg"></fa-icon>
   <span class="text-sm font-medium">Copied to clipboard</span>
 </div>

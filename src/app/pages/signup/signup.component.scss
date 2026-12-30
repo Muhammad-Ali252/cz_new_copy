@@ -7,14 +7,14 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(4, 4, 6, 0.65);
+  background: rgba(3,3,7, 0.65);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   overflow-y: auto;
   z-index: 99999;
   color: #ffffff;
   font-family:
-    "Plus Jakarta Sans",
+    "Sora",
     -apple-system,
     sans-serif;
 }
@@ -22,10 +22,10 @@
 /* CARD */
 .signup-card {
   width: min(420px, 100%);
-  background: linear-gradient(180deg, #0e0f14 0%, #15161e 100%);
+  background: linear-gradient(180deg, #0b0a18 0%, #100f24 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 20px 50px rgba(0,0,0, 0.7);
   padding: 1.4rem 1.5rem;
   color: #ffffff;
   position: relative;
@@ -42,7 +42,7 @@
   left: 25%;
   right: 25%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #ff5f2e, transparent);
+  background: linear-gradient(90deg, transparent, #ff2e4a, transparent);
 }
 
 /* HEADER */
@@ -93,7 +93,7 @@
 .title {
   margin-top: 10px;
   font-family:
-    "Barlow Condensed", "Impact", "Arial Black", sans-serif !important;
+    "Space Grotesk", "Impact", "Arial Black", sans-serif !important;
   font-size: 2rem;
   font-weight: 900;
   text-transform: uppercase;
@@ -131,7 +131,7 @@
   color: #ffffff;
   font-size: 0.9rem;
   font-family:
-    "Plus Jakarta Sans",
+    "Sora",
     -apple-system,
     sans-serif;
   padding: 0.6rem 0.75rem;
@@ -168,13 +168,13 @@
 .input:focus {
   border-color: rgba(255, 255, 255, 0.25);
   background: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 0 0 3px rgba(255, 95, 46, 0.1);
+  box-shadow: 0 0 0 3px rgba(255,46,74, 0.1);
 }
 
 .field-error {
   display: block;
   margin: 0.25rem 0 0 0.25rem;
-  color: #ff8e8e;
+  color: #a18eff;
   font-size: 0.7rem;
 }
 
@@ -183,7 +183,7 @@
   flex-wrap: wrap;
   gap: 0.35rem 0.7rem;
   margin-top: -0.45rem;
-  color: #ff8e8e;
+  color: #a18eff;
   font-size: 0.7rem;
 }
 
@@ -237,8 +237,8 @@
   padding: 0.5rem;
   border: none;
   border-radius: 0.5rem;
-  background: #ff5f2e !important;
-  color: #0E0F14 !important;
+  background: #ff2e4a !important;
+  color: #0b0a18 !important;
   font-family: "Impact", "Arial Black", sans-serif !important;
   font-weight: 700;
   font-size: 0.78rem;
@@ -251,7 +251,7 @@
 
 .primary-btn:hover {
   opacity: 0.95;
-  box-shadow: 0 0 20px rgba(240, 184, 78, 0.3);
+  box-shadow: 0 0 20px rgba(240,78,100, 0.3);
 }
 
 .primary-btn:active {
@@ -292,7 +292,7 @@
   color: #000000 !important;
   border: none;
   font-family:
-    "Plus Jakarta Sans",
+    "Sora",
     -apple-system,
     sans-serif;
   font-weight: 700;
@@ -319,7 +319,7 @@
 }
 
 .footer a {
-  color: #ff5f2e;
+  color: #ff2e4a;
   font-weight: 600;
   text-decoration: none;
 }
@@ -335,7 +335,7 @@ input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
   -webkit-text-fill-color: #ffffff !important;
   transition: background-color 5000s ease-in-out 0s;
-  box-shadow: inset 0 0 0 30px #15161e !important;
+  box-shadow: inset 0 0 0 30px #100f24 !important;
 }
 
 /* RESPONSIVE LAYOUT CLEANUP DEFAULTS */

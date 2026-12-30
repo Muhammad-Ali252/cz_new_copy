@@ -1,5 +1,5 @@
 ﻿.quick-games-page {
-  background: #0e0f14;
+  background: #0b0a18;
   min-height: 100vh;
   padding: 28px 32px;
   box-sizing: border-box;
@@ -18,14 +18,14 @@
   margin: 0;
   font-size: 28px;
   font-weight: 600;
-  color: #f9f5f1;
+  color: #f9f1f2;
   letter-spacing: 0.5px;
   font-style: italic;
   text-transform: uppercase;
 }
 
 .title-accent {
-  color: #ff5f2e;
+  color: #ff2e4a;
   font-weight: 900;
 }
 
@@ -52,17 +52,17 @@
 .search-input {
   width: 100%;
   padding: 10px 12px 10px 34px;
-  background: rgba(21, 22, 29, 0.6);
-  border: 1px solid #15161d;
-  border-radius: 10px;
-  color: #f9f5f1;
+  background: rgba(16,15,35, 0.6);
+  border: 1px solid #100f23;
+  border-radius: 16px 3px;
+  color: #f9f1f2;
   font-size: 13px;
   transition: border-color 0.15s;
 }
 
 .search-input:focus {
   outline: none;
-  border-color: #ff5f2e;
+  border-color: #ff2e4a;
 }
 
 .search-input::placeholder {
@@ -126,33 +126,33 @@
 .game-card-tilt {
   transform-style: preserve-3d;
   box-shadow:
-    0 10px 22px rgba(0, 0, 0, 0.5),
-    0 0 0 3px rgba(255, 95, 46, 0.12),
+    0 10px 22px rgba(0,0,0, 0.5),
+    0 0 0 3px rgba(255,46,74, 0.12),
     0 1px 0 rgba(255, 255, 255, 0.35) inset,
-    0 -3px 6px rgba(0, 0, 0, 0.25) inset;
+    0 -3px 6px rgba(0,0,0, 0.25) inset;
 }
 
 .game-card-3d:hover .game-card-tilt {
   transform: translateY(-8px) scale(1.03) rotateX(4deg) rotateY(-4deg);
   box-shadow:
-    0 26px 42px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 95, 46, 0.6),
-    0 0 28px 3px rgba(255, 95, 46, 0.5),
+    0 26px 42px rgba(0,0,0, 0.6),
+    0 0 0 1px rgba(255,46,74, 0.6),
+    0 0 28px 3px rgba(255,46,74, 0.5),
     0 1px 0 rgba(255, 255, 255, 0.45) inset,
-    0 -3px 6px rgba(0, 0, 0, 0.25) inset;
+    0 -3px 6px rgba(0,0,0, 0.25) inset;
 }
 
 .game-card-frame {
   transition: background 0.3s ease;
   box-shadow:
     0 2px 0 rgba(255, 255, 255, 0.08) inset,
-    0 -3px 8px rgba(0, 0, 0, 0.6) inset;
+    0 -3px 8px rgba(0,0,0, 0.6) inset;
 }
 
 .game-card-inner {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.2) inset,
-    0 -22px 30px rgba(0, 0, 0, 0.45) inset;
+    0 -22px 30px rgba(0,0,0, 0.45) inset;
 }
 
 .game-card-glare {
@@ -165,8 +165,8 @@
     ),
     radial-gradient(
       80% 45% at 50% 112%,
-      rgba(0, 0, 0, 0.45) 0%,
-      rgba(0, 0, 0, 0) 60%
+      rgba(0,0,0, 0.45) 0%,
+      rgba(0,0,0, 0) 60%
     );
 }
 
@@ -191,18 +191,18 @@
 }
 
 .game-card-logo {
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 10px 14px rgba(0,0,0, 0.55));
 }
 
 .game-card-fade {
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 0%, #0e0f14 100%);
+  background: linear-gradient(180deg, transparent 0%, #0b0a18 100%);
 }
 
 .game-card-footer {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.05) inset,
-    0 -1px 8px rgba(0, 0, 0, 0.35) inset;
+    0 -1px 8px rgba(0,0,0, 0.35) inset;
   backdrop-filter: blur(2px);
 }
 

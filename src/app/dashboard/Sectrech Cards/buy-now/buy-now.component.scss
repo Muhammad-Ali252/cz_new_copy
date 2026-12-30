@@ -2,14 +2,14 @@
 
   0%,
   100% {
-    text-shadow: 0 0 20px rgba(234, 179, 8, 0.6),
-      0 0 40px rgba(234, 179, 8, 0.4);
+    text-shadow: 0 0 20px rgba(234,8,38, 0.6),
+      0 0 40px rgba(234,8,38, 0.4);
     transform: scale(1);
   }
 
   50% {
-    text-shadow: 0 0 30px rgba(234, 179, 8, 0.8),
-      0 0 60px rgba(234, 179, 8, 0.6);
+    text-shadow: 0 0 30px rgba(234,8,38, 0.8),
+      0 0 60px rgba(234,8,38, 0.6);
     transform: scale(1.05);
   }
 }
@@ -136,11 +136,11 @@
 
   0%,
   100% {
-    text-shadow: 0 0 10px rgba(252, 211, 77, 0.5);
+    text-shadow: 0 0 10px rgba(252,77,100, 0.5);
   }
 
   50% {
-    text-shadow: 0 0 20px rgba(252, 211, 77, 0.8);
+    text-shadow: 0 0 20px rgba(252,77,100, 0.8);
   }
 }
 
@@ -165,7 +165,7 @@
 }
 
 .shadow-glow {
-  box-shadow: 0 0 20px rgba(234, 179, 8, 0.3);
+  box-shadow: 0 0 20px rgba(234,8,38, 0.3);
 }
 
 .animate-twinkle {
@@ -345,11 +345,11 @@
 
 @keyframes rainbow-text {
   0% {
-    color: #ff0000;
+    color: #2a00ff;
   }
 
   20% {
-    color: #ff5f2e;
+    color: #ff2e4a;
   }
 
   40% {
@@ -357,15 +357,15 @@
   }
 
   60% {
-    color: #00ffff;
+    color: #5e00ff;
   }
 
   80% {
-    color: #ff00ff;
+    color: #ff0022;
   }
 
   100% {
-    color: #ff0000;
+    color: #2a00ff;
   }
 }
 
@@ -383,8 +383,8 @@
 }
 
 .prize-glow {
-  text-shadow: 0 0 30px rgba(16, 17, 22, 0.8), 0 0 50px rgba(17, 18, 23, 0.6),
-    0 0 70px rgba(22, 23, 31, 0.4);
+  text-shadow: 0 0 30px rgba(12,11,27, 0.8), 0 0 50px rgba(13,12,28, 0.6),
+    0 0 70px rgba(17,16,37, 0.4);
 }
 
 .scale-up {
@@ -409,7 +409,7 @@
 
   &:hover {
     transform: scale(1.02);
-    box-shadow: 0 0 30px rgba(255, 95, 46, 0.6), 0 10px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 30px rgba(255,46,74, 0.6), 0 10px 20px rgba(0,0,0, 0.3);
   }
 }
 
@@ -439,7 +439,7 @@
 }
 
 .modern-grain {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.774) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(0,0,0, 0.774) 1px, transparent 1px);
   background-size: 4px 4px;
   opacity: 0.8;
   mix-blend-mode: overlay;
@@ -447,7 +447,7 @@
 
 .prize-reveal {
   animation: prizeReveal 0.8s ease-out;
-  text-shadow: 0 0 10px rgba(251, 191, 36, 0.8), 0 0 20px rgba(251, 191, 36, 0.6), 0 0 30px rgba(251, 191, 36, 0.4);
+  text-shadow: 0 0 10px rgba(251,36,65, 0.8), 0 0 20px rgba(251,36,65, 0.6), 0 0 30px rgba(251,36,65, 0.4);
 }
 
 @keyframes prizeReveal {
@@ -497,12 +497,12 @@
   position: absolute;
   width: 30px;
   height: 30px;
-  background: radial-gradient(circle, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 50%, transparent 100%);
+  background: radial-gradient(circle, rgba(0,0,0, 0.8) 0%, rgba(0,0,0, 0.6) 50%, transparent 100%);
   border-radius: 50%;
   pointer-events: none;
   z-index: 25;
   animation: darkBrushRough 0.1s ease-out infinite;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 20px rgba(0,0,0, 0.8);
 }
 
 .scratch-particles {
@@ -560,12 +560,12 @@
 }
 
 .claim-prize-btn {
-  box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+  box-shadow: 0 0 20px rgba(81,51,234, 0.5);
   transition: all 0.3s ease;
 }
 
 .claim-prize-btn:hover {
-  box-shadow: 0 0 30px rgba(147, 51, 234, 0.7);
+  box-shadow: 0 0 30px rgba(81,51,234, 0.7);
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 }
 
@@ -593,7 +593,7 @@
 
 .burst-1 {
   animation-delay: 0.1s;
-  background: radial-gradient(circle, #ff69b4, #ff1493);
+  background: radial-gradient(circle, #ff697d, #ff1433);
 }
 
 .burst-2 {
@@ -603,18 +603,18 @@
 
 .burst-3 {
   animation-delay: 0.5s;
-  background: radial-gradient(circle, #ff5f2e, #e8173a);
+  background: radial-gradient(circle, #ff2e4a, #3a17e8);
 }
 
 @keyframes bang {
   to {
-    box-shadow: -120px -150px #ff3300, 120px -150px #ff3300, 0px -200px #ffcc00,
-      -150px -120px #ff00ff, 150px -120px #00ffcc, -100px -180px #ff3399,
-      100px -180px #33ff00, -80px -220px #ff00ff, 80px -220px #00ffff,
-      0px -250px #ffff00, -130px -160px #ff1493, 130px -160px #00ff7f,
-      -60px -190px #ff4500, 60px -190px #7fff00, -110px -140px #ff69b4,
-      110px -140px #ff5f2e, -90px -170px #ff8c00, 90px -170px #00fa9a,
-      -70px -210px #ff1493, 70px -210px #00ffff;
+    box-shadow: -120px -150px #ff0022, 120px -150px #ff0022, 0px -200px #ff0022,
+      -150px -120px #ff0022, 150px -120px #5e00ff, -100px -180px #ff334e,
+      100px -180px #33ff00, -80px -220px #ff0022, 80px -220px #5e00ff,
+      0px -250px #5e00ff, -130px -160px #ff1433, 130px -160px #00ff7f,
+      -60px -190px #ff0022, 60px -190px #5e00ff, -110px -140px #ff697d,
+      110px -140px #ff2e4a, -90px -170px #ff0022, 90px -170px #5c00fa,
+      -70px -210px #ff1433, 70px -210px #5e00ff;
   }
 }
 
@@ -643,17 +643,17 @@
 }
 
 .sparkle-group-2 {
-  background: radial-gradient(circle at 40% 50%, #ff5f2e 0%, transparent 10%),
-    radial-gradient(circle at 60% 40%, #ff69b4 0%, transparent 10%),
-    radial-gradient(circle at 50% 60%, #00ffff 0%, transparent 10%);
+  background: radial-gradient(circle at 40% 50%, #ff2e4a 0%, transparent 10%),
+    radial-gradient(circle at 60% 40%, #ff697d 0%, transparent 10%),
+    radial-gradient(circle at 50% 60%, #5e00ff 0%, transparent 10%);
   animation: sparkle 2.5s ease-in-out infinite 0.3s,
     sparkle-rotate 10s linear infinite reverse;
 }
 
 .sparkle-group-3 {
-  background: radial-gradient(circle at 45% 45%, #7fff00 0%, transparent 10%),
-    radial-gradient(circle at 55% 55%, #ff1493 0%, transparent 10%),
-    radial-gradient(circle at 50% 40%, #ff5f2e 0%, transparent 10%);
+  background: radial-gradient(circle at 45% 45%, #5e00ff 0%, transparent 10%),
+    radial-gradient(circle at 55% 55%, #ff1433 0%, transparent 10%),
+    radial-gradient(circle at 50% 40%, #ff2e4a 0%, transparent 10%);
   animation: sparkle 3s ease-in-out infinite 0.6s,
     sparkle-rotate 12s linear infinite;
 }
@@ -816,12 +816,12 @@
 }
 
 .ribbon-1 {
-  background: linear-gradient(45deg, #ff69b4, #ff1493);
+  background: linear-gradient(45deg, #ff697d, #ff1433);
   animation-delay: 0.5s;
 }
 
 .ribbon-2 {
-  background: linear-gradient(45deg, #ff5f2e, #ffa500);
+  background: linear-gradient(45deg, #ff2e4a, #ff0022);
   animation-delay: 1s;
 }
 
@@ -831,7 +831,7 @@
 }
 
 .ribbon-4 {
-  background: linear-gradient(45deg, #ff5f2e, #e8173a);
+  background: linear-gradient(45deg, #ff2e4a, #3a17e8);
   animation-delay: 2s;
 }
 
@@ -872,22 +872,22 @@
 
 .glitter-1 {
   background: radial-gradient(circle at 30% 40%, #fff 0%, transparent 5%),
-    radial-gradient(circle at 70% 60%, #ff5f2e 0%, transparent 5%),
-    radial-gradient(circle at 50% 50%, #ff69b4 0%, transparent 5%);
+    radial-gradient(circle at 70% 60%, #ff2e4a 0%, transparent 5%),
+    radial-gradient(circle at 50% 50%, #ff697d 0%, transparent 5%);
   animation-delay: 0s;
 }
 
 .glitter-2 {
-  background: radial-gradient(circle at 40% 50%, #00ffff 0%, transparent 5%),
-    radial-gradient(circle at 60% 40%, #ff1493 0%, transparent 5%),
-    radial-gradient(circle at 50% 60%, #ff5f2e 0%, transparent 5%);
+  background: radial-gradient(circle at 40% 50%, #5e00ff 0%, transparent 5%),
+    radial-gradient(circle at 60% 40%, #ff1433 0%, transparent 5%),
+    radial-gradient(circle at 50% 60%, #ff2e4a 0%, transparent 5%);
   animation-delay: 0.3s;
 }
 
 .glitter-3 {
   background: radial-gradient(circle at 45% 45%, #32cd32 0%, transparent 5%),
-    radial-gradient(circle at 55% 55%, #ff4500 0%, transparent 5%),
-    radial-gradient(circle at 50% 40%, #ff5f2e 0%, transparent 5%);
+    radial-gradient(circle at 55% 55%, #ff0022 0%, transparent 5%),
+    radial-gradient(circle at 50% 40%, #ff2e4a 0%, transparent 5%);
   animation-delay: 0.6s;
 }
 
@@ -920,15 +920,15 @@
 .sparkle-group-4 {
   animation: sparkle 2.2s ease-in-out infinite 0.9s,
     sparkle-rotate 9s linear infinite;
-  background: radial-gradient(circle at 35% 45%, #ff5f2e 0%, transparent 8%),
-    radial-gradient(circle at 65% 55%, #ff69b4 0%, transparent 8%);
+  background: radial-gradient(circle at 35% 45%, #ff2e4a 0%, transparent 8%),
+    radial-gradient(circle at 65% 55%, #ff697d 0%, transparent 8%);
 }
 
 .sparkle-group-5 {
   animation: sparkle 2.4s ease-in-out infinite 1.2s,
     sparkle-rotate 11s linear infinite reverse;
-  background: radial-gradient(circle at 45% 35%, #00ffff 0%, transparent 8%),
-    radial-gradient(circle at 55% 65%, #ff1493 0%, transparent 8%);
+  background: radial-gradient(circle at 45% 35%, #5e00ff 0%, transparent 8%),
+    radial-gradient(circle at 55% 65%, #ff1433 0%, transparent 8%);
 }
 
 // Congratulations Banner Styles
@@ -939,12 +939,12 @@
 }
 
 .ribbon-banner {
-  background: #ff5f2e;
+  background: #ff2e4a;
   width: 100%;
   padding: 20px;
   position: relative;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 16px 3px;
+  box-shadow: 0 4px 15px rgba(0,0,0, 0.2);
   transform: perspective(500px) rotateX(5deg);
   animation: bannerEntrance 0.8s cubic-bezier(0.17, 0.89, 0.32, 1.49);
 }
@@ -956,7 +956,7 @@
   width: 40px;
   height: 100%;
   top: 0;
-  background: #ff5f2e;
+  background: #ff2e4a;
   z-index: -1;
 }
 
@@ -976,7 +976,7 @@
   font-weight: bold;
   text-align: center;
   font-family: "Fredoka One", cursive;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  text-shadow: 2px 2px 4px rgba(0,0,0, 0.2);
   animation: textPop 0.8s cubic-bezier(0.17, 0.89, 0.32, 1.49) 0.2s backwards;
 }
 
@@ -998,21 +998,21 @@
 }
 
 .element.red {
-  background: #ff4b4b;
+  background: #694bff;
   top: 20%;
   left: 10%;
   animation-delay: 0.2s;
 }
 
 .element.blue {
-  background: #ff5f2e;
+  background: #ff2e4a;
   top: 15%;
   right: 10%;
   animation-delay: 0.4s;
 }
 
 .element.orange {
-  background: #ffa726;
+  background: #ff2643;
   bottom: 20%;
   left: 15%;
   animation-delay: 0.6s;
@@ -1094,12 +1094,12 @@ body {
 /* confetti */
 @for $i from 1 through $confettiNum {
   $confettiColors: (
-    #e92042,
-    #dd1a8f,
-    #ee6f40,
-    #3adcc8,
+    #4120e9,
+    #dd1a34,
+    #ee4057,
+    #753adc,
     #8154e2,
-    #8b4513
+    #8b1323
   );
 $paperSize: random(15);
 $left: random(100);
@@ -1127,8 +1127,8 @@ $left: random(100);
 /* coins */
 @for $i from 1 through $coinNum {
   $coinColors: (
-    #ff5f2e,
-    #daa520,
+    #ff2e4a,
+    #da2039,
     #c0c0c0,
     #dcdcdc
   );

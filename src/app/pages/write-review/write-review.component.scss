@@ -20,7 +20,7 @@
   gap: 8px;
   margin-bottom: 14px;
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 12px 3px;
   background: rgba(240, 184, 78, 0.1);
   border: 1px solid rgba(240, 184, 78, 0.3);
   color: #F0B84E;
@@ -70,7 +70,7 @@
   margin: 0 0 24px;
   background: var(--cz-card-bg, #0e0f13);
   border: 1px solid var(--cz-border, rgba(255, 255, 255, 0.08));
-  border-radius: 16px;
+  border-radius: 25px 5px;
   padding: 24px;
 }
 
@@ -103,7 +103,7 @@
   gap: 8px;
   position: relative;
   border: 1.5px dashed rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
+  border-radius: 19px 4px;
   padding: 24px;
   color: rgba(255, 255, 255, 0.7);
   cursor: pointer;
@@ -138,7 +138,7 @@
   video {
     width: 100%;
     max-height: 320px;
-    border-radius: 12px;
+    border-radius: 19px 4px;
     background: #000;
   }
 }
@@ -171,7 +171,7 @@
   background: var(--cz-card-bg, #0e0f13);
   border: 1px solid var(--cz-border, rgba(255, 255, 255, 0.08));
   border-left: 4px solid rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
+  border-radius: 19px 4px;
   padding: 16px;
 
   &.is-resolved {
@@ -204,14 +204,14 @@
     width: 72px;
     height: 72px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 12px 3px;
   }
 }
 
 .rv-review-video {
   width: 100%;
   max-height: 260px;
-  border-radius: 10px;
+  border-radius: 16px 3px;
   margin: 10px 0;
   background: #000;
 }

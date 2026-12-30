@@ -2,24 +2,24 @@
 // wheel (components/spinner/*), but copies that wheel's own wedge
 // construction (full-pie SVG wedges, same --d1/--d2 navy alternation) and
 // chrome (conic-gradient ring, cyan hub, ball+triangle pointer) EXACTLY -
-// this project's actual brand accent is cyan (#ff5f2e), not a separate teal,
+// this project's actual brand accent is cyan (#ff2e4a), not a separate teal,
 // so the two wheels read as the same family, not just "related".
 :host {
-  --pw-cyan: #ff5f2e;
-  --pw-gold-lt: #ff5f2e;
-  --pw-gold-dk: #b8881f;
-  --pw-d0: #090a0d;
-  --pw-d1: #0c0c10;
-  --pw-d2: #121319;
-  --pw-line: rgba(124, 12, 31, 0.5);
+  --pw-cyan: #ff2e4a;
+  --pw-gold-lt: #ff2e4a;
+  --pw-gold-dk: #b81f33;
+  --pw-d0: #07070f;
+  --pw-d1: #090814;
+  --pw-d2: #0d0d1e;
+  --pw-line: rgba(31,12,124, 0.5);
   --pw-text-muted: #94a3b8;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
 }
 
 // ===================== Popup mode (login/refresh announcement) =====================
 
 .promo-wheel-announcement-backdrop {
-  background: rgba(5, 5, 7, 0.82);
+  background: rgba(4,4,8, 0.82);
   backdrop-filter: blur(2px);
 }
 
@@ -28,11 +28,11 @@
   width: 100%;
   max-width: 22rem;
   margin: auto;
-  background: linear-gradient(rgba(18, 19, 25, 0.96), rgba(9, 10, 13, 0.98));
-  border: 1px solid rgba(255, 95, 46, 0.35);
+  background: linear-gradient(rgba(13,13,30, 0.96), rgba(7,7,15, 0.98));
+  border: 1px solid rgba(255,46,74, 0.35);
   box-shadow:
-    0 18px 60px -12px rgba(0, 0, 0, 0.8),
-    0 0 50px -14px rgba(255, 95, 46, 0.45);
+    0 18px 60px -12px rgba(0,0,0, 0.8),
+    0 0 50px -14px rgba(255,46,74, 0.45);
   border-radius: 1.25rem;
   padding: 1.75rem 1.5rem 1.5rem;
   text-align: center;
@@ -81,18 +81,18 @@
   margin-top: 0.5rem;
   height: 44px;
   border: none;
-  border-radius: 12px;
+  border-radius: 19px 4px;
   font-weight: 800;
   font-size: 0.95rem;
   color: var(--pw-d0);
-  background: linear-gradient(135deg, #ff5f2e, var(--pw-cyan) 55%, #17a2a8);
-  box-shadow: 0 4px 15px rgba(255, 95, 46, 0.4);
+  background: linear-gradient(135deg, #ff2e4a, var(--pw-cyan) 55%, #4c17a8);
+  box-shadow: 0 4px 15px rgba(255,46,74, 0.4);
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 95, 46, 0.55);
+    box-shadow: 0 6px 20px rgba(255,46,74, 0.55);
   }
 
   &:active {
@@ -117,13 +117,13 @@
   position: relative;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 50% 50%, rgba(255, 95, 46, 0.1), transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(255,46,74, 0.1), transparent 62%),
     conic-gradient(from 0deg, var(--pw-gold-dk), var(--pw-gold-lt), var(--pw-gold-dk), var(--pw-gold-lt), var(--pw-gold-dk));
   padding: clamp(8px, 2.4vw, 14px);
   box-shadow:
-    0 0 0 2px rgba(255, 95, 46, 0.25),
-    0 18px 60px -12px rgba(0, 0, 0, 0.8),
-    0 0 70px -20px rgba(255, 95, 46, 0.5);
+    0 0 0 2px rgba(255,46,74, 0.25),
+    0 18px 60px -12px rgba(0,0,0, 0.8),
+    0 0 70px -20px rgba(255,46,74, 0.5);
 }
 
 .promo-wheel-shell-ring {
@@ -156,7 +156,7 @@
 
 .promo-wheel-segment {
   pointer-events: none;
-  stroke: rgba(255, 95, 46, 0.3);
+  stroke: rgba(255,46,74, 0.3);
   stroke-width: 2;
 }
 
@@ -209,10 +209,10 @@
   font-weight: 900;
   text-transform: uppercase;
   z-index: 5;
-  border: 3px solid rgba(9, 10, 13, 0.85);
+  border: 3px solid rgba(7,7,15, 0.85);
   box-shadow:
-    0 8px 24px -6px rgba(0, 0, 0, 0.9),
-    0 0 28px -4px rgba(255, 95, 46, 0.7),
+    0 8px 24px -6px rgba(0,0,0, 0.9),
+    0 0 28px -4px rgba(255,46,74, 0.7),
     inset 0 2px 6px rgba(255, 255, 255, 0.45);
   transition: transform 0.15s ease;
 
@@ -281,7 +281,7 @@
   transform-origin: 50% 0;
   z-index: 6;
   pointer-events: none;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 8px rgba(255, 95, 46, 0.7));
+  filter: drop-shadow(0 4px 6px rgba(0,0,0, 0.55)) drop-shadow(0 0 8px rgba(255,46,74, 0.7));
 
   &::after {
     content: "";
@@ -292,7 +292,7 @@
     height: 1.1rem;
     border-radius: 50%;
     background: radial-gradient(circle at 40% 35%, #fff, var(--pw-cyan) 60%, var(--pw-gold-dk));
-    box-shadow: 0 0 12px rgba(255, 95, 46, 0.9), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 12px rgba(255,46,74, 0.9), inset 0 1px 2px rgba(255, 255, 255, 0.6);
     transform: translateX(-0.55rem);
   }
 }
@@ -378,7 +378,7 @@
   gap: 0.75rem;
   padding: 0.85rem 1rem;
   border-radius: 0.85rem;
-  background: linear-gradient(rgba(18, 19, 25, 0.55), rgba(12, 12, 16, 0.7));
+  background: linear-gradient(rgba(13,13,30, 0.55), rgba(9,8,20, 0.7));
   border: 1px solid var(--pw-line);
   font-size: 0.85rem;
   line-height: 1.4;
@@ -392,7 +392,7 @@
   &--active {
     justify-content: center;
     text-align: center;
-    border-color: rgba(255, 95, 46, 0.5);
+    border-color: rgba(255,46,74, 0.5);
 
     p {
       color: #ffffff;
@@ -435,8 +435,8 @@
   letter-spacing: 0.02em;
   color: var(--pw-d0);
   cursor: pointer;
-  background: linear-gradient(135deg, #ff5f2e, var(--pw-cyan) 55%, #17a2a8);
-  box-shadow: 0 6px 22px rgba(255, 95, 46, 0.4);
+  background: linear-gradient(135deg, #ff2e4a, var(--pw-cyan) 55%, #4c17a8);
+  box-shadow: 0 6px 22px rgba(255,46,74, 0.4);
   transition: all 0.2s ease;
 
   &:hover:not(:disabled) {
@@ -528,7 +528,7 @@
   height: 100%;
   padding: 1.25rem;
   border-radius: 1rem;
-  background: linear-gradient(rgba(18, 19, 25, 0.55), rgba(12, 12, 16, 0.7));
+  background: linear-gradient(rgba(13,13,30, 0.55), rgba(9,8,20, 0.7));
   border: 1px solid var(--pw-line);
   backdrop-filter: blur(8px);
 }

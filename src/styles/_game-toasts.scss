@@ -5,7 +5,7 @@
 @mixin game-toast-base {
   background-image: none !important;
   padding: 12px 16px 12px 52px !important;
-  border-radius: 12px;
+  border-radius: 19px 4px;
   width: 320px;
   max-width: calc(100vw - 24px);
   opacity: 1;
@@ -28,8 +28,8 @@
 .ngx-toastr.toast-aviator {
   @include game-toast-base;
   font-family: 'Orbitron', 'Rajdhani', 'Segoe UI', sans-serif;
-  color: #fff3e8;
-  background: linear-gradient(135deg, rgba(8, 9, 12, .96), rgba(15, 16, 21, .96)) !important;
+  color: #ffe8eb;
+  background: linear-gradient(135deg, rgba(6,6,14, .96), rgba(11,11,25, .96)) !important;
   border: 1px solid var(--tc);
   border-left: 4px solid var(--tc);
   box-shadow: 0 0 18px -2px var(--tg), inset 0 0 22px -12px var(--tc);
@@ -37,39 +37,39 @@
   .game-toast-title { color: var(--tc); }
   &:hover { box-shadow: 0 0 26px 0 var(--tg), inset 0 0 22px -12px var(--tc); }
   &.toast-aviator-success { --tc: #2dff8f; --tg: rgba(45, 255, 143, .55); &::before { content: '✈️'; } }
-  &.toast-aviator-error   { --tc: #ff3355; --tg: rgba(255, 51, 85, .55);  &::before { content: '💥'; } }
-  &.toast-aviator-warning { --tc: #ffb020; --tg: rgba(255, 176, 32, .5);  &::before { content: '⚠️'; } }
-  &.toast-aviator-info    { --tc: #ff5f2e; --tg: rgba(255, 95, 46, .5);  &::before { content: '📡'; } }
+  &.toast-aviator-error   { --tc: #5533ff; --tg: rgba(85,51,255, .55);  &::before { content: '💥'; } }
+  &.toast-aviator-warning { --tc: #ff203e; --tg: rgba(255,32,62, .5);  &::before { content: '⚠️'; } }
+  &.toast-aviator-info    { --tc: #ff2e4a; --tg: rgba(255,46,74, .5);  &::before { content: '📡'; } }
 }
 
 // ---------------- MINES: dark gem-mine, jewel tones ----------------
 .ngx-toastr.toast-mines {
   @include game-toast-base;
   font-family: 'Segoe UI', system-ui, sans-serif;
-  color: #f9f5f1;
-  background: linear-gradient(160deg, #0f1015 0%, #0a0b0e 100%) !important;
+  color: #f9f1f2;
+  background: linear-gradient(160deg, #0b0b19 0%, #080711 100%) !important;
   border: 1px solid rgba(255, 255, 255, .08);
   border-top: 3px solid var(--tc);
-  box-shadow: 0 10px 28px -8px var(--tg), 0 0 0 1px rgba(0, 0, 0, .4);
+  box-shadow: 0 10px 28px -8px var(--tg), 0 0 0 1px rgba(0,0,0, .4);
   .game-toast-title { color: var(--tc); }
   &::before { filter: drop-shadow(0 0 6px var(--tc)); }
-  &.toast-mines-success { --tc: #34e5a0; --tg: rgba(52, 229, 160, .45); &::before { content: '💎'; } }
-  &.toast-mines-error   { --tc: #ff5470; --tg: rgba(255, 84, 112, .45); &::before { content: '💣'; } }
-  &.toast-mines-warning { --tc: #ffc44d; --tg: rgba(255, 196, 77, .4);  &::before { content: '⛏️'; } }
-  &.toast-mines-info    { --tc: #ff5f2e; --tg: rgba(255, 95, 46, .4); &::before { content: '🔦'; } }
+  &.toast-mines-success { --tc: #7534e5; --tg: rgba(117,52,229, .45); &::before { content: '💎'; } }
+  &.toast-mines-error   { --tc: #7054ff; --tg: rgba(112,84,255, .45); &::before { content: '💣'; } }
+  &.toast-mines-warning { --tc: #ff4d65; --tg: rgba(255,77,101, .4);  &::before { content: '⛏️'; } }
+  &.toast-mines-info    { --tc: #ff2e4a; --tg: rgba(255,46,74, .4); &::before { content: '🔦'; } }
 }
 
 // ---------------- ROULETTE: casino felt, gold trim ----------------
 .ngx-toastr.toast-roulette {
   @include game-toast-base;
   font-family: Georgia, 'Times New Roman', serif;
-  color: #fff8e1;
-  background: radial-gradient(circle at 0 0, #0f5a35 0%, #073823 70%) !important;
-  border: 2px solid #d4af37;
-  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, .7), 0 0 0 1px rgba(0, 0, 0, .5), inset 0 0 0 3px rgba(0, 0, 0, .25);
-  .game-toast-title { color: #f5d76e; }
-  &.toast-roulette-success { --tc: #f5d76e; &::before { content: '🎰'; } }
-  &.toast-roulette-error   { border-color: #d63a3a; &::before { content: '🔴'; } .game-toast-title { color: #ff8a8a; } }
+  color: #ffe1e5;
+  background: radial-gradient(circle at 0 0, #2b0f5a 0%, #190738 70%) !important;
+  border: 2px solid #d4374c;
+  box-shadow: 0 8px 24px -6px rgba(0,0,0, .7), 0 0 0 1px rgba(0,0,0, .5), inset 0 0 0 3px rgba(0,0,0, .25);
+  .game-toast-title { color: #f56e80; }
+  &.toast-roulette-success { --tc: #f56e80; &::before { content: '🎰'; } }
+  &.toast-roulette-error   { border-color: #543ad6; &::before { content: '🔴'; } .game-toast-title { color: #9d8aff; } }
   &.toast-roulette-warning { &::before { content: '🪙'; } }
   &.toast-roulette-info    { &::before { content: '⚪'; } }
 }
@@ -84,42 +84,42 @@
   border: 2px solid var(--tc);
   box-shadow: 0 0 16px var(--tg), inset 0 0 14px -6px var(--tc);
   .game-toast-title { color: var(--tc); }
-  &.toast-plinko-success { --tc: #ffe14d; --tg: rgba(255, 225, 77, .5); &::before { content: '🟡'; } }
-  &.toast-plinko-error   { --tc: #ff5fa2; --tg: rgba(255, 95, 162, .5); &::before { content: '🔻'; } }
-  &.toast-plinko-warning { --tc: #ff9f43; --tg: rgba(255, 159, 67, .45); &::before { content: '⚠️'; } }
-  &.toast-plinko-info    { --tc: #ff5f2e; --tg: rgba(255, 95, 46, .45); &::before { content: '🔵'; } }
+  &.toast-plinko-success { --tc: #ff4d65; --tg: rgba(255,77,101, .5); &::before { content: '🟡'; } }
+  &.toast-plinko-error   { --tc: #ff5f74; --tg: rgba(255,95,116, .5); &::before { content: '🔻'; } }
+  &.toast-plinko-warning { --tc: #ff435c; --tg: rgba(255,67,92, .45); &::before { content: '⚠️'; } }
+  &.toast-plinko-info    { --tc: #ff2e4a; --tg: rgba(255,46,74, .45); &::before { content: '🔵'; } }
 }
 
 // ---------------- BACCARAT: green baize, ivory card look ----------------
 .ngx-toastr.toast-baccarat {
   @include game-toast-base;
   font-family: Georgia, 'Times New Roman', serif;
-  color: #10190f !important;
-  background: linear-gradient(180deg, #fbf7ec, #efe6cf) !important;
-  border: 1px solid #b89b4a;
+  color: #0d0c1c !important;
+  background: linear-gradient(180deg, #fbecee, #efcfd3) !important;
+  border: 1px solid #b84a59;
   border-left: 8px solid var(--tc);
-  border-radius: 6px;
-  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .55);
+  border-radius: 9px 3px;
+  box-shadow: 0 8px 20px -6px rgba(0,0,0, .55);
   .game-toast-title { color: var(--tc) !important; }
-  .game-toast-message, .toast-close-button { color: #10190f !important; }
-  &.toast-baccarat-success { --tc: #0c7a43; &::before { content: '♠️'; } }
-  &.toast-baccarat-error   { --tc: #b3202a; &::before { content: '♥️'; } }
-  &.toast-baccarat-warning { --tc: #a86b00; &::before { content: '♦️'; } }
-  &.toast-baccarat-info    { --tc: #9c0f27; &::before { content: '♣️'; } }
+  .game-toast-message, .toast-close-button { color: #0d0c1c !important; }
+  &.toast-baccarat-success { --tc: #340c7a; &::before { content: '♠️'; } }
+  &.toast-baccarat-error   { --tc: #3820b3; &::before { content: '♥️'; } }
+  &.toast-baccarat-warning { --tc: #a80016; &::before { content: '♦️'; } }
+  &.toast-baccarat-info    { --tc: #260f9c; &::before { content: '♣️'; } }
 }
 
 // ---------------- TREASURE PICK: parchment & gold chest ----------------
 .ngx-toastr.toast-treasure {
   @include game-toast-base;
   font-family: 'Palatino Linotype', Georgia, serif;
-  color: #3b2508;
-  background: linear-gradient(160deg, #f7e2a6, #e2b85c) !important;
-  border: 3px double #7a4a12;
-  border-radius: 14px;
-  box-shadow: 0 8px 20px -6px rgba(60, 30, 0, .6);
-  .game-toast-title { color: #7a2e0e; }
+  color: #3b080f;
+  background: linear-gradient(160deg, #f7a6b1, #e25c6e) !important;
+  border: 3px double #7a1220;
+  border-radius: 22px 4px;
+  box-shadow: 0 8px 20px -6px rgba(15,14,46, .6);
+  .game-toast-title { color: #7a0e1c; }
   &.toast-treasure-success { &::before { content: '🏆'; } }
-  &.toast-treasure-error   { background: linear-gradient(160deg, #e8c9a0, #c9925b) !important; &::before { content: '☠️'; } }
+  &.toast-treasure-error   { background: linear-gradient(160deg, #e8a0aa, #c95b6a) !important; &::before { content: '☠️'; } }
   &.toast-treasure-warning { &::before { content: '🗝️'; } }
   &.toast-treasure-info    { &::before { content: '🧭'; } }
 }
@@ -128,14 +128,14 @@
 .ngx-toastr.toast-space-hunt {
   @include game-toast-base;
   font-family: 'Orbitron', 'Segoe UI', sans-serif;
-  color: #fff2e6;
-  background: radial-gradient(circle at 100% 0, rgba(124, 58, 237, .35), transparent 55%), #08090c !important;
+  color: #ffe6e9;
+  background: radial-gradient(circle at 100% 0, rgba(88,58,237, .35), transparent 55%), #06060e !important;
   border: 1px solid var(--tc);
   box-shadow: 0 0 20px -4px var(--tg), inset 0 0 26px -14px var(--tc);
   .game-toast-title { color: var(--tc); }
-  &.toast-space-hunt-success { --tc: #ff5f2e; --tg: rgba(255, 95, 46, .5); &::before { content: '🚀'; } }
-  &.toast-space-hunt-error   { --tc: #ff5c7a; --tg: rgba(255, 92, 122, .5); &::before { content: '☄️'; } }
-  &.toast-space-hunt-warning { --tc: #ffc857; --tg: rgba(255, 200, 87, .45); &::before { content: '🛰️'; } }
+  &.toast-space-hunt-success { --tc: #ff2e4a; --tg: rgba(255,46,74, .5); &::before { content: '🚀'; } }
+  &.toast-space-hunt-error   { --tc: #775cff; --tg: rgba(119,92,255, .5); &::before { content: '☄️'; } }
+  &.toast-space-hunt-warning { --tc: #ff576d; --tg: rgba(255,87,109, .45); &::before { content: '🛰️'; } }
   &.toast-space-hunt-info    { --tc: #b48cff; --tg: rgba(180, 140, 255, .5); &::before { content: '🌌'; } }
 }
 
@@ -144,16 +144,16 @@
   @include game-toast-base;
   font-family: 'Arial Narrow', 'Segoe UI', sans-serif;
   color: #f4f4f5;
-  background: linear-gradient(180deg, #2b2f36, #1b1e24) !important;
+  background: linear-gradient(180deg, #1e1d44, #14132c) !important;
   border-radius: 4px;
   border: 1px solid #494f59;
   border-bottom: 5px solid var(--tc);
-  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .7);
+  box-shadow: 0 8px 18px -6px rgba(0,0,0, .7);
   .game-toast-title { color: var(--tc); }
-  &.toast-stack-builder-success { --tc: #ffc107; &::before { content: '🏗️'; } }
-  &.toast-stack-builder-error   { --tc: #ff5a36; &::before { content: '🧱'; } }
-  &.toast-stack-builder-warning { --tc: #ffd54a; &::before { content: '⚠️'; } }
-  &.toast-stack-builder-info    { --tc: #ff5f2e; &::before { content: '📐'; } }
+  &.toast-stack-builder-success { --tc: #ff0728; &::before { content: '🏗️'; } }
+  &.toast-stack-builder-error   { --tc: #ff3651; &::before { content: '🧱'; } }
+  &.toast-stack-builder-warning { --tc: #ff4a62; &::before { content: '⚠️'; } }
+  &.toast-stack-builder-info    { --tc: #ff2e4a; &::before { content: '📐'; } }
 }
 
 // ---------------- Themes for the remaining games (map-driven) ----------------
@@ -167,7 +167,7 @@
     border-radius: $radius;
     border: $border;
     border-left: 5px solid var(--tc);
-    box-shadow: 0 8px 22px -8px var(--tg), 0 0 0 1px rgba(0, 0, 0, .35);
+    box-shadow: 0 8px 22px -8px var(--tg), 0 0 0 1px rgba(0,0,0, .35);
     .game-toast-title { color: var(--tc) !important; }
     .game-toast-message { color: $fg !important; }
     .toast-close-button { color: $fg; opacity: .7; }
@@ -180,15 +180,15 @@
 }
 
 //                        name            font                                 background                                     text     radius  border                       ok       err      warn     info     icons ok / err / warn / info
-@include game-toast-preset('keno',        ('Segoe UI', sans-serif),              linear-gradient(135deg, #111217, #0c0d11),     #fff2e6, 14px,   1px solid rgba(255, 95, 46, .25), #3ee0a0, #ff5d7a, #ffc24d, #ff5f2e, '🎱', '❌', '⚠️', 'ℹ️');
-@include game-toast-preset('double',      (Impact, 'Segoe UI', sans-serif),      linear-gradient(135deg, #1a0a0d, #0d0d12),     #fff1f1, 8px,    1px solid rgba(255, 60, 80, .3), #ff3c50, #b8b8c4, #ffb020, #ff5f2e, '🔴', '⚫', '⚠️', '🎲');
-@include game-toast-preset('toss',        ('Georgia', serif),                    linear-gradient(160deg, #3a2a10, #1e1608),     #fff3d1, 999px,  1px solid rgba(255, 200, 80, .35), #ffd046, #e5654a, #ffb020, #d6b26a, '🪙', '💀', '⚠️', '🌀');
-@include game-toast-preset('slots',       ('Trebuchet MS', sans-serif),          linear-gradient(135deg, #5a0d16, #2b060b),     #fff2cc, 12px,   2px solid #e3b341,           #ffd23f, #ff6b6b, #ffb020, #f4e3a1, '🍒', '💥', '🔔', '⭐');
-@include game-toast-preset('scratch',     ('Segoe UI', sans-serif),              linear-gradient(135deg, #e6e9ee, #b9c0cb),     #14151a, 10px,   1px solid #8a93a1,           #0a8f5a, #c62839, #a86b00, #ba122e, '🎟️', '✖️', '⚠️', '🔍');
-@include game-toast-preset('ace-win',     ('Georgia', serif),                    linear-gradient(135deg, #121319, #0b0b0f),     #fff6ee, 8px,    1px solid rgba(255, 215, 120, .4), #f5c542, #ff5a5f, #ffb020, #ffbf7f, '🂡', '♦️', '⚠️', '♠️');
-@include game-toast-preset('slot-777',    (Impact, 'Segoe UI', sans-serif),      linear-gradient(135deg, #14001f, #05000a),     #fff0f6, 10px,   1px solid rgba(255, 40, 120, .45), #ffe14d, #ff2d75, #ff9f1c, #7df9ff, '7️⃣', '💔', '⚠️', '✨');
-@include game-toast-preset('card-brag-3', ('Georgia', serif),                    linear-gradient(135deg, #3a0a18, #1c050c),     #ffeef2, 10px,   1px solid rgba(255, 190, 120, .35), #f2c14e, #ff6b81, #ffb020, #c9a0ff, '🃏', '♥️', '⚠️', '♣️');
-@include game-toast-preset('lucky-trigger', ('Rockwell', Georgia, serif),        linear-gradient(160deg, #2a2a2e, #141416),     #f7f3ea, 4px,    1px solid #55555c,           #ff9f1c, #e63946, #ffd166, #ff5f2e, '🎯', '💥', '⚠️', '🔫');
-@include game-toast-preset('cashbull',    ('Segoe UI', sans-serif),              linear-gradient(135deg, #062b1c, #04160e),     #eafff3, 12px,   1px solid rgba(80, 220, 140, .35), #4ade80, #ff5d5d, #ffd23f, #ff5f2e, '🐂', '📉', '⚠️', '💵');
-@include game-toast-preset('joker-777',   ('Comic Sans MS', 'Segoe UI', sans-serif), linear-gradient(135deg, #2a0f4a, #10062a), #f6ecff, 14px,   1px solid rgba(160, 255, 90, .35), #a3ff57, #ff4fa3, #ffc24d, #7df9ff, '🤡', '💣', '⚠️', '🃏');
-@include game-toast-preset('sum-dice',    ('Segoe UI', sans-serif),              linear-gradient(135deg, #fbf8f4, #efe5db),     #121319, 12px,   1px solid #d4c5b6,           #0f9d6b, #d63a4a, #b7791f, #c71432, '🎲', '❌', '⚠️', 'ℹ️');
+@include game-toast-preset('keno',        ('Segoe UI', sans-serif),              linear-gradient(135deg, #0d0c1c, #090914),     #ffe6e9, 14px,   1px solid rgba(255,46,74, .25), #793ee0, #785dff, #ff4d65, #ff2e4a, '🎱', '❌', '⚠️', 'ℹ️');
+@include game-toast-preset('double',      (Impact, 'Segoe UI', sans-serif),      linear-gradient(135deg, #0b0a1a, #0a0916),     #f3f1ff, 8px,    1px solid rgba(92,60,255, .3), #5c3cff, #b8b8c4, #ff203e, #ff2e4a, '🔴', '⚫', '⚠️', '🎲');
+@include game-toast-preset('toss',        ('Georgia', serif),                    linear-gradient(160deg, #3a1016, #09091d),     #ffd1d7, 999px,  1px solid rgba(255,80,103, .35), #ff465f, #e54a5f, #ff203e, #d66a78, '🪙', '💀', '⚠️', '🌀');
+@include game-toast-preset('slots',       ('Trebuchet MS', sans-serif),          linear-gradient(135deg, #1a0d5a, #0c0b26),     #ffccd3, 12px,   2px solid #e34157,           #ff3f59, #846bff, #ff203e, #f4a1ac, '🍒', '💥', '🔔', '⭐');
+@include game-toast-preset('scratch',     ('Segoe UI', sans-serif),              linear-gradient(135deg, #e6e9ee, #b9c0cb),     #0e0e20, 10px,   1px solid #8a93a1,           #3b0a8f, #4228c6, #a80016, #2e12ba, '🎟️', '✖️', '⚠️', '🔍');
+@include game-toast-preset('ace-win',     ('Georgia', serif),                    linear-gradient(135deg, #0d0d1e, #080812),     #ffeef0, 8px,    1px solid rgba(255,120,138, .4), #f5425a, #755aff, #ff203e, #ff7f90, '🂡', '♦️', '⚠️', '♠️');
+@include game-toast-preset('slot-777',    (Impact, 'Segoe UI', sans-serif),      linear-gradient(135deg, #080718, #020208),     #f2f0ff, 10px,   1px solid rgba(76,40,255, .45), #ff4d65, #502dff, #ff1c3a, #ad7dff, '7️⃣', '💔', '⚠️', '✨');
+@include game-toast-preset('card-brag-3', ('Georgia', serif),                    linear-gradient(135deg, #120a3a, #08071a),     #f1eeff, 10px,   1px solid rgba(255,120,138, .35), #f24e64, #846bff, #ff203e, #b0a0ff, '🃏', '♥️', '⚠️', '♣️');
+@include game-toast-preset('lucky-trigger', ('Rockwell', Georgia, serif),        linear-gradient(160deg, #1c1a3e, #0d0d1d),     #f7eaec, 4px,    1px solid #55555c,           #ff1c3a, #5639e6, #ff667a, #ff2e4a, '🎯', '💥', '⚠️', '🔫');
+@include game-toast-preset('cashbull',    ('Segoe UI', sans-serif),              linear-gradient(135deg, #062b1c, #04160e),     #eafff3, 12px,   1px solid rgba(80, 220, 140, .35), #4ade80, #785dff, #ff3f59, #ff2e4a, '🐂', '📉', '⚠️', '💵');
+@include game-toast-preset('joker-777',   ('Comic Sans MS', 'Segoe UI', sans-serif), linear-gradient(135deg, #190f4a, #0d0c24), #efecff, 14px,   1px solid rgba(151,90,255, .35), #9557ff, #ff4f66, #ff4d65, #ad7dff, '🤡', '💣', '⚠️', '🃏');
+@include game-toast-preset('sum-dice',    ('Segoe UI', sans-serif),              linear-gradient(135deg, #fbf4f5, #efdbde),     #0d0d1e, 12px,   1px solid #d4c5b6,           #430f9d, #543ad6, #b71f33, #3214c7, '🎲', '❌', '⚠️', 'ℹ️');
