@@ -20,7 +20,7 @@
 .page {
   width: 100%;
   height: 100%;
-  background: #10121a;
+  background: #0a0b0d;
   font-family: 'Exo 2', 'Nunito', sans-serif;
   overflow: hidden !important;
 }
@@ -28,7 +28,7 @@
 .game-card {
   width: 100%;
   height: 100%;
-  background: #141622;
+  background: #0d0e11;
   display: flex;
   flex-direction: column;
   overflow: hidden !important;
@@ -38,7 +38,7 @@
 .top-bar {
   height: 56px;
   flex-shrink: 0;
-  background: linear-gradient(180deg, #181b29 0%, #11131c 100%);
+  background: linear-gradient(180deg, #101015 0%, #0b0b0e 100%);
   padding: 0 16px;
   display: flex;
   align-items: center;
@@ -57,11 +57,11 @@
     height: 1px;
     background: linear-gradient(90deg, 
       transparent 0%, 
-      rgba(56, 189, 248, 0.8) 25%, 
+      rgba(255, 95, 46, 0.8) 25%, 
       rgba(245, 158, 11, 0.8) 75%, 
       transparent 100%
     );
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+    box-shadow: 0 0 12px rgba(255, 95, 46, 0.5);
   }
 }
 
@@ -79,19 +79,19 @@
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(30, 41, 59, 0.6) 100%);
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    background: linear-gradient(135deg, rgba(255, 95, 46, 0.2) 0%, rgba(21, 22, 29, 0.6) 100%);
+    border: 1px solid rgba(255, 95, 46, 0.4);
+    box-shadow: 0 0 12px rgba(255, 95, 46, 0.25);
 
     .logo-icon {
       font-size: 18px;
-      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
+      filter: drop-shadow(0 0 6px rgba(255, 95, 46, 0.8));
     }
     .logo-glow {
       position: absolute;
       inset: 0;
       border-radius: 10px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.4) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 95, 46, 0.4) 0%, transparent 70%);
       pointer-events: none;
     }
   }
@@ -162,10 +162,10 @@
       box-shadow: 0 0 8px rgba(34, 197, 94, 0.2);
     }
     &.pill-blue {
-      background: rgba(56, 189, 248, 0.15);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.2);
+      background: rgba(255, 95, 46, 0.15);
+      color: #ff5f2e;
+      border: 1px solid rgba(255, 95, 46, 0.35);
+      box-shadow: 0 0 8px rgba(255, 95, 46, 0.2);
     }
     &.pill-purple {
       background: rgba(168, 85, 247, 0.18);
@@ -223,7 +223,7 @@
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #cbd5e1;
+    color: #e1d6cb;
     font-weight: 800;
     font-size: 12px;
     cursor: pointer;
@@ -253,7 +253,7 @@
   height: 40px;
   padding: 3px 5px 3px 10px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #131722 0%, #0d0f17 100%);
+  background: linear-gradient(135deg, #0d0d11 0%, #09090c 100%);
   border: 1px solid rgba(245, 158, 11, 0.35);
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7), 0 0 16px rgba(245, 158, 11, 0.12);
   display: flex;
@@ -337,7 +337,7 @@
 .stats-bar {
   height: 32px;
   flex-shrink: 0;
-  background: #0d0f17;
+  background: #09090c;
   padding: 0 14px;
   display: flex;
   align-items: center;
@@ -406,9 +406,9 @@
       font-size: 8px;
       font-weight: 900;
       letter-spacing: 0.5px;
-      background: rgba(56, 189, 248, 0.12);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(255, 95, 46, 0.12);
+      color: #ff5f2e;
+      border: 1px solid rgba(255, 95, 46, 0.3);
       padding: 1px 5px;
       border-radius: 4px;
       flex-shrink: 0;
@@ -417,7 +417,7 @@
         width: 4px;
         height: 4px;
         border-radius: 50%;
-        background: #38bdf8;
+        background: #ff5f2e;
       }
     }
 
@@ -436,7 +436,7 @@
     }
 
     .winner-name {
-      color: #cbd5e1;
+      color: #e1d6cb;
       font-size: 11px;
       font-weight: 600;
       white-space: nowrap;
@@ -481,7 +481,7 @@
   flex: 1;
   min-height: 0;
   overflow: hidden !important;
-  background: radial-gradient(circle at 50% 30%, #202434 0%, #0d0f17 100%);
+  background: radial-gradient(circle at 50% 30%, #14151b 0%, #09090c 100%);
   position: relative !important;
   display: flex;
   align-items: center;
@@ -513,7 +513,7 @@
 
 /* ═══════════════ BOTTOM CONTROLS ═══════════════ */
 .bottom-controls {
-  background: linear-gradient(180deg, #171a26 0%, #0d0e15 100%);
+  background: linear-gradient(180deg, #0f0f13 0%, #08090b 100%);
   padding: 14px 24px;
   flex-shrink: 0;
   display: flex;
@@ -534,7 +534,7 @@
     height: 1px;
     background: linear-gradient(90deg, 
       transparent 0%, 
-      rgba(56, 189, 248, 0.5) 20%, 
+      rgba(255, 95, 46, 0.5) 20%, 
       rgba(168, 85, 247, 0.5) 50%, 
       rgba(34, 197, 94, 0.5) 80%, 
       transparent 100%
@@ -545,7 +545,7 @@
 .bet-card {
   width: 320px;
   flex-shrink: 0;
-  background: linear-gradient(145deg, rgba(28, 32, 48, 0.95) 0%, rgba(18, 20, 31, 0.95) 100%);
+  background: linear-gradient(145deg, rgba(18, 19, 24, 0.95) 0%, rgba(12, 12, 16, 0.95) 100%);
   border-radius: 14px;
   padding: 10px 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -569,9 +569,9 @@
   .bet-currency-tag {
     font-size: 9px;
     font-weight: 900;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #ff5f2e;
+    background: rgba(255, 95, 46, 0.12);
+    border: 1px solid rgba(255, 95, 46, 0.3);
     padding: 1px 6px;
     border-radius: 4px;
   }
@@ -591,7 +591,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-  color: #cbd5e1;
+  color: #e1d6cb;
   font-weight: 900;
   font-family: 'Exo 2', 'Nunito', sans-serif;
   font-size: 11px;
@@ -611,10 +611,10 @@
 .adjust-btn {
   width: 34px;
   height: 32px;
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(255, 95, 46, 0.2);
   border-radius: 8px;
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.15) 0%, rgba(56, 189, 248, 0.05) 100%);
-  color: #38bdf8;
+  background: linear-gradient(180deg, rgba(255, 95, 46, 0.15) 0%, rgba(255, 95, 46, 0.05) 100%);
+  color: #ff5f2e;
   font-weight: 900;
   font-size: 18px;
   cursor: pointer;
@@ -624,8 +624,8 @@
   transition: all 0.15s ease;
 
   &:hover:not(:disabled) {
-    background: rgba(56, 189, 248, 0.25);
-    border-color: rgba(56, 189, 248, 0.5);
+    background: rgba(255, 95, 46, 0.25);
+    border-color: rgba(255, 95, 46, 0.5);
     color: #ffffff;
   }
   &:active:not(:disabled) { transform: scale(0.92); }
@@ -638,7 +638,7 @@
   align-items: baseline;
   justify-content: center;
   gap: 2px;
-  background: #0d0f17;
+  background: #09090c;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 8px;
   height: 32px;
@@ -668,7 +668,7 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.04);
-    color: #cbd5e1;
+    color: #e1d6cb;
     font-weight: 800;
     font-family: 'Exo 2', 'Nunito', sans-serif;
     font-size: 13px;
@@ -686,7 +686,7 @@
       height: 14px;
       border-radius: 50%;
       background: linear-gradient(135deg, #ffd54a 0%, #f59e0b 100%);
-      color: #171924;
+      color: #0f0f13;
       font-size: 9px;
       font-weight: 900;
       display: flex;
@@ -710,7 +710,7 @@
 }
 
 .game-hint {
-  background: linear-gradient(145deg, rgba(23, 27, 41, 0.7) 0%, rgba(15, 17, 26, 0.8) 100%);
+  background: linear-gradient(145deg, rgba(15, 16, 21, 0.7) 0%, rgba(10, 10, 13, 0.8) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   padding: 10px 16px;
@@ -728,8 +728,8 @@
     left: 0;
     width: 3px;
     height: 100%;
-    background: #38bdf8;
-    box-shadow: 0 0 10px #38bdf8;
+    background: #ff5f2e;
+    box-shadow: 0 0 10px #ff5f2e;
   }
 
   .hint-header {
@@ -742,7 +742,7 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #38bdf8;
+      background: #ff5f2e;
       animation: radarPulse 1.8s infinite;
     }
 
@@ -750,7 +750,7 @@
       font-size: 9px;
       font-weight: 900;
       letter-spacing: 0.8px;
-      color: #38bdf8;
+      color: #ff5f2e;
     }
   }
 
@@ -777,7 +777,7 @@
       border-radius: 4px;
       padding: 1px 5px;
       font-size: 10px;
-      color: #f1f5f9;
+      color: #f9f5f1;
     }
   }
 }
@@ -864,9 +864,9 @@
 }
 
 .cashout-button {
-  background: linear-gradient(180deg, #5b87ff 0%, #294edb 100%);
+  background: linear-gradient(180deg, #ff5f2e 0%, #e81c3e 100%);
   color: #ffffff;
-  border-bottom: 5px solid #16329e;
+  border-bottom: 5px solid #a41029;
 
   .btn-main-text { font-size: 17px; }
 
@@ -1046,7 +1046,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 11, 20, 0.85);
+  background: rgba(7, 7, 10, 0.85);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   display: flex;
@@ -1060,7 +1060,7 @@
 .modal-overlay.win-modal-overlay { z-index: 1002; }
 
 .modal-card {
-  background: #1c2030;
+  background: #121318;
   border-radius: 24px;
   padding: 28px 24px;
   width: 100%;
@@ -1084,7 +1084,7 @@
   text-align: left;
   list-style: none;
   font-size: 12px;
-  color: #8890c0;
+  color: #ff5f2e;
   line-height: 1.4;
 }
 
@@ -1128,7 +1128,7 @@
 
 .win-text {
   font-size: 16px;
-  color: #8890c0;
+  color: #ff5f2e;
   margin-bottom: 16px;
   .counter-text {
     font-size: 26px;
@@ -1149,7 +1149,7 @@
 }
 
 .loss-text {
-  color: #8890c0;
+  color: #ff5f2e;
   font-size: 13px;
   margin: 8px 0 16px;
 }
@@ -1219,9 +1219,9 @@
 
 .deposit-card {
   max-width: 420px;
-  background: linear-gradient(180deg, #181d2e 0%, #0f121d 100%);
-  border: 2px solid rgba(56, 189, 248, 0.35);
-  box-shadow: 0 0 50px rgba(56, 189, 248, 0.2), 0 25px 60px rgba(0, 0, 0, 0.85);
+  background: linear-gradient(180deg, #101117 0%, #0a0b0e 100%);
+  border: 2px solid rgba(255, 95, 46, 0.35);
+  box-shadow: 0 0 50px rgba(255, 95, 46, 0.2), 0 25px 60px rgba(0, 0, 0, 0.85);
   padding: 24px 22px;
 }
 
@@ -1261,7 +1261,7 @@
     margin: 0;
 
     strong {
-      color: #38bdf8;
+      color: #ff5f2e;
     }
   }
 }
@@ -1286,7 +1286,7 @@
   .val {
     font-size: 17px;
     font-weight: 900;
-    color: #38bdf8;
+    color: #ff5f2e;
     letter-spacing: 0.5px;
   }
 }
@@ -1309,9 +1309,9 @@
     flex: 1;
     height: 34px;
     border-radius: 8px;
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    background: rgba(56, 189, 248, 0.06);
-    color: #7dd3fc;
+    border: 1px solid rgba(255, 95, 46, 0.25);
+    background: rgba(255, 95, 46, 0.06);
+    color: #ff5f2e;
     font-family: 'Exo 2', 'Nunito', sans-serif;
     font-size: 12px;
     font-weight: 800;
@@ -1319,18 +1319,18 @@
     transition: all 0.2s ease;
 
     &:hover {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(255, 95, 46, 0.18);
+      border-color: rgba(255, 95, 46, 0.5);
       color: #ffffff;
       transform: translateY(-1px);
     }
 
     &.active {
-      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
-      border-color: #38bdf8;
-      color: #0c1527;
+      background: linear-gradient(135deg, #ff5f2e 0%, #ff5f2e 100%);
+      border-color: #ff5f2e;
+      color: #0c0d11;
       font-weight: 900;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 14px rgba(255, 95, 46, 0.5);
     }
   }
 }
@@ -1338,16 +1338,16 @@
 .deposit-input-wrapper {
   display: flex;
   align-items: center;
-  background: #0a0c14;
-  border: 1.5px solid rgba(56, 189, 248, 0.3);
+  background: #07070a;
+  border: 1.5px solid rgba(255, 95, 46, 0.3);
   border-radius: 12px;
   padding: 6px 14px;
   margin-bottom: 8px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &:focus-within {
-    border-color: #38bdf8;
-    box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+    border-color: #ff5f2e;
+    box-shadow: 0 0 16px rgba(255, 95, 46, 0.35);
   }
 
   .input-curr {
@@ -1414,15 +1414,15 @@
 }
 
 .deposit-btn {
-  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-  border-bottom: 3px solid #0369a1;
+  background: linear-gradient(180deg, #ff5f2e 0%, #ff5f2e 100%);
+  border-bottom: 3px solid #ff5f2e;
   font-size: 15px;
   letter-spacing: 0.5px;
   margin-top: 4px;
 
   &:hover:not(:disabled) {
-    background: linear-gradient(180deg, #7dd3fc 0%, #0284c7 100%);
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    background: linear-gradient(180deg, #ff5f2e 0%, #ff5f2e 100%);
+    box-shadow: 0 0 20px rgba(255, 95, 46, 0.4);
   }
 
   &:disabled {
@@ -1446,14 +1446,14 @@
   transition: color 0.2s;
 
   &:hover {
-    color: #38bdf8;
+    color: #ff5f2e;
   }
 }
 
 .wallet-history-container {
   max-height: 170px;
   overflow-y: auto;
-  background: #0a0c14;
+  background: #07070a;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   padding: 6px;
@@ -1495,8 +1495,8 @@
       letter-spacing: 0.5px;
 
       &.deposit, &[class*="3"] {
-        background: rgba(56, 189, 248, 0.2);
-        color: #38bdf8;
+        background: rgba(255, 95, 46, 0.2);
+        color: #ff5f2e;
       }
 
       &.win, &[class*="2"] {
@@ -1550,7 +1550,7 @@
   transition: color 0.15s;
 
   &:hover {
-    color: #cbd5e1;
+    color: #e1d6cb;
   }
 }
 
@@ -1609,7 +1609,7 @@
 
 .security-text {
   font-size: 13px;
-  color: #cbd5e1;
+  color: #e1d6cb;
   line-height: 1.5;
   margin-bottom: 14px;
 

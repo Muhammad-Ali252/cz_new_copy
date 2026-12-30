@@ -319,7 +319,7 @@ export class LoginComponent implements OnInit {
       uniqueId: 'slide-1',
       src: '/Images/landing_1.webp',
       heading: 'Welcome Back!',
-      content: 'Log in to continue your journey with Casinoze.',
+      content: 'Log in to continue your journey with Embervault.',
     },
     {
       id: 2,

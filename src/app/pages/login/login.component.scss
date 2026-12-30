@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(5, 7, 12, 0.65);
+  background: rgba(4, 4, 6, 0.65);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   overflow-y: auto;
@@ -38,7 +38,7 @@
    THE SIGN-IN CARD CONTAINER
    ========================================================================== */
 .login-card {
-  background: linear-gradient(180deg, #0a1f33 0%, #0e2b4d 100%);
+  background: linear-gradient(180deg, #0e0f14 0%, #15161e 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
@@ -54,7 +54,7 @@
     left: 25%;
     right: 25%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #00b5d8, transparent);
+    background: linear-gradient(90deg, transparent, #ff5f2e, transparent);
   }
 }
 
@@ -206,7 +206,7 @@
   &:focus {
     border-color: rgba(255, 255, 255, 0.25);
     background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 0 0 3px rgba(0, 181, 216, 0.1);
+    box-shadow: 0 0 0 3px rgba(255, 95, 46, 0.1);
   }
 
   &::placeholder {
@@ -236,7 +236,7 @@ input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
   -webkit-text-fill-color: #ffffff !important;
   transition: background-color 5000s ease-in-out 0s;
-  box-shadow: inset 0 0 0 30px #0e2b4d !important;
+  box-shadow: inset 0 0 0 30px #15161e !important;
 }
 
 /* ==========================================================================
@@ -263,12 +263,12 @@ input:-webkit-autofill:active {
 .remember-checkbox {
   width: 0.95rem;
   height: 0.95rem;
-  accent-color: #00b5d8;
+  accent-color: #ff5f2e;
   cursor: pointer;
 }
 
 .forgot-link {
-  color: #00b5d8;
+  color: #ff5f2e;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
@@ -282,7 +282,7 @@ input:-webkit-autofill:active {
   border: none;
   background: transparent;
   padding: 0;
-  color: #00b5d8;
+  color: #ff5f2e;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -297,7 +297,7 @@ input:-webkit-autofill:active {
   border: none;
   background: transparent;
   padding: 0;
-  color: #00b5d8;
+  color: #ff5f2e;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -318,8 +318,8 @@ input:-webkit-autofill:active {
   padding: 0.5rem;
   border: none;
   border-radius: 0.5rem;
-  background: #00b5d8 !important;
-  color: #0A1F33 !important;
+  background: #ff5f2e !important;
+  color: #0E0F14 !important;
 
   /* Applies exact match typography styling for the action button */
   font-family: "Impact", "Arial Black", sans-serif !important;
@@ -410,7 +410,7 @@ input:-webkit-autofill:active {
 }
 
 .signup-text a {
-  color: #00b5d8;
+  color: #ff5f2e;
   text-decoration: none;
   font-weight: 600;
 
@@ -446,3 +446,20 @@ input:-webkit-autofill:active {
     font-size: 1.8rem;
   }
 }
+
+/* ===== Embervault login layout ===== */
+.login-card {
+  border-radius: 28px;
+  background: linear-gradient(165deg, rgba(29, 30, 41, 0.94), rgba(10, 11, 15, 0.97));
+  border: 1px solid rgba(255, 154, 61, 0.28);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(255, 95, 46, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: perspective(1200px) rotateX(1.5deg);
+}
+.login-input { border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); }
+.primary-button {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ff9a3d, #ff5f2e 60%, #d9381e);
+  box-shadow: 0 5px 0 #8f2410, 0 14px 26px rgba(255, 95, 46, 0.35);
+  &:active { transform: translateY(4px); box-shadow: 0 1px 0 #8f2410; }
+}
+@media (max-width: 480px) { .login-card { transform: none; border-radius: 22px; } }

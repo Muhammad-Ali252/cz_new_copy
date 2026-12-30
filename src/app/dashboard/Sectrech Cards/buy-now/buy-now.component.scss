@@ -349,7 +349,7 @@
   }
 
   20% {
-    color: #00e5ff;
+    color: #ff5f2e;
   }
 
   40% {
@@ -383,8 +383,8 @@
 }
 
 .prize-glow {
-  text-shadow: 0 0 30px rgba(0, 26, 68, 0.8), 0 0 50px rgba(2, 28, 70, 0.6),
-    0 0 70px rgba(0, 36, 94, 0.4);
+  text-shadow: 0 0 30px rgba(16, 17, 22, 0.8), 0 0 50px rgba(17, 18, 23, 0.6),
+    0 0 70px rgba(22, 23, 31, 0.4);
 }
 
 .scale-up {
@@ -409,7 +409,7 @@
 
   &:hover {
     transform: scale(1.02);
-    box-shadow: 0 0 30px rgba(34, 211, 238, 0.6), 0 10px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 30px rgba(255, 95, 46, 0.6), 0 10px 20px rgba(0, 0, 0, 0.3);
   }
 }
 
@@ -603,7 +603,7 @@
 
 .burst-3 {
   animation-delay: 0.5s;
-  background: radial-gradient(circle, #1e90ff, #0000ff);
+  background: radial-gradient(circle, #ff5f2e, #e8173a);
 }
 
 @keyframes bang {
@@ -613,7 +613,7 @@
       100px -180px #33ff00, -80px -220px #ff00ff, 80px -220px #00ffff,
       0px -250px #ffff00, -130px -160px #ff1493, 130px -160px #00ff7f,
       -60px -190px #ff4500, 60px -190px #7fff00, -110px -140px #ff69b4,
-      110px -140px #00bfff, -90px -170px #ff8c00, 90px -170px #00fa9a,
+      110px -140px #ff5f2e, -90px -170px #ff8c00, 90px -170px #00fa9a,
       -70px -210px #ff1493, 70px -210px #00ffff;
   }
 }
@@ -643,7 +643,7 @@
 }
 
 .sparkle-group-2 {
-  background: radial-gradient(circle at 40% 50%, #00e5ff 0%, transparent 10%),
+  background: radial-gradient(circle at 40% 50%, #ff5f2e 0%, transparent 10%),
     radial-gradient(circle at 60% 40%, #ff69b4 0%, transparent 10%),
     radial-gradient(circle at 50% 60%, #00ffff 0%, transparent 10%);
   animation: sparkle 2.5s ease-in-out infinite 0.3s,
@@ -653,7 +653,7 @@
 .sparkle-group-3 {
   background: radial-gradient(circle at 45% 45%, #7fff00 0%, transparent 10%),
     radial-gradient(circle at 55% 55%, #ff1493 0%, transparent 10%),
-    radial-gradient(circle at 50% 40%, #00bfff 0%, transparent 10%);
+    radial-gradient(circle at 50% 40%, #ff5f2e 0%, transparent 10%);
   animation: sparkle 3s ease-in-out infinite 0.6s,
     sparkle-rotate 12s linear infinite;
 }
@@ -821,7 +821,7 @@
 }
 
 .ribbon-2 {
-  background: linear-gradient(45deg, #00e5ff, #ffa500);
+  background: linear-gradient(45deg, #ff5f2e, #ffa500);
   animation-delay: 1s;
 }
 
@@ -831,7 +831,7 @@
 }
 
 .ribbon-4 {
-  background: linear-gradient(45deg, #1e90ff, #0000ff);
+  background: linear-gradient(45deg, #ff5f2e, #e8173a);
   animation-delay: 2s;
 }
 
@@ -872,7 +872,7 @@
 
 .glitter-1 {
   background: radial-gradient(circle at 30% 40%, #fff 0%, transparent 5%),
-    radial-gradient(circle at 70% 60%, #00e5ff 0%, transparent 5%),
+    radial-gradient(circle at 70% 60%, #ff5f2e 0%, transparent 5%),
     radial-gradient(circle at 50% 50%, #ff69b4 0%, transparent 5%);
   animation-delay: 0s;
 }
@@ -880,14 +880,14 @@
 .glitter-2 {
   background: radial-gradient(circle at 40% 50%, #00ffff 0%, transparent 5%),
     radial-gradient(circle at 60% 40%, #ff1493 0%, transparent 5%),
-    radial-gradient(circle at 50% 60%, #00e5ff 0%, transparent 5%);
+    radial-gradient(circle at 50% 60%, #ff5f2e 0%, transparent 5%);
   animation-delay: 0.3s;
 }
 
 .glitter-3 {
   background: radial-gradient(circle at 45% 45%, #32cd32 0%, transparent 5%),
     radial-gradient(circle at 55% 55%, #ff4500 0%, transparent 5%),
-    radial-gradient(circle at 50% 40%, #1e90ff 0%, transparent 5%);
+    radial-gradient(circle at 50% 40%, #ff5f2e 0%, transparent 5%);
   animation-delay: 0.6s;
 }
 
@@ -920,7 +920,7 @@
 .sparkle-group-4 {
   animation: sparkle 2.2s ease-in-out infinite 0.9s,
     sparkle-rotate 9s linear infinite;
-  background: radial-gradient(circle at 35% 45%, #00e5ff 0%, transparent 8%),
+  background: radial-gradient(circle at 35% 45%, #ff5f2e 0%, transparent 8%),
     radial-gradient(circle at 65% 55%, #ff69b4 0%, transparent 8%);
 }
 
@@ -939,7 +939,7 @@
 }
 
 .ribbon-banner {
-  background: #4a9eff;
+  background: #ff5f2e;
   width: 100%;
   padding: 20px;
   position: relative;
@@ -956,7 +956,7 @@
   width: 40px;
   height: 100%;
   top: 0;
-  background: #4a9eff;
+  background: #ff5f2e;
   z-index: -1;
 }
 
@@ -1005,7 +1005,7 @@
 }
 
 .element.blue {
-  background: #4a9eff;
+  background: #ff5f2e;
   top: 15%;
   right: 10%;
   animation-delay: 0.4s;
@@ -1094,7 +1094,7 @@ body {
 /* confetti */
 @for $i from 1 through $confettiNum {
   $confettiColors: (
-    #146ff5,
+    #e92042,
     #dd1a8f,
     #ee6f40,
     #3adcc8,
@@ -1127,7 +1127,7 @@ $left: random(100);
 /* coins */
 @for $i from 1 through $coinNum {
   $coinColors: (
-    #00e5ff,
+    #ff5f2e,
     #daa520,
     #c0c0c0,
     #dcdcdc

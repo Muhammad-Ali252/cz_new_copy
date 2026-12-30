@@ -93,9 +93,9 @@
 .eye-icon {
   width: 20px;
   height: 20px;
-  color: #266874;
+  color: #ff5f2e;
   transition: all 0.2s ease-in-out;
-  &:hover { color: #00b5d8; transform: scale(1.1); }
+  &:hover { color: #ff5f2e; transform: scale(1.1); }
 }
 
 /* Info Icon & Tooltip */
@@ -113,7 +113,7 @@
 }
 .tooltip-text {
   visibility: hidden;
-  background-color: #266874;
+  background-color: #ff5f2e;
   color: #fff;
   text-align: center;
   padding: 5px 10px;
@@ -136,13 +136,13 @@
   padding: 8px 16px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid #266874;
-  color: #266874;
+  border: 1px solid #ff5f2e;
+  color: #ff5f2e;
   cursor: pointer;
-  &:hover { box-shadow: 0 0 15px rgba(34, 211, 238, 0.6); }
+  &:hover { box-shadow: 0 0 15px rgba(255, 95, 46, 0.6); }
 }
 
-.badge { background: #266874; padding: 4px 15px; border-radius: 10px; font-size: 0.85rem; }
+.badge { background: #ff5f2e; padding: 4px 15px; border-radius: 10px; font-size: 0.85rem; }
 .modal-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 15px; }
 .title { margin: 0; font-size: 1.5rem; flex: 1; text-align: center; }
 .header-spacer { width: 80px; }
@@ -165,7 +165,7 @@
 
 .eye-tooltip-text {
 //   visibility: hidden;
-//   background-color: #266874;
+//   background-color: #ff5f2e;
 //   color: #fff;
 //   text-align: center;
 //   padding: 5px 10px;
@@ -181,7 +181,7 @@
   
 
     visibility: hidden; 
-    background-color: #266874;
+    background-color: #ff5f2e;
     color: #fff;
     text-align: center;
     padding: 5px 10px;
@@ -205,7 +205,7 @@
     margin-left: -5px;
     border-width: 5px;
     border-style: solid;
-    border-color: #266874 transparent transparent transparent;
+    border-color: #ff5f2e transparent transparent transparent;
   }
 }
 

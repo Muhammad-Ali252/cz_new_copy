@@ -14,7 +14,7 @@
       <!-- Left Content -->
       <div class="relative flex items-center gap-2.5 sm:gap-4 min-w-0 w-full sm:flex-1">
         <div
-          class="referral-icon-3d flex shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-xl border border-[#023e8a]/50 items-center justify-center"
+          class="referral-icon-3d flex shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-xl border border-[#7f0d20]/50 items-center justify-center"
         >
           <span class="text-base sm:text-xl leading-none">🎁</span>
         </div>
@@ -22,18 +22,18 @@
         <div class="leading-tight min-w-0">
           <ng-container *ngIf="isLoggedIn; else guestBanner">
             <h3
-              class="font-bold uppercase tracking-wide text-[#90e0ef] text-xs sm:text-sm"
+              class="font-bold uppercase tracking-wide text-[#efc090] text-xs sm:text-sm"
             >
               Claim Referral Bonus
             </h3>
             <div class="block">
               <p class="text-[#d7d7d7] text-[11px] sm:text-sm leading-snug">
                 Invite friends and
-                <span class="text-[#00e5ff] font-semibold"
+                <span class="text-[#ff5f2e] font-semibold"
                   >Earn a {{ refPercentage }}% bonus</span
                 >
                 on each of their
-                <span class="text-[#00e5ff] font-semibold"
+                <span class="text-[#ff5f2e] font-semibold"
                   >first {{ refCount }} deposits!</span
                 >
               </p>
@@ -41,19 +41,19 @@
           </ng-container>
           <ng-template #guestBanner>
             <h3
-              class="font-bold uppercase tracking-wide text-[#90e0ef] text-xs sm:text-sm"
+              class="font-bold uppercase tracking-wide text-[#efc090] text-xs sm:text-sm"
             >
               Limited Offer
             </h3>
             <div class="block">
               <p class="text-[#d7d7d7] text-[11px] sm:text-sm leading-snug">
                 Sign up now and get a
-                <span class="text-[#00e5ff] font-semibold"
+                <span class="text-[#ff5f2e] font-semibold"
                   >{{ signupBonus > 0 ? signupBonus + "%" : "120%" }} welcome
                   bonus</span
                 >
                 on your
-                <span class="text-[#00e5ff] font-semibold">first deposit!</span>
+                <span class="text-[#ff5f2e] font-semibold">first deposit!</span>
               </p>
             </div>
           </ng-template>
@@ -95,19 +95,19 @@
 
       <div class="relative flex items-center gap-2.5 sm:gap-4 min-w-0 w-full sm:flex-1">
         <div
-          class="referral-icon-3d flex shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-xl border border-[#023e8a]/50 items-center justify-center"
+          class="referral-icon-3d flex shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-xl border border-[#7f0d20]/50 items-center justify-center"
         >
           <span class="text-base sm:text-xl leading-none">💰</span>
         </div>
 
         <div class="leading-tight min-w-0">
-          <h3 class="font-bold uppercase tracking-wide text-[#90e0ef] text-xs sm:text-sm">
+          <h3 class="font-bold uppercase tracking-wide text-[#efc090] text-xs sm:text-sm">
             Promo Credit
           </h3>
           <div class="block">
             <p class="text-[#d7d7d7] text-[11px] sm:text-sm leading-snug">
               Enter your
-              <span class="text-[#00e5ff] font-semibold">promo code</span>
+              <span class="text-[#ff5f2e] font-semibold">promo code</span>
               to add credit directly to your wallet.
             </p>
           </div>
@@ -141,10 +141,10 @@
         <!-- Hero copy -->
         <div class="text-center">
           <span
-            class="hero-fade-in inline-block text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#90e0ef] mb-1"
+            class="hero-fade-in inline-block text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#efc090] mb-1"
             style="animation-delay: 0.05s"
           >
-            Casinoze Games
+            Embervault Games
           </span>
           <div class="tagline-stage mb-1.5" [ngSwitch]="currentTaglineIndex">
             <ng-container *ngFor="let tagline of taglines; let i = index">
@@ -187,15 +187,15 @@
       <!-- Auto-scrolling games marquee -->
       <div
         class="games-marquee-viewport"
-        aria-label="Casinoze games showcase"
+        aria-label="Embervault games showcase"
       >
         <div class="games-marquee-track">
           <button
             *ngFor="let game of marqueeGames; trackBy: trackByIndex"
             type="button"
             class="game-tile-3d"
-            [style.--tile-c1]="game.bgclr || '#00b5d8'"
-            [style.--tile-c2]="game.color2 || '#023e8a'"
+            [style.--tile-c1]="game.bgclr || '#ff5f2e'"
+            [style.--tile-c2]="game.color2 || '#7f0d20'"
             [attr.title]="game.name"
             (click)="onGameCardClick(game)"
           >
@@ -215,10 +215,10 @@
       <div class="games-hero-ticker">
         <span
           >Endless Games. Non-Stop Thrills. Real Rewards.
-          <span class="mx-2 text-[#00e5ff]">♦</span>
-          <span class="mx-2 text-[#00e5ff]">♥</span>
-          <span class="mx-2 text-[#00e5ff]">♣</span>
-          <span class="mx-2 text-[#00e5ff]">♠</span>
+          <span class="mx-2 text-[#ff5f2e]">♦</span>
+          <span class="mx-2 text-[#ff5f2e]">♥</span>
+          <span class="mx-2 text-[#ff5f2e]">♣</span>
+          <span class="mx-2 text-[#ff5f2e]">♠</span>
         </span>
       </div>
     </div>

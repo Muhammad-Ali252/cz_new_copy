@@ -64,7 +64,7 @@
       bottom: 0;
       border-radius: 2rem;
       padding: 1px;
-      background: #00b5d8;
+      background: #ff5f2e;
       mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask: linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
@@ -93,8 +93,8 @@
     outline: none;
 
     &:focus {
-      border-color: #2b6cb0;
-      box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.4);
+      border-color: #c71432;
+      box-shadow: 0 0 0 3px rgba(255, 95, 46, 0.4);
     }
   }
 
@@ -107,7 +107,7 @@
     transition: all 0.3s;
 
     &:hover {
-      color: #2b6cb0;
+      color: #c71432;
     }
   }
 }
@@ -343,7 +343,7 @@
       width: 100%;
       padding: 0.5rem;
       border-radius: 0.5rem;
-      color: #0A1F33;
+      color: #0E0F14;
       font-weight: 600;
       margin-top: 1rem;
       transition: opacity 0.2s;
@@ -481,7 +481,7 @@
   /* Remove default browser styles */
   -webkit-appearance: none;
   -moz-appearance: none;
-  background-color: rgba(31, 41, 55, 0.5);
+  background-color: rgba(20, 21, 28, 0.5);
   /* Same background as given */
   padding: 10px;
   border-radius: 9999px;
@@ -671,8 +671,8 @@
   position: relative;
   background: linear-gradient(to bottom,
       rgba(0, 0, 0, 0.9) 0%,
-      rgba(0, 181, 216, 0.08) 10%,
-      rgba(0, 181, 216, 0.08) 90%,
+      rgba(255, 95, 46, 0.08) 10%,
+      rgba(255, 95, 46, 0.08) 90%,
       rgba(0, 0, 0, 0.9) 100%);
 }
 
@@ -802,7 +802,7 @@
 // floating buton
 .download-btn {
   background: var(--gradient);
-  color: #0A1F33;
+  color: #0E0F14;
   font-weight: 600;
   padding: 6px 13px;
   border-radius: 9999px;
@@ -888,7 +888,7 @@
   bottom: 0;
   border-radius: 2rem;
   padding: 1px;
-  background: #00b5d8;
+  background: #ff5f2e;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask: linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);

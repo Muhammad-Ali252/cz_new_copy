@@ -1,5 +1,5 @@
 .privacy-container {
-  background: #0a1f33;
+  background: #0e0f14;
   min-height: 100vh;
   padding: 28px 32px;
   box-sizing: border-box;
@@ -14,17 +14,17 @@
 }
 
 .privacy-container::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #15161d;
   border-radius: 9999px;
 }
 
 .privacy-container::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #7c0c1f;
 }
 
 :host {
   display: block;
-  background: #0a1f33;
+  background: #0e0f14;
   min-height: 100vh;
 }
 

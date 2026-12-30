@@ -1,10 +1,10 @@
 ﻿:root {
-  background-color: #0a1f33;
+  background-color: #0e0f14;
 }
 
 .download-btn {
-  background: #00b5d8;
-  color: #0A1F33;
+  background: #ff5f2e;
+  color: #0E0F14;
   font-weight: 600;
   padding: 6px 13px;
   border-radius: 9999px;
@@ -172,7 +172,7 @@
 }
 
 .mobile-menu-panel {
-  background: rgba(10, 14, 31, 0.98);
+  background: rgba(10, 10, 13, 0.98);
   backdrop-filter: blur(20px);
 }
 
@@ -204,9 +204,9 @@
 }
 
 header {
-  background-color: #0a1f33 !important;
+  background-color: #0e0f14 !important;
   opacity: 1 !important;
-  border-bottom-color: color-mix(in oklab, #00b5d8 15%, transparent) !important;
+  border-bottom-color: color-mix(in oklab, #ff5f2e 15%, transparent) !important;
   border-bottom-color: #a07824 !important;
   /* fallback */
 }
@@ -216,7 +216,7 @@ header {
 }
 
 .bottom-rounded-circle {
-  box-shadow: 0 0 40px #00b5d8 !important;
+  box-shadow: 0 0 40px #ff5f2e !important;
 }
 
 .main-banner-container {
@@ -227,7 +227,7 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #0a1f33;
+  background: #0e0f14;
   // padding: 48px 15px;
   opacity: 1;
   overflow: hidden;
@@ -286,7 +286,7 @@ header {
   .card-inner {
     transform-style: preserve-3d;
     backface-visibility: hidden;
-    background: #0a1f33;
+    background: #0e0f14;
     border: 2px solid rgba(125, 231, 229, 0.2);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
   }
@@ -317,8 +317,8 @@ header {
   left: 240px;
   /* Sidebar offset */
   width: calc(100% - 240px);
-  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
-  border-top: 1px solid rgba(0, 181, 216, 0.22);
+  background: linear-gradient(180deg, #171820 0%, #0e0f14 55%, #09090c 100%);
+  border-top: 1px solid rgba(255, 95, 46, 0.22);
   padding: 0 1.5rem;
   box-sizing: border-box;
   z-index: 39;
@@ -348,8 +348,8 @@ header {
   /* Left side ko space occupy karne dega */
 
   .logo-hexagon {
-    border: 1.5px solid #00b5d8;
-    color: #00b5d8;
+    border: 1.5px solid #ff5f2e;
+    color: #ff5f2e;
     font-weight: 800;
     font-size: 0.65rem;
     width: 16px;
@@ -367,7 +367,7 @@ header {
     letter-spacing: 0.5px;
 
     .brand-highlight {
-      color: #00b5d8;
+      color: #ff5f2e;
     }
   }
 }
@@ -399,7 +399,7 @@ header {
   }
 
   &.active {
-    color: #00b5d8;
+    color: #ff5f2e;
   }
 }
 

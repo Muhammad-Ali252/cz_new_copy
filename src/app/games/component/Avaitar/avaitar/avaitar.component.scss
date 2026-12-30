@@ -1,10 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Teko:wght@600;700&family=Rajdhani:wght@600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap');
 
 // Exact colors matching reference image
-$bg-app: #03060f;
-$bg-panel: #060a14;
-$bg-card: #090e1a;
-$bg-input: #04070e;
+$bg-app: #040406;
+$bg-panel: #060608;
+$bg-card: #08090b;
+$bg-input: #040406;
 
 $red-primary: #e61c38;
 $red-glow: #ff2044;
@@ -30,7 +30,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   background-color: $bg-app;
   background-image: 
     radial-gradient(circle at 50% 0%, rgba(230, 28, 56, 0.16) 0%, transparent 60%),
-    linear-gradient(180deg, #060913 0%, #020307 100%);
+    linear-gradient(180deg, #060608 0%, #020203 100%);
   min-height: 100vh;
   color: $text-light;
   overflow-x: hidden;
@@ -45,7 +45,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background: radial-gradient(circle at center, #180509 0%, #030408 85%);
+  background: radial-gradient(circle at center, #180509 0%, #030304 85%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -207,7 +207,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
 }
 
 .nav-back-pill {
-  background: #090e1a;
+  background: #08090b;
   border: 1.5px solid #d4af37;
   color: #ffffff;
   padding: 5px 18px;
@@ -278,7 +278,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
 .wallet-exact-capsule {
   display: flex;
   align-items: center;
-  background: #090e1a;
+  background: #08090b;
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 25px;
   padding: 4px 14px;
@@ -361,7 +361,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   position: relative;
   width: 100%;
   height: 440px;
-  background: #03060f;
+  background: #040406;
   overflow: hidden;
 }
 
@@ -379,7 +379,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(8, 12, 22, 0.85);
+  background: rgba(7, 7, 10, 0.85);
   border: 1px solid rgba(230, 28, 56, 0.35);
   padding: 6px 14px;
   border-radius: 20px;
@@ -400,7 +400,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
     font-weight: 700;
-    color: #e2e8f0;
+    color: #f0e9e2;
     letter-spacing: 1px;
   }
 }
@@ -412,7 +412,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(14, 18, 28, 0.9);
+  background: rgba(10, 10, 14, 0.9);
   border: 1.5px solid #d4af37;
   padding: 6px 16px;
   border-radius: 25px;
@@ -506,7 +506,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
 // 4. CONTROL DECK (INPUTS & MASSIVE RED BUTTON)
 // =========================================================
 .cockpit-control-deck {
-  background: #060a14;
+  background: #060608;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 18px 22px;
 }
@@ -527,7 +527,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
       font-weight: 800;
-      color: #e2e8f0;
+      color: #f0e9e2;
     }
   }
 
@@ -553,7 +553,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   .adj-btn {
     width: 48px;
     height: 44px;
-    background: #090e1c;
+    background: #09090c;
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: #ffffff;
     border-radius: 8px;
@@ -564,7 +564,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
     transition: all 0.15s;
 
     &:hover:not(:disabled) {
-      background: #141b30;
+      background: #101116;
       border-color: rgba(255, 255, 255, 0.25);
     }
 
@@ -579,7 +579,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   flex: 1;
   position: relative;
   height: 44px;
-  background: #03060f;
+  background: #040406;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
   display: flex;
@@ -622,7 +622,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
 
   .preset-pill {
     height: 38px;
-    background: #090e1c;
+    background: #09090c;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 8px;
     color: #94a3b8;
@@ -733,7 +733,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
 
 .waiting-turn-pill {
   height: 58px;
-  background: #090e1c;
+  background: #09090c;
   border: 1.5px dashed rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   display: flex;
@@ -761,7 +761,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
 
 .roster-header-tabs {
   display: flex;
-  background: #04070e;
+  background: #040406;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 
   .tab-btn {
@@ -906,10 +906,10 @@ $border-soft: rgba(255, 255, 255, 0.08);
       justify-content: center;
       font-size: 0.75rem;
 
-      &.avatar-style-0 { background: #3b82f6; border: 1.5px solid #60a5fa; }
+      &.avatar-style-0 { background: #ff5f2e; border: 1.5px solid #ff5f2e; }
       &.avatar-style-1 { background: #ec4899; border: 1.5px solid #f472b6; }
       &.avatar-style-2 { background: #8b5cf6; border: 1.5px solid #a78bfa; }
-      &.avatar-style-3 { background: #06b6d4; border: 1.5px solid #22d3ee; }
+      &.avatar-style-3 { background: #ff5f2e; border: 1.5px solid #ff5f2e; }
       &.avatar-style-4 { background: #10b981; border: 1.5px solid #34d399; }
     }
 
@@ -917,7 +917,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
       font-family: 'Rajdhani', sans-serif;
       font-size: 0.92rem;
       font-weight: 700;
-      color: #e2e8f0;
+      color: #f0e9e2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;

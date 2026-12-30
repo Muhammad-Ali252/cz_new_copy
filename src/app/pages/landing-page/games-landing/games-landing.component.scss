@@ -25,9 +25,9 @@
 
   span {
     display: inline-block;
-    color: #00e5ff;
-    text-shadow: -1.5px -1.5px 0 #023e8a, 1.5px -1.5px 0 #023e8a,
-      -1.5px 1.5px 0 #023e8a, 1.5px 1.5px 0 #023e8a, 3px 3px 0px #0a1f33;
+    color: #ff5f2e;
+    text-shadow: -1.5px -1.5px 0 #7f0d20, 1.5px -1.5px 0 #7f0d20,
+      -1.5px 1.5px 0 #7f0d20, 1.5px 1.5px 0 #7f0d20, 3px 3px 0px #0e0f14;
     animation: letter-pulse 1.5s infinite;
   }
 
@@ -86,18 +86,18 @@
 // @keyframes hot-text-flicker {
 //   0% {
 //     color: #fff;
-//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #00e5ff,
-//       0 0 82px #00e5ff, 0 0 92px #00e5ff, 0 0 102px #00e5ff, 0 0 151px #00e5ff;
+//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #ff5f2e,
+//       0 0 82px #ff5f2e, 0 0 92px #ff5f2e, 0 0 102px #ff5f2e, 0 0 151px #ff5f2e;
 //   }
 //   50% {
 //     color: #ffddba;
-//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #00e5ff,
-//       0 0 82px #00e5ff, 0 0 92px #00e5ff, 0 0 102px #00e5ff, 0 0 151px #00e5ff;
+//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #ff5f2e,
+//       0 0 82px #ff5f2e, 0 0 92px #ff5f2e, 0 0 102px #ff5f2e, 0 0 151px #ff5f2e;
 //   }
 //   100% {
 //     color: #fff;
-//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #00e5ff,
-//       0 0 82px #00e5ff, 0 0 92px #00e5ff, 0 0 102px #00e5ff, 0 0 151px #00e5ff;
+//     text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px #ff5f2e,
+//       0 0 82px #ff5f2e, 0 0 92px #ff5f2e, 0 0 102px #ff5f2e, 0 0 151px #ff5f2e;
 //   }
 
 // }
@@ -808,9 +808,9 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(155deg, #1a2138 0%, #0a1f33 100%);
-  border: 1px solid rgba(0, 181, 216, 0.35);
-  color: #00b5d8;
+  background: linear-gradient(155deg, #13141b 0%, #0e0f14 100%);
+  border: 1px solid rgba(255, 95, 46, 0.35);
+  color: #ff5f2e;
   cursor: pointer;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
   transition: all 0.2s ease;
@@ -821,8 +821,8 @@ button {
   }
 
   &:hover {
-    background: rgba(0, 181, 216, 0.15);
-    box-shadow: 0 0 10px rgba(0, 181, 216, 0.4);
+    background: rgba(255, 95, 46, 0.15);
+    box-shadow: 0 0 10px rgba(255, 95, 46, 0.4);
   }
 }
 
@@ -844,7 +844,7 @@ button {
   transform-style: preserve-3d;
   box-shadow:
     0 10px 22px rgba(0, 0, 0, 0.5),
-    0 0 0 3px rgba(0, 181, 216, 0.12),
+    0 0 0 3px rgba(255, 95, 46, 0.12),
     0 1px 0 rgba(255, 255, 255, 0.35) inset,
     0 -3px 6px rgba(0, 0, 0, 0.25) inset;
 }
@@ -853,8 +853,8 @@ button {
   transform: translateY(-8px) scale(1.03) rotateX(4deg) rotateY(-4deg);
   box-shadow:
     0 26px 42px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(0, 181, 216, 0.6),
-    0 0 28px 3px rgba(0, 181, 216, 0.5),
+    0 0 0 1px rgba(255, 95, 46, 0.6),
+    0 0 28px 3px rgba(255, 95, 46, 0.5),
     0 1px 0 rgba(255, 255, 255, 0.45) inset,
     0 -3px 6px rgba(0, 0, 0, 0.25) inset;
 }
@@ -913,7 +913,7 @@ button {
 
 .game-card-fade {
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 0%, #0a1f33 100%);
+  background: linear-gradient(180deg, transparent 0%, #0e0f14 100%);
 }
 
 .game-card-footer {
@@ -1062,8 +1062,8 @@ button {
 .game-footer {
 
   background: linear-gradient(180deg,
-      #131a2d,
-      #0b1120);
+      #0f1015,
+      #0a0b0e);
 
 }
 

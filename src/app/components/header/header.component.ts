@@ -146,11 +146,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (result === 'unavailable') {
       this.toastr.info(
         'To install: open your browser menu (⋮ or …) → "Install app" or "Add to Home Screen".',
-        'Install Casinoze',
+        'Install Embervault',
         { timeOut: 6000, positionClass: 'toast-top-center' },
       );
     } else if (result === 'accepted') {
-      this.toastr.success('App installed successfully!', 'Casinoze', {
+      this.toastr.success('App installed successfully!', 'Embervault', {
         timeOut: 3000,
       });
     }

@@ -1,27 +1,27 @@
 // ============================================================
 // WALLET — PREMIUM CASINO EDITION
 // ============================================================
-$c-bg: #060e1a;
-$c-bg2: #0a1526;
-$c-card: #0d1a2e;
-$c-card2: #101f36;
-$c-border: #1a2c45;
+$c-bg: #07080a;
+$c-bg2: #0b0c10;
+$c-card: #0e0f13;
+$c-card2: #101117;
+$c-border: #16171f;
 $c-gold: #ffcf5c;
 $c-gold-deep: #e8a934;
-$c-cyan: #00d4ff;
-$c-cyan-deep: #00b5d8;
+$c-cyan: #ff5f2e;
+$c-cyan-deep: #ff5f2e;
 $c-green: #22e598;
 $c-green-bg: #14532d;
 $c-red: #ff4d6a;
 $c-red-bg: #7f1d1d;
 $c-orange: #f97316;
 $c-orange-bg: #7c2d12;
-$c-blue: #4da3ff;
-$c-blue-bg: rgba(77, 163, 255, 0.12);
-$c-text: #f5f8ff;
-$c-dim: #97a7c4;
+$c-blue: #ff5f2e;
+$c-blue-bg: rgba(255, 95, 46, 0.12);
+$c-text: #fffaf5;
+$c-dim: #ff5f2e;
 $c-muted: #5b6c8a;
-$c-border2: #1c2c47;
+$c-border2: #171820;
 
 $font-display: "Barlow Condensed", "Plus Jakarta Sans", sans-serif;
 $font-body: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
@@ -85,7 +85,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   position: relative;
   font-family: $font-body;
   background:
-    radial-gradient(1100px 520px at 12% -8%, rgba(0, 212, 255, 0.14), transparent 60%),
+    radial-gradient(1100px 520px at 12% -8%, rgba(255, 95, 46, 0.14), transparent 60%),
     radial-gradient(900px 460px at 100% 0%, rgba(255, 207, 92, 0.1), transparent 55%),
     radial-gradient(800px 500px at 50% 110%, rgba(34, 229, 152, 0.06), transparent 60%),
     linear-gradient(180deg, $c-bg 0%, $c-bg2 100%);
@@ -133,7 +133,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   color: $c-text;
   letter-spacing: 1px;
   text-transform: uppercase;
-  text-shadow: 0 0 24px rgba(0, 212, 255, 0.25);
+  text-shadow: 0 0 24px rgba(255, 95, 46, 0.25);
 }
 
 .title-italic {
@@ -212,9 +212,9 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .card-main {
   --card-accent: #{$c-cyan};
-  border-color: rgba(0, 212, 255, 0.22);
+  border-color: rgba(255, 95, 46, 0.22);
   background:
-    radial-gradient(460px 220px at 100% 0%, rgba(0, 212, 255, 0.16), transparent 65%),
+    radial-gradient(460px 220px at 100% 0%, rgba(255, 95, 46, 0.16), transparent 65%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 40%),
     $c-card;
 }
@@ -224,7 +224,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   border-color: rgba(255, 207, 92, 0.24);
   background:
     radial-gradient(460px 220px at 100% 0%, rgba(255, 207, 92, 0.16), transparent 65%),
-    linear-gradient(180deg, rgba(34, 229, 152, 0.06), rgba(17, 24, 39, 0) 40%),
+    linear-gradient(180deg, rgba(34, 229, 152, 0.06), rgba(13, 14, 18, 0) 40%),
     $c-card;
 }
 
@@ -352,7 +352,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   line-height: 1;
   letter-spacing: 0.5px;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 26px rgba(0, 212, 255, 0.28);
+  text-shadow: 0 0 26px rgba(255, 95, 46, 0.28);
 }
 
 .balance-gold {
@@ -419,13 +419,13 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .btn-deposit {
   background: linear-gradient(135deg, $c-cyan 0%, $c-cyan-deep 100%);
-  color: #001521;
-  box-shadow: 0 8px 22px -6px rgba(0, 212, 255, 0.55);
+  color: #08080b;
+  box-shadow: 0 8px 22px -6px rgba(255, 95, 46, 0.55);
 }
 
 .btn-deposit:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px -6px rgba(0, 212, 255, 0.7);
+  box-shadow: 0 12px 28px -6px rgba(255, 95, 46, 0.7);
 }
 
 .btn-withdraw {
@@ -521,8 +521,8 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .tab-selected {
   background: linear-gradient(135deg, $c-cyan 0%, $c-cyan-deep 100%);
-  color: #001521 !important;
-  box-shadow: 0 8px 20px -6px rgba(0, 212, 255, 0.55);
+  color: #08080b !important;
+  box-shadow: 0 8px 20px -6px rgba(255, 95, 46, 0.55);
 }
 
 .tab-filters {
@@ -675,7 +675,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  background: #101f36;
+  background: #101117;
   border: 1px solid $c-border2;
   border-radius: 10px;
   list-style: none;
@@ -795,13 +795,13 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
     1.7fr;
   align-items: center;
   padding: 15px 22px;
-  border-bottom: 1px solid rgba(30, 41, 59, 0.4);
+  border-bottom: 1px solid rgba(21, 22, 29, 0.4);
 
   transition: background 0.15s;
 }
 
 .table-row:hover {
-  background: linear-gradient(90deg, rgba(255, 207, 92, 0.05), rgba(0, 212, 255, 0.04));
+  background: linear-gradient(90deg, rgba(255, 207, 92, 0.05), rgba(255, 95, 46, 0.04));
 }
 
 .col-date .date-main {
@@ -846,7 +846,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   letter-spacing: 0.4px;
   background: $c-blue-bg;
   color: $c-blue;
-  border: 1px solid rgba(77, 163, 255, 0.25);
+  border: 1px solid rgba(255, 95, 46, 0.25);
 }
 
 .col-request {
@@ -1040,7 +1040,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   position: absolute;
   bottom: calc(100% + 6px);
   right: 0;
-  background: #101f36;
+  background: #101117;
   border: 1px solid $c-border2;
   color: #fff;
   padding: 8px 11px;
@@ -1081,7 +1081,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   background: linear-gradient(135deg, $c-cyan, $c-cyan-deep);
   border: none;
   border-radius: 8px;
-  color: #001521;
+  color: #08080b;
   cursor: pointer;
   transition: filter 0.15s;
 }
@@ -1429,7 +1429,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(3, 8, 16, 0.82);
+  background: rgba(4, 5, 6, 0.82);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -1697,7 +1697,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   max-width: 420px;
   max-height: 92vh;
   overflow-y: auto;
-  background: linear-gradient(180deg, #0a1526 0%, #060e1a 100%);
+  background: linear-gradient(180deg, #0b0c10 0%, #07080a 100%);
   border: 1px solid rgba(255, 207, 92, 0.14);
   border-radius: 22px;
   box-shadow:
@@ -1742,7 +1742,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   border-radius: 50%;
   border: none;
   background: rgba(255, 255, 255, 0.07);
-  color: #cbd5e1;
+  color: #e1d6cb;
   cursor: pointer;
   transition:
     background 0.15s,
@@ -1939,7 +1939,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 }
 
 .withdraw-foot-row strong {
-  color: #f8fafc;
+  color: #fcfaf8;
   font-weight: 700;
 }
 
@@ -2050,10 +2050,10 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .withdraw-quick-amounts button {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid #334155;
+  border: 1px solid #7c0c1f;
   border-radius: 9px;
   padding: 10px 4px;
-  color: #cbd5e1;
+  color: #e1d6cb;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
@@ -2107,7 +2107,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 
 .withdraw-file-drop {
   background: rgba(255, 255, 255, 0.02);
-  border: 1px dashed #334155;
+  border: 1px dashed #7c0c1f;
   border-radius: 14px;
   padding: 16px;
   transition: border-color 0.15s;
@@ -2142,7 +2142,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   width: 100%;
   max-height: 72px;
   border-radius: 9px;
-  border: 1px solid #334155;
+  border: 1px solid #7c0c1f;
   object-fit: cover;
 }
 
@@ -2321,7 +2321,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .rejection-box {
   width: 100%;
   max-width: 400px;
-  background: linear-gradient(180deg, #0e1c33 0%, #0a1526 100%);
+  background: linear-gradient(180deg, #0f1015 0%, #0b0c10 100%);
   border: 1px solid rgba($c-red, 0.24);
   border-radius: 18px;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
@@ -2497,7 +2497,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .move-box {
   width: 100%;
   max-width: 400px;
-  background: linear-gradient(180deg, #0e1c33 0%, #0a1526 100%);
+  background: linear-gradient(180deg, #0f1015 0%, #0b0c10 100%);
   border: 1px solid rgba($c-gold, 0.28);
   border-radius: 18px;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
@@ -2616,7 +2616,7 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
 .reset-box {
   width: 100%;
   max-width: 400px;
-  background: linear-gradient(180deg, #0e1c33 0%, #0a1526 100%);
+  background: linear-gradient(180deg, #0f1015 0%, #0b0c10 100%);
   border: 1px solid rgba($c-orange, 0.3);
   border-radius: 18px;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
@@ -2718,3 +2718,16 @@ $font-mono: "Barlow Condensed", "Courier New", monospace;
   filter: brightness(1.1);
   transform: translateY(-1px);
 }
+
+/* ===== Embervault wallet layout ===== */
+.wallet-card {
+  border-radius: 24px;
+  background: linear-gradient(160deg, #1d1e29 0%, #0e0f14 100%);
+  border: 1px solid rgba(255, 154, 61, 0.25);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), 0 0 36px rgba(255, 95, 46, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  &:hover { transform: translateY(-4px) rotateX(2deg); box-shadow: 0 26px 56px rgba(0, 0, 0, 0.65), 0 0 46px rgba(55, 230, 208, 0.12); }
+}
+.btn-deposit, .btn-withdraw { border-radius: 14px; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5), 0 10px 20px rgba(0, 0, 0, 0.4); }
+.transactions-panel { border-radius: 22px; border: 1px solid rgba(55, 230, 208, 0.2); background: rgba(21, 22, 30, 0.85); }
+@media (prefers-reduced-motion: reduce) { .wallet-card { transition: none; &:hover { transform: none; } } }

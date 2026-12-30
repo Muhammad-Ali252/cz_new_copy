@@ -29,7 +29,7 @@
 
 .chat-window {
   position: relative;
-  background: #0e2b4d;
+  background: #15161e;
   border-radius: 12px;
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -67,7 +67,7 @@
       overflow-y: auto;
     }
   }
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+  background: linear-gradient(135deg, #111217 0%, #14151b 50%, #0c0c10 100%);
   border-bottom: 1px solid #a6b1c2;
 
   h1 {
@@ -91,7 +91,7 @@
 
 .chat-messages {
   scrollbar-width: thin;
-  scrollbar-color: rgba(55, 64, 92, 1) rgba(0, 0, 0, 0);
+  scrollbar-color: rgba(134, 13, 33, 1) rgba(0, 0, 0, 0);
   transition: all 0.3s ease-in-out;
   flex: 1;
 
@@ -157,7 +157,7 @@
   width: 15px;
   color: gainsboro;
   border-radius: 50%;
-  background-color: #181b30;
+  background-color: #111217;
   font-size: 10px;
   text-align: center;
   justify-content: center;
@@ -201,7 +201,7 @@
 }
 
 .customer-message-bubble {
-  background: #33475b;
+  background: #810d20;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   word-wrap: break-word;
   word-break: normal;
@@ -573,7 +573,7 @@
   background: linear-gradient(
     90deg,
     rgba(125, 231, 229, 0.5) 0.48%,
-    #0a1f33 86.06%
+    #0e0f14 86.06%
   );
   backdrop-filter: blur(10px);
   border-radius: 0 0 12px 12px;
@@ -646,14 +646,14 @@
 
   .send-button {
     background:  linear-gradient(360deg,
-            #0d303d 0%,
+            #111218 0%,
             #4f9695 100%);
     color: white;
     box-shadow: 0 2px 8px rgba(20, 184, 166, 0.3);
     border-radius: 0 8px 8px 0;
 
     &:hover {
-      background: linear-gradient(135deg, #0d303d 0%, #0d303d 100%);
+      background: linear-gradient(135deg, #111218 0%, #111218 100%);
       transform: translateY(-1px);
       box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
     }
@@ -738,7 +738,7 @@
   }
 }
 .custom-textarea::placeholder {
-  color: #cbd5e1; /* light gray (optional styling) */
+  color: #e1d6cb; /* light gray (optional styling) */
   font-size: 14px; /* default size */
   transition: font-size 0.2s ease;
 }
@@ -782,18 +782,18 @@
 }
 
 .outgoing-quote {
-  border-left: 3px solid rgba(0, 181, 216, 0.6);
-  background: rgba(0, 181, 216, 0.08);
+  border-left: 3px solid rgba(255, 95, 46, 0.6);
+  background: rgba(255, 95, 46, 0.08);
 
-  .chat-reply-from { color: #00b5d8; }
-  .chat-reply-text { color: #cbd5e1; }
+  .chat-reply-from { color: #ff5f2e; }
+  .chat-reply-text { color: #e1d6cb; }
 }
 
 .incoming-quote {
-  border-left: 3px solid rgba(0, 181, 216, 0.5);
-  background: rgba(0, 181, 216, 0.06);
+  border-left: 3px solid rgba(255, 95, 46, 0.5);
+  background: rgba(255, 95, 46, 0.06);
 
-  .chat-reply-from { color: #00b5d8; }
+  .chat-reply-from { color: #ff5f2e; }
   .chat-reply-text { color: #94a3b8; }
 }
 
@@ -803,9 +803,9 @@
   justify-content: space-between;
   gap: 8px;
   padding: 7px 14px;
-  background: rgba(0, 181, 216, 0.05);
-  border-left: 3px solid #00b5d8;
-  border-top: 1px solid rgba(0, 181, 216, 0.2);
+  background: rgba(255, 95, 46, 0.05);
+  border-left: 3px solid #ff5f2e;
+  border-top: 1px solid rgba(255, 95, 46, 0.2);
 
   .chat-reply-preview-content {
     display: flex;
@@ -817,7 +817,7 @@
   .chat-reply-preview-from {
     font-size: 11px;
     font-weight: 600;
-    color: #00b5d8;
+    color: #ff5f2e;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -826,7 +826,7 @@
   .chat-reply-preview-text {
     font-size: 11px;
     opacity: 0.65;
-    color: #e2e8f0;
+    color: #f0e9e2;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -842,7 +842,7 @@
     flex-shrink: 0;
     line-height: 1;
 
-    &:hover { color: #e2e8f0; }
+    &:hover { color: #f0e9e2; }
   }
 
   .reply-loading-dots {

@@ -74,7 +74,7 @@
 
     <div *ngIf="shouldShowChat()" class="fixed bottom-4 right-4 z-[999]">
       <button
-        class="bg-gradient-to-r from-[#00B5D8] to-[#00B5D8] rounded-full p-4 shadow-lg hidden md:block relative"
+        class="bg-gradient-to-r from-[#FF5F2E] to-[#FF5F2E] rounded-full p-4 shadow-lg hidden md:block relative"
         (click)="toggleChat()"
       >
         <!-- Black SVG chat bubble -->
@@ -170,15 +170,15 @@
       *ngIf="
         showInstallFloating && shouldShowInstallButton() && shouldShowChat()
       "
-      class="fixed bottom-4 left-4 right-4 max-w-[440px] mx-auto z-[19999901] border border-[rgba(0,181,216,0.25)] rounded-[14px] px-4 py-3 shadow-[0_8px_28px_rgba(0,0,0,0.55)] flex items-center gap-3 animate-slideUp font-jakarta"
-      style="background: linear-gradient(165deg, #14314f 0%, #0a1f33 45%, #051020 100%);"
+      class="fixed bottom-4 left-4 right-4 max-w-[440px] mx-auto z-[19999901] border border-[rgba(255,95,46,0.25)] rounded-[14px] px-4 py-3 shadow-[0_8px_28px_rgba(0,0,0,0.55)] flex items-center gap-3 animate-slideUp font-jakarta"
+      style="background: linear-gradient(165deg, #171820 0%, #0e0f14 45%, #09090c 100%);"
     >
       <!-- Logo -->
-      <img src="/icon-72x72.webp" class="w-10 h-10 rounded" alt="Casinoze" />
+      <img src="/icon-72x72.webp" class="w-10 h-10 rounded" alt="Embervault" />
 
       <!-- Text -->
       <div class="flex-1 font-jakarta">
-        <div class="text-white font-bold text-[14px]">Install Casinoze</div>
+        <div class="text-white font-bold text-[14px]">Install Embervault</div>
         <div class="text-sm text-slate-100">
           Add to home screen for the best experience
         </div>
@@ -186,7 +186,7 @@
 
       <!-- Install Button -->
       <button
-        class="bg-gradient-to-r from-[#00B5D8] to-[#00B5D8] text-[#0a0f1d] px-[18px] py-[9px] rounded-full text-[13px] font-bold cursor-pointer whitespace-nowrap border-none"
+        class="bg-gradient-to-r from-[#FF5F2E] to-[#FF5F2E] text-[#090a0d] px-[18px] py-[9px] rounded-full text-[13px] font-bold cursor-pointer whitespace-nowrap border-none"
         (click)="installFloating()"
       >
         Install

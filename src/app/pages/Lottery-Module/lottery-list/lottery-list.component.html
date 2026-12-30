@@ -13,7 +13,7 @@
 <!-- Buttons -->
 <!-- <div class="hidden sm:flex justify-end gap-3 mt-3 md:mt-0"> -->
 <button
-  class="relative flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-md border border-cyan-400 text-cyan-300 font-semibold text-sm shadow-[0_0_10px_rgba(34,211,238,0.5)] hover:shadow-[0_0_15px_rgba(34,211,238,0.8)] hover:scale-105 transition-all duration-300 overflow-hidden ml-auto"
+  class="relative flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-md border border-cyan-400 text-cyan-300 font-semibold text-sm shadow-[0_0_10px_rgba(255,95,46,0.5)] hover:shadow-[0_0_15px_rgba(255,95,46,0.8)] hover:scale-105 transition-all duration-300 overflow-hidden ml-auto"
   (click)="showGuide()">
   <span class="absolute inset-0 bg-gradient-to-r from-cyan-400 to-teal-400 opacity-15 blur-lg animate-pulse"></span>
 
@@ -46,7 +46,7 @@
         <!-- Today Tab (gradient active) -->
         <button (click)="changeTab('Today')" class="px-3 sm:px-6 py-2 font-semibold rounded-md focus:outline-none transition"
           [ngStyle]="selectedTab === 'Today'
-                      ? {'background': 'linear-gradient(to bottom right, #9efcff 10%, #164d61 30%)', 'color': 'white'}
+                      ? {'background': 'linear-gradient(to bottom right, #9efcff 10%, #1c1d27 30%)', 'color': 'white'}
                       : {'color': '#2ee4e8'}">
           All
         </button>
@@ -54,7 +54,7 @@
         <!-- Claim Reward Tab -->
         <button (click)="changeTab('claim')" class="block px-3 sm:px-6 py-2 font-semibold focus:outline-none transition"
           [ngStyle]="selectedTab === 'claim'
-                      ? {'background': 'linear-gradient(to bottom right, #9efcff 10%, #164d61 30%)', 'color': 'white'}
+                      ? {'background': 'linear-gradient(to bottom right, #9efcff 10%, #1c1d27 30%)', 'color': 'white'}
                       : {'color': '#2ee4e8'}">
           Claim Reward
         </button>
@@ -62,7 +62,7 @@
         <!-- My Lotteries Tab -->
         <button (click)="changeTab('myLottery')"
           class="px-3 sm:px-6 py-2 font-semibold focus:outline-none border-l border-cyan-400 transition" [ngStyle]="selectedTab === 'myLottery'
-                      ? {'background': 'linear-gradient(to bottom right, #9efcff 10%, #164d61 30%)', 'color': 'white'}
+                      ? {'background': 'linear-gradient(to bottom right, #9efcff 10%, #1c1d27 30%)', 'color': 'white'}
                       : {'color': '#2ee4e8'}">
           My Lotteries
         </button>
@@ -70,7 +70,7 @@
         <!-- Winners Tab -->
         <button (click)="changeTab('winners')"
           class="px-3 sm:px-6 py-2 font-semibold focus:outline-none border-l border-cyan-400 transition" [ngStyle]="selectedTab === 'winners'
-                      ? {'background': 'linear-gradient(to bottom right, #9efcff 10%, #164d61 30%)', 'color': 'white'}
+                      ? {'background': 'linear-gradient(to bottom right, #9efcff 10%, #1c1d27 30%)', 'color': 'white'}
                       : {'color': '#2ee4e8'}">
           Winners
         </button>
@@ -113,7 +113,7 @@
 
   <div class="flex flex-col w-full mt-2">
     <!-- Table header -->
-    <div class="grid text-gray-400 text-sm mb-2 bg-[#0e2b4d] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
+    <div class="grid text-gray-400 text-sm mb-2 bg-[#15161e] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
       <!-- content -->
     </div>
   </div>
@@ -127,12 +127,12 @@
       class="group mt-2 relative w-auto h-auto  md:min-h-[400px] cursor-pointer rounded-[25px] overflow-hidden">
 
       <!-- 1. Background Overlay -->
-      <div class="absolute inset-0 bg-[#0f1423]/95 backdrop-blur-2xl z-0"></div>
+      <div class="absolute inset-0 bg-[#0c0c10]/95 backdrop-blur-2xl z-0"></div>
 
       <!-- 2. ORIGINAL DYNAMIC BORDER (Wahi Logic) -->
       <div class="absolute inset-0 rounded-[25px] border-[2px] z-10 pointer-events-none" [ngStyle]="{
          'background':
-           'linear-gradient(rgba(15,20,35,1), rgba(15,20,35,1)) padding-box, ' +
+           'linear-gradient(rgba(12,12,16,1), rgba(12,12,16,1)) padding-box, ' +
            'linear-gradient(to right, transparent, ' + color + ' 50%, transparent) border-box, ' +
            'linear-gradient(to bottom, ' + color + '40, ' + color + '10 50%, ' + color + '40) border-box'
        }" style="border-color: transparent;">
@@ -394,7 +394,7 @@
             class="grid gap-2 sm:gap-3 md:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
 <ng-container *ngIf="isLoadingt">
     <div *ngFor="let i of [1, 2, 3]"
-      class="animate-pulse rounded-lg sm:rounded-xl md:rounded-[24px] border border-white/10 bg-slate-950/80 p-3 sm:p-4 md:p-6 text-center shadow-[0_20px_60px_-40px_rgba(14,165,233,0.65)]">
+      class="animate-pulse rounded-lg sm:rounded-xl md:rounded-[24px] border border-white/10 bg-slate-950/80 p-3 sm:p-4 md:p-6 text-center shadow-[0_20px_60px_-40px_rgba(255,95,46,0.65)]">
       <div class="mx-auto mb-2 sm:mb-3 md:mb-4 flex h-10 w-10 sm:h-12 sm:w-12 md:h-16 md:w-16 items-center justify-center rounded-full bg-slate-800 text-slate-500">
         <span class="text-xs sm:text-sm md:text-xl">...</span>
       </div>
@@ -404,7 +404,7 @@
 
   <ng-container *ngIf="!isLoadingt">
     <div *ngFor="let ticketNum of displayTickets"
-      class="rounded-lg sm:rounded-xl md:rounded-[24px] border border-white/10 bg-slate-950/80 p-3 sm:p-4 md:p-6 text-center shadow-[0_20px_60px_-40px_rgba(14,165,233,0.65)]">
+      class="rounded-lg sm:rounded-xl md:rounded-[24px] border border-white/10 bg-slate-950/80 p-3 sm:p-4 md:p-6 text-center shadow-[0_20px_60px_-40px_rgba(255,95,46,0.65)]">
       <div class="mx-auto mb-2 sm:mb-3 md:mb-4 flex h-10 w-10 sm:h-12 sm:w-12 md:h-16 md:w-16 items-center justify-center rounded-full bg-cyan-500/10 text-cyan-300">
         <span class="text-xs sm:text-sm md:text-xl font-semibold">#{{ ticketNum }}</span>
       </div>

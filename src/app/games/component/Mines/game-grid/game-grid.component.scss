@@ -1,7 +1,7 @@
 /* Container - Cyber Terminal Shell */
 .grid-shell {
-  background: linear-gradient(145deg, #0f172a 0%, #020617 100%);
-  border: 4px solid #1e293b;
+  background: linear-gradient(145deg, #0d0e13 0%, #060608 100%);
+  border: 4px solid #15161d;
   padding: 20px;
   border-radius: 2rem;
   box-shadow: 
@@ -22,19 +22,19 @@
 
 /* 1. Hidden State (The "Floating" 3D Block) */
 .tile--hidden {
-  background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+  background: linear-gradient(180deg, #7c0c1f 0%, #15161d 100%);
   /* Lower shadow (The side of the button) and Floor shadow */
   box-shadow: 
-    0 8px 0 0 #0f172a,            /* Physical 3D side */
+    0 8px 0 0 #0d0e13,            /* Physical 3D side */
     0 15px 25px rgba(0, 0, 0, 0.5), /* Drop shadow on floor */
     inset 0 1px 1px rgba(255, 255, 255, 0.2); /* Top edge highlight */
 }
 
 .tile--hidden:hover:not(:disabled) {
   transform: translateY(-4px) scale(1.02);
-  background: linear-gradient(180deg, #475569 0%, #334155 100%);
+  background: linear-gradient(180deg, #475569 0%, #7c0c1f 100%);
   box-shadow: 
-    0 12px 0 0 #0f172a,           /* Side gets thicker as it rises */
+    0 12px 0 0 #0d0e13,           /* Side gets thicker as it rises */
     0 20px 30px rgba(0, 0, 0, 0.6),
     inset 0 1px 1px rgba(255, 255, 255, 0.3);
 }
@@ -43,7 +43,7 @@
 .tile--hidden:active:not(:disabled) {
   transform: translateY(6px); /* Moves down almost to the floor */
   box-shadow: 
-    0 2px 0 0 #0f172a, 
+    0 2px 0 0 #0d0e13, 
     0 5px 10px rgba(0, 0, 0, 0.8);
 }
 

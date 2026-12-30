@@ -1,11 +1,11 @@
 // Palette matches wallet.component.scss's withdraw-step tokens.
-$c-bg: #060e1a;
+$c-bg: #07080a;
 $c-gold: #ffcf5c;
-$c-cyan: #00d4ff;
+$c-cyan: #ff5f2e;
 $c-green: #22e598;
 $c-red: #ff4d6a;
-$c-text: #f5f8ff;
-$c-dim: #97a7c4;
+$c-text: #fffaf5;
+$c-dim: #ff5f2e;
 
 .otp-overlay {
   position: fixed;
@@ -83,7 +83,7 @@ $c-dim: #97a7c4;
 
   &--primary {
     background: linear-gradient(90deg, $c-gold, $c-cyan);
-    color: #06111f;
+    color: #09090c;
 
     &:disabled {
       opacity: 0.6;

@@ -1,5 +1,5 @@
 ﻿.my-games-page {
-  background: #0a1f33;
+  background: #0e0f14;
   min-height: 100vh;
   padding: 28px 32px 60px;
   box-sizing: border-box;
@@ -18,13 +18,13 @@
   margin: 0;
   font-size: 28px;
   font-weight: 800;
-  color: #f1f5f9;
+  color: #f9f5f1;
   letter-spacing: 0.5px;
   font-style: italic;
 }
 
 .title-accent {
-  color: #00b5d8;
+  color: #ff5f2e;
   font-weight: 900;
 }
 
@@ -51,17 +51,17 @@
 .search-input {
   width: 100%;
   padding: 9px 12px 9px 34px;
-  background: rgba(30, 41, 59, 0.5);
-  border: 1px solid #1e293b;
+  background: rgba(21, 22, 29, 0.5);
+  border: 1px solid #15161d;
   border-radius: 8px;
-  color: #f1f5f9;
+  color: #f9f5f1;
   font-size: 13px;
   transition: border-color 0.15s;
 }
 
 .search-input:focus {
   outline: none;
-  border-color: #00b5d8;
+  border-color: #ff5f2e;
 }
 
 .search-input::placeholder {
@@ -100,18 +100,18 @@
 
 /* Account card: username / password / actions */
 .acct-card {
-  --acct-clr1: #00b5d8;
-  --acct-clr2: #023e8a;
+  --acct-clr1: #ff5f2e;
+  --acct-clr2: #7f0d20;
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 14px;
   border-radius: 16px;
-  border: 1px solid color-mix(in srgb, var(--acct-clr1) 45%, #1e293b);
+  border: 1px solid color-mix(in srgb, var(--acct-clr1) 45%, #15161d);
   background:
     radial-gradient(circle at 15% -10%, color-mix(in srgb, var(--acct-clr1) 30%, transparent) 0%, transparent 55%),
-    linear-gradient(160deg, #10233a 0%, #0a1f33 60%);
+    linear-gradient(160deg, #111218 0%, #0e0f14 60%);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 
@@ -134,13 +134,13 @@
   height: 40px;
   border-radius: 10px;
   object-fit: cover;
-  background: #0a1f33;
+  background: #0e0f14;
 }
 
 .acct-card-title {
   font-size: 14px;
   font-weight: 800;
-  color: #f1f5f9;
+  color: #f9f5f1;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -152,8 +152,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(11, 15, 26, 0.55);
-  border: 1px solid rgba(51, 65, 85, 0.5);
+  background: rgba(9, 9, 12, 0.55);
+  border: 1px solid rgba(124, 12, 31, 0.5);
   border-radius: 10px;
   padding: 8px 10px;
 }
@@ -171,7 +171,7 @@
   min-width: 0;
   font-size: 12px;
   font-weight: 600;
-  color: #f1f5f9;
+  color: #f9f5f1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -179,7 +179,7 @@
 
 .acct-card-icon-btn {
   cursor: pointer;
-  color: #00b5d8;
+  color: #ff5f2e;
   font-size: 12px;
   flex-shrink: 0;
   transition: opacity 0.15s;
@@ -217,9 +217,9 @@
 }
 
 .acct-btn-dark {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(51, 65, 85, 0.6);
-  color: #cbd5e1;
+  background: rgba(13, 14, 19, 0.7);
+  border: 1px solid rgba(124, 12, 31, 0.6);
+  color: #e1d6cb;
 }
 
 .acct-btn-primary {
@@ -388,13 +388,13 @@
 }
 
 .modal-card {
-  background: #0e2b4d;
+  background: #15161e;
   border: 1px solid rgba(240, 184, 78, 0.15);
   border-radius: 20px;
   padding: 24px;
   width: 100%;
   max-width: 28rem;
-  color: #f1f5f9;
+  color: #f9f5f1;
 }
 
 .modal-header {
@@ -427,7 +427,7 @@
     transition: color 0.2s;
 
     &:hover {
-      color: #00b5d8;
+      color: #ff5f2e;
     }
   }
 }
@@ -439,8 +439,8 @@
   margin-bottom: 20px;
 
   button {
-    background: rgba(11, 15, 26, 0.6);
-    border: 1px solid rgba(51, 65, 85, 0.6);
+    background: rgba(9, 9, 12, 0.6);
+    border: 1px solid rgba(124, 12, 31, 0.6);
     border-radius: 12px;
     padding: 14px;
     font-size: 11px;
@@ -451,9 +451,9 @@
     transition: all 0.2s;
 
     &.active {
-      border-color: #00b5d8;
+      border-color: #ff5f2e;
       background: rgba(240, 184, 78, 0.1);
-      color: #00b5d8;
+      color: #ff5f2e;
     }
   }
 }
@@ -462,8 +462,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(11, 15, 26, 0.6);
-  border: 1px solid rgba(51, 65, 85, 0.5);
+  background: rgba(9, 9, 12, 0.6);
+  border: 1px solid rgba(124, 12, 31, 0.5);
   border-radius: 12px;
   padding: 12px 14px;
   margin-bottom: 20px;
@@ -474,13 +474,13 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #00b5d8;
+    color: #ff5f2e;
     font-weight: 800;
   }
 
   .refresh-icon {
     cursor: pointer;
-    color: #00b5d8;
+    color: #ff5f2e;
     font-size: 13px;
     transition: opacity 0.2s;
 
@@ -497,7 +497,7 @@
   span {
     width: 5px;
     height: 5px;
-    background: #00b5d8;
+    background: #ff5f2e;
     border-radius: 50%;
     animation: dotBounce 0.6s infinite alternate;
 
@@ -555,11 +555,11 @@
 
   input {
     width: 100%;
-    background: rgba(11, 15, 26, 0.6);
-    border: 1px solid rgba(51, 65, 85, 0.6);
+    background: rgba(9, 9, 12, 0.6);
+    border: 1px solid rgba(124, 12, 31, 0.6);
     border-radius: 12px;
     padding: 14px;
-    color: #f1f5f9;
+    color: #f9f5f1;
     font-size: 14px;
     box-sizing: border-box;
     outline: none;
@@ -570,7 +570,7 @@
     }
 
     &:focus {
-      border-color: #00b5d8;
+      border-color: #ff5f2e;
     }
   }
 
@@ -578,11 +578,11 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(11, 15, 26, 0.6);
-    border: 1px solid rgba(51, 65, 85, 0.6);
+    background: rgba(9, 9, 12, 0.6);
+    border: 1px solid rgba(124, 12, 31, 0.6);
     border-radius: 12px;
     padding: 14px;
-    color: #00b5d8;
+    color: #ff5f2e;
     font-size: 14px;
     font-weight: 800;
 
@@ -601,8 +601,8 @@
 
 .btn-gold-modal {
   width: 100%;
-  background: #00b5d8;
-  color: #023e8a;
+  background: #ff5f2e;
+  color: #7f0d20;
   border: none;
   border-radius: 12px;
   padding: 16px;
@@ -666,15 +666,15 @@
 }
 
 .game-btn {
-  background: #00b5d8;
+  background: #ff5f2e;
   font-weight: 600;
 }
 
 .golden-banner {
   background: linear-gradient(
     135deg,
-    #00b5d8 0%,
-    #00e5ff 25%,
+    #ff5f2e 0%,
+    #ff5f2e 25%,
     #b8860b 50%,
     #daa520 75%,
     #cd853f 100%

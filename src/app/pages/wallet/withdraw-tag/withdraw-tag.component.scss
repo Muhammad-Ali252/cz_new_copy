@@ -1,7 +1,7 @@
 $c-gold: #ffcf5c;
-$c-cyan: #00d4ff;
-$c-text: #f5f8ff;
-$c-dim: #97a7c4;
+$c-cyan: #ff5f2e;
+$c-text: #fffaf5;
+$c-dim: #ff5f2e;
 
 // wallet.component.scss's .withdraw-field/.withdraw-label/.withdraw-input are scoped to that
 // component's own template - Angular's view encapsulation means they never reach this child
@@ -78,7 +78,7 @@ $c-dim: #97a7c4;
   border: none;
   font-weight: 600;
   background: linear-gradient(90deg, $c-gold, $c-cyan);
-  color: #06111f;
+  color: #09090c;
   cursor: pointer;
 
   &:disabled {

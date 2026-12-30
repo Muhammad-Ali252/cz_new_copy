@@ -146,9 +146,9 @@ export class CredentialsComponent implements OnInit, OnDestroy {
     }
   }
   get cardBackground(): string {
-    const bg = this.selectedGameDetails?.bgclr || '#00B5D8';
-    const c2 = this.selectedGameDetails?.color2 || '#023E8A';
-    return `linear-gradient(180deg, ${bg} 0%,  #0e2b4d 60%, #0a1f33 100%)`;
+    const bg = this.selectedGameDetails?.bgclr || '#FF5F2E';
+    const c2 = this.selectedGameDetails?.color2 || '#7F0D20';
+    return `linear-gradient(180deg, ${bg} 0%,  #15161e 60%, #0e0f14 100%)`;
   }
 
   playerName?: any;

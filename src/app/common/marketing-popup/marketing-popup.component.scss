@@ -51,22 +51,22 @@
 }
 
 .marketing-popup-btn-outline {
-  color: #00b5d8;
+  color: #ff5f2e;
   background: transparent;
-  border: 1px solid #00b5d8;
+  border: 1px solid #ff5f2e;
 
   &:hover {
-    background: rgba(0, 181, 216, 0.1);
+    background: rgba(255, 95, 46, 0.1);
   }
 }
 
 .marketing-popup-btn-primary {
-  color: #0a1f33;
-  background: #00b5d8;
+  color: #0e0f14;
+  background: #ff5f2e;
   border: none;
 
   &:hover {
-    background: #023e8a;
+    background: #7f0d20;
     color: #ffffff;
   }
 }

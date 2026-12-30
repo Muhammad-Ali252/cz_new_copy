@@ -9,9 +9,9 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(90deg, #0a1f33 0%, #0e2b4d 50%, #0a1f33 100%);
-  border-top: 1px solid rgba(0, 181, 216, 0.25);
-  border-bottom: 1px solid rgba(0, 181, 216, 0.25);
+  background: linear-gradient(90deg, #0e0f14 0%, #15161e 50%, #0e0f14 100%);
+  border-top: 1px solid rgba(255, 95, 46, 0.25);
+  border-bottom: 1px solid rgba(255, 95, 46, 0.25);
   user-select: none;
 }
 
@@ -56,7 +56,7 @@
 }
 
 .winners-scroll-highlight {
-  color: #00b5d8;
+  color: #ff5f2e;
   font-weight: 800;
   text-transform: uppercase;
   font-size: 0.8rem;

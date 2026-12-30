@@ -1,7 +1,7 @@
 ﻿/* ===== Desktop Footer ===== */
 .app-footer {
-  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
-  border-top: 1px solid rgba(0, 181, 216, 0.22);
+  background: linear-gradient(180deg, #171820 0%, #0e0f14 55%, #09090c 100%);
+  border-top: 1px solid rgba(255, 95, 46, 0.22);
   padding: 0.75rem 0;
 }
 
@@ -23,12 +23,12 @@
 }
 
 .footer-brand-icon {
-  color: #00b5d8;
+  color: #ff5f2e;
   font-size: 1.1rem;
 }
 
 .footer-brand-text {
-  color: #f1f5f9;
+  color: #f9f5f1;
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.5px;
@@ -50,7 +50,7 @@
 }
 
 .footer-link:hover {
-  color: #00b5d8;
+  color: #ff5f2e;
 }
 
 .footer-copyright {
@@ -77,8 +77,8 @@
   left: 0;
   right: 0;
   height: 56px;
-  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
-  border-top: 1px solid rgba(0, 181, 216, 0.22);
+  background: linear-gradient(180deg, #171820 0%, #0e0f14 55%, #09090c 100%);
+  border-top: 1px solid rgba(255, 95, 46, 0.22);
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -102,11 +102,11 @@
 
 .nav-item:hover,
 .nav-item.active-tab {
-  color: #00b5d8;
+  color: #ff5f2e;
 }
 
 .nav-item.active-tab .nav-icon {
-  stroke: #00b5d8;
+  stroke: #ff5f2e;
 }
 
 .nav-icon {
@@ -127,7 +127,7 @@
   position: absolute;
   top: -2px;
   right: -4px;
-  background: #00b5d8;
+  background: #ff5f2e;
   color: #000;
   font-size: 0.5rem;
   font-weight: 700;
@@ -147,8 +147,8 @@
   left: 0;
   right: 0;
   height: 64px;
-  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
-  border-top: 1px solid rgba(0, 181, 216, 0.22);
+  background: linear-gradient(180deg, #171820 0%, #0e0f14 55%, #09090c 100%);
+  border-top: 1px solid rgba(255, 95, 46, 0.22);
   display: flex;
   align-items: flex-end;
   justify-content: space-around;
@@ -187,11 +187,11 @@
 
 .bottom-nav-item.active,
 .bottom-nav-item:hover {
-  color: #00b5d8;
+  color: #ff5f2e;
 
   .bottom-nav-icon-wrap {
-    background: rgba(0, 181, 216, 0.12);
-    box-shadow: 0 0 12px rgba(0, 181, 216, 0.18);
+    background: rgba(255, 95, 46, 0.12);
+    box-shadow: 0 0 12px rgba(255, 95, 46, 0.18);
   }
 }
 
@@ -257,7 +257,7 @@
   height: 8px;
   border-radius: 50%;
   background: #f59e0b;
-  border: 1.5px solid #0a1f33;
+  border: 1.5px solid #0e0f14;
 }
 
 /* ===== Responsive ===== */
@@ -300,8 +300,8 @@
   left: 240px;
   /* Sidebar offset */
   width: calc(100% - 240px);
-  background: linear-gradient(180deg, #14314f 0%, #0a1f33 55%, #051020 100%);
-  border-top: 1px solid rgba(0, 181, 216, 0.22);
+  background: linear-gradient(180deg, #171820 0%, #0e0f14 55%, #09090c 100%);
+  border-top: 1px solid rgba(255, 95, 46, 0.22);
   padding: 0 1.5rem;
   box-sizing: border-box;
   z-index: 39;
@@ -335,8 +335,8 @@
   /* Left side ko space occupy karne dega */
 
   .logo-hexagon {
-    border: 1.5px solid #00b5d8;
-    color: #00b5d8;
+    border: 1.5px solid #ff5f2e;
+    color: #ff5f2e;
     font-weight: 800;
     font-size: 0.65rem;
     width: 16px;
@@ -354,7 +354,7 @@
     letter-spacing: 0.5px;
 
     .brand-highlight {
-      color: #00b5d8;
+      color: #ff5f2e;
     }
   }
 }
@@ -390,7 +390,7 @@
   }
 
   &.active {
-    color: #00b5d8;
+    color: #ff5f2e;
   }
 }
 

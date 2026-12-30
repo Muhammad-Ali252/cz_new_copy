@@ -131,11 +131,11 @@ html, body {
   font-weight: 900;
   font-size: clamp(34px, 6vw, 64px);
   letter-spacing: 4px;
-  background: linear-gradient(180deg, #ffffff 0%, #b3f2ff 30%, #766bf7 60%, #291275 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #ffd9b3 30%, #ff5f2e 60%, #291275 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 1.5px #ffffff;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 25px #388bff);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 25px #ff5f2e);
 }
 
 .loading-title-777 {
@@ -269,7 +269,7 @@ html, body {
   height: 60px;
   background: 
     linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 40%, rgba(0, 0, 0, 0.7) 100%),
-    radial-gradient(ellipse at 50% 0%, #0d2f66 0%, #06132d 65%, #020713 100%);
+    radial-gradient(ellipse at 50% 0%, #1b1c26 0%, #0c0d11 65%, #050507 100%);
   border-bottom: 3px solid #ffcc00;
   box-shadow: 
     0 8px 25px rgba(0, 0, 0, 0.9), 
@@ -295,14 +295,14 @@ html, body {
   height: 34px;
   border-radius: 20px;
   border: 2px solid #ffcc00;
-  background: linear-gradient(180deg, #003a75 0%, #001a36 100%);
+  background: linear-gradient(180deg, #1b1d26 0%, #0d0d12 100%);
   box-shadow: 0 0 8px rgba(255, 204, 0, 0.55), inset 0 1px 3px rgba(255, 255, 255, 0.35);
   white-space: nowrap;
 }
 .tb-label {
   font-family: 'Impact', sans-serif;
   font-size: 11px;
-  color: #38eeff;
+  color: #ff5f2e;
   letter-spacing: 1px;
   line-height: 1;
 }
@@ -310,7 +310,7 @@ html, body {
   font-family: 'Impact', sans-serif;
   font-size: 18px;
   color: #ffffff;
-  text-shadow: 0 0 8px rgba(0, 217, 255, 0.6), 0 2px 4px #000;
+  text-shadow: 0 0 8px rgba(255, 95, 46, 0.6), 0 2px 4px #000;
   line-height: 1;
 }
 @media (max-width: 520px) {
@@ -337,7 +337,7 @@ html, body {
   position: absolute;
   width: 170px;
   height: 48px;
-  background: radial-gradient(ellipse at 50% 50%, rgba(255, 204, 0, 0.4) 0%, rgba(0, 195, 255, 0.3) 50%, transparent 75%);
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 204, 0, 0.4) 0%, rgba(255, 95, 46, 0.3) 50%, transparent 75%);
   filter: blur(5px);
   z-index: -1;
   animation: logoGlowPulse 2.5s infinite alternate;
@@ -354,11 +354,11 @@ html, body {
   font-weight: 900;
   font-size: 27px;
   letter-spacing: 3px;
-  background: linear-gradient(180deg, #ffffff 0%, #b3f2ff 30%, #766bf7 60%, #291275 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #ffd9b3 30%, #ff5f2e 60%, #291275 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 1.2px #ffffff;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 15px #388bff);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 15px #ff5f2e);
 }
 
 .title-777-wrap { position: relative; margin-top: -6px; line-height: 0.9; }
@@ -682,10 +682,10 @@ html, body {
 }
 
 .color-10 { 
-  background: linear-gradient(180deg, #ffffff 0%, #47f5ff 40%, #0088cc 100%); 
+  background: linear-gradient(180deg, #ffffff 0%, #47f5ff 40%, #ff5f2e 100%); 
   -webkit-background-clip: text; 
   -webkit-text-fill-color: transparent; 
-  filter: drop-shadow(2px 2px 0 #003657) drop-shadow(-1px -1px 0 #003657) drop-shadow(0 3px 6px rgba(0,0,0,0.9));
+  filter: drop-shadow(2px 2px 0 #14151c) drop-shadow(-1px -1px 0 #14151c) drop-shadow(0 3px 6px rgba(0,0,0,0.9));
 }
 
 /* ================= 3 JUMBO BIG VIEW REELS (DESKTOP) ================= */
@@ -950,7 +950,7 @@ html, body {
 }
 .let-Q {
   color: #ff2020;
-  text-shadow: -3px -3px 0 #3b0000, 3px -3px 0 #3b0000, -3px 3px 0 #3b0000, 3px 3px 0 #3b0000, 8px 8px 0 #0088cc, 11px 11px 0 #003752, 14px 14px 18px rgba(0,0,0,0.8);
+  text-shadow: -3px -3px 0 #3b0000, 3px -3px 0 #3b0000, -3px 3px 0 #3b0000, 3px 3px 0 #3b0000, 8px 8px 0 #ff5f2e, 11px 11px 0 #13141b, 14px 14px 18px rgba(0,0,0,0.8);
 }
 .let-K {
   color: #38ff38;
@@ -958,15 +958,15 @@ html, body {
 }
 .let-A {
   color: #ffe600;
-  text-shadow: -3px -3px 0 #cc2200, 3px -3px 0 #cc2200, -3px 3px 0 #cc2200, 3px 3px 0 #cc2200, 8px 8px 0 #00c3ff, 11px 11px 0 #005f7d, 14px 14px 18px rgba(0,0,0,0.8);
+  text-shadow: -3px -3px 0 #cc2200, 3px -3px 0 #cc2200, -3px 3px 0 #cc2200, 3px 3px 0 #cc2200, 8px 8px 0 #ff5f2e, 11px 11px 0 #720b1c, 14px 14px 18px rgba(0,0,0,0.8);
 }
 .let-J {
   color: #f738ff;
-  text-shadow: -3px -3px 0 #00c3ff, 3px -3px 0 #00c3ff, -3px 3px 0 #00c3ff, 3px 3px 0 #00c3ff, 8px 8px 0 #57005c, 11px 11px 0 #2b002e, 14px 14px 18px rgba(0,0,0,0.8);
+  text-shadow: -3px -3px 0 #ff5f2e, 3px -3px 0 #ff5f2e, -3px 3px 0 #ff5f2e, 3px 3px 0 #ff5f2e, 8px 8px 0 #57005c, 11px 11px 0 #2b002e, 14px 14px 18px rgba(0,0,0,0.8);
 }
 .let-10 {
-  color: #38eeff;
-  text-shadow: -3px -3px 0 #004d57, 3px -3px 0 #004d57, -3px 3px 0 #004d57, 3px 3px 0 #004d57, 8px 8px 0 #cc2200, 11px 11px 0 #590000, 14px 14px 18px rgba(0,0,0,0.8);
+  color: #ff5f2e;
+  text-shadow: -3px -3px 0 #14151c, 3px -3px 0 #14151c, -3px 3px 0 #14151c, 3px 3px 0 #14151c, 8px 8px 0 #cc2200, 11px 11px 0 #590000, 14px 14px 18px rgba(0,0,0,0.8);
 }
 
 /* =====================================================================
@@ -978,8 +978,8 @@ html, body {
   width: 100%;
   height: 70px;
   background: 
-    linear-gradient(180deg, #103254 0%, #071c33 45%, #020b17 100%);
-  border-top: 2.5px solid #00d9ff;
+    linear-gradient(180deg, #171921 0%, #0e0e13 45%, #060608 100%);
+  border-top: 2.5px solid #ff5f2e;
   box-shadow: 
     0 -8px 25px rgba(0, 0, 0, 0.9), 
     inset 0 1px 3px rgba(255, 255, 255, 0.4);
@@ -1010,8 +1010,8 @@ html, body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #00d9ff 0%, #0088cc 50%, #003657 100%);
-  border: 2px solid #a3f2ff;
+  background: radial-gradient(circle at 35% 35%, #ff5f2e 0%, #ff5f2e 50%, #14151c 100%);
+  border: 2px solid #ffd1a3;
   color: #fff;
   font-size: 20px;
   font-weight: bold;
@@ -1021,7 +1021,7 @@ html, body {
   box-shadow: 
     0 5px 12px rgba(0, 0, 0, 0.8), 
     inset 0 1px 2px rgba(255, 255, 255, 0.8),
-    0 0 8px rgba(0, 217, 255, 0.4);
+    0 0 8px rgba(255, 95, 46, 0.4);
   cursor: pointer;
   transition: transform 0.15s ease, filter 0.15s ease;
 }
@@ -1038,14 +1038,14 @@ html, body {
 .hud-display-box {
   background: 
     linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 50%, #002238 0%, #000c14 100%);
-  border: 2px solid #00c3ff;
+    radial-gradient(ellipse at 50% 50%, #0d0e12 0%, #050507 100%);
+  border: 2px solid #ff5f2e;
   border-radius: 8px;
   padding: 3px 12px;
   box-shadow: 
     inset 0 2px 6px rgba(0, 0, 0, 0.95), 
     0 4px 8px rgba(0, 0, 0, 0.6), 
-    0 0 10px rgba(0, 195, 255, 0.25);
+    0 0 10px rgba(255, 95, 46, 0.25);
 }
 
 .hud-label-row {
@@ -1056,7 +1056,7 @@ html, body {
   margin-bottom: 2px;
 }
 .hud-tag {
-  background: #0088cc;
+  background: #ff5f2e;
   color: #fff;
   font-family: 'Impact', sans-serif;
   font-size: 10px;
@@ -1067,7 +1067,7 @@ html, body {
 .hud-title {
   font-family: 'Impact', sans-serif;
   font-size: 11px;
-  color: #38eeff;
+  color: #ff5f2e;
   letter-spacing: 1px;
 }
 
@@ -1076,7 +1076,7 @@ html, body {
   font-size: 20px; 
   color: #ffffff; 
   letter-spacing: 0.5px;
-  text-shadow: 0 0 8px rgba(0, 217, 255, 0.6), 0 2px 4px #000;
+  text-shadow: 0 0 8px rgba(255, 95, 46, 0.6), 0 2px 4px #000;
   line-height: 1;
 }
 .currency-sym {
@@ -1147,8 +1147,8 @@ html, body {
   gap: 2px;
 }
 .bet-stepper-btn {
-  background: radial-gradient(circle at 35% 35%, #00bfff 0%, #006699 100%);
-  border: 1.5px solid #a6f2ff;
+  background: radial-gradient(circle at 35% 35%, #ff5f2e 0%, #ff5f2e 100%);
+  border: 1.5px solid #ffd2a6;
   color: white;
   font-family: 'Impact', sans-serif;
   font-size: 22px;
@@ -1172,7 +1172,7 @@ html, body {
 .bet-txt-lbl { 
   font-family: 'Impact', sans-serif; 
   font-size: 10px; 
-  color: #38eeff; 
+  color: #ff5f2e; 
   letter-spacing: 1px;
   display: block; 
 }
@@ -1193,16 +1193,16 @@ html, body {
 .turbo-box {
   width: 42px;
   height: 42px;
-  background: radial-gradient(circle at 50% 50%, #003657 0%, #001929 100%);
-  border: 1.5px solid #00c3ff;
+  background: radial-gradient(circle at 50% 50%, #14151c 0%, #0a0a0d 100%);
+  border: 1.5px solid #ff5f2e;
   border-radius: 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.8), 0 0 8px rgba(0, 195, 255, 0.2);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.8), 0 0 8px rgba(255, 95, 46, 0.2);
 }
-.bolt-icon { color: #3df3ff; font-size: 16px; line-height: 1; filter: drop-shadow(0 0 4px #00d9ff); }
+.bolt-icon { color: #3df3ff; font-size: 16px; line-height: 1; filter: drop-shadow(0 0 4px #ff5f2e); }
 .ping-tag { font-size: 9px; font-weight: bold; color: #39ff39; text-shadow: 0 0 4px #00ff00; }
 
 /* JUMBO CYBER EMERALD SPIN BUTTON */
@@ -1503,7 +1503,7 @@ html, body {
 .security-card {
   width: 100%;
   max-width: 440px;
-  background: #141721;
+  background: #0d0d11;
   border: 1px solid rgba(239, 68, 68, 0.4);
   border-radius: 20px;
   padding: 2.2rem 1.8rem;
@@ -1512,8 +1512,8 @@ html, body {
 }
 
 .security-card.restart-card {
-  border-color: rgba(56, 189, 248, 0.4);
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(56, 189, 248, 0.2);
+  border-color: rgba(255, 95, 46, 0.4);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 95, 46, 0.2);
 }
 
 .warning-icon {
@@ -1551,15 +1551,15 @@ html, body {
 .reload-action-btn {
   width: 100%;
   padding: 0.9rem;
-  background: linear-gradient(135deg, #0284c7, #38bdf8);
-  color: #030712;
+  background: linear-gradient(135deg, #ff5f2e, #ff5f2e);
+  color: #050507;
   font-weight: 900;
   font-size: 1rem;
   letter-spacing: 0.5px;
   border: none;
   border-radius: 12px;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.4);
+  box-shadow: 0 4px 20px rgba(255, 95, 46, 0.4);
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
@@ -1611,7 +1611,7 @@ html, body {
   width: 95%;
   max-width: 680px;
   max-height: 90vh;
-  background: radial-gradient(circle at 50% 0%, #152238 0%, #0a101d 60%, #03060a 100%);
+  background: radial-gradient(circle at 50% 0%, #121319 0%, #090a0d 60%, #030304 100%);
   border: 2px solid #ffd700;
   border-radius: 16px;
   box-shadow: 0 15px 45px rgba(0, 0, 0, 0.95), 0 0 25px rgba(255, 215, 0, 0.35);
@@ -1634,7 +1634,7 @@ html, body {
   font-family: 'Impact', sans-serif;
   font-size: 11px;
   letter-spacing: 2px;
-  color: #00d9ff;
+  color: #ff5f2e;
   display: block;
 }
 
@@ -1695,8 +1695,8 @@ html, body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #00d9ff;
-  box-shadow: 0 0 6px #00d9ff;
+  background: #ff5f2e;
+  box-shadow: 0 0 6px #ff5f2e;
 }
 
 /* Payline Diagram */
@@ -1710,10 +1710,10 @@ html, body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
-  background: #06090f;
+  background: #050507;
   padding: 6px;
   border-radius: 8px;
-  border: 1px solid #334155;
+  border: 1px solid #7c0c1f;
 }
 
 .diagram-cell {
@@ -1740,7 +1740,7 @@ html, body {
 
 .line-explain-text p {
   font-size: 13px;
-  color: #e2e8f0;
+  color: #f0e9e2;
   margin-bottom: 4px;
 }
 .sub-rule-text {
@@ -1757,16 +1757,16 @@ html, body {
 .rule-chip {
   flex: 1;
   min-width: 200px;
-  background: rgba(0, 217, 255, 0.08);
-  border: 1px solid rgba(0, 217, 255, 0.3);
+  background: rgba(255, 95, 46, 0.08);
+  border: 1px solid rgba(255, 95, 46, 0.3);
   padding: 8px 12px;
   border-radius: 8px;
   font-size: 12px;
-  color: #cbd5e1;
+  color: #e1d6cb;
 }
 .chip-num {
   font-family: 'Impact', sans-serif;
-  color: #38eeff;
+  color: #ff5f2e;
   display: block;
   font-size: 13px;
   margin-bottom: 2px;
@@ -1781,7 +1781,7 @@ html, body {
 
 /* Paytable Grid */
 .bet-reminder-banner {
-  background: linear-gradient(90deg, rgba(255, 215, 0, 0.2), rgba(0, 217, 255, 0.1));
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.2), rgba(255, 95, 46, 0.1));
   border-left: 3px solid #ffd700;
   padding: 6px 10px;
   font-size: 12px;
@@ -1816,8 +1816,8 @@ html, body {
   background: radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.15) 0%, rgba(0, 0, 0, 0.3) 100%);
 }
 .pay-card.card-highlight {
-  border-color: #38eeff;
-  background: radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.15) 0%, rgba(0, 0, 0, 0.3) 100%);
+  border-color: #ff5f2e;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 95, 46, 0.15) 0%, rgba(0, 0, 0, 0.3) 100%);
 }
 
 .card-sym-visual {

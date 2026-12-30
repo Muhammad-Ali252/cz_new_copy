@@ -56,7 +56,7 @@
       bottom: 0;
       border-radius: 2rem;
       padding: 1px;
-      background: #00b5d8;
+      background: #ff5f2e;
       mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask: linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
@@ -85,8 +85,8 @@
     outline: none;
 
     &:focus {
-      border-color: #2b6cb0;
-      box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.4);
+      border-color: #c71432;
+      box-shadow: 0 0 0 3px rgba(255, 95, 46, 0.4);
     }
   }
 
@@ -99,7 +99,7 @@
     transition: all 0.3s;
 
     &:hover {
-      color: #2b6cb0;
+      color: #c71432;
     }
   }
 }
@@ -220,7 +220,7 @@
   /* Tooltip upar dikhane ke liye */
   right: -100px;
   transform: translateX(-50%);
-  background-color: #0e2b4d;
+  background-color: #15161e;
   /* Tooltip ka background color */
   color: #fff;
   /* Text ka color */
@@ -470,7 +470,7 @@
   /* Remove default browser styles */
   -webkit-appearance: none;
   -moz-appearance: none;
-  // background-color: rgba(31, 41, 55, 0.5);
+  // background-color: rgba(20, 21, 28, 0.5);
   /* Same background as given */
   padding: 10px;
   border-radius: 9999px;

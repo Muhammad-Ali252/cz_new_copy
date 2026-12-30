@@ -43,7 +43,7 @@ export class GameAccountComponent implements OnInit, OnDestroy {
 
   @ViewChild('panel') panel!: GameWalletPanelComponent;
 
-  info: GameAccountInfo = { gameCode: '', gameName: '', image: '', route: '', bgclr: '#00B5D8', description: '' };
+  info: GameAccountInfo = { gameCode: '', gameName: '', image: '', route: '', bgclr: '#FF5F2E', description: '' };
   customerId = localStorage.getItem('customerId') || '';
 
   showicon = faEye;
@@ -70,7 +70,7 @@ export class GameAccountComponent implements OnInit, OnDestroy {
   historyFilter: HistoryFilter = '24h';
 
   get cardBackground(): string {
-    return `linear-gradient(180deg, ${this.info.bgclr || '#00B5D8'} 0%, #0e2b4d 60%, #0a1f33 100%)`;
+    return `linear-gradient(180deg, ${this.info.bgclr || '#FF5F2E'} 0%, #15161e 60%, #0e0f14 100%)`;
   }
 
   get filteredScoreHistory(): HistoryRow[] {

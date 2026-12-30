@@ -1,19 +1,19 @@
 // Casinoze "Support Desk" look - same palette, fonts and glass panels as the Wallet page
 // (premium casino edition): deep navy, gold + cyan accents, Barlow Condensed for numbers/titles.
-$c-bg: #060e1a;
-$c-card: #0d1a2e;
-$c-card2: #101f36;
-$c-border: #1a2c45;
+$c-bg: #07080a;
+$c-card: #0e0f13;
+$c-card2: #101117;
+$c-border: #16171f;
 $c-gold: #ffcf5c;
 $c-gold-deep: #e8a934;
-$c-cyan: #00d4ff;
-$c-cyan-deep: #00b5d8;
+$c-cyan: #ff5f2e;
+$c-cyan-deep: #ff5f2e;
 $c-green: #22e598;
 $c-red: #ff4d6a;
 $c-orange: #f97316;
-$c-blue: #4da3ff;
-$c-text: #f5f8ff;
-$c-dim: #97a7c4;
+$c-blue: #ff5f2e;
+$c-text: #fffaf5;
+$c-dim: #ff5f2e;
 $c-muted: #5b6c8a;
 
 $font-display: "Barlow Condensed", "Plus Jakarta Sans", sans-serif;
@@ -78,8 +78,8 @@ $font-body: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
   height: 46px;
   padding: 0 20px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 212, 255, 0.35);
-  background: rgba(0, 212, 255, 0.06);
+  border: 1px solid rgba(255, 95, 46, 0.35);
+  background: rgba(255, 95, 46, 0.06);
   color: $c-cyan;
   font-family: $font-display;
   font-size: 1rem;
@@ -89,7 +89,7 @@ $font-body: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: rgba(0, 212, 255, 0.12);
+    background: rgba(255, 95, 46, 0.12);
   }
 
   &:disabled {
@@ -113,7 +113,7 @@ $font-body: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
   width: 100%;
   border-radius: 12px;
   border: 1px solid $c-border;
-  background: rgba(6, 14, 26, 0.75);
+  background: rgba(7, 8, 10, 0.75);
   color: $c-text;
   font-family: $font-body;
   font-size: 0.9rem;
@@ -125,8 +125,8 @@ $font-body: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
   }
 
   &:focus {
-    border-color: rgba(0, 212, 255, 0.6);
-    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.12);
+    border-color: rgba(255, 95, 46, 0.6);
+    box-shadow: 0 0 0 3px rgba(255, 95, 46, 0.12);
   }
 }
 
@@ -139,7 +139,7 @@ $font-body: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
 
   &.is-progress {
     --st: #{$c-cyan};
-    --st-bg: rgba(0, 212, 255, 0.12);
+    --st-bg: rgba(255, 95, 46, 0.12);
   }
 
   &.is-resolved {

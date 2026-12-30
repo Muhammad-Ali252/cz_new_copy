@@ -10,8 +10,8 @@
     }"
     [class.chat-input-focused]="isInputFocused"
     style="
-      background: #06090d;
-      border: 1px solid rgba(0, 181, 216, 0.25);
+      background: #040506;
+      border: 1px solid rgba(255, 95, 46, 0.25);
       min-height: 200px;
 
       max-height: calc(100vh - 140px);
@@ -29,14 +29,14 @@
     <!-- Header -->
     <div
       class="px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between flex-shrink-0 chat-header"
-      style="background: #080c10; border-bottom: 1px solid #1e293b"
+      style="background: #060608; border-bottom: 1px solid #15161d"
     >
       <div class="flex items-center gap-3">
         <div
           class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
           style="
-            background: rgba(0, 181, 216, 0.08);
-            border: 1px solid rgba(0, 181, 216, 0.2);
+            background: rgba(255, 95, 46, 0.08);
+            border: 1px solid rgba(255, 95, 46, 0.2);
           "
         >
           <img
@@ -51,7 +51,7 @@
               font-family: &quot;Barlow Condensed&quot;, sans-serif;
               font-size: 0.82rem;
               font-weight: 800;
-              color: #e2e8f0;
+              color: #f0e9e2;
               letter-spacing: 0.02em;
               margin: 0;
             "
@@ -62,7 +62,7 @@
             style="
               font-size: 0.58rem;
               font-weight: 700;
-              color: #00b5d8;
+              color: #ff5f2e;
               text-transform: uppercase;
               letter-spacing: 0.12em;
               display: flex;
@@ -75,9 +75,9 @@
               style="
                 width: 5px;
                 height: 5px;
-                background: #00b5d8;
+                background: #ff5f2e;
                 border-radius: 50%;
-                box-shadow: 0 0 5px #00b5d8;
+                box-shadow: 0 0 5px #ff5f2e;
                 animation: chatPulse 2s ease-in-out infinite;
                 display: inline-block;
               "
@@ -169,7 +169,7 @@
         'chat-screen-input-focused': isInputFocused,
       }"
       style="
-        background: #06090d;
+        background: #040506;
         min-height: 200px;
 
         max-height: calc(100vh - 140px);
@@ -179,7 +179,7 @@
         flex-direction: column;
         width: 100%;
         scrollbar-width: thin;
-        scrollbar-color: rgba(0, 181, 216, 0.2) transparent;
+        scrollbar-color: rgba(255, 95, 46, 0.2) transparent;
       "
     >
       <div
@@ -190,7 +190,7 @@
         <h1
           style="
             font-family: &quot;Barlow Condensed&quot;, sans-serif;
-            color: #e2e8f0;
+            color: #f0e9e2;
             font-size: 1.6rem;
             font-weight: 800;
             letter-spacing: 0.02em;
@@ -245,8 +245,8 @@
           <div
             class="customer-message-bubble text-white shadow-lg break-words max-w-full relative overflow-hidden"
             style="
-              background: #080c10;
-              border: 1px solid rgba(0, 181, 216, 0.25);
+              background: #060608;
+              border: 1px solid rgba(255, 95, 46, 0.25);
               border-radius: 14px 14px 2px 14px;
               padding: 0.6rem 0.75rem 1.1rem 0.75rem;
             "
@@ -263,7 +263,7 @@
                 [src]="message?.ImageUrl"
                 alt="Selected Image"
                 class="w-full max-w-sm h-auto rounded-lg cursor-pointer hover:opacity-85 transition-opacity"
-                style="border: 1px solid rgba(0, 181, 216, 0.15)"
+                style="border: 1px solid rgba(255, 95, 46, 0.15)"
                 (click)="openImageModal(message.ImageUrl)"
               />
             </div>
@@ -278,7 +278,7 @@
                 white-space: pre-wrap;
                 font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
                 font-size: 0.8rem;
-                color: #e2e8f0;
+                color: #f0e9e2;
               "
             >
               {{ parseMsg(message?.Message || '').text }}
@@ -291,7 +291,7 @@
                 <fa-icon
                   *ngIf="message.IsDelivered && message.IsSeen"
                   [icon]="CheckDouble"
-                  style="font-size: 11px; color: #00b5d8"
+                  style="font-size: 11px; color: #ff5f2e"
                   title="Seen"
                 ></fa-icon>
 
@@ -346,8 +346,8 @@
           <div
             class="support-message-bubble shadow-lg break-words max-w-full overflow-hidden"
             style="
-              background: rgba(0, 181, 216, 0.06);
-              border: 1px solid rgba(0, 181, 216, 0.25);
+              background: rgba(255, 95, 46, 0.06);
+              border: 1px solid rgba(255, 95, 46, 0.25);
               border-radius: 14px 14px 14px 2px;
               padding: 0.6rem 0.75rem;
             "
@@ -364,7 +364,7 @@
                 [src]="message?.ImageUrl"
                 alt="Selected Image"
                 class="w-full max-w-sm h-auto rounded-lg cursor-pointer hover:opacity-85 transition-opacity"
-                style="border: 1px solid rgba(0, 181, 216, 0.15)"
+                style="border: 1px solid rgba(255, 95, 46, 0.15)"
                 (click)="openImageModal(message.ImageUrl)"
               />
             </div>
@@ -379,7 +379,7 @@
                 overflow-wrap: break-word;
                 font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
                 font-size: 0.8rem;
-                color: #e2e8f0;
+                color: #f0e9e2;
               "
             >
               {{ parseMsg(message?.Message || '').text }}
@@ -495,12 +495,12 @@
     <!-- Input Area -->
     <div
       class="chat-input px-4 py-3 flex-shrink-0"
-      style="background: #06090d; border-top: 1px solid #1e293b"
+      style="background: #040506; border-top: 1px solid #15161d"
     >
       <div
         style="
-          background: #080c10;
-          border: 1px solid rgba(0, 181, 216, 0.3);
+          background: #060608;
+          border: 1px solid rgba(255, 95, 46, 0.3);
           border-radius: 10px;
           padding: 0.35rem;
           display: flex;
@@ -515,10 +515,10 @@
           style="
             width: 30px;
             height: 30px;
-            background: rgba(0, 181, 216, 0.06);
-            border: 1px solid rgba(0, 181, 216, 0.2);
+            background: rgba(255, 95, 46, 0.06);
+            border: 1px solid rgba(255, 95, 46, 0.2);
             border-radius: 7px;
-            color: #00b5d8;
+            color: #ff5f2e;
             cursor: pointer;
           "
           onmouseover="this.style.background = 'rgba(231,181,63,.12)'"
@@ -560,7 +560,7 @@
             border: none !important;
             outline: none !important;
             box-shadow: none !important;
-            color: #e2e8f0;
+            color: #f0e9e2;
             font-size: 0.78rem;
             padding: 0.35rem 0.6rem;
             font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
@@ -584,15 +584,15 @@
           style="
             width: 30px;
             height: 30px;
-            background: #00b5d8;
+            background: #ff5f2e;
             border: none;
             border-radius: 7px;
-            color: #0a0f1d;
+            color: #090a0d;
             cursor: pointer;
             transition: background 0.15s;
           "
-          onmouseover="this.style.background = '#00B5D8'"
-          onmouseout="this.style.background = '#00B5D8'"
+          onmouseover="this.style.background = '#FF5F2E'"
+          onmouseout="this.style.background = '#FF5F2E'"
         >
           <fa-icon
             [icon]="PaperPlane"
@@ -613,8 +613,8 @@
     >
       <div
         style="
-          background: #080c10;
-          border: 1px solid rgba(0, 181, 216, 0.3);
+          background: #060608;
+          border: 1px solid rgba(255, 95, 46, 0.3);
           border-radius: 16px;
         "
         class="p-4 w-full max-w-md overflow-hidden shadow-2xl"
@@ -645,13 +645,13 @@
               style="
                 width: 42px;
                 height: 42px;
-                background: #00b5d8;
+                background: #ff5f2e;
                 border: none;
                 border-radius: 50%;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: #0a0f1d;
+                color: #090a0d;
                 cursor: pointer;
               "
               (click)="capturePicture()"
@@ -684,13 +684,13 @@
               style="
                 width: 42px;
                 height: 42px;
-                background: rgba(0, 181, 216, 0.1);
-                border: 1px solid #00b5d8;
+                background: rgba(255, 95, 46, 0.1);
+                border: 1px solid #ff5f2e;
                 border-radius: 50%;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: #00b5d8;
+                color: #ff5f2e;
                 cursor: pointer;
               "
               (click)="retakePhoto()"

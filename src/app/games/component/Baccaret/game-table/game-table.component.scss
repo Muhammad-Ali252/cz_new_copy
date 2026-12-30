@@ -362,8 +362,8 @@
   }
   
   &.player-score {
-    background: linear-gradient(135deg, #2563eb, #1e40af);
-    border-color: #93c5fd;
+    background: linear-gradient(135deg, #ff5f2e, #bb122e);
+    border-color: #fdc893;
   }
 }
 
@@ -481,10 +481,10 @@
 }
 
 .player-area {
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(29, 78, 216, 0.3));
-  border-color: #2563eb;
-  color: #93c5fd;
-  &::before { border-color: #2563eb; }
+  background: linear-gradient(135deg, rgba(255, 95, 46, 0.2), rgba(223, 22, 56, 0.3));
+  border-color: #ff5f2e;
+  color: #fdc893;
+  &::before { border-color: #ff5f2e; }
 }
 
 .bet-label {
@@ -1028,8 +1028,8 @@
   }
   
   &.player-win {
-    background: #2563eb;
-    border-color: #93c5fd;
+    background: #ff5f2e;
+    border-color: #fdc893;
   }
   
   &.banker-win {
@@ -1236,7 +1236,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #374151, #1f2937);
+  background: linear-gradient(135deg, #374151, #14151c);
   border: 2px solid rgba(255, 255, 255, 0.2);
   color: white;
   cursor: pointer;
