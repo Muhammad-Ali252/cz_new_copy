@@ -4,7 +4,7 @@
 .kyc-container {
   min-height: 100vh;
   padding: 2rem 1rem;
-  background: linear-gradient(180deg, #0b0a18 0%, #100f24 100%);
+  background: linear-gradient(180deg, #1e0408 0%, #2c050c 100%);
   font-family:
     "Sora",
     -apple-system,
@@ -16,7 +16,7 @@
 .kyc-card {
   max-width: 800px;
   margin: 0 auto;
-  background: linear-gradient(180deg, #0b0a18 0%, #100f24 100%);
+  background: linear-gradient(180deg, #1e0408 0%, #2c050c 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
   box-shadow: 0 20px 50px rgba(0,0,0, 0.7);
@@ -30,7 +30,7 @@
     left: 25%;
     right: 25%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #ff2e4a, transparent);
+    background: linear-gradient(90deg, transparent, #a30f29, transparent);
   }
 }
 
@@ -60,7 +60,7 @@
   transition: color 0.2s ease;
 
   &:hover {
-    color: #ff2e4a;
+    color: #f4cdc7;
   }
 }
 
@@ -73,11 +73,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: rgba(255,46,74, 0.1);
-  border: 1px solid rgba(255,46,74, 0.3);
+  background: rgba(196, 26, 58, 0.1);
+  border: 1px solid rgba(233, 217, 214, 0.3);
   border-radius: 0.5rem;
   padding: 0.4rem 0.75rem;
-  color: #ff2e4a;
+  color: #f4cdc7;
   font-family:
     "Sora",
     -apple-system,
@@ -99,10 +99,10 @@
 
 .kyc-main-title {
   font-family:
-    "Space Grotesk", "Impact", "Arial Black", sans-serif !important;
+    var(--font-family) !important;
   font-size: 2rem;
   font-weight: 900;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.02em;
   color: #ffffff;
   margin: 0 0 0.25rem;
@@ -129,12 +129,12 @@
   align-items: center;
   gap: 0.6rem;
   font-family:
-    "Space Grotesk", "Impact", "Arial Black", sans-serif !important;
+    var(--font-family) !important;
   font-size: 1.1rem;
   font-weight: 800;
-  color: #ff2e4a;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: #f4cdc7;
+  text-transform: none;
+  letter-spacing: 0;
   margin: 0 0 1rem;
 }
 
@@ -144,7 +144,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255,46,74, 0.15);
+  background: rgba(196, 26, 58, 0.15);
   border-radius: 50%;
   font-family:
     "Sora",
@@ -152,7 +152,7 @@
     sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #ff2e4a;
+  color: #f4cdc7;
   flex-shrink: 0;
 }
 
@@ -181,17 +181,17 @@
 .kyc-label {
   display: block;
   font-family:
-    "Space Grotesk", "Impact", "Arial Black", sans-serif !important;
+    var(--font-family) !important;
   font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #94a3b8;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  color: #d0bab9;
+  text-transform: none;
   margin-bottom: 0.15rem;
 }
 
 .kyc-required {
-  color: #8771f8;
+  color: #d5c8c7;
 }
 
 /* Inputs */
@@ -214,7 +214,7 @@
   &:focus {
     border-color: rgba(255, 255, 255, 0.25);
     background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 0 0 3px rgba(255,46,74, 0.1);
+    box-shadow: 0 0 0 3px rgba(196, 26, 58, 0.1);
   }
 
   &::placeholder {
@@ -222,8 +222,8 @@
   }
 
   &.kyc-input-error {
-    border-color: #8771f8;
-    background: rgba(135,113,248, 0.05);
+    border-color: #d5c8c7;
+    background: rgba(213, 200, 199, 0.05);
   }
 }
 
@@ -241,7 +241,7 @@
   padding-right: 2.5rem;
 
   option {
-    background: #100f24;
+    background: #2c050c;
     color: #ffffff;
   }
 }
@@ -253,7 +253,7 @@ input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
   -webkit-text-fill-color: #ffffff !important;
   transition: background-color 5000s ease-in-out 0s;
-  box-shadow: inset 0 0 0 30px #100f24 !important;
+  box-shadow: inset 0 0 0 30px #2c050c !important;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
@@ -277,10 +277,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem;
-  border: 2px dashed rgba(255,46,74, 0.4);
+  border: 2px dashed rgba(233, 217, 214, 0.4);
   border-radius: 0.5rem;
-  background: rgba(255,46,74, 0.05);
-  color: #ff2e4a;
+  background: rgba(196, 26, 58, 0.05);
+  color: #f4cdc7;
   font-family:
     "Sora",
     -apple-system,
@@ -291,8 +291,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   transition: all 0.2s ease;
 
   &:hover {
-    background: rgba(255,46,74, 0.12);
-    border-color: rgba(255,46,74, 0.6);
+    background: rgba(196, 26, 58, 0.12);
+    border-color: rgba(233, 217, 214, 0.6);
   }
 }
 
@@ -324,13 +324,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(96,68,239, 0.85);
+  background: rgba(190, 170, 168, 0.85);
   border: none;
   cursor: pointer;
   transition: background 0.2s ease;
 
   &:hover {
-    background: rgba(68,38,220, 1);
+    background: rgba(169, 142, 140, 1);
   }
 }
 
@@ -341,7 +341,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 /* Error Text */
 .kyc-error {
-  color: #8771f8;
+  color: #d5c8c7;
   font-size: 0.75rem;
   margin-top: 0.1rem;
 }
@@ -382,19 +382,19 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   padding: 0.6rem 2rem;
   border: none;
   border-radius: 0.5rem;
-  background: #ff2e4a !important;
-  color: #0b0a18 !important;
-  font-family: "Impact", "Arial Black", sans-serif !important;
+  background: #f3e9e7 !important;
+  color: #3a0610 !important;
+  font-family: var(--font-family) !important;
   font-weight: 700;
   font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  text-transform: none;
+  letter-spacing: 0;
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover:not(:disabled) {
     opacity: 0.95;
-    box-shadow: 0 0 20px rgba(240,78,100, 0.3);
+    box-shadow: 0 0 20px rgba(196, 26, 58, 0.3);
   }
 
   &:active:not(:disabled) {
@@ -441,7 +441,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-radius: 0.5rem;
   padding: 0.4rem 0.75rem;
   color: #22c55e;
-  font-family: "Sora", -apple-system, sans-serif;
+  font-family: var(--font-family);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -466,7 +466,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: 180px;
   height: 180px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,46,74, 0.2) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(196, 26, 58, 0.2) 0%, transparent 70%);
   animation: kyc-pulse-glow 2.5s ease-in-out infinite;
 }
 
@@ -476,7 +476,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: 110px;
   height: 110px;
   border-radius: 50%;
-  border: 2px solid rgba(255,46,74, 0.25);
+  border: 2px solid rgba(233, 217, 214, 0.25);
   animation: kyc-ring-spin 8s linear infinite;
 }
 
@@ -488,9 +488,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ff2e4a;
+  background: #a30f29;
   transform: translateX(-50%);
-  box-shadow: 0 0 8px rgba(255,46,74, 0.6);
+  box-shadow: 0 0 8px rgba(163, 15, 41, 0.6);
 }
 
 /* Shield Inner */
@@ -499,21 +499,21 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ff2e4a 0%, #200d7f 100%);
+  background: linear-gradient(135deg, #a30f29 0%, #4a2027 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow:
-    0 0 0 4px rgba(255,46,74, 0.15),
-    0 8px 24px rgba(255,46,74, 0.35),
-    0 0 40px rgba(255,46,74, 0.15);
+    0 0 0 4px rgba(196, 26, 58, 0.15),
+    0 8px 24px rgba(196, 26, 58, 0.35),
+    0 0 40px rgba(196, 26, 58, 0.15);
   animation: kyc-shield-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .kyc-shield-check {
   width: 36px;
   height: 36px;
-  color: #0b0a18;
+  color: #1e0408;
   stroke-width: 3;
 }
 
@@ -544,19 +544,19 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .kyc-celebrate__title {
-  font-family: "Space Grotesk", "Impact", "Arial Black", sans-serif !important;
+  font-family: var(--font-family) !important;
   font-size: 2.2rem;
   font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: #ff2e4a;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #f4cdc7;
   margin: 0 0 0.3rem;
   animation: kyc-text-slide-up 0.5s ease-out 0.3s both;
 }
 
 .kyc-celebrate__subtitle {
   margin: 0;
-  font-family: "Sora", -apple-system, sans-serif;
+  font-family: var(--font-family);
   color: rgba(255, 255, 255, 0.65);
   font-size: 0.85rem;
   line-height: 1.4;
@@ -590,7 +590,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
   &:hover {
     background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(255,46,74, 0.2);
+    border-color: rgba(233, 217, 214, 0.2);
     transform: translateY(-1px);
   }
 }
@@ -612,9 +612,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .kyc-benefit__icon--gold {
-  background: rgba(255,46,74, 0.12);
-  color: #ff2e4a;
-  border-color: rgba(255,46,74, 0.25);
+  background: rgba(196, 26, 58, 0.12);
+  color: #f4cdc7;
+  border-color: rgba(233, 217, 214, 0.25);
 }
 
 .kyc-benefit__icon--green {
@@ -624,22 +624,22 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .kyc-benefit__icon--blue {
-  background: rgba(255,46,74, 0.12);
-  color: #ff2e4a;
-  border-color: rgba(255,46,74, 0.25);
+  background: rgba(196, 26, 58, 0.12);
+  color: #f4cdc7;
+  border-color: rgba(233, 217, 214, 0.25);
 }
 
 .kyc-benefit__icon--purple {
-  background: rgba(112,85,247, 0.12);
-  color: #7055f7;
-  border-color: rgba(112,85,247, 0.25);
+  background: rgba(200, 184, 183, 0.12);
+  color: #c8b8b7;
+  border-color: rgba(200, 184, 183, 0.25);
 }
 
 .kyc-benefit__label {
-  font-family: "Sora", -apple-system, sans-serif;
+  font-family: var(--font-family);
   font-size: 0.78rem;
   font-weight: 600;
-  color: #f0e9e2;
+  color: #f0ebeb;
 }
 
 /* CTA Button */
@@ -655,20 +655,20 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   padding: 0.75rem 2rem;
   border: none;
   border-radius: 0.6rem;
-  background: linear-gradient(180deg, #ef909d 0%, #ff2e4a 55%, #200d7f 100%);
-  color: #0b0a18;
-  font-family: "Impact", "Arial Black", sans-serif !important;
+  background: #f3e9e7;
+  color: #1e0408;
+  font-family: var(--font-family) !important;
   font-weight: 700;
   font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  text-transform: none;
+  letter-spacing: 0;
   cursor: pointer;
   transition: all 0.2s ease;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.5) inset,
     0 -3px 6px rgba(0,0,0, 0.25) inset,
     0 6px 14px rgba(0,0,0, 0.35),
-    0 0 16px rgba(255,46,74, 0.3);
+    0 0 16px rgba(196, 26, 58, 0.3);
 
   &:hover {
     filter: brightness(1.08);
@@ -677,7 +677,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
       0 1px 0 rgba(255, 255, 255, 0.5) inset,
       0 -3px 6px rgba(0,0,0, 0.25) inset,
       0 8px 18px rgba(0,0,0, 0.4),
-      0 0 24px rgba(255,46,74, 0.4);
+      0 0 24px rgba(196, 26, 58, 0.4);
   }
 
   &:active {
@@ -766,3 +766,16 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     padding: 0.6rem;
   }
 }
+
+/* ===== Vault KYC ===== */
+.kyc-container { background: none; }
+.kyc-card { padding: 20px 4px 110px; border: 0; border-radius: 0; background: none; box-shadow: none; &::before { content: none; } }
+.kyc-back-btn { min-height: 44px; font-size: 16px; color: #fff; }
+.kyc-main-title { font: 500 40px/1.05 var(--font-display) !important; font-optical-sizing: none; }
+.kyc-subtitle { font-size: 16px; color: var(--v-muted); }
+.kyc-section-title { font: 500 26px/1.15 var(--font-display) !important; font-optical-sizing: none; border: 0; }
+.kyc-section-number { display: none; }
+.kyc-label { font-size: 16px; font-weight: 500; color: #fff; }
+.kyc-input { min-height: 52px; border: 1px solid var(--v-edge); border-radius: 14px; background-color: rgba(20, 1, 6, 0.55); font-size: 16px; }
+.kyc-upload-btn { min-height: 84px; border: 1px dashed rgba(233, 217, 214, 0.7); border-radius: 18px; background: rgba(20, 1, 6, 0.4); color: #fff; font-size: 16px; font-weight: 600; }
+.kyc-btn-cancel, .kyc-btn-submit { min-height: 56px; border-radius: 28px; font-size: 17px; font-weight: 600; }

@@ -7,11 +7,11 @@
   leading-trim: NONE;
   line-height: 130%;
   letter-spacing: 0%;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .card-title {
-  font-family: Inter;
+  font-family: var(--font-family);
   font-weight: 700;
   font-style: Bold;
   font-size: 24px;
@@ -60,11 +60,11 @@
   }
 
   button {
-    // background: #8b5cf6;
+    // background: #f3e9e7;
     padding: 0.5rem 1rem;
     border-radius: 0.5rem;
     font-size: 16px;
-    color: white;
+    color: #3a0610;
     transition: opacity 0.2s;
 
     &:hover {
@@ -83,7 +83,7 @@
   bottom: 0;
   border-radius: 2rem;
   padding: 1px;
-  background: #7de7e5; // 👈 border color set here
+  background: #a30f29; // 👈 border color set here
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask: linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -144,21 +144,21 @@
         We'll use a pseudo-element for the outer shape and the main div for the inner content.
         */
 .cash-blaze-card {
-  background: #13141b;
+  background: #27050b;
   /* A dark teal/blue-green background for the main card */
-  border: 2px solid #00c6a7;
+  border: 2px solid #e9d9d6;
   /* Teal border for the main container */
   /* Add a box-shadow to match the slight glow/depth */
-  box-shadow: 0 4px 15px rgba(0, 198, 167, 0.4);
+  box-shadow: 0 4px 15px rgba(196, 26, 58, 0.4);
 }
 
 .scratch-area {
   /* Mimics the silver/gray metallic look of a scratch-off ticket */
   background: repeating-linear-gradient(45deg,
-      #808080,
-      #808080 5px,
-      #a0a0a0 5px,
-      #a0a0a0 10px);
+      #996a67,
+      #996a67 5px,
+      #b3908d 5px,
+      #b3908d 10px);
   filter: brightness(1.2) contrast(1.1);
   /* Adds a bit of metallic sheen */
   box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
@@ -168,9 +168,9 @@
 .price-chip {
   /* Position relative for the parent is necessary for the absolute child */
   position: relative;
-  background: #252525;
+  background: #3e0812;
   /* Dark background for the chip */
-  border: 1px solid #00c6a7;
+  border: 1px solid #e9d9d6;
   /* Teal border for the chip */
   border-radius: 9999px;
   /* Fully rounded corners */

@@ -9,9 +9,9 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(90deg, #0b0a18 0%, #100f24 50%, #0b0a18 100%);
-  border-top: 1px solid rgba(255,46,74, 0.25);
-  border-bottom: 1px solid rgba(255,46,74, 0.25);
+  background: linear-gradient(90deg, #1e0408 0%, #2c050c 50%, #1e0408 100%);
+  border-top: 1px solid rgba(233, 217, 214, 0.25);
+  border-bottom: 1px solid rgba(233, 217, 214, 0.25);
   user-select: none;
 }
 
@@ -47,7 +47,7 @@
   align-items: center;
   gap: 0.5rem;
   margin: 0 1.5rem;
-  font-family: "Sora", -apple-system, sans-serif;
+  font-family: var(--font-family);
 }
 
 .winners-scroll-icon {
@@ -56,16 +56,16 @@
 }
 
 .winners-scroll-highlight {
-  color: #ff2e4a;
+  color: #f4cdc7;
   font-weight: 800;
-  text-transform: uppercase;
+  text-transform: none;
   font-size: 0.8rem;
 }
 
 .winners-scroll-text {
   color: #fff;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: none;
   font-size: 0.8rem;
 }
 
@@ -84,3 +84,7 @@
     font-size: 0.7rem;
   }
 }
+
+.winners-bar { height: 46px; background: rgba(20, 1, 6, 0.5); }
+.winners-scroll-icon { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1px #d9cccb; }
+.winners-scroll-highlight, .winners-scroll-text { font-size: 14px; font-weight: 600; }

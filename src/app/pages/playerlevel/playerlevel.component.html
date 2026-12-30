@@ -10,7 +10,7 @@
   <!-- ============ CURRENT STATUS BANNER ============ -->
   <div class="profile-card status-banner p-5 flex items-center justify-between gap-4 flex-wrap">
     <div class="flex items-center gap-4 min-w-0">
-      <div class="status-trophy shrink-0">🏆</div>
+      <div class="v-level-dial shrink-0" [style.--pct]="progressPercentage()" aria-hidden="true"><img src="/vault/garnet.webp" alt="" /></div>
       <div class="min-w-0">
         <p class="caps-label mb-1">Current Level</p>
         <h1 class="status-title font-barlow truncate">{{ currentLevelName() || '—' }}</h1>
@@ -50,7 +50,7 @@
       }
 
       <div class="card-header">
-        <span class="tier-icon">{{ level.Icon }}</span>
+        <span class="tier-icon"><img src="/vault/garnet.webp" alt="" /></span>
         <div class="tier-header-text">
           <h3 class="tier-name font-barlow">{{ level.LevelName }}</h3>
           <span class="deposit-range">Deposit Range <span class="deposit-range-value">(${{ level.MinDepositRange | number }} &ndash; ${{ level.MaxDepositRange | number }})</span></span>
@@ -60,7 +60,7 @@
       <hr class="divider" />
 
       <div class="bonus-section">
-        <span class="caps-label">✨ Deposit Bonuses</span>
+        <span class="caps-label">Deposit Bonuses</span>
         <div class="bonus-grid">
           @for (method of getPaymentBonuses(level); track method.key) {
           <div class="bonus-item">
@@ -74,21 +74,21 @@
       <hr class="divider" />
 
       <ul class="perks-list">
-        <li><span class="check-icon">✦</span> Withdraw Limit
+        <li>Withdraw Limit
           <strong>${{ level.WithdrawLimit | number }}</strong>
         </li>
-        <li><span class="check-icon">✦</span> Max Redeem <strong>{{ level.maxredeemlimit }}X</strong></li>
-        <li><span class="check-icon">✦</span> Max Redeem Amount
+        <li>Max Redeem <strong>{{ level.maxredeemlimit }}X</strong></li>
+        <li>Max Redeem Amount
           <strong>${{ level.maxredeemamount | number }}</strong>
         </li>
-        <li><span class="check-icon">✦</span> Withdrawal Fee
+        <li>Withdrawal Fee
           <strong>{{ level.WithdrawFee }}</strong>
         </li>
-        <li><span class="check-icon">✦</span> Limit Resets
+        <li>Limit Resets
           <strong>{{ level.LimitResetText }}</strong>
         </li>
         @if (level.RedeemPercentageOnBonusWallet != null) {
-        <li><span class="check-icon">✦</span> Bonus to Wallet
+        <li>Bonus to Wallet
           <strong>{{ level.RedeemPercentageOnBonusWallet }}%</strong>
         </li>
         }

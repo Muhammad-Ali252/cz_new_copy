@@ -5,7 +5,7 @@
   <!-- Main Modal Container with dark slate borders -->
   <div
     class="relative overflow-hidden rounded-3xl w-full max-w-[calc(100%-2rem)] sm:max-w-sm p-6 text-center shadow-2xl transition-all duration-300"
-    style="background: #04040a; border: 1px solid #13122a"
+    style="background: #0f0204; border: 1px solid #33060e"
   >
     <!-- Premium Gold Top Reflection Line -->
     <div
@@ -14,9 +14,9 @@
         background: linear-gradient(
           90deg,
           transparent 15%,
-          rgba(244,59,84, 0.3) 35%,
-          #f43b54 50%,
-          rgba(244,59,84, 0.3) 65%,
+          rgba(196, 26, 58, 0.3) 35%,
+          #a30f29 50%,
+          rgba(196, 26, 58, 0.3) 65%,
           transparent 85%
         );
         z-index: 10;
@@ -29,15 +29,15 @@
         [src]="profileImage"
         alt="Profile"
         class="w-20 h-20 rounded-[20px] object-cover shadow-lg"
-        style="border: 2px solid #13122a"
+        style="border: 2px solid #33060e"
       />
     </div>
 
     <h2
-      class="text-xl mb-6 font-semibold tracking-wide"
+      class="text-xl mb-6 font-semibold "
       style="
-        color: #f0e9e2;
-        font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+        color: #f0ebeb;
+        font-family: var(--font-family);
       "
     >
       Are you sure you want to Logout?
@@ -46,11 +46,11 @@
     <div class="flex gap-3 justify-center items-center">
       <button
         (click)="onCancel.emit()"
-        class="px-6 py-2 rounded-xl transition-all font-medium text-xs tracking-wider uppercase flex-1"
+        class="px-6 py-2 rounded-xl transition-all font-medium text-xs flex-1"
         style="
           background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(148, 163, 184, 0.3);
-          color: #94a3b8;
+          border: 1px solid rgba(184, 151, 148, 0.3);
+          color: #d0bab9;
           cursor: pointer;
         "
         onmouseover="
@@ -67,19 +67,19 @@
 
       <button
         (click)="onConfirm.emit()"
-        class="logout-btn px-6 py-2 rounded-xl transition-all font-bold text-xs tracking-wider uppercase flex-1"
+        class="logout-btn px-6 py-2 rounded-xl transition-all font-bold text-xs flex-1"
         style="
-          background: #ff2e4a;
+          background: #a30f29;
           border: none;
-          color: #07070f;
+          color: #140206;
           cursor: pointer;
         "
         onmouseover="
-          this.style.background = '#ff2e4a';
+          this.style.background = '#b3152f';
           this.style.transform = 'scale(1.02)';
         "
         onmouseout="
-          this.style.background = '#ff2e4a';
+          this.style.background = '#b3152f';
           this.style.transform = 'scale(1)';
         "
       >

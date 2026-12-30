@@ -32,15 +32,15 @@ export class GameCardComponent {
   }
 
   private get color2(): string {
-    return this.game?.color2 || '#200d7f';
+    return this.game?.color2 || '#584634';
   }
 
   get frameBackground(): string {
-    return `linear-gradient(155deg, rgba(255,255,255,.55) 0%, ${this.bgclr} 16%, rgba(11,10,24,.92) 55%, ${this.color2} 86%, rgba(255,255,255,.2) 100%)`;
+    return `linear-gradient(155deg, rgba(255,255,255,.55) 0%, ${this.bgclr} 16%, rgba(19,17,15,.92) 55%, ${this.color2} 86%, rgba(255,255,255,.2) 100%)`;
   }
 
   get cardBackground(): string {
-    return `linear-gradient(160deg, ${this.bgclr} 0%, ${this.color2} 42%, #0b0a18 88%)`;
+    return `linear-gradient(160deg, ${this.bgclr} 0%, ${this.color2} 42%, #13110f 88%)`;
   }
 
   get glowBackground(): string {
@@ -48,7 +48,7 @@ export class GameCardComponent {
   }
 
   get footerBackground(): string {
-    return `linear-gradient(180deg, ${this.bgclr}33 0%, #10102488 40%, #030307 100%)`;
+    return `linear-gradient(180deg, ${this.bgclr}33 0%, #1e191688 40%, #060504 100%)`;
   }
 
   get dividerBackground(): string {

@@ -23,8 +23,8 @@ export class ReferalCtaComponent {
            this.getReferalbonus();
       }
  showRefralModal:boolean=false;
-  buttonText = "COPY LINK";
-  codeButtonText = "COPY CODE";
+  buttonText = "Copy link";
+  codeButtonText = "Copy code";
 private readonly baseUrl = "https://casinoze.com/SignUp?refral=";
 get referralLink(): string {
     const code = localStorage.getItem('code') || '';
@@ -36,13 +36,13 @@ get referralLink(): string {
   copyToClipboard() {
     navigator.clipboard.writeText(this.referralLink).then(() => {
       this.buttonText = "COPIED!";
-      setTimeout(() => this.buttonText = "COPY LINK", 2000);
+      setTimeout(() => this.buttonText = "Copy link", 2000);
     });
   }
   copyCodeToClipboard() {
     navigator.clipboard.writeText(this.referralCode).then(() => {
       this.codeButtonText = "COPIED!";
-      setTimeout(() => this.codeButtonText = "COPY CODE", 2000);
+      setTimeout(() => this.codeButtonText = "Copy code", 2000);
     });
   }
 

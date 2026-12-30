@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(3,3,7, 0.65);
+  background: rgba(15, 2, 4, 0.65);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   overflow-y: auto;
@@ -38,7 +38,7 @@
    THE SIGN-IN CARD CONTAINER
    ========================================================================== */
 .login-card {
-  background: linear-gradient(180deg, #0b0a18 0%, #100f24 100%);
+  background: linear-gradient(180deg, #1e0408 0%, #2c050c 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
   box-shadow: 0 20px 50px rgba(0,0,0, 0.7);
@@ -54,7 +54,7 @@
     left: 25%;
     right: 25%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #ff2e4a, transparent);
+    background: linear-gradient(90deg, transparent, #a30f29, transparent);
   }
 }
 
@@ -119,10 +119,10 @@
     margin: 0 0 0.2rem;
     /* Exactly replicates the signature compressed ultra-bold look */
     font-family:
-      "Space Grotesk", "Impact", "Arial Black", sans-serif !important;
+      var(--font-family) !important;
     font-size: 2rem;
     font-weight: 900;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.02em;
     color: #ffffff;
   }
@@ -158,12 +158,12 @@
 .field-label {
   display: block;
   font-family:
-    "Space Grotesk", "Impact", "Arial Black", sans-serif !important;
+    var(--font-family) !important;
   font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.09em;
-  color: #94a3b8;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  color: #d0bab9;
+  text-transform: none;
   margin-bottom: 0.25rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -206,7 +206,7 @@
   &:focus {
     border-color: rgba(255, 255, 255, 0.25);
     background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 0 0 3px rgba(255,46,74, 0.1);
+    box-shadow: 0 0 0 3px rgba(196, 26, 58, 0.1);
   }
 
   &::placeholder {
@@ -236,7 +236,7 @@ input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
   -webkit-text-fill-color: #ffffff !important;
   transition: background-color 5000s ease-in-out 0s;
-  box-shadow: inset 0 0 0 30px #100f24 !important;
+  box-shadow: inset 0 0 0 30px #2c050c !important;
 }
 
 /* ==========================================================================
@@ -263,12 +263,12 @@ input:-webkit-autofill:active {
 .remember-checkbox {
   width: 0.95rem;
   height: 0.95rem;
-  accent-color: #ff2e4a;
+  accent-color: #a30f29;
   cursor: pointer;
 }
 
 .forgot-link {
-  color: #ff2e4a;
+  color: #f4cdc7;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
@@ -282,7 +282,7 @@ input:-webkit-autofill:active {
   border: none;
   background: transparent;
   padding: 0;
-  color: #ff2e4a;
+  color: #f4cdc7;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -297,7 +297,7 @@ input:-webkit-autofill:active {
   border: none;
   background: transparent;
   padding: 0;
-  color: #ff2e4a;
+  color: #f4cdc7;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -318,21 +318,21 @@ input:-webkit-autofill:active {
   padding: 0.5rem;
   border: none;
   border-radius: 0.5rem;
-  background: #ff2e4a !important;
-  color: #0b0a18 !important;
+  background: #f3e9e7 !important;
+  color: #3a0610 !important;
 
   /* Applies exact match typography styling for the action button */
-  font-family: "Impact", "Arial Black", sans-serif !important;
+  font-family: var(--font-family) !important;
   font-weight: 700;
   font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  text-transform: none;
+  letter-spacing: 0;
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover:not(:disabled) {
     opacity: 0.95;
-    box-shadow: 0 0 20px rgba(240,78,100, 0.3);
+    box-shadow: 0 0 20px rgba(196, 26, 58, 0.3);
   }
 
   &:active:not(:disabled) {
@@ -357,9 +357,9 @@ input:-webkit-autofill:active {
   gap: 0.8rem;
   color: rgba(255, 255, 255, 0.3);
   font-size: 0.75rem;
-  font-family: "Impact", "Arial Black", sans-serif !important;
+  font-family: var(--font-family) !important;
   font-weight: 900;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 
   &::before,
   &::after {
@@ -410,7 +410,7 @@ input:-webkit-autofill:active {
 }
 
 .signup-text a {
-  color: #ff2e4a;
+  color: #f4cdc7;
   text-decoration: none;
   font-weight: 600;
 
@@ -420,7 +420,7 @@ input:-webkit-autofill:active {
 }
 
 .error-text {
-  color: #8771f8;
+  color: #d5c8c7;
   font-size: 0.75rem;
   margin-top: 0.15rem;
 }
@@ -449,36 +449,56 @@ input:-webkit-autofill:active {
 
 /* ===== Embervault login layout ===== */
 .login-card {
-  border-radius: 43px 8px;
-  background: linear-gradient(165deg, rgba(22,21,49, 0.94), rgba(8,8,17, 0.97));
-  border: 1px solid rgba(255,61,87, 0.28);
-  box-shadow: 0 30px 80px rgba(0,0,0, 0.7), 0 0 60px rgba(255,46,74, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-radius: 26px;
+  background: linear-gradient(165deg, rgba(59, 7, 17, 0.94), rgba(22, 3, 6, 0.97));
+  border: 1px solid rgba(233, 217, 214, 0.28);
+  box-shadow: 0 30px 80px rgba(0,0,0, 0.7), 0 0 60px rgba(196, 26, 58, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transform: perspective(1200px) rotateX(1.5deg);
 }
-.login-input { border-radius: 22px 4px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); }
+.login-input { border-radius: 22px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); }
 .primary-button {
-  border-radius: 25px 5px;
-  background: linear-gradient(135deg, #ff3d57, #ff2e4a 60%, #d91e37);
-  box-shadow: 0 5px 0 #8f1021, 0 14px 26px rgba(255,46,74, 0.35);
-  &:active { transform: translateY(4px); box-shadow: 0 1px 0 #8f1021; }
+  border-radius: 22px;
+  background: linear-gradient(135deg, #a30f29, #a30f29 60%, #a7132e);
+  box-shadow: 0 5px 0 #6b0c1d, 0 14px 26px rgba(196, 26, 58, 0.35);
+  &:active { transform: translateY(4px); box-shadow: 0 1px 0 #6b0c1d; }
 }
-@media (max-width: 480px) { .login-card { transform: none; border-radius: 34px 7px; } }
+@media (max-width: 480px) { .login-card { transform: none; border-radius: 26px; } }
 
 /* ===== Embervault login: split layout ===== */
 .login-page__content { display: flex; width: min(860px, 100%); align-items: stretch; gap: 0; }
 .login-page__content .login-card { flex: 0 0 380px; max-width: 100%; border-top-left-radius: 0; border-bottom-left-radius: 0; transform: none; }
 .login-brandpanel {
   flex: 1; position: relative; display: flex; flex-direction: column; justify-content: center; padding: 2rem; overflow: hidden;
-  border-radius: 28px 0 0 28px; border: 1px solid rgba(255,61,87, 0.28); border-right: 0;
-  background: radial-gradient(400px 300px at 20% 90%, rgba(119,55,230, 0.2), transparent 65%), linear-gradient(160deg, #0c0b28, #080811 70%);
-  h2 { font-size: 2rem; font-weight: 800; line-height: 1.1; color: #fff; margin: 0 0 0.6rem; em { font-style: normal; color: #ff3d57; } }
-  p { color: #b9b1aa; font-size: 0.9rem; }
-  &__orb { width: 90px; height: 90px; border-radius: 50%; margin-bottom: 1.4rem; background: radial-gradient(circle at 32% 28%, #ffc9d0, #ff3d57 35%, #ff2e4a 62%, #5c0914); box-shadow: 0 0 50px rgba(255,46,74, 0.65); animation: lb-float 5s ease-in-out infinite; }
+  border-radius: 28px 0 0 28px; border: 1px solid rgba(233, 217, 214, 0.28); border-right: 0;
+  background: radial-gradient(400px 300px at 20% 90%, rgba(180, 157, 156, 0.2), transparent 65%), linear-gradient(160deg, #2c050c, #160306 70%);
+  h2 { font-size: 2rem; font-weight: 800; line-height: 1.1; color: #fff; margin: 0 0 0.6rem; em { font-style: normal; color: #f4cdc7; } }
+  p { color: #d9c8c7; font-size: 0.9rem; }
+  &__orb { width: 90px; height: 90px; border-radius: 50%; margin-bottom: 1.4rem; background: radial-gradient(circle at 32% 28%, #eddcdb, #a30f29 35%, #a30f29 62%, #440813); box-shadow: 0 0 50px rgba(163, 15, 41, 0.65); animation: lb-float 5s ease-in-out infinite; }
 }
 @keyframes lb-float { 50% { transform: translateY(-10px); } }
 @media (max-width: 760px) {
   .login-brandpanel { display: none; }
   .login-page__content { width: min(380px, 100%); }
-  .login-page__content .login-card { flex-basis: 100%; border-radius: 34px 7px; }
+  .login-page__content .login-card { flex-basis: 100%; border-radius: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .login-brandpanel__orb { animation: none; } }
+
+/* ===== Vault sign-in family ===== */
+.login-page { align-items: flex-start; padding: 0; background: linear-gradient(rgba(38, 3, 11, 0.55), rgba(24, 2, 7, 0.95) 70%), url("/vault/ground.webp") center -650px / 1300px, #6d0c20; background-blend-mode: normal, hard-light; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.login-page__content { width: 100%; max-width: 460px; min-height: 100%; margin: 0 auto; }
+.login-card { padding: 18px 20px 40px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.login-card::before { left: 50%; right: auto; top: -190px; width: 420px; height: 420px; margin-left: -210px; background: url("/vault/garnet.webp") center / 39% no-repeat, url("/vault/dial.webp") center / contain no-repeat; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.55)); pointer-events: none; }
+.login-card > * { position: relative; }
+.login-card__header { margin-bottom: 190px; .brand { visibility: hidden; } }
+.login-card__icon-btn { width: 44px; height: 44px; border: 1px solid var(--v-edge); border-radius: 50%; background: rgba(20, 1, 6, 0.6); color: #fff; svg { width: 18px; height: 18px; } }
+.login-card__title { h1, h2 { font-family: var(--font-display) !important; font-optical-sizing: none; font-size: 42px; line-height: 1.05; font-weight: 500 !important; } p { font-size: 16px; color: var(--v-muted); } }
+.field-label { font-size: 16px; font-weight: 500; color: #fff; }
+.login-input { min-height: 52px; border: 1px solid var(--v-edge); border-radius: 14px; background: rgba(20, 1, 6, 0.55); &::placeholder { color: #cdb0ad; } }
+input:not([type="checkbox"]) { font-size: 16px; font-family: var(--font-family); }
+.primary-button { width: 100%; min-height: 56px; border: 0; border-radius: 28px; font-size: 17px; font-weight: 600; letter-spacing: 0; &:disabled { opacity: 0.75; } .arrow { display: none; } }
+.google-button { min-height: 52px; border: 1px solid var(--v-edge); border-radius: 26px; background: rgba(20, 1, 6, 0.4); color: #fff; font-weight: 600; box-shadow: none; }
+
+.login-brandpanel { display: none; }
+.remember-label, .forgot-link-button, .signup-text { font-size: 15px; }
+.login-card .google-button { background: #fff; color: #1f1f1f; border-radius: 26px; font-size: 16px; }
+.login-page__content .login-card { flex: 1; border-radius: 0; }

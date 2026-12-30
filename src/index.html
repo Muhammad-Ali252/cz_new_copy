@@ -5,6 +5,10 @@
     <!-- Logged-in user, or any page other than "/": the saved HTML is the logged-out landing page,
          so hide it and let the app draw the right page (no landing-page flash on refresh). -->
     <script>(function(){var t=null;try{t=localStorage.getItem('token')}catch(e){}if(location.pathname!=='/'||t)document.documentElement.classList.add('auth-boot')})();</script>
+    <!-- First visit to the home page in this tab: hold the page back until the vault door is drawn.
+         The timer is a safety net: if the app does not start, the page shows anyway. -->
+    <script>(function(){var d=document.documentElement,seen=null;try{seen=sessionStorage.getItem('ev_vault_opened')}catch(e){}if(location.pathname==='/'&&!location.search&&!seen&&!d.classList.contains('auth-boot')){d.classList.add('gate-boot');setTimeout(function(){d.classList.remove('gate-boot')},5000)}})();</script>
+    <style>html{background:#1d0308}.gate-boot app-root{visibility:hidden}.gate-on{overflow:hidden}</style>
     <style>.auth-boot app-root:not([ng-version]){visibility:hidden}.auth-boot #lp-shell{display:none!important}</style>
     <title>Embervault</title>
     <meta
@@ -15,7 +19,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/webp" href="/favicon.webp" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <meta name="theme-color" content="#0E0F14" />
+    <meta name="theme-color" content="#1d0308" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
@@ -30,17 +34,19 @@
     <link rel="dns-prefetch" href="https://temp-nr1.pages.dev" />
     <!-- First game card image (largest element on the home page): start it early -->
     <link rel="preload" as="image" type="image/webp" href="/remote/gameslogos.pages.dev/assets/estar.webp" fetchpriority="high" />
+    <!-- Vault dial: the main picture on the home page -->
+    <link rel="preload" as="image" type="image/webp" href="/vault/dial.webp" />
     <!-- Google Fonts: loaded without blocking the first paint -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;700;900&family=Luckiest+Guy&family=Plus+Jakarta+Sans:wght@500;700;800&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;700;900&family=Luckiest+Guy&family=Plus+Jakarta+Sans:wght@500;700;800&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
       media="print"
       onload="this.media='all'"
     />
     <noscript
       ><link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;700;900&family=Luckiest+Guy&family=Plus+Jakarta+Sans:wght@500;700;800&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;700;900&family=Luckiest+Guy&family=Plus+Jakarta+Sans:wght@500;700;800&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
     /></noscript>
     <!-- <script type="text/javascript" src="https://sandbox.web.squarecdn.com/v1/square.js"></script> -->
     <!-- <script type="text/javascript" src="https://js.authorize.net/v3/Accept.js" charset="utf-8"></script> -->

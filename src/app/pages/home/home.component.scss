@@ -60,11 +60,11 @@
 
 @media screen and (min-width: 768px) {
   .button-active {
-    background: #ff2e4a;
+    background: #a30f29;
     font-weight: 600;
 
     &:hover {
-      background: #200d7f;
+      background: #4a2027;
     }
   }
 }
@@ -158,12 +158,12 @@ button {
 
   &:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 10px rgba(244,49,75, 0.5);
+    box-shadow: 0 0 10px rgba(163, 15, 41, 0.5);
   }
 }
 
 .chat {
-  background: #ff2e4a;
+  background: #a30f29;
   position: fixed;
   right: 25px;
   bottom: 25px;
@@ -173,7 +173,7 @@ button {
 
 @media (max-width: 576px) {
   .group {
-    background: #ff2e4a;
+    background: #a30f29;
   }
 
   .showOnLargeScreen {
@@ -225,17 +225,17 @@ button {
 }
 
 .bottum::-webkit-scrollbar-thumb {
-  background-color: #3f22ce;
+  background-color: #a18482;
   border-radius: 4px;
 }
 
 .bottum::-webkit-scrollbar-track {
-  // background: #f1f1f1;
+  // background: #f4efee;
 }
 
 .download-btn {
-  background: #ff2e4a;
-  color: #0b0a18;
+  background: #f3e9e7;
+  color: #3a0610;
   font-weight: 600;
   padding: 12px 24px;
   border-radius: 9999px;
@@ -252,7 +252,7 @@ button {
   top: -30px;
   left: 20%;
   transform: translateX(-50%);
-  background-color: #6b46c1;
+  background-color: #ab918f;
   color: white;
   padding: 5px 10px;
   font-size: 12px;
@@ -374,12 +374,12 @@ button {
 }
 
 .btn-header {
-  background: #ff2e4a;
+  background: #a30f29;
   font-weight: 600;
 }
 
 .game-btn {
-  background: #ff2e4a;
+  background: #a30f29;
   font-weight: 600;
 }
 
@@ -389,7 +389,7 @@ button {
 
 .loader {
   border: 4px solid rgba(255, 255, 255, 0.3);
-  border-top: 4px solid #ff2e4a;
+  border-top: 4px solid #e9d9d6;
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -414,91 +414,4 @@ button {
   display: none;
 }
 
-/* ===== Embervault hero ===== */
-.ev-hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: center;
-  gap: 1rem;
-  margin: 12px 12px 4px;
-  padding: 2.2rem 2rem;
-  min-height: 300px;
-  overflow: hidden;
-  border-radius: 32px;
-  border: 1px solid rgba(255,61,87, 0.25);
-  background:
-    radial-gradient(520px 260px at 85% 40%, rgba(255,46,74, 0.3), transparent 65%),
-    radial-gradient(420px 260px at 5% 100%, rgba(119,55,230, 0.16), transparent 65%),
-    linear-gradient(160deg, #121229, #080811);
-  box-shadow: 0 30px 70px rgba(0,0,0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-.ev-hero__eyebrow {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(119,55,230, 0.5);
-  color: #b18af5;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
-.ev-hero__title {
-  margin: 0.8rem 0 0.4rem;
-  font-size: clamp(2rem, 5.5vw, 3.8rem);
-  font-weight: 800;
-  line-height: 1.02;
-  color: #fff;
-  em { font-style: normal; background: linear-gradient(90deg, #ff3d57, #ff2e4a); -webkit-background-clip: text; background-clip: text; color: transparent; }
-}
-.ev-hero__sub { max-width: 30ch; color: #b9b1aa; font-size: 0.95rem; margin-bottom: 1.2rem; }
-.ev-hero__cta {
-  padding: 0.8rem 1.6rem;
-  border: 0;
-  border-radius: 25px 5px;
-  color: #fff;
-  font-weight: 800;
-  cursor: pointer;
-  background: linear-gradient(135deg, #ff3d57, #ff2e4a 60%, #d91e37);
-  box-shadow: 0 5px 0 #8f1021, 0 14px 26px rgba(255,46,74, 0.4);
-  &:active { transform: translateY(4px); box-shadow: 0 1px 0 #8f1021; }
-}
-.ev-hero__stage { position: relative; height: 240px; perspective: 800px; }
-.ev-orb {
-  position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #ffc9d0, #ff3d57 35%, #ff2e4a 62%, #5c0914);
-  box-shadow: 0 0 60px rgba(255,46,74, 0.7), 0 0 120px rgba(255,46,74, 0.35);
-  animation: ev-float 5s ease-in-out infinite;
-}
-.ev-ring {
-  position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 2px solid rgba(119,55,230, 0.65);
-  transform-style: preserve-3d;
-  &--a { width: 210px; height: 210px; margin: -105px 0 0 -105px; animation: ev-spin-a 9s linear infinite; }
-  &--b { width: 250px; height: 250px; margin: -125px 0 0 -125px; border-color: rgba(255,61,87, 0.55); animation: ev-spin-b 13s linear infinite; }
-  &--c { width: 170px; height: 170px; margin: -85px 0 0 -85px; border-style: dashed; animation: ev-spin-a 17s linear infinite reverse; }
-}
-.ev-spark { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #7737e6; box-shadow: 0 0 14px #7737e6; animation: ev-twinkle 2.4s ease-in-out infinite;
-  &--1 { left: 12%; top: 22%; } &--2 { right: 10%; top: 62%; animation-delay: 0.8s; background: #ff3d57; box-shadow: 0 0 14px #ff3d57; } &--3 { left: 30%; bottom: 8%; animation-delay: 1.5s; } }
-@keyframes ev-float { 50% { transform: translateY(-12px); } }
-@keyframes ev-spin-a { from { transform: rotateX(68deg) rotateZ(0); } to { transform: rotateX(68deg) rotateZ(360deg); } }
-@keyframes ev-spin-b { from { transform: rotateY(68deg) rotateZ(0); } to { transform: rotateY(68deg) rotateZ(-360deg); } }
-@keyframes ev-twinkle { 50% { opacity: 0.2; transform: scale(0.6); } }
-@media (max-width: 720px) {
-  .ev-hero { grid-template-columns: 1fr; padding: 1.4rem 1.1rem; margin: 8px; border-radius: 37px 7px; text-align: center; }
-  .ev-hero__sub { margin-inline: auto; }
-  .ev-hero__stage { order: -1; height: 190px; transform: scale(0.8); }
-}
-@media (prefers-reduced-motion: reduce) { .ev-orb, .ev-ring, .ev-spark { animation: none; } }
-
-
-/* ===== how it works ===== */
-.ev-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin:6px 16px 20px; position:relative; counter-reset:s;
-  &::before { content:""; position:absolute; left:8%; right:8%; top:26px; height:2px; background:repeating-linear-gradient(90deg,#a78bfa 0 8px,transparent 8px 16px); opacity:.55; } }
-.ev-step { position:relative; text-align:center; padding:0 10px;
-  i { display:flex; align-items:center; justify-content:center; width:52px; height:52px; margin:0 auto 10px; font:800 20px 'Space Grotesk',sans-serif; font-style:normal; color:#0b0a1f;
-    background:linear-gradient(135deg,#ff8a98,#ff5a6e); border-radius:20px 5px 20px 5px; box-shadow:0 5px 0 #8f2234, 0 12px 20px rgba(255,90,110,.25); }
-  b { display:block; font:700 15px 'Space Grotesk',sans-serif; color:#fff; }
-  span { display:block; margin-top:3px; font-size:12px; color:#b9b0d6; } }
-@media (max-width:640px){
-  .ev-steps { grid-template-columns:1fr 1fr; gap:18px 6px; &::before{display:none} } }
+.v-home { max-width: 1400px; margin: 0 auto; padding: 0 16px 40px; overflow-x: clip; }

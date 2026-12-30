@@ -16,7 +16,7 @@
 
   &:hover, &:focus-visible {
     transform: translateY(-8px) rotate(-1.2deg);
-    box-shadow: 0 16px 0 -4px rgba(0,0,0, 0.5), 0 30px 44px rgba(0,0,0, 0.6), 0 0 34px rgba(255,61,87, 0.35);
+    box-shadow: 0 16px 0 -4px rgba(0,0,0, 0.5), 0 30px 44px rgba(0,0,0, 0.6), 0 0 34px rgba(196, 26, 58, 0.35);
     outline: none;
   }
   &:active { transform: translateY(-2px) scale(0.98); }
@@ -25,7 +25,7 @@
 .ev-card__aura { position: absolute; inset: 0; opacity: 0.55; mix-blend-mode: screen; z-index: 0; }
 .ev-card__grain {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 9px), linear-gradient(180deg, rgba(0,0,0, 0) 45%, rgba(8,8,17, 0.85));
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 9px), linear-gradient(180deg, rgba(0,0,0, 0) 45%, rgba(22, 3, 6, 0.85));
 }
 
 .ev-card__stage { position: absolute; inset: 0 0 56px; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 14px; }
@@ -37,19 +37,19 @@
 .ev-card__bar {
   position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 3; height: 42px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 6px 0 14px;
-  border-radius: 25px 5px; background: rgba(8,8,17, 0.72); border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px; background: rgba(22, 3, 6, 0.72); border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.ev-card__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.ev-card__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0; text-transform: none; }
 .ev-card__play {
-  flex: 0 0 30px; height: 30px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff;
-  background: linear-gradient(135deg, #ff3d57, #ff2e4a); box-shadow: 0 3px 0 #8f1021;
-  &.is-live { background: linear-gradient(135deg, #b18af5, #5716c7); color: #04332e; box-shadow: 0 3px 0 #2e0b6b; }
+  flex: 0 0 30px; height: 30px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #3a0610;
+  background: linear-gradient(135deg, #f3e9e7, #f3e9e7); box-shadow: 0 3px 0 #6b0c1d;
+  &.is-live { background: linear-gradient(135deg, #f3e9e7, #e2d4d2); color: #3a0610; box-shadow: 0 3px 0 #620c1c; }
 }
 
-.ev-card__hot, .ev-card__bonus { position: absolute; z-index: 4; font-weight: 900; letter-spacing: 0.06em; }
-.ev-card__hot { top: 12px; left: 12px; padding: 3px 9px; font-size: 10px; color: #04332e; background: #7737e6; border-radius: 999px; box-shadow: 0 3px 0 #2e0b6b; }
-.ev-card__bonus { top: 0; right: 14px; padding: 12px 8px 9px; font-size: 11px; color: #fff; background: linear-gradient(180deg, #ff2e4a, #3217b8); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
+.ev-card__hot, .ev-card__bonus { position: absolute; z-index: 4; font-weight: 900; letter-spacing: 0; }
+.ev-card__hot { top: 12px; left: 12px; padding: 3px 9px; font-size: 10px; color: #3a0610; background: #f3e9e7; border-radius: 999px; box-shadow: 0 3px 0 #620c1c; }
+.ev-card__bonus { top: 0; right: 14px; padding: 12px 8px 9px; font-size: 11px; color: #3a0610; background: linear-gradient(180deg, #f3e9e7, #e2d4d2); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
 
 @media (max-width: 640px) {
   .ev-card__body { max-width: 160px; border-radius: 20px 20px 20px 5px; }

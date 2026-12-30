@@ -4,9 +4,9 @@
 <div class="wallet-page">
   <div class="page-title-section">
     <h1
-      class="page-title text-2xl md:text-3xl font-black text-white tracking-tight uppercase italic"
+      class="page-title text-2xl md:text-3xl font-black text-white tracking-tight "
     >
-      WALLET <span class="title-italic">HISTORY</span>
+      Wallet <span class="title-italic">History</span>
     </h1>
     <!-- <p class="page-subtitle">FUNDS · DEPOSITS · WITHDRAWALS · HISTORY</p> -->
   </div>
@@ -17,19 +17,19 @@
       <div class="card-top-row">
         <div class="card-label">
           <span class="label-dot dot-green"></span>
-          <span class="label-text">MAIN WALLET</span>
+          <span class="label-text">Main wallet</span>
         </div>
-        <span class="badge badge-green">ACTIVE</span>
+        <span class="badge badge-green">Active</span>
       </div>
       <div class="card-balance">
         <span class="balance-value"
           >${{ showBalance ? integerBalance : "0.00" }}</span
         >
       </div>
-      <p class="card-sublabel">AVAILABLE BALANCE</p>
+      <p class="card-sublabel">Available balance</p>
       <div class="card-buttons">
         <button class="btn-deposit" (click)="openAddBalanceModal()">
-          <span class="btn-icon">+</span> DEPOSIT
+          <span class="btn-icon">+</span> Deposit
         </button>
         <button class="btn-withdraw" (click)="openWithdrawBalanceModal()">
           <span class="btn-icon"
@@ -46,7 +46,7 @@
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline></svg
           ></span>
-          WITHDRAW
+          Withdraw
         </button>
       </div>
     </div>
@@ -54,23 +54,23 @@
     <div class="wallet-card card-bonus">
       <div class="card-top-row">
         <div class="card-label">
-          <span class="bonus-icon">🎁</span>
-          <span class="label-text">BONUS WALLET</span>
+          
+          <span class="label-text">Bonus wallet</span>
         </div>
-        <span class="badge badge-bonus">BONUS ACTIVE</span>
+        <span class="badge badge-bonus">Bonus active</span>
       </div>
       <div class="card-balance">
         <span class="balance-value balance-bonus"
           >${{ showBalance ? integerBonusBalance : "0.00" }}</span
         >
       </div>
-      <p class="card-sublabel">BONUS BALANCE</p>
+      <p class="card-sublabel">Bonus balance</p>
       <button
         class="btn-move-bonus"
         [disabled]="totalBonusBalance <= 0"
         (click)="openMoveToWalletModal()"
       >
-        <span class="btn-icon">⇄</span> MOVE TO WALLET
+        <span class="btn-icon">⇄</span> Move to wallet
       </button>
     </div>
   </div>
@@ -83,7 +83,7 @@
         [class.tab-selected]="selectedTab === 'current'"
         (click)="selectedTab = 'current'"
       >
-        CURRENT WALLET
+        Current wallet
       </button>
 
       <div class="tab-filters">
@@ -157,13 +157,13 @@
     <!-- ✅ UPDATED: 8-column header -->
     <div class="table-head">
       <div class="col col-sr">SR</div>
-      <div class="col col-type">TYPE</div>
-      <div class="col col-request">REQUEST TYPE</div>
-      <div class="col col-amount">AMOUNT</div>
-      <div class="col col-bonus">BONUS</div>
-      <div class="col col-status">STATUS</div>
-      <div class="col col-order-id">TRANSACTION ID</div>
-      <div class="col col-date">DATE & TIME</div>
+      <div class="col col-type">Type</div>
+      <div class="col col-request">Request type</div>
+      <div class="col col-amount">Amount</div>
+      <div class="col col-bonus">Bonus</div>
+      <div class="col col-status">Status</div>
+      <div class="col col-order-id">Transaction ID</div>
+      <div class="col col-date">Date & time</div>
     </div>
 
     <div
@@ -197,7 +197,7 @@
             [class.req-balance]="transaction.typesofRequest?.toLowerCase() === 'balance'"
             [class.req-bonus]="transaction.typesofRequest?.toLowerCase() === 'bonus'"
           >
-            {{ transaction.typesofRequest | uppercase }}
+            {{ transaction.typesofRequest | titlecase }}
           </span>
         </div>
 
@@ -231,7 +231,7 @@
             (click)="openRevertModal(transaction)"
             class="btn-revert-row"
           >
-            <i class="fa-solid fa-rotate-left"></i> REVERT
+            <i class="fa-solid fa-rotate-left"></i> Revert
           </button>
         </div>
 
@@ -260,7 +260,7 @@
             [class.sts-approved]="transaction.status === 'Approved'"
             [class.sts-decline]="transaction.status === 'Decline'"
           >
-            <span class="sts-dot"></span> {{ transaction.status | uppercase }}
+            <span class="sts-dot"></span> {{ transaction.status | titlecase }}
           </span>
           <button
             *ngIf="
@@ -271,7 +271,7 @@
             (click)="openRejectionModal(transaction)"
             class="btn-cancel-row"
           >
-            <i class="fa-solid fa-circle-xmark"></i> CANCEL
+            <i class="fa-solid fa-circle-xmark"></i> Cancel
           </button>
           <span class="relative" *ngIf="transaction.status === 'Decline'">
             <fa-icon [icon]="infoIcon" class="hover-icon"></fa-icon>
@@ -303,7 +303,7 @@
 
     <div class="pagination-bar">
       <span class="pagination-info"
-        >SHOWING {{ filteredTransactions.length }} - PAGE
+        >Showing {{ filteredTransactions.length }} - page
         {{ currentPage }}</span
       >
       <!-- <button
@@ -396,7 +396,7 @@
 <!-- ==================== MOBILE LAYOUT ==================== -->
 <div class="wallet-page mobile-only">
   <div class="page-title-section">
-    <h1 class="page-title">WALLET <span class="title-italic">HISTORY</span></h1>
+    <h1 class="page-title">Wallet <span class="title-italic">History</span></h1>
     <!-- <p class="page-subtitle">FUNDS · DEPOSITS · WITHDRAWALS · HISTORY</p> -->
   </div>
 
@@ -405,19 +405,19 @@
       <div class="card-top-row">
         <div class="card-label">
           <span class="label-dot dot-green"></span>
-          <span class="label-text">MAIN WALLET</span>
+          <span class="label-text">Main wallet</span>
         </div>
-        <span class="badge badge-green">ACTIVE</span>
+        <span class="badge badge-green">Active</span>
       </div>
       <div class="card-balance">
         <span class="balance-value"
           >${{ showBalance ? integerBalance : "0.00" }}</span
         >
       </div>
-      <p class="card-sublabel">AVAILABLE BALANCE</p>
+      <p class="card-sublabel">Available balance</p>
       <div class="card-buttons">
         <button class="btn-deposit" (click)="openAddBalanceModal()">
-          <span class="btn-icon">+</span> DEPOSIT
+          <span class="btn-icon">+</span> Deposit
         </button>
         <button class="btn-withdraw" (click)="openWithdrawBalanceModal()">
           <span class="btn-icon"
@@ -434,7 +434,7 @@
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline></svg
           ></span>
-          WITHDRAW
+          Withdraw
         </button>
       </div>
     </div>
@@ -442,23 +442,23 @@
     <div class="wallet-card card-bonus">
       <div class="card-top-row">
         <div class="card-label">
-          <span class="bonus-icon">🎁</span>
-          <span class="label-text">BONUS WALLET</span>
+          
+          <span class="label-text">Bonus wallet</span>
         </div>
-        <span class="badge badge-bonus">BONUS ACTIVE</span>
+        <span class="badge badge-bonus">Bonus active</span>
       </div>
       <div class="card-balance">
         <span class="balance-value balance-bonus"
           >${{ showBalance ? integerBonusBalance : "0.00" }}</span
         >
       </div>
-      <p class="card-sublabel">BONUS BALANCE</p>
+      <p class="card-sublabel">Bonus balance</p>
       <button
         class="btn-move-bonus"
         [disabled]="totalBonusBalance <= 0"
         (click)="openMoveToWalletModal()"
       >
-        <span class="btn-icon">⇄</span> MOVE TO WALLET
+        <span class="btn-icon">⇄</span> Move to wallet
       </button>
     </div>
   </div>
@@ -470,7 +470,7 @@
         [class.tab-selected]="selectedTab === 'current'"
         (click)="selectedTab = 'current'"
       >
-        CURRENT WALLET
+        Current wallet
       </button>
 
       <div class="tab-filters">
@@ -566,7 +566,7 @@
               <span class="req-tag req-tag--mobile"
                 [class.req-balance]="tx.typesofRequest?.toLowerCase() === 'balance'"
                 [class.req-bonus]="tx.typesofRequest?.toLowerCase() === 'bonus'"
-              >{{ tx.typesofRequest | uppercase }}</span>
+              >{{ tx.typesofRequest | titlecase }}</span>
             </span>
             <span class="mobile-tx-time">{{ tx.time | localTime }}</span>
           </div>
@@ -582,14 +582,14 @@
             }}
           </span>
           <span class="status-tag sts-pending" *ngIf="tx.status === 'Pending'"
-            ><span class="sts-dot"></span> {{ tx.status | uppercase }}</span
+            ><span class="sts-dot"></span> {{ tx.status | titlecase }}</span
           >
           <button
             *ngIf="tx.source === 'Bonus_Wallet_Transfer' && tx.isRevertable"
             (click)="openRevertModal(tx)"
             class="btn-revert-row"
           >
-            <i class="fa-solid fa-rotate-left"></i> REVERT
+            <i class="fa-solid fa-rotate-left"></i> Revert
           </button>
         </div>
       </div>
@@ -601,7 +601,7 @@
     </ng-template>
     <div class="pagination-bar">
       <span class="pagination-info"
-        >SHOWING {{ filteredTransactions.length }} - PAGE
+        >Showing {{ filteredTransactions.length }} - page
         {{ currentPage }}</span
       >
       <!-- <button
@@ -847,7 +847,7 @@
             <h2 class="withdraw-title">Withdraw</h2>
             <div class="withdraw-balance-line">
               <span
-                >BALANCE: <strong>${{ integerBalance }}</strong></span
+                >Balance: <strong>${{ integerBalance }}</strong></span
               >
               <!-- <span class="withdraw-limit"
                 >LIMIT: <strong>${{ withdrawLimit }}</strong></span
@@ -898,7 +898,7 @@
           </div>
         </div> -->
 
-        <div class="withdraw-section-label">SELECT WITHDRAWAL METHOD</div>
+        <div class="withdraw-section-label">Select withdrawal method</div>
         <div class="withdraw-method-list">
           @for (method of withdrawPaymentMethods; track method.id) {
             @if (method.isActive) {
@@ -962,10 +962,10 @@
             </h2>
             <div class="withdraw-balance-line">
               <span
-                >BALANCE: <strong>${{ integerBalance }}</strong></span
+                >Balance: <strong>${{ integerBalance }}</strong></span
               >
               <span *ngIf="platformFeePercentage > 0" class="withdraw-fee"
-                >PLATFORM FEE: <strong>{{ platformFeePercentage }}%</strong></span
+                >Platform fee: <strong>{{ platformFeePercentage }}%</strong></span
               >
               <!-- <span class="withdraw-limit"
                 >LIMIT: <strong>${{ withdrawLimit }}</strong></span
@@ -992,7 +992,7 @@
       <div class="withdraw-body">
         <div class="withdraw-field">
           <label class="withdraw-label"
-            >AMOUNT (USD) <span class="withdraw-required">*</span></label
+            >Amount (USD) <span class="withdraw-required">*</span></label
           >
           <div class="withdraw-amount-input">
             <span class="amount-dollar">$</span>
@@ -1034,7 +1034,7 @@
 
         <ng-container *ngIf="!isTaggedMethod">
           <div class="withdraw-field">
-            <label class="withdraw-label"> EMAIL / ACCOUNT TITLE </label>
+            <label class="withdraw-label"> Email / account title </label>
             <input
               type="text"
               [(ngModel)]="accountInfo"
@@ -1048,7 +1048,7 @@
           </div>
 
           <div class="withdraw-field">
-            <label class="withdraw-label">ACCOUNT NAME</label>
+            <label class="withdraw-label">Account name</label>
             <input
               type="text"
               [(ngModel)]="Customertag"
@@ -1064,7 +1064,7 @@
 
         <div class="withdraw-field">
           <label class="withdraw-label"
-            >QR CODE <span class="withdraw-optional">(optional)</span></label
+            >Qr code <span class="withdraw-optional">(optional)</span></label
           >
           <div class="withdraw-file-drop">
             <input
@@ -1126,7 +1126,7 @@
           [disabled]="hasWithdrawEmailError"
           (click)="createWithdrawRequest()"
         >
-          <fa-icon [icon]="faCheck"></fa-icon> SUBMIT WITHDRAWAL
+          <fa-icon [icon]="faCheck"></fa-icon> Submit withdrawal
         </button>
       </div>
     </div>
@@ -1186,7 +1186,7 @@
   <div class="move-box modal slide-up" (click)="$event.stopPropagation()">
     <div class="move-head">
       <h3 class="move-title">
-        <span class="move-title-icon">🎁</span> Move Bonus to Wallet
+         Move Bonus to Wallet
       </h3>
       <button class="modal-x" (click)="closeMoveToWalletModal()">
         <i class="fa-solid fa-xmark text-xl"></i>
@@ -1243,7 +1243,7 @@
   <div class="move-box modal slide-up" (click)="$event.stopPropagation()">
     <div class="move-head">
       <h3 class="move-title">
-        <span class="move-title-icon">🎁</span> Confirm Move to Wallet
+         Confirm Move to Wallet
       </h3>
       <button class="modal-x" (click)="closeMoveToWalletConfirmModal()">
         <i class="fa-solid fa-xmark text-xl"></i>

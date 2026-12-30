@@ -48,7 +48,7 @@
         type="date"
         [(ngModel)]="startDate"
         (ngModelChange)="onStartDateChange($event)"
-        class="w-full border border-[#2ee4e8] text-[#2ee4e8] bg-transparent rounded-tr-none rounded-br-none rounded-tl-lg rounded-bl-lg py-2 px-3 outline-none"
+        class="w-full border border-[#e9d9d6] text-[#f4cdc7] bg-transparent rounded-tr-none rounded-br-none rounded-tl-lg rounded-bl-lg py-2 px-3 outline-none"
       />
 
       <input
@@ -56,12 +56,12 @@
         [(ngModel)]="endDate"
         [min]="startDate || null"
         (ngModelChange)="GetAllGames(true)"
-        class="w-full border border-[#2ee4e8] text-[#2ee4e8] bg-transparent rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none py-2 px-3 outline-none"
+        class="w-full border border-[#e9d9d6] text-[#f4cdc7] bg-transparent rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none py-2 px-3 outline-none"
       />
     </div>
     <button
       (click)="resetDates()"
-      class="w-full border border-[#2ee4e8] text-[#2ee4e8] hover:[background:linear-gradient(0deg,#19E4E0_0%,#0E7E7C_100%)] hover:text-black rounded-lg py-2"
+      class="w-full border border-[#e9d9d6] text-[#f4cdc7] hover:bg-[#e6d8d8] hover:text-black rounded-lg py-2"
     >
       Reset
     </button>
@@ -84,7 +84,7 @@
         type="text"
         placeholder="Search..."
         [(ngModel)]="searchTerm"
-        class="w-full bg-transparent text-white border border-[#2ee4e8] rounded-tl-lg rounded-bl-lg rounded-tr-none rounded-br-none py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+        class="w-full bg-transparent text-white border border-[#e9d9d6] rounded-tl-lg rounded-bl-lg rounded-tr-none rounded-br-none py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400"
       />
       <svg
         class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2"
@@ -102,7 +102,7 @@
     </div>
     <button
       (click)="GetAllGames(true)"
-      class="text-black px-4 py-2.5 rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none font-semibold [background:linear-gradient(0deg,#19E4E0_0%,#0E7E7C_100%)]"
+      class="text-black px-4 py-2.5 rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none font-semibold bg-[#f3e9e7]"
     >
       Search
     </button>
@@ -115,14 +115,14 @@
       <div class="flex w-full">
         <button
           type="button"
-          class="bg-transparent border border-[#2ee4e8] text-[#2ee4e8] text-sm px-3 py-2 rounded-tl-lg rounded-bl-lg"
+          class="bg-transparent border border-[#e9d9d6] text-[#f4cdc7] text-sm px-3 py-2 rounded-tl-lg rounded-bl-lg"
           (click)="dropdownOpen = !dropdownOpen"
         >
           ▼
         </button>
         <button
           type="button"
-          class="bg-transparent text-white text-left border border-[#2ee4e8] text-sm px-4 py-2 w-full rounded-none"
+          class="bg-transparent text-white text-left border border-[#e9d9d6] text-sm px-4 py-2 w-full rounded-none"
           (click)="dropdownOpen = !dropdownOpen"
         >
           {{ activeTab }}
@@ -131,12 +131,12 @@
 
       <ul
         *ngIf="dropdownOpen"
-        class="absolute mt-1 bg-gray-800 text-white border border-[#2ee4e8] shadow-lg rounded-md w-full z-10"
+        class="absolute mt-1 bg-[#2a050d] text-white border border-[#e9d9d6] shadow-lg rounded-md w-full z-10"
       >
         <li *ngFor="let tab of tabs">
           <a
             href="#"
-            class="block px-4 py-2 hover:bg-cyan-600 cursor-pointer capitalize"
+            class="block px-4 py-2 hover:bg-[#5c0a1b] cursor-pointer capitalize"
             (click)="selectFilter(tab, $event)"
           >
             {{ tab }}
@@ -148,7 +148,7 @@
     <!-- Redeem Button -->
     <button
       (click)="openModal()"
-      class="flex items-center justify-center gap-1 w-[50%] px-2 py-2 border-none rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none font-semibold text-black [background:linear-gradient(0deg,#19E4E0_0%,#0E7E7C_100%)]"
+      class="flex items-center justify-center gap-1 w-[50%] px-2 py-2 border-none rounded-tr-lg rounded-br-lg rounded-tl-none rounded-bl-none font-semibold text-black bg-[#f3e9e7]"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -244,7 +244,7 @@
   >
     <div
       *ngFor="let game of filteredGames; let i = index"
-      class="grid grid-cols-10 items-center px-4 py-3 bg-[#3b3e4c] rounded-md mr-1"
+      class="grid grid-cols-10 items-center px-4 py-3 bg-[#4e1e27] rounded-md mr-1"
     >
       <div class="text-gray-300">{{ i + 1 }}</div>
       <div class="text-gray-300">{{ game.Id }}</div>
@@ -332,7 +332,7 @@
       <div class="space-y-4">
         <div *ngFor="let rule of redeemRules; let i = index" class="flex gap-3">
           <div
-            class="flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-r from-cyan-400 to-teal-600 flex items-center justify-center text-white text-sm font-semibold"
+            class="flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-r from-[#f3e9e7] to-[#e6d8d8] flex items-center justify-center text-white text-sm font-semibold"
           >
             {{ i + 1 }}
           </div>

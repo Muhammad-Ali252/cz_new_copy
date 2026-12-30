@@ -1,4 +1,5 @@
-﻿import { isPlatformBrowser } from '@angular/common';
+import { VaultGateComponent } from './components/vault-gate/vault-gate.component';
+import { isPlatformBrowser } from '@angular/common';
 
 import {
   FormGroup,
@@ -64,6 +65,7 @@ declare var gtag: Function;
   selector: 'app-root',
   standalone: true,
   imports: [
+    VaultGateComponent,
     RouterOutlet,
     CommonModule,
     HeaderComponent,

@@ -1,282 +1,90 @@
-<!-- Tab Navigation Component -->
-<!-- <app-tab-navigation *ngIf="isToken && isDashboardPage" [activeTab]="selectedMainTab" [tabs]="displayMainTabs"
-  (tabChange)="onTabChange($event)">
-</app-tab-navigation> -->
-
-<!-- <div *ngIf="isToken && isDashboardPage" class="flex justify-end w-full pt-4 pr-4">
-  <div class="flex w-full max-w-xs">
-    <div class="relative flex-1">
-      <input type="text" placeholder="Search..." [(ngModel)]="searchTerm" (input)="onSearch()"
-        class="w-full bg-transparent text-white border border-[#722ee8] rounded-lg py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
-      <svg class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none"
-        stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-      </svg>
-    </div>
-  </div>
-</div> -->
-
-<!-- MINI GAMES SLIDER -->
-<!-- <section
-  class="game-slider-section"
-  *ngIf="displayedGames.length"
-  (mouseenter)="pauseAutoSlide()"
-  (mouseleave)="resumeAutoSlide()"
-  (touchstart)="pauseAutoSlide()"
-  (touchend)="resumeAutoSlide()"
->
-  <div class="relative game-slider-wrap px-1 sm:px-0">
-    <button
-      type="button"
-      class="game-slider-arrow game-slider-arrow-left"
-      (click)="miniSliderTrack.scrollBy({ left: -320, behavior: 'smooth' })"
-      aria-label="Scroll left"
-    >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
-      </svg>
-    </button>
-
-    <div class="game-slider-track" #miniSliderTrack>
-      <div
-        *ngFor="let game of sliderGames; let i = index"
-        class="game-slider-item"
-      >
-        <div
-          (click)="OnPlayNow(game)"
-          class="group relative w-full rounded-[14px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] game-card-tilt game-slider-card"
-        >
-          <div
-            class="absolute inset-0 rounded-[14px] p-[1.5px] game-card-frame"
-            [ngStyle]="{
-              background:
-                'linear-gradient(155deg, rgba(255,255,255,.55) 0%,' +
-                game.bgclr +
-                ' 16%, rgba(11,10,24,.92) 55%,' +
-                game.color3 +
-                ' 86%, rgba(255,255,255,.2) 100%)',
-            }"
-          >
-            <div
-              class="relative w-full h-full rounded-[12px] overflow-hidden bg-[#0a0916] game-card-inner"
-            >
-              <div
-                class="absolute inset-0"
-                [ngStyle]="{
-                  background:
-                    'linear-gradient(160deg,' +
-                    game.bgclr +
-                    ' 0%,' +
-                    game.color2 +
-                    ' 42%,' +
-                    game.color3 +
-                    ' 88%)',
-                }"
-              ></div>
-
-              <div class="absolute inset-0 game-card-glare"></div>
-              <div class="absolute inset-0 game-card-shine"></div>
-
-              <div
-                *ngIf="game.isHot"
-                class="absolute top-0 left-0 z-30 w-[42px] h-[42px] overflow-hidden"
-              >
-                <div
-                  class="absolute -left-[17px] top-[4px] w-[58px] text-center -rotate-45 bg-[#5031ed] text-white text-[7px] font-extrabold py-[1px] border-y border-white/30 tracking-wide"
-                >
-                  HOT
-                </div>
-              </div>
-
-              <div class="relative z-20 h-full flex items-center justify-center">
-                <app-auto-transparent-img *ngIf="isWideLogo(game.image); else gcLogo1" [src]="game.image" [alt]="game.name" imgClass="max-w-[80%] max-h-[80%] object-contain transition-all duration-500 game-card-logo"></app-auto-transparent-img>
-                <ng-template #gcLogo1>
-                  <img
-                    [src]="game.image"
-                    [alt]="game.name"
-                    class="max-w-[80%] max-h-[80%] object-contain transition-all duration-500 game-card-logo"
-                  />
-                </ng-template>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <button
-      type="button"
-      class="game-slider-arrow game-slider-arrow-right"
-      (click)="miniSliderTrack.scrollBy({ left: 320, behavior: 'smooth' })"
-      aria-label="Scroll right"
-    >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
-      </svg>
-    </button>
-  </div>
-</section> -->
-
-<ng-template #gameCardTpl let-game let-pos="pos">
-  <div class="game-card-wrapper ev-card">
-    <div
-      class="ev-card__body"
-      role="button"
-      tabindex="0"
-      [attr.aria-label]="'Play ' + game.name"
-      (click)="playGame(game)"
-      (keydown.enter)="playGame(game)"
-      [ngStyle]="{ background: 'linear-gradient(160deg,' + game.bgclr + ' 0%,' + game.color2 + ' 45%,' + game.color3 + ' 100%)' }"
-    >
-      <div class="ev-card__aura" [ngStyle]="{ background: 'radial-gradient(circle at 50% 35%,' + game.bgclr + '88, transparent 70%)' }"></div>
-      <div class="ev-card__grain"></div>
-      <span *ngIf="game.isHot" class="ev-card__hot">HOT</span>
-      <span *ngIf="game?.bonus" class="ev-card__bonus">+{{ game.bonus }}%</span>
-      <div class="ev-card__stage">
-        <app-auto-transparent-img *ngIf="isWideLogo(game.image); else evLogoMain" [src]="game.image" [alt]="game.name" imgClass="ev-card__art"></app-auto-transparent-img>
-        <ng-template #evLogoMain>
-          <img
-            [attr.loading]="pos !== undefined && pos < 6 ? null : 'lazy'"
-            [attr.fetchpriority]="pos !== undefined && pos < 3 ? 'high' : null"
-            [src]="game.image"
-            [alt]="game.name"
-            decoding="async"
-            class="ev-card__art"
-          />
-        </ng-template>
-      </div>
-      <div class="ev-card__bar">
-        <span class="ev-card__name">{{ game.name === "Juwa2" ? "Juwa2.0" : game.name }}</span>
-        <button
-          *ngIf="game.buttonText != ''"
-          type="button"
-          class="ev-card__play"
-          [class.is-live]="game.buttonText === 'Play Now'"
-          [attr.aria-label]="'Play ' + game.name"
-          (click)="playGame(game); $event.stopPropagation()"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M8 5v14l11-7z" /></svg>
-        </button>
-      </div>
-    </div>
-  </div>
+<!-- One enamel plaque per game. The colour comes from the game itself (bgclr). -->
+<ng-template #plaqueTpl let-game let-i="i">
+  <button type="button" class="v-game" [class.v-game--wide]="i % 7 === 0" [attr.aria-label]="'Play ' + game.name" (click)="playGame(game)">
+    <span class="v-game__plaque v-enamel v-rim v-p{{ i % 4 }}" [class.v-game__plaque--drop]="i % 2 === 0" [style.--game]="game.bgclr">
+        <app-auto-transparent-img *ngIf="isWideLogo(game.image); else artMain" [src]="game.image" [alt]="game.name" imgClass="v-art"></app-auto-transparent-img>
+        <ng-template #artMain><img [src]="game.image" [alt]="game.name" [attr.loading]="i < 4 ? null : 'lazy'" decoding="async" class="v-art" /></ng-template>
+      <span *ngIf="game.isHot" class="v-tag">Hot</span>
+      <span *ngIf="game?.bonus" class="v-tag v-tag--bonus">+{{ game.bonus }}%</span>
+    </span>
+    <span class="v-game__name">{{ game.name === "Juwa2" ? "Juwa2.0" : game.name }}</span>
+  </button>
 </ng-template>
 
-<div class="ev-chapter"><i>01</i><span>Spotlight</span></div>
-<section class="ev-spot">
-  <button type="button" class="ev-spot__nav ev-spot__nav--l" aria-label="Previous" (click)="spotTrack.scrollBy({ left: -280, behavior: 'smooth' })">‹</button>
-  <div class="ev-spot__track" #spotTrack>
-    <div class="ev-spot__item" *ngFor="let game of (hotGames.length ? hotGames : displayedGames).slice(0, 10); let i = index">
-      <ng-container *ngTemplateOutlet="gameCardTpl; context: { $implicit: game, pos: i }"></ng-container>
+<!-- ===== Vault dial ===== -->
+<section class="v-stage" *ngIf="dialCurrent as cur" aria-label="Pick a game">
+  <div class="v-stage__copy">
+    <h1 *ngIf="!isToken" class="v-stage__lead">Turn the dial, open a game</h1>
+    <div class="v-stage__pick">
+      <button type="button" class="v-round" (click)="dialTurn(-1)" aria-label="Previous game">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <h2 class="v-stage__name" aria-live="polite">{{ cur.name === "Juwa2" ? "Juwa2.0" : cur.name }}</h2>
+      <button type="button" class="v-round" (click)="dialTurn(1)" aria-label="Next game">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
     </div>
+    <button type="button" class="v-play v-pearl" (click)="playGame(cur)">Play now</button>
   </div>
-  <button type="button" class="ev-spot__nav ev-spot__nav--r" aria-label="Next" (click)="spotTrack.scrollBy({ left: 280, behavior: 'smooth' })">›</button>
-</section>
 
-<div class="ev-chapter"><i>02</i><span>All games</span></div>
-<div
-  id="games-scroll-id"
-  class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4"
->
-  <ng-container *ngFor="let game of displayedGames; let i = index">
-    <ng-container
-      *ngTemplateOutlet="gameCardTpl; context: { $implicit: game, pos: i }"
-    ></ng-container>
-  </ng-container>
-</div>
-
-<!-- instant games cards  -->
-
-<div class="mb-2 " id="quick-scrolling-id">
-  <div class="ev-chapter"><i>03</i><span>Instant</span><b>stories</b></div>
-  <div
-    class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4">
-    <div *ngFor="let game of displayedQuickGames; let i = index" class="quick-game-card-wrapper relative">
-        <div
-          class="ev-quick"
-          role="button"
-          tabindex="0"
-          [attr.aria-label]="'Play ' + game.name"
-          (click)="redirectTo(game)"
-          (keydown.enter)="redirectTo(game)"
-        >
-          <div class="ev-quick__tile" [ngStyle]="{ background: 'radial-gradient(circle at 30% 20%,' + game.bgclr + ',' + game.color2 + ' 55%,' + game.color3 + ')' }">
-            <span *ngIf="game.isHot" class="ev-quick__hot">HOT</span>
-            <span *ngIf="game?.bonus" class="ev-quick__bonus">{{ game.bonus }}%</span>
-            <app-auto-transparent-img *ngIf="isWideLogo(game.image); else evLogoQuick" [src]="game.image" [alt]="game.name" imgClass="ev-quick__art"></app-auto-transparent-img>
-            <ng-template #evLogoQuick>
-              <img [src]="game.image" [alt]="game.name" loading="lazy" decoding="async" class="ev-quick__art" />
-            </ng-template>
-          </div>
-          <div class="ev-quick__meta">
-            <span class="ev-quick__name">{{ game.name }}</span>
-            <span *ngIf="!isMobile() && game.buttonText != ''" class="ev-quick__cta">{{ game.buttonText }} →</span>
-          </div>
-        </div>
-      </div>
-  </div>
-</div>
-
-<!-- HOT GAMES: every HOT-tagged game from Games + Instant Games (they also stay in their own sections) -->
-<div *ngIf="hotGames.length" id="hot-games-section" class="scroll-mt-24 mt-6">
-  <div class="ev-chapter"><i>04</i><span>Hot</span><b>right now</b></div>
-  <div
-    class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-6 3xl:grid-cols-8 gap-2 sm:gap-3 lg:gap-1 2xl:gap-1 mx-auto text-center px-1 sm:px-0 py-2 sm:pb-4"
-  >
-    <ng-container *ngFor="let game of hotGames">
-      <ng-container
-        *ngTemplateOutlet="gameCardTpl; context: { $implicit: game }"
-      ></ng-container>
-    </ng-container>
-  </div>
-</div>
-
-<div class="mt-6" id="spin-scrolling-id">
-  <app-spinner [requireLogin]="!isToken"></app-spinner>
-</div>
-
-<!-- <div class="mb-10">
-  <app-tab-navigation *ngIf="isToken && isDashboardPage" [activeTab]="lotteryTab[0].value" [tabs]="lotteryTab"
-    (tabChange)="onTabChange($event)">
-  </app-tab-navigation>
-</div>
-
-<div>
-  <app-cmax-games *ngIf="!isDashboardPage" id="gameScrollSection"></app-cmax-games>
-  <app-on-boarding-steps *ngIf="!isDashboardPage"></app-on-boarding-steps>
-  <app-spin *ngIf="!isDashboardPage" id="spinnerScrollSection"></app-spin>
-  <app-about-us *ngIf="!isDashboardPage" id="aboutScrollSection"></app-about-us>
-  <app-lottery-cards id="lottriesScrollSection"></app-lottery-cards>
-  <app-lottery-landing *ngIf="!isDashboardPage"></app-lottery-landing>
-</div>
-
-<div class="mb-10">
-  <app-tab-navigation *ngIf="isDashboardPage" [activeTab]="ScratchTab[0].value" [tabs]="ScratchTab"
-    (tabChange)="onTabChange($event)">
-  </app-tab-navigation>
-</div>
-
-<div>
-  (customer video reviews: hidden by itself when there are no active reviews)
-  <app-video-showcase *ngIf="!isDashboardPage" id="reviewsScrollSection"></app-video-showcase>
-  <app-join-community *ngIf="!isDashboardPage"></app-join-community>
-
-  <app-sectrech-card-list id="scratchScrollSection" [isHomePage]="router.url == '/' ? true : false">
-  </app-sectrech-card-list>
-
-  <div *ngIf="isDashboardPage" class="flex justify-center mt-8 mb-6 w-full col-span-full">
-    <button (click)="toggleShowAllScratch()"
-      class="px-6 py-2 --button text-black font-semibold rounded-lg shadow-md hover:opacity-90 transition">
-      Show All
+  <div class="v-dial" [class.is-dragging]="dialDragging"
+    (pointerdown)="dialDown($event)" (pointermove)="dialMove($event)" (pointerup)="dialUp()" (pointercancel)="dialUp()">
+    <img class="v-dial__face" src="/vault/dial.webp" alt="" draggable="false" />
+    <div class="v-dial__sheen" [style.transform]="'rotate(' + (20 - dialRot * 0.6) + 'deg)'"></div>
+    <button *ngFor="let g of dialGames; let i = index" type="button" class="v-dial__sat v-enamel v-p{{ i % 4 }}"
+      [class.is-on]="i === dialIndex" [style.--game]="g.bgclr" [style.transform]="dialTransform(i)"
+      [attr.aria-label]="g.name" [attr.aria-pressed]="i === dialIndex" (click)="dialPick(i)">
+      <img [src]="g.image" alt="" decoding="async" draggable="false" />
+    </button>
+    <button type="button" class="v-dial__core v-enamel v-p{{ dialIndex % 4 }}" [style.--game]="cur.bgclr"
+      [attr.aria-label]="'Play ' + cur.name" (click)="dialPlay()">
+      <img [src]="cur.image" alt="" decoding="async" draggable="false" />
     </button>
   </div>
-</div>
+</section>
 
-<div class="mt-10">
-  <app-tab-navigation *ngIf="isDashboardPage" [activeTab]="SpinnerTab[0].value" [tabs]="SpinnerTab"
-    (tabChange)="onTabChange($event)">
-  </app-tab-navigation>
-  <app-spinner id="spin-scrolling-id" *ngIf="!isLandingPage" [showHeaderSection]="false"></app-spinner>
-</div> -->
-<!-- <app-spin *ngIf="!isDashboardPage" ></app-spin> -->
+<!-- offers and winners are placed here by the page -->
+<ng-content></ng-content>
+
+<button type="button" class="v-spin v-rim" (click)="scrollToSpin()">
+  <img src="/vault/wheel.webp" alt="" loading="lazy" />
+  <span class="v-spin__title">Spin and win</span>
+  <span>Try the wheel</span>
+</button>
+
+<section id="games-scroll-id" class="v-section">
+  <h2 class="v-section__title">All games</h2>
+  <div class="v-grid">
+    <ng-container *ngFor="let game of displayedGames; let i = index">
+      <ng-container *ngTemplateOutlet="plaqueTpl; context: { $implicit: game, i: i }"></ng-container>
+    </ng-container>
+  </div>
+</section>
+
+<section class="v-section" id="quick-scrolling-id" *ngIf="displayedQuickGames.length">
+  <h2 class="v-section__title">Instant games</h2>
+  <div class="v-row">
+    <button *ngFor="let game of displayedQuickGames; let i = index" type="button" class="v-medal" [attr.aria-label]="'Play ' + game.name" (click)="redirectTo(game)">
+      <span class="v-medal__face v-enamel v-rim v-p{{ i % 4 }}" [style.--game]="game.bgclr">
+        <app-auto-transparent-img *ngIf="isWideLogo(game.image); else artQuick" [src]="game.image" [alt]="game.name" imgClass="v-art"></app-auto-transparent-img>
+        <ng-template #artQuick><img [src]="game.image" [alt]="game.name" loading="lazy" decoding="async" class="v-art" /></ng-template>
+        <span *ngIf="game?.bonus" class="v-tag v-tag--bonus">+{{ game.bonus }}%</span>
+      </span>
+      <span class="v-medal__name">{{ game.name }}</span>
+    </button>
+  </div>
+</section>
+
+<!-- Hot games: every HOT-tagged game (they also stay in their own sections) -->
+<section *ngIf="hotGames.length" id="hot-games-section" class="v-section">
+  <h2 class="v-section__title">Hot right now</h2>
+  <div class="v-row v-row--plaques">
+    <ng-container *ngFor="let game of hotGames; let i = index">
+      <ng-container *ngTemplateOutlet="plaqueTpl; context: { $implicit: game, i: i }"></ng-container>
+    </ng-container>
+  </div>
+</section>
+
+<div class="v-section" id="spin-scrolling-id">
+  <app-spinner [requireLogin]="!isToken"></app-spinner>
+</div>

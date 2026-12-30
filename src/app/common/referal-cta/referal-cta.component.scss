@@ -1,6 +1,6 @@
 // Exact colors from your screenshot
-$neon-primary: #ff2e4a; // The bright electric cyan
-$border-base: #1e0053; // The darker teal border base
+$neon-primary: #f3e9e7; // The bright electric cyan
+$border-base: #460914; // The darker teal border base
 
 .neon-container {
   // 1. The main border color
@@ -56,11 +56,11 @@ $border-base: #1e0053; // The darker teal border base
 }
 
 .button-active {
-  background: #ff2e4a;
+  background: #a30f29;
   font-weight: 600;
 
   &:hover {
-    background: #200d7f;
+    background: #4a2027;
   }
 }
 
@@ -161,14 +161,14 @@ $border-base: #1e0053; // The darker teal border base
   height: 100%;
   /* full height */
   width: calc(100% - 0.5rem);
-  border: 3px solid #ef909d;
+  border: 3px solid #e8d0cf;
   border-right: 20px solid transparent;
   border-radius: 6px 0 0 6px;
   /* thoda aur smooth */
 }
 
 .booderr {
-  border-right: 1px solid #ef909d;
+  border-right: 1px solid #e8d0cf;
 }
 
 
@@ -178,9 +178,9 @@ $border-base: #1e0053; // The darker teal border base
 
 
 .bonus-strip {
-  background: linear-gradient(90deg, rgba(255,79,102, 0.08), rgba(0,0,0, 0.6));
+  background: linear-gradient(90deg, rgba(196, 26, 58, 0.08), rgba(0,0,0, 0.6));
   backdrop-filter: blur(6px);
-  border-radius: 22px 4px;
+  border-radius: 22px;
 }
 
 /* Icon */
@@ -190,31 +190,31 @@ $border-base: #1e0053; // The darker teal border base
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 16px 3px;
+  border-radius: 16px;
 
-  background: rgba(255,79,102, 0.1);
-  border: 1px solid rgba(255,79,102, 0.4);
+  background: rgba(196, 26, 58, 0.1);
+  border: 1px solid rgba(233, 217, 214, 0.4);
 
   font-size: 18px;
 }
 
 /* Button */
 .claim-btn {
-  background: #ff2e4a;
-  color: #0b0a18;
+  background: #f3e9e7;
+  color: #3a0610;
   font-weight: 600;
   padding: 8px 14px;
-  border-radius: 12px 3px;
+  border-radius: 12px;
   font-size: 12px;
 
   transition: all 0.25s ease;
   white-space: nowrap;
 
-  box-shadow: 0 0 10px rgba(255,79,102, 0.4);
+  box-shadow: 0 0 10px rgba(196, 26, 58, 0.4);
 
   &:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 16px rgba(255,46,74, 0.6);
+    box-shadow: 0 0 16px rgba(163, 15, 41, 0.6);
   }
 }
 
@@ -244,22 +244,22 @@ $border-base: #1e0053; // The darker teal border base
 
 
 /* --- Theme Variables --- */
-$gold-primary: #9561f0;
-$dark-navy: #0a0a16;
-$dark-bg: #05050c;
+$gold-primary: #cbbbb9;
+$dark-navy: #1c0308;
+$dark-bg: #100204;
 $text-white: #ffffff;
-$text-gray: #ccc;
+$text-gray: #d6c3c2;
 
 /* --- Custom Button Component (Renamed to btn-new) --- */
 .btn-new {
-  border-radius: 20px 4px;
+  border-radius: 16px;
   cursor: pointer;
   transition: 0.3s ease;
   background:
     linear-gradient(to bottom right,
-      #ef909d 0%,
-      #e93049 30%);
-  background-color: rgba(255,79,102, 0.2);
+      #e8d0cf 0%,
+      #a30f29 30%);
+  background-color: rgba(196, 26, 58, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,8 +271,8 @@ $text-gray: #ccc;
 
   &:hover,
   &:focus {
-    background-color: #eb3049;
-    box-shadow: 0 0 15px rgba(255,79,102, 0.4);
+    background-color: #a30f29;
+    box-shadow: 0 0 15px rgba(196, 26, 58, 0.4);
     outline: none;
   }
 }
@@ -280,16 +280,16 @@ $text-gray: #ccc;
 .btn-new-inner {
   width: 100%;
   height: 100%;
-  border-radius: 17px 3px;
+  border-radius: 16px;
   /* Inner Background */
-  background-color: #101024;
+  background-color: #2c050d;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 15px;
   color: #fff;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: none;
   padding: 0 20px;
 }
 
@@ -322,10 +322,10 @@ $text-gray: #ccc;
 // }
 
 // .modal-gradient-wrapper {
-//   background: linear-gradient(135deg, #ef909d 0%, #e93049 100%);
+//   background: linear-gradient(135deg, #e8d0cf 0%, #a30f29 100%);
 //   padding: 2px;
 //   /* This creates the thickness of your border */
-//   border-radius: 28px 5px;
+//   border-radius: 22px;
 //   /* Slightly larger than the inner card */
 //   width: 90%;
 //   max-width: 500px;
@@ -333,8 +333,8 @@ $text-gray: #ccc;
 
 /* The actual modal content */
 // .modal-card {
-//   background: #101024;
-//   border-radius: 25px 5px;
+//   background: #2c050d;
+//   border-radius: 22px;
 //   padding: 30px;
 //   color: #fff;
 //   position: relative;
@@ -354,7 +354,7 @@ $text-gray: #ccc;
 //     color: #ffff;
 //     text-align: center;
 //     margin-bottom: 25px;
-//     letter-spacing: 1px;
+//     letter-spacing: 0;
 //     font-size: 30px;
 //   }
 
@@ -366,18 +366,18 @@ $text-gray: #ccc;
 //     input {
 //       flex: 1;
 //       background: #000;
-//       border: 1px solid #ef909d;
+//       border: 1px solid #e8d0cf;
 //       color: $text-gray;
 //       padding: 12px;
-//       border-radius: 17px 3px;
+//       border-radius: 16px;
 //     }
 //   }
 
 //   .rules-box {
 //     background: rgba(255, 255, 255, 0.03);
 //     padding: 20px;
-//     border-radius: 16px 3px;
-//     border: 1px solid #ef909d;
+//     border-radius: 16px;
+//     border: 1px solid #e8d0cf;
 
 //     h3 {
 //       margin: 0;
@@ -408,7 +408,7 @@ $text-gray: #ccc;
 //     }
 
 //     .step-number {
-//       background: #ef909d;
+//       background: #e8d0cf;
 //       color: #000;
 //       width: 24px;
 //       height: 24px;
@@ -454,13 +454,13 @@ $text-gray: #ccc;
 /* ==========================================================================
    Premium Dark Theme Variables (Matching "Add Funds")
    ========================================================================== */
-$theme-bg-main: #100f24;       // Deep dark navy canvas background (matches Add Funds modal)
-$theme-bg-field: #07060f;      // Darker slate for nested cards, containers, and inputs
-$theme-border: rgba(255,46,74, 0.18); // Thin, crisp theme line border
-$theme-border-light: #ff2e4a;  // Focus highlight color for borders
+$theme-bg-main: #2c050c;       // Deep dark navy canvas background (matches Add Funds modal)
+$theme-bg-field: #130205;      // Darker slate for nested cards, containers, and inputs
+$theme-border: rgba(233, 217, 214, 0.18); // Thin, crisp theme line border
+$theme-border-light: #e9d9d6;  // Focus highlight color for borders
 $text-main: #ffffff;           // Pure white text for headings and prominence
-$text-muted: #94a3b8;          // Soft muted slate gray for secondary labels and steps
-$accent-color: #ff2e4a;        // Site accent cyan for metrics and top highlight reflection
+$text-muted: #d0bab9;          // Soft muted slate gray for secondary labels and steps
+$accent-color: #f3e9e7;        // Site accent cyan for metrics and top highlight reflection
 
 /* Universal Accent Color Class Helper */
 .text-accent-color {
@@ -476,7 +476,7 @@ $accent-color: #ff2e4a;        // Site accent cyan for metrics and top highlight
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(3,3,6, 0.85); /* Deep backdrop tint */
+  background: rgba(15, 2, 4, 0.85); /* Deep backdrop tint */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -497,7 +497,7 @@ $accent-color: #ff2e4a;        // Site accent cyan for metrics and top highlight
 .modal-card {
   background: $theme-bg-main;
   border: 1px solid $theme-border;
-  border-radius: 25px 5px;
+  border-radius: 22px;
   padding: 30px;
   color: $text-main;
   position: relative;
@@ -537,7 +537,7 @@ $accent-color: #ff2e4a;        // Site accent cyan for metrics and top highlight
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: $text-muted;
-    border-radius: 12px 3px;
+    border-radius: 12px;
     width: 32px;
     height: 32px;
     cursor: pointer;
@@ -572,11 +572,11 @@ $accent-color: #ff2e4a;        // Site accent cyan for metrics and top highlight
 
     input {
       flex: 1;
-      background: #05040a; /* Deeply inset field background color */
+      background: #0f0204; /* Deeply inset field background color */
       border: 1px solid $theme-border;
       color: $text-main;
       padding: 14px 16px;
-      border-radius: 19px 4px;
+      border-radius: 16px;
       font-size: 0.95rem;
       transition: border-color 0.2s;
 
@@ -591,7 +591,7 @@ $accent-color: #ff2e4a;        // Site accent cyan for metrics and top highlight
   .rules-box {
     background: $theme-bg-field;
     padding: 22px;
-    border-radius: 19px 4px;
+    border-radius: 16px;
     border: 1px solid $theme-border;
     margin-bottom: 25px;
 
@@ -628,12 +628,12 @@ $accent-color: #ff2e4a;        // Site accent cyan for metrics and top highlight
     }
 
     .step-number {
-      background: rgba(255,46,74, 0.12);
+      background: rgba(196, 26, 58, 0.12);
       color: $accent-color;
-      border: 1px solid rgba(255,46,74, 0.35);
+      border: 1px solid rgba(233, 217, 214, 0.35);
       width: 24px;
       height: 24px;
-      border-radius: 9px 3px;
+      border-radius: 12px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -648,7 +648,7 @@ $accent-color: #ff2e4a;        // Site accent cyan for metrics and top highlight
    Action & Layout Buttons Style
    ========================================================================== */
 .btn-new {
-  border-radius: 19px 4px;
+  border-radius: 16px;
   cursor: pointer;
   transition: all 0.2s ease;
   background: $accent-color;
@@ -658,22 +658,22 @@ $accent-color: #ff2e4a;        // Site accent cyan for metrics and top highlight
   justify-content: center;
   padding: 1px;
   width: 100%;
-  box-shadow: 0 8px 24px rgba(255,46,74, 0.2);
+  box-shadow: 0 8px 24px rgba(196, 26, 58, 0.2);
 
   &:hover {
     filter: brightness(1.1);
-    box-shadow: 0 4px 16px rgba(255,46,74, 0.35);
+    box-shadow: 0 4px 16px rgba(196, 26, 58, 0.35);
   }
 }
 
 .btn-new-inner {
   width: 100%;
   height: 100%;
-  border-radius: 17px 3px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #200d7f;
+  color: #4a2027;
   font-weight: 700;
   font-size: 0.9rem;
   letter-spacing: 0.02em;
@@ -689,3 +689,8 @@ $accent-color: #ff2e4a;        // Site accent cyan for metrics and top highlight
 .cta-btn-wrapper {
   margin-top: 15px;
 }
+
+/* ===== Vault referral pop-up ===== */
+.btn-new { min-height: 46px; padding: 0; border: 0; border-radius: 23px; background: var(--v-pearl) !important; box-shadow: none; clip-path: none; }
+.btn-new-inner { padding: 0 18px; background: none !important; color: var(--v-ink) !important; font-size: 15px; font-weight: 600; }
+.modal-card { background: var(--v-panel); border-radius: 26px; }

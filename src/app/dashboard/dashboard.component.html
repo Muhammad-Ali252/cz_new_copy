@@ -28,6 +28,7 @@
     [ngClass]="[
       isHiddenSidebarRoute() || isTreasurePickRoute() ? 'w-[100%]' : 'w-[100%]',
       'min-w-0',
+      !isHiddenSidebarRoute() && !isTreasurePickRoute() ? 'v-beside-rail' : '',
       isSpinnerModule() ? 'lg:mb-0' : '',
     ]"
   >

@@ -1,6 +1,6 @@
 /* Additional custom styles */
 .lottery-picker {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
 }
 
 /* Custom scrollbar for better appearance */
@@ -14,12 +14,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(147, 51, 234, 0.6);
+  background: rgba(163, 15, 41, 0.6);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(147, 51, 234, 0.8);
+  background: rgba(163, 15, 41, 0.8);
 }
 
 

@@ -1,0 +1,16 @@
+@if (visible()) {
+<div class="gate" [class.is-open]="opening()" role="dialog" aria-modal="true" aria-label="Embervault">
+  @for (side of ['l', 'r']; track side) {
+  <div class="gate__half gate__half--{{ side }}">
+    <div class="gate__door">
+      <img class="gate__dial" src="/vault/dial.webp" alt="" />
+      <img class="gate__stone" src="/vault/garnet.webp" alt="" />
+    </div>
+  </div>
+  }
+  <div class="gate__text">
+    <p>Embervault</p>
+    <button type="button" class="v-pearl" (click)="open()">Open the vault</button>
+  </div>
+</div>
+}

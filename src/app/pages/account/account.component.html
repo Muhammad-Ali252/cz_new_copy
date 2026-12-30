@@ -3,8 +3,8 @@
   <!-- Header -->
   <div class="my-games-header">
     <div>
-      <h1 class="page-title text-2xl md:text-3xl font-black text-white tracking-tight uppercase italic">MY <span
-          class="title-accent">GAMES</span></h1>
+      <h1 class="page-title text-2xl md:text-3xl font-black text-white tracking-tight ">My <span
+          class="title-accent">Games</span></h1>
       <p class="page-subtitle">Games you have an account for</p>
     </div>
     <div class="search-box">
@@ -21,8 +21,8 @@
         class="acct-card"
         *ngFor="let account of filteredAccounts()"
         [ngStyle]="{
-          '--acct-clr1': resolveGame(account.GameName)?.bgclr || '#ff2e4a',
-          '--acct-clr2': resolveGame(account.GameName)?.color2 || '#200d7f'
+          '--acct-clr1': resolveGame(account.GameName)?.bgclr || '#b3152f',
+          '--acct-clr2': resolveGame(account.GameName)?.color2 || '#584634'
         }"
       >
         <div class="acct-card-header">
@@ -35,7 +35,7 @@
         </div>
 
         <div class="acct-card-row">
-          <span class="acct-card-row-label">USER NAME:</span>
+          <span class="acct-card-row-label">User name:</span>
           <span class="acct-card-row-value">{{ account.PlayerName }}</span>
           <fa-icon
             [icon]="copy"
@@ -45,7 +45,7 @@
         </div>
 
         <div class="acct-card-row">
-          <span class="acct-card-row-label">PASSWORD:</span>
+          <span class="acct-card-row-label">Password:</span>
           <span class="acct-card-row-value">{{
             account.isPasswordVisible ? account.PlayerPassword : '••••••••'
           }}</span>
@@ -149,7 +149,7 @@
   <div class="modal modal-card slide-up" (click)="$event.stopPropagation()">
     <div class="modal-header">
       <div>
-        <h2>ADD SCORE</h2>
+        <h2>Add score</h2>
         <p class="modal-subtitle">{{ gameName || 'Game' }} · $1/pt</p>
       </div>
       <button (click)="closeAddScoreModal()">
@@ -159,10 +159,10 @@
 
     <div class="wallet-toggle">
       <button type="button" [class.active]="selectedWallet === 'main'" (click)="selectedWallet = 'main'">
-        MAIN WALLET
+        Main wallet
       </button>
       <button type="button" [class.active]="selectedWallet === 'bonus'" (click)="selectedWallet = 'bonus'">
-        BONUS WALLET
+        Bonus wallet
       </button>
     </div>
 
@@ -187,7 +187,7 @@
     <form [formGroup]="scoreForm" (ngSubmit)="IsScoreValid()" class="modal-form">
       <div class="form-row two-col">
         <div class="form-group">
-          <label>SCORE AMOUNT</label>
+          <label>Score amount</label>
           <input type="number" formControlName="score" [placeholder]="getPlaceholder()" />
           <div class="error-text">
             <ng-container *ngIf="scoreForm.get('score')?.hasError('required') && scoreForm.get('score')?.touched">Score is required.</ng-container>
@@ -196,7 +196,7 @@
           </div>
         </div>
         <div class="form-group total-cost">
-          <label>TOTAL COST</label>
+          <label>Total cost</label>
           <div class="cost-box">
             <i class="fas fa-dollar-sign"></i>
             <span>{{ scoreForm.get('score')?.value || '0' }}</span>
@@ -210,7 +210,7 @@
       </div>
 
       <button type="submit" [disabled]="scoreForm.invalid" class="btn-gold-modal">
-        ADD SCORE <i class="fas fa-arrow-right"></i>
+        Add score <i class="fas fa-arrow-right"></i>
       </button>
     </form>
   </div>
@@ -221,7 +221,7 @@
   <div class="modal modal-card slide-up" (click)="$event.stopPropagation()">
     <div class="modal-header">
       <div>
-        <h2>ADD SCORE</h2>
+        <h2>Add score</h2>
         <p class="modal-subtitle">Confirm your purchase</p>
       </div>
       <button (click)="closePaymentModal()">
@@ -232,11 +232,11 @@
     <form [formGroup]="paymentForm" (ngSubmit)="onPaymentSubmit()" class="modal-form">
       <div class="form-row two-col">
         <div class="form-group">
-          <label>PURCHASE</label>
+          <label>Purchase</label>
           <input type="text" formControlName="purchase" [(ngModel)]="addedScore" readonly />
         </div>
         <div class="form-group">
-          <label>SCORE</label>
+          <label>Score</label>
           <input type="text" formControlName="confirmScore" [(ngModel)]="roundedUpdatedGivenScore" readonly />
         </div>
       </div>
@@ -246,7 +246,7 @@
       </p>
 
       <button type="submit" class="btn-gold-modal">
-        CONFIRM <i class="fas fa-arrow-right"></i>
+        Confirm <i class="fas fa-arrow-right"></i>
       </button>
     </form>
   </div>
@@ -256,7 +256,7 @@
 <div *ngIf="showCaptchaModal"
   class="fixed inset-0 bg-black/80 flex items-center justify-center opacity-95 modal-overlay"
   (click)="closeCaptchaModal()">
-  <div class="bg-[#1a193b] rounded-xl p-6 w-96 modal slide-up" (click)="$event.stopPropagation()">
+  <div class="bg-[#470914] rounded-xl p-6 w-96 modal slide-up" (click)="$event.stopPropagation()">
     <div class="flex justify-between items-center mb-6">
       <h2 class="text-xl font-bold">CAPTCHA Security Check</h2>
       <button (click)="closeCaptchaModal()" class="text-gray-400 hover:text-white">
@@ -267,7 +267,7 @@
       <div class="mb-4">
         <img *ngIf="captchaImage" [src]="captchaImage" alt="CAPTCHA" class="w-full mb-4 rounded-lg" />
         <input type="text" formControlName="captcha" placeholder="Write the text you see on the image"
-          class="w-full bg-[#1d1c40] border border-gray-700 rounded-lg px-4 py-2 text-white" />
+          class="w-full bg-[#301519] border border-gray-700 rounded-lg px-4 py-2 text-white" />
       </div>
       <button type="submit" class="w-full back hover:bg-purple-700 py-2 rounded-lg">
         Submit
@@ -284,7 +284,7 @@
 <!-- <ng-template> -->
 @if (isCopied()) {
 <div
-  class="fixed bottom-[15%] left-1/2 transform -translate-x-1/2 bg-[#1c1a3e] text-white px-5 py-3 rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.2)] transition-opacity duration-300 z-50 flex items-center gap-3 border border-[#3A3A3A]">
+  class="fixed bottom-[15%] left-1/2 transform -translate-x-1/2 bg-[#2e1418] text-white px-5 py-3 rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.2)] transition-opacity duration-300 z-50 flex items-center gap-3 border border-[#431a22]">
   <fa-icon [icon]="faCheck" class="text-[#4CAF50] text-lg"></fa-icon>
   <span class="text-sm font-medium">Copied to clipboard</span>
 </div>

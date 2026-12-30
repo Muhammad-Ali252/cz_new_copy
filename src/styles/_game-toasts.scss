@@ -5,7 +5,7 @@
 @mixin game-toast-base {
   background-image: none !important;
   padding: 12px 16px 12px 52px !important;
-  border-radius: 19px 4px;
+  border-radius: 16px;
   width: 320px;
   max-width: calc(100vw - 24px);
   opacity: 1;
@@ -20,16 +20,16 @@
     font-size: 22px;
     line-height: 1;
   }
-  .game-toast-title { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; margin-bottom: 2px; }
+  .game-toast-title { font-weight: 800; letter-spacing: 0; text-transform: none; font-size: 11px; margin-bottom: 2px; }
   .game-toast-message { font-weight: 600; font-size: 14px; line-height: 1.35; }
 }
 
 // ---------------- AVIATOR: dark cockpit, neon HUD ----------------
 .ngx-toastr.toast-aviator {
   @include game-toast-base;
-  font-family: 'Orbitron', 'Rajdhani', 'Segoe UI', sans-serif;
-  color: #ffe8eb;
-  background: linear-gradient(135deg, rgba(6,6,14, .96), rgba(11,11,25, .96)) !important;
+  font-family: var(--font-family);
+  color: #f8f0ef;
+  background: linear-gradient(135deg, rgba(18, 2, 5, 0.96), rgba(31, 4, 9, 0.96)) !important;
   border: 1px solid var(--tc);
   border-left: 4px solid var(--tc);
   box-shadow: 0 0 18px -2px var(--tg), inset 0 0 22px -12px var(--tc);
@@ -37,39 +37,39 @@
   .game-toast-title { color: var(--tc); }
   &:hover { box-shadow: 0 0 26px 0 var(--tg), inset 0 0 22px -12px var(--tc); }
   &.toast-aviator-success { --tc: #2dff8f; --tg: rgba(45, 255, 143, .55); &::before { content: '✈️'; } }
-  &.toast-aviator-error   { --tc: #5533ff; --tg: rgba(85,51,255, .55);  &::before { content: '💥'; } }
-  &.toast-aviator-warning { --tc: #ff203e; --tg: rgba(255,32,62, .5);  &::before { content: '⚠️'; } }
-  &.toast-aviator-info    { --tc: #ff2e4a; --tg: rgba(255,46,74, .5);  &::before { content: '📡'; } }
+  &.toast-aviator-error   { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.55);  &::before { content: '💥'; } }
+  &.toast-aviator-warning { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.5);  &::before { content: '⚠️'; } }
+  &.toast-aviator-info    { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.5);  &::before { content: '📡'; } }
 }
 
 // ---------------- MINES: dark gem-mine, jewel tones ----------------
 .ngx-toastr.toast-mines {
   @include game-toast-base;
   font-family: 'Segoe UI', system-ui, sans-serif;
-  color: #f9f1f2;
-  background: linear-gradient(160deg, #0b0b19 0%, #080711 100%) !important;
+  color: #f8f2f2;
+  background: linear-gradient(160deg, #1f0409 0%, #150306 100%) !important;
   border: 1px solid rgba(255, 255, 255, .08);
   border-top: 3px solid var(--tc);
   box-shadow: 0 10px 28px -8px var(--tg), 0 0 0 1px rgba(0,0,0, .4);
   .game-toast-title { color: var(--tc); }
   &::before { filter: drop-shadow(0 0 6px var(--tc)); }
-  &.toast-mines-success { --tc: #7534e5; --tg: rgba(117,52,229, .45); &::before { content: '💎'; } }
-  &.toast-mines-error   { --tc: #7054ff; --tg: rgba(112,84,255, .45); &::before { content: '💣'; } }
-  &.toast-mines-warning { --tc: #ff4d65; --tg: rgba(255,77,101, .4);  &::before { content: '⛏️'; } }
-  &.toast-mines-info    { --tc: #ff2e4a; --tg: rgba(255,46,74, .4); &::before { content: '🔦'; } }
+  &.toast-mines-success { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.45); &::before { content: '💎'; } }
+  &.toast-mines-error   { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.45); &::before { content: '💣'; } }
+  &.toast-mines-warning { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.4);  &::before { content: '⛏️'; } }
+  &.toast-mines-info    { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.4); &::before { content: '🔦'; } }
 }
 
 // ---------------- ROULETTE: casino felt, gold trim ----------------
 .ngx-toastr.toast-roulette {
   @include game-toast-base;
   font-family: Georgia, 'Times New Roman', serif;
-  color: #ffe1e5;
-  background: radial-gradient(circle at 0 0, #2b0f5a 0%, #190738 70%) !important;
-  border: 2px solid #d4374c;
+  color: #f5ebeb;
+  background: radial-gradient(circle at 0 0, #580b19 0%, #35070f 70%) !important;
+  border: 2px solid #e9d9d6;
   box-shadow: 0 8px 24px -6px rgba(0,0,0, .7), 0 0 0 1px rgba(0,0,0, .5), inset 0 0 0 3px rgba(0,0,0, .25);
-  .game-toast-title { color: #f56e80; }
-  &.toast-roulette-success { --tc: #f56e80; &::before { content: '🎰'; } }
-  &.toast-roulette-error   { border-color: #543ad6; &::before { content: '🔴'; } .game-toast-title { color: #9d8aff; } }
+  .game-toast-title { color: #f4cdc7; }
+  &.toast-roulette-success { --tc: #f3e9e7; &::before { content: '🎰'; } }
+  &.toast-roulette-error   { border-color: #e9d9d6; &::before { content: '🔴'; } .game-toast-title { color: #f4cdc7; } }
   &.toast-roulette-warning { &::before { content: '🪙'; } }
   &.toast-roulette-info    { &::before { content: '⚪'; } }
 }
@@ -78,48 +78,48 @@
 .ngx-toastr.toast-plinko {
   @include game-toast-base;
   font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
-  color: #f5f0ff;
-  background: linear-gradient(135deg, #1d1140, #2b1466) !important;
+  color: #f4cdc7;
+  background: linear-gradient(135deg, #440813, #660d1d) !important;
   border-radius: 999px;
   border: 2px solid var(--tc);
   box-shadow: 0 0 16px var(--tg), inset 0 0 14px -6px var(--tc);
   .game-toast-title { color: var(--tc); }
-  &.toast-plinko-success { --tc: #ff4d65; --tg: rgba(255,77,101, .5); &::before { content: '🟡'; } }
-  &.toast-plinko-error   { --tc: #ff5f74; --tg: rgba(255,95,116, .5); &::before { content: '🔻'; } }
-  &.toast-plinko-warning { --tc: #ff435c; --tg: rgba(255,67,92, .45); &::before { content: '⚠️'; } }
-  &.toast-plinko-info    { --tc: #ff2e4a; --tg: rgba(255,46,74, .45); &::before { content: '🔵'; } }
+  &.toast-plinko-success { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.5); &::before { content: '🟡'; } }
+  &.toast-plinko-error   { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.5); &::before { content: '🔻'; } }
+  &.toast-plinko-warning { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.45); &::before { content: '⚠️'; } }
+  &.toast-plinko-info    { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.45); &::before { content: '🔵'; } }
 }
 
 // ---------------- BACCARAT: green baize, ivory card look ----------------
 .ngx-toastr.toast-baccarat {
   @include game-toast-base;
   font-family: Georgia, 'Times New Roman', serif;
-  color: #0d0c1c !important;
-  background: linear-gradient(180deg, #fbecee, #efcfd3) !important;
+  color: #23040a !important;
+  background: linear-gradient(180deg, #f8f0ef, #ead5d4) !important;
   border: 1px solid #b84a59;
   border-left: 8px solid var(--tc);
-  border-radius: 9px 3px;
+  border-radius: 12px;
   box-shadow: 0 8px 20px -6px rgba(0,0,0, .55);
   .game-toast-title { color: var(--tc) !important; }
-  .game-toast-message, .toast-close-button { color: #0d0c1c !important; }
-  &.toast-baccarat-success { --tc: #340c7a; &::before { content: '♠️'; } }
-  &.toast-baccarat-error   { --tc: #3820b3; &::before { content: '♥️'; } }
-  &.toast-baccarat-warning { --tc: #a80016; &::before { content: '♦️'; } }
-  &.toast-baccarat-info    { --tc: #260f9c; &::before { content: '♣️'; } }
+  .game-toast-message, .toast-close-button { color: #23040a !important; }
+  &.toast-baccarat-success { --tc: #700e20; &::before { content: '♠️'; } }
+  &.toast-baccarat-error   { --tc: #e2d4d2; &::before { content: '♥️'; } }
+  &.toast-baccarat-warning { --tc: #e2d4d2; &::before { content: '♦️'; } }
+  &.toast-baccarat-info    { --tc: #e2d4d2; &::before { content: '♣️'; } }
 }
 
 // ---------------- TREASURE PICK: parchment & gold chest ----------------
 .ngx-toastr.toast-treasure {
   @include game-toast-base;
   font-family: 'Palatino Linotype', Georgia, serif;
-  color: #3b080f;
-  background: linear-gradient(160deg, #f7a6b1, #e25c6e) !important;
-  border: 3px double #7a1220;
-  border-radius: 22px 4px;
-  box-shadow: 0 8px 20px -6px rgba(15,14,46, .6);
-  .game-toast-title { color: #7a0e1c; }
+  color: #390710;
+  background: linear-gradient(160deg, #e8d0cf, #a30f29) !important;
+  border: 3px double #e9d9d6;
+  border-radius: 22px;
+  box-shadow: 0 8px 20px -6px rgba(51, 6, 14, 0.6);
+  .game-toast-title { color: #f4cdc7; }
   &.toast-treasure-success { &::before { content: '🏆'; } }
-  &.toast-treasure-error   { background: linear-gradient(160deg, #e8a0aa, #c95b6a) !important; &::before { content: '☠️'; } }
+  &.toast-treasure-error   { background: linear-gradient(160deg, #e8d0cf, #a30f29) !important; &::before { content: '☠️'; } }
   &.toast-treasure-warning { &::before { content: '🗝️'; } }
   &.toast-treasure-info    { &::before { content: '🧭'; } }
 }
@@ -127,33 +127,33 @@
 // ---------------- SPACE HUNT: deep space, cyan/violet ----------------
 .ngx-toastr.toast-space-hunt {
   @include game-toast-base;
-  font-family: 'Orbitron', 'Segoe UI', sans-serif;
-  color: #ffe6e9;
-  background: radial-gradient(circle at 100% 0, rgba(88,58,237, .35), transparent 55%), #06060e !important;
+  font-family: var(--font-family);
+  color: #f7efee;
+  background: radial-gradient(circle at 100% 0, rgba(196, 26, 58, 0.35), transparent 55%), #120205 !important;
   border: 1px solid var(--tc);
   box-shadow: 0 0 20px -4px var(--tg), inset 0 0 26px -14px var(--tc);
   .game-toast-title { color: var(--tc); }
-  &.toast-space-hunt-success { --tc: #ff2e4a; --tg: rgba(255,46,74, .5); &::before { content: '🚀'; } }
-  &.toast-space-hunt-error   { --tc: #775cff; --tg: rgba(119,92,255, .5); &::before { content: '☄️'; } }
-  &.toast-space-hunt-warning { --tc: #ff576d; --tg: rgba(255,87,109, .45); &::before { content: '🛰️'; } }
-  &.toast-space-hunt-info    { --tc: #b48cff; --tg: rgba(180, 140, 255, .5); &::before { content: '🌌'; } }
+  &.toast-space-hunt-success { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.5); &::before { content: '🚀'; } }
+  &.toast-space-hunt-error   { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.5); &::before { content: '☄️'; } }
+  &.toast-space-hunt-warning { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.45); &::before { content: '🛰️'; } }
+  &.toast-space-hunt-info    { --tc: #f3e9e7; --tg: rgba(243, 233, 231, 0.5); &::before { content: '🌌'; } }
 }
 
 // ---------------- STACK BUILDER: construction, steel & hazard yellow ----------------
 .ngx-toastr.toast-stack-builder {
   @include game-toast-base;
   font-family: 'Arial Narrow', 'Segoe UI', sans-serif;
-  color: #f4f4f5;
-  background: linear-gradient(180deg, #1e1d44, #14132c) !important;
+  color: #f7f3f2;
+  background: linear-gradient(180deg, #38151c, #35070f) !important;
   border-radius: 4px;
-  border: 1px solid #494f59;
+  border: 1px solid #5e4644;
   border-bottom: 5px solid var(--tc);
   box-shadow: 0 8px 18px -6px rgba(0,0,0, .7);
   .game-toast-title { color: var(--tc); }
-  &.toast-stack-builder-success { --tc: #ff0728; &::before { content: '🏗️'; } }
-  &.toast-stack-builder-error   { --tc: #ff3651; &::before { content: '🧱'; } }
-  &.toast-stack-builder-warning { --tc: #ff4a62; &::before { content: '⚠️'; } }
-  &.toast-stack-builder-info    { --tc: #ff2e4a; &::before { content: '📐'; } }
+  &.toast-stack-builder-success { --tc: #f3e9e7; &::before { content: '🏗️'; } }
+  &.toast-stack-builder-error   { --tc: #f3e9e7; &::before { content: '🧱'; } }
+  &.toast-stack-builder-warning { --tc: #f3e9e7; &::before { content: '⚠️'; } }
+  &.toast-stack-builder-info    { --tc: #f3e9e7; &::before { content: '📐'; } }
 }
 
 // ---------------- Themes for the remaining games (map-driven) ----------------

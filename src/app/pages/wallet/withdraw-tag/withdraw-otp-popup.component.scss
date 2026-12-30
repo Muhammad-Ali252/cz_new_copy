@@ -1,11 +1,11 @@
 // Palette matches wallet.component.scss's withdraw-step tokens.
-$c-bg: #05050c;
-$c-gold: #ff5c72;
-$c-cyan: #ff2e4a;
-$c-green: #6a22e5;
-$c-red: #6b4dff;
-$c-text: #fff5f6;
-$c-dim: #ff2e4a;
+$c-bg: #100204;
+$c-gold: #f3e9e7;
+$c-cyan: #f3e9e7;
+$c-green: #f3e9e7;
+$c-red: #f3e9e7;
+$c-text: #fcf8f8;
+$c-dim: #f3e9e7;
 
 .otp-overlay {
   position: fixed;
@@ -20,7 +20,7 @@ $c-dim: #ff2e4a;
 .otp-box {
   background: $c-bg;
   border: 1px solid rgba($c-gold, 0.35);
-  border-radius: 25px 5px;
+  border-radius: 22px;
   padding: 28px;
   width: 90%;
   max-width: 380px;
@@ -54,7 +54,7 @@ $c-dim: #ff2e4a;
   color: $c-text;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba($c-gold, 0.3);
-  border-radius: 12px 3px;
+  border-radius: 12px;
 
   &:focus {
     outline: none;
@@ -76,14 +76,14 @@ $c-dim: #ff2e4a;
   width: 100%;
   padding: 12px;
   margin-top: 8px;
-  border-radius: 16px 3px;
+  border-radius: 16px;
   font-weight: 600;
   cursor: pointer;
   border: none;
 
   &--primary {
     background: linear-gradient(90deg, $c-gold, $c-cyan);
-    color: #07060f;
+    color: #130205;
 
     &:disabled {
       opacity: 0.6;

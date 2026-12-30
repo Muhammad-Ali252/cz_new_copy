@@ -66,7 +66,7 @@ export class CredentialsComponent implements OnInit, OnDestroy {
   scoreForm: FormGroup;
   paymentForm: FormGroup;
   captchaForm: FormGroup;
-  color: string = '#5100dd';
+  color: string = '#8b6e52';
 
   historyTabs: { label: string; value: '24h' | '7d' | '30d' | '12m' }[] = [
     { label: '24H', value: '24h' },
@@ -147,8 +147,8 @@ export class CredentialsComponent implements OnInit, OnDestroy {
   }
   get cardBackground(): string {
     const bg = this.selectedGameDetails?.bgclr || '#ff2e4a';
-    const c2 = this.selectedGameDetails?.color2 || '#200d7f';
-    return `linear-gradient(180deg, ${bg} 0%,  #100f24 60%, #0b0a18 100%)`;
+    const c2 = this.selectedGameDetails?.color2 || '#584634';
+    return `linear-gradient(180deg, ${bg} 0%,  #1d1916 60%, #13110f 100%)`;
   }
 
   playerName?: any;

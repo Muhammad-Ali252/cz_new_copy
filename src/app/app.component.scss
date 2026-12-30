@@ -15,7 +15,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: #0b0a18 !important;
+  background: none !important;
 }
 
 .content-wrap {
@@ -24,7 +24,7 @@
 }
 
 .btn {
-  background: #ff2e4a;
+  background: #a30f29;
   border: none;
   border-radius: 50%;
   padding: 0;
@@ -34,12 +34,12 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(255,46,74, 0.3);
+  box-shadow: 0 4px 12px rgba(196, 26, 58, 0.3);
   transition: all 0.3s ease;
 
   &:hover {
     transform: scale(1.05);
-    box-shadow: 0 6px 16px rgba(255,46,74, 0.4);
+    box-shadow: 0 6px 16px rgba(196, 26, 58, 0.4);
   }
 
   svg {
@@ -52,7 +52,7 @@
 
 .download-btn {
   background: var(--gradient);
-  color: #0b0a18;
+  color: #1e0408;
   font-weight: 600;
   padding: 12px 24px;
   border-radius: 9999px;
@@ -69,7 +69,7 @@
   top: -30px;
   left: 20%;
   transform: translateX(-50%);
-  background-color: #6b46c1;
+  background-color: #ab918f;
   color: white;
   padding: 5px 10px;
   font-size: 12px;
@@ -205,8 +205,8 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(90deg, #0b0a18 0%, #100f24 50%, #0b0a18 100%);
-  border-bottom: 1px solid rgba(255,46,74, 0.25);
+  background: linear-gradient(90deg, #1e0408 0%, #2c050c 50%, #1e0408 100%);
+  border-bottom: 1px solid rgba(233, 217, 214, 0.25);
   box-shadow: 0 2px 12px rgba(0,0,0, 0.35);
   z-index: 1001;
   cursor: pointer;
@@ -245,7 +245,7 @@
   gap: 0.5rem;
   white-space: nowrap;
   margin-right: 3rem;
-  font-family: "Sora", -apple-system, sans-serif;
+  font-family: var(--font-family);
 }
 
 .bonus-scroll-icon {
@@ -254,7 +254,7 @@
 }
 
 .bonus-scroll-highlight {
-  color: #ff2e4a;
+  color: #f4cdc7;
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.02em;
@@ -328,7 +328,7 @@
     .bonus-stacked__front {
       transform: translate(0, 0) rotate(0deg);
       box-shadow:
-        0 0 40px rgba(255,46,74, 0.12),
+        0 0 40px rgba(196, 26, 58, 0.12),
         0 14px 30px rgba(0,0,0, 0.5);
     }
 
@@ -338,12 +338,12 @@
 
     .bonus-stacked__icon {
       transform: scale(1.1);
-      box-shadow: 0 0 18px rgba(255,46,74, 0.25);
+      box-shadow: 0 0 18px rgba(196, 26, 58, 0.25);
     }
 
     .bonus-stacked__arrow {
       transform: translateX(3px);
-      color: #ff2e4a;
+      color: #f4cdc7;
     }
   }
 
@@ -356,8 +356,8 @@
 .bonus-stacked__back {
   position: absolute;
   inset: 0;
-  background: rgba(213,29,54, 0.12);
-  border: 1px solid rgba(213,29,54, 0.15);
+  background: rgba(196, 26, 58, 0.12);
+  border: 1px solid rgba(233, 217, 214, 0.15);
   border-radius: 0.65rem;
   transform: translate(-6px, -3px) rotate(-2deg);
   opacity: 0.6;
@@ -370,15 +370,15 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(165deg, #090914 0%, #0b0a18 50%, #100f24 100%);
-  border: 1px solid rgba(255,46,74, 0.18);
+  background: linear-gradient(165deg, #1a0307 0%, #1e0408 50%, #2c050c 100%);
+  border: 1px solid rgba(233, 217, 214, 0.18);
   border-radius: 0.65rem;
   overflow: hidden;
   transform: translate(0, 0) rotate(0deg);
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   box-shadow:
     0 8px 22px rgba(0,0,0, 0.4),
-    0 0 20px rgba(255,46,74, 0.05);
+    0 0 20px rgba(196, 26, 58, 0.05);
 }
 
 /* Gold accent edge at top */
@@ -388,7 +388,7 @@
   left: 15%;
   right: 15%;
   height: 1.5px;
-  background: linear-gradient(90deg, transparent, #ff2e4a, transparent);
+  background: linear-gradient(90deg, transparent, #a30f29, transparent);
   opacity: 0.6;
   transition: opacity 0.3s ease;
 }
@@ -414,16 +414,16 @@
   border-radius: 0.5rem;
   background: linear-gradient(
     135deg,
-    rgba(240,78,100, 0.15) 0%,
-    rgba(213,29,54, 0.08) 100%
+    rgba(196, 26, 58, 0.15) 0%,
+    rgba(196, 26, 58, 0.08) 100%
   );
-  border: 1px solid rgba(255,46,74, 0.15);
+  border: 1px solid rgba(233, 217, 214, 0.15);
   transition: all 0.3s ease;
 
   svg {
     width: 1.15rem;
     height: 1.15rem;
-    color: #ff2e4a;
+    color: #f4cdc7;
   }
 }
 
@@ -444,17 +444,17 @@
     sans-serif;
   font-size: 0.55rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: rgba(255,46,74, 0.55);
+  text-transform: none;
+  letter-spacing: 0;
+  color: rgba(244, 205, 199, 0.55);
   line-height: 1;
 }
 
 .bonus-stacked__title {
-  font-family: "Space Grotesk", "Impact", "Arial Black", sans-serif;
+  font-family: var(--font-family);
   font-size: 0.78rem;
   font-weight: 700;
-  color: #ff2e4a;
+  color: #f4cdc7;
   white-space: nowrap;
   line-height: 1.25;
 }
@@ -464,6 +464,11 @@
   width: 1.1rem;
   height: 1.1rem;
   min-width: 1.1rem;
-  color: rgba(255,46,74, 0.35);
+  color: rgba(244, 205, 199, 0.35);
   transition: all 0.3s ease;
 }
+
+/* ===== Vault: signup bonus ticker ===== */
+.bonus-banner-container { background: var(--v-ground); border-color: var(--v-hair); box-shadow: none; }
+.bonus-scroll-icon { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: url("/vault/garnet.webp") center / cover; box-shadow: 0 0 0 1px #d9cccb; }
+.bonus-scroll-highlight, .bonus-scroll-text { font-size: 14px; font-weight: 600; color: #fff; background: none; -webkit-text-fill-color: currentColor; text-shadow: none; }

@@ -1,26 +1,26 @@
 // Casinoze "Support Desk" look - same palette, fonts and glass panels as the Wallet page
 // (premium casino edition): deep navy, gold + cyan accents, Space Grotesk for numbers/titles.
-$c-bg: #05050c;
-$c-card: #0a0a17;
-$c-card2: #0c0c1b;
-$c-border: #111025;
-$c-gold: #ff5c72;
-$c-gold-deep: #e8344c;
-$c-cyan: #ff2e4a;
-$c-cyan-deep: #ff2e4a;
-$c-green: #6a22e5;
-$c-red: #6b4dff;
-$c-orange: #f91634;
-$c-blue: #ff2e4a;
-$c-text: #fff5f6;
-$c-dim: #ff2e4a;
-$c-muted: #5b6c8a;
+$c-bg: #100204;
+$c-card: #1d0408;
+$c-card2: #22040a;
+$c-border: #2d060d;
+$c-gold: #f3e9e7;
+$c-gold-deep: #f3e9e7;
+$c-cyan: #f3e9e7;
+$c-cyan-deep: #f3e9e7;
+$c-green: #f3e9e7;
+$c-red: #f3e9e7;
+$c-orange: #f3e9e7;
+$c-blue: #f3e9e7;
+$c-text: #fcf8f8;
+$c-dim: #f3e9e7;
+$c-muted: #a38280;
 
-$font-display: "Space Grotesk", "Sora", sans-serif;
-$font-body: "Sora", "Helvetica Neue", sans-serif;
+$font-display: var(--font-family);
+$font-body: var(--font-family);
 
 @mixin gold-text {
-  background: linear-gradient(120deg, #ffd1d7 0%, $c-gold 35%, $c-gold-deep 60%, #ffd1d7 100%);
+  background: linear-gradient(120deg, #f0e1e0 0%, $c-gold 35%, $c-gold-deep 60%, #f0e1e0 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -32,7 +32,7 @@ $font-body: "Sora", "Helvetica Neue", sans-serif;
     linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 40%),
     $c-card;
   border: 1px solid $c-border;
-  border-radius: 28px 5px;
+  border-radius: 22px;
 }
 
 @mixin btn-gold {
@@ -43,16 +43,16 @@ $font-body: "Sora", "Helvetica Neue", sans-serif;
   height: 46px;
   padding: 0 22px;
   border: none;
-  border-radius: 19px 4px;
-  background: linear-gradient(180deg, #ff8a9a 0%, $c-gold 45%, $c-gold-deep 100%);
-  color: #080719;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #e8d0cf 0%, $c-gold 45%, $c-gold-deep 100%);
+  color: #1c0308;
   font-family: $font-display;
   font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(232,52,76, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 24px rgba(196, 26, 58, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 
   &:hover:not(:disabled) {
@@ -77,19 +77,19 @@ $font-body: "Sora", "Helvetica Neue", sans-serif;
   gap: 8px;
   height: 46px;
   padding: 0 20px;
-  border-radius: 19px 4px;
-  border: 1px solid rgba(255,46,74, 0.35);
-  background: rgba(255,46,74, 0.06);
+  border-radius: 16px;
+  border: 1px solid rgba(233, 217, 214, 0.35);
+  background: rgba(196, 26, 58, 0.06);
   color: $c-cyan;
   font-family: $font-display;
   font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: rgba(255,46,74, 0.12);
+    background: rgba(196, 26, 58, 0.12);
   }
 
   &:disabled {
@@ -104,16 +104,16 @@ $font-body: "Sora", "Helvetica Neue", sans-serif;
   font-family: $font-display;
   font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: $c-cyan;
 }
 
 @mixin field {
   width: 100%;
-  border-radius: 19px 4px;
+  border-radius: 16px;
   border: 1px solid $c-border;
-  background: rgba(5,5,12, 0.75);
+  background: rgba(16, 2, 4, 0.75);
   color: $c-text;
   font-family: $font-body;
   font-size: 0.9rem;
@@ -125,8 +125,8 @@ $font-body: "Sora", "Helvetica Neue", sans-serif;
   }
 
   &:focus {
-    border-color: rgba(255,46,74, 0.6);
-    box-shadow: 0 0 0 3px rgba(255,46,74, 0.12);
+    border-color: rgba(233, 217, 214, 0.6);
+    box-shadow: 0 0 0 3px rgba(196, 26, 58, 0.12);
   }
 }
 
@@ -134,22 +134,22 @@ $font-body: "Sora", "Helvetica Neue", sans-serif;
 @mixin status-colors {
   &.is-pending {
     --st: #{$c-gold};
-    --st-bg: rgba(255,92,114, 0.12);
+    --st-bg: rgba(243, 233, 231, 0.12);
   }
 
   &.is-progress {
     --st: #{$c-cyan};
-    --st-bg: rgba(255,46,74, 0.12);
+    --st-bg: rgba(243, 233, 231, 0.12);
   }
 
   &.is-resolved {
     --st: #{$c-green};
-    --st-bg: rgba(106,34,229, 0.12);
+    --st-bg: rgba(243, 233, 231, 0.12);
   }
 
   &.is-rejected {
     --st: #{$c-red};
-    --st-bg: rgba(107,77,255, 0.12);
+    --st-bg: rgba(243, 233, 231, 0.12);
   }
 }
 
@@ -162,13 +162,13 @@ $font-body: "Sora", "Helvetica Neue", sans-serif;
   padding: 0 11px;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--st, #{$c-gold}) 40%, transparent);
-  background: var(--st-bg, rgba(255,92,114, 0.12));
+  background: var(--st-bg, rgba(196, 26, 58, 0.12));
   color: var(--st, #{$c-gold});
   font-family: $font-display;
   font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   white-space: nowrap;
 
   i {

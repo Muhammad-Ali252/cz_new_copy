@@ -13,12 +13,12 @@
         </ng-template>
       </div>
       <div class="banner-info">
-        <span class="premium-badge">INSTANT PLAY</span>
+        <span class="premium-badge">Instant play</span>
         <h1 class="banner-title">{{ info.gameName || 'Game' }}</h1>
         <p class="banner-description">{{ info.description }}</p>
       </div>
       <button class="banner-play-btn" (click)="playGame()">
-        <i class="fas fa-play"></i> PLAY NOW
+        <i class="fas fa-play"></i> Play now
       </button>
     </div>
   </div>
@@ -27,7 +27,7 @@
   <div class="main-grid">
     <!-- Left: Game Account -->
     <div class="account-card">
-      <div class="card-label">GAME ACCOUNT</div>
+      <div class="card-label">Game account</div>
 
       <div class="stats-row">
         <div class="stat-pill">
@@ -48,20 +48,20 @@
                 (click)="$event.stopPropagation(); showScore()"></fa-icon>
             }
           </div>
-          <span class="stat-label">SCORE</span>
+          <span class="stat-label">Score</span>
         </div>
         <div class="stat-pill">
           <span class="stat-value">{{ offerOnGame || 0 }}%</span>
-          <span class="stat-label">OFFER</span>
+          <span class="stat-label">Offer</span>
         </div>
       </div>
 
       <div class="account-actions">
         <button class="btn-gold" (click)="openAddScore()">
-          <i class="fas fa-plus"></i> ADD SCORE
+          <i class="fas fa-plus"></i> Add score
         </button>
         <button class="btn-dark" (click)="playDemo()">
-          <i class="fas fa-bolt"></i> PLAY DEMO
+          <i class="fas fa-bolt"></i> Play demo
         </button>
       </div>
     </div>
@@ -72,7 +72,7 @@
         <div class="action-item" (click)="openAddScore()">
           <div class="action-icon gold"><i class="fas fa-plus"></i></div>
           <div class="action-text">
-            <span class="action-title">ADD SCORE</span>
+            <span class="action-title">Add score</span>
             <span class="action-sub">Add credits to your game account</span>
           </div>
           <i class="fas fa-chevron-right action-arrow"></i>
@@ -80,7 +80,7 @@
         <div class="action-item" (click)="openRedeem()">
           <div class="action-icon red"><i class="fas fa-minus"></i></div>
           <div class="action-text">
-            <span class="action-title">REDEEM SCORE</span>
+            <span class="action-title">Redeem score</span>
             <span class="action-sub">Withdraw credits from your game account</span>
           </div>
           <i class="fas fa-chevron-right action-arrow"></i>
@@ -88,7 +88,7 @@
         <div class="action-item" (click)="scrollToHistory()">
           <div class="action-icon blue"><i class="fas fa-history"></i></div>
           <div class="action-text">
-            <span class="action-title">GAME HISTORY</span>
+            <span class="action-title">Game history</span>
             <span class="action-sub">View your recent transactions</span>
           </div>
           <i class="fas fa-chevron-right action-arrow"></i>
@@ -96,7 +96,7 @@
       </div>
 
       <button class="play-bar" (click)="playGame()">
-        <i class="fas fa-play"></i> PLAY NOW
+        <i class="fas fa-play"></i> Play now
       </button>
 
       <!-- History -->
@@ -110,11 +110,11 @@
 
         <div class="history-table-wrap">
           <div class="history-table-header">
-            <span>DATE</span>
-            <span>TYPE</span>
-            <span>SCORE</span>
-            <span>REQUEST ID</span>
-            <span>STATUS</span>
+            <span>Date</span>
+            <span>Type</span>
+            <span>Score</span>
+            <span>Request ID</span>
+            <span>Status</span>
           </div>
           <div class="history-table-body">
             <div *ngIf="filteredScoreHistory.length === 0" class="no-history">

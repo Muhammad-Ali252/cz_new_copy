@@ -11,7 +11,7 @@
   color: #F0B84E;
   font-weight: 700;
   font-size: 0.72rem;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .rv-resubmit-notice {
@@ -20,7 +20,7 @@
   gap: 8px;
   margin-bottom: 14px;
   padding: 10px 14px;
-  border-radius: 12px 3px;
+  border-radius: 12px;
   background: rgba(240, 184, 78, 0.1);
   border: 1px solid rgba(240, 184, 78, 0.3);
   color: #F0B84E;
@@ -68,9 +68,9 @@
 
 .rv-form-card {
   margin: 0 0 24px;
-  background: var(--cz-card-bg, #0e0f13);
+  background: var(--cz-card-bg, #1d0408);
   border: 1px solid var(--cz-border, rgba(255, 255, 255, 0.08));
-  border-radius: 25px 5px;
+  border-radius: 22px;
   padding: 24px;
 }
 
@@ -103,7 +103,7 @@
   gap: 8px;
   position: relative;
   border: 1.5px dashed rgba(255, 255, 255, 0.2);
-  border-radius: 19px 4px;
+  border-radius: 16px;
   padding: 24px;
   color: rgba(255, 255, 255, 0.7);
   cursor: pointer;
@@ -138,7 +138,7 @@
   video {
     width: 100%;
     max-height: 320px;
-    border-radius: 19px 4px;
+    border-radius: 16px;
     background: #000;
   }
 }
@@ -168,17 +168,17 @@
 
 .rv-review {
   margin: 0 0 14px;
-  background: var(--cz-card-bg, #0e0f13);
+  background: var(--cz-card-bg, #1d0408);
   border: 1px solid var(--cz-border, rgba(255, 255, 255, 0.08));
   border-left: 4px solid rgba(255, 255, 255, 0.2);
-  border-radius: 19px 4px;
+  border-radius: 16px;
   padding: 16px;
 
   &.is-resolved {
     border-left-color: #2ecc71;
   }
   &.is-rejected {
-    border-left-color: #e74c3c;
+    border-left-color: #e9d9d6;
   }
   &.is-pending {
     border-left-color: #d1a100;
@@ -204,14 +204,14 @@
     width: 72px;
     height: 72px;
     object-fit: cover;
-    border-radius: 12px 3px;
+    border-radius: 12px;
   }
 }
 
 .rv-review-video {
   width: 100%;
   max-height: 260px;
-  border-radius: 16px 3px;
+  border-radius: 16px;
   margin: 10px 0;
   background: #000;
 }
@@ -219,7 +219,7 @@
 .rv-reject-reason {
   margin: 8px 0 0;
   font-size: 0.85rem;
-  color: #e74c3c;
+  color: #f4cdc7;
 }
 
 // The shared .cz-empty is sized for a wide list column; inside our narrower
@@ -227,3 +227,11 @@
 .cz-list .cz-empty {
   padding: 28px 16px;
 }
+
+/* ===== Vault review ===== */
+.cz-hero { border: 0; background: none; box-shadow: none; padding-inline: 4px; &::before, &::after { content: none; } }
+.cz-hero-glow, .cz-eyebrow { display: none; }
+.cz-title { font-size: 40px; color: #fff; background: none; -webkit-text-fill-color: currentColor; } .cz-sub { font-size: 16px; color: var(--v-muted); }
+.rv-form-card { border: 0; background: none; box-shadow: none; padding-inline: 4px; }
+.cz-label { font-size: 16px; } .cz-input { border: 1px solid var(--v-edge); border-radius: 14px; background: rgba(20, 1, 6, 0.55); font-size: 16px; }
+.cz-required { color: var(--v-muted) !important; font-size: 14px; }

@@ -8,7 +8,7 @@
   max-width: 600px;
   height: 70vh;
   padding: 20px;
-  border-radius: 31px 6px;
+  border-radius: 22px;
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(60px);
   box-shadow: 0px 4px 4px 0px #00000040 inset, 0px 4px 4px 0px #ffffff40;
@@ -33,7 +33,7 @@
 }
 
 .modal-content {
-  background: rgba(16,15,35, 0.95);
+  background: rgba(43, 5, 12, 0.95);
   border: 1px solid rgba(255,255,255,0.1);
   position: relative;
   top: 0;
@@ -57,7 +57,7 @@
   &::-webkit-scrollbar { width: 6px; }
   &::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.2);
-    border-radius: 16px 3px;
+    border-radius: 16px;
   }
 }
 
@@ -71,9 +71,9 @@
 }
 
 .referral-list-header {
-  text-transform: uppercase;
+  text-transform: none;
   font-size: 0.75rem;
-  color: #aaa;
+  color: #d3bfbe;
 }
 
 .referral-item {
@@ -93,15 +93,15 @@
 .eye-icon {
   width: 20px;
   height: 20px;
-  color: #ff2e4a;
+  color: #f4cdc7;
   transition: all 0.2s ease-in-out;
-  &:hover { color: #ff2e4a; transform: scale(1.1); }
+  &:hover { color: #f4cdc7; transform: scale(1.1); }
 }
 
 /* Info Icon & Tooltip */
 .info-tooltip { position: relative; display: inline-block; cursor: help; margin-left: 8px; }
 .info-icon {
-  border: 1px solid #aaa;
+  border: 1px solid #bb9b99;
   border-radius: 50%;
   width: 16px;
   height: 16px;
@@ -109,15 +109,15 @@
   align-items: center;
   justify-content: center;
   font-size: 0.7rem;
-  color: #aaa;
+  color: #d3bfbe;
 }
 .tooltip-text {
   visibility: hidden;
-  background-color: #ff2e4a;
-  color: #fff;
+  background-color: #f3e9e7;
+  color: #3a0610;
   text-align: center;
   padding: 5px 10px;
-  border-radius: 9px 3px;
+  border-radius: 12px;
   position: absolute;
   z-index: 1;
   bottom: 125%;
@@ -134,15 +134,15 @@
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  border-radius: 19px 4px;
+  border-radius: 16px;
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid #ff2e4a;
-  color: #ff2e4a;
+  border: 1px solid #e9d9d6;
+  color: #f4cdc7;
   cursor: pointer;
-  &:hover { box-shadow: 0 0 15px rgba(255,46,74, 0.6); }
+  &:hover { box-shadow: 0 0 15px rgba(163, 15, 41, 0.6); }
 }
 
-.badge { background: #ff2e4a; padding: 4px 15px; border-radius: 16px 3px; font-size: 0.85rem; }
+.badge { background: #a30f29; padding: 4px 15px; border-radius: 16px; font-size: 0.85rem; }
 .modal-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 15px; }
 .title { margin: 0; font-size: 1.5rem; flex: 1; text-align: center; }
 .header-spacer { width: 80px; }
@@ -151,7 +151,7 @@
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .terms-container { width: 95%; }
-  .label { display: inline; color: #aaa; font-size: 0.8rem; margin-right: 5px; }
+  .label { display: inline; color: #d3bfbe; font-size: 0.8rem; margin-right: 5px; }
 }
 
 
@@ -165,11 +165,11 @@
 
 .eye-tooltip-text {
 //   visibility: hidden;
-//   background-color: #ff2e4a;
-//   color: #fff;
+//   background-color: #f3e9e7;
+//   color: #3a0610;
 //   text-align: center;
 //   padding: 5px 10px;
-//   border-radius: 9px 3px;
+//   border-radius: 12px;
 //   position: absolute;
 //   z-index: 10;
 //   bottom: 150%; /* Positioned above the icon */
@@ -181,11 +181,11 @@
   
 
     visibility: hidden; 
-    background-color: #ff2e4a;
-    color: #fff;
+    background-color: #f3e9e7;
+    color: #3a0610;
     text-align: center;
     padding: 5px 10px;
-    border-radius: 16px 3px;
+    border-radius: 16px;
     position: absolute;
     z-index: 10;
     bottom: 0%;
@@ -205,7 +205,7 @@
     margin-left: -5px;
     border-width: 5px;
     border-style: solid;
-    border-color: #ff2e4a transparent transparent transparent;
+    border-color: #e9d9d6 transparent transparent transparent;
   }
 }
 
@@ -231,8 +231,18 @@
   justify-content: center;
   align-items: center;
   height: 100%;
-  color: #aaa;
+  color: #d3bfbe;
   font-size: 1rem;
-  font-style: italic;
+  font-style: normal;
   padding: 20px;
 }
+
+/* ===== Vault referrals ===== */
+.terms-container:not(.modal-content), .terms-container:not(.modal-content) .sticky-header { border: 0; background: none; box-shadow: none; }
+.title { font-size: 34px; color: #fff; }
+.referral-list-header { font-size: 15px; color: var(--v-muted); background: none; }
+.referral-item { min-height: 62px; border: 0; border-bottom: 1px solid var(--v-hair); border-radius: 0; background: none; font-size: 16px; }
+.badge { background: var(--v-garnet) !important; color: #fff; font-size: 15px; border-radius: 14px; }
+
+.title { font-size: 28px; white-space: nowrap; }
+.terms-container:not(.modal-content) { margin-top: 0; }

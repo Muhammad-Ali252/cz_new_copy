@@ -7,8 +7,8 @@
 
 <div class="min-h-[70vh] flex flex-col items-center justify-center relative overflow-hidden">
   <div class="w-full flex justify-between align-center pt-4 px-5 lg:pt-0">
-    <button (click)="back()" class="flex items-center gap-2 text-[#2ee4e8] px-4 py-2 rounded-xl shadow-md">
-      <svg fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="#2ee4e8" class="w-6 h-6">
+    <button (click)="back()" class="flex items-center gap-2 text-[#f4cdc7] px-4 py-2 rounded-xl shadow-md">
+      <svg fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="#f4cdc7" class="w-6 h-6">
         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
       </svg>
       Back
@@ -16,13 +16,13 @@
     <button class="relative flex items-center gap-2 px-4 py-2
            rounded-lg bg-white/10 backdrop-blur-md
            border border-cyan-400 text-cyan-300 font-semibold text-sm
-           shadow-[0_0_10px_rgba(34,211,238,0.5)]
-           hover:shadow-[0_0_15px_rgba(34,211,238,0.8)]
+           shadow-[0_0_10px_rgba(163, 15, 41, 0.5)]
+           hover:shadow-[0_0_15px_rgba(163, 15, 41, 0.8)]
            hover:scale-105 transition-all duration-300 overflow-hidden ml-auto" (click)="showGuide()">
 
       <span class="absolute inset-0  --button opacity-15 blur-lg animate-pulse"></span>
 
-      <span class="relative z-10 tracking-wide">Playbook</span>
+      <span class="relative z-10 ">Playbook</span>
     </button>
 
   </div>
@@ -51,7 +51,7 @@
                 <defs>
                   <linearGradient id="goldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" stop-color="#FFFACD" />
-                    <stop offset="40%" stop-color="#00E5FF" />
+                    <stop offset="40%" stop-color="#f4cdc7" />
                     <stop offset="70%" stop-color="#E6B800" />
                     <stop offset="100%" stop-color="#A67C00" />
                   </linearGradient>
@@ -82,7 +82,7 @@
 
             <!-- Scratch Area -->
             <div #scratchArea
-              class="relative w-[220px] sm:w-[270px] max-w-full aspect-[5/1] h-16 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg border-4 border-[#086873] shadow-2xl shadow-cyan-500/50 flex items-center justify-center mb-3 sm:mb-8 overflow-hidden modern-scratch-area"
+              class="relative w-[220px] sm:w-[270px] max-w-full aspect-[5/1] h-16 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg border-4 border-[#670d1d] shadow-2xl shadow-cyan-500/50 flex items-center justify-center mb-3 sm:mb-8 overflow-hidden modern-scratch-area"
               [ngClass]="{'scratching-shake': isScratching}">
 
               <!-- Scratch Canvas (default visible) -->
@@ -105,7 +105,7 @@
 
               <!-- Prize Text with Animation -->
               <span *ngIf="isRevealed"
-                class="absolute inset-0 flex items-center justify-center text-2xl font-bold text-[#0E202E] z-30 prize-reveal">
+                class="absolute inset-0 flex items-center justify-center text-2xl font-bold text-[#33060e] z-30 prize-reveal">
                 {{ revealedPrize | currency : "USD" }}
               </span>
             </div>
@@ -655,7 +655,7 @@
 <!-- Success Modal -->
 <div *ngIf="showSuccessModal" class="fixed inset-0 z-50 flex items-center justify-center">
   <div class="absolute inset-0 bg-black/60" (click)="closeSuccessModal()" aria-hidden="true"></div>
-  <div class="relative bg-[#2d2036] border border-gray-500 rounded-2xl p-6 w-[90vw] max-w-md shadow-2xl text-center">
+  <div class="relative bg-[#480915] border border-gray-500 rounded-2xl p-6 w-[90vw] max-w-md shadow-2xl text-center">
     <button class="absolute -right-1 top-3 text-white w-12 flex items-center justify-center text-2xl"
       (click)="closeSuccessModal()" aria-label="Close">
       &times;
@@ -681,7 +681,7 @@
 
     <div class="flex items-center justify-center gap-2">
       <button class="px-4 py-2 rounded-xl border border-gray-500 text-white font-semibold"
-        style="background: linear-gradient(90deg, #77129f 0%, #5535e1 100%)" (click)="redirectToCards()">
+        style="background: linear-gradient(90deg, #770d21 0%, #a30f29 100%)" (click)="redirectToCards()">
         Back to cards!
       </button>
     </div>

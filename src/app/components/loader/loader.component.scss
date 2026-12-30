@@ -1,35 +1,6 @@
-.animate-vault-spin {
-  animation: vaultRotate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-
-.animate-diamond-morph {
-  animation: diamondMorph 2s ease-in-out infinite alternate;
-}
-
-@keyframes vaultRotate {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes diamondMorph {
-  0% {
-    transform: rotate(45deg) scale(0.85);
-    opacity: 0.7;
-    filter: drop-shadow(0 0 4px rgba(255, 190, 59, 0.4));
-  }
-  50% {
-    transform: rotate(135deg) scale(1.1);
-    opacity: 1;
-    filter: drop-shadow(0 0 12px rgba(255, 190, 59, 0.9));
-  }
-  100% {
-    transform: rotate(225deg) scale(0.85);
-    opacity: 0.7;
-    filter: drop-shadow(0 0 4px rgba(255, 190, 59, 0.4));
-  }
-}
+.v-loader { position: relative; width: 150px; height: 150px; margin: 0 auto;
+  img { position: absolute; max-width: none; } }
+.v-loader__dial { inset: 0; width: 100%; height: 100%; animation: v-turn 2.4s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+.v-loader__stone { inset: 30.5%; width: 39%; height: 39%; }
+.v-loader__text { margin: 18px 0 0; text-align: center; color: #fff; font: 500 22px/1.2 var(--font-display); font-optical-sizing: none; }
+@keyframes v-turn { to { transform: rotate(180deg); } }

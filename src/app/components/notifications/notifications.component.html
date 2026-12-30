@@ -5,7 +5,7 @@
 >
   <div
     *ngIf="isVisible"
-    class="bg-[#090914] border border-slate-800/90 text-white p-4 rounded-2xl shadow-2xl relative flex flex-col w-full"
+    class="bg-[#1a0307] border border-slate-800/90 text-white p-4 rounded-2xl shadow-2xl relative flex flex-col w-full"
   >
     <!-- Header bar styling configuration details -->
     <div class="flex justify-between items-center mb-4 px-1">
@@ -13,27 +13,22 @@
         <!-- <span class="text-white text-base sm:text-xl flex-shrink-0">ðŸ””</span> -->
         <div class="min-w-0">
           <h3
-            class="text-sm sm:text-lg font-black text-white italic tracking-tight truncate"
+            class="text-sm sm:text-lg font-black text-white tracking-tight truncate"
           >
             Notifications
           </h3>
-          <p
-            class="text-[8px] text-slate-600 font-bold uppercase tracking-widest mt-0.5"
-          >
-            Signal feed
-          </p>
         </div>
         <span
           *ngIf="unreadCount > 0"
           id="notif-badge-header"
-          class="min-w-[18px] h-[18px] px-1.5 flex items-center justify-center bg-[#ff2e4a] text-[#07070f] text-[10px] font-black rounded-full flex-shrink-0"
+          class="min-w-[18px] h-[18px] px-1.5 flex items-center justify-center bg-[#f3e9e7] text-[#140206] text-[14px] font-black rounded-full flex-shrink-0"
         >
           {{ unreadCount > 99 ? "99+" : unreadCount }}
         </span>
       </div>
       <button
         (click)="mode = 'fullpage'"
-        class="text-[10px] font-bold text-slate-400 hover:text-white tracking-widest uppercase transition-colors flex-shrink-0 ml-2"
+        class="text-[14px] font-bold text-slate-400 hover:text-white transition-colors flex-shrink-0 ml-2"
       >
         View All
       </button>
@@ -44,23 +39,23 @@
       <button
         (click)="switchTab('unread')"
         class="w-1/2 py-2 text-xs font-black tracking-widest uppercase text-center relative transition-colors"
-        [ngClass]="activeTab === 'unread' ? 'text-[#ff2e4a]' : 'text-slate-500'"
+        [ngClass]="activeTab === 'unread' ? 'text-[#b3152f]' : 'text-slate-500'"
       >
         Unread ({{ unreadCount }})
         <div
           *ngIf="activeTab === 'unread'"
-          class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#ff2e4a] shadow-[0_0_8px_#FF5F2E]"
+          class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#b3152f] shadow-[0_0_8px_#FF5F2E]"
         ></div>
       </button>
       <button
         (click)="switchTab('read')"
         class="w-1/2 py-2 text-xs font-black tracking-widest uppercase text-center relative transition-colors"
-        [ngClass]="activeTab === 'read' ? 'text-[#ff2e4a]' : 'text-slate-500'"
+        [ngClass]="activeTab === 'read' ? 'text-[#b3152f]' : 'text-slate-500'"
       >
         Read ({{ readCount }})
         <div
           *ngIf="activeTab === 'read'"
-          class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#ff2e4a] shadow-[0_0_8px_#efc090]"
+          class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#b3152f] shadow-[0_0_8px_#efc090]"
         ></div>
       </button>
     </div> -->
@@ -70,7 +65,7 @@
       <button
         *ngIf="activeTab === 'unread' && unreadCount > 0"
         (click)="markAllNotificationsAsRead()"
-        class="text-[10px] font-black text-[#ff2e4a] hover:text-[#e02e46] uppercase tracking-wider flex items-center gap-1 transition-colors"
+        class="text-[14px] font-black text-[#b3152f] hover:text-[#e02e46] uppercase tracking-wider flex items-center gap-1 transition-colors"
       >
         Mark all as read
       </button>
@@ -106,7 +101,7 @@
           (click)="onNotificationClick(item)"
           [ngClass]="
             activeTab === 'unread'
-              ? 'bg-[#4f00d80d] relative before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[4px] sm:before:w-[6px] before:bg-[#ff2e4a] before:rounded-l-xl hover:bg-[#4f00d81c]'
+              ? 'bg-[#b3152f1a] relative before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[4px] sm:before:w-[6px] before:bg-[#b3152f] before:rounded-l-xl hover:bg-[#b3152f33]'
               : 'hover:bg-white/5 border border-transparent hover:border-slate-800'
           "
           class="p-3 sm:p-4 rounded-xl sm:rounded-2xl flex items-center justify-between gap-3 group cursor-pointer transition-all overflow-hidden w-full min-w-0"
@@ -115,21 +110,21 @@
             class="flex items-center space-x-3 min-w-0 pointer-events-none flex-1"
           >
             <div
-              class="w-8 h-8 sm:w-10 sm:h-10 bg-[#07070f] border border-slate-800 rounded-xl flex items-center justify-center flex-shrink-0 text-slate-400 group-hover:text-white transition-colors"
+              class="w-8 h-8 sm:w-10 sm:h-10 bg-[#140206] border border-slate-800 rounded-xl flex items-center justify-center flex-shrink-0 text-slate-400 group-hover:text-white transition-colors"
             >
               <span class="text-sm sm:text-lg">{{
                 getNotificationIcon(item.Type)
               }}</span>
             </div>
             <div class="min-w-0 flex-1">
-              <h4 class="text-xs font-black text-white italic truncate">
+              <h4 class="text-[16px] font-semibold text-white truncate">
                 {{ item.Type }}
               </h4>
               <p
                 [ngClass]="
                   activeTab === 'unread' ? 'text-slate-400' : 'text-slate-500'
                 "
-                class="text-[10px] truncate"
+                class="text-[14px] truncate"
               >
                 {{ item.Notifications }}
               </p>
@@ -141,7 +136,7 @@
                 ? 'text-slate-400 font-extrabold'
                 : 'text-slate-600'
             "
-            class="text-[9px] font-bold uppercase flex-shrink-0 whitespace-nowrap pointer-events-none"
+            class="text-[9px] font-bold flex-shrink-0 whitespace-nowrap pointer-events-none"
           >
             {{ getDaysAgo(item.AddedDate) }}
           </span>
@@ -151,7 +146,7 @@
             class="flex-shrink-0 w-5 h-5 flex items-center justify-center rounded-md text-slate-500 hover:text-white hover:bg-white/10 transition-colors"
             aria-label="Remove notification"
           >
-            <i class="fas fa-times text-[10px]"></i>
+            <i class="fas fa-times text-[14px]"></i>
           </button>
         </div>
       </div>
@@ -161,7 +156,7 @@
     <div class="mt-4">
       <button
         (click)="mode = 'fullpage'"
-        class="block w-full py-2.5 sm:py-3 bg-[#0e0d1f]/50 hover:bg-slate-800 border border-slate-800 rounded-xl sm:rounded-2xl text-[9px] sm:text-[10px] font-black text-[#ff2e4a] uppercase tracking-[0.2em] transition-all text-center"
+        class="block w-full py-2.5 sm:py-3 bg-[#26050b]/50 hover:bg-slate-800 border border-slate-800 rounded-xl sm:rounded-2xl text-[9px] sm:text-[14px] font-black text-[#f4cdc7] transition-all text-center"
       >
         View All Notifications
       </button>
@@ -172,7 +167,7 @@
 <!-- Fullpage Layout Feed View block screen canvas setup -->
 <div
   *ngIf="mode === 'fullpage'"
-  class="fixed inset-0 w-screen h-screen bg-[#04040a] text-white p-4 sm:p-6 overflow-y-auto z-[9999] font-sans flex flex-col select-none animate-fade-in"
+  class="fixed inset-0 w-screen h-screen bg-[#0f0204] text-white p-4 sm:p-6 overflow-y-auto z-[9999] font-sans flex flex-col select-none animate-fade-in"
 >
   <div class="max-w-4xl w-full mx-auto flex flex-col flex-grow">
     <div
@@ -183,7 +178,7 @@
           class="w-9 h-9 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center flex-shrink-0"
         >
           <svg
-            class="w-4 h-4 text-[#ef909d]"
+            class="w-4 h-4 text-[#e8d0cf]"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -198,20 +193,15 @@
         </div>
         <div class="min-w-0">
           <h1
-            class="text-base sm:text-lg font-black text-white uppercase tracking-tight italic leading-none truncate"
+            class="text-base sm:text-lg font-black text-white tracking-tight leading-none truncate"
           >
             Notifications
           </h1>
-          <p
-            class="text-[8px] text-slate-600 font-bold uppercase tracking-widest mt-0.5"
-          >
-            Signal feed
-          </p>
         </div>
       </div>
       <button
         (click)="mode = 'popup'"
-        class="text-[9px] sm:text-[10px] font-black uppercase tracking-widest bg-[#0a0916] border border-slate-800 hover:border-slate-700 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-slate-400 hover:text-white transition-all flex-shrink-0"
+        class="text-[9px] sm:text-[14px] font-black bg-[#1b0308] border border-slate-800 hover:border-slate-700 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-slate-400 hover:text-white transition-all flex-shrink-0"
       >
         Close Feed
       </button>
@@ -228,7 +218,7 @@
             ? 'bg-[#0d0d1d] text-[#ef909d] border-slate-700/80'
             : 'text-slate-500 border-transparent hover:text-slate-300'
         "
-        class="flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 rounded-lg font-bold uppercase tracking-wider text-[10px] sm:text-[11px] transition-all border shadow-sm"
+        class="flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 rounded-lg font-bold uppercase tracking-wider text-[14px] sm:text-[11px] transition-all border shadow-sm"
       >
         <i class="far fa-envelope text-xs"></i> Unread
         <span
@@ -243,7 +233,7 @@
             ? 'bg-[#0d0d1d] text-[#ef909d] border-slate-700/80'
             : 'text-slate-500 border-transparent hover:text-slate-300'
         "
-        class="flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 rounded-lg font-bold uppercase tracking-wider text-[10px] sm:text-[11px] transition-all border shadow-sm"
+        class="flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 rounded-lg font-bold uppercase tracking-wider text-[14px] sm:text-[11px] transition-all border shadow-sm"
       >
         <i class="far fa-check-circle text-xs"></i> Read
         <span
@@ -278,12 +268,12 @@
           (click)="onNotificationClick(item)"
           class="notif-card notif-animate p-3 sm:p-4 rounded-xl flex items-start gap-3 transition-all duration-200 border w-full min-w-0"
           style="
-            background: rgba(7,7,15, 0.6);
-            border-color: rgba(31,12,124, 0.3);
+            background: rgba(20, 2, 6, 0.6);
+            border-color: rgba(113, 14, 32, 0.3);
           "
         >
           <div
-            class="flex-shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-sm bg-[#0e0d1f]/80 border border-slate-700/40"
+            class="flex-shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-sm bg-[#26050b]/80 border border-slate-700/40"
           >
             {{ getNotificationIcon(item.Type) }}
           </div>
@@ -291,7 +281,7 @@
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between gap-2 mb-1">
               <span
-                class="text-[8px] font-black uppercase tracking-widest text-slate-400 truncate"
+                class="text-[8px] font-black text-slate-400 truncate"
               >
                 {{ item.Type }}
               </span>
@@ -301,7 +291,7 @@
                 {{ getDaysAgo(item.AddedDate) }}
               </span>
             </div>
-            <p class="text-[10px] text-slate-300 leading-snug break-words">
+            <p class="text-[14px] text-slate-300 leading-snug break-words">
               {{ item.Notifications }}
             </p>
           </div>
@@ -318,7 +308,7 @@
 
         <div
           *ngIf="isLoading"
-          class="text-center text-[10px] text-slate-500 py-4 font-bold tracking-widest uppercase"
+          class="text-center text-[14px] text-slate-500 py-4 font-bold "
         >
           Loading feeds...
         </div>

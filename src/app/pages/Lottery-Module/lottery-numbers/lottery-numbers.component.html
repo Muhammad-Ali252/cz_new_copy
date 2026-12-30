@@ -3,8 +3,8 @@
 
 <!-- Back Button & Title -->
 <div class="flex items-center mt-4">
-  <button (click)="back()" class="flex items-center gap-2 text-[#2ee4e8] px-4 py-2 rounded-xl shadow-md">
-    <svg fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="#2ee4e8" class="w-6 h-6">
+  <button (click)="back()" class="flex items-center gap-2 text-[#f4cdc7] px-4 py-2 rounded-xl shadow-md">
+    <svg fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="#f4cdc7" class="w-6 h-6">
       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
     </svg>
     Back
@@ -15,7 +15,7 @@
 
 
   <!-- Banner -->
-  <div class="relative rounded-3xl overflow-hidden shadow-2xl w-full mx-auto border border-[#2ee4e8]/30">
+  <div class="relative rounded-3xl overflow-hidden shadow-2xl w-full mx-auto border border-[#e9d9d6]/30">
 
     <!-- Banner Image -->
     <img src="/banner.webp" alt="Lottery Banner" class="w-full h-[160px] sm:h-[200px] md:h-[260px] object-cover">
@@ -33,7 +33,7 @@
            shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
 
           <!-- Lottery Name -->
-          <div class="text-white font-semibold text-[11px] sm:text-sm md:text-base tracking-wide">
+          <div class="text-white font-semibold text-[11px] sm:text-sm md:text-base ">
             {{ lotteryData?.LotteryName | uppercase }}
           </div>
 
@@ -55,7 +55,7 @@
             <div class="flex flex-col items-center gap-1">
 
               <!-- Heading -->
-              <span class="text-[9px] sm:text-xs uppercase tracking-widest text-white/70 font-semibold">
+              <span class="text-[9px] sm:text-xs text-white/70 font-semibold">
                 Time Left
               </span>
 
@@ -88,11 +88,11 @@
   <div class="flex flex-col lg:flex-row gap-6 w-full max-w-full mx-auto">
 
     <!-- Ticket Numbers -->
-    <div class="flex-1 bg-[#0e1522] border border-[#2ee4e8]/40 rounded-2xl shadow-xl p-6">
+    <div class="flex-1 bg-[#29050c] border border-[#e9d9d6]/40 rounded-2xl shadow-xl p-6">
       <div class="flex justify-between items-center">
         <h2 class="text-white text-lg font-bold">Ticket Numbers</h2>
         <button (click)="clearAll()"
-          class="px-3 py-1 bg-transparent border border-[#2ee4e8] text-[#2ee4e8] rounded hover:bg-[#2ee4e8] hover:text-black transition">
+          class="px-3 py-1 bg-transparent border border-[#e9d9d6] text-[#f4cdc7] rounded hover:bg-[#a30f29] hover:text-black transition">
           Clear All
         </button>
       </div>
@@ -112,14 +112,14 @@
 
     <!-- Selected Numbers -->
     <!-- Selected Numbers -->
-    <div class="flex-1 bg-[#0e1522] border border-[#2ee4e8]/40 rounded-2xl shadow-xl p-6 flex flex-col">
+    <div class="flex-1 bg-[#29050c] border border-[#e9d9d6]/40 rounded-2xl shadow-xl p-6 flex flex-col">
       <h2 class="text-white text-lg font-bold mb-4">Selected Numbers</h2>
 
       <!-- Numbers List -->
       <div class="flex flex-wrap gap-2 mb-6">
         <div *ngFor="let number of selectedNumbers" class="relative">
           <span
-            class="px-3 py-2 bg-[#2ee4e8] text-black font-semibold rounded-md shadow text-sm cursor-pointer hover:opacity-90">
+            class="px-3 py-2 bg-[#f3e9e7] text-black font-semibold rounded-md shadow text-sm cursor-pointer hover:opacity-90">
             {{ number }}
           </span>
           <span (click)="removeSelectedNumber(number)"
@@ -128,14 +128,14 @@
           </span>
         </div>
 
-        <span *ngIf="selectedNumbers.length === 0" class="text-gray-400 text-sm italic">
+        <span *ngIf="selectedNumbers.length === 0" class="text-gray-400 text-sm ">
           No numbers selected
         </span>
       </div>
 
       <!-- Price + Buy Button (always bottom) -->
       <div
-        class="mt-auto bg-[#2ee4e8]/10 border border-[#2ee4e8]/40 rounded-xl p-4 flex justify-between items-center shadow">
+        class="mt-auto bg-[#a30f29]/10 border border-[#e9d9d6]/40 rounded-xl p-4 flex justify-between items-center shadow">
         <div>
           <p class="text-gray-300 text-sm">Your total ticket price</p>
           <p class="text-2xl font-bold text-white">${{ totalAmount.toFixed(2) }}</p>
@@ -152,8 +152,8 @@
   <!-- ✅ Success Modal -->
   <div *ngIf="showSuccessModal" class="fixed inset-0 z-50 flex items-center justify-center">
     <div class="absolute inset-0 bg-black/60" (click)="closeSuccessModal()" aria-hidden="true"></div>
-    <div class="relative bg-[#181d2e] border border-[#2ee4e8] rounded-2xl p-6 w-[90vw] max-w-md shadow-2xl text-center">
-      <button class="absolute -right-1 top-3 text-[#2ee4e8] w-12 text-2xl" (click)="closeSuccessModal()"
+    <div class="relative bg-[#3b0711] border border-[#e9d9d6] rounded-2xl p-6 w-[90vw] max-w-md shadow-2xl text-center">
+      <button class="absolute -right-1 top-3 text-[#f4cdc7] w-12 text-2xl" (click)="closeSuccessModal()"
         aria-label="Close">&times;</button>
 
       <div
@@ -169,7 +169,7 @@
       <p class="text-purple-200 text-sm mb-5">Your ticket purchase was successful! Good luck ✨</p>
 
       <div class="flex items-center justify-center gap-2">
-        <button class="px-4 py-2 rounded-xl border border-gray-500 text-black font-semibold" style="background: #2ee4e8"
+        <button class="px-4 py-2 rounded-xl border border-gray-500 text-black font-semibold" style="background: #a30f29"
           (click)="goToMyTickets()">
           View Tickets
         </button>

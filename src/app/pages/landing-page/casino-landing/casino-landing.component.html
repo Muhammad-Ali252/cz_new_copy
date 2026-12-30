@@ -1,82 +1,39 @@
-<div class="ev-landing">
+<div class="v-offers">
   <!-- ===== Gift voucher (referral / welcome) ===== -->
-  <section class="ev-gift">
-    <div class="ev-gift__stub" aria-hidden="true"><span>🎁</span></div>
-    <div class="ev-gift__body">
+  <section class="v-offer v-pearl">
+    <div class="v-offer__body">
       <ng-container *ngIf="isLoggedIn; else guestCopy">
-        <p class="ev-gift__kicker">Referral bonus</p>
-        <p class="ev-gift__text">
+        <p class="v-offer__kicker">Referral bonus</p>
+        <p class="v-offer__text">
           Invite friends and earn a <b>{{ refPercentage }}%</b> bonus on each of their first <b>{{ refCount }}</b> deposits.
         </p>
       </ng-container>
       <ng-template #guestCopy>
-        <p class="ev-gift__kicker">Welcome offer</p>
-        <p class="ev-gift__text">
+        <p class="v-offer__kicker">Welcome offer</p>
+        <p class="v-offer__text">
           Sign up now and get a <b>{{ signupBonus > 0 ? signupBonus + "%" : "120%" }}</b> welcome bonus on your first deposit.
         </p>
       </ng-template>
     </div>
     <ng-container *ngIf="isLoggedIn; else guestCta">
-      <button #referalButton type="button" class="ev-gift__cta" (click)="triggerReferalModal()">Claim bonus <i>→</i></button>
+      <button #referalButton type="button" class="v-offer__cta" (click)="triggerReferalModal()">Claim bonus</button>
     </ng-container>
     <ng-template #guestCta>
-      <button #referalButton type="button" class="ev-gift__cta" (click)="openAuthModal('signup')">Sign up now <i>→</i></button>
+      <button #referalButton type="button" class="v-offer__cta" (click)="openAuthModal('signup')">Sign up now</button>
     </ng-template>
   </section>
 
-  <section *ngIf="directCreditAvailable" class="ev-gift ev-gift--alt">
-    <div class="ev-gift__stub" aria-hidden="true"><span>💰</span></div>
-    <div class="ev-gift__body">
-      <p class="ev-gift__kicker">Promo credit</p>
-      <p class="ev-gift__text">Enter your <b>promo code</b> to add credit directly to your wallet.</p>
+  <section *ngIf="directCreditAvailable" class="v-offer v-offer--alt">
+    <div class="v-offer__body">
+      <p class="v-offer__kicker">Promo credit</p>
+      <p class="v-offer__text">Enter your <b>promo code</b> to add credit directly to your wallet.</p>
     </div>
-    <button type="button" class="ev-gift__cta" (click)="openPromoClaim()">Claim credit <i>→</i></button>
+    <button type="button" class="v-offer__cta" (click)="openPromoClaim()">Claim credit</button>
   </section>
 
   <div *ngIf="activeAuthModal === 'signup'" class="fixed inset-0 z-[99999]">
     <app-signup [isPopup]="true" (closed)="closeAuthModal()" (switchToLogin)="openAuthModal('login')"></app-signup>
   </div>
-
-  <!-- ===== Showcase stage ===== -->
-  <section class="ev-stage">
-    <div class="ev-stage__copy">
-      <span class="ev-stage__tag">Embervault games</span>
-      <div class="ev-stage__title" [ngSwitch]="currentTaglineIndex">
-        <ng-container *ngFor="let tagline of taglines; let i = index">
-          <h2 *ngSwitchCase="i" class="tagline-anim">
-            <span class="ev-stage__t1">{{ tagline.top }}</span>
-            <span class="ev-stage__t2">{{ tagline.bottom }}</span>
-          </h2>
-        </ng-container>
-      </div>
-      <ol class="ev-stage__points">
-        <li><em>01</em><span>Safe &amp; secure</span></li>
-        <li><em>02</em><span>Big wins</span></li>
-        <li><em>03</em><span>Fast &amp; fair</span></li>
-      </ol>
-    </div>
-
-    <div class="ev-stage__reels" aria-label="Embervault games showcase">
-      <div class="ev-reel ev-reel--a">
-        <div class="ev-reel__track">
-          <button *ngFor="let game of marqueeGames; trackBy: trackByIndex" type="button" class="ev-chip"
-            [style.--tile-c1]="game.bgclr || '#e11d37'" [style.--tile-c2]="game.color2 || '#200d7f'"
-            [attr.title]="game.name" (click)="onGameCardClick(game)">
-            <img loading="lazy" [src]="game.image || game.coverImage" [alt]="game.name" />
-          </button>
-        </div>
-      </div>
-      <div class="ev-reel ev-reel--b">
-        <div class="ev-reel__track">
-          <button *ngFor="let game of marqueeGames; trackBy: trackByIndex" type="button" class="ev-chip"
-            [style.--tile-c1]="game.color2 || '#200d7f'" [style.--tile-c2]="game.bgclr || '#e11d37'"
-            [attr.title]="game.name" (click)="onGameCardClick(game)">
-            <img loading="lazy" [src]="game.image || game.coverImage" [alt]="game.name" />
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
 </div>
 <app-referal-cta #referalCta></app-referal-cta>
 
@@ -95,7 +52,7 @@
               placeholder="Enter promo code" autocomplete="off" />
 
             <button
-              class="referral-btn-3d relative z-10 shrink-0 flex items-center justify-center gap-1 whitespace-nowrap text-black font-extrabold uppercase text-[11px] sm:text-xs md:text-sm rounded-xl px-4 sm:px-5 py-2"
+              class="referral-btn-3d relative z-10 shrink-0 flex items-center justify-center gap-1 whitespace-nowrap text-black font-extrabold text-[11px] sm:text-xs md:text-sm rounded-xl px-4 sm:px-5 py-2"
               (click)="claimPromoCredit()"
               [disabled]="isClaimingPromo"
             >

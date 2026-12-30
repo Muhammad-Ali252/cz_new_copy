@@ -18,7 +18,7 @@
   user-select: none;
   /* Semi-transparent + blurred so the real game UI underneath is visible, just blurred out,
      instead of an opaque background image hiding it entirely. */
-  background: rgba(2, 6, 23, 0.72);
+  background: rgba(22, 3, 6, 0.72);
   -webkit-backdrop-filter: blur(22px) saturate(130%);
   backdrop-filter: blur(22px) saturate(130%);
 }
@@ -66,7 +66,7 @@
   width: 9rem;
   height: 9rem;
   border-radius: 1.5rem;
-  background: rgba(2, 6, 23, 0.8);
+  background: rgba(22, 3, 6, 0.8);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 2px solid rgba(245, 158, 11, 0.5);
@@ -91,8 +91,8 @@
 
 .gls-title {
   font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   font-size: 2.25rem;
   background: linear-gradient(90deg, #fef3c7, #fcd34d, #f59e0b);
   -webkit-background-clip: text;
@@ -108,9 +108,9 @@
 .gls-tagline {
   font-size: 0.7rem;
   font-family: ui-monospace, monospace;
-  letter-spacing: 0.3em;
+  letter-spacing: 0;
   color: #34d399;
-  text-transform: uppercase;
+  text-transform: none;
   margin-top: 0.25rem;
   margin-bottom: 1.5rem;
   font-weight: 700;
@@ -123,10 +123,10 @@
 
 .gls-progress-track {
   width: 100%;
-  background: rgba(2, 6, 23, 0.9);
+  background: rgba(22, 3, 6, 0.9);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(51, 65, 85, 0.8);
+  border: 1px solid rgba(79, 30, 40, 0.8);
   border-radius: 9999px;
   height: 0.875rem;
   padding: 0.125rem;
@@ -154,15 +154,15 @@
 }
 
 .gls-progress-label {
-  color: #cbd5e1;
-  letter-spacing: 0.05em;
+  color: #decfce;
+  letter-spacing: 0;
   font-weight: 600;
 }
 
 .gls-progress-pct {
   color: #fbbf24;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
 .gls-cta-wrap {
@@ -179,10 +179,10 @@
   padding: 0.875rem 1.5rem;
   border-radius: 0.75rem;
   font-weight: 900;
-  color: #020617;
+  color: #160306;
   font-size: 1.125rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   background: linear-gradient(90deg, #fbbf24, #fcd34d, #f59e0b);
   box-shadow: 0 0 40px rgba(245, 158, 11, 0.85);
   border: 2px solid #fde68a;
@@ -219,10 +219,10 @@
   gap: 0.5rem;
   padding: 0.375rem 1rem;
   border-radius: 9999px;
-  background: rgba(2, 6, 23, 0.9);
+  background: rgba(22, 3, 6, 0.9);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(51, 65, 85, 0.8);
+  border: 1px solid rgba(79, 30, 40, 0.8);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 }
 
@@ -237,15 +237,15 @@
 .gls-footer-text {
   font-size: 0.625rem;
   font-family: ui-monospace, monospace;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #cbd5e1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #decfce;
 }
 
 .gls-footer-brand {
   color: #fbbf24;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0;
 }
 
 @keyframes gls-pulse {

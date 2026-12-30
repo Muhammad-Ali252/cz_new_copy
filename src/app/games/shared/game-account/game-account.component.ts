@@ -70,7 +70,7 @@ export class GameAccountComponent implements OnInit, OnDestroy {
   historyFilter: HistoryFilter = '24h';
 
   get cardBackground(): string {
-    return `linear-gradient(180deg, ${this.info.bgclr || '#ff2e4a'} 0%, #100f24 60%, #0b0a18 100%)`;
+    return `linear-gradient(180deg, ${this.info.bgclr || '#ff2e4a'} 0%, #1d1916 60%, #13110f 100%)`;
   }
 
   get filteredScoreHistory(): HistoryRow[] {

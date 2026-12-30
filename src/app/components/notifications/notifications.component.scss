@@ -2,9 +2,9 @@
 
 
 // .scroll-container {
-//     background: linear-gradient(135deg, #5200ae, #77129f, #5535e1);
+//     background: linear-gradient(135deg, #750d20, #770d21, #a30f29);
 //     padding: 18px 20px 80px;
-//     border-radius: 28px 5px;
+//     border-radius: 22px;
 //     width: max-content;
 //     position: absolute;
 //     margin-top: 3.5rem;
@@ -43,12 +43,12 @@
 //     background: rgba(255, 255, 255, 0.1);
 //     padding: 10px;
 //     margin-bottom: 8px;
-//     border-radius: 16px 3px;
+//     border-radius: 16px;
 //     color: white;
 //     position: relative;
 
 //     .notification-icon {
-//       background: #5d31cf;
+//       background: #a30f29;
 //       border-radius: 50%;
 //       padding: 10px;
 //       margin-right: 15px;
@@ -103,9 +103,9 @@
 
 
 // .scroll-container {
-//     background: linear-gradient(135deg, #5200ae, #77129f, #5535e1);
+//     background: linear-gradient(135deg, #750d20, #770d21, #a30f29);
 //     padding: 18px 20px 80px;
-//     border-radius: 28px 5px;
+//     border-radius: 22px;
 //     width: 100%;
 //     position: absolute;
 //     margin-top: 3.5rem;
@@ -144,7 +144,7 @@
 //     background: rgba(255, 255, 255, 0.1);
 //     padding: 10px;
 //     margin-bottom: 8px;
-//     border-radius: 16px 3px;
+//     border-radius: 16px;
 //     color: white;
 //     position: relative;
 //     width: 100%;
@@ -170,11 +170,11 @@
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(124, 12, 31, 0.35);
+  background: rgba(196, 26, 58, 0.35);
   border-radius: 99px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(71, 85, 105, 0.6);
+  background: rgba(102, 76, 74, 0.6);
 }
 
 /* Base Reveal Animation configuration rules */
@@ -210,8 +210,8 @@
 
 /* Spec matching glow hovering background filters rules */
 .notif-card:hover {
-  background: rgba(13, 14, 18, 0.9) !important;
-  border-color: rgba(71, 85, 105, 0.55) !important;
+  background: rgba(27, 3, 8, 0.9) !important;
+  border-color: rgba(102, 76, 74, 0.55) !important;
   opacity: 1 !important;
 }
 
@@ -232,11 +232,11 @@
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(124, 12, 31, 0.35);
+  background: rgba(196, 26, 58, 0.35);
   border-radius: 99px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(71, 85, 105, 0.6);
+  background: rgba(102, 76, 74, 0.6);
 }
 
 /* Base Reveal Animation configuration rules */
@@ -272,8 +272,8 @@
 
 /* Spec matching glow hovering background filters rules */
 .notif-card:hover {
-  background: rgba(13, 14, 18, 0.9) !important;
-  border-color: rgba(71, 85, 105, 0.55) !important;
+  background: rgba(27, 3, 8, 0.9) !important;
+  border-color: rgba(102, 76, 74, 0.55) !important;
   opacity: 1 !important;
 }
 

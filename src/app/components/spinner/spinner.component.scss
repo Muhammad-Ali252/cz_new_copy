@@ -1,14 +1,14 @@
 ﻿.spin-wrap {
-  --gold: #ff2e4a;
-  --gold-lt: #ff2e4a;
-  --gold-dk: #b81f33;
-  --d0: #07070f;
-  --d1: #090814;
-  --d2: #0d0d1e;
-  --line: rgba(31,12,124, 0.5);
+  --gold: #f3e9e7;
+  --gold-lt: #f3e9e7;
+  --gold-dk: #e2d4d2;
+  --d0: #140206;
+  --d1: #190307;
+  --d2: #25050b;
+  --line: rgba(71, 31, 37, 0.5);
 
   position: relative;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-family);
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
@@ -24,7 +24,7 @@
   z-index: 0;
   background: radial-gradient(
     60% 60% at 50% 0%,
-    rgba(255,46,74, 0.16),
+    rgba(196, 26, 58, 0.16),
     transparent 70%
   );
   filter: blur(8px);
@@ -42,9 +42,9 @@
   align-items: center;
   padding: 0.45rem 1rem;
   border-radius: 999px;
-  background: rgba(240,78,100, 0.1);
-  border: 1px solid rgba(240,78,100, 0.35);
-  color: #ff2e4a;
+  background: rgba(196, 26, 58, 0.1);
+  border: 1px solid rgba(233, 217, 214, 0.35);
+  color: #f4cdc7;
   font-weight: 700;
   font-size: 0.8rem;
   cursor: pointer;
@@ -52,7 +52,7 @@
 
   &:hover {
     border-color: var(--gold);
-    box-shadow: 0 0 12px rgba(240,78,100, 0.35);
+    box-shadow: 0 0 12px rgba(196, 26, 58, 0.35);
   }
 }
 
@@ -70,12 +70,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-family);
   font-size: 12px;
   font-weight: 900;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--gold-lt);
-  background: rgba(255,46,74, 0.1);
+  background: rgba(196, 26, 58, 0.1);
   border: 0.8px solid var(--gold-lt);
   border-radius: 999px;
   padding: 4px 12px;
@@ -86,15 +86,15 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #6e34d3;
+  background: #ab918f;
 }
 
 .spin-title {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-family);
   font-size: 36px;
   font-weight: 900;
   line-height: 36px;
-  letter-spacing: 0.36px;
+  letter-spacing: 0;
   color: #fff;
   margin: 0;
 
@@ -104,17 +104,17 @@
 }
 
 .spin-subtitle {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-family);
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: #94a3b8;
+  color: #d0bab9;
   max-width: 448px;
   margin: 6px auto 0;
   text-align: center;
 
   .bonus-wallet {
-    color: #6a2bd8;
+    color: #a98f8d;
     font-weight: 700;
   }
 }
@@ -136,7 +136,7 @@
   background:
     radial-gradient(
       circle at 50% 50%,
-      rgba(255,46,74, 0.1),
+      rgba(196, 26, 58, 0.1),
       transparent 62%
     ),
     conic-gradient(
@@ -149,9 +149,9 @@
     );
   padding: clamp(8px, 2.4vw, 14px);
   box-shadow:
-    0 0 0 2px rgba(255,46,74, 0.25),
+    0 0 0 2px rgba(196, 26, 58, 0.25),
     0 18px 60px -12px rgba(0,0,0, 0.8),
-    0 0 70px -20px rgba(255,46,74, 0.5);
+    0 0 70px -20px rgba(163, 15, 41, 0.5);
 }
 
 .wheel-inner {
@@ -174,7 +174,7 @@
 }
 
 .seg-label {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-family);
   font-weight: 800;
   font-size: 7.5px;
   fill: #fff;
@@ -190,7 +190,7 @@
 
 // Golden divider lines between wedges (stroke on each segment path)
 .seg-group path {
-  stroke: rgba(255,46,74, 0.35);
+  stroke: rgba(244, 205, 199, 0.35);
   stroke-width: 0.8px;
 }
 
@@ -210,10 +210,10 @@
 @keyframes segWinPulse {
   0%,
   100% {
-    filter: drop-shadow(0 0 4px rgba(255,46,74, 0.6));
+    filter: drop-shadow(0 0 4px rgba(163, 15, 41, 0.6));
   }
   50% {
-    filter: drop-shadow(0 0 14px rgba(255,46,74, 0.95));
+    filter: drop-shadow(0 0 14px rgba(163, 15, 41, 0.95));
   }
 }
 
@@ -249,12 +249,12 @@
   );
   color: var(--d0);
   font-weight: 900;
-  text-transform: uppercase;
+  text-transform: none;
   cursor: pointer;
-  border: 3px solid rgba(7,7,15, 0.85);
+  border: 3px solid rgba(20, 2, 6, 0.85);
   box-shadow:
     0 8px 24px -6px rgba(0,0,0, 0.9),
-    0 0 28px -4px rgba(255,46,74, 0.7),
+    0 0 28px -4px rgba(163, 15, 41, 0.7),
     inset 0 2px 6px rgba(255, 255, 255, 0.45);
   transition:
     transform 0.12s,
@@ -284,9 +284,9 @@
 .hub-sub {
   font-size: clamp(9px, 2.6vw, 11px);
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
   opacity: 0.85;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 // Pointer "nob" â€” CSS border-triangle pointing down into the wheel, with a
@@ -305,7 +305,7 @@
   z-index: 7;
   pointer-events: none;
   filter: drop-shadow(0 4px 6px rgba(0,0,0, 0.55))
-    drop-shadow(0 0 8px rgba(255,46,74, 0.7));
+    drop-shadow(0 0 8px rgba(163, 15, 41, 0.7));
 
   &::after {
     content: "";
@@ -322,7 +322,7 @@
       var(--gold-dk)
     );
     box-shadow:
-      0 0 12px rgba(255,46,74, 0.9),
+      0 0 12px rgba(163, 15, 41, 0.9),
       inset 0 1px 2px rgba(255, 255, 255, 0.6);
     transform: translateX(-9px);
   }
@@ -354,16 +354,16 @@
 }
 
 .status-line--ok {
-  color: #6e34d3;
+  color: #ab918f;
   font-weight: 700;
 }
 
 .status-line--warn {
-  color: #94a3b8;
+  color: #d0bab9;
 }
 
 .status-line__tag {
-  color: #8771f8;
+  color: #d5c8c7;
   font-weight: 800;
 }
 
@@ -378,9 +378,9 @@
 
 .spin-card {
   width: 100%;
-  background: linear-gradient(rgba(13,13,30, 0.55), rgba(9,8,20, 0.7));
+  background: linear-gradient(rgba(37, 5, 11, 0.55), rgba(25, 3, 7, 0.7));
   border: 1px solid var(--line);
-  border-radius: 25px 5px;
+  border-radius: 22px;
 }
 
 // Stat cards (FREE SPINS / MAIN / BONUS) â€” exact replica of rushplays.com/spin
@@ -392,19 +392,19 @@
 }
 
 .stat-card {
-  background: rgba(7,7,15, 0.7);
-  border: 0.8px solid rgba(31,12,124, 0.5);
-  border-radius: 19px 4px;
+  background: rgba(20, 2, 6, 0.7);
+  border: 0.8px solid rgba(71, 31, 37, 0.5);
+  border-radius: 16px;
   padding: 12px;
   text-align: center;
 }
 
 .stat-card-label {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-family);
   font-size: 11.5px;
   font-weight: 900;
-  color: #d6c6b6;
-  text-transform: uppercase;
+  color: #e4dcdb;
+  text-transform: none;
 }
 
 .wallet-type-control {
@@ -425,9 +425,9 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 12px;
-  border-radius: 19px 4px;
-  background: rgba(7,7,15, 0.7);
-  border: 0.8px solid rgba(31,12,124, 0.5);
+  border-radius: 16px;
+  background: rgba(20, 2, 6, 0.7);
+  border: 0.8px solid rgba(71, 31, 37, 0.5);
   color: #fff;
   font-weight: 700;
   font-size: 14px;
@@ -435,11 +435,11 @@
   transition: border-color 0.2s ease;
 
   &:hover:not(:disabled) {
-    border-color: #6a2bd8;
+    border-color: #a98f8d;
   }
 
   &.open {
-    border-color: #6a2bd8;
+    border-color: #a98f8d;
   }
 
   &:disabled {
@@ -466,15 +466,15 @@
   margin: 0;
   padding: 6px;
   list-style: none;
-  border-radius: 19px 4px;
-  background: #07070f;
-  border: 0.8px solid rgba(31,12,124, 0.5);
+  border-radius: 16px;
+  background: #140206;
+  border: 0.8px solid rgba(71, 31, 37, 0.5);
   box-shadow: 0 12px 28px rgba(0,0,0, 0.5);
   overflow: hidden;
 
   li {
     padding: 10px 12px;
-    border-radius: 14px 3px;
+    border-radius: 12px;
     color: #fff;
     font-weight: 600;
     font-size: 13.5px;
@@ -482,18 +482,18 @@
     transition: background 0.15s ease;
 
     &:hover {
-      background: rgba(106,43,216, 0.15);
+      background: rgba(169, 143, 141, 0.15);
     }
 
     &.active {
-      background: #6a2bd8;
-      color: #07070f;
+      background: #a98f8d;
+      color: #140206;
     }
   }
 }
 
 .stat-card-value {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-family);
   font-size: 20px;
   font-weight: 900;
   line-height: 1.1;
@@ -508,7 +508,7 @@
   }
 
   &--teal {
-    color: #6a2bd8;
+    color: #a98f8d;
   }
 }
 
@@ -521,10 +521,10 @@
   justify-content: space-between;
   gap: 12px;
   padding: 16px;
-  background: linear-gradient(rgba(13,13,30, 0.55), rgba(9,8,20, 0.7));
-  border: 0.8px solid rgba(31,12,124, 0.5);
-  border-radius: 25px 5px;
-  font-family: "Space Grotesk", sans-serif;
+  background: linear-gradient(rgba(37, 5, 11, 0.55), rgba(25, 3, 7, 0.7));
+  border: 0.8px solid rgba(71, 31, 37, 0.5);
+  border-radius: 22px;
+  font-family: var(--font-family);
 }
 
 .pay-banner__left {
@@ -542,7 +542,7 @@
 .pay-banner__timer {
   font-size: 11px;
   font-weight: 600;
-  color: #94a3b8;
+  color: #d0bab9;
 }
 
 .pay-banner__timer-value {
@@ -562,7 +562,7 @@
 .pay-banner__text {
   font-size: 12px;
   font-weight: 700;
-  color: #e1d6cb;
+  color: #f0ebeb;
 }
 
 .pay-banner__price {
@@ -588,10 +588,10 @@
   flex: 1 1 0;
   min-width: 0;
   height: 48px;
-  border: 1px solid rgba(255,46,74, 0.4);
-  border-radius: 19px 4px;
+  border: 1px solid rgba(233, 217, 214, 0.4);
+  border-radius: 16px;
   overflow: hidden;
-  background: rgba(7,7,15, 0.7);
+  background: rgba(20, 2, 6, 0.7);
 }
 
 .amount-input {
@@ -622,7 +622,7 @@
   transition: background-color 0.2s;
 
   &:hover:not(:disabled) {
-    background: rgba(255,46,74, 0.12);
+    background: rgba(196, 26, 58, 0.12);
   }
 
   &:disabled {
@@ -641,17 +641,17 @@
   padding: 0 1.5rem;
   font-size: 0.95rem;
   font-weight: 800;
-  color: var(--d0);
-  background: linear-gradient(135deg, #ff2e4a, var(--gold) 55%, #4c17a8);
+  color: #3a0610;
+  background: linear-gradient(135deg, #f3e9e7, var(--gold) 55%, #642b35);
   border: none;
-  border-radius: 19px 4px;
+  border-radius: 16px;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 15px rgba(255,46,74, 0.35);
+  box-shadow: 0 4px 15px rgba(196, 26, 58, 0.35);
 
   &:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255,46,74, 0.5);
+    box-shadow: 0 6px 20px rgba(163, 15, 41, 0.5);
   }
 
   &:active:not(:disabled) {
@@ -668,12 +668,12 @@
 // ---- How it works ----
 
 .how-title {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-family);
   font-size: 0.85rem;
   font-weight: 900;
   color: #fff;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: none;
+  letter-spacing: 0;
   margin-bottom: 0.75rem;
 }
 
@@ -687,19 +687,19 @@
   flex: 0 0 auto;
   width: 22px;
   height: 22px;
-  border-radius: 11px 3px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   font-size: 0.72rem;
-  color: var(--d0);
-  background: #ff2e4a;
+  color: #3a0610;
+  background: #f3e9e7;
 }
 
 .how-text {
   font-size: 0.78rem;
-  color: #e1d6cb;
+  color: #f0ebeb;
   line-height: 1.5;
 }
 
@@ -714,15 +714,15 @@
 }
 
 .modal {
-  border-top: 2px solid var(--gold, #ff2e4a);
+  border-top: 2px solid var(--gold, #e9d9d6);
 }
 
 .spin-btn {
-  background: #ff2e4a;
-  color: #0b0a18;
+  background: #f3e9e7;
+  color: #3a0610;
   font-weight: 700;
   padding: 0.65rem 1.5rem;
-  border-radius: 16px 3px;
+  border-radius: 16px;
   border: none;
   cursor: pointer;
 }
@@ -739,19 +739,19 @@
   max-width: 90vw;
   padding: 2rem 1.5rem;
   text-align: center;
-  background: linear-gradient(rgba(13,13,30, 0.9), rgba(9,8,20, 0.95));
-  border: 1px solid rgba(255,46,74, 0.4);
+  background: linear-gradient(rgba(37, 5, 11, 0.9), rgba(25, 3, 7, 0.95));
+  border: 1px solid rgba(233, 217, 214, 0.4);
   border-radius: 1.5rem;
   box-shadow:
     0 18px 60px -12px rgba(0,0,0, 0.8),
-    0 0 60px -10px rgba(255,46,74, 0.5);
+    0 0 60px -10px rgba(163, 15, 41, 0.5);
 }
 
 .win-modal-close {
   position: absolute;
   top: 1rem;
   right: 1rem;
-  color: #94a3b8;
+  color: #d0bab9;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -769,7 +769,7 @@
 }
 
 .win-modal-title {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-family);
   font-size: 1.6rem;
   font-weight: 900;
   color: #fff;
@@ -779,15 +779,15 @@
 .win-modal-sub {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: #d0bab9;
   margin: 0.5rem 0 0;
 }
 
 .win-modal-amount {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-family);
   font-size: 2.75rem;
   font-weight: 900;
-  color: var(--gold-lt, #ff2e4a);
+  color: var(--gold-lt, #f4cdc7);
   margin: 0.25rem 0 0;
 }
 
@@ -963,3 +963,34 @@
     padding: 0.4rem 0.8rem;
   }
 }
+
+/* ===== Vault wheel: enamel segments inside the platinum dial ===== */
+.spin-wrap { background: none; } .spin-aura { display: none; }
+.spin-title { font-size: 40px; color: #fff; background: none; -webkit-text-fill-color: currentColor; .amp { color: inherit; -webkit-text-fill-color: currentColor; } }
+.spin-subtitle { font-size: 16px; color: var(--v-muted); }
+.welcome-badge { border: 1px solid var(--v-edge); background: rgba(20, 1, 6, 0.45); color: #fff; font-size: 14px; }
+.wheel-stage { max-width: 480px !important; width: min(100%, 480px); }
+.wheel-ring { padding: 6.6%; background: url("/vault/dial.webp") center / contain no-repeat; box-shadow: none; filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.55)); &::before, &::after { content: none; } }
+.wheel-inner { &::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: url("/vault/ground.webp") center / 160%; mix-blend-mode: hard-light; opacity: 0.55; box-shadow: inset 0 0 34px rgba(0, 0, 0, 0.6); } }
+.seg-group path { stroke: var(--v-platinum); stroke-width: 1; }
+.seg-icon { display: none; }
+.seg-label { font: 600 11px var(--font-family); }
+.wheel-hub { width: 27%; height: 27%; border: 0; background: url("/vault/garnet.webp") center / cover; color: #fff; box-shadow: 0 0 0 4px var(--v-platinum), 0 0 0 5px var(--v-platinum-dark), 0 10px 26px rgba(0, 0, 0, 0.6); &:disabled { opacity: 1; } &::before, &::after { content: none; } }
+.hub-main { font: 500 clamp(22px, 6vw, 30px)/1.1 var(--font-display); font-optical-sizing: none; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8); }
+.hub-sub { font-size: 12px; font-weight: 600; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); opacity: 1; }
+.wheel-pointer { border-top-color: var(--v-pearl); &::after { background: var(--v-garnet-lit); box-shadow: 0 0 0 4px var(--v-pearl); } }
+.status-line { font-size: 16px; color: #fff; }
+.stat-card { border: 0; border-bottom: 1px solid var(--v-hair); border-radius: 0; background: none; box-shadow: none; }
+.stat-card-label { font-size: 14px; color: var(--v-muted); }
+.stat-card-value { font: 500 26px/1.2 var(--font-display); font-optical-sizing: none; color: #fff !important; }
+.wallet-type-toggle, .pay-banner, .input-group, .amount-input { border: 1px solid var(--v-edge); background: rgba(20, 1, 6, 0.55); }
+.wallet-type-toggle { min-height: 50px; border-radius: 25px; font-size: 16px; }
+.pay-banner { border-radius: 20px; } .pay-banner__text, .pay-banner__timer { font-size: 15px; } .pay-banner__price { font-size: 18px; color: #fff; }
+.spin-card { border: 0; background: none; box-shadow: none; padding: 0 !important; }
+.input-group { border-radius: 27px; overflow: hidden; } .amount-input { border: 0; background: none; }
+.decrement-btn, .increment-btn { width: 54px; min-height: 52px; border: 0; background: none; color: #fff; font-size: 24px; box-shadow: none; }
+.spin-btn-new { min-height: 56px; border: 0; border-radius: 28px; background: var(--v-pearl) !important; color: var(--v-ink) !important; font-size: 17px; font-weight: 600; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); &::before, &::after { content: none; } }
+.how-title { font: 500 28px/1.15 var(--font-display); font-optical-sizing: none; color: #fff; }
+.how-num { flex: none; width: 34px; height: 34px; border: 1px solid var(--v-platinum); border-radius: 50%; background: none; color: #fff; font-size: 16px; box-shadow: none; }
+.how-text { font-size: 16px; color: var(--v-text); } .how-accent { color: #fff; }
+.win-modal-stone { width: 92px; margin: 0 auto 10px; }

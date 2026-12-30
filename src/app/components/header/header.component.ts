@@ -761,7 +761,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   showRefralModal: boolean = false;
-  buttonText = 'COPY LINK';
+  buttonText = 'Copy link';
   private readonly baseUrl = 'https://casinoze.com/SignUp?refral=';
   get referralLink(): string {
     const code = localStorage.getItem('code') || '';
@@ -770,7 +770,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   copyToClipboard() {
     navigator.clipboard.writeText(this.referralLink).then(() => {
       this.buttonText = 'COPIED!';
-      setTimeout(() => (this.buttonText = 'COPY LINK'), 2000);
+      setTimeout(() => (this.buttonText = 'Copy link'), 2000);
     });
   }
 

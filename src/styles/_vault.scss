@@ -1,0 +1,122 @@
+/* ============================================================
+   EMBERVAULT "VAULT" THEME
+   Garnet enamel over engine-turned engraving, platinum and pearl.
+   Colours, engraving and shared parts live here. Screens only add layout.
+   ============================================================ */
+:root {
+  --font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bodoni Moda", "Bodoni MT", Didot, serif;
+  --v-ground: #1d0308;
+  --v-panel: #2a050d;
+  --v-garnet: #5c0a1b;
+  --v-garnet-lit: #b3152f;
+  --v-pearl: #f3e9e7;
+  --v-platinum: #d9cccb;
+  --v-platinum-dark: #6b5054;
+  --v-ink: #3a0610;
+  --v-text: #f6ecea;
+  --v-muted: #e3cbc8;
+  --v-hair: rgba(233, 217, 214, 0.22);
+  --v-edge: rgba(233, 217, 214, 0.5);
+}
+
+html { background: var(--v-ground); color-scheme: dark; }
+body {
+  background: none !important;
+  color: var(--v-text);
+  font-family: var(--font-family);
+}
+/* engraved garnet ground: one fixed layer behind every page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+  background:
+    linear-gradient(rgba(38, 3, 11, 0.62), rgba(24, 2, 7, 0.94) 85%),
+    url("/vault/ground.webp") center -330px / 1300px,
+    #6d0c20;
+  background-blend-mode: normal, hard-light;
+}
+
+h1, h2, h3, .title {
+  font-family: var(--font-display) !important;
+  font-optical-sizing: none;
+  font-weight: 500 !important;
+  letter-spacing: 0;
+}
+
+button, .btn-primary { border-radius: 26px; font-family: var(--font-family); }
+input, select, textarea { border-radius: 14px; font-family: var(--font-family); }
+
+.btn-primary,
+button[type="submit"] {
+  background-color: #e6d8d8 !important;
+  background-image:
+    linear-gradient(120deg, rgba(247, 240, 238, 0.95), rgba(232, 219, 219, 0.8)),
+    url("/vault/wave.webp") !important;
+  background-size: cover, 420px !important;
+  color: var(--v-ink) !important;
+  font-weight: 600;
+  border: 0;
+  border-radius: 28px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 #fff !important;
+}
+.btn-primary:hover,
+button[type="submit"]:hover { transform: none; filter: brightness(1.05); }
+.btn-primary:active,
+button[type="submit"]:active { transform: translateY(1px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important; }
+button:disabled, button[type="submit"]:disabled { opacity: 0.6; cursor: not-allowed; }
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #fff !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35) !important;
+}
+:is(button, a, [role="button"]):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---------- materials ---------- */
+.v-pearl {
+  background:
+    linear-gradient(120deg, rgba(247, 240, 238, 0.95), rgba(232, 219, 219, 0.8)),
+    url("/vault/wave.webp") center / 420px,
+    #e6d8d8;
+  color: var(--v-ink);
+}
+.v-rim {
+  box-shadow:
+    0 0 0 1px #5d4448, 0 0 0 3px var(--v-platinum), 0 0 0 4px var(--v-platinum-dark),
+    0 16px 30px rgba(0, 0, 0, 0.5), inset 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+/* enamel: put any colour from the backend in background-color */
+.v-enamel {
+  background-color: var(--c, #8a1026);
+  background-image:
+    radial-gradient(120% 90% at 30% 0, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.42)),
+    var(--p, url("/vault/sun.webp"));
+  background-size: cover;
+  background-position: top center;
+  background-blend-mode: normal, hard-light;
+}
+.v-p1 { --p: url("/vault/barley.webp"); }
+.v-p2 { --p: url("/vault/rose.webp"); }
+.v-p3 { --p: url("/vault/wave.webp"); }
+.v-display { font-family: var(--font-display); font-optical-sizing: none; font-weight: 500; }
+
+/* ---------- pop-ups shared by the whole site ---------- */
+.swal2-popup {
+  background: var(--v-panel) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 0 0 1px #5d4448, 0 0 0 3px var(--v-platinum), 0 0 0 4px var(--v-platinum-dark), 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+}
+.swal2-title { font-family: var(--font-display) !important; font-weight: 500 !important; }
+.swal2-styled.swal2-confirm { background: var(--v-pearl) !important; color: var(--v-ink) !important; border-radius: 24px !important; font-weight: 600 !important; }
+.swal2-styled.swal2-cancel { border: 1px solid var(--v-edge) !important; border-radius: 24px !important; }
+.swal2-timer-progress-bar { background: var(--v-garnet-lit) !important; box-shadow: none !important; }
+.modal::before { background: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

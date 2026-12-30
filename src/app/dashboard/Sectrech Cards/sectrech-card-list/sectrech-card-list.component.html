@@ -22,7 +22,7 @@
 @if (isHomePage && !isScratchCardPage) {
   <div class="flex flex-col items-center pb-12">
     <h2 class="lg:text-[22px] text-white font-libre font-bold text-[18px] leading-[27px]">
-      <span class="text-[#19E4E0] border-b-2 border-[#19E4E0]">Available</span>
+      <span class="text-[#f4cdc7] border-b-2 border-[#e9d9d6]">Available</span>
       Mystery Cards
     </h2>
     <h1 class="text-2xl lg:text-[42px] font-bold mt-2">
@@ -38,13 +38,13 @@
   <button class="relative flex items-center gap-2 px-4 py-2
            rounded-lg bg-white/10 backdrop-blur-md
            border border-cyan-400 text-cyan-300 font-semibold text-sm
-           shadow-[0_0_10px_rgba(34,211,238,0.5)]
-           hover:shadow-[0_0_15px_rgba(34,211,238,0.8)]
+           shadow-[0_0_10px_rgba(163, 15, 41, 0.5)]
+           hover:shadow-[0_0_15px_rgba(163, 15, 41, 0.8)]
            hover:scale-105 transition-all duration-300 overflow-hidden ml-auto mt-2 mr-2" (click)="showGuide()">
 
     <span class="absolute inset-0  --button opacity-15 blur-lg animate-pulse"></span>
 
-    <span class="relative z-10 tracking-wide">Playbook</span>
+    <span class="relative z-10 ">Playbook</span>
   </button>
   <div *ngIf="!isLandingPage && !isDashboardPage">
     <div
@@ -75,19 +75,19 @@
             class="flex sm:flex-row items-center space-y-1 sm:space-y-0 sm:space-x-3 transition-opacity duration-300 ease-in-out"
             [class.opacity-0]="!showDateFilter" [class.pointer-events-none]="!showDateFilter">
             <div
-              class="relative flex items-center border border-[#2ee4e8] rounded-tl-lg rounded-bl-lg overflow-hidden cursor-pointer w-full sm:w-auto">
+              class="relative flex items-center border border-[#e9d9d6] rounded-tl-lg rounded-bl-lg overflow-hidden cursor-pointer w-full sm:w-auto">
               <input type="date" [(ngModel)]="startDate" (ngModelChange)="onStartDateChange($event)"
-                class="text-[#2ee4e8] bg-transparent focus:ring-[#2ee4e8] focus:border-[#2ee4e8] py-1 pl-4 pr-1 outline-none cursor-pointer" />
+                class="text-[#f4cdc7] bg-transparent focus:ring-[#e9d9d6] focus:border-[#e9d9d6] py-1 pl-4 pr-1 outline-none cursor-pointer" />
             </div>
 
             <div
-              class="relative flex items-center border border-[#2ee4e8] rounded-none overflow-hidden cursor-pointer w-full sm:w-auto">
+              class="relative flex items-center border border-[#e9d9d6] rounded-none overflow-hidden cursor-pointer w-full sm:w-auto">
               <input type="date" [(ngModel)]="endDate" [min]="startDate || null"
-                class="text-[#2ee4e8] bg-transparent focus:ring-[#2ee4e8] focus:border-[#2ee4e8] py-1 pl-4 pr-1 outline-none cursor-pointer" />
+                class="text-[#f4cdc7] bg-transparent focus:ring-[#e9d9d6] focus:border-[#e9d9d6] py-1 pl-4 pr-1 outline-none cursor-pointer" />
             </div>
 
             <button (click)="resetDates()"
-              class="sm:w-auto border border-[#2ee4e8] text-[#2ee4e8] hover:bg-[#2ee4e8] hover:text-white rounded-tr-lg rounded-br-lg py-1 px-3">
+              class="sm:w-auto border border-[#e9d9d6] text-[#f4cdc7] hover:bg-[#a30f29] hover:text-white rounded-tr-lg rounded-br-lg py-1 px-3">
               Reset
             </button>
           </div>
@@ -161,7 +161,7 @@
 
       <div class="flex flex-col w-full mt-2">
         <!-- Table header -->
-        <div class="grid text-gray-400 text-sm mb-2 bg-[#0e2b4d] px-1 py-1.5 rounded-md border-b-2 border-[#a6b1c2]">
+        <div class="grid text-gray-400 text-sm mb-2 bg-[#4c0916] px-1 py-1.5 rounded-md border-b-2 border-[#c3a7a5]">
         </div>
       </div>
     </div>
@@ -193,7 +193,7 @@
                 <!-- Gold Gradient -->
                 <linearGradient id="goldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stop-color="#FFFACD" />
-                  <stop offset="40%" stop-color="#00E5FF" />
+                  <stop offset="40%" stop-color="#f4cdc7" />
                   <stop offset="70%" stop-color="#E6B800" />
                   <stop offset="100%" stop-color="#A67C00" />
                 </linearGradient>
@@ -225,7 +225,7 @@
                 Scratch your winning
               </p>
               <!-- Scratch Box -->
-              <div class="w-full h-[55px] p-[3px] bg-[#0A5762] rounded-md">
+              <div class="w-full h-[55px] p-[3px] bg-[#5a0b1a] rounded-md">
                 <div class="w-full h-full bg-gray-400 rounded-md relative overflow-hidden">
                   <!-- Dotted Grain Overlay -->
                   <div class="absolute inset-0 pointer-events-none" style="background-image:
@@ -259,7 +259,7 @@
                   Win upto!
                 </p>
                 <p
-                  class="text-3xl font-extrabold tracking-wide bg-gradient-to-b from-[#FFF9C4] via-[#00E5FF] to-[#B8860B] bg-clip-text text-transparent
+                  class="text-3xl font-extrabold bg-gradient-to-b from-[#FFF9C4] via-[#a30f29] to-[#B8860B] bg-clip-text text-transparent
                      [text-shadow: 0_1px_0_#fff,0_2px_0_#f7d94c,0_3px_0_#e6c200,0_4px_0_#c9a400,0_5px_0_#a17c00,0_6px_4px_rgba(0,0,0,0.6),0_10px_10px_rgba(0,0,0,0.5) ]">
                   {{ card.winning }}
                 </p>

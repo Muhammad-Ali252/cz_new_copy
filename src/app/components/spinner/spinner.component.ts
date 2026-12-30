@@ -236,7 +236,9 @@ export class SpinnerComponent implements OnInit, OnDestroy {
   }
 
   segmentFill(i: number): string {
-    return i % 2 === 0 ? '#15203a' : '#1f2d4d';
+    // enamel colours; neighbours always differ
+    const enamel = ['#8a1026', '#143f80', '#0b6452', '#a8481a', '#8c1f58', '#0f6480', '#946212', '#3b4a78'];
+    return i === this.segments.length - 1 && i % enamel.length === 0 ? enamel[4] : enamel[i % enamel.length];
   }
 
   textTransform(i: number): string {

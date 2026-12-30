@@ -9,7 +9,7 @@
     <!-- LANDING / GUEST MODE -->
     <ng-container *ngIf="isLandingMode(); else loggedInDesktopNav">
       <div class="sidebar-section">
-        <span class="section-label">MAIN</span>
+        <span class="section-label">Main</span>
         <nav class="sidebar-nav">
           <a role="button"
             class="sidebar-item"
@@ -62,7 +62,7 @@
       <div class="sidebar-divider"></div>
 
       <div class="sidebar-section">
-        <span class="section-label">LEGAL</span>
+        <span class="section-label">Legal</span>
         <nav class="sidebar-nav legal-nav">
           <a role="button"
             class="sidebar-item legal-item"
@@ -83,16 +83,16 @@
 
       <div class="sidebar-footer-landing">
         <button class="btn-create-account" (click)="onCreateAccount()">
-          CREATE ACCOUNT
+          Create account
         </button>
-        <button class="btn-sign-in" (click)="onSignIn()">SIGN IN</button>
+        <button class="btn-sign-in" (click)="onSignIn()">Sign in</button>
       </div>
     </ng-container>
 
     <!-- DASHBOARD / LOGGED IN MODE -->
     <ng-template #loggedInDesktopNav>
       <div class="sidebar-section">
-        <span class="section-label">MAIN</span>
+        <span class="section-label">Main</span>
         <nav class="sidebar-nav">
           <a
             class="sidebar-item"
@@ -279,7 +279,7 @@
       <div class="sidebar-divider"></div>
 
       <div class="sidebar-section">
-        <span class="section-label">ACCOUNT</span>
+        <span class="section-label">Account</span>
         <nav class="sidebar-nav">
           <a
             class="sidebar-item"
@@ -403,7 +403,7 @@
       <div class="sidebar-divider"></div>
 
       <div class="sidebar-section">
-        <span class="section-label">LEGAL</span>
+        <span class="section-label">Legal</span>
         <nav class="sidebar-nav legal-nav">
           <a
             class="sidebar-item legal-item"
@@ -429,7 +429,7 @@
           <img [src]="profileImage" alt="Profile" class="user-avatar" />
           <div class="user-info">
             <span class="user-name">{{ userName || "User" }}</span>
-            <span class="user-role">USER</span>
+            <span class="user-role">User</span>
           </div>
           <button class="logout-btn" (click)="showLogoutModal()">
             <svg
@@ -496,7 +496,7 @@
     <!-- LANDING / GUEST MOBILE -->
     <ng-container *ngIf="isLandingMode(); else loggedInMobileNav">
       <div class="sidebar-section">
-        <span class="section-label">MAIN</span>
+        <span class="section-label">Main</span>
         <nav class="sidebar-nav">
           <a role="button"
             class="sidebar-item"
@@ -549,7 +549,7 @@
       <div class="sidebar-divider"></div>
 
       <div class="sidebar-section">
-        <span class="section-label">LEGAL</span>
+        <span class="section-label">Legal</span>
         <nav class="sidebar-nav legal-nav">
           <a role="button"
             class="sidebar-item legal-item"
@@ -570,9 +570,9 @@
 
       <div class="sidebar-footer-landing">
         <button class="btn-create-account" (click)="onCreateAccount()">
-          CREATE ACCOUNT
+          Create account
         </button>
-        <button class="btn-sign-in" (click)="onSignIn()">SIGN IN</button>
+        <button class="btn-sign-in" (click)="onSignIn()">Sign in</button>
       </div>
     </ng-container>
 
@@ -592,7 +592,7 @@
       </div>
 
       <div class="sidebar-section">
-        <span class="section-label">MAIN</span>
+        <span class="section-label">Main</span>
         <nav class="sidebar-nav">
           <a
             class="sidebar-item"
@@ -779,7 +779,7 @@
       <div class="sidebar-divider"></div>
 
       <div class="sidebar-section">
-        <span class="section-label">ACCOUNT</span>
+        <span class="section-label">Account</span>
         <nav class="sidebar-nav">
           <a
             class="sidebar-item"
@@ -903,7 +903,7 @@
       <div class="sidebar-divider"></div>
 
       <div class="sidebar-section">
-        <span class="section-label">LEGAL</span>
+        <span class="section-label">Legal</span>
         <nav class="sidebar-nav legal-nav">
           <a
             class="sidebar-item legal-item"

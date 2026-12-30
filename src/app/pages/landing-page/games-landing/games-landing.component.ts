@@ -59,6 +59,80 @@ import { GameEngineApiService } from '../../../Services/game-engine-api.service'
 })
 export class GamesLandingComponent implements AfterViewInit {
   readonly isWideLogo = isWideLogo;
+  // Vault dial: up to 8 games sit on the dial, the one at the top is shown in the centre.
+  // The dial turns by dragging, by the arrows, or by tapping a game on it.
+  dialRot = 0;
+  dialDragging = false;
+  private dialHeld = false;
+  private dialMoved = false;
+  private dialLast = 0;
+  private dialBox = { x: 0, y: 0 };
+
+  get dialGames(): any[] {
+    return (this.hotGames.length > 4 ? this.hotGames : this.displayedGames).slice(0, 8);
+  }
+  get dialStep(): number {
+    return 360 / (this.dialGames.length || 1);
+  }
+  get dialIndex(): number {
+    const n = this.dialGames.length || 1;
+    return ((-Math.round(this.dialRot / this.dialStep) % n) + n) % n;
+  }
+  get dialCurrent(): any {
+    return this.dialGames[this.dialIndex];
+  }
+  dialTransform(i: number): string {
+    const a = i * this.dialStep - 90 + this.dialRot;
+    return `rotate(${a}deg) translateX(14em) rotate(${-a}deg)${i === this.dialIndex ? ' scale(1.08)' : ''}`;
+  }
+  dialTurn(steps: number): void {
+    this.dialRot = (Math.round(this.dialRot / this.dialStep) - steps) * this.dialStep;
+  }
+  dialPick(i: number): void {
+    if (this.dialMoved) return;
+    const n = this.dialGames.length;
+    let d = (i - this.dialIndex + n) % n;
+    if (d > n / 2) d -= n;
+    this.dialTurn(d);
+  }
+  dialPlay(): void {
+    if (!this.dialMoved && this.dialCurrent) this.playGame(this.dialCurrent);
+  }
+  private dialAngle(e: PointerEvent): number {
+    return (Math.atan2(e.clientY - this.dialBox.y, e.clientX - this.dialBox.x) * 180) / Math.PI;
+  }
+  dialDown(e: PointerEvent): void {
+    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    this.dialBox = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    this.dialLast = this.dialAngle(e);
+    this.dialHeld = true;
+    this.dialMoved = false;
+  }
+  dialMove(e: PointerEvent): void {
+    if (!this.dialHeld) return;
+    let d = this.dialAngle(e) - this.dialLast;
+    d = ((d + 540) % 360) - 180;
+    if (!this.dialMoved) {
+      if (Math.abs(d) < 4) return;
+      this.dialMoved = true;
+      this.dialDragging = true;
+      (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    }
+    this.dialLast += d;
+    this.dialRot += d;
+  }
+  dialUp(): void {
+    if (!this.dialHeld) return;
+    this.dialHeld = false;
+    if (!this.dialMoved) return;
+    this.dialDragging = false;
+    this.dialTurn(0);
+    // the click that follows a drag must not open a game
+    setTimeout(() => (this.dialMoved = false), 60);
+  }
+  scrollToSpin(): void {
+    document.getElementById('spin-scrolling-id')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   scoreForm!: FormGroup;
   scoreCaptchaForm!: FormGroup;
   searchTerm: string = '';

@@ -69,7 +69,7 @@
         "
         (click)="onCentralHubClick($event)"
       >
-        <span class="hub-main">SPIN</span>
+        <span class="hub-main">Spin</span>
         <span class="hub-sub">{{ hubSubText }}</span>
       </button>
     </div>
@@ -247,7 +247,7 @@
         <div class="how-step">
           <span class="how-num">1</span>
           <p class="how-text">
-            Tap <b class="how-accent">SPIN</b> in the middle of the wheel.
+            Tap <b class="how-accent">Spin</b> in the middle of the wheel.
           </p>
         </div>
         <div class="how-step">
@@ -286,7 +286,7 @@
   (click)="CloseSpinAgainModal()"
 >
   <div
-    class="bg-[#1a193b] rounded-3xl p-6 w-[32rem] modal slide-up"
+    class="bg-[#470914] rounded-3xl p-6 w-[32rem] modal slide-up"
     (click)="$event.stopPropagation()"
   >
     <div class="flex justify-between items-center mb-4">
@@ -298,7 +298,7 @@
     <hr class="border-gray-500 mb-4" />
     <div class="mb-4 w-full text-center">
       <p class="text-md text-gray-300">
-        Spin again for just <span class="text-[#ff2e4a]">$2</span> to win more!
+        Spin again for just <span class="text-[#f4cdc7]">$2</span> to win more!
       </p>
     </div>
     <div class="flex justify-center">
@@ -325,7 +325,7 @@
     >
       <fa-icon [icon]="crossicon"></fa-icon>
     </button>
-    <p class="win-modal-emoji">🎉</p>
+    <img class="win-modal-stone" src="/vault/garnet.webp" alt="" />
     <p class="win-modal-title">Congratulations!</p>
     <p class="win-modal-sub">You've won</p>
     <p class="win-modal-amount">{{ lastWin }}</p>

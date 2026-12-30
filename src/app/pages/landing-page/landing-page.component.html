@@ -39,12 +39,22 @@
   (signIn)="openAuthModal('login')"
 ></app-side-bar>
 
-<div class="landing-main mt-3 min-[800px]:mt-24 px-4 mb-10">
+<div class="landing-main mt-3 min-[800px]:mt-24 px-4 mb-10 overflow-x-clip">
   <div id="gameScrollSection">
-    <app-casino-landing></app-casino-landing>
-    <app-top-winners></app-top-winners>
+    <app-games-landing>
+      <app-casino-landing></app-casino-landing>
+      <app-top-winners></app-top-winners>
+    </app-games-landing>
+    <section class="v-steps" aria-label="How it works">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>1</b><h3>Create account</h3><p>Sign up in under a minute.</p></li>
+        <li><b>2</b><h3>Add funds</h3><p>Top up your wallet when you are ready.</p></li>
+        <li><b>3</b><h3>Pick a game</h3><p>Slots, tables and instant plays.</p></li>
+        <li><b>4</b><h3>Redeem</h3><p>Submit a redeem request from your wallet.</p></li>
+      </ol>
+    </section>
     <app-video-showcase></app-video-showcase>
-    <app-games-landing></app-games-landing>
   </div>
   <div id="contactScrollSection"></div>
 </div>

@@ -2,14 +2,14 @@
 
   0%,
   100% {
-    text-shadow: 0 0 20px rgba(234,8,38, 0.6),
-      0 0 40px rgba(234,8,38, 0.4);
+    text-shadow: 0 0 20px rgba(163, 18, 45, 0.6),
+      0 0 40px rgba(196, 26, 58, 0.4);
     transform: scale(1);
   }
 
   50% {
-    text-shadow: 0 0 30px rgba(234,8,38, 0.8),
-      0 0 60px rgba(234,8,38, 0.6);
+    text-shadow: 0 0 30px rgba(163, 18, 45, 0.8),
+      0 0 60px rgba(163, 18, 45, 0.6);
     transform: scale(1.05);
   }
 }
@@ -27,11 +27,11 @@
   }
 
   button {
-    background: #8b5cf6;
+    background: #f3e9e7;
     padding: 0.5rem 1rem;
     border-radius: 0.5rem;
     font-size: 16px;
-    color: white;
+    color: #3a0610;
     transition: opacity 0.2s;
 
     &:hover {
@@ -58,7 +58,7 @@
   leading-trim: NONE;
   line-height: 130%;
   letter-spacing: 0%;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .card-revealed-prize {
@@ -66,7 +66,7 @@
   font-style: Bold;
   leading-trim: NONE;
   letter-spacing: 0%;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .card-desc-first {
@@ -136,11 +136,11 @@
 
   0%,
   100% {
-    text-shadow: 0 0 10px rgba(252,77,100, 0.5);
+    text-shadow: 0 0 10px rgba(163, 15, 41, 0.5);
   }
 
   50% {
-    text-shadow: 0 0 20px rgba(252,77,100, 0.8);
+    text-shadow: 0 0 20px rgba(163, 15, 41, 0.8);
   }
 }
 
@@ -165,7 +165,7 @@
 }
 
 .shadow-glow {
-  box-shadow: 0 0 20px rgba(234,8,38, 0.3);
+  box-shadow: 0 0 20px rgba(196, 26, 58, 0.3);
 }
 
 .animate-twinkle {
@@ -326,7 +326,7 @@
   position: absolute;
   width: 10px;
   height: 10px;
-  background: linear-gradient(45deg, #ff0, #f0f, #0ff, #0f0);
+  background: linear-gradient(45deg, #ff0, #a30f29, #a30f29, #0f0);
   animation: confettiFall 4s linear infinite;
 
   @for $i from 1 through 10 {
@@ -345,11 +345,11 @@
 
 @keyframes rainbow-text {
   0% {
-    color: #2a00ff;
+    color: #f4cdc7;
   }
 
   20% {
-    color: #ff2e4a;
+    color: #f4cdc7;
   }
 
   40% {
@@ -357,15 +357,15 @@
   }
 
   60% {
-    color: #5e00ff;
+    color: #f4cdc7;
   }
 
   80% {
-    color: #ff0022;
+    color: #f4cdc7;
   }
 
   100% {
-    color: #2a00ff;
+    color: #f4cdc7;
   }
 }
 
@@ -383,8 +383,8 @@
 }
 
 .prize-glow {
-  text-shadow: 0 0 30px rgba(12,11,27, 0.8), 0 0 50px rgba(13,12,28, 0.6),
-    0 0 70px rgba(17,16,37, 0.4);
+  text-shadow: 0 0 30px rgba(33, 4, 9, 0.8), 0 0 50px rgba(35, 4, 10, 0.6),
+    0 0 70px rgba(45, 6, 13, 0.4);
 }
 
 .scale-up {
@@ -409,7 +409,7 @@
 
   &:hover {
     transform: scale(1.02);
-    box-shadow: 0 0 30px rgba(255,46,74, 0.6), 0 10px 20px rgba(0,0,0, 0.3);
+    box-shadow: 0 0 30px rgba(163, 15, 41, 0.6), 0 10px 20px rgba(0,0,0, 0.3);
   }
 }
 
@@ -447,7 +447,7 @@
 
 .prize-reveal {
   animation: prizeReveal 0.8s ease-out;
-  text-shadow: 0 0 10px rgba(251,36,65, 0.8), 0 0 20px rgba(251,36,65, 0.6), 0 0 30px rgba(251,36,65, 0.4);
+  text-shadow: 0 0 10px rgba(163, 15, 41, 0.8), 0 0 20px rgba(163, 15, 41, 0.6), 0 0 30px rgba(196, 26, 58, 0.4);
 }
 
 @keyframes prizeReveal {
@@ -560,12 +560,12 @@
 }
 
 .claim-prize-btn {
-  box-shadow: 0 0 20px rgba(81,51,234, 0.5);
+  box-shadow: 0 0 20px rgba(163, 15, 41, 0.5);
   transition: all 0.3s ease;
 }
 
 .claim-prize-btn:hover {
-  box-shadow: 0 0 30px rgba(81,51,234, 0.7);
+  box-shadow: 0 0 30px rgba(163, 15, 41, 0.7);
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 }
 
@@ -593,7 +593,7 @@
 
 .burst-1 {
   animation-delay: 0.1s;
-  background: radial-gradient(circle, #ff697d, #ff1433);
+  background: radial-gradient(circle, #a30f29, #a30f29);
 }
 
 .burst-2 {
@@ -603,18 +603,18 @@
 
 .burst-3 {
   animation-delay: 0.5s;
-  background: radial-gradient(circle, #ff2e4a, #3a17e8);
+  background: radial-gradient(circle, #a30f29, #a30f29);
 }
 
 @keyframes bang {
   to {
-    box-shadow: -120px -150px #ff0022, 120px -150px #ff0022, 0px -200px #ff0022,
-      -150px -120px #ff0022, 150px -120px #5e00ff, -100px -180px #ff334e,
-      100px -180px #33ff00, -80px -220px #ff0022, 80px -220px #5e00ff,
-      0px -250px #5e00ff, -130px -160px #ff1433, 130px -160px #00ff7f,
-      -60px -190px #ff0022, 60px -190px #5e00ff, -110px -140px #ff697d,
-      110px -140px #ff2e4a, -90px -170px #ff0022, 90px -170px #5c00fa,
-      -70px -210px #ff1433, 70px -210px #5e00ff;
+    box-shadow: -120px -150px #a30f29, 120px -150px #a30f29, 0px -200px #a30f29,
+      -150px -120px #a30f29, 150px -120px #a30f29, -100px -180px #a30f29,
+      100px -180px #33ff00, -80px -220px #a30f29, 80px -220px #a30f29,
+      0px -250px #a30f29, -130px -160px #a30f29, 130px -160px #00ff7f,
+      -60px -190px #a30f29, 60px -190px #a30f29, -110px -140px #a30f29,
+      110px -140px #a30f29, -90px -170px #a30f29, 90px -170px #a9132e,
+      -70px -210px #a30f29, 70px -210px #a30f29;
   }
 }
 
@@ -643,17 +643,17 @@
 }
 
 .sparkle-group-2 {
-  background: radial-gradient(circle at 40% 50%, #ff2e4a 0%, transparent 10%),
-    radial-gradient(circle at 60% 40%, #ff697d 0%, transparent 10%),
-    radial-gradient(circle at 50% 60%, #5e00ff 0%, transparent 10%);
+  background: radial-gradient(circle at 40% 50%, #a30f29 0%, transparent 10%),
+    radial-gradient(circle at 60% 40%, #a30f29 0%, transparent 10%),
+    radial-gradient(circle at 50% 60%, #a30f29 0%, transparent 10%);
   animation: sparkle 2.5s ease-in-out infinite 0.3s,
     sparkle-rotate 10s linear infinite reverse;
 }
 
 .sparkle-group-3 {
-  background: radial-gradient(circle at 45% 45%, #5e00ff 0%, transparent 10%),
-    radial-gradient(circle at 55% 55%, #ff1433 0%, transparent 10%),
-    radial-gradient(circle at 50% 40%, #ff2e4a 0%, transparent 10%);
+  background: radial-gradient(circle at 45% 45%, #a30f29 0%, transparent 10%),
+    radial-gradient(circle at 55% 55%, #a30f29 0%, transparent 10%),
+    radial-gradient(circle at 50% 40%, #a30f29 0%, transparent 10%);
   animation: sparkle 3s ease-in-out infinite 0.6s,
     sparkle-rotate 12s linear infinite;
 }
@@ -816,12 +816,12 @@
 }
 
 .ribbon-1 {
-  background: linear-gradient(45deg, #ff697d, #ff1433);
+  background: linear-gradient(45deg, #a30f29, #a30f29);
   animation-delay: 0.5s;
 }
 
 .ribbon-2 {
-  background: linear-gradient(45deg, #ff2e4a, #ff0022);
+  background: linear-gradient(45deg, #a30f29, #a30f29);
   animation-delay: 1s;
 }
 
@@ -831,7 +831,7 @@
 }
 
 .ribbon-4 {
-  background: linear-gradient(45deg, #ff2e4a, #3a17e8);
+  background: linear-gradient(45deg, #a30f29, #a30f29);
   animation-delay: 2s;
 }
 
@@ -872,22 +872,22 @@
 
 .glitter-1 {
   background: radial-gradient(circle at 30% 40%, #fff 0%, transparent 5%),
-    radial-gradient(circle at 70% 60%, #ff2e4a 0%, transparent 5%),
-    radial-gradient(circle at 50% 50%, #ff697d 0%, transparent 5%);
+    radial-gradient(circle at 70% 60%, #a30f29 0%, transparent 5%),
+    radial-gradient(circle at 50% 50%, #a30f29 0%, transparent 5%);
   animation-delay: 0s;
 }
 
 .glitter-2 {
-  background: radial-gradient(circle at 40% 50%, #5e00ff 0%, transparent 5%),
-    radial-gradient(circle at 60% 40%, #ff1433 0%, transparent 5%),
-    radial-gradient(circle at 50% 60%, #ff2e4a 0%, transparent 5%);
+  background: radial-gradient(circle at 40% 50%, #a30f29 0%, transparent 5%),
+    radial-gradient(circle at 60% 40%, #a30f29 0%, transparent 5%),
+    radial-gradient(circle at 50% 60%, #a30f29 0%, transparent 5%);
   animation-delay: 0.3s;
 }
 
 .glitter-3 {
   background: radial-gradient(circle at 45% 45%, #32cd32 0%, transparent 5%),
-    radial-gradient(circle at 55% 55%, #ff0022 0%, transparent 5%),
-    radial-gradient(circle at 50% 40%, #ff2e4a 0%, transparent 5%);
+    radial-gradient(circle at 55% 55%, #a30f29 0%, transparent 5%),
+    radial-gradient(circle at 50% 40%, #a30f29 0%, transparent 5%);
   animation-delay: 0.6s;
 }
 
@@ -920,15 +920,15 @@
 .sparkle-group-4 {
   animation: sparkle 2.2s ease-in-out infinite 0.9s,
     sparkle-rotate 9s linear infinite;
-  background: radial-gradient(circle at 35% 45%, #ff2e4a 0%, transparent 8%),
-    radial-gradient(circle at 65% 55%, #ff697d 0%, transparent 8%);
+  background: radial-gradient(circle at 35% 45%, #a30f29 0%, transparent 8%),
+    radial-gradient(circle at 65% 55%, #a30f29 0%, transparent 8%);
 }
 
 .sparkle-group-5 {
   animation: sparkle 2.4s ease-in-out infinite 1.2s,
     sparkle-rotate 11s linear infinite reverse;
-  background: radial-gradient(circle at 45% 35%, #5e00ff 0%, transparent 8%),
-    radial-gradient(circle at 55% 65%, #ff1433 0%, transparent 8%);
+  background: radial-gradient(circle at 45% 35%, #a30f29 0%, transparent 8%),
+    radial-gradient(circle at 55% 65%, #a30f29 0%, transparent 8%);
 }
 
 // Congratulations Banner Styles
@@ -939,11 +939,11 @@
 }
 
 .ribbon-banner {
-  background: #ff2e4a;
+  background: #a30f29;
   width: 100%;
   padding: 20px;
   position: relative;
-  border-radius: 16px 3px;
+  border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0,0,0, 0.2);
   transform: perspective(500px) rotateX(5deg);
   animation: bannerEntrance 0.8s cubic-bezier(0.17, 0.89, 0.32, 1.49);
@@ -956,7 +956,7 @@
   width: 40px;
   height: 100%;
   top: 0;
-  background: #ff2e4a;
+  background: #a30f29;
   z-index: -1;
 }
 
@@ -998,21 +998,21 @@
 }
 
 .element.red {
-  background: #694bff;
+  background: #a30f29;
   top: 20%;
   left: 10%;
   animation-delay: 0.2s;
 }
 
 .element.blue {
-  background: #ff2e4a;
+  background: #a30f29;
   top: 15%;
   right: 10%;
   animation-delay: 0.4s;
 }
 
 .element.orange {
-  background: #ff2643;
+  background: #a30f29;
   bottom: 20%;
   left: 15%;
   animation-delay: 0.6s;
@@ -1065,7 +1065,7 @@
 //   --confettiNum: 7;
 //   --$coinNum: 30;
 //   --$dollarNum: 50;
-//   --main-bg-color: #111;
+//   --main-bg-color: #1e0408;
 // }
 
 $confettiNum: 400;
@@ -1073,7 +1073,7 @@ $coinNum: 30;
 $dollarNum: 50;
 
 body {
-  background-color: var(--main-bg-color, #111);
+  background-color: var(--main-bg-color, #1e0408);
   margin: 0;
   padding: 0;
   overflow: hidden; //
@@ -1094,12 +1094,12 @@ body {
 /* confetti */
 @for $i from 1 through $confettiNum {
   $confettiColors: (
-    #4120e9,
-    #dd1a34,
-    #ee4057,
-    #753adc,
-    #8154e2,
-    #8b1323
+    #f3e9e7,
+    #e2d4d2,
+    #f3e9e7,
+    #f3e9e7,
+    #f3e9e7,
+    #e2d4d2
   );
 $paperSize: random(15);
 $left: random(100);
@@ -1127,10 +1127,10 @@ $left: random(100);
 /* coins */
 @for $i from 1 through $coinNum {
   $coinColors: (
-    #ff2e4a,
-    #da2039,
-    #c0c0c0,
-    #dcdcdc
+    #f3e9e7,
+    #e2d4d2,
+    #cdb5b3,
+    #e3d6d5
   );
 $fallSpeed: 1.25; // lower number = faster
 $coinSize: random(8); // random# + 20px
@@ -1158,7 +1158,7 @@ $left: random(100); // can start anywhere on the y-axis
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #333;
+    color: #5f4645;
   }
 }
 
