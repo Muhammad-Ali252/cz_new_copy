@@ -25,10 +25,10 @@ export class ReferalCtaComponent {
  showRefralModal:boolean=false;
   buttonText = "Copy link";
   codeButtonText = "Copy code";
-private readonly baseUrl = "https://casinoze.com/SignUp?refral=";
+private readonly baseUrl = "/SignUp?refral=";
 get referralLink(): string {
     const code = localStorage.getItem('code') || '';
-    return `${this.baseUrl}${encodeURIComponent(code)}`;
+    return `${window.location.origin}${this.baseUrl}${encodeURIComponent(code)}`;
   }
   get referralCode(): string {
     return localStorage.getItem('code') || '';

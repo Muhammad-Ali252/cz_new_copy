@@ -9,6 +9,7 @@ import { PlinkoService } from '../../services/plinko.service';
 import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
 import { BetHalfDoubleComponent } from '../../shared/bet-half-double/bet-half-double.component';
 import { Subject, takeUntil } from 'rxjs';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 interface PlinkoResult {
   winSlotIndex: number;
@@ -25,6 +26,7 @@ interface PlinkoResult {
   styleUrl: './plinko.component.scss'
 })
 export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   private readonly destroy$ = new Subject<void>();
   // --- Injected Services ---
   public plinkoService = inject(PlinkoService);
@@ -225,6 +227,7 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
     this.isWaitingForApi = false;
     this.lastWinSlotIndex = finalSlot;
     this.plinkoService.endGame(winAmount);
+    this.vaultWin.celebrate(winAmount, this.plinkoService.currentBet());
     this.draw();
     // Push to recent drops history (keep last 12)
     this.recentDrops.unshift({
@@ -272,8 +275,8 @@ export class PlinkoComponent implements OnInit, AfterViewInit, OnDestroy {
       this.ctx.shadowBlur = 4;
       this.ctx.shadowColor = 'rgba(255,255,255,0.1)';
       const pegGrad = this.ctx.createRadialGradient(peg.x - 1, peg.y - 1, 0, peg.x, peg.y, 3);
-      pegGrad.addColorStop(0, '#e0f2fe');
-      pegGrad.addColorStop(1, '#1e3a8a');
+      pegGrad.addColorStop(0, '#fff6f3');
+      pegGrad.addColorStop(1, '#6b5054');
       this.ctx.fillStyle = pegGrad;
       this.ctx.beginPath();
       this.ctx.arc(peg.x, peg.y, 3, 0, Math.PI * 2);

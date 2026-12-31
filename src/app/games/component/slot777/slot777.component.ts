@@ -1,10 +1,11 @@
-import { Component, signal, computed, OnDestroy, OnInit, HostListener, NgZone, ChangeDetectorRef, ViewChild } from '@angular/core';
+import { inject, Component, signal, computed, OnDestroy, OnInit, HostListener, NgZone, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GameEngineApiService } from '../../../Services/game-engine-api.service';
 import { GameBetLimitsService, BetLimits } from '../../../Services/game-bet-limits.service';
 import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
 import { BetHalfDoubleComponent } from '../../shared/bet-half-double/bet-half-double.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 export interface SymbolDef {
   id: string;
@@ -26,6 +27,7 @@ export interface Payline {
   styleUrl: './slot777.component.scss'
 })
 export class AppComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   // Loader Signals & Timer
   isLoading = signal<boolean>(true);
   loadingProgress = signal<number>(0);
@@ -411,6 +413,7 @@ export class AppComponent implements OnInit, OnDestroy {
     if (Number.isFinite(serverBalance)) this.balance.set(serverBalance);
     this.walletPanel?.refresh();
 
+    this.vaultWin.celebrate(totalWin, this.currentBet());
     if (jackpotHit) {
       this.statusMessage.set('🎉 GRAND JACKPOT! 🎉');
       this.playSound('jackpot');

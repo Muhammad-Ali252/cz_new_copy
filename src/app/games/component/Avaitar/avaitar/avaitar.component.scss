@@ -1,21 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Teko:wght@600;700&family=Rajdhani:wght@600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap');
 
 // Exact colors matching reference image
-$bg-app: #040406;
-$bg-panel: #060608;
-$bg-card: #08090b;
-$bg-input: #040406;
+$bg-app: #0d0204;
+$bg-panel: #0d0204;
+$bg-card: #0d0204;
+$bg-input: #0d0204;
 
 $red-primary: #e61c38;
 $red-glow: #ff2044;
-$gold-text: #f59e0b;
-$gold-bright: #fbbf24;
+$gold-text: #dfc6c3;
+$gold-bright: #e1cac7;
 $green-accent: #05ffa1;
 $green-text: #10b981;
 
 $text-light: #ffffff;
-$text-dim: #94a3b8;
-$text-darker: #475569;
+$text-dim: #f0dedc;
+$text-darker: #5f0e1b;
 $border-soft: rgba(255, 255, 255, 0.08);
 
 * {
@@ -30,7 +30,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   background-color: $bg-app;
   background-image: 
     radial-gradient(circle at 50% 0%, rgba(230, 28, 56, 0.16) 0%, transparent 60%),
-    linear-gradient(180deg, #060608 0%, #020203 100%);
+    linear-gradient(180deg, #0d0204 0%, #0d0204 100%);
   min-height: 100vh;
   color: $text-light;
   overflow-x: hidden;
@@ -45,7 +45,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background: radial-gradient(circle at center, #180509 0%, #030304 85%);
+  background: radial-gradient(circle at center, #170307 0%, #0d0204 85%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,7 +134,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   .loader-track {
     width: 100%;
     height: 8px;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(13, 2, 4, 0.75);
     border: 1px solid rgba(230, 28, 56, 0.4);
     border-radius: 4px;
     overflow: hidden;
@@ -207,8 +207,8 @@ $border-soft: rgba(255, 255, 255, 0.08);
 }
 
 .nav-back-pill {
-  background: #08090b;
-  border: 1.5px solid #d4af37;
+  background: #0d0204;
+  border: 1.5px solid #e0c8c5;
   color: #ffffff;
   padding: 5px 18px;
   border-radius: 20px;
@@ -220,13 +220,13 @@ $border-soft: rgba(255, 255, 255, 0.08);
   gap: 6px;
   cursor: pointer;
   transition: all 0.2s;
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+  box-shadow: 0 0 10px rgba(224, 200, 197, 0.25);
 
   .back-chev { font-size: 1.3rem; line-height: 1; }
 
   &:hover {
-    background: rgba(212, 175, 55, 0.15);
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.45);
+    background: rgba(229, 212, 209, 0.15);
+    box-shadow: 0 0 15px rgba(224, 200, 197, 0.45);
     transform: translateY(-1px);
   }
 }
@@ -257,7 +257,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
     font-style: italic;
     letter-spacing: 2px;
     line-height: 1;
-    background: linear-gradient(180deg, #ffffff 20%, #ffdf7a 65%, #d4af37 100%);
+    background: linear-gradient(180deg, #fff, #ead5d3);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -278,7 +278,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
 .wallet-exact-capsule {
   display: flex;
   align-items: center;
-  background: #08090b;
+  background: #0d0204;
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 25px;
   padding: 4px 14px;
@@ -297,7 +297,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.62rem;
       font-weight: 700;
-      color: #94a3b8;
+      color: #f0dedc;
       letter-spacing: 1px;
     }
 
@@ -323,7 +323,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+    box-shadow: 0 0 10px rgba(225, 202, 199, 0.6);
     transition: transform 0.15s;
 
     &:hover {
@@ -361,7 +361,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   position: relative;
   width: 100%;
   height: 440px;
-  background: #040406;
+  background: #0d0204;
   overflow: hidden;
 }
 
@@ -379,7 +379,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(7, 7, 10, 0.85);
+  background: rgba(13, 2, 4, 0.85);
   border: 1px solid rgba(230, 28, 56, 0.35);
   padding: 6px 14px;
   border-radius: 20px;
@@ -412,13 +412,13 @@ $border-soft: rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(10, 10, 14, 0.9);
-  border: 1.5px solid #d4af37;
+  background: rgba(15, 3, 5, 0.9);
+  border: 1.5px solid #e0c8c5;
   padding: 6px 16px;
   border-radius: 25px;
   backdrop-filter: blur(8px);
   z-index: 5;
-  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 0 15px rgba(224, 200, 197, 0.2);
 
   .nr-icon { font-size: 1.1rem; }
 
@@ -430,7 +430,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.6rem;
       font-weight: 700;
-      color: #94a3b8;
+      color: #f0dedc;
       line-height: 1;
     }
 
@@ -506,7 +506,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
 // 4. CONTROL DECK (INPUTS & MASSIVE RED BUTTON)
 // =========================================================
 .cockpit-control-deck {
-  background: #060608;
+  background: #0d0204;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 18px 22px;
 }
@@ -527,14 +527,14 @@ $border-soft: rgba(255, 255, 255, 0.08);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
       font-weight: 800;
-      color: #f0e9e2;
+      color: #eee0df;
     }
   }
 
   .deck-limit-tag {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
-    color: #475569;
+    color: #c9aeac;
     font-weight: 700;
   }
 }
@@ -553,7 +553,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   .adj-btn {
     width: 48px;
     height: 44px;
-    background: #09090c;
+    background: #0e0204;
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: #ffffff;
     border-radius: 8px;
@@ -564,7 +564,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
     transition: all 0.15s;
 
     &:hover:not(:disabled) {
-      background: #101116;
+      background: #190407;
       border-color: rgba(255, 255, 255, 0.25);
     }
 
@@ -579,7 +579,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   flex: 1;
   position: relative;
   height: 44px;
-  background: #040406;
+  background: #0d0204;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
   display: flex;
@@ -622,10 +622,10 @@ $border-soft: rgba(255, 255, 255, 0.08);
 
   .preset-pill {
     height: 38px;
-    background: #09090c;
+    background: #0e0204;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 8px;
-    color: #94a3b8;
+    color: #f0dedc;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.9rem;
     font-weight: 800;
@@ -678,7 +678,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   }
 
   .btn-corner-badge {
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(13, 2, 4, 0.35);
     border: 1px solid rgba(255, 255, 255, 0.1);
     font-family: 'JetBrains Mono', monospace;
     font-size: 1.1rem;
@@ -700,7 +700,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
 .btn-cashout-massive {
   width: 100%;
   height: 58px;
-  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 50%, #b45309 100%);
+  background: linear-gradient(180deg, #e6d5d3 0%, #e4d3d0 50%, #e1ccc9 100%);
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 12px;
   color: #000000;
@@ -713,11 +713,11 @@ $border-soft: rgba(255, 255, 255, 0.08);
   align-items: center;
   justify-content: center;
   gap: 12px;
-  box-shadow: 0 6px 28px rgba(245, 158, 11, 0.65);
+  box-shadow: 0 6px 28px rgba(223, 198, 195, 0.65);
   animation: cashoutPulse 1.2s infinite alternate;
 
   .btn-corner-badge {
-    background: rgba(0, 0, 0, 0.15);
+    background: rgba(13, 2, 4, 0.15);
     font-family: 'JetBrains Mono', monospace;
     font-size: 1.15rem;
     font-weight: 900;
@@ -733,7 +733,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
 
 .waiting-turn-pill {
   height: 58px;
-  background: #09090c;
+  background: #0e0204;
   border: 1.5px dashed rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   display: flex;
@@ -761,7 +761,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
 
 .roster-header-tabs {
   display: flex;
-  background: #040406;
+  background: #0d0204;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 
   .tab-btn {
@@ -769,7 +769,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
     padding: 14px 0;
     background: none;
     border: none;
-    color: #94a3b8;
+    color: #f0dedc;
     font-family: 'Rajdhani', sans-serif;
     font-weight: 800;
     font-size: 0.95rem;
@@ -831,7 +831,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
       .active-mission-sub {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.65rem;
-        color: #475569;
+        color: #c9aeac;
         margin-top: 2px;
       }
     }
@@ -861,7 +861,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.68rem;
     font-weight: 800;
-    color: #475569;
+    color: #c9aeac;
     padding-bottom: 8px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 
@@ -907,17 +907,17 @@ $border-soft: rgba(255, 255, 255, 0.08);
       font-size: 0.75rem;
 
       &.avatar-style-0 { background: #ff5f2e; border: 1.5px solid #ff5f2e; }
-      &.avatar-style-1 { background: #ec4899; border: 1.5px solid #f472b6; }
-      &.avatar-style-2 { background: #8b5cf6; border: 1.5px solid #a78bfa; }
+      &.avatar-style-1 { background: #9b112a; border: 1.5px solid #dbb9b3; }
+      &.avatar-style-2 { background: #9f122c; border: 1.5px solid #dbb9b3; }
       &.avatar-style-3 { background: #ff5f2e; border: 1.5px solid #ff5f2e; }
-      &.avatar-style-4 { background: #10b981; border: 1.5px solid #34d399; }
+      &.avatar-style-4 { background: #8b0f26; border: 1.5px solid #34d399; }
     }
 
     .player-handle {
       font-family: 'Rajdhani', sans-serif;
       font-size: 0.92rem;
       font-weight: 700;
-      color: #f0e9e2;
+      color: #eee0df;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -937,7 +937,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
       font-weight: 800;
-      color: #475569;
+      color: #c9aeac;
 
       &.won-val {
         color: $green-accent;
@@ -974,7 +974,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   .slate-text {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.8rem;
-    color: #64748b;
+    color: #e0bdb8;
   }
 }
 
@@ -1113,7 +1113,7 @@ $border-soft: rgba(255, 255, 255, 0.08);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.6rem;
   font-weight: 600;
-  color: #64748b;
+  color: #e0bdb8;
   white-space: nowrap;
 }
 .row-stake { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }

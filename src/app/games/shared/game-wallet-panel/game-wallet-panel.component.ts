@@ -33,9 +33,9 @@ import { UtilsService } from '../../../Services/utils.service';
   imports: [CommonModule, FormsModule],
   template: `
     <div class="game-wallet-panel flex items-center gap-2" *ngIf="!hideControls">
-      <div class="balance-pill flex items-center gap-1.5 whitespace-nowrap bg-cyan-500/10 border border-cyan-500/20 px-3 py-1.5 rounded-xl">
-        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">Balance:</span>
-        <span class="text-sm font-black text-[#00f2fe] whitespace-nowrap">\${{ balance.toFixed(2) }}</span>
+      <div class="balance-pill flex items-center gap-1.5 whitespace-nowrap bg-slate-900/80 border border-slate-300/40 px-3 py-1.5 rounded-xl">
+        <span class="text-xs font-medium text-slate-300 whitespace-nowrap">Balance:</span>
+        <span class="text-sm font-bold text-slate-50 whitespace-nowrap">\${{ balance.toFixed(2) }}</span>
       </div>
       <button type="button" *ngIf="!balanceOnly"
               class="bg-white/5 border border-white/10 text-slate-200 hover:text-white px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95"

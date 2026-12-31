@@ -1,4 +1,4 @@
-import { Component, HostListener, ChangeDetectorRef, Injectable, signal, OnInit, OnDestroy, NgZone, ViewChild } from '@angular/core';
+import { inject, Component, HostListener, ChangeDetectorRef, Injectable, signal, OnInit, OnDestroy, NgZone, ViewChild } from '@angular/core';
 import { BetHalfDoubleComponent } from '../../shared/bet-half-double/bet-half-double.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,6 +7,7 @@ import { GameEngineApiService } from '../../../Services/game-engine-api.service'
 import { GameBetLimitsService, BetLimits } from '../../../Services/game-bet-limits.service';
 import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 // ==========================================
 // 1. GAME MODELS & LOGIC
@@ -936,6 +937,7 @@ export class GameService {
   styleUrl: './card-brag-3.component.scss'
 })
 export class AppComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   // Loader States
   public isLoading: boolean = true;
   public loadingProgress: number = 0;
@@ -1185,6 +1187,7 @@ export class AppComponent implements OnInit, OnDestroy {
               this.audioService.playLossSound();
             }
 
+            this.vaultWin.celebrate(roundResult.coinsWon, roundResult.betAmount);
             this.showResultModal = true;
           }
           this.cdr.detectChanges();

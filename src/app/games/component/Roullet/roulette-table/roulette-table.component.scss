@@ -15,9 +15,9 @@
   max-width: 100%;
   margin: 0 auto;
   padding: 0.5rem;
-  background-color: #0f381e; // Dark green felt color
+  background-color: #27060b; // Dark green felt color
   border-radius: 8px;
-  border: 3px solid #4a3b18; // Wood-like border
+  border: 3px solid #3e0b14; // Wood-like border
   box-shadow: 0 6px 12px rgba(0,0,0,0.3);
   user-select: none;
   overflow: auto;
@@ -98,7 +98,7 @@
 
 // Common Button Styles
 button {
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(13, 2, 4, 0.2);
   border: 2px solid rgba(255, 255, 255, 0.2);
   color: white;
   font-weight: bold;
@@ -122,7 +122,7 @@ button {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%, rgba(0, 0, 0, 0.1) 100%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%, rgba(13, 2, 4, 0.1) 100%);
     opacity: 0;
     transition: opacity 0.3s;
   }
@@ -132,8 +132,8 @@ button {
     box-shadow: 
       inset 0 1px 0 rgba(255, 255, 255, 0.2),
       0 4px 12px rgba(0, 0, 0, 0.5),
-      0 0 15px rgba(212, 175, 55, 0.3);
-    border-color: rgba(212, 175, 55, 0.5);
+      0 0 15px rgba(224, 200, 197, 0.3);
+    border-color: rgba(224, 200, 197, 0.5);
     z-index: 1;
     
     &::before {
@@ -149,11 +149,11 @@ button {
 
   &.has-bet {
     box-shadow: 
-      inset 0 0 12px rgba(255, 215, 0, 0.4),
+      inset 0 0 12px rgba(223, 198, 195, 0.4),
       0 2px 8px rgba(0, 0, 0, 0.4),
-      0 0 20px rgba(255, 215, 0, 0.2);
-    border-color: rgba(255, 215, 0, 0.4);
-    background-color: rgba(255, 215, 0, 0.15);
+      0 0 20px rgba(223, 198, 195, 0.2);
+    border-color: rgba(223, 198, 195, 0.4);
+    background-color: rgba(228, 210, 208, 0.15);
   }
 
   &.winning {
@@ -163,7 +163,7 @@ button {
       0 0 25px rgba(255, 215, 0, 0.8),
       inset 0 0 15px rgba(255, 215, 0, 0.5),
       0 4px 12px rgba(0, 0, 0, 0.6);
-    border-color: #ffd700;
+    border-color: #f3e9e7;
     border-width: 3px;
     background-color: rgba(255, 215, 0, 0.4) !important;
   }
@@ -171,7 +171,7 @@ button {
 
 // Specific Cell Colors
 .number-cell {
-  background: linear-gradient(135deg, #710b1c 0%, #111218 100%);
+  background: linear-gradient(135deg, #710b1c 0%, #1a0408 100%);
   border-radius: 4px;
   font-size: 0.95rem;
   display: flex;
@@ -193,7 +193,7 @@ button {
   &.black {
     background: 
       radial-gradient(ellipse at top left, rgba(100, 100, 100, 0.2), transparent 60%),
-      linear-gradient(135deg, #212121 0%, #000000 100%);
+      linear-gradient(135deg, #2b070d 0%, #0d0204 100%);
     box-shadow: 
       inset 0 1px 0 rgba(255, 255, 255, 0.05),
       0 2px 6px rgba(0, 0, 0, 0.5),
@@ -248,7 +248,7 @@ button {
 .black-bet {
   background: 
     radial-gradient(ellipse at center, rgba(100, 100, 100, 0.15), transparent 70%),
-    linear-gradient(135deg, #212121 0%, #000000 100%);
+    linear-gradient(135deg, #2b070d 0%, #0d0204 100%);
   box-shadow: 
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 2px 6px rgba(0, 0, 0, 0.5),
@@ -261,7 +261,7 @@ button {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 30% 30%, #ffd700, #b8860b);
+  background: radial-gradient(circle at 30% 30%, #e4d2d0, #e1cdca);
   color: #000;
   border: 2px dashed #fff;
   border-radius: 50%;

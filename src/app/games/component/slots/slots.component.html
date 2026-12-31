@@ -1,9 +1,9 @@
-<div class="game-wrapper h-screen h-dvh max-h-screen max-h-dvh overflow-hidden bg-black relative flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+<div class="game-wrapper h-screen h-dvh max-h-screen max-h-dvh overflow-hidden bg-[#1d0308] relative flex flex-col justify-between selection:bg-cyan-500 selection:text-white">
 
-  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-72 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-72 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none"></div>
 
   <!-- Header -->
-  <div class="game-header border-b border-white/10 bg-zinc-950/80 backdrop-blur-md px-4 py-3 flex items-center justify-between flex-shrink-0 z-50">
+  <div class="game-header border-b border-white/10 bg-slate-950/80 backdrop-blur-md px-4 py-3 flex items-center justify-between flex-shrink-0 z-50">
     <button class="flex items-center gap-1.5 bg-white/5 border border-white/10 text-slate-300 hover:text-white px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95" (click)="goBack()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
         <polyline points="15 18 9 12 15 6"/>
@@ -11,7 +11,7 @@
       Lobby
     </button>
 
-    <div class="flex items-center gap-2 text-base font-black uppercase tracking-wider bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-500 bg-clip-text text-transparent">
+    <div class="flex items-center gap-2 text-base font-black uppercase tracking-wider bg-gradient-to-r from-slate-50 via-slate-100 to-slate-200 bg-clip-text text-transparent">
       <span>Slots</span>
     </div>
 
@@ -28,7 +28,7 @@
       {{ resultMessage }}
     </div>
 
-    <div class="flex gap-4 bg-zinc-900/60 border border-white/10 rounded-2xl p-6">
+    <div class="flex gap-4 bg-slate-900/60 border border-white/10 rounded-2xl p-6">
       <div *ngFor="let icon of reels" class="w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center text-4xl sm:text-6xl bg-black/40 rounded-xl border border-white/10"
            [class.animate-pulse]="isSpinning">
         {{ symbolFor(icon) }}
@@ -37,7 +37,7 @@
   </div>
 
   <!-- Controls -->
-  <div class="border-t border-white/10 bg-zinc-950/90 backdrop-blur-md p-4 flex flex-col gap-3 flex-shrink-0">
+  <div class="border-t border-white/10 bg-slate-950/90 backdrop-blur-md p-4 flex flex-col gap-3 flex-shrink-0">
     <div class="flex items-center justify-center gap-2">
       <button *ngFor="let p of presets" (click)="setPreset(p)"
               class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/5 border border-white/10 text-slate-200 hover:text-white">
@@ -56,7 +56,7 @@
     </div>
 
     <button (click)="spin()" [disabled]="isSpinning || betAmount <= 0"
-            class="w-full py-3 rounded-xl font-black text-sm bg-gradient-to-r from-amber-400 to-orange-500 text-black disabled:opacity-40 active:scale-95 transition-all">
+            class="v-main w-full py-3 rounded-xl font-black text-sm bg-gradient-to-r from-cyan-500 to-cyan-600 text-white disabled:opacity-40 active:scale-95 transition-all">
       {{ isSpinning ? 'Spinning...' : 'Spin' }}
     </button>
   </div>

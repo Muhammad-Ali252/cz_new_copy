@@ -7,6 +7,7 @@ import { GameBackButtonComponent } from '../../shared/game-back-button/game-back
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
 import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 const GAME_CODE = 'LUCKYDUCK';
 
@@ -58,6 +59,7 @@ export interface WinningLineResult {
   styleUrls: ['./lucky-duck.component.scss']
 })
 export class AppComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
   private readonly destroy$ = new Subject<void>();
   private toastr = inject(GameToastService).forGame('lucky-duck');
@@ -671,6 +673,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
     if (realWin > 0) {
       this.statusText = `WIN: $${realWin.toFixed(2)}`;
+      this.vaultWin.celebrate(realWin, this.currentBet);
 
       if (realWin >= this.currentBet * 12) {
         this.bigWinTitle = realWin >= this.currentBet * 40 ? 'MEGA WIN!' : 'BIG WIN!';

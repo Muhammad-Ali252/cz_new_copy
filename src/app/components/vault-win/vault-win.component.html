@@ -1,0 +1,18 @@
+@if (win.amount(); as amount) {
+<div class="win" role="status">
+  <div class="win__vault">
+    <span class="win__light"></span>
+    <p class="win__sum"><span>You won</span><strong>{{ '$' }}{{ amount | number: '1.2-2' }}</strong></p>
+    @for (side of ['l', 'r']; track side) {
+    <span class="win__half win__half--{{ side }}">
+      <img src="/vault/dial.webp" alt="" />
+      <img class="win__stone" src="/vault/garnet.webp" alt="" />
+    </span>
+    }
+    @for (c of coins; track $index) {
+    <i class="win__coin" [style.--x]="c.x" [style.--y]="c.y" [style.--s]="c.spin + 'deg'"
+       [style.width.px]="c.size" [style.height.px]="c.size" [style.animation-delay.s]="c.delay"></i>
+    }
+  </div>
+</div>
+}

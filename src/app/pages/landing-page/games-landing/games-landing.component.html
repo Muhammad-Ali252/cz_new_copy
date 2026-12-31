@@ -29,6 +29,7 @@
 
   <div class="v-dial" [class.is-dragging]="dialDragging"
     (pointerdown)="dialDown($event)" (pointermove)="dialMove($event)" (pointerup)="dialUp()" (pointercancel)="dialUp()">
+    <img class="v-dial__lady" src="/vault/lady-home.webp" alt="" draggable="false" />
     <img class="v-dial__face" src="/vault/dial.webp" alt="" draggable="false" />
     <div class="v-dial__sheen" [style.transform]="'rotate(' + (20 - dialRot * 0.6) + 'deg)'"></div>
     <button *ngFor="let g of dialGames; let i = index" type="button" class="v-dial__sat v-enamel v-p{{ i % 4 }}"
@@ -48,6 +49,7 @@
 
 <button type="button" class="v-spin v-rim" (click)="scrollToSpin()">
   <img src="/vault/wheel.webp" alt="" loading="lazy" />
+  <img class="v-spin__lady" src="/vault/lady-spin.webp" alt="" loading="lazy" />
   <span class="v-spin__title">Spin and win</span>
   <span>Try the wheel</span>
 </button>

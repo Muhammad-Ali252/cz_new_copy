@@ -1,3 +1,4 @@
+import { AuthArtComponent } from '../../components/auth-art/auth-art.component';
 import {
   Component,
   Inject,
@@ -53,6 +54,7 @@ import { ActivatedRoute } from '@angular/router';
   selector: 'app-signup',
   standalone: true,
   imports: [
+    AuthArtComponent,
 
     ReactiveFormsModule,
     RouterModule,

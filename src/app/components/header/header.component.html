@@ -219,6 +219,16 @@
         </div>
       </a>
 
+      <nav class="v-main-nav" aria-label="Main">
+        <a routerLink="/dashboard/home" routerLinkActive="on">Home</a>
+        <a routerLink="/dashboard/account" routerLinkActive="on">My games</a>
+        <a routerLink="/dashboard/spinner" routerLinkActive="on">Spin and win</a>
+        <a routerLink="/dashboard/quick-games" routerLinkActive="on">Trending</a>
+        <a *ngIf="hotCount > 0" role="button" (click)="goToHotGames()">Hot games</a>
+        <a routerLink="/dashboard/wallet" routerLinkActive="on">Wallet</a>
+        <a routerLink="/dashboard/player-lvl" routerLinkActive="on">Player level</a>
+      </nav>
+
       <div class="desktop-actions">
         <button
           (click)="toggleMusic()"
@@ -333,6 +343,12 @@
           </div>
           <div class="dropdown-divider"></div>
           <div class="dropdown-items">
+            <a class="dropdown-item" routerLink="/dashboard/profile">My Profile</a>
+            <a class="dropdown-item" routerLink="/dashboard/redeem">Redeem</a>
+            <a class="dropdown-item" *ngIf="!isReviewBanned" routerLink="/dashboard/write-review">Write a Review</a>
+          </div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-items">
             <span class="dropdown-item" (click)="saveUserProfileImage()"
               >Upload Photo</span
             >
@@ -345,6 +361,7 @@
             <span class="dropdown-item" (click)="redirecttoTermsConditions()"
               >Terms & Conditions</span
             >
+            <a class="dropdown-item" routerLink="/PrivacyPolicy">Privacy Policy</a>
             <span class="dropdown-item" (click)="redirectToKYCform()"
               >KYC Verification</span
             >
@@ -401,6 +418,8 @@
     </a>
 
     <div class="flex items-center gap-2 sm:gap-4 md:gap-6">
+      <!-- page links, given by the page that uses this header -->
+      <ng-content></ng-content>
       <button
         (click)="toggleMusic()"
         class="text-[#d0bab9] hover:text-[#f4cdc7] transition duration-200 focus:outline-none flex items-center justify-center"

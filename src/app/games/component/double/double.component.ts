@@ -20,6 +20,7 @@ import { UtilsService } from '../../../Services/utils.service';
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
 import { Subject, takeUntil } from 'rxjs';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // REEL: 15 slots
@@ -75,13 +76,13 @@ export const COLOR_META: Record<BetColor, ColorMeta> = {
   gray: {
     label: '×2',
     mult: 2,
-    primary: '#aabbdd',
-    glow: 'rgba(140,170,220,0.45)',
-    bg: 'rgba(28,38,66,0.5)',
-    border: 'rgba(75,95,140,0.4)',
-    activeBg: 'rgba(70,90,145,0.72)',
-    activeBorder: '#aabbdd',
-    activeGlow: 'rgba(140,170,210,0.4)',
+    primary: '#d9cccb',
+    glow: 'rgba(217,204,203,0.45)',
+    bg: 'rgba(64,48,52,0.5)',
+    border: 'rgba(150,130,132,0.4)',
+    activeBg: 'rgba(120,102,104,0.72)',
+    activeBorder: '#d9cccb',
+    activeGlow: 'rgba(217,204,203,0.4)',
   },
 };
 
@@ -95,6 +96,7 @@ export const COLOR_META: Record<BetColor, ColorMeta> = {
   styleUrl: './double.component.scss',
 })
 export class DoubleComponent implements OnInit, AfterViewInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   private readonly destroy$ = new Subject<void>();
   private api = inject(ApiCallService);
   private err = inject(ErrorhandlingService);
@@ -319,8 +321,8 @@ export class DoubleComponent implements OnInit, AfterViewInit, OnDestroy {
 
     // Background
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#1c2448');
-    bg.addColorStop(1, '#0d1228');
+    bg.addColorStop(0, '#3a0a14');
+    bg.addColorStop(1, '#1d0308');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
@@ -399,7 +401,7 @@ export class DoubleComponent implements OnInit, AfterViewInit, OnDestroy {
     // Glow shadow
     if (isCenter) {
       const gc =
-        col === 'red' ? '#ff5555' : col === 'green' ? '#44ff99' : '#99aacc';
+        col === 'red' ? '#ff5555' : col === 'green' ? '#44ff99' : '#d9cccb';
       ctx.shadowColor = gc;
       ctx.shadowBlur = this.flashA > 0.3 ? 55 : 24;
     }
@@ -416,8 +418,8 @@ export class DoubleComponent implements OnInit, AfterViewInit, OnDestroy {
         : ['#1a6838', '#0e4020', '#071810'];
     } else {
       [c0, c1, c2] = isCenter
-        ? ['#8a9bc0', '#445577', '#293a5a']
-        : ['#2a3550', '#192440', '#101828'];
+        ? ['#cbbcba', '#85706f', '#4d3b3e']
+        : ['#40343a', '#2a2024', '#1b1316'];
     }
 
     const g = ctx.createLinearGradient(x, y, x, y + h);
@@ -564,16 +566,16 @@ export class DoubleComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private drawEdgeFade(ctx: CanvasRenderingContext2D, W: number, H: number) {
     const fade = W * 0.2;
-    const bg = '#0d1228';
+    const bg = '#1d0308';
 
     const gl = ctx.createLinearGradient(0, 0, fade, 0);
     gl.addColorStop(0, bg);
-    gl.addColorStop(1, 'rgba(13,18,40,0)');
+    gl.addColorStop(1, 'rgba(29,3,8,0)');
     ctx.fillStyle = gl;
     ctx.fillRect(0, 0, fade, H);
 
     const gr = ctx.createLinearGradient(W - fade, 0, W, 0);
-    gr.addColorStop(0, 'rgba(13,18,40,0)');
+    gr.addColorStop(0, 'rgba(29,3,8,0)');
     gr.addColorStop(1, bg);
     ctx.fillStyle = gr;
     ctx.fillRect(W - fade, 0, fade, H);
@@ -674,6 +676,7 @@ export class DoubleComponent implements OnInit, AfterViewInit, OnDestroy {
         if (winAmount > 0) {
           this.resultType = 'win';
           this.resultMessage = `Rolled ${valDisplay}! You won $${winAmount.toFixed(2)} (×${mult})`;
+          this.vaultWin.celebrate(winAmount, this.betAmount);
         } else {
           this.resultType = 'lose';
           this.resultMessage = `Rolled ${valDisplay}! Better luck next time`;
@@ -694,7 +697,7 @@ export class DoubleComponent implements OnInit, AfterViewInit, OnDestroy {
     const flashColors: Record<BetColor, string> = {
       red: '#ff4444',
       green: '#44ff88',
-      gray: '#8899cc',
+      gray: '#d9cccb',
     };
     this.flashC = flashColors[col];
     this.flashA = 1;

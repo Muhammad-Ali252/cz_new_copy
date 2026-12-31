@@ -91,7 +91,7 @@ input[type="number"] {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(11, 12, 16, 0.92);
+  background: rgba(17, 3, 5, 0.92);
   border-bottom: 1px solid rgba(255, 95, 46, 0.25);
   backdrop-filter: blur(14px);
 }
@@ -112,7 +112,7 @@ input[type="number"] {
   border-radius: 0.5rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #fef08a;
+  color: #e8d7d5;
   background: linear-gradient(
     180deg,
     rgba(205, 20, 51, 0.9),
@@ -139,7 +139,7 @@ input[type="number"] {
   font-weight: 900;
   font-style: italic;
   letter-spacing: -0.04em;
-  background: linear-gradient(180deg, #fff5c0 0%, #ffd700 45%, #e8a000 100%);
+  background: linear-gradient(180deg, #fff, #ead5d3);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -150,7 +150,7 @@ input[type="number"] {
   align-items: flex-end;
   padding: 0.2rem 0.65rem;
   border-radius: 0.5rem;
-  background: rgba(15, 16, 21, 0.8);
+  background: rgba(23, 4, 7, 0.8);
   border: 1px solid rgba(255, 95, 46, 0.3);
   min-width: 80px;
 }
@@ -159,7 +159,7 @@ input[type="number"] {
   font-size: 0.6rem;
   font-weight: 900;
   letter-spacing: 0.1em;
-  color: rgba(255, 220, 186, 0.55);
+  color: rgba(236, 221, 220, 0.55);
   text-transform: uppercase;
 }
 
@@ -179,7 +179,7 @@ input[type="number"] {
   height: 32px;
   padding: 0.35rem;
   border-radius: 0.5rem;
-  color: #fef08a;
+  color: #e8d7d5;
   background: linear-gradient(
     180deg,
     rgba(205, 20, 51, 0.9),

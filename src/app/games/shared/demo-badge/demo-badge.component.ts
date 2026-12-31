@@ -12,7 +12,7 @@ import { DemoModeService } from '../../../Services/demo/demo-mode.service';
   template: `
     <div *ngIf="demo.isActive()" class="demo-badge" role="status">
       <span class="dot"></span>
-      <strong>DEMO</strong>
+      <strong>Demo</strong>
       <span class="sep">•</span>
       <span>Play money</span>
       <span class="amt">\${{ demo.balance() | number:'1.2-2' }}</span>
@@ -24,8 +24,8 @@ import { DemoModeService } from '../../../Services/demo/demo-mode.service';
       z-index: 100000000; pointer-events: none;
       display: inline-flex; align-items: center; gap: 6px;
       padding: 2px 10px; border-radius: 999px;
-      background: rgba(250, 204, 21, 0.92); color: #1a1200;
-      font: 700 10px/1.4 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+      background: var(--v-pearl); color: var(--v-ink);
+      font: 600 11px/1.4 var(--font-family);
       box-shadow: 0 2px 8px rgba(0, 0, 0, .45); white-space: nowrap;
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }

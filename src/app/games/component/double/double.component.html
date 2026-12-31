@@ -4,7 +4,7 @@
 <div
   class="min-h-dvh max-lg:h-dvh max-lg:max-h-dvh flex flex-col text-white relative overflow-hidden"
   style="
-    background: linear-gradient(140deg, #050a20 0%, #0d1530 55%, #070c1c 100%);
+    background: linear-gradient(140deg, #140306 0%, #210509 55%, #130305 100%);
   "
 >
   <!-- ── Compact Game Header ── -->
@@ -15,7 +15,7 @@
         <span class="hidden sm:inline ml-1">Back</span>
       </button>
       <h1 class="game-header-title">
-        DOUBLE<span style="-webkit-text-fill-color: #ffdd44">.</span>
+        DOUBLE<span style="-webkit-text-fill-color: #e4cfcc">.</span>
       </h1>
       <div class="flex items-center gap-2">
         <app-game-wallet-panel #walletPanel [hideControls]="true" gameCode="DOUBLE" gameName="Double" [customerId]="customerId"
@@ -70,14 +70,14 @@
     <div
       class="absolute top-1/2 right-[-40px] w-72 h-72 rounded-full opacity-[0.10]"
       style="
-        background: radial-gradient(circle, #44ff88, transparent);
+        background: radial-gradient(circle, #9d112b, transparent);
         filter: blur(45px);
       "
     ></div>
     <div
       class="absolute bottom-0 left-1/3 w-64 h-64 rounded-full opacity-[0.08]"
       style="
-        background: radial-gradient(circle, #4488ff, transparent);
+        background: radial-gradient(circle, #9d112b, transparent);
         filter: blur(40px);
       "
     ></div>
@@ -112,8 +112,8 @@
       (click)="toggleControls()"
       class="w-full mb-4 rounded-2xl p-3 flex items-center justify-between cursor-pointer select-none transition-all"
       style="
-        background: rgba(20, 32, 85, 0.55);
-        border: 1px solid rgba(120, 180, 255, 0.25);
+        background: rgba(57, 8, 16, 0.55);
+        border: 1px solid rgba(219, 185, 179, 0.25);
         backdrop-filter: blur(12px);
       "
     >
@@ -148,7 +148,7 @@
         </div>
       </div>
       <svg
-        class="w-5 h-5 text-blue-200 rotate-[-90deg]"
+        class="w-5 h-5 text-slate-100 rotate-[-90deg]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -171,12 +171,12 @@
         style="
           background: linear-gradient(
             165deg,
-            rgba(28, 42, 110, 0.58),
-            rgba(14, 22, 68, 0.7)
+            rgba(75, 11, 21, 0.58),
+            rgba(44, 6, 13, 0.7)
           );
-          border: 1px solid rgba(110, 170, 255, 0.26);
+          border: 1px solid rgba(219, 185, 179, 0.26);
           box-shadow:
-            0 20px 55px rgba(4, 7, 26, 0.62),
+            0 20px 55px rgba(16, 2, 5, 0.62),
             inset 0 1px 0 rgba(255, 255, 255, 0.14);
           backdrop-filter: blur(18px);
         "
@@ -186,7 +186,7 @@
           <button
             (click)="toggleControls()"
             class="p-1.5 rounded-lg text-slate-300 hover:text-white"
-            style="background: rgba(30, 40, 90, 0.5)"
+            style="background: rgba(65, 9, 19, 0.5)"
           >
             <svg
               class="w-4 h-4"
@@ -213,7 +213,7 @@
               background: linear-gradient(
                 135deg,
                 rgba(220, 50, 50, 0.35),
-                rgba(30, 180, 80, 0.25)
+                rgba(140, 16, 38, 0.25)
               );
               border: 1px solid rgba(255, 255, 255, 0.18);
               box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
@@ -238,19 +238,19 @@
               style="
                 background: linear-gradient(
                   180deg,
-                  #fff5c0 0%,
-                  #ffd700 45%,
-                  #e8a000 100%
+                  #efe4e2 0%,
+                  #e4d2d0 45%,
+                  #e3d0cd 100%
                 );
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
-                text-shadow: 0 4px 12px rgba(240, 160, 0, 0.3);
+                text-shadow: 0 4px 12px rgba(222, 196, 193, 0.3);
               "
             >
-              DOUBLE<span style="-webkit-text-fill-color: #ffdd44">.</span>
+              DOUBLE<span style="-webkit-text-fill-color: #e4cfcc">.</span>
             </h1>
             <p
-              class="text-[10px] font-bold uppercase tracking-widest text-blue-100/55 mt-0.5"
+              class="text-[10px] font-bold uppercase tracking-widest text-slate-100 mt-0.5"
             >
               Red · Green · Gray
             </p>
@@ -263,11 +263,11 @@
           style="
             background: linear-gradient(
               135deg,
-              rgba(80, 180, 255, 0.3),
-              rgba(160, 80, 240, 0.25),
-              rgba(250, 200, 20, 0.18)
+              rgba(158, 18, 43, 0.3),
+              rgba(156, 17, 43, 0.25),
+              rgba(229, 212, 209, 0.18)
             );
-            box-shadow: 0 8px 24px rgba(8, 18, 60, 0.45);
+            box-shadow: 0 8px 24px rgba(37, 5, 11, 0.45);
           "
         >
           <div
@@ -275,20 +275,20 @@
             style="
               background: linear-gradient(
                 155deg,
-                rgba(10, 18, 55, 0.92),
-                rgba(16, 28, 78, 0.85)
+                rgba(35, 5, 10, 0.92),
+                rgba(51, 7, 15, 0.85)
               );
               backdrop-filter: blur(10px);
             "
           >
             <div
-              class="text-[9px] font-black tracking-widest text-blue-100/60 uppercase mb-1"
+              class="text-[9px] font-black tracking-widest text-slate-100 uppercase mb-1"
             >
               Wallet Balance
             </div>
             <div class="flex items-center gap-2">
               <div
-                class="w-2 h-2 rounded-full bg-green-300 shrink-0"
+                class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"
                 style="box-shadow: 0 0 8px rgba(74, 222, 128, 0.85)"
               ></div>
               <span
@@ -303,12 +303,12 @@
         <div class="space-y-2">
           <div class="flex justify-between items-center px-0.5">
             <h3
-              class="text-[10px] font-black tracking-[0.14em] text-blue-100/60 uppercase"
+              class="text-[10px] font-black tracking-[0.14em] text-slate-100 uppercase"
             >
               Bet Amount
             </h3>
             <span
-              class="text-xs font-bold text-yellow-200 bg-yellow-300/10 px-2 py-0.5 rounded-md border border-yellow-300/25"
+              class="text-xs font-bold text-slate-200 bg-cyan-500/10 px-2 py-0.5 rounded-md border border-slate-300/25"
             >
               ${{ betAmount | number: "1.0-0" }}
             </span>
@@ -319,21 +319,21 @@
             <div
               class="flex-1 flex items-center rounded-xl overflow-hidden ring-1 ring-white/[0.12]"
               style="
-                background: rgba(6, 12, 44, 0.75);
+                background: rgba(27, 4, 8, 0.75);
                 box-shadow:
                   inset 0 2px 0 rgba(255, 255, 255, 0.07),
-                  inset 0 -2px 0 rgba(2, 5, 20, 0.6);
+                  inset 0 -2px 0 rgba(16, 2, 4, 0.6);
               "
             >
               <button
                 (click)="decreaseBet()"
                 [disabled]="!canAdjustBet()"
-                class="w-11 h-12 flex items-center justify-center font-black text-base text-blue-100 transition-all active:translate-y-[1px] disabled:opacity-40 disabled:cursor-not-allowed"
+                class="w-11 h-12 flex items-center justify-center font-black text-base text-slate-100 transition-all active:translate-y-[1px] disabled:opacity-40 disabled:cursor-not-allowed"
                 style="
-                  background: linear-gradient(180deg, #5562aa, #334188);
+                  background: linear-gradient(180deg, #931028, #890f26);
                   border-right: 1px solid rgba(255, 255, 255, 0.1);
                   box-shadow:
-                    0 3px 0 #1e235a,
+                    0 3px 0 #410913,
                     inset 0 1px 0 rgba(255, 255, 255, 0.2);
                 "
               >
@@ -365,12 +365,12 @@
               <button
                 (click)="increaseBet()"
                 [disabled]="!canAdjustBet()"
-                class="w-11 h-12 flex items-center justify-center font-black text-base text-blue-100 transition-all active:translate-y-[1px] disabled:opacity-40 disabled:cursor-not-allowed"
+                class="w-11 h-12 flex items-center justify-center font-black text-base text-slate-100 transition-all active:translate-y-[1px] disabled:opacity-40 disabled:cursor-not-allowed"
                 style="
-                  background: linear-gradient(180deg, #5562aa, #334188);
+                  background: linear-gradient(180deg, #931028, #890f26);
                   border-left: 1px solid rgba(255, 255, 255, 0.1);
                   box-shadow:
-                    0 3px 0 #1e235a,
+                    0 3px 0 #410913,
                     inset 0 1px 0 rgba(255, 255, 255, 0.2);
                 "
               >
@@ -378,7 +378,7 @@
               </button>
             </div>
           </div>
-          <p class="text-[10px] text-blue-100/50 mt-1 max-lg:hidden">
+          <p class="text-[10px] text-slate-100 mt-1 max-lg:hidden">
             Min ${{ MIN_BET }} · Max ${{ MAX_BET }}
           </p>
 
@@ -388,11 +388,11 @@
               *ngFor="let p of betPresets; trackBy: trackByIndex"
               (click)="setPreset(p)"
               [disabled]="!canAdjustBet()"
-              class="h-8 rounded-lg text-xs font-bold text-blue-100 transition-all hover:opacity-80 active:translate-y-[1px] disabled:opacity-30 disabled:cursor-not-allowed"
+              class="h-8 rounded-lg text-xs font-bold text-slate-100 transition-all hover:opacity-80 active:translate-y-[1px] disabled:opacity-30 disabled:cursor-not-allowed"
               style="
-                background: rgba(52, 70, 148, 0.48);
-                border: 1px solid rgba(90, 120, 220, 0.25);
-                box-shadow: 0 2px 0 rgba(20, 28, 80, 0.6);
+                background: rgba(139, 15, 38, 0.48);
+                border: 1px solid rgba(219, 185, 179, 0.25);
+                box-shadow: 0 2px 0 rgba(54, 8, 16, 0.6);
               "
             >
               {{ p }}
@@ -403,7 +403,7 @@
         <!-- ── Select Color ── -->
         <div class="space-y-2">
           <h3
-            class="text-[10px] font-black tracking-[0.14em] text-blue-100/60 uppercase px-0.5"
+            class="text-[10px] font-black tracking-[0.14em] text-slate-100 uppercase px-0.5"
           >
             Select Color
           </h3>
@@ -505,7 +505,7 @@
         <button
           (click)="placeBet()"
           [attr.disabled]="isBetDisabled() ? true : null"
-          class="w-full h-14 max-lg:h-11 rounded-xl font-black text-base tracking-wider transition-all active:translate-y-[2px] relative overflow-hidden"
+          class="v-main w-full h-14 max-lg:h-11 rounded-xl font-black text-base tracking-wider transition-all active:translate-y-[2px] relative overflow-hidden"
           [style]="
             betLocked
               ? 'background:linear-gradient(180deg,#1a7a40 0%,#0d5528 60%,#083318 100%);box-shadow:0 3px 0 #062215;color:rgba(255,255,255,0.55);pointer-events:none;cursor:not-allowed;opacity:0.7;'
@@ -562,8 +562,8 @@
           *ngIf="roundPhase === 'betting'"
           class="rounded-2xl overflow-hidden relative"
           style="
-            background: rgba(10, 16, 48, 0.72);
-            border: 1px solid rgba(80, 120, 220, 0.28);
+            background: rgba(31, 4, 9, 0.72);
+            border: 1px solid rgba(219, 185, 179, 0.28);
           "
         >
           <!-- Content row -->
@@ -572,12 +572,12 @@
             <div
               class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
               style="
-                background: rgba(80, 120, 220, 0.18);
-                border: 1px solid rgba(100, 140, 255, 0.25);
+                background: rgba(153, 17, 42, 0.18);
+                border: 1px solid rgba(219, 185, 179, 0.25);
               "
             >
               <svg
-                class="w-4 h-4 text-blue-200"
+                class="w-4 h-4 text-slate-100"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -595,19 +595,19 @@
                 style="
                   font-size: clamp(1.4rem, 4vw, 2rem);
                   color: #ffffff;
-                  text-shadow: 0 0 20px rgba(120, 160, 255, 0.55);
+                  text-shadow: 0 0 20px rgba(219, 185, 179, 0.55);
                 "
               >
                 Rolling In&nbsp;<span
                   style="
-                    color: #fbbf24;
-                    text-shadow: 0 0 14px rgba(251, 191, 36, 0.65);
+                    color: #e1cac7;
+                    text-shadow: 0 0 14px rgba(225, 202, 199, 0.65);
                   "
                   >{{ countdown.toFixed(1) }}s</span
                 >
               </span>
               <p
-                class="text-[10px] text-blue-100/45 mt-0.5 uppercase tracking-widest"
+                class="text-[10px] text-slate-100 mt-0.5 uppercase tracking-widest"
               >
                 Place your bet before time runs out
               </p>
@@ -638,7 +638,7 @@
               </svg>
               <svg
                 *ngIf="!betLocked"
-                class="w-4 h-4 text-blue-300/40"
+                class="w-4 h-4 text-slate-100"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -676,16 +676,16 @@
           *ngIf="roundPhase === 'spinning'"
           class="rounded-2xl px-5 py-4 flex items-center justify-center gap-3"
           style="
-            background: rgba(10, 20, 55, 0.65);
-            border: 1px solid rgba(80, 110, 200, 0.22);
+            background: rgba(35, 5, 10, 0.65);
+            border: 1px solid rgba(219, 185, 179, 0.22);
           "
         >
           <span
-            class="w-5 h-5 rounded-full border-2 border-blue-300/30 border-t-blue-200 animate-spin shrink-0"
+            class="w-5 h-5 rounded-full border-2 border-slate-300/30 border-t-blue-200 animate-spin shrink-0"
           ></span>
           <span
             class="text-xl font-black tracking-wide text-white"
-            style="text-shadow: 0 0 14px rgba(150, 180, 255, 0.4)"
+            style="text-shadow: 0 0 14px rgba(219, 185, 179, 0.4)"
           >
             Rolling...
           </span>
@@ -704,8 +704,8 @@
           style="
             background: linear-gradient(
               135deg,
-              rgba(5, 35, 18, 0.92),
-              rgba(8, 50, 24, 0.88)
+              rgba(22, 3, 6, 0.92),
+              rgba(31, 4, 9, 0.88)
             );
             border: 2px solid rgba(60, 220, 110, 0.55);
             box-shadow:
@@ -720,9 +720,9 @@
               background: linear-gradient(
                 90deg,
                 transparent,
-                #44ff88 30%,
-                #aaffcc 50%,
-                #44ff88 70%,
+                #9d112b 30%,
+                #ab132f 50%,
+                #9d112b 70%,
                 transparent
               );
             "
@@ -753,9 +753,9 @@
               background: linear-gradient(
                 90deg,
                 transparent,
-                #44ff88 30%,
-                #aaffcc 50%,
-                #44ff88 70%,
+                #9d112b 30%,
+                #ab132f 50%,
+                #9d112b 70%,
                 transparent
               );
             "
@@ -767,7 +767,7 @@
           *ngIf="roundPhase === 'result' && resultType === 'lose'"
           class="rounded-2xl px-5 py-4 flex items-center justify-center gap-3"
           style="
-            background: rgba(40, 8, 8, 0.78);
+            background: rgba(38, 5, 11, 0.78);
             border: 1px solid rgba(210, 50, 50, 0.42);
             box-shadow: 0 0 24px rgba(190, 40, 40, 0.2);
           "
@@ -786,11 +786,11 @@
           *ngIf="roundPhase === 'result' && resultType === 'neutral'"
           class="rounded-2xl px-5 py-4 flex items-center justify-center gap-3"
           style="
-            background: rgba(12, 20, 55, 0.6);
-            border: 1px solid rgba(80, 110, 200, 0.22);
+            background: rgba(36, 5, 10, 0.6);
+            border: 1px solid rgba(219, 185, 179, 0.22);
           "
         >
-          <span class="text-xl font-black text-blue-100/70">{{
+          <span class="text-xl font-black text-slate-100">{{
             resultMessage
           }}</span>
         </div>
@@ -799,11 +799,11 @@
         <div
           class="relative rounded-2xl overflow-hidden"
           style="
-            background: rgba(8, 14, 38, 0.88);
-            border: 1px solid rgba(70, 100, 200, 0.28);
+            background: rgba(25, 4, 7, 0.88);
+            border: 1px solid rgba(219, 185, 179, 0.28);
             box-shadow:
-              inset 0 0 50px rgba(0, 0, 50, 0.55),
-              0 20px 60px rgba(0, 0, 28, 0.45);
+              inset 0 0 50px rgba(27, 4, 8, 0.55),
+              0 20px 60px rgba(16, 2, 4, 0.45);
           "
         >
           <!-- Top glow strip -->
@@ -813,8 +813,8 @@
               background: linear-gradient(
                 90deg,
                 transparent 0%,
-                rgba(100, 150, 255, 0.5) 30%,
-                rgba(100, 150, 255, 0.5) 70%,
+                rgba(161, 18, 44, 0.5) 30%,
+                rgba(161, 18, 44, 0.5) 70%,
                 transparent 100%
               );
             "
@@ -833,8 +833,8 @@
               background: linear-gradient(
                 90deg,
                 transparent 0%,
-                rgba(100, 150, 255, 0.4) 30%,
-                rgba(100, 150, 255, 0.4) 70%,
+                rgba(161, 18, 44, 0.4) 30%,
+                rgba(161, 18, 44, 0.4) 70%,
                 transparent 100%
               );
             "
@@ -876,13 +876,13 @@
         <div
           class="rounded-2xl p-4 max-lg:p-2"
           style="
-            background: rgba(10, 16, 44, 0.6);
-            border: 1px solid rgba(70, 100, 200, 0.2);
-            box-shadow: inset 0 0 30px rgba(0, 0, 40, 0.3);
+            background: rgba(29, 4, 8, 0.6);
+            border: 1px solid rgba(219, 185, 179, 0.2);
+            box-shadow: inset 0 0 30px rgba(22, 3, 6, 0.3);
           "
         >
           <h3
-            class="text-[10px] font-black tracking-widest text-blue-100/48 uppercase mb-3 max-lg:mb-1"
+            class="text-[10px] font-black tracking-widest text-slate-100 uppercase mb-3 max-lg:mb-1"
           >
             Previous Rolls
           </h3>
@@ -890,7 +890,7 @@
           <div class="flex flex-wrap gap-1.5 max-lg:max-h-[3.5rem] max-lg:overflow-hidden">
             <div
               *ngIf="rolls.length === 0"
-              class="text-xs italic text-blue-100/30"
+              class="text-xs italic text-slate-100"
             >
               No rolls yet — place your first bet!
             </div>
@@ -915,12 +915,12 @@
         <div
           class="rounded-2xl p-4 max-lg:hidden"
           style="
-            background: rgba(10, 16, 44, 0.5);
-            border: 1px solid rgba(70, 100, 200, 0.18);
+            background: rgba(29, 4, 8, 0.5);
+            border: 1px solid rgba(219, 185, 179, 0.18);
           "
         >
           <h3
-            class="text-[10px] font-black tracking-widest text-blue-100/48 uppercase mb-3"
+            class="text-[10px] font-black tracking-widest text-slate-100 uppercase mb-3"
           >
             Payouts
           </h3>
@@ -961,7 +961,7 @@
               >
                 {{ COLOR_META[c].label }}
               </span>
-              <span class="text-[10px] text-blue-100/40">
+              <span class="text-[10px] text-slate-100">
                 {{ c === "green" ? "1 / 15" : "7 / 15" }} chance
               </span>
             </div>

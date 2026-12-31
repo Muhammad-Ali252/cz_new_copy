@@ -112,7 +112,7 @@
             <div class="flex justify-center">
               <span
                 class="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono min-w-[54px] shadow-sm"
-                [ngClass]="item.won ? 'bg-emerald-600 text-white border border-emerald-400/40' : 'bg-red-600 text-white border border-red-400/40'"
+                [ngClass]="item.won ? 'bg-cyan-600 text-white border border-slate-300/40' : 'bg-red-600 text-white border border-red-400/40'"
               >
                 {{ item.profit > 0 ? '+' + item.profit.toFixed(2) : item.profit.toFixed(2) }}
               </span>
@@ -208,10 +208,10 @@
         @if (lastResult() && !isRolling()) {
           <div
             class="absolute top-1 animate-bounce-short z-30 px-5 py-1.5 rounded-full font-extrabold text-sm sm:text-base flex items-center gap-2 shadow-2xl border"
-            [ngClass]="lastResult()!.won ? 'bg-emerald-600/90 text-white border-emerald-300' : 'bg-red-600/90 text-white border-red-300'"
+            [ngClass]="lastResult()!.won ? 'bg-cyan-600/90 text-white border-slate-300/40' : 'bg-red-600/90 text-white border-red-300'"
           >
             <span>{{ lastResult()!.won ? '🎉 YOU WON!' : 'TRY AGAIN' }}</span>
-            <span class="font-mono text-amber-200">{{ lastResult()!.text }}</span>
+            <span class="font-mono text-slate-200">{{ lastResult()!.text }}</span>
             <span class="text-xs opacity-80">(Sum: {{ lastResult()!.sum }})</span>
           </div>
         }
@@ -441,7 +441,7 @@
             (click)="isAutoPlaying() ? stopAutoPlay() : showAutoModal.set(true)"
             [disabled]="isRolling() && !isAutoPlaying()"
             class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-200 border active:scale-95"
-            [ngClass]="isAutoPlaying() ? 'bg-amber-500 text-black border-amber-300 ring-2 ring-amber-400 animate-spin-slow' : 'bg-black/50 text-gray-300 border-white/20 hover:border-white/40 hover:text-white'"
+            [ngClass]="isAutoPlaying() ? 'bg-cyan-500 text-white border-slate-300/40 ring-2 ring-slate-300/40 animate-spin-slow' : 'bg-black/50 text-gray-300 border-white/20 hover:border-white/40 hover:text-white'"
             title="Auto-Play Rounds"
           >
             <span class="text-sm font-extrabold tracking-tighter">A</span>
@@ -460,7 +460,7 @@
             (click)="openRisk()"
             [disabled]="!riskActive() || isRolling()"
             class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-200 border active:scale-95"
-            [ngClass]="riskActive() ? 'bg-orange-600/90 text-white border-orange-400 ring-2 ring-orange-500 animate-pulse cursor-pointer shadow-lg shadow-orange-500/50' : 'bg-black/40 text-gray-600 border-white/10 opacity-50 cursor-not-allowed'"
+            [ngClass]="riskActive() ? 'bg-cyan-600/90 text-white border-slate-300/40 ring-2 ring-slate-300/40 animate-pulse cursor-pointer shadow-lg shadow-cyan-600/50' : 'bg-black/40 text-gray-600 border-white/10 opacity-50 cursor-not-allowed'"
             title="Risk / Double Winnings"
           >
             <!-- Flame Icon -->
@@ -477,7 +477,7 @@
             (click)="takeWinnings()"
             [disabled]="!riskActive() || isRolling()"
             class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-200 border active:scale-95"
-            [ngClass]="riskActive() ? 'bg-emerald-600 text-white border-emerald-400 ring-2 ring-emerald-500 cursor-pointer shadow-lg shadow-emerald-500/50' : 'bg-black/40 text-gray-600 border-white/10 opacity-50 cursor-not-allowed'"
+            [ngClass]="riskActive() ? 'bg-cyan-600 text-white border-slate-300/40 ring-2 ring-slate-300/40 cursor-pointer shadow-lg shadow-cyan-600/50' : 'bg-black/40 text-gray-600 border-white/10 opacity-50 cursor-not-allowed'"
             title="Take Winnings"
           >
             <!-- Money Bag Icon -->
@@ -493,7 +493,7 @@
           <button
             (click)="roll()"
             [disabled]="isRolling()"
-            class="roll-main-btn w-13 h-13 sm:w-15 sm:h-15 rounded-full flex items-center justify-center text-white border-2 border-emerald-300 shadow-xl active:scale-95 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+            class="roll-main-btn w-13 h-13 sm:w-15 sm:h-15 rounded-full flex items-center justify-center text-white border-2 border-slate-300/40 shadow-xl active:scale-95 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
             [ngClass]="{ 'animate-spin-fast': isRolling() }"
             title="Roll the Dice!"
           >
@@ -582,7 +582,7 @@
               <div class="flex justify-center">
                 <span
                   class="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono"
-                  [ngClass]="item.won ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'"
+                  [ngClass]="item.won ? 'bg-cyan-600 text-white' : 'bg-red-600 text-white'"
                 >
                   {{ item.profit > 0 ? '+' + item.profit.toFixed(2) : item.profit.toFixed(2) }}
                 </span>
@@ -614,7 +614,7 @@
           </p>
 
           <div class="bg-black/40 p-3 rounded-lg border border-white/10 space-y-1.5">
-            <h4 class="font-bold text-amber-400">How to Play:</h4>
+            <h4 class="font-bold text-slate-200">How to Play:</h4>
             <ul class="list-disc list-inside space-y-1 text-gray-300">
               <li>Select your bet amount using the bottom control panel.</li>
               <li>Choose your game mode: <span class="text-white font-bold">OVER</span> or <span class="text-white font-bold">UNDER</span>.</li>
@@ -625,15 +625,15 @@
           </div>
 
           <div class="bg-black/40 p-3 rounded-lg border border-white/10">
-            <h4 class="font-bold text-amber-400 mb-1">Risk Feature:</h4>
-            <p>After any winning roll, click the <strong class="text-orange-400">RISK</strong> button to gamble your winnings on a 50/50 card guess to double your prize, or press <strong class="text-emerald-400">TAKE</strong> to collect!</p>
+            <h4 class="font-bold text-slate-200 mb-1">Risk Feature:</h4>
+            <p>After any winning roll, click the <strong class="text-slate-200">RISK</strong> button to gamble your winnings on a 50/50 card guess to double your prize, or press <strong class="text-emerald-400">TAKE</strong> to collect!</p>
           </div>
         </div>
 
         <div class="mt-6 flex justify-end">
           <button
             (click)="showRulesModal.set(false)"
-            class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold text-white transition-colors"
+            class="px-5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 font-bold text-white transition-colors"
           >
             Got it!
           </button>
@@ -662,7 +662,7 @@
               <button
                 (click)="selectedAutoRounds.set(count)"
                 class="py-2 rounded-lg font-bold text-sm transition-all border"
-                [ngClass]="selectedAutoRounds() === count ? 'bg-amber-500 text-black border-amber-300 font-extrabold' : 'bg-black/40 text-white border-white/15 hover:bg-white/10'"
+                [ngClass]="selectedAutoRounds() === count ? 'bg-cyan-500 text-white border-slate-300/40 font-extrabold' : 'bg-black/40 text-white border-white/15 hover:bg-white/10'"
               >
                 {{ count }}
               </button>
@@ -679,7 +679,7 @@
           </button>
           <button
             (click)="startAutoPlay()"
-            class="flex-1 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 font-bold text-black transition-colors"
+            class="flex-1 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-500 font-bold text-white transition-colors"
           >
             Start Auto
           </button>
@@ -691,15 +691,15 @@
   <!-- MODAL: RISK / GAMBLE FEATURE -->
   @if (showRiskModal()) {
     <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-      <div class="bg-gray-900 border border-orange-500/40 rounded-2xl p-6 w-full max-w-sm shadow-2xl flex flex-col items-center text-center">
-        <h3 class="text-lg font-extrabold text-orange-400 flex items-center gap-1.5">
+      <div class="bg-gray-900 border border-slate-300/40 rounded-2xl p-6 w-full max-w-sm shadow-2xl flex flex-col items-center text-center">
+        <h3 class="text-lg font-extrabold text-slate-200 flex items-center gap-1.5">
           <span>🔥</span> RISK GAME <span>🔥</span>
         </h3>
         <p class="text-xs text-gray-400 mt-1">Guess the card color to double your current win!</p>
 
         <div class="my-5 bg-black/50 p-4 rounded-xl border border-white/10 w-full">
           <span class="text-xs text-gray-400">Current Gambled Win:</span>
-          <div class="text-2xl font-black text-amber-300 font-mono mt-0.5">
+          <div class="text-2xl font-black text-slate-200 font-mono mt-0.5">
             {{ riskWinAmount().toFixed(2) }}
           </div>
           <span class="text-[11px] text-emerald-400 font-semibold">Potential Payout: {{ (riskWinAmount() * 2).toFixed(2) }}</span>
@@ -722,7 +722,7 @@
 
         <button
           (click)="takeWinnings()"
-          class="mt-5 w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold text-white transition-colors"
+          class="mt-5 w-full py-2.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 font-bold text-white transition-colors"
         >
           Take {{ riskWinAmount().toFixed(2) }} & Exit
         </button>

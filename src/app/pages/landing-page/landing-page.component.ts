@@ -152,13 +152,8 @@ export class LandingPageComponent implements OnInit {
   }
 
   scrollTo(id: string) {
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -20;
-      const y =
-        element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
+    // the page scrolls inside body, so window.scrollTo does nothing here
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   addInteractionListeners() {

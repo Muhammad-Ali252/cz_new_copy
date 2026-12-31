@@ -1,3 +1,4 @@
+import { AuthArtComponent } from '../../components/auth-art/auth-art.component';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import {
   FormBuilder,
@@ -17,7 +18,7 @@ import { MusicService } from '../../Services/music.service';
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterModule, CommonModule, LoaderComponent],
+  imports: [AuthArtComponent, ReactiveFormsModule, RouterModule, CommonModule, LoaderComponent],
   templateUrl: './forgot-password.component.html',
   styleUrls: ['./forgot-password.component.scss'],
 })

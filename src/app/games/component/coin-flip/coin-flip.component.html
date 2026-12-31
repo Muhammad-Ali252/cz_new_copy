@@ -1,11 +1,11 @@
 <!-- coin-flip.component.html -->
-<div class="game-wrapper h-screen h-dvh max-h-screen max-h-dvh overflow-hidden bg-black relative flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+<div class="game-wrapper h-screen h-dvh max-h-screen max-h-dvh overflow-hidden bg-[#1d0308] relative flex flex-col justify-between selection:bg-cyan-500 selection:text-white">
   
   <!-- Ambient background accent -->
-  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-72 bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-72 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none"></div>
 
   <!-- Header -->
-  <div class="game-header border-b border-white/10 bg-zinc-950/80 backdrop-blur-md px-4 py-3 flex items-center justify-between flex-shrink-0 z-50">
+  <div class="game-header border-b border-white/10 bg-slate-950/80 backdrop-blur-md px-4 py-3 flex items-center justify-between flex-shrink-0 z-50">
     <button class="btn-back flex items-center gap-1.5 bg-white/5 border border-white/10 text-slate-300 hover:text-white px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95" (click)="goBack()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
         <polyline points="15 18 9 12 15 6"/>
@@ -13,7 +13,7 @@
       Lobby
     </button>
     
-    <div class="game-title flex items-center gap-2 text-base font-black uppercase tracking-wider bg-gradient-to-r from-cyan-300 via-blue-400 to-indigo-500 bg-clip-text text-transparent drop-shadow-[0_2px_6px_rgba(6,182,212,0.3)]">
+    <div class="game-title flex items-center gap-2 text-base font-black uppercase tracking-wider bg-gradient-to-r from-slate-50 via-slate-100 to-slate-200 bg-clip-text text-transparent drop-shadow-[0_2px_6px_rgba(219,185,179,0.3)]">
       <span>Toss</span>
     </div>
     
@@ -22,8 +22,8 @@
   </div>
 
   <!-- History Strip -->
-  <div class="history-strip flex items-center gap-3 px-4 py-1.5 bg-zinc-950 border-b border-white/5 flex-shrink-0" *ngIf="rolls.length > 0">
-    <span class="history-label text-[10px] font-black text-zinc-500 uppercase tracking-widest">History</span>
+  <div class="history-strip flex items-center gap-3 px-4 py-1.5 bg-slate-950 border-b border-white/5 flex-shrink-0" *ngIf="rolls.length > 0">
+    <span class="history-label text-[10px] font-black text-slate-500 uppercase tracking-widest">History</span>
     <div class="history-chips flex gap-2 overflow-x-auto py-0.5 mask-linear-edge">
       <div *ngFor="let r of rolls.slice(0, 20); trackBy: trackByIndex" class="history-chip" [class.chip-heads]="r.side === 'heads'" [class.chip-tails]="r.side === 'tails'">
         {{ r.side === 'heads' ? 'H' : 'T' }}
@@ -35,7 +35,7 @@
   <div class="game-area grid grid-cols-1 md:grid-cols-2 gap-4 p-4 items-stretch flex-1 min-h-0 overflow-hidden">
 
     <!-- Left Box: Interactive Coin Arena -->
-    <div class="coin-stage relative flex flex-col items-center justify-between rounded-2xl bg-gradient-to-b from-zinc-900/60 to-black border border-white/5 p-4 shadow-2xl min-h-0 overflow-visible">
+    <div class="coin-stage relative flex flex-col items-center justify-between rounded-2xl bg-gradient-to-b from-slate-900/60 to-black border border-white/5 p-4 shadow-2xl min-h-0 overflow-visible">
       
       <!-- Status Box banner -->
       <div class="status-banner w-full max-w-xs text-center py-2 px-3 rounded-xl border font-bold backdrop-blur-sm z-10 flex-shrink-0" 
@@ -43,7 +43,7 @@
            [class.status-lose]="resultType === 'lose'">
         <div class="status-text uppercase tracking-widest text-[11px] mb-1">{{ resultMessage || 'Place your bets' }}</div>
         <div class="countdown-bar h-[3px] bg-white/10 rounded-full overflow-hidden" *ngIf="roundPhase === 'betting'">
-          <div class="countdown-fill h-full bg-gradient-to-r from-cyan-400 to-blue-500" [style.width.%]="countdownFraction * 100"></div>
+          <div class="countdown-fill h-full bg-gradient-to-r from-cyan-500 to-cyan-600" [style.width.%]="countdownFraction * 100"></div>
         </div>
       </div>
 
@@ -81,36 +81,36 @@
     </div>
 
     <!-- Right Box: Controls Interface Dashboard Container -->
-    <div class="controls-panel flex flex-col justify-center gap-3.5 bg-zinc-950/40 border border-white/5 p-4 rounded-2xl backdrop-blur-xl min-h-0 overflow-y-auto">
+    <div class="controls-panel flex flex-col justify-center gap-3.5 bg-slate-950/40 border border-white/5 p-4 rounded-2xl backdrop-blur-xl min-h-0 overflow-y-auto">
 
       <!-- Betting Side Selectors -->
       <div class="flex flex-col gap-1.5">
-        <div class="section-label text-[10px] font-black text-zinc-400 uppercase tracking-widest">Prediction</div>
+        <div class="section-label text-[10px] font-black text-slate-400 uppercase tracking-widest">Prediction</div>
         <div class="side-selector grid grid-cols-2 gap-3">
           <button class="side-btn side-heads group relative" [class.active]="selectedSide === 'heads'" [disabled]="isBetDisabled()" (click)="selectSide('heads')">
             <span class="side-btn-icon">H</span>
             <span class="side-btn-text text-xs uppercase font-black tracking-wide">Heads</span>
-            <span class="side-btn-mult text-[10px] bg-black/40 px-2 py-0.5 rounded-full text-cyan-400 border border-cyan-400/20 font-bold">2.00x</span>
+            <span class="side-btn-mult text-[10px] bg-black/40 px-2 py-0.5 rounded-full text-slate-200 border border-slate-300/20 font-bold">2.00x</span>
           </button>
           
           <button class="side-btn side-tails group relative" [class.active]="selectedSide === 'tails'" [disabled]="isBetDisabled()" (click)="selectSide('tails')">
             <span class="side-btn-icon">T</span>
             <span class="side-btn-text text-xs uppercase font-black tracking-wide">Tails</span>
-            <span class="side-btn-mult text-[10px] bg-black/40 px-2 py-0.5 rounded-full text-fuchsia-400 border border-fuchsia-400/20 font-bold">2.00x</span>
+            <span class="side-btn-mult text-[10px] bg-black/40 px-2 py-0.5 rounded-full text-slate-200 border border-slate-300/20 font-bold">2.00x</span>
           </button>
         </div>
       </div>
 
       <!-- Input Value Controls -->
       <div class="flex flex-col gap-1.5">
-        <div class="section-label text-[10px] font-black text-zinc-400 uppercase tracking-widest">Wager Size</div>
+        <div class="section-label text-[10px] font-black text-slate-400 uppercase tracking-widest">Wager Size</div>
         <div class="bet-input-row flex items-center gap-2 bg-black border border-white/10 rounded-xl p-1 shadow-inner">
-          <button class="adj-btn text-xs font-black text-zinc-400 hover:text-white w-9 h-9 transition-all" [disabled]="isBetDisabled()" (click)="setMinus()">−</button>
+          <button class="adj-btn text-xs font-black text-slate-400 hover:text-white w-9 h-9 transition-all" [disabled]="isBetDisabled()" (click)="setMinus()">−</button>
           <app-bet-half-double kind="half" [disabled]="isBetDisabled()" (pressed)="halveBet()"></app-bet-half-double>
           <div class="relative flex-1">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 font-bold text-sm">$</span>
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-sm">$</span>
             <input
-              class="bet-input w-full bg-transparent text-center text-base font-black text-white placeholder-zinc-700 outline-none border-none p-0"
+              class="bet-input w-full bg-transparent text-center text-base font-black text-white placeholder-slate-700 outline-none border-none p-0"
               type="number"
               [attr.min]="limits.minBet"
               [attr.step]="limits.minBet < 1 ? limits.minBet : 1"
@@ -122,13 +122,13 @@
             />
           </div>
           <app-bet-half-double kind="double" [disabled]="isBetDisabled()" (pressed)="doubleBet()"></app-bet-half-double>
-          <button class="adj-btn text-xs font-black text-zinc-400 hover:text-white w-9 h-9 transition-all" [disabled]="isBetDisabled()" (click)="setPlus()">+</button>
+          <button class="adj-btn text-xs font-black text-slate-400 hover:text-white w-9 h-9 transition-all" [disabled]="isBetDisabled()" (click)="setPlus()">+</button>
         </div>
       </div>
 
       <!-- Quick Amount Increments -->
       <div class="preset-row grid grid-cols-4 gap-1.5">
-        <button *ngFor="let v of presets; trackBy: trackByIndex" class="preset-btn py-1.5 text-[11px] font-bold text-zinc-400 bg-zinc-900 border border-white/5 rounded-lg hover:text-white transition-all" [disabled]="isBetDisabled()" (click)="setPreset(v)">
+        <button *ngFor="let v of presets; trackBy: trackByIndex" class="preset-btn py-1.5 text-[11px] font-bold text-slate-400 bg-slate-900 border border-white/5 rounded-lg hover:text-white transition-all" [disabled]="isBetDisabled()" (click)="setPreset(v)">
           +${{ v }}
         </button>
       </div>

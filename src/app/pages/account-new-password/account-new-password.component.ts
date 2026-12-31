@@ -1,3 +1,4 @@
+import { AuthArtComponent } from '../../components/auth-art/auth-art.component';
 import {
   Component,
   OnInit,
@@ -24,7 +25,7 @@ import { SignUpPopUpComponent } from '../signup/sign-up-pop-up/sign-up-pop-up.co
 @Component({
   selector: 'app-account-new-password',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [AuthArtComponent, CommonModule, ReactiveFormsModule],
   templateUrl: './account-new-password.component.html',
   styleUrls: ['./account-new-password.component.scss'],
 })

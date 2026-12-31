@@ -16,6 +16,7 @@ import { GameWalletPanelComponent } from '../../../shared/game-wallet-panel/game
 import { Router } from '@angular/router';
 import { gameLobbyUrl } from '../../../shared/game-account/game-account.config';
 import { Subject, takeUntil } from 'rxjs';
+import { VaultWinService } from '../../../../Services/vault-win.service';
 
 interface Reward {
   type: 'coins' | 'empty';
@@ -36,6 +37,7 @@ interface ChestState {
   styleUrls: ['./game-new.component.scss']
 })
 export class GameNewComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   private toastr = inject(GameToastService).forGame('treasure');
   private readonly destroy$ = new Subject<void>();
   @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
@@ -295,6 +297,7 @@ export class GameNewComponent implements OnInit, OnDestroy {
 
           if (chest.reward.type === 'coins') {
             this.soundService.playSound('reward');
+            this.vaultWin.celebrate(rewardAmount, this.betAmount);
           } else {
             this.soundService.playSound('lose');
           }

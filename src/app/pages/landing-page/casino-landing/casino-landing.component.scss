@@ -652,17 +652,24 @@ $accent-color: #f3e9e7;
 
 /* ===== Vault offers: pearl band with the backend's bonus values ===== */
 /* the band reaches both edges of the 16px page padding */
-:host { display: block; width: auto; max-width: none; margin: 36px -16px 0; overflow: visible; }
+:host { display: block; width: auto; max-width: none; margin: 36px calc(-1 * var(--v-g)) 0; overflow: visible; }
 .v-offers { display: flex; flex-direction: column; gap: 0; }
-.v-offer { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 30px 20px 28px; }
+.v-offer { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 30px calc(var(--v-g) + 4px) 28px; }
 .v-offer--alt { background: var(--v-garnet); color: #fff; }
 .v-offer__kicker { margin: 0 0 6px; font-weight: 600; }
 .v-offer__text { margin: 0; font: 500 30px/1.12 var(--font-display); font-optical-sizing: none; b { font-weight: inherit; } }
 .v-offer__cta { min-height: 48px; padding: 0 26px; border: 0; border-radius: 24px; background: #5c0a1b; color: #fff; font-weight: 600; }
 .v-offer--alt .v-offer__cta { background: var(--v-pearl); color: var(--v-ink); }
-@media (min-width: 768px) {
-  :host { margin-top: 24px; }
-  .v-offer { flex-direction: row; align-items: center; justify-content: space-between; padding: 44px max(28px, calc(50vw - 620px)); }
+.v-offer--lady { position: relative; }
+.v-offer--lady .v-offer__cta { position: relative; margin-top: 104px; }
+.v-offer__body { position: relative; }
+.v-offer__lady { position: absolute; right: 0; bottom: 0; width: auto; height: 188px; max-width: none; pointer-events: none; }
+@media (min-width: 769px) {
+  :host { margin: 0; }
+  .v-offer--lady .v-offer__cta { margin-top: 0; }
+  .v-offer--lady .v-offer__body { max-width: min(560px, 46%); }
+  .v-offer__lady { right: max(236px, calc(50% - 380px)); height: calc(100% + 56px); max-height: 350px; }
+  .v-offer { flex-direction: row; align-items: center; justify-content: space-between; padding: 54px max(28px, calc(50% - 608px)); }
   .v-offer__body { max-width: 760px; }
   .v-offer__text { font-size: 42px; }
   .v-offer__cta { min-height: 56px; padding: 0 34px; border-radius: 28px; font-size: 17px; white-space: nowrap; }

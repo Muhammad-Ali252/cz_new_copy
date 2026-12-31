@@ -1,3 +1,4 @@
+import { AuthArtComponent } from '../../components/auth-art/auth-art.component';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ApiCallService } from '../../Services/api-call-service.service';
@@ -12,8 +13,7 @@ import { ErrorhandlingService } from '../../Services/error-handling.service';
 @Component({
   selector: 'app-verification-email',
   standalone: true,
-  imports: [
-    CommonModule,
+  imports: [AuthArtComponent, CommonModule,
     FormsModule,
     FontAwesomeModule,
     RouterModule,

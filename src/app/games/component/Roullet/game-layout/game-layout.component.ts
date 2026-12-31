@@ -14,6 +14,7 @@ import { GameWalletPanelComponent } from '../../../shared/game-wallet-panel/game
 import { Router } from '@angular/router';
 import { gameLobbyUrl } from '../../../shared/game-account/game-account.config';
 import { Subject } from 'rxjs';
+import { VaultWinService } from '../../../../Services/vault-win.service';
 
 @Component({
   selector: 'app-game-layout',
@@ -31,6 +32,7 @@ import { Subject } from 'rxjs';
   styleUrls: ['./game-layout.component.scss']
 })
 export class GameLayoutComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   private readonly destroy$ = new Subject<void>();
   gameService = inject(GameService);
   private apiCallService = inject(ApiCallService);
@@ -127,6 +129,7 @@ export class GameLayoutComponent implements OnInit, OnDestroy {
       const result = await this.spinningPromise;
       this.lastSpinResult = result;
       this.showResultPopup = true;
+      this.vaultWin.celebrate(result.totalPayout, result.totalPayout - result.netProfit);
 
       const newBal = this.gameService.balance();
       this.balanceDelta = newBal - this.balanceBeforeSpin;

@@ -31,14 +31,16 @@ import { gameLobbyUrl } from '../game-account/game-account.config';
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 12px 6px 8px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(10, 12, 24, 0.72);
-      backdrop-filter: blur(6px);
+      min-height: 32px;
+      padding: 6px 14px 6px 9px;
+      border-radius: 16px;
+      border: 1px solid var(--v-platinum);
+      background: var(--v-garnet);
+      box-shadow: 0 0 0 2px rgba(29, 3, 8, 0.8), 0 6px 14px rgba(0, 0, 0, 0.45);
       color: #fff;
-      font-size: 12px;
-      font-weight: 700;
+      font-family: var(--font-family);
+      font-size: 13px;
+      font-weight: 600;
       line-height: 1;
       white-space: nowrap;
       cursor: pointer;
@@ -53,7 +55,7 @@ import { gameLobbyUrl } from '../game-account/game-account.config';
       .game-back-btn.inline { padding: 7px 8px; margin-right: 6px; }
       .game-back-btn.inline .lbl { display: none; }
     }
-    .game-back-btn:hover { background: rgba(30, 34, 60, 0.85); }
+    .game-back-btn:hover { background: var(--v-garnet-lit); }
     .game-back-btn:active { transform: translateY(1px); }
   `],
 })

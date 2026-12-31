@@ -6,6 +6,7 @@ import { GameBackButtonComponent } from '../../shared/game-back-button/game-back
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
 import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 const GAME_CODE = 'HEXAKENO';
 
@@ -119,6 +120,7 @@ function loadBalance() {
   styleUrl: './hexakeno.css',
 })
 export class HexakenoComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
   isLoading = signal(true);
   private readonly destroy$ = new Subject<void>();
@@ -342,6 +344,7 @@ export class HexakenoComponent implements OnInit, OnDestroy {
     this.balance.set(this.pendingBalance);
     this.walletPanel?.refresh();
 
+    this.vaultWin.celebrate(win, stake);
     if (win > 0) {
       this.message.set(`${hits} of ${spots} hit - you win ${this.money(win)}!`);
     } else {

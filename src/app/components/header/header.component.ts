@@ -29,7 +29,9 @@ import { WebSocketService } from '../../Services/web-socket.service';
 import { NotificationsComponent } from '../notifications/notifications.component';
 import { ApiCallService } from '../../Services/api-call-service.service';
 import { LoaderService } from '../../Services/loader-service.service';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, Subscription, takeUntil } from 'rxjs';
+import { CustomerReviewStateService } from '../../Services/customer-review-state.service';
+import { HotGamesService } from '../../Services/hot-games.service';
 import { json } from 'stream/consumers';
 import { UtilsService } from '../../Services/utils.service';
 import { LoaderComponent } from '../loader/loader.component';
@@ -64,6 +66,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
   isMuted: boolean = false;
   private clickListener!: () => void;
   private toastr = inject(ToastrService);
+  private hotGamesService = inject(HotGamesService);
+  private reviewState = inject(CustomerReviewStateService);
+  private menuSubs = new Subscription();
+  hotCount = 0;
+  isReviewBanned = false;
+  goToHotGames(): void {
+    this.hotGamesService.scrollToHotGames();
+  }
   public pwaInstall = inject(PwaInstallService);
   username: string | null = '';
   dots = faEllipsisV;
@@ -130,6 +140,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
     //check the router for dashboard route and landing route
     this.isDashboardRoute();
     this.isLandingRoute();
+    this.menuSubs.add(this.hotGamesService.hotCount$.subscribe((n) => (this.hotCount = n)));
+    this.menuSubs.add(this.reviewState.isBanned$.subscribe((b) => (this.isReviewBanned = b)));
     this.isMuted = this.musicService.isMusicMuted();
     if (this.router.url.startsWith('/VerifyPayment')) {
       this.isNotLoginBtnShown = true;
@@ -257,6 +269,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   bonusWalletAmount: number = 0;
 
   ngOnDestroy() {
+    this.menuSubs.unsubscribe();
     // this.destroy$.next();
     // this.destroy$.complete();
     if (this.clickListener) {
@@ -762,10 +775,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   showRefralModal: boolean = false;
   buttonText = 'Copy link';
-  private readonly baseUrl = 'https://casinoze.com/SignUp?refral=';
+  private readonly baseUrl = "/SignUp?refral=";
   get referralLink(): string {
     const code = localStorage.getItem('code') || '';
-    return `${this.baseUrl}${encodeURIComponent(code)}`;
+    return `${window.location.origin}${this.baseUrl}${encodeURIComponent(code)}`;
   }
   copyToClipboard() {
     navigator.clipboard.writeText(this.referralLink).then(() => {

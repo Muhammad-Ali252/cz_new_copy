@@ -1,6 +1,6 @@
 /* Container - Cyber Terminal Shell */
 .grid-shell {
-  background: linear-gradient(145deg, #0d0e13 0%, #060608 100%);
+  background: linear-gradient(145deg, #150306 0%, #0d0204 100%);
   border: 4px solid #15161d;
   padding: 20px;
   border-radius: 2rem;
@@ -22,7 +22,7 @@
 
 /* 1. Hidden State (The "Floating" 3D Block) */
 .tile--hidden {
-  background: linear-gradient(180deg, #7c0c1f 0%, #15161d 100%);
+  background: linear-gradient(180deg, #7c0c1f 0%, #20050a 100%);
   /* Lower shadow (The side of the button) and Floor shadow */
   box-shadow: 
     0 8px 0 0 #0d0e13,            /* Physical 3D side */
@@ -83,7 +83,7 @@
 }
 
 .grid-tile:hover .core-dot {
-  background: #10b981;
+  background: #8b0f26;
   box-shadow: 0 0 15px #10b981, 0 0 30px rgba(16, 185, 129, 0.5);
   transform: scale(1.8);
 }

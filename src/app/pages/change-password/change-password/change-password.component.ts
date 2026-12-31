@@ -1,3 +1,4 @@
+import { AuthArtComponent } from '../../../components/auth-art/auth-art.component';
 import { CommonModule, Location } from '@angular/common';
 import { Component } from '@angular/core';
 import {
@@ -27,7 +28,7 @@ import { UtilsService } from '../../../Services/utils.service';
   selector: 'app-change-password',
   templateUrl: './change-password.component.html',
   styleUrls: ['./change-password.component.scss'],
-  imports: [ReactiveFormsModule, CommonModule, FontAwesomeModule, RouterLink],
+  imports: [AuthArtComponent, ReactiveFormsModule, CommonModule, FontAwesomeModule, RouterLink],
 })
 export class ChangePasswordComponent {
   eye = faEye;

@@ -1,254 +1,49 @@
-:host {
-  display: block;
-}
-
+/* The game's opening screen: the vault's garnet over the game, a platinum medallion with the
+   game's logo, and one pearl button. */
+:host { display: block; }
 .gls-overlay {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  z-index: 9999999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.5rem;
-  overflow: hidden;
-  user-select: none;
-  /* Semi-transparent + blurred so the real game UI underneath is visible, just blurred out,
-     instead of an opaque background image hiding it entirely. */
-  background: rgba(22, 3, 6, 0.72);
-  -webkit-backdrop-filter: blur(22px) saturate(130%);
-  backdrop-filter: blur(22px) saturate(130%);
+  position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 9999999;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 2rem; overflow: hidden; user-select: none;
+  background: radial-gradient(circle at 50% 44%, rgba(138, 16, 38, 0.5), rgba(29, 3, 8, 0.93) 70%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  backdrop-filter: blur(22px) saturate(120%);
 }
-
-@media (min-width: 640px) {
-  .gls-overlay { padding: 2.5rem; }
-}
-
-.gls-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 380px;
-  height: 380px;
-  background: rgba(245, 158, 11, 0.18);
-  border-radius: 9999px;
-  filter: blur(80px);
-  pointer-events: none;
-}
-
-@media (min-width: 640px) {
-  .gls-glow { width: 560px; height: 560px; }
-}
-
-.gls-spacer {
-  width: 100%;
-  position: relative;
-  z-index: 1;
-}
-
-.gls-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  max-width: 24rem;
-  width: 100%;
-  position: relative;
-  z-index: 1;
-  margin: auto 0;
-}
-
+.gls-glow { display: none; }
+.gls-spacer { width: 100%; }
+.gls-center { position: relative; z-index: 1; width: 100%; max-width: 21rem; margin: auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .gls-logo-box {
-  width: 9rem;
-  height: 9rem;
-  border-radius: 1.5rem;
-  background: rgba(22, 3, 6, 0.8);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 2px solid rgba(245, 158, 11, 0.5);
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9), 0 0 35px rgba(245, 158, 11, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.875rem;
-  margin-bottom: 1.25rem;
+  width: clamp(9.5rem, 26vh, 13rem); aspect-ratio: 1; margin-bottom: 1.75rem; padding: 1.6rem;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: radial-gradient(circle, rgba(29, 3, 8, 0.35), rgba(29, 3, 8, 0.8)), url("/vault/rose.webp") center / cover, #7d1026;
+  background-blend-mode: normal, hard-light;
+  box-shadow: 0 0 0 1px #5d4448, 0 0 0 5px var(--v-platinum), 0 0 0 6px var(--v-platinum-dark), 0 26px 50px rgba(0, 0, 0, 0.6), inset 0 4px 18px rgba(0, 0, 0, 0.6);
 }
-
-@media (min-width: 640px) {
-  .gls-logo-box { width: 11rem; height: 11rem; }
-}
-
-.gls-logo-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 20px rgba(245, 158, 11, 0.7));
-}
-
-.gls-title {
-  font-weight: 900;
-  letter-spacing: 0;
-  text-transform: none;
-  font-size: 2.25rem;
-  background: linear-gradient(90deg, #fef3c7, #fcd34d, #f59e0b);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 1));
-}
-
-@media (min-width: 640px) {
-  .gls-title { font-size: 3rem; }
-}
-
-.gls-tagline {
-  font-size: 0.7rem;
-  font-family: ui-monospace, monospace;
-  letter-spacing: 0;
-  color: #34d399;
-  text-transform: none;
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-  font-weight: 700;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.9));
-}
-
-.gls-progress-wrap {
-  width: 100%;
-}
-
-.gls-progress-track {
-  width: 100%;
-  background: rgba(22, 3, 6, 0.9);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(79, 30, 40, 0.8);
-  border-radius: 9999px;
-  height: 0.875rem;
-  padding: 0.125rem;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  overflow: hidden;
-}
-
-.gls-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #f59e0b, #fbbf24, #34d399);
-  border-radius: 9999px;
-  transition: width 150ms ease-out;
-  box-shadow: 0 0 15px rgba(245, 158, 11, 0.9);
-}
-
-.gls-progress-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-top: 0.5rem;
-  padding: 0 0.25rem;
-  font-family: ui-monospace, monospace;
-  font-size: 0.75rem;
-}
-
-.gls-progress-label {
-  color: #decfce;
-  letter-spacing: 0;
-  font-weight: 600;
-}
-
-.gls-progress-pct {
-  color: #fbbf24;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-.gls-cta-wrap {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.625rem;
-}
-
+.gls-logo-img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55)); }
+.gls-title { margin: 0; color: #fff; font-family: var(--font-display); font-optical-sizing: none; font-size: clamp(2.25rem, 9vw, 3.25rem); font-weight: 500; line-height: 1.05; }
+.gls-tagline { margin: 0.6rem 0 1.75rem; color: var(--v-muted); font-size: 1rem; }
+.gls-progress-wrap { width: 100%; }
+.gls-progress-track { width: 100%; height: 0.5rem; overflow: hidden; border-radius: 0.25rem; background: rgba(19, 2, 5, 0.8); box-shadow: 0 0 0 1px var(--v-edge); }
+.gls-progress-fill { height: 100%; background: var(--v-pearl); transition: width 150ms ease-out; }
+.gls-progress-row { display: flex; justify-content: space-between; margin-top: 0.6rem; color: var(--v-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.gls-cta-wrap { width: 100%; }
 .gls-cta-btn {
-  width: 100%;
-  max-width: 16rem;
-  padding: 0.875rem 1.5rem;
-  border-radius: 0.75rem;
-  font-weight: 900;
-  color: #160306;
-  font-size: 1.125rem;
-  letter-spacing: 0;
-  text-transform: none;
-  background: linear-gradient(90deg, #fbbf24, #fcd34d, #f59e0b);
-  box-shadow: 0 0 40px rgba(245, 158, 11, 0.85);
-  border: 2px solid #fde68a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  transition: transform 150ms;
+  width: 100%; min-height: 3.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border: 0; border-radius: 1.75rem; color: var(--v-ink); font-size: 1.0625rem; font-weight: 600; cursor: pointer;
+  background: linear-gradient(120deg, rgba(247, 240, 238, 0.95), rgba(232, 219, 219, 0.8)), url("/vault/wave.webp") center / 420px, #e6d8d8;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 #fff;
 }
-
-.gls-cta-btn:active {
-  transform: scale(0.95);
-}
-
-.gls-cta-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: currentColor;
-}
-
-.gls-footer {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  padding-bottom: 0.5rem;
-  position: relative;
-  z-index: 1;
-}
-
-.gls-footer-pill {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.375rem 1rem;
-  border-radius: 9999px;
-  background: rgba(22, 3, 6, 0.9);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(79, 30, 40, 0.8);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-}
-
-.gls-footer-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 9999px;
-  background: #34d399;
-  animation: gls-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-.gls-footer-text {
-  font-size: 0.625rem;
-  font-family: ui-monospace, monospace;
-  letter-spacing: 0;
-  text-transform: none;
-  color: #decfce;
-}
-
-.gls-footer-brand {
-  color: #fbbf24;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-@keyframes gls-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+.gls-cta-btn:active { transform: translateY(1px); }
+.gls-cta-btn:focus-visible { outline: 3px solid var(--v-pearl); outline-offset: 4px; }
+.gls-cta-icon { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+.gls-footer { position: relative; z-index: 1; width: 100%; display: flex; justify-content: center; }
+.gls-footer-pill { display: flex; align-items: center; gap: 0.5rem; color: var(--v-muted); font-size: 0.8125rem; }
+.gls-footer-dot { display: none; }
+.gls-footer-brand { color: #fff; font-weight: 600; }
+@media (max-height: 480px) {
+  .gls-overlay { padding: 0.9rem; }
+  .gls-logo-box { width: 6rem; padding: 0.9rem; margin-bottom: 0.7rem; }
+  .gls-title { font-size: 1.9rem; }
+  .gls-tagline { margin: 0.3rem 0 0.8rem; font-size: 0.875rem; }
+  .gls-cta-btn { min-height: 2.9rem; }
 }

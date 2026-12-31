@@ -582,7 +582,7 @@
           <div class="result pop-in">
             <div [class]="'result-num c-' + colorOf(lastWin()!)">{{ lastWin() }}</div>
             @if (winAmount() > 0) {
-              <div class="result-txt text-amber-300">WIN {{ fmt(winAmount()) }}</div>
+              <div class="result-txt text-slate-200">WIN {{ fmt(winAmount()) }}</div>
             } @else {
               <div class="result-txt text-white/80">NO WIN</div>
             }
@@ -600,7 +600,7 @@
     <!-- Overlays -->
     @if (banner() > 0) {
       <div class="banner pop-in pointer-events-none">
-        <div class="text-sm tracking-[0.3em] text-amber-200">YOU WIN</div>
+        <div class="text-sm tracking-[0.3em] text-slate-200">YOU WIN</div>
         <div class="text-3xl font-extrabold sm:text-5xl">{{ fmt(banner()) }}</div>
       </div>
     }

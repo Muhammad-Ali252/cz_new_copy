@@ -1,4 +1,4 @@
-import { 
+import { inject, 
   Component, 
   ChangeDetectorRef, 
   NgZone, 
@@ -16,6 +16,7 @@ import { GameBetLimitsService, BetLimits } from '../../../Services/game-bet-limi
 import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
 import { BetHalfDoubleComponent } from '../../shared/bet-half-double/bet-half-double.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 export type SymbolType = 'bar1' | 'bar2' | '7bar' | 'wild' | 'joker';
 
@@ -36,6 +37,7 @@ interface SingleReel {
   styleUrls: ['./joker777.component.scss']
 })
 export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   @ViewChild('reelsContainer') reelsContainerRef!: ElementRef<HTMLDivElement>;
 
   isLoading: boolean = true;
@@ -381,6 +383,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     if (res) {
       if (res.winAmount > 0) {
         this.statusText = `WIN $${res.winAmount.toFixed(2)}`;
+        this.vaultWin.celebrate(res.winAmount, this.bet);
         this.winLineActive = true;
       } else {
         this.statusText = 'GOOD LUCK';

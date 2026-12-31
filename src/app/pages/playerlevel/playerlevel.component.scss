@@ -454,7 +454,7 @@
   > div:first-child { flex-direction: column; } .caps-label { display: none; } }
 .v-level-dial { position: relative; width: min(340px, 86vw); aspect-ratio: 1; display: grid; place-items: center; background: url("/vault/dial.webp") center / contain no-repeat; filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.5));
   &::before { content: ""; position: absolute; inset: 16%; border-radius: 50%; background: conic-gradient(#a30f29 calc(var(--pct, 0) * 1%), rgba(58, 6, 16, 0.28) 0); -webkit-mask: radial-gradient(closest-side, transparent 85%, #000 86%); mask: radial-gradient(closest-side, transparent 85%, #000 86%); }
-  img { width: 39%; } }
+  .v-level-dial__lady { width: 55%; aspect-ratio: 1; padding: 3% 0 0; box-sizing: border-box; object-fit: cover; object-position: 50% 0; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #b3152f, #3a0610 75%); box-shadow: 0 0 0 2px var(--v-platinum), 0 0 0 3px var(--v-platinum-dark); } }
 .status-title { font-size: 44px !important; line-height: 1.05; background: none; color: #fff; -webkit-text-fill-color: currentColor; }
 .status-sub { font-size: 16px; color: var(--v-muted); }
 .status-progress { width: 100%; max-width: 340px; } .xp-pct, .xp-next { font-size: 15px; color: #fff; }

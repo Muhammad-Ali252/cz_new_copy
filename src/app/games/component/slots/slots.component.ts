@@ -10,6 +10,7 @@ import { ErrorhandlingService } from '../../../Services/error-handling.service';
 import { UtilsService } from '../../../Services/utils.service';
 import { GameBetLimitsService, BetLimits } from '../../../Services/game-bet-limits.service';
 import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 // Maps the backend's icon names (see BACCHRATServices.PlaySlots ICONS array) to a symbol we can
 // render without needing new image assets.
@@ -33,6 +34,7 @@ const ICON_SYMBOLS: Record<string, string> = {
   styleUrl: './slots.component.scss',
 })
 export class SlotsComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   private readonly destroy$ = new Subject<void>();
   private api = inject(ApiCallService);
   private err = inject(ErrorhandlingService);
@@ -135,6 +137,7 @@ export class SlotsComponent implements OnInit, OnDestroy {
           this.lastReward = r.data.reward ?? r.data.Reward ?? 0;
           const isWinner = r.data.isWinner ?? r.data.IsWinner ?? false;
           this.resultType = isWinner ? 'win' : 'lose';
+          if (isWinner) this.vaultWin.celebrate(this.lastReward, payload.betAmount);
           this.resultMessage = isWinner ? `You won $${this.lastReward.toFixed(2)}!` : 'Better luck next time!';
           this.walletPanel?.refresh();
         } else {

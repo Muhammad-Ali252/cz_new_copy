@@ -1,5 +1,5 @@
 import { BetHalfDoubleComponent } from '../../shared/bet-half-double/bet-half-double.component';
-import {
+import { inject,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -18,6 +18,7 @@ import { GameEngineApiService } from '../../../Services/game-engine-api.service'
 import { GameBetLimitsService, BetLimits } from '../../../Services/game-bet-limits.service';
 import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 export type BetMode = 'numbers' | 'high_rollers' | 'low_rollers' | 'both_even' | 'both_odd';
 
@@ -177,6 +178,7 @@ const soundManager = new WebAudioSoundManager();
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   @ViewChild('confettiCanvas') confettiCanvasRef!: ElementRef<HTMLCanvasElement>;
 
   // Loader State Signals
@@ -584,6 +586,7 @@ export class App implements OnInit, OnDestroy {
           if (!this.isDevToolsOpen()) {
             if (isWin) {
               soundManager.playWinSound();
+              this.vaultWin.celebrate(payout, wager);
               this.triggerConfetti();
               this.showWinModal.set(true);
             } else {

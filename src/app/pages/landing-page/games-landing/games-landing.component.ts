@@ -1,4 +1,5 @@
-import {
+import { MusicService } from '../../../Services/music.service';
+import { inject,
   Component,
   ViewEncapsulation,
   ElementRef,
@@ -64,6 +65,7 @@ export class GamesLandingComponent implements AfterViewInit {
   dialRot = 0;
   dialDragging = false;
   private dialHeld = false;
+  private music = inject(MusicService);
   private dialMoved = false;
   private dialLast = 0;
   private dialBox = { x: 0, y: 0 };
@@ -86,6 +88,7 @@ export class GamesLandingComponent implements AfterViewInit {
     return `rotate(${a}deg) translateX(14em) rotate(${-a}deg)${i === this.dialIndex ? ' scale(1.08)' : ''}`;
   }
   dialTurn(steps: number): void {
+    if (steps) this.music.playEffect('tick');
     this.dialRot = (Math.round(this.dialRot / this.dialStep) - steps) * this.dialStep;
   }
   dialPick(i: number): void {
@@ -119,7 +122,9 @@ export class GamesLandingComponent implements AfterViewInit {
       (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     }
     this.dialLast += d;
+    const before = this.dialIndex;
     this.dialRot += d;
+    if (this.dialIndex !== before) this.music.playEffect('tick');
   }
   dialUp(): void {
     if (!this.dialHeld) return;

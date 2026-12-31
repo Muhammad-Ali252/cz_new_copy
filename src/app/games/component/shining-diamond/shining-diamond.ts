@@ -8,6 +8,7 @@ import { GameBackButtonComponent } from '../../shared/game-back-button/game-back
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
 import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 const GAME_CODE = 'SHININGDIAMOND';
 
@@ -39,6 +40,7 @@ export interface CellState {
   styleUrl: './shining-diamond.scss',
 })
 export class ShiningDiamondComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
   isLoading = signal(true);
   private readonly destroy$ = new Subject<void>();
@@ -662,6 +664,7 @@ export class ShiningDiamondComponent implements OnInit, OnDestroy {
       this.hasAnyWin.set(true);
       this.lastWin.set(realWin);
       this.winningLines.set(wins);
+      this.vaultWin.celebrate(realWin, this.totalBet);
       this.showWinningLines.set(true);
 
       if (realWin >= this.totalBet * 10) {

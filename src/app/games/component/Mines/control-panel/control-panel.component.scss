@@ -1,16 +1,16 @@
 .control-panel {
 	background:
-		linear-gradient(165deg, rgba(13, 14, 19, 0.76) 0%, rgba(6, 6, 8, 0.82) 100%);
+		linear-gradient(165deg, rgba(21, 3, 6, 0.76) 0%, rgba(13, 2, 4, 0.82) 100%);
 	border: 1px solid rgba(255, 255, 255, 0.13);
-	box-shadow: 0 20px 40px rgba(6, 6, 8, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(94, 234, 212, 0.08);
+	box-shadow: 0 20px 40px rgba(6, 6, 8, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(219, 185, 179, 0.08);
 	backdrop-filter: blur(16px) saturate(140%);
 	-webkit-backdrop-filter: blur(16px) saturate(140%);
 }
 
 .compact-toggle {
-	border: 1px solid rgba(148, 163, 184, 0.45);
-	background: rgba(13, 14, 19, 0.8);
-	color: #e1d6cb;
+	border: 1px solid rgba(219, 185, 179, 0.45);
+	background: rgba(21, 3, 6, 0.8);
+	color: #ebdcda;
 	box-shadow: 0 3px 0 rgba(21, 22, 29, 0.9), 0 8px 16px rgba(6, 6, 8, 0.35);
 	transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -21,19 +21,19 @@
 }
 
 .option-grid {
-	background: rgba(6, 6, 8, 0.55);
+	background: rgba(13, 2, 4, 0.55);
 	border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .mine-chip {
-	background: linear-gradient(135deg, rgba(118, 12, 29, 0.6) 0%, rgba(21, 22, 29, 0.5) 100%);
+	background: linear-gradient(135deg, rgba(118, 12, 29, 0.6) 0%, rgba(32, 5, 10, 0.5) 100%);
 	border: 1px solid rgba(94, 234, 212, 0.15);
 	box-shadow: 0 4px 0 #13141b, 0 10px 14px rgba(6, 6, 8, 0.32), inset 0 1px 0 rgba(16, 185, 129, 0.1);
 	transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
 }
 
 .mine-chip--active {
-	background: linear-gradient(180deg, #7e0d20 0%, #181922 100%);
+	background: linear-gradient(180deg, #7e0d20 0%, #25060b 100%);
 	border-color: rgba(255, 255, 255, 0.18);
 	transform: translateY(1px);
 	box-shadow: 0 2px 0 #111218, 0 8px 12px rgba(6, 6, 8, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
@@ -51,7 +51,7 @@
 }
 
 .size-chip {
-	background: linear-gradient(135deg, rgba(21, 22, 29, 0.75) 0%, rgba(13, 14, 19, 0.65) 50%, rgba(6, 6, 8, 0.75) 100%);
+	background: linear-gradient(135deg, rgba(32, 5, 10, 0.75) 0%, rgba(21, 3, 6, 0.65) 50%, rgba(13, 2, 4, 0.75) 100%);
 	border: 1px solid rgba(94, 234, 212, 0.12);
 	box-shadow: 0 5px 0 #13141b, 0 12px 18px rgba(6, 6, 8, 0.42), inset 0 1px 0 rgba(16, 185, 129, 0.08);
 	transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
@@ -76,15 +76,15 @@
 }
 
 .stats-shell {
-	background: linear-gradient(145deg, rgba(13, 14, 19, 0.92), rgba(6, 6, 8, 0.98));
+	background: linear-gradient(145deg, rgba(21, 3, 6, 0.92), rgba(13, 2, 4, 0.98));
 }
 
 .bet-adjuster {
-	background: rgba(6, 6, 8, 0.52);
+	background: rgba(13, 2, 4, 0.52);
 }
 
 .adjust-btn {
-	background: linear-gradient(180deg, #760c1d 0%, #181922 100%);
+	background: linear-gradient(180deg, #760c1d 0%, #25060b 100%);
 	border: 1px solid rgba(255, 255, 255, 0.12);
 	box-shadow: 0 4px 0 #14151c, 0 10px 14px rgba(6, 6, 8, 0.35);
 }
@@ -106,8 +106,8 @@
 }
 
 .cta-btn--place {
-	background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #15803d 100%);
-	box-shadow: 0 5px 0 #047857, 0 12px 26px rgba(34, 197, 94, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+	background: linear-gradient(135deg, #8f1027 0%, #890f25 50%, #510c17 100%);
+	box-shadow: 0 5px 0 #430a13, 0 12px 26px rgba(34, 197, 94, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 	position: relative;
 }
 
@@ -116,18 +116,18 @@
 	position: absolute;
 	inset: 0;
 	border-radius: 0.75rem;
-	background: linear-gradient(180deg, rgba(34, 197, 94, 0.3) 0%, transparent 50%);
+	background: linear-gradient(180deg, rgba(143, 16, 39, 0.3) 0%, transparent 50%);
 	pointer-events: none;
 }
 
 .cta-btn--place:hover:not(:disabled) {
-	background: linear-gradient(135deg, #4ade80 0%, #22c55e 50%, #16a34a 100%);
-	box-shadow: 0 6px 0 #047857, 0 16px 32px rgba(34, 197, 94, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+	background: linear-gradient(135deg, #99112a 0%, #8f1027 50%, #890f25 100%);
+	box-shadow: 0 6px 0 #430a13, 0 16px 32px rgba(34, 197, 94, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .cta-btn--cash {
-	background: linear-gradient(135deg, #facc15 0%, #eab308 50%, #ca8a04 100%);
-	box-shadow: 0 5px 0 #b45309, 0 12px 24px rgba(250, 204, 21, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+	background: linear-gradient(135deg, #e5d4d1 0%, #e4d1ce 50%, #e2cecb 100%);
+	box-shadow: 0 5px 0 #dabebb, 0 12px 24px rgba(224, 200, 197, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 	position: relative;
 }
 
@@ -136,13 +136,13 @@
 	position: absolute;
 	inset: 0;
 	border-radius: 0.75rem;
-	background: linear-gradient(180deg, rgba(250, 204, 21, 0.3) 0%, transparent 50%);
+	background: linear-gradient(180deg, rgba(229, 212, 209, 0.3) 0%, transparent 50%);
 	pointer-events: none;
 }
 
 .cta-btn--cash:hover:not(:disabled) {
-	background: linear-gradient(135deg, #fcd34d 0%, #facc15 50%, #eab308 100%);
-	box-shadow: 0 6px 0 #b45309, 0 16px 30px rgba(250, 204, 21, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+	background: linear-gradient(135deg, #e8d9d7 0%, #e5d4d1 50%, #e4d1ce 100%);
+	box-shadow: 0 6px 0 #dabebb, 0 16px 30px rgba(224, 200, 197, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .cta-btn:active:not(:disabled) {
@@ -151,15 +151,15 @@
 }
 
 .cta-btn--place:active:not(:disabled) {
-	box-shadow: 0 2px 0 #059669, 0 6px 12px rgba(16, 185, 129, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+	box-shadow: 0 2px 0 #540c18, 0 6px 12px rgba(16, 185, 129, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .cta-btn--cash:active:not(:disabled) {
-	box-shadow: 0 2px 0 #d97706, 0 6px 12px rgba(245, 158, 11, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+	box-shadow: 0 2px 0 #ddc2bf, 0 6px 12px rgba(223, 198, 195, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .mini-action-btn {
-	background: linear-gradient(180deg, rgba(21, 22, 29, 0.9), rgba(13, 14, 19, 0.92));
+	background: linear-gradient(180deg, rgba(32, 5, 10, 0.9), rgba(21, 3, 6, 0.92));
 	box-shadow: 0 4px 0 #0d0e12, 0 10px 12px rgba(6, 6, 8, 0.34);
 	transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
 }

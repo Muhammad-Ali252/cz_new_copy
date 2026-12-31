@@ -1,6 +1,6 @@
 ﻿<!-- Mobile Portrait / Tilt Device Guard -->
 @if (isPortrait() && !forceLandscapePreview()) {
-  <div class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#050716] via-[#10072b] to-[#04010d] text-white p-6 text-center select-none overflow-hidden">
+  <div class="v-rotate fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#050716] via-[#10072b] to-[#04010d] text-white p-6 text-center select-none overflow-hidden">
     <div class="absolute -top-20 -left-20 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -17,7 +17,7 @@
     </div>
 
     <h2 class="text-2xl sm:text-3xl font-black tracking-wider text-amber-400 uppercase drop-shadow-[0_2px_10px_rgba(245,158,11,0.6)] mb-2">
-      Rotate Your Device
+      Rotate your device
     </h2>
     <p class="text-base sm:text-lg text-blue-200 font-semibold mb-1">
       Game mobile pe tilt (landscape) karke chalegi!

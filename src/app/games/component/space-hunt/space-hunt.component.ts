@@ -24,6 +24,7 @@ import { GameBetLimitsService, BetLimits } from '../../../Services/game-bet-limi
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
 import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 interface CelebrationParticle {
   x: number;
@@ -48,6 +49,7 @@ interface CelebrationParticle {
   styleUrls: ['./space-hunt.component.scss']
 })
 export class SpaceHuntComponent implements OnInit, AfterViewInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   private toastr = inject(GameToastService).forGame('space-hunt');
 
   private readonly destroy$ = new Subject<void>();
@@ -1084,6 +1086,7 @@ export class SpaceHuntComponent implements OnInit, AfterViewInit, OnDestroy {
           this.roundId = null;
           this.soundService.playCashOut();
           this.lastWinAmount = winPayout;
+          this.vaultWin.celebrate(winPayout, this.selectedBet);
           this.displayWinAmount = 0;
           this.lastWinMultiplier = this.currentMultiplier;
           this.showWinModal = true;

@@ -1,32 +1,32 @@
 /* coin-flip.component.scss */
 
 // ── Neon Theme Accents (For UI) ─────────────────────────────────────────────
-$cyan-light:   #faede0;
-$cyan-base:    #00f2fe;
+$cyan-light:   #eee1e0;
+$cyan-base:    #e0bdb8;
 $cyan-mid:     #ff5f2e;
 $cyan-dark:    #e8173a;
 $cyan-deep:    #111117;
 
-$purple-light: #f3e5f5;
-$purple-base:  #d500f9;
-$purple-mid:   #aa00ff;
-$purple-dark:  #4a00e0;
-$purple-deep:  #1a0033;
+$purple-light: #f7efed;
+$purple-base:  #e0bdb8;
+$purple-mid:   #e0bdb8;
+$purple-dark:  #8e1027;
+$purple-deep:  #1c0408;
 
 // ── 🌟 NEW GOLD SHADES FOR COIN (2 Distinct Variants) ──────────────────────
 // Variant A: Classic Bright Yellow Gold (For Heads)
-$gold-bright-light: #fff5cc;
-$gold-bright-base:  #ffd700; // Pure Gold
-$gold-bright-mid:   #cca300;
-$gold-bright-dark:  #665200;
-$gold-bright-deep:  #332900;
+$gold-bright-light: #eddfde;
+$gold-bright-base:  #dfc6c3; // Pure Gold
+$gold-bright-mid:   #dbc0bd;
+$gold-bright-dark:  #410b14;
+$gold-bright-deep:  #21060a;
 
 // Variant B: Rich Deep Rose Gold / Copper Gold (For Tails)
 $gold-dark-light:   #ffe5db;
-$gold-dark-base:    #b87333; // Copper / Rose Gold base
-$gold-dark-mid:     #8c4f1a;
-$gold-dark-dark:    #592e0b;
-$gold-dark-deep:    #2b1402;
+$gold-dark-base:    #e3d1ce; // Copper / Rose Gold base
+$gold-dark-mid:     #e0cac7;
+$gold-dark-dark:    #400b14;
+$gold-dark-deep:    #1d0509;
 
 
 :host {
@@ -34,7 +34,7 @@ $gold-dark-deep:    #2b1402;
   width: 100%;
   height: 100vh; height: 100dvh;
   height: 100dvh;
-  background-color: #000;
+  background-color: #0d0204;
   overflow: hidden;
 }
 
@@ -214,7 +214,7 @@ $coin-size-mobile: 135px;
 
 // ── Status Banner & Text Visibility Fix ───────────────────────────────────────
 .status-banner {
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(13, 2, 4, 0.6);
   border-color: rgba(255, 255, 255, 0.1);
   box-shadow: inset 0 1px 10px rgba(255, 255, 255, 0.02), 0 10px 25px -5px rgba(0, 0, 0, 0.5);
   border-radius: 12px;
@@ -252,7 +252,7 @@ $coin-size-mobile: 135px;
   letter-spacing: 0.18em;
   margin-bottom: 6px;
   color: $cyan-base; 
-  text-shadow: 0 0 8px rgba(0, 242, 254, 0.6), 0 1px 2px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 0 8px rgba(219, 185, 179, 0.6), 0 1px 2px rgba(0, 0, 0, 0.9);
 }
 
 .side-btn {
@@ -296,10 +296,10 @@ $coin-size-mobile: 135px;
   box-shadow: 0 4px 15px rgba($cyan-dark, 0.3), inset 0 1px 2px rgba(255,255,255,0.4);
 
   &.btn-placed {
-    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    background: linear-gradient(135deg, #8b0f26 0%, #430a13 100%);
     color: #fff;
   }
-  &:disabled { background: #1c1c1e; color: #48484a; border: none; box-shadow: none; }
+  &:disabled { background: #25060b; color: #48484a; border: none; box-shadow: none; }
 }
 
 .mask-linear-edge {

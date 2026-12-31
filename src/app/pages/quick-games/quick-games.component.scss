@@ -249,3 +249,4 @@
 .v-tag--bonus { background: var(--v-pearl); color: var(--v-ink); }
 .v-tag + .v-tag--bonus { margin-left: 0; bottom: auto; top: 14px; }
 @media (min-width: 768px) { .v-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 36px 28px; } .v-game__plaque { height: 230px; } }
+@media (min-width: 560px) and (max-width: 767px) { .v-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

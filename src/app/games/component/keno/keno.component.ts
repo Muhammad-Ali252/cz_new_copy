@@ -13,6 +13,7 @@ import { firstValueFrom, Subject, takeUntil } from 'rxjs';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { gameLobbyUrl } from '../../shared/game-account/game-account.config';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 export type GameStatus = 'idle' | 'drawing' | 'results';
 
@@ -24,6 +25,7 @@ export type GameStatus = 'idle' | 'drawing' | 'results';
   styleUrl: './keno.component.scss'
 })
 export class KenoComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   private readonly destroy$ = new Subject<void>();
   @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
   showResultToast = false;
@@ -227,6 +229,7 @@ export class KenoComponent implements OnInit, OnDestroy {
 
     this.matchedNumberSet = new Set(this.matchedNumbers);
     this.gameStatus = 'results';
+    this.vaultWin.celebrate(this.currentPayout, this.betAmount);
     this.statusMessage = this.currentPayout > 0 ? `WIN: $${this.currentPayout.toFixed(2)}` : `NO MATCH`;
 
     this.resultToastMessage = this.currentPayout > 0 ? `🎉 WIN: $${this.currentPayout.toFixed(2)}` : 'No Match. Try Again!';

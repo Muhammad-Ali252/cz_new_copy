@@ -1,50 +1,13 @@
-<footer *ngIf="!isTreasurePickRoute()" class="landing-footer-bar">
-  <div class="footer-inner">
-    <a
-      class="footer-brand"
-      [routerLink]="isDashboardRoute() ? '/dashboard/home' : '/'"
-    >
-      <div
-        class="w-[90px] sm:w-[129px] flex-shrink-0 flex items-center justify-center"
-      >
-        <img
-          src="Logo/logo-opt.webp"
-          alt="Rush Plays Logo"
-          class="brand__logo-img"
-        />
-      </div>
+<footer *ngIf="!isTreasurePickRoute()" class="v-foot" [class.v-foot--dash]="isDashboardRoute()">
+  <div class="v-foot__inner">
+    <a [routerLink]="isDashboardRoute() ? '/dashboard/home' : '/'" aria-label="Home">
+      <img src="Logo/logo-opt.webp" alt="Embervault" />
     </a>
-
-    <nav class="footer-nav">
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'home'"
-        routerLink="/"
-        (click)="scrollTo('games-section'); activeFooterSection = 'home'"
-      >
-        Home
-      </a>
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'privacy'"
-        (click)="GoToPrivacyPolicy()"
-      >
-        Privacy
-      </a>
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'terms'"
-        (click)="GoToTermsAndConditions()"
-      >
-        Terms
-      </a>
+    <nav aria-label="Legal">
+      <a role="button" (click)="GoToPrivacyPolicy()">Privacy policy</a>
+      <a role="button" (click)="GoToTermsAndConditions()">Terms and conditions</a>
     </nav>
-
-    <div class="footer-right">
-      <span class="footer-copyright">
-        <span class="copyright-dot"></span> © 2026 Embervault
-      </span>
-    </div>
+    <span>© 2026 Embervault</span>
   </div>
 </footer>
 

@@ -6,7 +6,7 @@
     [attr.aria-label]="'Play ' + displayName"
     (click)="onClick()"
     (keydown.enter)="onClick()"
-    [ngStyle]="{ background: cardBackground }"
+    [ngStyle]="{ background: cardBackground, '--game': game?.bgclr }"
   >
     <div class="ev-card__aura" [ngStyle]="{ background: glowBackground }"></div>
     <div class="ev-card__grain"></div>

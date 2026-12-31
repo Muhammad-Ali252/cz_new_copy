@@ -299,192 +299,26 @@ header {
   }
 }
 
-.landing-main {
-  margin-left: 240px;
-  min-height: calc(100vh - 70px);
-  box-sizing: border-box;
+/* ===== Vault: page frame. Full width, no side menu on desktop ===== */
+.landing-main { padding: 12px var(--v-g) 0; overflow-x: clip; }
+.v-nav { display: none; }
 
-  @media (max-width: 768px) {
-    margin-left: 0;
-    padding-bottom: 110px;
-  }
+@media (min-width: 769px) {
+  :host ::ng-deep app-side-bar .sidebar-container { display: none !important; }
+
+  app-header { display: block; position: sticky; top: 0; z-index: 998; }
+  :host-context(body:has(.bonus-banner-container)) app-header { top: 40px; }
+  :host ::ng-deep app-header header.landing-header-3d.landing-header-3d { position: relative; top: 0 !important; height: 80px; }
+  :host ::ng-deep app-header .landing-header-3d > div { max-width: 1240px; padding: 0 12px; box-sizing: border-box; }
+  .v-nav { display: flex; gap: 28px; margin-right: 8px;
+    button { padding: 10px 0; border: 0; background: none; color: #fff; font-size: 16px; font-weight: 500; white-space: nowrap; &:hover { text-decoration: underline; text-underline-offset: 6px; } } }
+
+  .landing-main { padding: 0; }
+  :host ::ng-deep #spin-scrolling-id { scroll-margin-top: 130px; }
+  .landing-main .v-steps { scroll-margin-top: 150px; margin-top: 96px; padding: 0 12px; }
 }
-
-/* ===== Landing Page Footer Bar (Centered Links) ===== */
-.landing-footer-bar {
-  position: fixed;
-  bottom: 0;
-  left: 240px;
-  /* Sidebar offset */
-  width: calc(100% - 240px);
-  background: linear-gradient(180deg, #2f060d 0%, #1e0408 55%, #130205 100%);
-  border-top: 1px solid rgba(233, 217, 214, 0.22);
-  padding: 0 1.5rem;
-  box-sizing: border-box;
-  z-index: 39;
-
-  @media (max-width: 768px) {
-    left: 0;
-    width: 100%;
-  }
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  /* Brand, Nav, aur Right section me gap barabar rakhega */
-  height: 50px;
-  width: 100%;
-  position: relative;
-}
-
-/* 1. Left Section: Logo */
-.footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: 1;
-  /* Left side ko space occupy karne dega */
-
-  .logo-hexagon {
-    border: 1.5px solid #e9d9d6;
-    color: #f4cdc7;
-    font-weight: 800;
-    font-size: 0.65rem;
-    width: 16px;
-    height: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  }
-
-  .brand-text {
-    color: #ffffff;
-    font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 0;
-
-    .brand-highlight {
-      color: #f4cdc7;
-    }
-  }
-}
-
-/* 2. Center Section: Nav Links (Perfect Center Alignment) */
-.footer-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  /* Dashboard, Wallet ke darmiyan spacing */
-  flex: 2;
-  /* Center area ko weight dega taaki exact center me rahe */
-}
-
-.footer-nav-item {
-  font-size: 0.58rem;
-  font-weight: 700;
-  color: #d0bab9;
-  text-decoration: none;
-  text-transform: none;
-  letter-spacing: 0;
-  transition: color 0.2s ease;
-  cursor: pointer;
-  white-space: nowrap;
-
-  &:hover {
-    color: #ffffff;
-  }
-
-  &.active {
-    color: #f4cdc7;
-  }
-}
-
-@media (max-width: 480px) {
-  .footer-inner {
-    gap: 8px;
-  }
-
-  .footer-nav {
-    gap: 0.6rem;
-  }
-
-  .footer-nav-item {
-    font-size: 0.5rem;
-    letter-spacing: 0;
-  }
-
-  .footer-copyright {
-    font-size: 0.55rem;
-    letter-spacing: 0;
-  }
-}
-
-@media (max-width: 360px) {
-  .footer-right {
-    display: none;
-  }
-
-  .footer-nav {
-    gap: 0.4rem;
-  }
-}
-
-/* 3. Right Section: Copyright */
-.footer-right {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex: 1;
-  /* Right side balance maintain karne ke liye */
-}
-
-/* Copyright Text Area aur Blinking Dot */
-.footer-copyright {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: #8a6664;
-  text-transform: none;
-  letter-spacing: 0;
-
-  .copyright-dot {
-    width: 5px;
-    height: 5px;
-    background-color: #6a2d37;
-    /* Neon green color */
-    border-radius: 50%;
-
-    /* Animation apply ki hai yahan */
-    animation: dotPulse 2s infinite ease-in-out;
-  }
-}
-
-/* Smooth Blinking (Pulse + Glow) Effect Keyframes */
-@keyframes dotPulse {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.4;
-    box-shadow: 0 0 0 0 rgba(106, 45, 55, 0.7);
-  }
-
-  50% {
-    transform: scale(1.1);
-    opacity: 1;
-    /* Soft glowing effect jab poora visible ho */
-    box-shadow: 0 0 8px 2px rgba(106, 45, 55, 0.8);
-  }
-
-  100% {
-    transform: scale(0.9);
-    opacity: 0.4;
-    box-shadow: 0 0 0 0 rgba(106, 45, 55, 0);
-  }
+@media (min-width: 769px) and (max-width: 1290px) {
+  :host ::ng-deep app-header .landing-header-3d > div, .landing-main .v-steps { padding-inline: 28px; }
 }
 
 /* ===== Vault: how it works ===== */

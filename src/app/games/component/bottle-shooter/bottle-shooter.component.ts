@@ -1,5 +1,5 @@
 import { BetHalfDoubleComponent } from '../../shared/bet-half-double/bet-half-double.component';
-import {
+import { inject,
   Component,
   OnInit,
   AfterViewInit,
@@ -25,6 +25,7 @@ import {
   keyframes
 } from '@angular/animations';
 import { NgClass, CommonModule } from '@angular/common';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 // ==========================================
 // 1. SOUND ENGINE (Web Audio + Asset Loader + Realistic Glass FX)
@@ -926,6 +927,7 @@ export const BOTTLE_CONFIGS: Record<string, {
   ]
 })
 export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   // Loader State
   isLoading = signal<boolean>(true);
   loadingProgress = signal<number>(0);
@@ -1370,6 +1372,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
         const payout = Number(r.data.payoutAmount) || 0;
         const profit = Math.max(0, +(payout - bet).toFixed(2));
         this.roundWinnings.set(profit);
+        this.vaultWin.celebrate(payout, bet);
         if (Number.isFinite(Number(r.data.gameWalletBalance))) this.balance.set(Number(r.data.gameWalletBalance));
 
         if (reason === 'cashout') {

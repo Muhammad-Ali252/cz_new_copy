@@ -1,12 +1,13 @@
 // src/app/app.ts
 import { BetHalfDoubleComponent } from '../../shared/bet-half-double/bet-half-double.component';
-import { Component, OnInit, OnDestroy, ChangeDetectorRef, HostListener, NgZone, ViewChild } from '@angular/core';
+import { inject, Component, OnInit, OnDestroy, ChangeDetectorRef, HostListener, NgZone, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GameEngineApiService } from '../../../Services/game-engine-api.service';
 import { GameBetLimitsService, BetLimits } from '../../../Services/game-bet-limits.service';
 import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 // ==========================================
 // TYPES & INTERFACES
@@ -54,6 +55,7 @@ const SUITS: CardSuit[] = ['HEART', 'SPADE', 'DIAMOND', 'CLUB'];
   styleUrl: './royalmatch.component.scss'
 })
 export class AppComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   // Loader States
   isLoading: boolean = true;
   loadingProgress: number = 0;
@@ -492,6 +494,7 @@ export class AppComponent implements OnInit, OnDestroy {
       };
 
       this.playWin();
+      this.vaultWin.celebrate(res?.winAmount ?? 0, this.bet);
       this.winNotification = { amount: winProfit, isMatch: true };
       this.lastWinnings = `+$${winProfit.toLocaleString()}`;
     } else {

@@ -32,20 +32,26 @@
   mode="landing"
   (createAccount)="openAuthModal('signup')"
   (signIn)="openAuthModal('login')"
-></app-header>
+>
+  <nav class="v-nav" aria-label="Main">
+    <button type="button" (click)="scrollTo('games-scroll-id')">Games</button>
+    <button type="button" (click)="scrollTo('spin-scrolling-id')">Spin and win</button>
+    <button type="button" (click)="scrollTo('how-it-works')">How it works</button>
+  </nav>
+</app-header>
 <app-side-bar
   mode="landing"
   (createAccount)="openAuthModal('signup')"
   (signIn)="openAuthModal('login')"
 ></app-side-bar>
 
-<div class="landing-main mt-3 min-[800px]:mt-24 px-4 mb-10 overflow-x-clip">
+<div class="landing-main">
   <div id="gameScrollSection">
     <app-games-landing>
       <app-casino-landing></app-casino-landing>
       <app-top-winners></app-top-winners>
     </app-games-landing>
-    <section class="v-steps" aria-label="How it works">
+    <section id="how-it-works" class="v-steps" aria-label="How it works">
       <h2>How it works</h2>
       <ol>
         <li><b>1</b><h3>Create account</h3><p>Sign up in under a minute.</p></li>
@@ -59,55 +65,13 @@
   <div id="contactScrollSection"></div>
 </div>
 
-<footer class="landing-footer-bar">
-  <div class="footer-inner">
-    <div
-      class="w-[129px] h-[184px] flex-shrink-0 flex items-center justify-center"
-    >
-      <img
-        src="Logo/logo-opt.webp"
-        alt="Embervault Logo"
-        class="brand__logo-img"
-      />
-    </div>
-
-    <nav class="footer-nav">
-      <a role="button"
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'home'"
-        (click)="scrollTo('games-section'); activeFooterSection = 'home'"
-      >
-        Home
-      </a>
-      <!-- <a role="button"
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'wallet'"
-        (click)="scrollTo('wallet-section'); activeFooterSection = 'wallet'"
-      >
-        Wallet
-      </a> -->
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'privacy'"
-        routerLink="/PrivacyPolicy"
-        (click)="GoToPrivacyPolicy()"
-      >
-        Privacy
-      </a>
-      <a
-        class="footer-nav-item"
-        [class.active]="activeFooterSection === 'terms'"
-        routerLink="/Terms&Conditions"
-        (click)="GoToTermsAndConditions()"
-      >
-        Terms
-      </a>
+<footer class="v-foot v-foot--home">
+  <div class="v-foot__inner">
+    <img src="Logo/logo-opt.webp" alt="Embervault" loading="lazy" />
+    <nav aria-label="Legal">
+      <a routerLink="/PrivacyPolicy">Privacy policy</a>
+      <a routerLink="/Terms&Conditions">Terms and conditions</a>
     </nav>
-
-    <div class="footer-right">
-      <span class="footer-copyright">
-        <span class="copyright-dot"></span> © 2026 Embervault.
-      </span>
-    </div>
+    <span>© 2026 Embervault</span>
   </div>
 </footer>

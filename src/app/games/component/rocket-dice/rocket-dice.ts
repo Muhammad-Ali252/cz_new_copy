@@ -8,6 +8,7 @@ import { GameBackButtonComponent } from '../../shared/game-back-button/game-back
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
 import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 export interface RollHistory {
   id: number;
@@ -29,6 +30,7 @@ const GAME_CODE = 'ROCKETDICE';
   styleUrl: './rocket-dice.css'
 })
 export class RocketDiceComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
   isLoading = signal(true);
   private readonly destroy$ = new Subject<void>();
@@ -325,6 +327,7 @@ export class RocketDiceComponent implements OnInit, OnDestroy {
 
               if (isWin) {
                 this.riskWinAmount.set(winAmount);
+                this.vaultWin.celebrate(winAmount, currentBet);
                 this.riskActive.set(true);
                 this.playWinSound();
               } else {

@@ -16,6 +16,7 @@ import { GameBackButtonComponent } from '../../shared/game-back-button/game-back
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
 import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 // ============================================================================
 // Prism Dash - redesigned from a real-time canvas collision/skill game into a
@@ -79,6 +80,7 @@ const TITLE_HUES = ['#ff4f6d', '#ff9a3d', '#ffd23f', '#3dffb5', '#35e0ff', '#7f8
   styleUrl: './prismdash.css',
 })
 export class PrismdashComponent implements OnInit, AfterViewInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   isLoading = signal(true);
   @ViewChild('gameCanvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
   @ViewChild('stageArea', { static: true }) stageAreaRef!: ElementRef<HTMLDivElement>;
@@ -519,6 +521,7 @@ export class PrismdashComponent implements OnInit, AfterViewInit, OnDestroy {
     this.lastAutoTriggered.set(auto);
     this.lastBet.set(bet);
     this.lastPayout.set(Math.round(payout));
+    if (outcome === 'win') this.vaultWin.celebrate(payout, bet);
     this.lastProfit.set(Math.round(payout - bet));
     this.lastMultiplier.set(mult);
     this.lastGates.set(gates);

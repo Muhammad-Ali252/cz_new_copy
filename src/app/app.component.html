@@ -5,6 +5,7 @@
   (dismissed)="devToolsWarning.hide()">
 </app-devtools-guard-modal>
 <app-vault-gate></app-vault-gate>
+<app-vault-win></app-vault-win>
 <div class="page-container p-0 m-0">
   <!-- <div *ngIf="showSplashScreen" class="overflow-hidden overflow-y-hidden">
     <app-splash-screen></app-splash-screen>
@@ -171,34 +172,14 @@
       *ngIf="
         showInstallFloating && shouldShowInstallButton() && shouldShowChat()
       "
-      class="fixed bottom-4 left-4 right-4 max-w-[440px] mx-auto z-[19999901] border border-[rgba(233, 217, 214, 0.25)] rounded-[14px] px-4 py-3 shadow-[0_8px_28px_rgba(0,0,0,0.55)] flex items-center gap-3 animate-slideUp font-jakarta"
-      style="background: linear-gradient(165deg, #2f060d 0%, #1e0408 45%, #130205 100%);"
+      class="install-pill"
     >
-      <!-- Logo -->
-      <img src="/icon-72x72.webp" class="w-10 h-10 rounded" alt="Embervault" />
-
-      <!-- Text -->
-      <div class="flex-1 font-jakarta">
-        <div class="text-white font-bold text-[14px]">Install Embervault</div>
-        <div class="text-sm text-slate-100">
-          Add to home screen for the best experience
-        </div>
-      </div>
-
-      <!-- Install Button -->
-      <button
-        class="bg-gradient-to-r from-[#f3e9e7] to-[#f3e9e7] text-[#140206] px-[18px] py-[9px] rounded-full text-[13px] font-bold cursor-pointer whitespace-nowrap border-none"
-        (click)="installFloating()"
-      >
-        Install
+      <button type="button" class="install-pill__go" (click)="installFloating()">
+        <img src="/icon-72x72.webp" alt="" />
+        Install app
       </button>
-
-      <!-- Close Button -->
-      <button
-        class="bg-none border-none text-gray-400 hover:text-white text-[22px] cursor-pointer px-[6px] py-[2px] leading-none"
-        (click)="showInstallFloating = false"
-      >
-        X
+      <button type="button" class="install-pill__x" aria-label="Close" (click)="showInstallFloating = false">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>
 

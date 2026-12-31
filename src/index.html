@@ -8,8 +8,8 @@
     <!-- First visit to the home page in this tab: hold the page back until the vault door is drawn.
          The timer is a safety net: if the app does not start, the page shows anyway. -->
     <script>(function(){var d=document.documentElement,seen=null;try{seen=sessionStorage.getItem('ev_vault_opened')}catch(e){}if(location.pathname==='/'&&!location.search&&!seen&&!d.classList.contains('auth-boot')){d.classList.add('gate-boot');setTimeout(function(){d.classList.remove('gate-boot')},5000)}})();</script>
-    <style>html{background:#1d0308}.gate-boot app-root{visibility:hidden}.gate-on{overflow:hidden}</style>
-    <style>.auth-boot app-root:not([ng-version]){visibility:hidden}.auth-boot #lp-shell{display:none!important}</style>
+    <style>html{background:#1d0308}.gate-boot body>app-root{visibility:hidden}.gate-on{overflow:hidden}</style>
+    <style>.auth-boot body>app-root:not([ng-version]){visibility:hidden}.auth-boot #lp-shell{display:none!important}</style>
     <title>Embervault</title>
     <meta
       name="description"

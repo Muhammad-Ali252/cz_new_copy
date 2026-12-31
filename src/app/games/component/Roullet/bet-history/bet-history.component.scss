@@ -1,7 +1,7 @@
 .bet-history {
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(13, 2, 4, 0.7);
   border-radius: 8px;
-  border: 2px solid #d4af37;
+  border: 2px solid #e0c8c5;
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -16,11 +16,11 @@
   justify-content: space-between;
   align-items: center;
   padding-bottom: 0.75rem;
-  border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+  border-bottom: 2px solid rgba(224, 200, 197, 0.3);
 }
 
 .history-title {
-  color: #d4af37;
+  color: #e0c8c5;
   font-size: 1rem;
   font-weight: bold;
   letter-spacing: 1px;
@@ -28,7 +28,7 @@
 }
 
 .history-count {
-  background: #d4af37;
+  background: #e5d4d1;
   color: #000;
   padding: 0.25rem 0.5rem;
   border-radius: 12px;
@@ -54,11 +54,11 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background: #d4af37;
+    background: #e5d4d1;
     border-radius: 3px;
 
     &:hover {
-      background: #ffd700;
+      background: #e4d2d0;
     }
   }
 }
@@ -84,12 +84,12 @@
 
   &:hover {
     background: rgba(255, 255, 255, 0.1);
-    border-color: #d4af37;
+    border-color: #e0c8c5;
   }
 
   &:first-child {
-    border: 2px solid #d4af37;
-    background: rgba(212, 175, 55, 0.1);
+    border: 2px solid #e0c8c5;
+    background: rgba(229, 212, 209, 0.1);
   }
 }
 
@@ -111,7 +111,7 @@
   }
 
   &.black {
-    background: linear-gradient(135deg, #14151c 0%, #0d0e12 100%);
+    background: linear-gradient(135deg, #1f0509 0%, #140306 100%);
   }
 
   &.green {

@@ -1,23 +1,23 @@
 .header-top {
 	padding: 0.45rem 0.6rem;
 	border-radius: 0.75rem;
-	background: rgba(13, 14, 19, 0.45);
+	background: rgba(21, 3, 6, 0.45);
 	border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .brand-badge {
-	background: linear-gradient(180deg, rgba(148, 163, 184, 0.35), rgba(124, 12, 31, 0.35));
+	background: linear-gradient(180deg, rgba(158, 18, 43, 0.35), rgba(124, 12, 31, 0.35));
 	border: 1px solid rgba(255, 255, 255, 0.25);
 	color: rgba(255, 255, 255, 0.9);
 	box-shadow: 0 3px 0 rgba(21, 22, 29, 0.95), 0 10px 14px rgba(6, 6, 8, 0.3);
 }
 
 .game-title {
-	background: linear-gradient(180deg, #ffffff, #a7f3d0 60%, #6ee7b7);
+	background: linear-gradient(180deg, #fff, #ead5d3);
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
-	text-shadow: 0 8px 20px rgba(16, 185, 129, 0.16), 0 14px 28px rgba(6, 78, 59, 0.28);
+	text-shadow: 0 8px 20px rgba(16, 185, 129, 0.16), 0 14px 28px rgba(46, 7, 13, 0.28);
 }
 
 .pill {
@@ -29,13 +29,13 @@
 	border-radius: 0.35rem;
 	font-size: 0.75rem;
 	font-weight: 800;
-	background: linear-gradient(180deg, rgba(124, 12, 31, 0.55), rgba(21, 22, 29, 0.55));
+	background: linear-gradient(180deg, rgba(124, 12, 31, 0.55), rgba(32, 5, 10, 0.55));
 	color: rgba(255, 255, 255, 0.80);
 	border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .pill--active {
-	background: linear-gradient(180deg, rgba(16, 185, 129, 0.42), rgba(5, 150, 105, 0.32));
+	background: linear-gradient(180deg, rgba(139, 15, 38, 0.42), rgba(84, 12, 24, 0.32));
 	border-color: rgba(16, 185, 129, 0.5);
 	color: rgba(255, 255, 255, 0.95);
 	box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);

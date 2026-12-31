@@ -1,3 +1,6 @@
+import { VaultWinComponent } from './components/vault-win/vault-win.component';
+import { VaultWinService } from './Services/vault-win.service';
+import { GAME_ACCOUNT_BY_ROUTE } from './games/shared/game-account/game-account.config';
 import { VaultGateComponent } from './components/vault-gate/vault-gate.component';
 import { isPlatformBrowser } from '@angular/common';
 
@@ -66,6 +69,7 @@ declare var gtag: Function;
   standalone: true,
   imports: [
     VaultGateComponent,
+    VaultWinComponent,
     RouterOutlet,
     CommonModule,
     HeaderComponent,
@@ -112,6 +116,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     private _utils: UtilsService,
     private apiCallService: ApiCallService,
     public ErroHandling: ErrorhandlingService,
+    private vaultWin: VaultWinService,
   ) {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -669,7 +674,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
 
       if (this.isIOS) {
         Swal.fire({
-          title: 'Install Casinoze',
+          title: 'Install Embervault',
           html: `
             <div class="text-center">
               <p class="mb-4 text-gray-300">To Get App, follow these steps:</p>
@@ -771,10 +776,19 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
     '/dashboard/spinner',
   ];
 
+  // Puts the open game's route on <body> so styles/_vault-games.scss can dress the game screens.
+  private markGameRoute(cleanUrl: string): void {
+    const game = /^\/dashboard\/([^/]+)$/.exec(cleanUrl)?.[1].toLowerCase();
+    if (game && GAME_ACCOUNT_BY_ROUTE[game]) document.body.dataset['game'] = game;
+    else delete document.body.dataset['game'];
+    this.vaultWin.stop();
+  }
+
   handleRouteChange(url: string) {
     if (!this.isBrowser) return;
 
     const cleanUrl = url.split('?')[0];
+    this.markGameRoute(cleanUrl);
     const isLargeScreen = window.innerWidth >= 1024;
 
     this.showCharacterImage =
@@ -875,7 +889,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnChanges {
         <ol class="list-decimal list-inside space-y-2 pl-1 style-list" style="color: #94a3b8;">
           <li>Open iPhone <span style="color: #ffffff; font-weight: 600;">Settings</span></li>
           <li>Go to <span style="color: #ffffff; font-weight: 600;">Notifications</span></li>
-          <li>Select <span style="color: #00B5D8; font-weight: 600;">Casinoze</span> from the app list</li>
+          <li>Select <span style="color: #00B5D8; font-weight: 600;">Embervault</span> from the app list</li>
           <li>Toggle <span class="font-bold text-emerald-400">Allow Notifications</span></li>
         </ol>
         <p class="mt-4 pt-2.5 border-t text-[11px] text-slate-500 italic" style="border-top: 1px solid rgba(0, 181, 216, 0.15);">

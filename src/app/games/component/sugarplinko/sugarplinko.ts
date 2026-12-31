@@ -18,6 +18,7 @@ import { GameBackButtonComponent } from '../../shared/game-back-button/game-back
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
 import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 interface Peg {
   x: number;
@@ -116,6 +117,7 @@ const TRAIL_LEN = 7;
   styleUrl: './sugarplinko.css',
 })
 export class SugarplinkoComponent implements OnInit, AfterViewInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   @ViewChild('stageCanvas') private canvasRef?: ElementRef<HTMLCanvasElement>;
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
   isLoading = signal(true);
@@ -853,6 +855,7 @@ export class SugarplinkoComponent implements OnInit, AfterViewInit, OnDestroy {
     const payout = b.payoutAmount;
     const profit = +(payout - b.bet).toFixed(2);
 
+    this.vaultWin.celebrate(payout, b.bet);
     this.bucketBounce[idx] = 1;
     this.bucketFlash[idx] = 1;
 

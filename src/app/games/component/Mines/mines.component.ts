@@ -13,6 +13,7 @@ import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wa
 import { GameToastService } from '../../../Services/game-toast.service';
 import { ErrorhandlingService } from '../../../Services/error-handling.service';
 import { Subject, takeUntil } from 'rxjs';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 const GRID_SIZE = 5;
 
@@ -24,6 +25,7 @@ const GRID_SIZE = 5;
   styleUrl: './mines.component.scss'
 })
 export class MinesComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   private readonly destroy$ = new Subject<void>();
   title = 'Mines';
 
@@ -258,6 +260,7 @@ export class MinesComponent implements OnInit, OnDestroy {
             this.gameState.isPlaying = false;
             this.gameState.won = true;
             this.gameState.potentialPayout = response.data?.payoutAmount ?? this.gameState.potentialPayout;
+            this.vaultWin.celebrate(this.gameState.potentialPayout, this.betAmount);
             this.roundId = null;
             this.walletPanel?.refresh();
           } else {

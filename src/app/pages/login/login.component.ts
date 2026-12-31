@@ -1,3 +1,4 @@
+import { AuthArtComponent } from '../../components/auth-art/auth-art.component';
 import {
   Component,
   AfterViewInit,
@@ -47,6 +48,7 @@ declare let fbq: Function;
   standalone: true,
   styleUrls: ['./login.component.scss'],
   imports: [
+    AuthArtComponent,
     ReactiveFormsModule,
     RouterModule,
     CommonModule,

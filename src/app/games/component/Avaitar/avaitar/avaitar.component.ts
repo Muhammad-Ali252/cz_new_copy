@@ -26,6 +26,7 @@ import { WebSocketService } from '../../../../Services/web-socket.service';
 import { DemoModeService } from '../../../../Services/demo/demo-mode.service';
 import { LocalTimePipe } from '../../../../Pipes/local-time.pipe';
 import { DemoEngineService } from '../../../../Services/demo/demo-engine.service';
+import { VaultWinService } from '../../../../Services/vault-win.service';
 
 type GameState = 'waiting' | 'flying' | 'crashed';
 
@@ -55,6 +56,7 @@ interface HistoryRow {
   styleUrl: './avaitar.component.scss',
 })
 export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
+  private vaultWin = inject(VaultWinService);
   private toastr = inject(GameToastService).forGame('aviator');
   // Loader States
   showLoading: boolean = true;
@@ -537,6 +539,7 @@ export class AvaitarComponent implements OnInit, OnDestroy, AfterViewInit {
           this.cashedOutAt = actualMultiplier;
           // profit only: the payout includes the stake, so take it off (currentBet is cleared just below)
           const profit = Math.max(0, payoutAmount - this.currentBet);
+          this.vaultWin.celebrate(payoutAmount, this.currentBet);
           this.showToast(
             `Cashed out at ${actualMultiplier.toFixed(2)}x! Won $${profit.toFixed(2)}`,
             'success'

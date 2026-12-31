@@ -8,7 +8,7 @@
        style="background: url('/remote/iideployed.pages.dev/assets/cardbg.webp') center center / cover no-repeat; min-height: 100vh; min-height: 100dvh; min-width: 100vw;">
 
     <!-- Soft Golden Ambient Center Glow -->
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[560px] h-[380px] sm:h-[560px] bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[560px] h-[380px] sm:h-[560px] bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
     <!-- Top Spacer -->
     <div class="w-full relative z-10"></div>
@@ -18,16 +18,16 @@
       
       <!-- Big Logo Container -->
       <div class="relative mb-5 flex items-center justify-center">
-        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-slate-950/80 backdrop-blur-md border-2 border-amber-500/50 shadow-[0_15px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(245,158,11,0.35)] flex items-center justify-center p-3.5">
+        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-slate-950/80 backdrop-blur-md border-2 border-slate-300/50 shadow-[0_15px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(223,198,195,0.35)] flex items-center justify-center p-3.5">
           <img src="/remote/iideployed.pages.dev/assets/3cardbrag.webp" 
      alt="CARD BRAG 3 Logo" 
-     class="w-full h-full object-contain filter drop-shadow-[0_6px_20px_rgba(245,158,11,0.7)]"
+     class="w-full h-full object-contain filter drop-shadow-[0_6px_20px_rgba(223,198,195,0.7)]"
      (error)="$any($event.target).style.display='none'">
         </div>
       </div>
 
       <!-- Game Name -->
-      <h1 class="text-4xl sm:text-5xl font-black tracking-widest uppercase font-display bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(0,0,0,1)]">
+      <h1 class="text-4xl sm:text-5xl font-black tracking-widest uppercase font-display bg-gradient-to-r from-slate-50 via-slate-100 to-slate-200 bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(0,0,0,1)]">
         CARD BRAG 3
       </h1>
       <p class="text-[11px] sm:text-xs font-mono tracking-[0.32em] text-emerald-400 uppercase mt-1 mb-6 font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
@@ -37,21 +37,21 @@
       <!-- Progress Bar (Jab tak 100 na ho) -->
       <div *ngIf="loadingProgress < 100" class="w-full">
         <div class="w-full bg-slate-950/90 backdrop-blur-md border border-slate-700/80 rounded-full h-3.5 p-0.5 shadow-2xl overflow-hidden">
-          <div class="h-full bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 rounded-full transition-all duration-150 ease-out shadow-[0_0_15px_rgba(245,158,11,0.9)]"
+          <div class="h-full bg-gradient-to-r from-cyan-500 via-cyan-600 to-cyan-600 rounded-full transition-all duration-150 ease-out shadow-[0_0_15px_rgba(223,198,195,0.9)]"
                [style.width.%]="loadingProgress">
           </div>
         </div>
 
         <div class="flex items-center justify-between w-full mt-2 px-1 font-mono text-xs drop-shadow">
           <span class="text-slate-300 tracking-wider font-semibold">SHUFFLING SHOE...</span>
-          <span class="text-amber-400 font-bold tracking-widest">{{ loadingProgress }}%</span>
+          <span class="text-slate-200 font-bold tracking-widest">{{ loadingProgress }}%</span>
         </div>
       </div>
 
       <!-- PLAY NOW Button (100% hone par) -->
       <div *ngIf="loadingProgress === 100" class="w-full flex flex-col items-center gap-2.5">
         <button (click)="startGame()"
-                class="w-full sm:w-64 py-3 sm:py-3.5 px-6 rounded-xl font-display font-black text-slate-950 text-base sm:text-lg tracking-widest uppercase bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-[0_0_40px_rgba(245,158,11,0.85)] border-2 border-amber-200 active:scale-95 transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer">
+                class="w-full sm:w-64 py-3 sm:py-3.5 px-6 rounded-xl font-display font-black text-white text-base sm:text-lg tracking-widest uppercase bg-gradient-to-r from-cyan-500 via-cyan-600 to-cyan-600 hover:from-cyan-500 hover:to-cyan-600 shadow-[0_0_40px_rgba(223,198,195,0.85)] border-2 border-slate-300/40 active:scale-95 transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer">
           <span>PLAY NOW</span>
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </button>
@@ -63,9 +63,9 @@
     <!-- Bottom Center: Powered By ATG -->
     <div class="w-full flex justify-center pb-2 relative z-10">
       <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700/80 shadow-2xl">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
         <span class="text-[10px] sm:text-xs font-mono tracking-widest uppercase text-slate-300">
-          POWERED BY <strong class="text-amber-400 font-bold tracking-wider">ZEVYRO</strong>
+          POWERED BY <strong class="text-slate-200 font-bold tracking-wider">ZEVYRO</strong>
         </span>
       </div>
     </div>
@@ -82,7 +82,7 @@
       <div class="header-left">
         <app-game-back-button gameCode="CARDBRAG3" [inline]="true"></app-game-back-button>
         <div class="brand">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 p-1 flex items-center justify-center overflow-hidden">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cyan-500/20 border border-slate-300/40 p-1 flex items-center justify-center overflow-hidden">
            <img src="/remote/iideployed.pages.dev/assets/3cardbrag.webp" 
      alt="CARD BRAG 3" 
      class="w-full h-full object-contain"
@@ -368,8 +368,8 @@
     <div class="inspect-backdrop">
       <div class="security-card restart-card">
         <div class="warning-icon restart-icon">🔄</div>
-        <h2 class="card-title" style="color: #38bdf8;">INSPECTION CLOSED</h2>
-        <div class="sub-pill" style="border-color: #38bdf8; color: #38bdf8;">SESSION EXPIRED</div>
+        <h2 class="card-title" style="color: #e7ccc8;">INSPECTION CLOSED</h2>
+        <div class="sub-pill" style="border-color: #dbb9b3; color: #e7ccc8;">SESSION EXPIRED</div>
         <p class="desc-text">Inspect element close kar diya gaya hai. Game ko dobara start karne ke liye reload karein.</p>
         
         <button class="reload-action-btn" (click)="restartGameAfterInspect()">

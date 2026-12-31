@@ -1,0 +1,82 @@
+/* ===== Game screens =====
+   app.component puts the open game's route on <body data-game="...">. This file dresses what the
+   games share: opening screens, titles, main buttons. Each game's own colours live in its own
+   stylesheet; painted game art is left as it is. */
+
+/* Every opening screen gets the same engraved double frame. */
+.gls-overlay::after,
+[data-game] .game-loader-screen::after,
+[data-game] .loader-backdrop::after,
+[data-game] div.fixed.inset-0.w-screen[class*="z-[9999999"]::after {
+  content: ""; position: absolute; inset: 12px; pointer-events: none; border-radius: 22px;
+  border: 1px solid var(--v-edge); box-shadow: 0 0 0 3px rgba(29, 3, 8, 0.55), inset 0 0 0 4px rgba(29, 3, 8, 0.35), inset 0 0 0 5px var(--v-hair);
+}
+
+/* The games that bring their own opening screen */
+[data-game] {
+  .game-loader-screen .loader-bg-overlay { background: radial-gradient(circle at 50% 44%, rgba(92, 10, 27, 0.35), rgba(29, 3, 8, 0.9) 78%) !important; }
+  .loader-title, .loader-backdrop .loader-title {
+    font-family: var(--font-display) !important; font-optical-sizing: none; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: capitalize !important;
+    color: #fff !important; -webkit-text-fill-color: #fff; background: none !important; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8) !important;
+  }
+  .loader-title { -webkit-text-fill-color: #fff !important; -webkit-text-stroke: 0 !important; filter: none !important; font-size: clamp(36px, 9vw, 60px) !important; }
+  .loader-play-btn { min-height: 56px; }
+
+  div.fixed.inset-0.w-screen[class*="z-[9999999"] {
+    box-shadow: inset 0 0 0 100vmax rgba(29, 3, 8, 0.45);
+    h1 { font-family: var(--font-display) !important; font-optical-sizing: none; font-weight: 500 !important; letter-spacing: 0 !important; background: none !important; color: #fff !important; -webkit-text-fill-color: #fff; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8); }
+    p { letter-spacing: 0 !important; color: var(--v-muted) !important; font-family: var(--font-family) !important; font-size: 0.95rem !important; text-transform: none !important; font-weight: 500 !important; }
+    button { min-height: 56px; height: auto !important; font-size: 1.0625rem !important; }
+    .w-36.rounded-3xl {
+      border: 0 !important; border-radius: 50% !important; padding: 1.4rem !important;
+      background: radial-gradient(circle, rgba(29, 3, 8, 0.35), rgba(29, 3, 8, 0.8)), url("/vault/rose.webp") center / cover, #7d1026 !important; background-blend-mode: normal, hard-light !important;
+      box-shadow: 0 0 0 1px #5d4448, 0 0 0 5px var(--v-platinum), 0 0 0 6px var(--v-platinum-dark), 0 26px 50px rgba(0, 0, 0, 0.6) !important;
+    }
+  }
+
+  /* one voice for numbers and labels: the games used typewriter faces */
+  .font-mono, .font-display, .font-orbitron, .font-sans { font-family: var(--font-family) !important; font-variant-numeric: tabular-nums; }
+
+  /* gradient lettering turns to pearl so it can be read on garnet */
+  .bg-clip-text { background-image: linear-gradient(180deg, #fff, #ead5d3) !important; }
+}
+
+/* The one main button of each game: pearl, as everywhere else on the site */
+[data-game] :is(
+  .loader-play-btn, .enter-cockpit-btn, .btn-bet-massive, .deal-btn, .flip-btn, .btn-deal, .btn-spin,
+  .cta-btn--place, .cyber-action-btn.play-button, .btn-play, .tap-to-play-btn, .v-main, .v-rotate button,
+  div.fixed.inset-0.w-screen[class*="z-[9999999"] button) {
+  background: linear-gradient(120deg, rgba(247, 240, 238, 0.95), rgba(232, 219, 219, 0.8)), url("/vault/wave.webp") center / 420px, #e6d8d8 !important;
+  color: var(--v-ink) !important; border: 0 !important; border-radius: 28px !important;
+  box-shadow: 0 0 0 1px #5d4448, 0 0 0 3px var(--v-platinum), 0 12px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 #fff !important;
+  font-family: var(--font-family) !important; font-weight: 700 !important; letter-spacing: 0 !important; text-shadow: none !important; text-transform: none !important;
+  &:hover:not(:disabled) { filter: brightness(1.05); }
+  &:disabled { filter: saturate(0.6) brightness(0.72); opacity: 0.75; }
+  &::before, &::after { display: none !important; }
+  * { color: inherit !important; text-shadow: none !important; -webkit-text-fill-color: currentColor; }
+}
+
+/* Install app: a small pill that keeps clear of the dial, the chat and the phone's bottom bar */
+.install-pill {
+  position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 1200; display: flex; align-items: center;
+  border-radius: 22px; background: var(--v-panel); color: #fff; box-shadow: 0 0 0 1px var(--v-edge), 0 10px 24px rgba(0, 0, 0, 0.5); animation: slideUp 0.35s ease-out both;
+  button { display: flex; align-items: center; min-height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
+  img { width: 26px; height: 26px; border-radius: 50%; }
+}
+.install-pill__go { gap: 8px; padding: 0 4px 0 9px; font-size: 14px; font-weight: 600; }
+.install-pill__x { justify-content: center; width: 36px; color: var(--v-muted) !important; }
+.install-pill button:focus-visible { outline: 2px solid var(--v-pearl); outline-offset: 2px; border-radius: 22px; }
+
+/* "Turn your phone" screens of the landscape games */
+[data-game] .v-rotate {
+  background: radial-gradient(circle at 50% 44%, rgba(20, 1, 6, 0.1), rgba(20, 1, 6, 0.85) 75%), url("/vault/ground.webp") center / 1100px, #7d1026 !important;
+  background-blend-mode: normal, hard-light !important;
+  h2, .rotate-msg-title { margin-bottom: 12px !important; color: #fff !important; font-family: var(--font-display) !important; font-optical-sizing: none; font-size: 32px !important; font-weight: 500 !important; line-height: 1.12; letter-spacing: 0 !important; text-transform: none !important; text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7) !important; filter: none !important; }
+  p, .rotate-msg-sub { color: var(--v-muted) !important; font-family: var(--font-family) !important; font-size: 16px !important; font-weight: 500 !important; }
+  svg { color: var(--v-pearl) !important; }
+  .border-amber-400 { border-color: var(--v-platinum) !important; background: var(--v-panel) !important; box-shadow: 0 18px 34px rgba(0, 0, 0, 0.5) !important; }
+  [class*="bg-amber-400"] { background: var(--v-platinum) !important; }
+  button { min-height: 50px; padding: 0 28px !important; font-size: 16px !important; }
+}
+@media (max-width: 768px) { .install-pill { bottom: calc(100px + env(safe-area-inset-bottom)); } }
+[data-game] .install-pill { display: none; }

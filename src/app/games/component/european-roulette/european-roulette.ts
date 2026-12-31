@@ -6,6 +6,7 @@ import { GameBackButtonComponent } from '../../shared/game-back-button/game-back
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
 import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 /* ------------------------------------------------------------------ */
 /*  Types & constants                                                  */
@@ -245,6 +246,7 @@ function load<T>(key: string, fallback: T): T {
   styleUrl: './european-roulette.css',
 })
 export class EuropeanRouletteComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
   isLoading = signal(true);
   private readonly destroy$ = new Subject<void>();
@@ -323,6 +325,7 @@ export class EuropeanRouletteComponent implements OnInit, OnDestroy {
   private undoStack: Piece[][] = [];
   private lastBets: Record<string, number> = {};
   private pendingResult: { winAmount: number; currentBalance: number } | null = null;
+  private pendingStake = 0;
   private anim: SpinAnim | null = null;
   private raf = 0;
   private resultTimer: ReturnType<typeof setTimeout> | undefined;
@@ -583,6 +586,7 @@ export class EuropeanRouletteComponent implements OnInit, OnDestroy {
     this.winAmount.set(0);
     this.banner.set(0);
     this.postRound.set(false);
+    this.pendingStake = betItems.reduce((sum, b) => sum + Number(b.amount), 0);
     this.phase.set('spinning');
 
     // The server decides the real winning pocket and the real (RTP-scaled) payout - see
@@ -696,6 +700,7 @@ export class EuropeanRouletteComponent implements OnInit, OnDestroy {
     this.results.update((h) => [res, ...h].slice(0, 50));
     this.phase.set('result');
     this.play(win > 0 ? 'win' : 'lose');
+    this.vaultWin.celebrate(win, this.pendingStake);
     clearTimeout(this.resultTimer);
     this.resultTimer = setTimeout(() => this.backToTable(), 2600);
   }

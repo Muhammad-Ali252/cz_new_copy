@@ -17,7 +17,7 @@
     <!-- PURE TRANSPARENT 3D FLOATING LOGO (NO BOX / NO CARD) -->
     <div class="relative flex items-center justify-center" style="perspective: 1200px; margin-bottom: 12px;">
       <!-- Glowing Aura behind Astronaut Logo -->
-      <div class="absolute inset-0 rounded-full bg-cyan-400/30 blur-3xl transform scale-125 pointer-events-none"></div>
+      <div class="absolute inset-0 rounded-full bg-cyan-500/30 blur-3xl transform scale-125 pointer-events-none"></div>
 
       <!-- Pure Logo Image Container (Zero Card Background) -->
       <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center transform hover:scale-105 transition-all duration-300"
@@ -25,7 +25,7 @@
         
        <img src="/remote/iideployed.pages.dev/assets/space-hunt.webp" 
      alt="SPACE HUNT Logo" 
-     class="w-full h-full object-contain filter drop-shadow-[0_20px_30px_rgba(0,0,0,0.95)] drop-shadow-[0_0_35px_rgba(34,211,238,0.7)]"
+     class="w-full h-full object-contain filter drop-shadow-[0_20px_30px_rgba(0,0,0,0.95)] drop-shadow-[0_0_35px_rgba(219,185,179,0.7)]"
      style="transform: translateZ(35px);"
      (error)="$any($event.target).style.display='none'">
       </div>
@@ -33,39 +33,39 @@
 
     <!-- Title & Subtitle Group (Proper Gap) -->
     <div class="flex flex-col items-center" style="gap: 16px;">
-      <h1 class="whitespace-nowrap text-4xl sm:text-6xl md:text-7xl font-black tracking-widest uppercase font-['Exo_2',sans-serif] bg-gradient-to-r from-sky-100 via-cyan-400 to-amber-300 bg-clip-text text-transparent drop-shadow-[0_6px_25px_rgba(0,0,0,1)] leading-none">
+      <h1 class="whitespace-nowrap text-4xl sm:text-6xl md:text-7xl font-black tracking-widest uppercase font-['Exo_2',sans-serif] bg-gradient-to-r from-slate-50 via-slate-100 to-slate-200 bg-clip-text text-transparent drop-shadow-[0_6px_25px_rgba(0,0,0,1)] leading-none">
         SPACE HUNT
       </h1>
       
-      <p class="text-xs sm:text-sm md:text-base font-mono tracking-[0.4em] text-cyan-300 uppercase font-bold drop-shadow-[0_3px_10px_rgba(0,0,0,1)]" style="margin: 0;">
+      <p class="text-xs sm:text-sm md:text-base font-mono tracking-[0.4em] text-slate-100 uppercase font-bold drop-shadow-[0_3px_10px_rgba(0,0,0,1)]" style="margin: 0;">
         INTERSTELLAR CRASH SUITE
       </p>
     </div>
 
     <!-- Progress Bar (Jab tak 100 na ho) -->
     <div *ngIf="loadingProgress < 100" class="w-full max-w-md sm:max-w-lg md:max-w-xl px-4 flex flex-col items-center" style="gap: 14px; margin-top: 10px;">
-      <div class="w-full bg-slate-950/90 border-2 border-cyan-500/50 rounded-full h-4 sm:h-5 p-0.5 shadow-2xl overflow-hidden">
-        <div class="h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-amber-400 rounded-full transition-all duration-150 ease-out shadow-[0_0_20px_rgba(34,211,238,0.9)]"
+      <div class="w-full bg-slate-950/90 border-2 border-slate-300/50 rounded-full h-4 sm:h-5 p-0.5 shadow-2xl overflow-hidden">
+        <div class="h-full bg-gradient-to-r from-cyan-500 via-cyan-600 to-cyan-600 rounded-full transition-all duration-150 ease-out shadow-[0_0_20px_rgba(219,185,179,0.9)]"
              [style.width.%]="loadingProgress">
         </div>
       </div>
 
       <div class="flex items-center justify-between w-full px-2 font-mono text-xs sm:text-sm drop-shadow-[0_2px_6px_rgba(0,0,0,1)]">
         <span class="text-slate-200 tracking-wider font-semibold">PREPARING THRUSTERS...</span>
-        <span class="text-cyan-300 font-bold tracking-widest">{{ loadingProgress }}%</span>
+        <span class="text-slate-100 font-bold tracking-widest">{{ loadingProgress }}%</span>
       </div>
     </div>
 
     <!-- PLAY NOW Button Container (Clear Spacing) -->
     <div *ngIf="loadingProgress === 100" class="w-full flex flex-col items-center" style="gap: 18px; margin-top: 10px;">
       <button (click)="startGame()"
-              class="w-72 sm:w-88 md:w-96 py-4 sm:py-4.5 px-8 rounded-2xl font-['Exo_2',sans-serif] font-black text-slate-950 text-xl sm:text-2xl tracking-widest uppercase bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-400 hover:from-cyan-300 hover:to-sky-400 shadow-[0_0_50px_rgba(34,211,238,0.9)] border-2 border-cyan-200 active:scale-95 transition-all duration-150 flex items-center justify-center gap-3 cursor-pointer"
+              class="w-72 sm:w-88 md:w-96 py-4 sm:py-4.5 px-8 rounded-2xl font-['Exo_2',sans-serif] font-black text-white text-xl sm:text-2xl tracking-widest uppercase bg-gradient-to-r from-cyan-500 via-cyan-600 to-cyan-600 hover:from-cyan-500 hover:to-cyan-600 shadow-[0_0_50px_rgba(219,185,179,0.9)] border-2 border-slate-300/40 active:scale-95 transition-all duration-150 flex items-center justify-center gap-3 cursor-pointer"
               style="margin: 0;">
         <span>PLAY NOW</span>
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </button>
       
-      <span class="text-xs sm:text-sm font-mono text-cyan-300 uppercase tracking-widest font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,1)]" style="margin: 0;">
+      <span class="text-xs sm:text-sm font-mono text-slate-100 uppercase tracking-widest font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,1)]" style="margin: 0;">
         Orbit Ready • Good Luck!
       </span>
     </div>
@@ -74,10 +74,10 @@
 
   <!-- Bottom Center: Powered By ATG -->
   <div class="w-full flex justify-center pb-4 relative z-10">
-    <div class="flex items-center gap-2 px-5 py-2 rounded-full bg-slate-950/90 border border-cyan-500/40 shadow-2xl">
-      <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+    <div class="flex items-center gap-2 px-5 py-2 rounded-full bg-slate-950/90 border border-slate-300/40 shadow-2xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 animate-pulse"></span>
       <span class="text-xs sm:text-sm font-mono tracking-widest uppercase text-slate-300">
-        POWERED BY <strong class="text-amber-400 font-bold tracking-wider">ZEVYRO</strong>
+        POWERED BY <strong class="text-slate-200 font-bold tracking-wider">ZEVYRO</strong>
       </span>
     </div>
   </div>

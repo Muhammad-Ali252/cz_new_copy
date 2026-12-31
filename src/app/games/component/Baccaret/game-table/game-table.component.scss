@@ -1,14 +1,14 @@
 .game-container {
   height: 100vh; height: 100dvh;
-  background: linear-gradient(135deg, #0a1e0a 0%, #1a3a1a 50%, #0a1e0a 100%);
+  background: linear-gradient(135deg, #160306 0%, #2e070d 50%, #160306 100%);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
 .game-header {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 100%);
-  border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+  background: linear-gradient(180deg, rgba(13, 2, 4, 0.8) 0%, rgba(13, 2, 4, 0.6) 100%);
+  border-bottom: 2px solid rgba(224, 200, 197, 0.3);
   flex-shrink: 0;
   
   .flex {
@@ -135,7 +135,7 @@
   width: 80px;
   height: 112px;
   border-radius: 8px;
-  border: 2px solid rgba(180, 83, 9, 0.5);
+  border: 2px solid rgba(218, 190, 187, 0.5);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   object-fit: cover;
   transition: all 0.3s ease;
@@ -165,13 +165,13 @@
   bottom: -24px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.8);
-  color: #fbbf24;
+  background: rgba(13, 2, 4, 0.8);
+  color: #e1cac7;
   padding: 0.15rem 0.5rem;
   border-radius: 0.375rem;
   font-size: 0.75rem;
   font-weight: 700;
-  border: 1px solid rgba(251, 191, 36, 0.5);
+  border: 1px solid rgba(225, 202, 199, 0.5);
   white-space: nowrap;
   
   @media (max-width: 768px) {
@@ -363,7 +363,7 @@
   
   &.player-score {
     background: linear-gradient(135deg, #ff5f2e, #bb122e);
-    border-color: #fdc893;
+    border-color: #e9d8d6;
   }
 }
 
@@ -467,7 +467,7 @@
 }
 
 .tie-area {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.3));
+  background: linear-gradient(135deg, rgba(139, 15, 38, 0.2), rgba(84, 12, 24, 0.3));
   border-color: #10b981;
   color: #6ee7b7;
   &::before { border-color: #10b981; }
@@ -483,7 +483,7 @@
 .player-area {
   background: linear-gradient(135deg, rgba(255, 95, 46, 0.2), rgba(223, 22, 56, 0.3));
   border-color: #ff5f2e;
-  color: #fdc893;
+  color: #e9d8d6;
   &::before { border-color: #ff5f2e; }
 }
 
@@ -625,7 +625,7 @@
   top: 64%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: linear-gradient(135deg, rgba(234, 179, 8, 0.95), rgba(202, 138, 4, 0.95));
+  background: linear-gradient(135deg, rgba(228, 209, 206, 0.95), rgba(226, 206, 203, 0.95));
   color: #1a1a1a;
   padding: 1rem 2rem;
   border-radius: 0.75rem;
@@ -635,7 +635,7 @@
   box-shadow: 
     0 4px 16px rgba(0, 0, 0, 0.5),
     inset 0 1px 2px rgba(255, 255, 255, 0.3);
-  border: 2px solid #fbbf24;
+  border: 2px solid #e1cac7;
   animation: messageAppear 0.5s ease;
   z-index: 100;
   max-width: 90%;
@@ -677,8 +677,8 @@
 
 // Responsive Control Panel
 .control-panel {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.8) 100%);
-  border-top: 2px solid rgba(212, 175, 55, 0.3);
+  background: linear-gradient(180deg, rgba(13, 2, 4, 0.6) 0%, rgba(13, 2, 4, 0.8) 100%);
+  border-top: 2px solid rgba(224, 200, 197, 0.3);
   padding: 0.875rem 1rem;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -935,14 +935,14 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   
   &:not(:disabled):hover {
-    background: linear-gradient(135deg, #4b5563, #374151);
+    background: linear-gradient(135deg, #4b5563, #4a0b15);
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
   }
 }
 
 .deal-btn,
 .new-game-btn {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, #8b0f26, #540c18);
   color: white;
   box-shadow: 
     0 2px 4px rgba(0, 0, 0, 0.3),
@@ -954,7 +954,7 @@
   }
   
   &:not(:disabled):hover {
-    background: linear-gradient(135deg, #059669, #047857);
+    background: linear-gradient(135deg, #540c18, #430a13);
     box-shadow: 
       0 3px 6px rgba(0, 0, 0, 0.4),
       inset 0 1px 1px rgba(255, 255, 255, 0.3);
@@ -1236,7 +1236,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #374151, #14151c);
+  background: linear-gradient(135deg, #374151, #1f0509);
   border: 2px solid rgba(255, 255, 255, 0.2);
   color: white;
   cursor: pointer;

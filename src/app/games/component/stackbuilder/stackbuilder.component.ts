@@ -6,6 +6,7 @@ import { GameEngineApiService } from '../../../Services/game-engine-api.service'
 import { GameBetLimitsService, BetLimits } from '../../../Services/game-bet-limits.service';
 import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
 import { GameBackButtonComponent } from '../../shared/game-back-button/game-back-button.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 interface Block {
   x: number;
@@ -108,6 +109,7 @@ interface FloorTheme {
   styleUrl: './stackbuilder.component.scss'
 })
 export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   private toastr = inject(GameToastService).forGame('stack-builder');
   @ViewChild('canvas3d') private canvasRef!: ElementRef<HTMLCanvasElement>;
   @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
@@ -554,6 +556,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
             const paid = Number(r.data?.payoutAmount ?? 0);
             if (paid > 0) {
               this.lastWonAmount = paid;
+              this.vaultWin.celebrate(paid, this.bet);
               this.lastMultiplier = this.bet > 0 ? paid / this.bet : this.lastMultiplier;
             } else {
               // The sealed outcome had this tower falling before the claimed floor - nothing paid.

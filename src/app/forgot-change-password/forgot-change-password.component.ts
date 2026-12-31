@@ -1,3 +1,4 @@
+import { AuthArtComponent } from '../components/auth-art/auth-art.component';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -19,7 +20,7 @@ import { LoaderService } from '../Services/loader-service.service';
 
 @Component({
   selector: 'app-forgot-change-password',
-  imports: [ReactiveFormsModule, CommonModule, FontAwesomeModule,LoaderComponent],
+  imports: [AuthArtComponent, ReactiveFormsModule, CommonModule, FontAwesomeModule,LoaderComponent],
   templateUrl: './forgot-change-password.component.html',
   styleUrl: './forgot-change-password.component.scss',
 })

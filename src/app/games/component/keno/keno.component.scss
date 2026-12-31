@@ -36,9 +36,9 @@
     inset: 0;
     background: radial-gradient(
       circle at center,
-      rgba(0, 0, 0, 0.15) 0%,
-      rgba(7, 8, 10, 0.55) 75%,
-      rgba(5, 6, 8, 0.85) 100%
+      rgba(13, 2, 4, 0.15) 0%,
+      rgba(13, 2, 4, 0.55) 75%,
+      rgba(13, 2, 4, 0.85) 100%
     );
     pointer-events: none;
   }
@@ -92,7 +92,7 @@
       margin-bottom: clamp(16px, 2.5vh, 28px);
       line-height: 1;
       color: #ffffff;
-      background: linear-gradient(180deg, #ffffff 0%, #fee6cf 30%, #ff5f2e 65%, #ff5f2e 100%);
+      background: linear-gradient(180deg, #fff, #ead5d3);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.95);
@@ -107,7 +107,7 @@
       width: 100%;
       max-width: 440px;
       height: 12px;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(13, 2, 4, 0.7);
       backdrop-filter: blur(8px);
       border-radius: 999px;
       overflow: hidden;
@@ -117,7 +117,7 @@
 
       .loader-progress-fill {
         height: 100%;
-        background: linear-gradient(90deg, #ff5f2e 0%, #10b981 100%);
+        background: linear-gradient(90deg, #ff5f2e 0%, #8b0f26 100%);
         border-radius: 999px;
         transition: width 0.25s ease-out;
         box-shadow: 0 0 16px rgba(255, 95, 46, 0.85);
@@ -156,8 +156,8 @@
         height: clamp(50px, 7vh, 66px);
         border: none;
         border-radius: 16px;
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        border-bottom: 4px solid #064e3b;
+        background: linear-gradient(135deg, #8b0f26 0%, #540c18 100%);
+        border-bottom: 4px solid #2e070d;
         color: #ffffff;
         font-family: 'Chakra Petch', sans-serif;
         font-size: clamp(18px, 2.4vw, 24px);
@@ -183,7 +183,7 @@
 
       .ready-subtext {
         font-size: clamp(11px, 1.3vw, 14px);
-        color: #e1d6cb;
+        color: #ebdcda;
         margin-top: 10px;
         font-weight: 700;
         letter-spacing: 0.5px;
@@ -244,11 +244,11 @@
 
 // THE BUTTONS (Tiles)
 .tile-3d {
-  @apply relative aspect-square rounded sm:rounded-md bg-gradient-to-b from-[#252a36] to-[#0a0a0d]
-          text-[11px] sm:text-xs lg:text-sm font-black text-slate-400 border-t border-white/10
+  @apply relative aspect-square rounded sm:rounded-md bg-gradient-to-b from-[#5c0a1b] to-[#2a050d]
+          text-[11px] sm:text-xs lg:text-sm font-black text-slate-200 border-t border-white/10
           transition-all duration-75 flex items-center justify-center cursor-pointer select-none;
   
-  box-shadow: 0 3px 0 0 #000, 0 4px 6px rgba(0,0,0,0.5);
+  box-shadow: 0 3px 0 0 #130205, 0 4px 6px rgba(0,0,0,0.5);
 
   &:hover:not(:disabled) { @apply text-white border-t-white/20; }
 
@@ -258,8 +258,8 @@
   }
 
   &.tile-selected {
-    @apply from-blue-500 to-blue-700 text-white border-t-blue-300/40;
-    box-shadow: 0 3px 0 0 #990f26, 0 0 14px rgba(255,95,46,0.3);
+    @apply from-slate-50 to-slate-200 text-slate-900 border-t-blue-300/40;
+    box-shadow: 0 3px 0 0 #a38280, 0 0 14px rgba(255,95,46,0.3);
   }
 
   &.tile-drawing {
@@ -288,7 +288,7 @@
     transform: translateY(2px);
     box-shadow: 0 2px 0 0 #800d20;
   }
-  &:disabled { @apply opacity-50 grayscale cursor-not-allowed; box-shadow: 0 3px 0 0 #000; }
+  &:disabled { @apply opacity-50 grayscale cursor-not-allowed; box-shadow: 0 3px 0 0 #130205; }
 }
 
 .btn-game-secondary {

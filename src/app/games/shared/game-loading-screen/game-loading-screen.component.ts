@@ -29,7 +29,7 @@ import { CommonModule } from '@angular/common';
             <div class="gls-progress-fill" [style.width.%]="progress"></div>
           </div>
           <div class="gls-progress-row">
-            <span class="gls-progress-label">INITIALIZING...</span>
+            <span class="gls-progress-label">Opening</span>
             <span class="gls-progress-pct">{{ progress }}%</span>
           </div>
         </div>
@@ -45,7 +45,7 @@ import { CommonModule } from '@angular/common';
       <div class="gls-footer">
         <div class="gls-footer-pill">
           <span class="gls-footer-dot"></span>
-          <span class="gls-footer-text">POWERED BY <strong class="gls-footer-brand">ZEVYRO</strong></span>
+          <span class="gls-footer-text">Powered by <strong class="gls-footer-brand">Zevyro</strong></span>
         </div>
       </div>
     </div>
@@ -56,7 +56,7 @@ export class GameLoadingScreenComponent implements OnInit, OnDestroy {
   @Input() gameName = '';
   @Input() logoSrc = '';
   @Input() tagline = '';
-  @Input() ctaLabel = 'PLAY NOW';
+  @Input() ctaLabel = 'Play now';
   // How long the simulated progress bar takes to fill, in ms.
   @Input() durationMs = 1600;
   @Output() ready = new EventEmitter<void>();

@@ -9,6 +9,7 @@ import { GameBetLimitsService } from '../../../Services/game-bet-limits.service'
 import { GameToastService } from '../../../Services/game-toast.service';
 import { AutoTransparentImgComponent } from '../../../shared/auto-transparent-img/auto-transparent-img.component';
 import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 export type FruitType = 'watermelon' | 'dragonfruit' | 'lemon' | 'orange' | 'cherries';
 
@@ -53,6 +54,7 @@ const TOTAL_TILES = 25;
   styleUrl: './diamonds-and-mines.scss'
 })
 export class DiamondsAndMinesComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
   isLoading = signal(true);
   private readonly destroy$ = new Subject<void>();
@@ -490,6 +492,7 @@ export class DiamondsAndMinesComponent implements OnInit, OnDestroy {
 
           this.gameState.set('WON');
           this.lastWin.set({ amount: payout, multiplier: mult });
+          this.vaultWin.celebrate(payout, this.betAmount());
           this.roundId = null;
           this.playCashout();
           this.walletPanel?.refresh();

@@ -1107,6 +1107,7 @@ button {
 .v-spin { position: relative; display: block; width: calc(100% - 8px); height: 132px; margin: 30px 4px 0; padding: 0 22px; overflow: hidden; border: 0; border-radius: 26px; background: #3a0610; color: #fff; text-align: left;
   img { position: absolute; right: -132px; top: -64px; width: 260px; height: 260px; max-width: none; }
   span { position: relative; display: block; } }
+.v-spin .v-spin__lady { right: 14px; top: 8px; width: auto; height: 268px; }
 .v-spin__title { font: 500 30px/1.15 var(--font-display); font-optical-sizing: none; margin-bottom: 4px; }
 
 .v-section { margin-top: 38px; padding: 0 4px; scroll-margin-top: 80px; }
@@ -1123,28 +1124,53 @@ button {
 .v-tag--bonus { background: var(--v-pearl); color: var(--v-ink); }
 .v-tag + .v-tag--bonus { margin-left: 0; bottom: auto; top: 14px; }
 
-.v-row { display: flex; gap: 18px; margin: 0 -12px; padding: 6px 16px 14px; overflow-x: auto; scroll-snap-type: x proximity; }
-.v-medal { flex: none; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0; border: 0; background: none; color: #fff; scroll-snap-align: start; }
+.v-row { display: flex; gap: 18px; margin: 0 -12px; padding: 6px 12px 14px; scroll-padding-left: 12px; overflow-x: auto; scroll-snap-type: x proximity; }
+.v-medal { flex: none; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0; border: 0; background: none; color: #fff; scroll-snap-align: start; }
 .v-medal__face { position: relative; display: grid; place-items: center; width: 96px; height: 96px; padding: 12px; border-radius: 50%;
   .v-art { max-height: 72px; } }
 .v-medal__name { font-weight: 600; font-size: 14px; line-height: 1.25; text-align: center; }
 .v-row--plaques .v-game { flex: none; width: 164px; }
 
-@media (max-width: 767px) {
+@media (min-width: 560px) and (max-width: 768px) {
+  .v-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v-game__plaque { height: 220px; border-radius: 110px 110px 24px 24px; }
+  .v-game__plaque--drop { border-radius: 24px 24px 110px 110px; }
+}
+@media (max-width: 559px) {
   .v-grid .v-game--wide { grid-column: span 2; .v-game__plaque { height: 200px; border-radius: 100px; } }
 }
-@media (min-width: 768px) {
-  .v-stage { flex-direction: row; justify-content: space-between; gap: 40px; max-width: 1240px; margin: 0 auto; padding: 24px 12px 40px; }
-  .v-stage__copy { flex: 1; min-width: 0; max-width: 480px; }
-  .v-stage__lead { display: block; margin: 0 0 34px; color: #fff; font-size: clamp(40px, 5.6vw, 80px); line-height: 1; text-wrap: balance; }
-  .v-stage__name { text-align: left; order: -1; font-size: clamp(30px, 3.4vw, 46px); }
-  .v-play { width: auto; padding: 0 44px; }
-  .v-dial { margin-inline: 0; font-size: clamp(9px, 1.15vw, 16px); }
-  .v-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 36px 28px; }
-  .v-game__plaque { height: 230px; border-radius: 110px 110px 24px 24px; }
-  .v-game__plaque--drop { border-radius: 24px 24px 110px 110px; }
-  .v-section { max-width: 1240px; margin: 64px auto 0; padding: 0 12px; }
-  .v-section__title { font-size: 44px; margin-bottom: 28px; }
-  .v-spin { max-width: 1216px; margin: 40px auto 0; }
-  .v-row--plaques .v-game { width: 200px; }
+@media (min-width: 769px) {
+  .v-stage { flex-direction: row; justify-content: space-between; gap: 32px; max-width: 1240px; margin: 0 auto; padding: 36px 12px 76px; }
+  .v-stage__copy { flex: 1; min-width: 0; max-width: 540px; }
+  .v-stage__lead { display: block; margin: 0 0 36px; color: #fff; font-size: clamp(46px, 6.2vw, 88px); line-height: 1; text-wrap: balance; }
+  .v-stage__pick { justify-content: flex-start; }
+  .v-stage__name { flex: 0 1 auto; order: -1; margin-right: 12px; text-align: left; font-size: clamp(28px, 3vw, 42px); }
+  .v-play { width: auto; min-height: 58px; margin-top: 22px; padding: 0 44px; font-size: 18px; }
+  .v-dial { margin-inline: 0; font-size: clamp(9px, 1.22vw, 17.5px); }
+  .v-spin { display: none; }
+  .v-grid { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 44px 32px; }
+  .v-game { gap: 20px; }
+  .v-game__plaque { height: 290px; padding: 26px; border-radius: 145px 145px 28px 28px; }
+  .v-game__plaque--drop { border-radius: 28px 28px 145px 145px; }
+  .v-game__name { font-size: 27px; }
+  .v-grid .v-art, .v-grid ::ng-deep app-auto-transparent-img .v-art { max-height: 176px; }
+  .v-section { max-width: 1240px; margin: 88px auto 0; padding: 0 12px; scroll-margin-top: 130px; }
+  .v-section__title { font-size: 50px; margin-bottom: 36px; }
+  .v-row { gap: 28px; }
+  .v-medal { width: 136px; font-size: 16px; }
+  .v-medal__face { width: 136px; height: 136px; padding: 18px; .v-art { max-height: 100px; } }
+  .v-row--plaques .v-game { width: 230px; }
+}
+@media (max-width: 385px) { .v-spin .v-spin__lady { right: -6px; } .v-spin__title { font-size: 27px; } }
+/* She stands beside the dial with her hand on its rim; needs room, so wide screens only. */
+.v-dial__lady { display: none; }
+@media (min-width: 1180px) {
+  .v-stage { padding-top: 30px; }
+  .v-stage__copy { flex: 0 0 22vw; max-width: 300px; }
+  .v-stage__lead { font-size: clamp(43px, 3.6vw, 51px); }
+  .v-dial { margin: 34px -74px 0 0; font-size: clamp(11px, 0.95vw, 13.7px); }
+  .v-dial__lady { position: absolute; z-index: 1; display: block; right: 41.4em; bottom: -1.4em; width: auto; height: 47em; max-width: none; pointer-events: none; filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.5)); }
+}
+@media (min-width: 769px) and (max-width: 1290px) {
+  .v-stage, .v-section { padding-inline: 28px; }
 }

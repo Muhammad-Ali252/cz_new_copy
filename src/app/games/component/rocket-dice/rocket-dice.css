@@ -14,8 +14,8 @@
 }
 
 .casino-felt {
-  background: radial-gradient(ellipse at 60% 45%, #164833 0%, #0e2e20 45%, #071911 80%, #030d09 100%);
-  background-color: #071911;
+  background: radial-gradient(ellipse at 60% 45%, #33070f 0%, #210509 45%, #110205 80%, #0d0204 100%);
+  background-color: #110205;
   position: relative;
 }
 
@@ -32,8 +32,8 @@
 }
 
 .felt-vignette {
-  background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.6) 100%),
-              linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, transparent 30%, transparent 70%, rgba(0, 0, 0, 0.3) 100%);
+  background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(13, 2, 4, 0.6) 100%),
+              linear-gradient(to right, rgba(13, 2, 4, 0.5) 0%, transparent 30%, transparent 70%, rgba(13, 2, 4, 0.3) 100%);
 }
 
 /* ========================================================
@@ -41,7 +41,7 @@
 ======================================================== */
 .btn-toggle-active {
   background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 30%, #e5e7eb 70%, #d1d5db 100%);
-  color: #111827;
+  color: #1e0409;
   border: 1px solid #ffffff;
   box-shadow: 
     0 4px 6px -1px rgba(0, 0, 0, 0.3),
@@ -52,7 +52,7 @@
 }
 
 .btn-toggle-inactive {
-  background: linear-gradient(180deg, #4b5563 0%, #374151 50%, #1f2937 100%);
+  background: linear-gradient(180deg, #4b5563 0%, #4a0b15 50%, #2f070d 100%);
   color: #d1d5db;
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 
@@ -61,7 +61,7 @@
     inset 0 -1px 0 rgba(0, 0, 0, 0.4);
 }
 .btn-toggle-inactive:hover {
-  background: linear-gradient(180deg, #5a6575 0%, #434e5d 50%, #293444 100%);
+  background: linear-gradient(180deg, #5a6575 0%, #570c19 50%, #3b0811 100%);
   color: #ffffff;
 }
 
@@ -132,7 +132,7 @@
    ROLL MAIN BUTTON GLOW
 ======================================================== */
 .roll-main-btn {
-  background: radial-gradient(circle at 35% 35%, #10b981 0%, #059669 60%, #047857 100%);
+  background: radial-gradient(circle at 35% 35%, #8b0f26 0%, #540c18 60%, #430a13 100%);
   box-shadow: 
     0 0 20px rgba(16, 185, 129, 0.6),
     0 6px 12px rgba(0, 0, 0, 0.4),
@@ -140,7 +140,7 @@
     inset 0 -3px 4px rgba(0, 0, 0, 0.4);
 }
 .roll-main-btn:hover:not(:disabled) {
-  background: radial-gradient(circle at 35% 35%, #34d399 0%, #10b981 60%, #059669 100%);
+  background: radial-gradient(circle at 35% 35%, #941029 0%, #8b0f26 60%, #540c18 100%);
   box-shadow: 
     0 0 28px rgba(16, 185, 129, 0.8),
     0 8px 16px rgba(0, 0, 0, 0.5),
@@ -178,7 +178,7 @@
   position: absolute;
   width: 13px;
   height: 13px;
-  background: radial-gradient(circle at 35% 35%, #374151 0%, #111827 70%, #000000 100%);
+  background: radial-gradient(circle at 35% 35%, #374151 0%, #111827 70%, #0d0204 100%);
   border-radius: 50%;
   box-shadow: 
     inset 1px 1px 2px rgba(0, 0, 0, 0.95),
@@ -234,7 +234,7 @@
   left: 50%;
   width: 90%;
   height: 20px;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 55%, transparent 75%);
+  background: radial-gradient(ellipse at center, rgba(13, 2, 4, 0.7) 0%, rgba(13, 2, 4, 0.3) 55%, transparent 75%);
   transform: translateX(-50%);
   border-radius: 50%;
   filter: blur(4px);
@@ -498,7 +498,7 @@
   width: 5px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(13, 2, 4, 0.2);
   border-radius: 4px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {

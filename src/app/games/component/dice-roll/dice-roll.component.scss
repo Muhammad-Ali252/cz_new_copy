@@ -79,7 +79,7 @@
 .inspect-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.92);
+  background: rgba(13, 2, 4, 0.92);
   backdrop-filter: blur(10px);
   z-index: 999999;
   display: flex;
@@ -91,7 +91,7 @@
 .security-card {
   width: 100%;
   max-width: 440px;
-  background: #0d0e13;
+  background: #150306;
   border: 1px solid rgba(239, 68, 68, 0.4);
   border-radius: 20px;
   padding: 2.2rem 1.8rem;
@@ -130,7 +130,7 @@
 }
 
 .desc-text {
-  color: #94a3b8;
+  color: #f0dedc;
   font-size: 0.95rem;
   line-height: 1.5;
   margin-bottom: 1.5rem;

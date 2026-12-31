@@ -4,7 +4,7 @@
   </span>
 
   <!-- Top Banner -->
-  <div class="game-banner" [style.background]="cardBackground">
+  <div class="game-banner" [style.background-color]="'color-mix(in srgb, ' + (info.bgclr || '#8a1026') + ' 58%, #16020a)'">
     <div class="banner-content">
       <div class="banner-logo-card">
         <app-auto-transparent-img *ngIf="isWideLogo(info.image); else infoLogo" [src]="info.image" [alt]="info.gameName"></app-auto-transparent-img>

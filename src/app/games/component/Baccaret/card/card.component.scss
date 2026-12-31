@@ -44,7 +44,7 @@
       145deg,
       rgba(255, 255, 255, 0.15) 0%,
       transparent 40%,
-      rgba(0, 0, 0, 0.1) 100%
+      rgba(13, 2, 4, 0.1) 100%
     );
     border-radius: 12px;
     pointer-events: none;
@@ -303,8 +303,8 @@
   }
   50% {
     filter: 
-      drop-shadow(0 0 20px rgba(251, 191, 36, 0.8))
-      drop-shadow(0 0 40px rgba(251, 191, 36, 0.6))
+      drop-shadow(0 0 20px rgba(225, 202, 199, 0.8))
+      drop-shadow(0 0 40px rgba(225, 202, 199, 0.6))
       drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
   }
 }
@@ -414,7 +414,7 @@
     left: 10%;
     width: 80%;
     height: 20px;
-    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.4), transparent);
+    background: radial-gradient(ellipse, rgba(13, 2, 4, 0.4), transparent);
     filter: blur(8px);
     opacity: 0.6;
     transform: translateZ(-50px);

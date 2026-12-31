@@ -19,6 +19,7 @@ import { UtilsService } from '../../../Services/utils.service';
 import { GameBetLimitsService, BetLimits } from '../../../Services/game-bet-limits.service';
 import { GameWalletPanelComponent } from '../../shared/game-wallet-panel/game-wallet-panel.component';
 import { Subject, takeUntil } from 'rxjs';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 export type CoinSide = 'heads' | 'tails';
 type ApiCoinSide = 'heads' | 'tails';
@@ -49,6 +50,7 @@ const RESULT_PHASE_DURATION = 3500;
   styleUrl: './coin-flip.component.scss'
 })
 export class CoinFlipComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   private readonly destroy$ = new Subject<void>();
   private api        = inject(ApiCallService);
   private err        = inject(ErrorhandlingService);
@@ -254,6 +256,7 @@ export class CoinFlipComponent implements OnInit, OnDestroy {
       if (winAmount > 0) {
         this.resultType    = 'win';
         this.resultMessage = `${sideLabel}! You Won $${winAmount.toFixed(2)}!`;
+        this.vaultWin.celebrate(winAmount, this.betAmount);
       } else {
         this.resultType    = 'lose';
         this.resultMessage = `${sideLabel}! Better Luck Next Time`;

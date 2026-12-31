@@ -8,6 +8,7 @@ import { GameBackButtonComponent } from '../../shared/game-back-button/game-back
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
 import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 const GAME_CODE = 'DARKCASTLE';
 
@@ -52,6 +53,7 @@ export interface BonusRow {
   styleUrl: './darkCastle.css',
 })
 export class DarkCastleComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
   isLoading = signal(true);
   private readonly destroy$ = new Subject<void>();
@@ -925,6 +927,7 @@ export class DarkCastleComponent implements OnInit, OnDestroy {
       this.startLineCycle(wins);
       this.animateRollingWin(realWin);
 
+      this.vaultWin.celebrate(realWin, bet);
       if (realWin >= bet * 15) {
         this.triggerBigWin(realWin);
       } else {

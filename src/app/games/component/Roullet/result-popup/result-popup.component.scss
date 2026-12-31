@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(13, 2, 4, 0.85);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -14,11 +14,11 @@
 
 .popup-content {
   position: relative;
-  background: linear-gradient(135deg, #14151c 0%, #0d0e12 100%);
+  background: linear-gradient(135deg, #1f0509 0%, #140306 100%);
   border-radius: 16px;
-  border: 3px solid #d4af37;
+  border: 3px solid #e0c8c5;
   box-shadow: 
-    0 0 40px rgba(212, 175, 55, 0.5),
+    0 0 40px rgba(224, 200, 197, 0.5),
     0 20px 60px rgba(0, 0, 0, 0.8);
   padding: 2rem;
   max-width: 400px;
@@ -33,7 +33,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border: 2px solid rgba(255, 255, 255, 0.3);
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(13, 2, 4, 0.5);
   color: white;
   border-radius: 50%;
   cursor: pointer;
@@ -86,7 +86,7 @@
   }
 
   &.black {
-    background: linear-gradient(135deg, #14151c 0%, #0d0e12 100%);
+    background: linear-gradient(135deg, #1f0509 0%, #140306 100%);
   }
 
   &.green {
@@ -107,7 +107,7 @@
     font-weight: bold;
     letter-spacing: 2px;
     text-transform: uppercase;
-    background: linear-gradient(90deg, #d4af37, #ffd700, #d4af37);
+    background: linear-gradient(180deg, #fff, #ead5d3);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -116,7 +116,7 @@
   }
 
   &.won h2 {
-    background: linear-gradient(90deg, #10b981, #34d399, #10b981);
+    background: linear-gradient(180deg, #fff, #ead5d3);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -124,7 +124,7 @@
   }
 
   &.lost h2 {
-    background: linear-gradient(90deg, #ef4444, #f87171, #ef4444);
+    background: linear-gradient(180deg, #fff, #ead5d3);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -141,7 +141,7 @@
   padding: 1rem 2rem;
   background: rgba(255, 255, 255, 0.05);
   border-radius: 8px;
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  border: 1px solid rgba(224, 200, 197, 0.3);
   width: 100%;
 }
 
@@ -189,7 +189,7 @@
     transform: scale(1.05);
     box-shadow: 
       0 12px 32px rgba(0, 0, 0, 0.8),
-      0 0 0 8px rgba(212, 175, 55, 0.3);
+      0 0 0 8px rgba(224, 200, 197, 0.3);
   }
 }
 

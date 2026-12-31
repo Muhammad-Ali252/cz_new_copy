@@ -4,13 +4,13 @@
   gap: 0.75rem;
   padding: 1rem;
   background: 
-    linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(0, 0, 0, 0.7) 100%);
+    linear-gradient(135deg, rgba(233, 217, 214, 0.05) 0%, rgba(13, 2, 4, 0.7) 100%);
   border-radius: 12px;
-  border: 3px solid #d4af37;
+  border: 1px solid rgba(233, 217, 214, 0.5);
   box-shadow: 
     0 6px 20px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 0 30px rgba(212, 175, 55, 0.15);
+    0 0 30px rgba(233, 217, 214, 0.15);
   position: relative;
   
   &::before {
@@ -22,7 +22,7 @@
     bottom: 0;
     border-radius: 12px;
     padding: 3px;
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.4), transparent 50%, rgba(212, 175, 55, 0.4));
+    background: linear-gradient(135deg, rgba(233, 217, 214, 0.4), transparent 50%, rgba(233, 217, 214, 0.4));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -31,7 +31,7 @@
 }
 
 .chip-title {
-  color: #ffd700;
+  color: #f3e9e7;
   font-weight: bold;
   font-size: 0.875rem;
   text-align: center;
@@ -83,7 +83,7 @@
     right: 0;
     bottom: 0;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%, rgba(0, 0, 0, 0.2) 100%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%, rgba(13, 2, 4, 0.2) 100%);
   }
 
   &:hover:not(:disabled) {
@@ -105,11 +105,11 @@
   &.selected {
     transform: scale(1.12);
     box-shadow: 
-      0 0 0 4px #ffd700,
+      0 0 0 4px #f3e9e7,
       0 12px 30px rgba(0, 0, 0, 0.7),
       0 0 40px rgba(255, 215, 0, 0.6),
       inset 0 2px 4px rgba(255, 255, 255, 0.5);
-    border-color: #ffd700;
+    border-color: #f3e9e7;
     animation: chip-pulse 2s ease-in-out infinite;
   }
 }
@@ -117,14 +117,14 @@
 @keyframes chip-pulse {
   0%, 100% {
     box-shadow: 
-      0 0 0 4px #ffd700,
+      0 0 0 4px #f3e9e7,
       0 12px 30px rgba(0, 0, 0, 0.7),
       0 0 40px rgba(255, 215, 0, 0.6),
       inset 0 2px 4px rgba(255, 255, 255, 0.5);
   }
   50% {
     box-shadow: 
-      0 0 0 4px #ffd700,
+      0 0 0 4px #f3e9e7,
       0 12px 30px rgba(0, 0, 0, 0.7),
       0 0 50px rgba(255, 215, 0, 0.8),
       inset 0 2px 4px rgba(255, 255, 255, 0.5);
@@ -181,7 +181,7 @@
   }
 
   .chip.selected {
-    box-shadow: 0 0 0 3px #ffd700, 0 8px 16px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 0 3px #f3e9e7, 0 8px 16px rgba(0, 0, 0, 0.6);
   }
 }
 

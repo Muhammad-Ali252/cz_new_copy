@@ -7,6 +7,7 @@ import { GameBackButtonComponent } from '../../shared/game-back-button/game-back
 import { GameBetLimitsService } from '../../../Services/game-bet-limits.service';
 import { GameToastService } from '../../../Services/game-toast.service';
 import { GameLoadingScreenComponent } from '../../shared/game-loading-screen/game-loading-screen.component';
+import { VaultWinService } from '../../../Services/vault-win.service';
 
 const GAME_CODE = 'LUXURYFEAST';
 
@@ -41,6 +42,7 @@ export interface FlyingSparkle {
   styleUrl: './luxuryfeast.css'
 })
 export class LuxuryfeastComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   @ViewChild('walletPanel') walletPanel!: GameWalletPanelComponent;
   isLoading = true;
   private readonly destroy$ = new Subject<void>();
@@ -800,6 +802,7 @@ export class LuxuryfeastComponent implements OnInit, OnDestroy {
       this.statusText = `WIN +${this.formatCurrency(realWin)}!`;
       this.mobileStatusText = `WIN +${this.formatCurrency(realWin)}!`;
       this.playWinFanfare(realWin >= this.totalBet * 10);
+      this.vaultWin.celebrate(realWin, this.totalBet);
 
       if (realWin >= this.totalBet * 15 && bellCount < 6) {
         this.triggerWinCelebration(realWin);

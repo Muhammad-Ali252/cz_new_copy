@@ -487,7 +487,6 @@ input:-webkit-autofill:active {
 .login-page { align-items: flex-start; padding: 0; background: linear-gradient(rgba(38, 3, 11, 0.55), rgba(24, 2, 7, 0.95) 70%), url("/vault/ground.webp") center -650px / 1300px, #6d0c20; background-blend-mode: normal, hard-light; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .login-page__content { width: 100%; max-width: 460px; min-height: 100%; margin: 0 auto; }
 .login-card { padding: 18px 20px 40px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
-.login-card::before { left: 50%; right: auto; top: -190px; width: 420px; height: 420px; margin-left: -210px; background: url("/vault/garnet.webp") center / 39% no-repeat, url("/vault/dial.webp") center / contain no-repeat; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.55)); pointer-events: none; }
 .login-card > * { position: relative; }
 .login-card__header { margin-bottom: 190px; .brand { visibility: hidden; } }
 .login-card__icon-btn { width: 44px; height: 44px; border: 1px solid var(--v-edge); border-radius: 50%; background: rgba(20, 1, 6, 0.6); color: #fff; svg { width: 18px; height: 18px; } }

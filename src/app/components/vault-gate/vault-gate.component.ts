@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { MusicService } from '../../Services/music.service';
 
 // The vault door shown once per browser tab on the public home page: the dial turns, then the
 // door splits and slides away. index.html hides the page behind it until this component is ready.
@@ -13,6 +14,7 @@ const SEEN_KEY = 'ev_vault_opened';
 })
 export class VaultGateComponent implements OnInit, OnDestroy {
   private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private music = inject(MusicService);
   private timer?: ReturnType<typeof setTimeout>;
 
   readonly visible = signal(false);
@@ -30,6 +32,7 @@ export class VaultGateComponent implements OnInit, OnDestroy {
   open(): void {
     if (this.opening()) return;
     this.opening.set(true);
+    this.music.playEffect('open');
     try {
       sessionStorage.setItem(SEEN_KEY, '1');
     } catch {

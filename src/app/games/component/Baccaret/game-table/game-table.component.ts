@@ -14,6 +14,7 @@ import { GameWalletPanelComponent } from '../../../shared/game-wallet-panel/game
 import { Router } from '@angular/router';
 import { gameLobbyUrl } from '../../../shared/game-account/game-account.config';
 import { Subject, takeUntil } from 'rxjs';
+import { VaultWinService } from '../../../../Services/vault-win.service';
 
 @Component({
   selector: 'app-game-table',
@@ -24,6 +25,7 @@ import { Subject, takeUntil } from 'rxjs';
   providers: [ApiCallService]
 })
 export class GameTableComponent implements OnInit, OnDestroy {
+  private vaultWin = inject(VaultWinService);
   private toastr = inject(GameToastService).forGame('baccarat');
   private readonly destroy$ = new Subject<void>();
   @ViewChild('walletPanel') walletPanel?: GameWalletPanelComponent;
@@ -216,7 +218,9 @@ mapNumberToCard(num: number): Card {
      ;
     const winBets = bets.filter((b: any) => b.result === 'Win');
     if (winBets.length > 0) {
-      return `You won $${winBets.reduce((sum: number, b: any) => sum + b.payout, 0)}`;
+      const won = winBets.reduce((sum: number, b: any) => sum + b.payout, 0);
+      this.vaultWin.celebrate(won, this.currentBetAmount);
+      return `You won $${won}`;
     }
     return 'You lost';
   }
