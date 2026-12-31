@@ -1168,7 +1168,7 @@ button {
 @media (min-width: 769px) and (max-width: 1290px) {
   .v-stage, .v-section { padding-inline: 28px; }
 }
-/* Instant games: a wall of safe-deposit boxes. A touch swings the door open. */
+/* Instant games: a wall of safe-deposit boxes. A touch swings the door inwards, so it never covers the box beside it. */
 .v-cabinet { position: relative; padding: 12px; border-radius: 24px;
   background: linear-gradient(160deg, #f7efed, #a08487 22%, #e9dcda 42%, #7d6165 68%, #d9cccb);
   box-shadow: 0 0 0 1px #5d4448, 0 22px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 #fff, inset 0 -1px 2px rgba(0, 0, 0, 0.45); }
@@ -1192,8 +1192,8 @@ button {
 .v-box__bonus { position: absolute; top: 8px; right: 8px; padding: 1px 8px; border-radius: 10px; background: #b3152f; color: #fff; font: 600 12px/18px var(--font-family); box-shadow: 0 0 0 1px #d9cccb; }
 .v-box:first-child { .v-box__art { padding: 20px 20px 8px; }
   .v-box__plate { margin: 0 14px 14px; padding: 5px 10px; font: 500 22px/1.25 var(--font-display); font-optical-sizing: none; } }
-.v-box:active .v-box__door, .v-box:focus-visible .v-box__door { transform: rotateY(-32deg); }
-@media (hover: hover) { .v-box:hover .v-box__door { transform: rotateY(-32deg); } }
+.v-box:active .v-box__door, .v-box:focus-visible .v-box__door { transform: rotateY(34deg); }
+@media (hover: hover) { .v-box:hover .v-box__door { transform: rotateY(34deg); } }
 @media (min-width: 1000px) {
   .v-cabinet { padding: 18px; border-radius: 32px; }
   .v-cabinet__boxes { display: flex; flex-wrap: wrap; gap: 12px; padding: 14px; overflow: visible; border-radius: 18px; }
@@ -1209,3 +1209,25 @@ button {
 @media (min-width: 560px) { .v-grid { --cols: 3; --gap: 18px; display: flex; flex-wrap: wrap; justify-content: center; .v-game { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - 0.1px); } } }
 @media (min-width: 769px) { .v-grid { --gap: 32px; } }
 @media (min-width: 1152px) { .v-grid { --cols: 4; } }
+
+/* ---------- the sides on wide screens ---------- */
+.v-pillar { display: none; }
+/* from 1500px there is room for a column beside the big dial (it reaches 682px from the middle) */
+@media (min-width: 1500px) {
+  :host { --pillar: min(112px, calc(50vw - 694px)); }
+  .v-pillar { position: fixed; z-index: 3; top: 0; bottom: 0; left: 0; display: block; width: var(--pillar); pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(10, 0, 3, 0.75), transparent 45%, rgba(10, 0, 3, 0.55)),
+      repeating-linear-gradient(90deg, #26040b 0, #6d1024 5px, #a52440 9px, #5a0b1c 13px, #1d0308 20px) 0 0 / 100% 100%;
+    box-shadow: 14px 0 30px rgba(0, 0, 0, 0.55);
+    /* platinum edge with rivets */
+    &::before { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 14px;
+      background: radial-gradient(circle 5px at 50% 50%, #fff, #b39c9a 45%, #4b3237 90%, transparent) center top / 14px 72px repeat-y, linear-gradient(90deg, #6b5054, #f7efed 30%, #cbb8b6 55%, #8d7478 85%, #4a3035); box-shadow: -1px 0 0 #2a0a11, 1px 0 0 #2a0a11; }
+    /* a small vault dial set into the column */
+    &::after { content: ""; position: absolute; top: 50%; left: 0; width: calc(100% - 14px); aspect-ratio: 1; background: url("/vault/garnet.webp") center / 38.4% no-repeat, url("/vault/dial.webp") center / contain no-repeat; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.65)); } }
+  .v-pillar--right { left: auto; right: 0; transform: scaleX(-1); }
+}
+@media (min-width: 1240px) {
+  /* rows run from column to column instead of being cut in the middle of nowhere */
+  .v-row { --side: calc((100vw - 100%) / 2); margin-inline: calc(var(--side) * -1); padding-inline: var(--side); scroll-padding-left: var(--side); }
+}

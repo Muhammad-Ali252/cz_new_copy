@@ -29,6 +29,7 @@ import { Component, Input } from '@angular/core';
       .art__stone { position: relative; width: 38.4%; height: auto; }
       .art__photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; animation: art-in 0.9s ease-out both; }
       .art__photo--login { object-position: 78% 30%; }
+      .art__photo--key { object-position: 82% 0; }
       .art__photo--signup { object-position: 36% 0; }
       .art__line { position: absolute; z-index: 2; left: 40px; right: 40px; bottom: 36px; margin: 0; max-width: 11ch; font: 500 clamp(44px, 5vw, 76px)/1 var(--font-display); font-optical-sizing: none; color: #fff; text-wrap: balance; }
       @keyframes art-in { from { opacity: 0; transform: scale(1.04); } }
@@ -39,5 +40,5 @@ import { Component, Input } from '@angular/core';
 export class AuthArtComponent {
   @Input() line = '';
   /** Photo for this screen (public/vault/lady-*.webp); without one the dial is shown. */
-  @Input() photo: '' | 'login' | 'signup' = '';
+  @Input() photo: '' | 'login' | 'signup' | 'key' = '';
 }

@@ -398,3 +398,38 @@ body:has(:is(.login-page, .signup-page, .forgot-page, .change-page, .reset-page,
 :is(.desktop-header, .mobile-header, .landing-header-3d):not(#_) { -webkit-backdrop-filter: none; backdrop-filter: none; background: #20040a; }
 app-deleteaccountmodel app-loader { display: none; }
 :is(app-logoutmodel, app-deleteaccountmodel):not(#_) button:last-of-type { min-height: 44px; color: #fff !important; font-weight: 600; }
+
+/* ---------- forgot and reset password: she hands over the new key ---------- */
+.forgot-page:not(#_) {
+  .back-link { order: 2; display: inline-flex; align-items: center; align-self: flex-start; gap: 4px; min-height: 44px; margin: 0 0 6px -5px; padding: 0; border: 0; background: none; text-decoration: none; }
+  .primary-button { margin-top: 10px; .arrow { display: none; } }
+}
+@media (max-width: 899px) {
+  :is(.forgot-page, .reset-page):not(#_) :is(.forgot-card, .reset-card)::before {
+    width: calc(100% + 40px); margin-inline: -20px; height: clamp(0px, calc(100dvh - var(--need, 640px)), 400px);
+    background: url("/vault/lady-key.webp") 100% 0 / cover no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 72%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 72%, transparent); }
+  .forgot-page:not(#_) .forgot-card { --need: 440px; }
+}
+
+/* ---------- KYC approved: the vault dial with a tick for its stone ---------- */
+.v-beside-rail:not(#_) app-kyc-form {
+  .kyc-celebrate { position: relative; display: grid; place-items: center; width: 208px; height: 208px; margin: 4px auto 22px; background: url("/vault/dial.webp") center / contain no-repeat; filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.55)); }
+  :is(.kyc-celebrate__glow, .kyc-shield-ring, .kyc-confetti) { display: none; }
+  .kyc-celebrate__shield { position: static; display: grid; place-items: center; width: 84px; height: 84px; margin: 0; }
+  .kyc-shield-inner { position: static; display: grid; place-items: center; width: 84px; height: 84px; border: 0; border-radius: 50%; background: url("/vault/garnet.webp") center / 100% no-repeat; box-shadow: none; transform: none; animation: none; }
+  .kyc-shield-check { width: 50px; height: 50px; color: #fff; stroke: #fff; filter: drop-shadow(0 2px 3px rgba(40, 0, 8, 0.7)); }
+  .kyc-celebrate__title { margin: 0 0 8px; color: #fff; background: none; -webkit-text-fill-color: currentColor; font: 500 46px/1.08 var(--font-display) !important; font-optical-sizing: none; text-align: center; text-shadow: none; opacity: 1; animation: none; }
+  .kyc-celebrate__subtitle { margin: 0; text-wrap: balance; color: var(--v-muted); font-size: 17px; line-height: 1.45; text-align: center; }
+  .kyc-benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 0; width: 100%; max-width: 640px; margin: 28px auto; padding: 6px 26px; box-sizing: border-box; border-radius: 26px; background: linear-gradient(#4a0d1c, #33070f); box-shadow: 0 0 0 1px #5d4448, 0 0 0 3px var(--v-platinum), 0 0 0 4px var(--v-platinum-dark), 0 20px 40px rgba(0, 0, 0, 0.5); }
+  .kyc-benefit { display: flex; align-items: center; opacity: 1; gap: 14px; min-height: 76px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; animation: none; &:nth-child(-n + 2) { border-bottom: 1px solid var(--v-hair); } }
+  .kyc-benefit__icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: linear-gradient(160deg, #fbf5f3, #b9a3a1); color: var(--v-garnet); box-shadow: 0 0 0 1px #5d4448, 0 3px 6px rgba(0, 0, 0, 0.45); svg { width: 20px; height: 20px; color: inherit; } }
+  .kyc-benefit__label { color: #fff; font-size: 16px; font-weight: 600; line-height: 1.25; }
+  .kyc-celebrate__cta { display: flex; justify-content: center; margin: 0; }
+  .kyc-btn-start { display: inline-flex; align-items: center; justify-content: center; min-width: 260px; min-height: 56px; padding: 0 34px; border: 0; border-radius: 28px; background: var(--v-pearl); color: var(--v-ink) !important; font-size: 17px; font-weight: 600; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); svg { display: none; } }
+  @media (max-width: 599px) {
+    .kyc-celebrate__title { font-size: 38px !important; }
+    .kyc-benefits { grid-template-columns: 1fr; padding: 4px 20px; }
+    .kyc-benefit { min-height: 64px; &:not(:last-child) { border-bottom: 1px solid var(--v-hair); } }
+    .kyc-btn-start { width: 100%; }
+  }
+}

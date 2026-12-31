@@ -11,6 +11,10 @@
   </button>
 </ng-template>
 
+<!-- Wide screens: two fluted vault columns close the empty sides, the rows slide in behind them -->
+<div class="v-pillar" aria-hidden="true"></div>
+<div class="v-pillar v-pillar--right" aria-hidden="true"></div>
+
 <!-- ===== Vault dial ===== -->
 <section class="v-stage" *ngIf="dialCurrent as cur" aria-label="Pick a game">
   <div class="v-stage__copy">
