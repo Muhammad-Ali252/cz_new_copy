@@ -103,3 +103,10 @@ body:has(.v-beside-rail):not(:has(.v-home)) .install-pill { display: none; }
 /* my games: the platinum rim stays when the pointer is on a card, and the card itself is a panel */
 .v-beside-rail:not(#_) app-account .acct-card { background: var(--v-sheet);
   &, &:hover { box-shadow: 0 0 0 1px #5d4448, 0 0 0 3px var(--v-platinum), 0 0 0 4px var(--v-platinum-dark), 0 16px 30px rgba(0, 0, 0, 0.5); } }
+
+/* ---------- the header stays at the top while the page scrolls, on every page ----------
+   app-header takes no box of its own, so its bar can stick for the whole height of the page. */
+app-header:not(#_) { display: contents; }
+app-header:not(#_) > :is(.desktop-header, .mobile-header, .landing-header-3d) { position: sticky !important; top: 0 !important; flex: none; }
+body:has(.bonus-banner-container) app-header:not(#_) > :is(.desktop-header, .mobile-header, .landing-header-3d) { top: 40px !important; }
+@media (max-width: 768px) { body:has(.bonus-banner-container) app-header:not(#_) > .mobile-header { top: 34px !important; } }

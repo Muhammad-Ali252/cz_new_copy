@@ -189,19 +189,22 @@
 /* ---------- spin wheel (own page and on the lobby) ---------- */
 app-spinner:not(#_) {
   display: block; width: 100%; max-width: 840px; margin-inline: auto;
-  .spin-wrap { width: 100%; max-width: none; margin: 0; padding: 0; }
+  .spin-wrap { width: 100%; max-width: none; margin: 0; padding: 0; overflow: visible; }
   .spin-wrap :is(.spin-title, .spin-subtitle) { text-align: center; margin-inline: auto; }
   /* she points at the wheel: beside it on wide screens, rising from behind it on a phone */
   .spin-lady { position: absolute; z-index: 2; top: 8px; left: calc(50% + 206px); height: 510px; width: auto; max-width: none; pointer-events: none; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.45)); }
   @media (max-width: 899px) {
     .spin-wrap:has(.spin-intro) { padding-top: 6px; }
-    .spin-intro { box-sizing: border-box; min-height: 176px; padding-right: 146px; text-align: left; align-items: flex-start; :is(.spin-title, .spin-subtitle) { margin-inline: 0; text-align: left; } .welcome-badge { white-space: normal; text-align: left; } }
+    .spin-intro { box-sizing: border-box; min-height: 176px; padding-right: 146px; text-align: left; align-items: flex-start; :is(.spin-title, .spin-subtitle) { margin-inline: 0; text-align: left; } .spin-title { line-height: 1.02; margin-block: 4px 8px; } .welcome-badge { width: max-content; max-width: none; white-space: nowrap; } .welcome-dot { flex: none; } }
     .spin-lady { z-index: -1; top: -186px; left: auto; right: -4px; height: 330px; }
     .spin-wrap:not(:has(.spin-intro)) .spin-lady { display: none; }
   }
   .input-group { display: flex; align-items: center; height: 54px; box-sizing: border-box; }
   :is(.decrement-btn, .increment-btn) { display: grid; place-items: center; align-self: center; height: 52px; min-height: 0; padding: 0; line-height: 1; }
 }
+
+/* An open pop-up owns the phone screen: the bottom menu used to cover its last rows. */
+body:has(.modal-overlay, .af-overlay, .fixed.inset-0[class*="bg-black/"]) .mobile-bottom-nav:not(#_) { display: none; }
 
 /* ---------- scratch cards ---------- */
 .v-beside-rail:not(#_) app-sectrech-card-list {

@@ -65,15 +65,20 @@
 
 <section class="v-section" id="quick-scrolling-id" *ngIf="displayedQuickGames.length">
   <h2 class="v-section__title">Instant games</h2>
-  <div class="v-row">
-    <button *ngFor="let game of displayedQuickGames; let i = index" type="button" class="v-medal" [attr.aria-label]="'Play ' + game.name" (click)="redirectTo(game)">
-      <span class="v-medal__face v-enamel v-rim v-p{{ i % 4 }}" [style.--game]="game.bgclr">
-        <app-auto-transparent-img *ngIf="isWideLogo(game.image); else artQuick" [src]="game.image" [alt]="game.name" imgClass="v-art"></app-auto-transparent-img>
-        <ng-template #artQuick><img [src]="game.image" [alt]="game.name" loading="lazy" decoding="async" class="v-art" /></ng-template>
-        <span *ngIf="game?.bonus" class="v-tag v-tag--bonus">+{{ game.bonus }}%</span>
-      </span>
-      <span class="v-medal__name">{{ game.name }}</span>
-    </button>
+  <div class="v-cabinet">
+    <div class="v-cabinet__boxes">
+      <button *ngFor="let game of displayedQuickGames; let i = index" type="button" class="v-box" [style.--game]="game.bgclr" [attr.aria-label]="'Play ' + game.name" (click)="redirectTo(game)">
+        <span class="v-box__inside" aria-hidden="true"></span>
+        <span class="v-box__door v-enamel v-p{{ i % 4 }}">
+          <span class="v-box__art">
+            <app-auto-transparent-img *ngIf="isWideLogo(game.image); else artQuick" [src]="game.image" [alt]="game.name" imgClass="v-art"></app-auto-transparent-img>
+            <ng-template #artQuick><img [src]="game.image" [alt]="game.name" loading="lazy" decoding="async" class="v-art" /></ng-template>
+          </span>
+          <span class="v-box__plate">{{ game.name }}</span>
+          <span *ngIf="game?.bonus" class="v-box__bonus">+{{ game.bonus }}%</span>
+        </span>
+      </button>
+    </div>
   </div>
 </section>
 
